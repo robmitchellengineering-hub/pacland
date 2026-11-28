@@ -567,3 +567,87 @@ theorem su3_char_orthogonality_cross :
   rw [intervalIntegral.integral_const_mul]
   rw [double_integral_cos_prod]
   ring
+
+/-- `∫∫ cos(θ₁−θ₂) = 0` (the torus mean of the first `cos`). -/
+lemma double_integral_cos :
+    ∫ θ₁ in (0 : ℝ)..(2 * Real.pi), ∫ θ₂ in (0 : ℝ)..(2 * Real.pi), Real.cos (θ₁ - θ₂) = 0 := by
+  rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => by rw [Real.cos_sub]; ring_nf))]
+  rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_add)]
+  · rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => by ring_nf))]
+    rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_const_mul)]
+    rw [intervalIntegral.integral_const_mul]
+    rw [integral_cos_full_period (by norm_num : 1 ≠ 0)]
+    rw [mul_zero]
+    rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => by ring_nf))]
+    rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_const_mul)]
+    rw [intervalIntegral.integral_const_mul]
+    rw [show ∫ θ₂, Real.sin θ₂ = 0 by
+      rw [intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le (by nlinarith [Real.pi_pos]) (by continuity)
+        (fun θ _ => by simpa using (Real.hasDerivAt_cos θ).neg)]
+      simp [Real.cos_nat_mul_two_pi, Real.cos_zero]]
+    rw [mul_zero]
+    ring
+  · exact (by continuity)
+  · exact (by continuity)
+
+/-- `∫∫ cos(θ₁+2θ₂) = 0` (the torus mean of the second `cos`). -/
+lemma double_integral_cos2 :
+    ∫ θ₁ in (0 : ℝ)..(2 * Real.pi), ∫ θ₂ in (0 : ℝ)..(2 * Real.pi), Real.cos (θ₁ + 2 * θ₂) = 0 := by
+  rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_const_mul)]
+  rw [intervalIntegral.integral_const_mul]
+  rw [integral_cos_full_period_shift (by norm_num : 2 ≠ 0)]
+  rw [mul_zero]
+  ring
+
+/-- `∫∫ cos(2θ₁+θ₂) = 0` (the torus mean of the third `cos`). -/
+lemma double_integral_cos3 :
+    ∫ θ₁ in (0 : ℝ)..(2 * Real.pi), ∫ θ₂ in (0 : ℝ)..(2 * Real.pi), Real.cos (2 * θ₁ + θ₂) = 0 := by
+  rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_const_mul)]
+  rw [intervalIntegral.integral_const_mul]
+  rw [integral_cos_full_period (by norm_num : 2 ≠ 0)]
+  rw [mul_zero]
+  ring
+
+/-- **The SU(3) fundamental character norm (torus)**: `∫∫ ‖χ_fund‖² = 12π² = 3·(2π)²` (the three
+diagonal `e^{iθᵢ}·e^{−iθᵢ}=1` survive, the six cross terms vanish). The SU(3) analog of the SU(2)
+`hTheta_character_norm`. -/
+theorem su3_char_norm :
+    ∫ θ₁ in (0 : ℝ)..(2 * Real.pi), ∫ θ₂ in (0 : ℝ)..(2 * Real.pi), ‖su3FundamentalCharacter θ₁ θ₂‖ ^ 2 = 12 * Real.pi ^ 2 := by
+  rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => by
+    rw [show ‖su3FundamentalCharacter θ₁ θ₂‖ ^ 2 = su3FundamentalCharacter θ₁ θ₂ * star (su3FundamentalCharacter θ₁ θ₂) by
+      rw [Complex.normSq_eq_norm_sq, Complex.normSq_apply, mul_comm]
+      rw [← Complex.normSq_apply, Complex.normSq_eq_norm_sq]]
+    rw [su3_fundamental_char_norm θ₁ θ₂]))]
+  rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_add)]
+  · rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_add)]
+    · rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_add)]
+      · rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_add)]
+        · rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => by ring))]
+          · rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_const)]
+            · rw [intervalIntegral.integral_const]
+              · ring
+            · exact (by continuity)
+          · exact (by continuity)
+        · exact (by continuity)
+      · exact (by continuity)
+    · exact (by continuity)
+  · exact (by continuity)
+  · exact (by continuity)
+  -- now ∫∫ 3 + 2·(c₁+c₂+c₃)
+  rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_add)]
+  · rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_add)]
+    · rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_add)]
+      · rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_add)]
+        · rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => by ring))]
+          · rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_const)]
+            · rw [intervalIntegral.integral_const]
+              · rw [double_integral_cos, double_integral_cos2, double_integral_cos3]
+                · ring
+              · exact (by continuity)
+            · exact (by continuity)
+          · exact (by continuity)
+        · exact (by continuity)
+      · exact (by continuity)
+    · exact (by continuity)
+  · exact (by continuity)
+  · exact (by continuity)
