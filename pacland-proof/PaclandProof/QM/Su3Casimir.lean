@@ -42,3 +42,17 @@ theorem su3_fundamental_casimir :
   <;> ring
 
 end QM
+
+/-- **The SU(3) Fierz identity**: `Σₐ λₐ·M·λₐ = 2·Tr(M)·I − (2/3)·M` (the `2δ_ab` normalization,
+`2Tr(M)·I − (2/N)·M` for N = 3). The SU(3) generalization of `su2_pauli_conj_sum` — the conjugation
+average behind the adjoint Casimir and the heat-kernel spectral identification. -/
+theorem su3_fierz (M : Matrix (Fin 3) (Fin 3) ℂ) :
+    (∑ a : Fin 8, su3GellMann a * M * su3GellMann a)
+      = (2 : ℂ) • Matrix.trace M • (1 : Matrix (Fin 3) (Fin 3) ℂ) - (2 / 3 : ℂ) • M := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [su3GellMann, Matrix.mul_apply, Matrix.smul_apply, smul_eq_mul, Matrix.one_apply_eq,
+      Matrix.trace, Matrix.sub_apply, Matrix.add_apply, Fin.sum_univ_three, Fin.sum_univ_eight, complex_I_sq]
+  <;> ring_nf
+  <;> norm_num [complex_I_sq]
+  <;> ring
