@@ -2886,4 +2886,20 @@ theorem su2_4link4_AA_BB (A B : Matrix (Fin 2) (Fin 2) ℂ) (hA : A.det = 1) (hB
   simp [Matrix.trace_add, Matrix.trace_sub, Matrix.trace_smul, Matrix.trace_mul_comm, Matrix.trace_one, smul_eq_mul, Matrix.mul_add, Matrix.add_mul, Matrix.mul_sub, Matrix.sub_mul, Matrix.mul_smul, Matrix.smul_mul]
   ring
 
+/-- **The conjugation-average trace**: `∫∫∫ Tr(V·C·V⁻¹·D)·sin²θ₁·sin θ₂ = π²·Tr(C)·Tr(D)` (the trace form of
+`su2_conj_inv_integral`). -/
+theorem su2_trace_conj_inv (C D : Matrix (Fin 2) (Fin 2) ℂ) :
+    ∫ θ₁ in (0 : ℝ)..Real.pi, ∫ θ₂ in (0 : ℝ)..Real.pi, ∫ φ in (0 : ℝ)..(2 * Real.pi),
+        Matrix.trace (su2SphereQuaternion θ₁ θ₂ φ * C * (su2SphereQuaternion θ₁ θ₂ φ)⁻¹ * D) * (Real.sin θ₁)^2 * Real.sin θ₂
+      = Real.pi ^ 2 * Matrix.trace C * Matrix.trace D := by
+  unfold su2SphereQuaternion
+  rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => intervalIntegral.integral_congr (fun φ _ => by
+    rw [Matrix.trace_mul_comm]
+    ring)))]
+  rw [← ContinuousLinearMap.integral_comp_comm (f := fun θ₁ => ∫ θ₂, ∫ φ, (su2Quaternion (cos θ₁) ![..] * C * (su2Quaternion (cos θ₁) ![..])⁻¹ * D) * (sin θ₁)^2 * sin θ₂) (by fun_prop : ContinuousLinearMap (Matrix (Fin 2) (Fin 2) ℂ) ℂ)]
+  rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => intervalIntegral.integral_congr (fun φ _ => by ring)))]
+  rw [su2_conj_inv_integral C]
+  simp [Matrix.trace_smul, Matrix.trace_mul_comm, Matrix.trace_one, smul_eq_mul]
+  ring
+
 
