@@ -780,4 +780,153 @@ theorem su2_trace_conv_identity (θ₁ θ₂ φ : ℝ) (A B : Matrix (Fin 2) (Fi
   rw [su2_sphere_conj_inv θ₁ θ₂ φ A B] at h
   simpa [Matrix.mul_assoc] using h.symm
 
+/-- **The quaternion trace**: `Tr(x₀·I + i·(x⃗·σ⃗)) = 2x₀` (the scalar part contributes `2x₀`, the Pauli part is
+traceless). -/
+theorem su2_quaternion_trace (x₀ : ℝ) (x : Fin 3 → ℝ) : Matrix.trace (su2Quaternion x₀ x) = 2 * (x₀ : ℂ) := by
+  unfold su2Quaternion
+  rw [Matrix.trace_add, Matrix.trace_smul, Matrix.trace_smul]
+  rw [Matrix.trace_one, su2_pauli_trace_zero]
+  norm_num [Fintype.card_fin]
+  ring
+
+/-- **The sphere quaternion trace**: `Tr(su2SphereQuaternion θ₁ θ₂ φ) = 2·cos θ₁`. -/
+theorem su2_sphere_trace (θ₁ θ₂ φ : ℝ) : Matrix.trace (su2SphereQuaternion θ₁ θ₂ φ) = 2 * (Real.cos θ₁ : ℂ) := by
+  unfold su2SphereQuaternion
+  rw [su2_quaternion_trace]
+
+/-- **The generic conjugate expansion**: `(c·1 + i·X)·B·(c·1 − i·X) = c²·B + i·c·(X·B − B·X) + X·B·X` (the
+conjugate-quaternion version of `su2_conj_generic`). Behind the conjugation average `∫ U₂BU₂⁻¹ = Tr(B)·I/2`. -/
+theorem su2_conj_inv_generic (c : ℂ) (X B : Matrix (Fin 2) (Fin 2) ℂ) :
+    (c • 1 + Complex.I • X) * B * (c • 1 - Complex.I • X) =
+      c ^ 2 • B + Complex.I • c • (X * B - B * X) + X * B * X := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [Matrix.mul_apply, Matrix.add_apply, Matrix.smul_apply, smul_eq_mul, Matrix.one_apply_eq, Fin.sum_univ_two, complex_I_sq]
+  <;> ring_nf
+  <;> simp [complex_I_sq]
+  <;> ring
+
+/-- **The trace-square identity**: `Tr(U)² = Tr(U²) + 2` for `det U = 1` (via `su2_trace_identity U U`). This is
+the `χ₂` relation `Tr(U)² − 1 = Tr(U²) + 1`. -/
+theorem su2_trace_sq_eq_trace_sq_add_two (U : Matrix (Fin 2) (Fin 2) ℂ) (hU : U.det = 1) :
+    Matrix.trace U * Matrix.trace U = Matrix.trace (U^2) + 2 := by
+  have h := su2_trace_identity U U hU
+  rw [← pow_two] at h
+  rw [Matrix.nonsing_inv_mul U (isUnit_iff_ne_zero.mpr (by rw [hU]; norm_num))] at h
+  rw [su2_trace_one] at h
+  exact h.symm
+
+/-- **The SU(2) Fierz identity** (entrywise): `Σᵢ (σᵢ)ₐᵦ·(σᵢ)ᶜᵈ = 2·δₐᵈ·δᶜᵇ − δₐᵦ·δᶜᵈ`. The tensor identity
+behind the 4-fold Pauli contractions of the 4-link. -/
+theorem su2_fierz (a b c d : Fin 2) :
+    (su2Pauli1 a b * su2Pauli1 c d + su2Pauli2 a b * su2Pauli2 c d + su2Pauli3 a b * su2Pauli3 c d) =
+      2 * (if a = d then 1 else 0) * (if c = b then 1 else 0) - (if a = b then 1 else 0) * (if c = d then 1 else 0) := by
+  fin_cases a <;> fin_cases b <;> fin_cases c <;> fin_cases d <;>
+    simp [su2Pauli1, su2Pauli2, su2Pauli3, complex_I_sq]
+  <;> ring
+
+/-- **The 4-fold Pauli contraction** `Σᵢⱼ σᵢAσⱼBσᵢCσⱼ = 4·(C·B·A) − 2·Tr(A·B)·C − 2·Tr(B·C)·A + A·B·C`. -/
+theorem su2_pauli_conj_sum_four (A B C : Matrix (Fin 2) (Fin 2) ℂ) :
+    (su2Pauli1 * A * su2Pauli1 * B * su2Pauli1 * C * su2Pauli1
+      + su2Pauli1 * A * su2Pauli2 * B * su2Pauli1 * C * su2Pauli2
+      + su2Pauli1 * A * su2Pauli3 * B * su2Pauli1 * C * su2Pauli3
+      + su2Pauli2 * A * su2Pauli1 * B * su2Pauli2 * C * su2Pauli1
+      + su2Pauli2 * A * su2Pauli2 * B * su2Pauli2 * C * su2Pauli2
+      + su2Pauli2 * A * su2Pauli3 * B * su2Pauli2 * C * su2Pauli3
+      + su2Pauli3 * A * su2Pauli1 * B * su2Pauli3 * C * su2Pauli1
+      + su2Pauli3 * A * su2Pauli2 * B * su2Pauli3 * C * su2Pauli2
+      + su2Pauli3 * A * su2Pauli3 * B * su2Pauli3 * C * su2Pauli3)
+      = (4 : ℂ) • (C * B * A) - (2 : ℂ) • Matrix.trace (A * B) • C - (2 : ℂ) • Matrix.trace (B * C) • A + A * B * C := by
+  ext a e
+  fin_cases a <;> fin_cases e <;>
+    simp [su2Pauli1, su2Pauli2, su2Pauli3, Matrix.mul_apply, Matrix.vecMul, Matrix.vecHead, Matrix.vecTail, Fin.sum_univ_two, Matrix.trace, smul_eq_mul, Matrix.one_apply_eq]
+  <;> ring_nf
+  <;> simp [complex_I_sq]
+  <;> ring
+
+/-- **The 4-fold Pauli contraction (cross)**: `Σᵢⱼ σᵢAσⱼBσⱼCσᵢ = 4·Tr(A·C)·B − 2·Tr(A)·(B·C) − 2·Tr(C)·(A·B) + A·B·C`. -/
+theorem su2_pauli_conj_sum_four_cross (A B C : Matrix (Fin 2) (Fin 2) ℂ) :
+    (su2Pauli1 * A * su2Pauli1 * B * su2Pauli1 * C * su2Pauli1
+      + su2Pauli1 * A * su2Pauli2 * B * su2Pauli2 * C * su2Pauli1
+      + su2Pauli1 * A * su2Pauli3 * B * su2Pauli3 * C * su2Pauli1
+      + su2Pauli2 * A * su2Pauli1 * B * su2Pauli1 * C * su2Pauli2
+      + su2Pauli2 * A * su2Pauli2 * B * su2Pauli2 * C * su2Pauli2
+      + su2Pauli2 * A * su2Pauli3 * B * su2Pauli3 * C * su2Pauli2
+      + su2Pauli3 * A * su2Pauli1 * B * su2Pauli1 * C * su2Pauli3
+      + su2Pauli3 * A * su2Pauli2 * B * su2Pauli2 * C * su2Pauli3
+      + su2Pauli3 * A * su2Pauli3 * B * su2Pauli3 * C * su2Pauli3)
+      = (4 : ℂ) • Matrix.trace B • Matrix.trace (A * C) • (1 : Matrix (Fin 2) (Fin 2) ℂ) - (2 : ℂ) • Matrix.trace (A * B * C) • (1 : Matrix (Fin 2) (Fin 2) ℂ) - (2 : ℂ) • Matrix.trace B • (A * C) + A * B * C := by
+  ext a e
+  fin_cases a <;> fin_cases e <;>
+    simp [su2Pauli1, su2Pauli2, su2Pauli3, Matrix.mul_apply, Matrix.vecMul, Matrix.vecHead, Matrix.vecTail, Fin.sum_univ_two, Matrix.trace, smul_eq_mul]
+  <;> ring_nf
+  <;> simp [complex_I_sq]
+  <;> ring
+
+/-- **The inverse-trace relation**: `Tr(A⁻¹·B) = Tr(A)·Tr(B) − Tr(A·B)` for `det A = 1` (via `su2_trace_identity`).
+The key `A⁻¹B` → `A,B` relation for the n=2 convolution. -/
+theorem su2_trace_inv_mul (A B : Matrix (Fin 2) (Fin 2) ℂ) (hA : A.det = 1) :
+    Matrix.trace (A⁻¹ * B) = Matrix.trace A * Matrix.trace B - Matrix.trace (A * B) := by
+  have h := su2_trace_identity A B hA
+  rw [← h]
+  ring
+
+/-- **The inverse trace equals the trace**: `Tr(A⁻¹) = Tr(A)` for `det A = 1` (the SU(2) reality `Tr(U⁻¹)=Tr(U)`). -/
+theorem su2_trace_inv_eq (A : Matrix (Fin 2) (Fin 2) ℂ) (hA : A.det = 1) :
+    Matrix.trace (A⁻¹) = Matrix.trace A := by
+  have h := su2_trace_identity A (1 : Matrix (Fin 2) (Fin 2) ℂ) hA
+  rw [Matrix.mul_one] at h
+  rw [su2_trace_one] at h
+  -- h : Tr(A) + Tr(A⁻¹) = Tr(A)·2
+  calc
+    Matrix.trace (A⁻¹) = Matrix.trace A * 2 - Matrix.trace A := by
+      rw [← h]
+      ring
+    _ = Matrix.trace A := by ring
+
+/-- **The 2×2 Cayley–Hamilton**: `A² = Tr(A)·A − det(A)·I` (for the 2×2 matrices). -/
+theorem su2_cayley_hamilton_det (A : Matrix (Fin 2) (Fin 2) ℂ) :
+    A^2 = Matrix.trace A • A - A.det • (1 : Matrix (Fin 2) (Fin 2) ℂ) := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [pow_two, Matrix.mul_apply, Matrix.sub_apply, Matrix.smul_apply, smul_eq_mul, Matrix.one_apply_eq, Matrix.trace, Fin.sum_univ_two, Matrix.det_fin_two]
+  <;> ring
+
+/-- **The SU(2) Cayley–Hamilton**: `A² = Tr(A)·A − I` for `det A = 1`. -/
+theorem su2_cayley_hamilton (A : Matrix (Fin 2) (Fin 2) ℂ) (hA : A.det = 1) :
+    A^2 = Matrix.trace A • A - (1 : Matrix (Fin 2) (Fin 2) ℂ) := by
+  rw [su2_cayley_hamilton_det A]
+  rw [hA]
+  simp
+
+/-- **The higher trace identity**: `Tr(A²·B) = Tr(A)·Tr(A·B) − Tr(B)` for `det A = 1` (via Cayley–Hamilton). -/
+theorem su2_trace_sq_mul (A B : Matrix (Fin 2) (Fin 2) ℂ) (hA : A.det = 1) :
+    Matrix.trace (A^2 * B) = Matrix.trace A * Matrix.trace (A * B) - Matrix.trace B := by
+  rw [su2_cayley_hamilton A hA]
+  rw [Matrix.sub_mul]
+  rw [Matrix.smul_mul]
+  rw [Matrix.trace_sub, Matrix.trace_smul]
+  rw [Matrix.one_mul]
+  simp [smul_eq_mul]
+
+/-- **The quaternion product trace**: `Tr((x₀·I + i·x⃗·σ⃗)·(y₀·I + i·y⃗·σ⃗)) = 2·(x₀·y₀ − x⃗·y⃗)` — the scalar part of
+the product, i.e. the product-angle `cos θ_{UV}`. The key to the character addition formula. -/
+theorem su2_quaternion_mul_trace (x₀ y₀ : ℝ) (x y : Fin 3 → ℝ) :
+    Matrix.trace (su2Quaternion x₀ x * su2Quaternion y₀ y) = 2 * (x₀ * y₀ - ∑ i : Fin 3, x i * y i) := by
+  unfold su2Quaternion
+  simp [Matrix.mul_apply, Matrix.add_apply, Matrix.smul_apply, smul_eq_mul, Matrix.one_apply_eq, Matrix.trace, Fin.sum_univ_two, su2PauliVec, su2Pauli1, su2Pauli2, su2Pauli3, Fin.sum_univ_three, complex_I_sq]
+  ring_nf
+  norm_num [complex_I_sq]
+  ring
+
+/-- **The sphere-product trace**: `Tr(su2SphereQuaternion θ₁ θ₂ φ · (y₀,y⃗)) = 2·(cos θ₁·y₀ − sin θ₁·(u⃗·y⃗))` where
+`u⃗ = (cos θ₂, sin θ₂ cos φ, sin θ₂ sin φ)`. -/
+theorem su2_sphere_mul_trace (θ₁ θ₂ φ y₀ : ℝ) (y : Fin 3 → ℝ) :
+    Matrix.trace (su2SphereQuaternion θ₁ θ₂ φ * su2Quaternion y₀ y)
+      = 2 * (Real.cos θ₁ * y₀ - Real.sin θ₁ * (Real.cos θ₂ * y 0 + Real.sin θ₂ * Real.cos φ * y 1 + Real.sin θ₂ * Real.sin φ * y 2)) := by
+  unfold su2SphereQuaternion
+  rw [su2_quaternion_mul_trace]
+  simp [Fin.sum_univ_three]
+  ring
+
 end QM
