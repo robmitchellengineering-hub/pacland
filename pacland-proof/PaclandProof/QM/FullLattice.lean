@@ -780,4 +780,18 @@ theorem su2_trace_conv_identity (θ₁ θ₂ φ : ℝ) (A B : Matrix (Fin 2) (Fi
   rw [su2_sphere_conj_inv θ₁ θ₂ φ A B] at h
   simpa [Matrix.mul_assoc] using h.symm
 
+/-- **The quaternion trace**: `Tr(x₀·I + i·(x⃗·σ⃗)) = 2x₀` (the scalar part contributes `2x₀`, the Pauli part is
+traceless). -/
+theorem su2_quaternion_trace (x₀ : ℝ) (x : Fin 3 → ℝ) : Matrix.trace (su2Quaternion x₀ x) = 2 * (x₀ : ℂ) := by
+  unfold su2Quaternion
+  rw [Matrix.trace_add, Matrix.trace_smul, Matrix.trace_smul]
+  rw [Matrix.trace_one, su2_pauli_trace_zero]
+  norm_num [Fintype.card_fin]
+  ring
+
+/-- **The sphere quaternion trace**: `Tr(su2SphereQuaternion θ₁ θ₂ φ) = 2·cos θ₁`. -/
+theorem su2_sphere_trace (θ₁ θ₂ φ : ℝ) : Matrix.trace (su2SphereQuaternion θ₁ θ₂ φ) = 2 * (Real.cos θ₁ : ℂ) := by
+  unfold su2SphereQuaternion
+  rw [su2_quaternion_trace]
+
 end QM

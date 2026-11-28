@@ -2216,4 +2216,50 @@ theorem su2_cos_phi_orthogonality_n (n : ℕ) (φ_A φ_B : ℝ) :
   · exact (by continuity : Continuous (fun φ : ℝ => Real.cos ((n + 1 : ℝ) * (φ_A - φ_B)))).intervalIntegrable 0 (2 * Real.pi)
   · exact (by continuity : Continuous (fun φ : ℝ => Real.cos (2 * (n + 1 : ℝ) * φ - (n + 1 : ℝ) * (φ_A + φ_B)))).intervalIntegrable 0 (2 * Real.pi)
 
+/-- **The n=2 character norm**: `∫ χ₂(U₂)² dU₂ = 1` (the character orthonormality for the adjoint rep). Via
+`χ₂ = Tr² − 1` and the 4th-order x₀ moment: `∫(Tr²−1)² = ∫(16cos⁴θ₁ − 8cos²θ₁ + 1) = 2π²`. -/
+theorem su2_char2_sq_moment :
+    (1 / (2 * Real.pi ^ 2) : ℂ) • ∫ θ₁ in (0 : ℝ)..Real.pi, ∫ θ₂ in (0 : ℝ)..Real.pi, ∫ φ in (0 : ℝ)..(2 * Real.pi),
+        ((Matrix.trace (su2SphereQuaternion θ₁ θ₂ φ))^2 - 1)^2 * (Real.sin θ₁)^2 * Real.sin θ₂ = 1 := by
+  rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => intervalIntegral.integral_congr (fun φ _ => by
+    rw [su2_sphere_trace θ₁ θ₂ φ]
+    norm_num
+    ring)))]
+  rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => intervalIntegral.integral_congr (fun φ _ => by ring)))]
+  rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => intervalIntegral.integral_sub))]
+  · rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => intervalIntegral.integral_sub))]
+    · rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => intervalIntegral.integral_congr (fun φ _ => by ring)))]
+      rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_sub)]
+      · rw [intervalIntegral.integral_sub]
+        · rw [show (1 / (2 * Real.pi ^ 2) : ℂ) • (16 * (Real.pi ^ 2 / 4) - 8 * (Real.pi ^ 2 / 2) + 2 * Real.pi ^ 2) = 1 by norm_num [Real.pi_ne_zero]; ring]
+          rw [show ∫ θ₁ in (0 : ℝ)..Real.pi, ∫ θ₂ in (0 : ℝ)..Real.pi, ∫ φ in (0 : ℝ)..(2 * Real.pi), 16 * (Real.cos θ₁)^4 * (Real.sin θ₁)^2 * Real.sin θ₂ = 16 * (Real.pi ^ 2 / 4) by
+            rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => intervalIntegral.integral_congr (fun φ _ => by ring)))]
+            rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => intervalIntegral.integral_const_mul))]
+            rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_const_mul)]
+            rw [intervalIntegral.integral_const_mul]
+            rw [su2_x0_four_nested]
+            ring]
+          rw [show ∫ θ₁ in (0 : ℝ)..Real.pi, ∫ θ₂ in (0 : ℝ)..Real.pi, ∫ φ in (0 : ℝ)..(2 * Real.pi), 8 * (Real.cos θ₁)^2 * (Real.sin θ₁)^2 * Real.sin θ₂ = 8 * (Real.pi ^ 2 / 2) by
+            rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => intervalIntegral.integral_congr (fun φ _ => by ring)))]
+            rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => intervalIntegral.integral_const_mul))]
+            rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_const_mul)]
+            rw [intervalIntegral.integral_const_mul]
+            rw [su2_x0_sq_nested]
+            ring]
+          rw [show ∫ θ₁ in (0 : ℝ)..Real.pi, ∫ θ₂ in (0 : ℝ)..Real.pi, ∫ φ in (0 : ℝ)..(2 * Real.pi), (1 : ℝ) * (Real.sin θ₁)^2 * Real.sin θ₂ = 2 * Real.pi ^ 2 by
+            rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => intervalIntegral.integral_congr (fun φ _ => by ring)))]
+            rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => intervalIntegral.integral_const_mul))]
+            rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_const_mul)]
+            rw [intervalIntegral.integral_const_mul]
+            rw [su2_volume_nested]
+            norm_num]
+        · exact (by continuity : Continuous (fun θ₁ : ℝ => 16 * (Real.cos θ₁)^4 * (Real.sin θ₁)^2)).intervalIntegrable 0 Real.pi
+        · exact (by continuity : Continuous (fun θ₁ : ℝ => 8 * (Real.cos θ₁)^2 * (Real.sin θ₁)^2)).intervalIntegrable 0 Real.pi
+      · exact (by continuity : Continuous (fun θ₂ : ℝ => 16 * (Real.cos θ₁)^4 * (Real.sin θ₁)^2 * Real.sin θ₂)).intervalIntegrable 0 Real.pi
+      · exact (by continuity : Continuous (fun θ₂ : ℝ => 8 * (Real.cos θ₁)^2 * (Real.sin θ₁)^2 * Real.sin θ₂)).intervalIntegrable 0 Real.pi
+    · exact (by continuity : Continuous (fun θ₂ : ℝ => 16 * (Real.cos θ₁)^4 * (Real.sin θ₁)^2 * Real.sin θ₂)).intervalIntegrable 0 Real.pi
+    · exact (by continuity : Continuous (fun θ₂ : ℝ => (1 : ℝ) * (Real.sin θ₁)^2 * Real.sin θ₂)).intervalIntegrable 0 Real.pi
+  · exact (by continuity : Continuous (fun θ₂ : ℝ => 16 * (Real.cos θ₁)^4 * (Real.sin θ₁)^2 * Real.sin θ₂)).intervalIntegrable 0 Real.pi
+  · exact (by continuity : Continuous (fun θ₂ : ℝ => (8 * (Real.cos θ₁)^2 + (1 : ℝ)) * (Real.sin θ₁)^2 * Real.sin θ₂)).intervalIntegrable 0 Real.pi
+
 
