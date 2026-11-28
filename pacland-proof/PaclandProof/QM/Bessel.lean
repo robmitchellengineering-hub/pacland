@@ -1318,4 +1318,29 @@ theorem blockSpin_average_bound (β θ₁ : ℝ) :
     rw [hsin]
   rwa [hconst] at hmono
 
+/-- **The SU(2) character orthonormality (Weyl form)**: `(2/π)·∫₀^π sin((n+1)θ)·sin((m+1)θ) dθ = δₘₙ`, i.e.
+`∫ χₘ·χₙ dU₂ = δₘₙ` for the fundamental-series characters `χₙ(θ) = sin((n+1)θ)/sin θ` under the Weyl measure
+`(2/π)·sin²θ`. -/
+theorem su2_character_orthonormal {n m : ℕ} :
+    (2 / Real.pi) * ∫ θ in (0 : ℝ)..Real.pi, Real.sin ((n + 1 : ℝ) * θ) * Real.sin ((m + 1 : ℝ) * θ)
+      = if n = m then 1 else 0 := by
+  by_cases h : n = m
+  · subst h
+    rw [su2_character_orthogonality_diag]
+    rw [if_pos rfl]
+    field_simp [Real.pi_ne_zero]
+  · rw [su2_character_orthogonality_ne (by exact h)]
+    rw [if_neg h]
+    ring
+
+/-- **The n=2 character (triple-angle)**: `sin(3θ) = sin θ·(4cos²θ − 1)`, i.e. `χ₂(θ) = sin(3θ)/sin θ =
+4cos²θ − 1 = Tr(U(θ))² − 1`. The fundamental-series character `χ₂` as the trace² − 1. -/
+theorem su2_char2_triple (θ : ℝ) :
+    Real.sin (3 * θ) = Real.sin θ * (4 * (Real.cos θ)^2 - 1) := by
+  rw [Real.sin_three_mul]
+  rw [show Real.sin θ ^ 3 = Real.sin θ * (1 - Real.cos θ ^ 2) by
+    rw [show Real.sin θ ^ 3 = Real.sin θ * Real.sin θ ^ 2 by ring]
+    rw [Real.sin_sq]]
+  ring
+
 end QM

@@ -120,3 +120,32 @@ The mass-gap side is now complete: lattice gap (sharp `A = 1/2`), gap-survival `
 sharp cutoff-independence `β·gap → 1/4`. The remaining Clay work is the **continuum existence on ℝ⁴**:
 the `a → 0` correlation-function limit (small/large-field region decomposition / Balaban RG, a→0 with
 asymptotic freedom, OS→Wightman reconstruction).
+
+## The exact effective weight (goal in progress, round 15)
+
+The exact two-plaquette average needs the **general n-th character convolution** `∫ χₙ(U₂A)χₘ(U₂B) dU₂ =
+δₘₙ·χₙ(A⁻¹B)/(n+1)` (the SU(2) Peter–Weyl). Landed so far (146 rungs total, no `sorry`):
+- Character orthonormality `∫χₘχₙ=δₘₙ`, n=2 character `χ₂=Tr²−1`, its norm `∫χ₂²=1` and mean `∫χ₂=0`.
+- n-th torus convolution `∫cos((n+1)(θ_A+θ₂))cos((n+1)(θ_B+θ₂))sin²θ₂` and n-th φ-orthogonality.
+- Quaternion trace `Tr(V)=2x₀`, 4th-order scalar S³ moments (`∫xᵢxⱼxₖxₗ=(δδ+δδ+δδ)·π²/12`).
+- Conjugate expansion `V·B·V⁻¹=c²B+i·c(X·B−B·X)+X·B·X` and the **conjugation average** `∫U₂BU₂⁻¹=Tr(B)·I/2`.
+- **Fierz identity** `Σᵢ(σᵢ)ₐᵦ(σᵢ)ᶜᵈ=2δₐᵈδᶜᵇ−δₐᵦδᶜᵈ` and **both 4-fold contractions**
+  `ΣᵢⱼσᵢAσⱼBσᵢCσⱼ=4·CBA−2·Tr(AB)·C−2·Tr(BC)·A+ABC` and `ΣᵢⱼσᵢAσⱼBσⱼCσᵢ=4·Tr(B)Tr(AC)I−2·Tr(ABC)I−2·Tr(B)AC+ABC`.
+
+**Next:** the 4-link `∫Tr(U₂AU₂BU₂CU₂)` (the assembly of `su2_conj_generic` twice + the 4th-order moments + the
+three contractions), then the n=2 convolution `∫χ₂(U₂A)χ₂(U₂B)=χ₂(A⁻¹B)/3`, then the general convolution, then the
+exact weight `∫e^{xχ₁(U₂A)}e^{xχ₁(U₂B)}=Σₙcₙ(x)²χₙ(A⁻¹B)/(n+1)`. The general Peter–Weyl is the standard hard core of
+the lattice→continuum step (multi-session); the multiscale (Balaban) induction is the open Clay existence half.
+
+## n=2 convolution landed (round 27)
+
+`su2_char2_conv` (rung 161): `∫ χ₂(U₂A)·χ₂(U₂B) dU₂ = χ₂(A⁻¹B)/3` — the SU(2) adjoint Peter–Weyl convolution, proved
+alongside the n=1 case `su2_char_conv_n1`. Chain: 4-link family (`su2_4link_trace_integral` 3-matrix, `su2_4link4_trace_integral`
+4-matrix) → `su2_4link4_AA_BB` = `(π²/3)(4−Tr(A⁻¹B)²)` (sympy-verified) → `su2_trace_conj_inv` (conjugation-average trace)
+→ `su2_trace_fourth_moment` → `su2_char2_conv`. Helpers landed: `su2_cayley_hamilton` (A²=Tr(A)A−I), `su2_trace_sq_mul`
+(Tr(A²B)=Tr(A)Tr(AB)−Tr(B)), `su2_trace_inv_mul`/`su2_trace_inv_eq`.
+
+**Remaining for the goal:** the general n-th convolution `∫ χₙ(U₂A)χₘ(U₂B) = δₘₙ·χₙ(A⁻¹B)/(n+1)` — needs the Wigner
+D-matrix / character addition formula (Gegenbauer addition / Chebyshev-recurrence induction), a substantial new body
+beyond the n=1,2 base cases; then the exact weight `Σₙ cₙ(x)²·χₙ(A⁻¹B)/(n+1)`. The general Peter–Weyl is the standard hard
+core; multiscale (Balaban) induction is the open Clay existence half.
