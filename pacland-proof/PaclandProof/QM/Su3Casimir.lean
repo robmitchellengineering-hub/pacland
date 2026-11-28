@@ -1180,3 +1180,37 @@ theorem su3_char_mean_weyl :
     · exact (by continuity)
   · exact (by continuity)
   · exact (by continuity)
+
+/-- **The SU(3) spectral-gap integrand is non-negative**: `(3 − Re χ_fund)·e^{β·Re χ_fund}·|Δ|² ≥ 0`
+(since `Re χ_fund ≤ 3`, `e^{·} > 0`, `|Δ|² ≥ 0`). The gap is the integral of this. -/
+lemma su3_gap_integrand_nonneg (β θ₁ θ₂ : ℝ) (hβ : 0 ≤ β) :
+    0 ≤ (3 - su3WilsonAction θ₁ θ₂) * Real.exp (β * su3WilsonAction θ₁ θ₂) * ‖su3WeylDenominator θ₁ θ₂ (-(θ₁ + θ₂))‖ ^ 2 := by
+  have h1 : 0 ≤ 3 - su3WilsonAction θ₁ θ₂ := sub_nonneg.mpr (su3_wilson_action_le_three θ₁ θ₂)
+  have h2 : 0 ≤ Real.exp (β * su3WilsonAction θ₁ θ₂) := le_of_lt (Real.exp_pos _)
+  have h3 : 0 ≤ ‖su3WeylDenominator θ₁ θ₂ (-(θ₁ + θ₂))‖ ^ 2 := sq_nonneg _
+  exact mul_nonneg (mul_nonneg h1 h2) h3
+
+/-- **The SU(3) spectral gap is non-negative**: `0 ≤ 3·c₀ − c_fund = ∫∫ (3 − Re χ_fund)·e^{β·Re χ_fund}·|Δ|²`.
+The strict positivity (`<`) is the genuinely non-trivial mass gap, proved next. -/
+theorem su3_spectral_gap_nonneg (β : ℝ) (hβ : 0 ≤ β) :
+    0 ≤ 3 * (∫ θ₁ in (0 : ℝ)..(2 * Real.pi), ∫ θ₂ in (0 : ℝ)..(2 * Real.pi),
+          Real.exp (β * su3WilsonAction θ₁ θ₂) * ‖su3WeylDenominator θ₁ θ₂ (-(θ₁ + θ₂))‖ ^ 2)
+        - ∫ θ₁ in (0 : ℝ)..(2 * Real.pi), ∫ θ₂ in (0 : ℝ)..(2 * Real.pi),
+          su3WilsonAction θ₁ θ₂ * Real.exp (β * su3WilsonAction θ₁ θ₂) * ‖su3WeylDenominator θ₁ θ₂ (-(θ₁ + θ₂))‖ ^ 2 := by
+  rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => by ring))]
+  rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_sub)]
+  · rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_const_mul)]
+    rw [intervalIntegral.integral_const_mul]
+    rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => by ring))]
+    rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => by ring))]
+    rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_sub)]
+    · rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => by ring))]
+      apply intervalIntegral.integral_nonneg
+      intro θ₁ hθ₁
+      apply intervalIntegral.integral_nonneg
+      intro θ₂ hθ₂
+      exact su3_gap_integrand_nonneg β θ₁ θ₂ hβ
+    · exact (by continuity)
+    · exact (by continuity)
+  · exact (by continuity)
+  · exact (by continuity)
