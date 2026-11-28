@@ -1406,3 +1406,14 @@ lemma su3_gap_quadratic_bound (θ₁ θ₂ : ℝ) :
   have h3 : 1 - Real.cos (θ₁ + θ₂) ≤ (θ₁ + θ₂) ^ 2 / 2 := by
     simpa using (Real.one_sub_cos_le (x := θ₁ + θ₂))
   linarith
+
+/-- **The SU(3) Wilson-action quadratic lower bound**: `Re χ_fund ≥ 3 − (θ₁² + θ₂² + (θ₁+θ₂)²)/2`
+(via `cosθ ≥ 1 − θ²/2`). The Gaussian decay `e^{β·Re χ_fund} ≤ e^{3β}·e^{−β·(θ₁²+θ₂²+(θ₁+θ₂)²)/2}` input
+for the Laplace concentration. -/
+lemma su3_wilson_action_ge_quadratic (θ₁ θ₂ : ℝ) :
+    3 - (θ₁ ^ 2 + θ₂ ^ 2 + (θ₁ + θ₂) ^ 2) / 2 ≤ su3WilsonAction θ₁ θ₂ := by
+  dsimp [su3WilsonAction]
+  have h1 : 1 - θ₁ ^ 2 / 2 ≤ Real.cos θ₁ := Real.one_sub_sq_div_two_le_cos
+  have h2 : 1 - θ₂ ^ 2 / 2 ≤ Real.cos θ₂ := Real.one_sub_sq_div_two_le_cos
+  have h3 : 1 - (θ₁ + θ₂) ^ 2 / 2 ≤ Real.cos (θ₁ + θ₂) := Real.one_sub_sq_div_two_le_cos
+  linarith
