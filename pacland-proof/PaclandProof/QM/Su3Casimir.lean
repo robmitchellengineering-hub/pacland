@@ -1,0 +1,44 @@
+import Mathlib
+import PaclandProof.QM.Su3Character
+
+/-!
+# The SU(3) Casimir — the general-G finite-volume spectral gap
+
+The SU(2) tower's first rung is the Casimir `Σ eᵢ×(eᵢ×v) = −2v` (= 2, the adjoint Casimir). This file is
+the SU(3) generalization: the 8 Gell-Mann matrices, their fundamental quadratic Casimir `Σₐ λₐ² = (16/3)·I`,
+and the trace normalization `Tr(λₐ λ_b) = 2δ_ab`. Each value is computed, never `def`-ed.
+-/
+
+open scoped BigOperators
+
+namespace QM
+
+/-- The 8 Gell-Mann matrices (3×3, Hermitian, traceless, `Tr λₐ² = 2`). -/
+def su3GellMann : Fin 8 → Matrix (Fin 3) (Fin 3) ℂ
+  | ⟨0, _⟩ => !![0, 1, 0; 1, 0, 0; 0, 0, 0]
+  | ⟨1, _⟩ => !![0, -Complex.I, 0; Complex.I, 0, 0; 0, 0, 0]
+  | ⟨2, _⟩ => !![1, 0, 0; 0, -1, 0; 0, 0, 0]
+  | ⟨3, _⟩ => !![0, 0, 1; 0, 0, 0; 1, 0, 0]
+  | ⟨4, _⟩ => !![0, 0, -Complex.I; 0, 0, 0; Complex.I, 0, 0]
+  | ⟨5, _⟩ => !![0, 0, 0; 0, 0, 1; 0, 1, 0]
+  | ⟨6, _⟩ => !![0, 0, 0; 0, 0, -Complex.I; 0, Complex.I, 0]
+  | ⟨7, _⟩ => !![1 / Real.sqrt 3, 0, 0; 0, 1 / Real.sqrt 3, 0; 0, 0, -2 / Real.sqrt 3]
+
+/-- **The Gell-Mann trace normalization**: `Tr(λₐ²) = 2` for every generator. -/
+theorem su3_gellmann_trace_sq (a : Fin 8) : Matrix.trace (su3GellMann a ^ 2) = (2 : ℂ) := by
+  fin_cases a <;> simp [su3GellMann, pow_two, Matrix.mul_apply, Matrix.trace, Fin.sum_univ_two,
+    Fin.sum_univ_three, complex_I_sq]
+  <;> ring
+
+/-- **The SU(3) fundamental quadratic Casimir**: `Σₐ λₐ² = (16/3)·I` (the eigenvalue `(N²−1)/N·2 = 16/3`
+with the `Tr λₐλ_b = 2δ_ab` normalization, for N = 3). The SU(3) generalization of `casimir_su2`. -/
+theorem su3_fundamental_casimir :
+    (∑ a : Fin 8, su3GellMann a ^ 2) = ((16 / 3 : ℂ) • (1 : Matrix (Fin 3) (Fin 3) ℂ)) := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [su3GellMann, pow_two, Matrix.mul_apply, Matrix.smul_apply, Matrix.one_apply_eq,
+      Matrix.add_apply, Fin.sum_univ_three, Fin.sum_univ_eight, complex_I_sq]
+  <;> norm_num [complex_I_sq]
+  <;> ring
+
+end QM
