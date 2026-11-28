@@ -2058,4 +2058,119 @@ theorem su2_direction_moment_x0_sq_x3_sq :
   rw [integral_cos_sq_sin_four, integral_sin_sq_full]
   ring
 
+/-- **The n-th torus convolution (diagonal, `n = m`)**: `∫₀^π cos((n+1)(θ_A+θ₂))·cos((n+1)(θ_B+θ₂))·sin²θ₂ dθ₂
+= (π/4)·cos((n+1)(θ_A−θ_B)) − (π/8)·cos((n+1)(θ_A+θ_B))`. Generalizes `su2_char_conv_one` (the n=0 `T₁`-mode case):
+the `cos((n+1)(θ_A−θ_B))` term is the n-th character of the loop `θ_A−θ_B`; the `cos((n+1)(θ_A+θ_B))` term is the
+torus-diagonal artifact that the full SU(2) φ-integration cancels. -/
+theorem su2_char_conv_torus_diag (n : ℕ) (θ_A θ_B : ℝ) :
+    ∫ θ₂ in (0 : ℝ)..Real.pi, Real.cos ((n + 1 : ℝ) * (θ_A + θ₂)) * Real.cos ((n + 1 : ℝ) * (θ_B + θ₂)) * (Real.sin θ₂)^2
+      = (Real.pi / 4) * Real.cos ((n + 1 : ℝ) * (θ_A - θ_B)) - (Real.pi / 8) * Real.cos ((n + 1 : ℝ) * (θ_A + θ_B)) := by
+  have hprod : ∀ θ₂ : ℝ, Real.cos ((n + 1 : ℝ) * (θ_A + θ₂)) * Real.cos ((n + 1 : ℝ) * (θ_B + θ₂))
+      = (Real.cos ((n + 1 : ℝ) * (θ_A - θ_B)) + Real.cos ((n + 1 : ℝ) * (θ_A + θ_B) + 2 * (n + 1 : ℝ) * θ₂)) / 2 := by
+    intro θ₂
+    have hsum : Real.cos ((n + 1 : ℝ) * (θ_A + θ₂) + (n + 1 : ℝ) * (θ_B + θ₂)) + Real.cos ((n + 1 : ℝ) * (θ_A + θ₂) - (n + 1 : ℝ) * (θ_B + θ₂))
+        = 2 * (Real.cos ((n + 1 : ℝ) * (θ_A + θ₂)) * Real.cos ((n + 1 : ℝ) * (θ_B + θ₂))) := by
+      nlinarith [Real.cos_add ((n + 1 : ℝ) * (θ_A + θ₂)) ((n + 1 : ℝ) * (θ_B + θ₂)), Real.cos_sub ((n + 1 : ℝ) * (θ_A + θ₂)) ((n + 1 : ℝ) * (θ_B + θ₂))]
+    have harg1 : (n + 1 : ℝ) * (θ_A + θ₂) + (n + 1 : ℝ) * (θ_B + θ₂) = (n + 1 : ℝ) * (θ_A + θ_B) + 2 * (n + 1 : ℝ) * θ₂ := by ring
+    have harg2 : (n + 1 : ℝ) * (θ_A + θ₂) - (n + 1 : ℝ) * (θ_B + θ₂) = (n + 1 : ℝ) * (θ_A - θ_B) := by ring
+    rw [harg1, harg2] at hsum
+    nlinarith [hsum]
+  rw [intervalIntegral.integral_congr (fun θ₂ _ => hprod θ₂)]
+  rw [intervalIntegral.integral_congr (fun θ₂ _ => by ring : ∀ θ₂, (Real.cos ((n + 1 : ℝ) * (θ_A - θ_B)) + Real.cos ((n + 1 : ℝ) * (θ_A + θ_B) + 2 * (n + 1 : ℝ) * θ₂)) / 2 * (Real.sin θ₂)^2 = (Real.cos ((n + 1 : ℝ) * (θ_A - θ_B)) * (Real.sin θ₂)^2 + Real.cos ((n + 1 : ℝ) * (θ_A + θ_B) + 2 * (n + 1 : ℝ) * θ₂) * (Real.sin θ₂)^2) / 2)]
+  rw [intervalIntegral.integral_div, intervalIntegral.integral_add]
+  · have hconst : ∫ θ₂ in (0 : ℝ)..Real.pi, Real.cos ((n + 1 : ℝ) * (θ_A - θ_B)) * (Real.sin θ₂)^2 = Real.cos ((n + 1 : ℝ) * (θ_A - θ_B)) * (Real.pi / 2) := by
+      rw [intervalIntegral.integral_const_mul]
+      have hnorm : ∫ θ₂ in (0 : ℝ)..Real.pi, (Real.sin θ₂)^2 = Real.pi / 2 := by
+        simpa using su2_character_orthogonality_diag (n := 0)
+      rw [hnorm]
+    have hcos2 : ∫ θ₂ in (0 : ℝ)..Real.pi, Real.cos ((n + 1 : ℝ) * (θ_A + θ_B) + 2 * (n + 1 : ℝ) * θ₂) * (Real.sin θ₂)^2
+        = Real.cos ((n + 1 : ℝ) * (θ_A + θ_B)) * (-(Real.pi / 4)) := by
+      have hdecomp : ∀ θ₂, Real.cos ((n + 1 : ℝ) * (θ_A + θ_B) + 2 * (n + 1 : ℝ) * θ₂) = Real.cos ((n + 1 : ℝ) * (θ_A + θ_B)) * Real.cos (2 * (n + 1 : ℝ) * θ₂) - Real.sin ((n + 1 : ℝ) * (θ_A + θ_B)) * Real.sin (2 * (n + 1 : ℝ) * θ₂) := by
+        intro θ₂
+        exact Real.cos_add ((n + 1 : ℝ) * (θ_A + θ_B)) (2 * (n + 1 : ℝ) * θ₂)
+      rw [intervalIntegral.integral_congr (fun θ₂ _ => hdecomp θ₂)]
+      rw [intervalIntegral.integral_congr (fun θ₂ _ => by ring : ∀ θ₂, (Real.cos ((n + 1 : ℝ) * (θ_A + θ_B)) * Real.cos (2 * (n + 1 : ℝ) * θ₂) - Real.sin ((n + 1 : ℝ) * (θ_A + θ_B)) * Real.sin (2 * (n + 1 : ℝ) * θ₂)) * (Real.sin θ₂)^2 = Real.cos ((n + 1 : ℝ) * (θ_A + θ_B)) * (Real.cos (2 * (n + 1 : ℝ) * θ₂) * (Real.sin θ₂)^2) - Real.sin ((n + 1 : ℝ) * (θ_A + θ_B)) * (Real.sin (2 * (n + 1 : ℝ) * θ₂) * (Real.sin θ₂)^2))]
+      rw [intervalIntegral.integral_sub]
+      · rw [intervalIntegral.integral_const_mul, intervalIntegral.integral_const_mul]
+        have hcos_mom : ∫ θ₂ in (0 : ℝ)..Real.pi, Real.cos (2 * (n + 1 : ℝ) * θ₂) * (Real.sin θ₂)^2 = -(Real.pi / 4) := by
+          by_cases hn : n = 0
+          · subst hn
+            norm_num
+            rw [show (fun θ₂ : ℝ => Real.cos (2 * θ₂) * (Real.sin θ₂)^2) = fun θ₂ => Real.cos (2 * θ₂) * (1 - Real.cos (2 * θ₂)) / 2 by
+              funext θ₂; rw [Real.sin_sq_eq_half_sub]; ring_nf]
+            rw [intervalIntegral.integral_congr (fun θ₂ _ => by rw [Real.sin_sq_eq_half_sub]; ring_nf)]
+            rw [intervalIntegral.integral_div, intervalIntegral.integral_sub]
+            · rw [show ∫ θ₂ in (0 : ℝ)..Real.pi, Real.cos (2 * θ₂) = 0 by simpa using integral_cos_of_ne_zero (k := 2) (by norm_num)]
+              rw [show ∫ θ₂ in (0 : ℝ)..Real.pi, (Real.cos (2 * θ₂))^2 = Real.pi / 2 by
+                rw [intervalIntegral.integral_congr (fun θ₂ _ => by rw [Real.cos_sq]; ring)]
+                rw [intervalIntegral.integral_add]
+                · rw [intervalIntegral.integral_const]; rw [intervalIntegral.integral_const_mul]; rw [integral_cos_four_half_period_zero]; ring
+                · exact (by continuity : Continuous (fun θ₂ : ℝ => (1 : ℝ) / 2)).intervalIntegrable 0 Real.pi
+                · exact (by continuity : Continuous (fun θ₂ : ℝ => Real.cos (4 * θ₂) / 2)).intervalIntegrable 0 Real.pi]
+              ring
+            · exact (by continuity : Continuous (fun θ₂ : ℝ => Real.cos (2 * θ₂))).intervalIntegrable 0 Real.pi
+            · exact (by continuity : Continuous (fun θ₂ : ℝ => (Real.cos (2 * θ₂))^2)).intervalIntegrable 0 Real.pi
+          · rw [show (fun θ₂ : ℝ => Real.cos (2 * (n + 1 : ℝ) * θ₂) * (Real.sin θ₂)^2) = fun θ₂ => Real.cos (2 * (n + 1 : ℝ) * θ₂) * (1 - Real.cos (2 * θ₂)) / 2 by
+              funext θ₂; rw [Real.sin_sq_eq_half_sub]; ring_nf]
+            rw [intervalIntegral.integral_congr (fun θ₂ _ => by rw [Real.sin_sq_eq_half_sub]; ring_nf)]
+            rw [intervalIntegral.integral_div, intervalIntegral.integral_sub]
+            · have hc : ∫ θ₂ in (0 : ℝ)..Real.pi, Real.cos (2 * (n + 1 : ℝ) * θ₂) = 0 := by
+                rw [intervalIntegral.integral_congr (fun θ₂ _ => by rw [show 2 * (n + 1 : ℝ) * θ₂ = ((2 * (n + 1) : ℕ) : ℝ) * θ₂ by norm_num [Nat.cast_mul, Nat.cast_add]; ring])]
+                exact integral_cos_of_ne_zero (k := 2 * (n + 1)) (by omega : 2 * (n + 1) ≠ 0)
+              have hcc : ∫ θ₂ in (0 : ℝ)..Real.pi, Real.cos (2 * (n + 1 : ℝ) * θ₂) * Real.cos (2 * θ₂) = 0 := by
+                rw [intervalIntegral.integral_congr (fun θ₂ _ => by rw [Real.cos_mul_cos_eq_half_add]; ring)]
+                rw [intervalIntegral.integral_congr (fun θ₂ _ => by rw [show 2 * (n + 1 : ℝ) * θ₂ + 2 * θ₂ = ((2 * (n + 1) + 2 : ℕ) : ℝ) * θ₂ by norm_num [Nat.cast_mul, Nat.cast_add]; ring]; rw [show 2 * (n + 1 : ℝ) * θ₂ - 2 * θ₂ = ((2 * (n + 1) - 2 : ℕ) : ℝ) * θ₂ by have hn' : (1 : ℕ) ≤ n := by omega; norm_num [Nat.cast_sub hn', Nat.cast_mul, Nat.cast_add]; ring])]
+                rw [intervalIntegral.integral_div, intervalIntegral.integral_add]
+                · rw [show ∫ θ₂ in (0 : ℝ)..Real.pi, Real.cos (((2 * (n + 1) + 2 : ℕ) : ℝ) * θ₂) = 0 by exact integral_cos_of_ne_zero (k := 2 * (n + 1) + 2) (by omega)]
+                  rw [show ∫ θ₂ in (0 : ℝ)..Real.pi, Real.cos (((2 * (n + 1) - 2 : ℕ) : ℝ) * θ₂) = 0 by exact integral_cos_of_ne_zero (k := 2 * (n + 1) - 2) (by omega : 2 * (n + 1) - 2 ≠ 0)]
+                  norm_num
+                · exact (by continuity : Continuous (fun θ₂ : ℝ => Real.cos (((2 * (n + 1) + 2 : ℕ) : ℝ) * θ₂))).intervalIntegrable 0 Real.pi
+                · exact (by continuity : Continuous (fun θ₂ : ℝ => Real.cos (((2 * (n + 1) - 2 : ℕ) : ℝ) * θ₂))).intervalIntegrable 0 Real.pi
+              rw [hc, hcc]
+              norm_num
+            · exact (by continuity : Continuous (fun θ₂ : ℝ => Real.cos (2 * (n + 1 : ℝ) * θ₂))).intervalIntegrable 0 Real.pi
+            · exact (by continuity : Continuous (fun θ₂ : ℝ => Real.cos (2 * (n + 1 : ℝ) * θ₂) * Real.cos (2 * θ₂))).intervalIntegrable 0 Real.pi
+        rw [hcos_mom]
+        have hsin2 : ∫ θ₂ in (0 : ℝ)..Real.pi, Real.sin (2 * (n + 1 : ℝ) * θ₂) * (Real.sin θ₂)^2 = 0 := by
+          by_cases hn : n = 0
+          · subst hn
+            norm_num
+            rw [show (fun θ₂ : ℝ => Real.sin (2 * θ₂) * (Real.sin θ₂)^2) = fun θ₂ => (Real.sin (2 * θ₂) - Real.sin (2 * θ₂) * Real.cos (2 * θ₂)) / 2 by
+              funext θ₂; rw [Real.sin_sq_eq_half_sub]; ring_nf]
+            rw [intervalIntegral.integral_div, intervalIntegral.integral_sub]
+            · rw [show ∫ θ₂ in (0 : ℝ)..Real.pi, Real.sin (2 * θ₂) = 0 by simpa using integral_sin_nat (n := 2) (by norm_num)]
+              rw [show ∫ θ₂ in (0 : ℝ)..Real.pi, Real.sin (2 * θ₂) * Real.cos (2 * θ₂) = 0 by
+                rw [intervalIntegral.integral_congr (fun θ₂ _ => by rw [Real.sin_mul_cos_eq_half_sin_two_mul])]
+                rw [intervalIntegral.integral_div]
+                rw [show ∫ θ₂ in (0 : ℝ)..Real.pi, Real.sin (4 * θ₂) = 0 by simpa using integral_sin_nat (n := 4) (by norm_num)]
+                norm_num]
+              norm_num
+            · exact (by continuity : Continuous (fun θ₂ : ℝ => Real.sin (2 * θ₂))).intervalIntegrable 0 Real.pi
+            · exact (by continuity : Continuous (fun θ₂ : ℝ => Real.sin (2 * θ₂) * Real.cos (2 * θ₂))).intervalIntegrable 0 Real.pi
+          · rw [show (fun θ₂ : ℝ => Real.sin (2 * (n + 1 : ℝ) * θ₂) * (Real.sin θ₂)^2) = fun θ₂ => (Real.sin (2 * (n + 1 : ℝ) * θ₂) - Real.sin (2 * (n + 1 : ℝ) * θ₂) * Real.cos (2 * θ₂)) / 2 by
+              funext θ₂; rw [Real.sin_sq_eq_half_sub]; ring_nf]
+            rw [intervalIntegral.integral_div, intervalIntegral.integral_sub]
+            · have hs : ∫ θ₂ in (0 : ℝ)..Real.pi, Real.sin (2 * (n + 1 : ℝ) * θ₂) = 0 := by
+                rw [intervalIntegral.integral_congr (fun θ₂ _ => by rw [show 2 * (n + 1 : ℝ) * θ₂ = ((2 * (n + 1) : ℕ) : ℝ) * θ₂ by norm_num [Nat.cast_mul, Nat.cast_add]; ring])]
+                simpa using integral_sin_nat (n := 2 * (n + 1)) (by omega : 2 * (n + 1) ≠ 0)
+              have hsc : ∫ θ₂ in (0 : ℝ)..Real.pi, Real.sin (2 * (n + 1 : ℝ) * θ₂) * Real.cos (2 * θ₂) = 0 := by
+                rw [intervalIntegral.integral_congr (fun θ₂ _ => by rw [Real.sin_mul_cos_eq_half_sin_two_mul]])]
+                rw [intervalIntegral.integral_div]
+                rw [show ∫ θ₂ in (0 : ℝ)..Real.pi, Real.sin (2 * (2 * (n + 1 : ℝ) * θ₂)) = 0 by
+                  rw [intervalIntegral.integral_congr (fun θ₂ _ => by rw [show 2 * (2 * (n + 1 : ℝ) * θ₂) = ((4 * (n + 1) : ℕ) : ℝ) * θ₂ by norm_num [Nat.cast_mul, Nat.cast_add]; ring])]
+                  simpa using integral_sin_nat (n := 4 * (n + 1)) (by omega : 4 * (n + 1) ≠ 0)]
+                norm_num
+              rw [hs, hsc]
+              norm_num
+            · exact (by continuity : Continuous (fun θ₂ : ℝ => Real.sin (2 * (n + 1 : ℝ) * θ₂))).intervalIntegrable 0 Real.pi
+            · exact (by continuity : Continuous (fun θ₂ : ℝ => Real.sin (2 * (n + 1 : ℝ) * θ₂) * Real.cos (2 * θ₂))).intervalIntegrable 0 Real.pi
+        rw [hsin2]
+        ring
+      · exact (by continuity : Continuous (fun θ₂ : ℝ => Real.cos ((n + 1 : ℝ) * (θ_A + θ_B)) * (Real.cos (2 * (n + 1 : ℝ) * θ₂) * (Real.sin θ₂)^2))).intervalIntegrable 0 Real.pi
+      · exact (by continuity : Continuous (fun θ₂ : ℝ => Real.sin ((n + 1 : ℝ) * (θ_A + θ_B)) * (Real.sin (2 * (n + 1 : ℝ) * θ₂) * (Real.sin θ₂)^2))).intervalIntegrable 0 Real.pi
+    rw [hconst, hcos2]
+    ring
+  · exact (by continuity : Continuous (fun θ₂ : ℝ => Real.cos ((n + 1 : ℝ) * (θ_A - θ_B)) * (Real.sin θ₂)^2)).intervalIntegrable 0 Real.pi
+  · exact (by continuity : Continuous (fun θ₂ : ℝ => Real.cos ((n + 1 : ℝ) * (θ_A + θ_B) + 2 * (n + 1 : ℝ) * θ₂) * (Real.sin θ₂)^2)).intervalIntegrable 0 Real.pi
+
 
