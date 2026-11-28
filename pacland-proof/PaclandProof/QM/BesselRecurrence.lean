@@ -2333,4 +2333,30 @@ theorem su2_direction_moment_x1_sq_x2_sq :
   rw [integral_sin_six, integral_cos_sq_full]
   ring
 
+/-- **The n=2 character mean**: `∫ χ₂(U₂) dU₂ = 0` (the adjoint character has zero Haar mean), via
+`χ₂ = Tr² − 1` and `∫Tr² = ∫1 = 1`. Generalizes `∫ χ₁ = 0`. -/
+theorem su2_char2_mean :
+    (1 / (2 * Real.pi ^ 2) : ℂ) • ∫ θ₁ in (0 : ℝ)..Real.pi, ∫ θ₂ in (0 : ℝ)..Real.pi, ∫ φ in (0 : ℝ)..(2 * Real.pi),
+        ((Matrix.trace (su2SphereQuaternion θ₁ θ₂ φ))^2 - 1) * (Real.sin θ₁)^2 * Real.sin θ₂ = 0 := by
+  rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => intervalIntegral.integral_congr (fun φ _ => by ring)))]
+  rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => intervalIntegral.integral_sub))]
+  · rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_sub)]
+    · rw [intervalIntegral.integral_sub]
+      · rw [su2_char_sq_moment]
+        rw [show (1 / (2 * Real.pi ^ 2) : ℂ) • ∫ θ₁ in (0 : ℝ)..Real.pi, ∫ θ₂ in (0 : ℝ)..Real.pi, ∫ φ in (0 : ℝ)..(2 * Real.pi), (1 : ℂ) * (Real.sin θ₁)^2 * Real.sin θ₂ = 1 by
+          rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => intervalIntegral.integral_congr (fun φ _ => by ring)))]
+          rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => intervalIntegral.integral_const_mul))]
+          rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_const_mul)]
+          rw [intervalIntegral.integral_const_mul]
+          rw [su2_volume_nested]
+          norm_num [Real.pi_ne_zero]
+          ring]
+        ring
+      · exact (by continuity : Continuous (fun θ₁ : ℝ => (Matrix.trace (su2SphereQuaternion θ₁ θ₂ φ))^2 * (Real.sin θ₁)^2)).intervalIntegrable 0 Real.pi
+      · exact (by continuity : Continuous (fun θ₁ : ℝ => (1 : ℂ) * (Real.sin θ₁)^2)).intervalIntegrable 0 Real.pi
+    · exact (by continuity : Continuous (fun θ₂ : ℝ => (Matrix.trace (su2SphereQuaternion θ₁ θ₂ φ))^2 * (Real.sin θ₁)^2 * Real.sin θ₂)).intervalIntegrable 0 Real.pi
+    · exact (by continuity : Continuous (fun θ₂ : ℝ => (1 : ℂ) * (Real.sin θ₁)^2 * Real.sin θ₂)).intervalIntegrable 0 Real.pi
+  · exact (by continuity : Continuous (fun θ₂ : ℝ => (Matrix.trace (su2SphereQuaternion θ₁ θ₂ φ))^2 * (Real.sin θ₁)^2 * Real.sin θ₂)).intervalIntegrable 0 Real.pi
+  · exact (by continuity : Continuous (fun θ₂ : ℝ => (1 : ℂ) * (Real.sin θ₁)^2 * Real.sin θ₂)).intervalIntegrable 0 Real.pi
+
 
