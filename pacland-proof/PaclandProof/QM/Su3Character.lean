@@ -89,6 +89,42 @@ lemma exp_mul_I_sub_exp_neg_mul_I (b : ℝ) :
   simp
   ring
 
+/-- **`|e^{iθ} − e^{iφ}| = 2·|sin((θ−φ)/2)|`** — the Weyl denominator's building block, the SU(3) analog
+of the SU(2) `|e^{iθ}−1| = 2|sin(θ/2)|`. -/
+lemma abs_exp_sub_exp (θ φ : ℝ) :
+    ‖Complex.exp (Complex.I * θ) - Complex.exp (Complex.I * φ)‖ = 2 * |Real.sin ((θ - φ) / 2)| := by
+  let a : ℝ := (θ + φ) / 2
+  let b : ℝ := (θ - φ) / 2
+  have hθ : θ = a + b := by dsimp [a, b]; ring
+  have hφ : φ = a - b := by dsimp [a, b]; ring
+  have hfac : Complex.exp (Complex.I * θ) - Complex.exp (Complex.I * φ)
+      = Complex.exp (Complex.I * a) * (Complex.exp (Complex.I * b) - Complex.exp (-(Complex.I * b))) := by
+    rw [hθ, hφ]
+    push_cast
+    rw [mul_add, mul_sub]
+    rw [Complex.exp_add]
+    rw [Complex.exp_sub, Complex.exp_neg]
+    ring
+  rw [hfac]
+  rw [norm_mul]
+  rw [su3_exp_unit_norm a, one_mul]
+  rw [show Complex.exp (Complex.I * b) - Complex.exp (-(Complex.I * b)) = Complex.exp ((b : ℂ) * Complex.I) - Complex.exp (-((b : ℂ) * Complex.I)) by ring]
+  rw [exp_mul_I_sub_exp_neg_mul_I b]
+  rw [norm_mul]
+  rw [show ‖(2 : ℂ) * Complex.I‖ = 2 by norm_num [Complex.norm_I]]
+  have hnorm : ‖(Real.sin b : ℂ)‖ = |Real.sin b| := by
+    have hsq : ‖(Real.sin b : ℂ)‖ ^ 2 = (Real.sin b) ^ 2 := by
+      rw [← Complex.normSq_eq_norm_sq, Complex.normSq_ofReal]
+      simp [pow_two]
+    have hsq2 : ‖(Real.sin b : ℂ)‖ ^ 2 = |Real.sin b| ^ 2 := by
+      rw [hsq, sq_abs (Real.sin b)]
+    rcases sq_eq_sq_iff_eq_or_eq_neg.mp hsq2 with h | h
+    · exact h
+    · have hz : 0 ≤ ‖(Real.sin b : ℂ)‖ := norm_nonneg _
+      have hx : 0 ≤ |Real.sin b| := abs_nonneg _
+      nlinarith
+  rw [hnorm]
+
 end QM
 
 end
