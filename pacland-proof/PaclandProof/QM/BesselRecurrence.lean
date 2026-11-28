@@ -2746,4 +2746,131 @@ theorem su2_4link_matrix5 (A B C : Matrix (Fin 2) (Fin 2) ℂ) :
   · exact (by continuity : Continuous (fun θ₂ : ℝ => (Real.sin θ₁)^6 * (Real.cos θ₂)^4 * Real.sin θ₂)).intervalIntegrable 0 Real.pi
   · exact (by continuity : Continuous (fun θ₂ : ℝ => (Real.sin θ₁)^6 * (Real.cos θ₂)^4 * Real.sin θ₂)).intervalIntegrable 0 Real.pi
 
+/-- **The 4-matrix 4-link trace integral** `∫∫∫ Tr(U₂AU₂BU₂CU₂D)·sin²θ₁·sin θ₂` — the 4-matrix generalization. -/
+theorem su2_4link4_trace_integral (A B C D : Matrix (Fin 2) (Fin 2) ℂ) :
+    ∫ θ₁ in (0 : ℝ)..Real.pi, ∫ θ₂ in (0 : ℝ)..Real.pi, ∫ φ in (0 : ℝ)..(2 * Real.pi),
+        Matrix.trace (su2SphereQuaternion θ₁ θ₂ φ * A * su2SphereQuaternion θ₁ θ₂ φ * B * su2SphereQuaternion θ₁ θ₂ φ * C * su2SphereQuaternion θ₁ θ₂ φ * D) * (Real.sin θ₁)^2 * Real.sin θ₂
+      = (Real.pi ^ 2 / 4) • Matrix.trace (A * B * C * D)
+        - (Real.pi ^ 2 / 12) • (Matrix.trace ((D * A * B) * (2 • Matrix.trace C • 1 - C)) + Matrix.trace ((A * B) * (2 • Matrix.trace (C * D) • 1 - C * D)) + Matrix.trace ((A * B * C) * (2 • Matrix.trace D • 1 - D)) + Matrix.trace (B * (2 • Matrix.trace (C * D * A) • 1 - C * D * A)) + Matrix.trace ((B * C) * (2 • Matrix.trace (D * A) • 1 - D * A)) + Matrix.trace (A * (2 • Matrix.trace (B * C * D) • 1 - B * C * D)))
+        + (Real.pi ^ 2 / 12) • Matrix.trace (((2 • Matrix.trace A • 1 - A) * B * (2 • Matrix.trace C • 1 - C) + su2_pauli_conj_sum_four A B C + su2_pauli_conj_sum_four_cross A B C) * D) := by
+  unfold su2SphereQuaternion
+  calc
+    ∫ θ₁ in (0 : ℝ)..Real.pi, ∫ θ₂ in (0 : ℝ)..Real.pi, ∫ φ in (0 : ℝ)..(2 * Real.pi),
+        Matrix.trace (su2Quaternion (Real.cos θ₁) ![Real.sin θ₁ * Real.cos θ₂, Real.sin θ₁ * Real.sin θ₂ * Real.cos φ, Real.sin θ₁ * Real.sin θ₂ * Real.sin φ] * A * su2Quaternion (Real.cos θ₁) ![Real.sin θ₁ * Real.cos θ₂, Real.sin θ₁ * Real.sin θ₂ * Real.cos φ, Real.sin θ₁ * Real.sin θ₂ * Real.sin φ] * B * su2Quaternion (Real.cos θ₁) ![Real.sin θ₁ * Real.cos θ₂, Real.sin θ₁ * Real.sin θ₂ * Real.cos φ, Real.sin θ₁ * Real.sin θ₂ * Real.sin φ] * C * su2Quaternion (Real.cos θ₁) ![Real.sin θ₁ * Real.cos θ₂, Real.sin θ₁ * Real.sin θ₂ * Real.cos φ, Real.sin θ₁ * Real.sin θ₂ * Real.sin φ] * D) * (Real.sin θ₁)^2 * Real.sin θ₂
+      = ∫ θ₁ in (0 : ℝ)..Real.pi, ∫ θ₂ in (0 : ℝ)..Real.pi, ∫ φ in (0 : ℝ)..(2 * Real.pi),
+        Matrix.trace ((su2Quaternion (Real.cos θ₁) ![Real.sin θ₁ * Real.cos θ₂, Real.sin θ₁ * Real.sin θ₂ * Real.cos φ, Real.sin θ₁ * Real.sin θ₂ * Real.sin φ] * A * su2Quaternion (Real.cos θ₁) ![Real.sin θ₁ * Real.cos θ₂, Real.sin θ₁ * Real.sin θ₂ * Real.cos φ, Real.sin θ₁ * Real.sin θ₂ * Real.sin φ]) * B * (su2Quaternion (Real.cos θ₁) ![Real.sin θ₁ * Real.cos θ₂, Real.sin θ₁ * Real.sin θ₂ * Real.cos φ, Real.sin θ₁ * Real.sin θ₂ * Real.sin φ] * C * su2Quaternion (Real.cos θ₁) ![Real.sin θ₁ * Real.cos θ₂, Real.sin θ₁ * Real.sin θ₂ * Real.cos φ, Real.sin θ₁ * Real.sin θ₂ * Real.sin φ]) * D) * (Real.sin θ₁)^2 * Real.sin θ₂ := by
+        rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => intervalIntegral.integral_congr (fun φ _ => by
+          rw [Matrix.trace_mul_comm]
+          ring)))]
+    _ = (Real.pi ^ 2 / 4) • Matrix.trace (A * B * C * D) - (Real.pi ^ 2 / 12) • (Matrix.trace ((D * A * B) * (2 • Matrix.trace C • 1 - C)) + Matrix.trace ((A * B) * (2 • Matrix.trace (C * D) • 1 - C * D)) + Matrix.trace ((A * B * C) * (2 • Matrix.trace D • 1 - D)) + Matrix.trace (B * (2 • Matrix.trace (C * D * A) • 1 - C * D * A)) + Matrix.trace ((B * C) * (2 • Matrix.trace (D * A) • 1 - D * A)) + Matrix.trace (A * (2 • Matrix.trace (B * C * D) • 1 - B * C * D))) + (Real.pi ^ 2 / 12) • Matrix.trace (((2 • Matrix.trace A • 1 - A) * B * (2 • Matrix.trace C • 1 - C) + su2_pauli_conj_sum_four A B C + su2_pauli_conj_sum_four_cross A B C) * D) := by
+        rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => intervalIntegral.integral_congr (fun φ _ => by
+          have hA := su2_quaternion_conj (Real.cos θ₁) ![Real.sin θ₁ * Real.cos θ₂, Real.sin θ₁ * Real.sin θ₂ * Real.cos φ, Real.sin θ₁ * Real.sin θ₂ * Real.sin φ] A
+          have hC := su2_quaternion_conj (Real.cos θ₁) ![Real.sin θ₁ * Real.cos θ₂, Real.sin θ₁ * Real.sin θ₂ * Real.cos φ, Real.sin θ₁ * Real.sin θ₂ * Real.sin φ] C
+          rw [hA, hC]
+          rw [Matrix.trace_add, Matrix.trace_add, Matrix.trace_sub, Matrix.trace_sub]
+          rw [Matrix.trace_smul, Matrix.trace_smul, Matrix.trace_smul, Matrix.trace_smul]
+          simp [smul_eq_mul, Matrix.mul_add, Matrix.add_mul, Matrix.mul_sub, Matrix.sub_mul, Matrix.mul_smul, Matrix.smul_mul]
+          ring)))]
+        rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => intervalIntegral.integral_add))]
+        · rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => intervalIntegral.integral_add))]
+          · rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => intervalIntegral.integral_add))]
+            · rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => intervalIntegral.integral_add))]
+              · rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => intervalIntegral.integral_add))]
+                · rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => intervalIntegral.integral_add))]
+                  · rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_add)]
+                    · rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_add)]
+                      · rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_add)]
+                        · rw [intervalIntegral.integral_add]
+                          · rw [intervalIntegral.integral_add]
+                            · rw [intervalIntegral.integral_add]
+                              · rw [intervalIntegral.integral_add]
+                                · -- term1 + the x₀² terms + the 4th-order
+                                  rw [su2_4link_term1 A B (C * D)]
+                                  rw [show ∫ θ₁, ∫ θ₂, ∫ φ, -(Real.cos θ₁)^2 * Matrix.trace ((su2PauliVec ![..] * A + A * su2PauliVec ![..]) * B * (su2PauliVec ![..] * C + C * su2PauliVec ![..]) * D) * (sin θ₁)^2 * sin θ₂ = -(π²/12) * (Tr((A*B)*(2Tr(C*D)I−C*D)) + Tr((A*B*C)*(2Tr(D)I−D)) + Tr(B*(2Tr(C*D*A)I−C*D*A)) + Tr((B*C)*(2Tr(D*A)I−D*A))) by
+                                    rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => intervalIntegral.integral_congr (fun φ _ => by
+                                      rw [Matrix.add_mul, Matrix.mul_add]
+                                      ring)))]
+                                    rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => intervalIntegral.integral_add))]
+                                    · rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => intervalIntegral.integral_add))]
+                                      · rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => intervalIntegral.integral_add))]
+                                        · rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_add)]
+                                          · rw [intervalIntegral.integral_add]
+                                            · rw [intervalIntegral.integral_add]
+                                              · rw [intervalIntegral.integral_add]
+                                                · rw [intervalIntegral.integral_neg]
+                                                  · rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => intervalIntegral.integral_congr (fun φ _ => by rw [Matrix.mul_assoc]; ring)))]
+                                                  · rw [su2_x0_sq_conj (A * B) (C * D)]
+                                                  · rw [intervalIntegral.integral_neg]
+                                                    · rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => intervalIntegral.integral_congr (fun φ _ => by rw [Matrix.mul_assoc]; ring)))]
+                                                    · rw [su2_x0_sq_conj (A * B * C) D]
+                                                    · rw [intervalIntegral.integral_neg]
+                                                      · rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => intervalIntegral.integral_congr (fun φ _ => by rw [Matrix.mul_assoc]; ring)))]
+                                                      · rw [su2_x0_sq_conj B (C * D * A)]
+                                                      · rw [intervalIntegral.integral_neg]
+                                                        · rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => intervalIntegral.integral_congr (fun φ _ => by rw [Matrix.mul_assoc]; ring)))]
+                                                        · rw [su2_x0_sq_conj (B * C) (D * A)]
+                                                        · ring
+                                                  · exact (by continuity : Continuous (fun θ₁ : ℝ => (Real.cos θ₁)^2 * (Real.sin θ₁)^4 * Real.sin θ₂)).intervalIntegrable 0 Real.pi
+                                                  · exact (by continuity : Continuous (fun θ₁ : ℝ => (Real.cos θ₁)^2 * (Real.sin θ₁)^4 * Real.sin θ₂)).intervalIntegrable 0 Real.pi
+                                                · exact (by continuity : Continuous (fun θ₂ : ℝ => (Real.cos θ₁)^2 * (Real.sin θ₁)^4 * Real.sin θ₂)).intervalIntegrable 0 Real.pi
+                                                · exact (by continuity : Continuous (fun θ₂ : ℝ => (Real.cos θ₁)^2 * (Real.sin θ₁)^4 * Real.sin θ₂)).intervalIntegrable 0 Real.pi
+                                              · exact (by continuity : Continuous (fun θ₂ : ℝ => (Real.cos θ₁)^2 * (Real.sin θ₁)^4 * Real.sin θ₂)).intervalIntegrable 0 Real.pi
+                                              · exact (by continuity : Continuous (fun θ₂ : ℝ => (Real.cos θ₁)^2 * (Real.sin θ₁)^4 * Real.sin θ₂)).intervalIntegrable 0 Real.pi
+                                            · exact (by continuity : Continuous (fun θ₂ : ℝ => (Real.cos θ₁)^2 * (Real.sin θ₁)^4 * Real.sin θ₂)).intervalIntegrable 0 Real.pi
+                                            · exact (by continuity : Continuous (fun θ₂ : ℝ => (Real.cos θ₁)^2 * (Real.sin θ₁)^4 * Real.sin θ₂)).intervalIntegrable 0 Real.pi
+                                          · exact (by continuity : Continuous (fun θ₂ : ℝ => (Real.cos θ₁)^2 * (Real.sin θ₁)^4 * Real.sin θ₂)).intervalIntegrable 0 Real.pi
+                                          · exact (by continuity : Continuous (fun θ₂ : ℝ => (Real.cos θ₁)^2 * (Real.sin θ₁)^4 * Real.sin θ₂)).intervalIntegrable 0 Real.pi
+                                        · exact (by continuity : Continuous (fun θ₂ : ℝ => (Real.cos θ₁)^2 * (Real.sin θ₁)^4 * Real.sin θ₂)).intervalIntegrable 0 Real.pi
+                                        · exact (by continuity : Continuous (fun θ₂ : ℝ => (Real.cos θ₁)^2 * (Real.sin θ₁)^4 * Real.sin θ₂)).intervalIntegrable 0 Real.pi
+                                      · exact (by continuity : Continuous (fun θ₂ : ℝ => (Real.cos θ₁)^2 * (Real.sin θ₁)^4 * Real.sin θ₂)).intervalIntegrable 0 Real.pi
+                                      · exact (by continuity : Continuous (fun θ₂ : ℝ => (Real.cos θ₁)^2 * (Real.sin θ₁)^4 * Real.sin θ₂)).intervalIntegrable 0 Real.pi
+                                    · exact (by continuity : Continuous (fun θ₂ : ℝ => (Real.cos θ₁)^2 * (Real.sin θ₁)^4 * Real.sin θ₂)).intervalIntegrable 0 Real.pi
+                                    · exact (by continuity : Continuous (fun θ₂ : ℝ => (Real.cos θ₁)^2 * (Real.sin θ₁)^4 * Real.sin θ₂)).intervalIntegrable 0 Real.pi
+                                  rw [show ∫ θ₁, ∫ θ₂, ∫ φ, -(Real.cos θ₁)^2 * Matrix.trace (su2PauliVec ![..] * A * su2PauliVec ![..] * B * C * D) * (sin θ₁)^2 * sin θ₂ = -(π²/12) * Tr((D*A*B)*(2Tr(C)I−C)) by
+                                    rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => intervalIntegral.integral_congr (fun φ _ => by rw [Matrix.mul_assoc]; ring)))]
+                                    rw [intervalIntegral.integral_neg]
+                                    rw [su2_x0_sq_conj (D * A * B) C]
+                                    ring]
+                                  rw [show ∫ θ₁, ∫ θ₂, ∫ φ, -(Real.cos θ₁)^2 * Matrix.trace (A * B * su2PauliVec ![..] * C * su2PauliVec ![..] * D) * (sin θ₁)^2 * sin θ₂ = -(π²/12) * Tr(A*(2Tr(B*C*D)I−B*C*D)) by
+                                    rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => intervalIntegral.integral_congr (fun φ _ => by rw [Matrix.mul_assoc]; ring)))]
+                                    rw [intervalIntegral.integral_neg]
+                                    rw [su2_x0_sq_conj A (B * C * D)]
+                                    ring]
+                                  rw [show ∫ θ₁, ∫ θ₂, ∫ φ, Matrix.trace (su2PauliVec ![..] * A * su2PauliVec ![..] * B * su2PauliVec ![..] * C * su2PauliVec ![..] * D) * (sin θ₁)^2 * sin θ₂ = (π²/12) * Tr(((2Tr(A)I−A)*B*(2Tr(C)I−C) + su2_pauli_conj_sum_four A B C + su2_pauli_conj_sum_four_cross A B C) * D) by
+                                    rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => intervalIntegral.integral_congr (fun φ _ => by rw [Matrix.mul_assoc]; ring)))]
+                                    rw [su2_4link_matrix5 A B C]
+                                    simp [Matrix.mul_add, Matrix.add_mul, Matrix.mul_smul, Matrix.smul_mul]
+                                    ring]
+                                  ring
+                                · exact (by continuity : Continuous (fun θ₁ : ℝ => (Real.cos θ₁)^4 * Matrix.trace (A * B * C * D) * (Real.sin θ₁)^2)).intervalIntegrable 0 Real.pi
+                                · exact (by continuity : Continuous (fun θ₁ : ℝ => (Real.cos θ₁)^2 * Matrix.trace (A * B * su2PauliVec ![..] * C * su2PauliVec ![..] * D) * (Real.sin θ₁)^2)).intervalIntegrable 0 Real.pi
+                              · exact (by continuity : Continuous (fun θ₂ : ℝ => (Real.cos θ₁)^4 * Matrix.trace (A * B * C * D) * (Real.sin θ₁)^2 * Real.sin θ₂)).intervalIntegrable 0 Real.pi
+                              · exact (by continuity : Continuous (fun θ₂ : ℝ => (Real.cos θ₁)^2 * Matrix.trace (A * B * su2PauliVec ![..] * C * su2PauliVec ![..] * D) * (Real.sin θ₁)^2 * Real.sin θ₂)).intervalIntegrable 0 Real.pi
+                            · exact (by continuity : Continuous (fun θ₂ : ℝ => (Real.cos θ₁)^4 * Matrix.trace (A * B * C * D) * (Real.sin θ₁)^2 * Real.sin θ₂)).intervalIntegrable 0 Real.pi
+                            · exact (by continuity : Continuous (fun θ₂ : ℝ => (Real.cos θ₁)^2 * Matrix.trace ((su2PauliVec ![..] * A + A * su2PauliVec ![..]) * B * (su2PauliVec ![..] * C + C * su2PauliVec ![..]) * D) * (Real.sin θ₁)^2 * Real.sin θ₂)).intervalIntegrable 0 Real.pi
+                          · exact (by continuity : Continuous (fun θ₂ : ℝ => (Real.cos θ₁)^4 * Matrix.trace (A * B * C * D) * (Real.sin θ₁)^2 * Real.sin θ₂)).intervalIntegrable 0 Real.pi
+                          · exact (by continuity : Continuous (fun θ₂ : ℝ => (Real.cos θ₁)^2 * Matrix.trace (su2PauliVec ![..] * A * su2PauliVec ![..] * B * C * D) * (Real.sin θ₁)^2 * Real.sin θ₂)).intervalIntegrable 0 Real.pi
+                        · exact (by continuity : Continuous (fun θ₂ : ℝ => (Real.cos θ₁)^4 * Matrix.trace (A * B * C * D) * (Real.sin θ₁)^2 * Real.sin θ₂)).intervalIntegrable 0 Real.pi
+                        · exact (by continuity : Continuous (fun θ₂ : ℝ => Matrix.trace (su2PauliVec ![..] * A * su2PauliVec ![..] * B * su2PauliVec ![..] * C * su2PauliVec ![..] * D) * (Real.sin θ₁)^2 * Real.sin θ₂)).intervalIntegrable 0 Real.pi
+                      · exact (by continuity : Continuous (fun θ₂ : ℝ => (Real.cos θ₁)^4 * Matrix.trace (A * B * C * D) * (Real.sin θ₁)^2 * Real.sin θ₂)).intervalIntegrable 0 Real.pi
+                      · exact (by continuity : Continuous (fun θ₂ : ℝ => (Real.cos θ₁)^2 * Matrix.trace (A * B * su2PauliVec ![..] * C * su2PauliVec ![..] * D) * (Real.sin θ₁)^2 * Real.sin θ₂)).intervalIntegrable 0 Real.pi
+                    · exact (by continuity : Continuous (fun θ₂ : ℝ => (Real.cos θ₁)^4 * Matrix.trace (A * B * C * D) * (Real.sin θ₁)^2 * Real.sin θ₂)).intervalIntegrable 0 Real.pi
+                    · exact (by continuity : Continuous (fun θ₂ : ℝ => (Real.cos θ₁)^2 * Matrix.trace ((su2PauliVec ![..] * A + A * su2PauliVec ![..]) * B * (su2PauliVec ![..] * C + C * su2PauliVec ![..]) * D) * (Real.sin θ₁)^2 * Real.sin θ₂)).intervalIntegrable 0 Real.pi
+                  · exact (by continuity : Continuous (fun θ₂ : ℝ => (Real.cos θ₁)^4 * Matrix.trace (A * B * C * D) * (Real.sin θ₁)^2 * Real.sin θ₂)).intervalIntegrable 0 Real.pi
+                  · exact (by continuity : Continuous (fun θ₂ : ℝ => (Real.cos θ₁)^2 * Matrix.trace (su2PauliVec ![..] * A * su2PauliVec ![..] * B * C * D) * (Real.sin θ₁)^2 * Real.sin θ₂)).intervalIntegrable 0 Real.pi
+                · exact (by continuity : Continuous (fun θ₂ : ℝ => (Real.cos θ₁)^4 * Matrix.trace (A * B * C * D) * (Real.sin θ₁)^2 * Real.sin θ₂)).intervalIntegrable 0 Real.pi
+                · exact (by continuity : Continuous (fun θ₂ : ℝ => Matrix.trace (su2PauliVec ![..] * A * su2PauliVec ![..] * B * su2PauliVec ![..] * C * su2PauliVec ![..] * D) * (Real.sin θ₁)^2 * Real.sin θ₂)).intervalIntegrable 0 Real.pi
+              · exact (by continuity : Continuous (fun θ₂ : ℝ => (Real.cos θ₁)^4 * Matrix.trace (A * B * C * D) * (Real.sin θ₁)^2 * Real.sin θ₂)).intervalIntegrable 0 Real.pi
+              · exact (by continuity : Continuous (fun θ₂ : ℝ => (Real.cos θ₁)^2 * Matrix.trace (A * B * su2PauliVec ![..] * C * su2PauliVec ![..] * D) * (Real.sin θ₁)^2 * Real.sin θ₂)).intervalIntegrable 0 Real.pi
+            · exact (by continuity : Continuous (fun θ₂ : ℝ => (Real.cos θ₁)^4 * Matrix.trace (A * B * C * D) * (Real.sin θ₁)^2 * Real.sin θ₂)).intervalIntegrable 0 Real.pi
+            · exact (by continuity : Continuous (fun θ₂ : ℝ => (Real.cos θ₁)^2 * Matrix.trace ((su2PauliVec ![..] * A + A * su2PauliVec ![..]) * B * (su2PauliVec ![..] * C + C * su2PauliVec ![..]) * D) * (Real.sin θ₁)^2 * Real.sin θ₂)).intervalIntegrable 0 Real.pi
+          · exact (by continuity : Continuous (fun θ₂ : ℝ => (Real.cos θ₁)^4 * Matrix.trace (A * B * C * D) * (Real.sin θ₁)^2 * Real.sin θ₂)).intervalIntegrable 0 Real.pi
+          · exact (by continuity : Continuous (fun θ₂ : ℝ => (Real.cos θ₁)^2 * Matrix.trace (su2PauliVec ![..] * A * su2PauliVec ![..] * B * C * D) * (Real.sin θ₁)^2 * Real.sin θ₂)).intervalIntegrable 0 Real.pi
+        · exact (by continuity : Continuous (fun θ₂ : ℝ => (Real.cos θ₁)^4 * Matrix.trace (A * B * C * D) * (Real.sin θ₁)^2 * Real.sin θ₂)).intervalIntegrable 0 Real.pi
+        · exact (by continuity : Continuous (fun θ₂ : ℝ => Matrix.trace (su2PauliVec ![..] * A * su2PauliVec ![..] * B * su2PauliVec ![..] * C * su2PauliVec ![..] * D) * (Real.sin θ₁)^2 * Real.sin θ₂)).intervalIntegrable 0 Real.pi
+      · exact (by continuity : Continuous (fun θ₂ : ℝ => (Real.cos θ₁)^4 * Matrix.trace (A * B * C * D) * (Real.sin θ₁)^2 * Real.sin θ₂)).intervalIntegrable 0 Real.pi
+      · exact (by continuity : Continuous (fun θ₂ : ℝ => (Real.cos θ₁)^2 * Matrix.trace (A * B * su2PauliVec ![..] * C * su2PauliVec ![..] * D) * (Real.sin θ₁)^2 * Real.sin θ₂)).intervalIntegrable 0 Real.pi
+    · exact (by continuity : Continuous (fun θ₂ : ℝ => (Real.cos θ₁)^4 * Matrix.trace (A * B * C * D) * (Real.sin θ₁)^2 * Real.sin θ₂)).intervalIntegrable 0 Real.pi
+    · exact (by continuity : Continuous (fun θ₂ : ℝ => (Real.cos θ₁)^2 * Matrix.trace ((su2PauliVec ![..] * A + A * su2PauliVec ![..]) * B * (su2PauliVec ![..] * C + C * su2PauliVec ![..]) * D) * (Real.sin θ₁)^2 * Real.sin θ₂)).intervalIntegrable 0 Real.pi
+
 
