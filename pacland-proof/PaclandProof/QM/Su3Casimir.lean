@@ -1214,3 +1214,72 @@ theorem su3_spectral_gap_nonneg (β : ℝ) (hβ : 0 ≤ β) :
     · exact (by continuity)
   · exact (by continuity)
   · exact (by continuity)
+
+/-- At `(θ₁,θ₂) = (π, π/3)`: `Re χ_fund = −1`, so `3 − Re χ_fund = 4`, and `|Δ|² = 3`. -/
+lemma su3_gap_at_pi_pi_over_three :
+    su3WilsonAction Real.pi (Real.pi / 3) = -1 ∧ ‖su3WeylDenominator Real.pi (Real.pi / 3) (-(Real.pi + Real.pi / 3))‖ ^ 2 = 3 := by
+  constructor
+  · dsimp [su3WilsonAction]
+    norm_num [Real.cos_pi, Real.cos_pi_div_three, Real.cos_neg, Real.cos_sub, Real.sin_pi, Real.sin_pi_div_three]
+    ring
+  · dsimp [su3WeylDenominator]
+    norm_num [Real.cos_pi, Real.cos_pi_div_three, Real.cos_neg, Real.cos_sub, Real.cos_add,
+      Real.sin_pi, Real.sin_pi_div_three, Real.sin_neg, Real.sin_sub, Real.sin_add, complex_I_sq,
+      Complex.normSq_apply, Complex.normSq_ofReal]
+    ring_nf
+
+/-- The gap integrand is strictly positive at `(π, π/3)`: `f = 4·e^{−β}·3 = 12·e^{−β} > 0`. -/
+lemma su3_gap_integrand_pos_at (β : ℝ) :
+    0 < (3 - su3WilsonAction Real.pi (Real.pi / 3)) * Real.exp (β * su3WilsonAction Real.pi (Real.pi / 3)) * ‖su3WeylDenominator Real.pi (Real.pi / 3) (-(Real.pi + Real.pi / 3))‖ ^ 2 := by
+  rcases su3_gap_at_pi_pi_over_three with ⟨hwa, hweyl⟩
+  rw [hwa, hweyl]
+  have hpos : 0 < Real.exp (-β) := Real.exp_pos _
+  norm_num
+  positivity
+
+/-- **The SU(3) spectral gap is strict**: `0 < 3·c₀ − c_fund = ∫∫ (3 − Re χ_fund)·e^{β·Re χ_fund}·|Δ|²`
+for `β ≥ 0` — the transfer-matrix top eigenvalue is strictly below the trivial (the SU(3) mass gap). -/
+theorem su3_spectral_gap (β : ℝ) (hβ : 0 ≤ β) :
+    0 < 3 * (∫ θ₁ in (0 : ℝ)..(2 * Real.pi), ∫ θ₂ in (0 : ℝ)..(2 * Real.pi),
+          Real.exp (β * su3WilsonAction θ₁ θ₂) * ‖su3WeylDenominator θ₁ θ₂ (-(θ₁ + θ₂))‖ ^ 2)
+        - ∫ θ₁ in (0 : ℝ)..(2 * Real.pi), ∫ θ₂ in (0 : ℝ)..(2 * Real.pi),
+          su3WilsonAction θ₁ θ₂ * Real.exp (β * su3WilsonAction θ₁ θ₂) * ‖su3WeylDenominator θ₁ θ₂ (-(θ₁ + θ₂))‖ ^ 2 := by
+  rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => by ring))]
+  rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_sub)]
+  · rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_const_mul)]
+    rw [intervalIntegral.integral_const_mul]
+    rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => by ring))]
+    rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => by ring))]
+    rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_sub)]
+    · rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => by ring))]
+      -- now ∫∫ (3 − Re χ_fund)·e^{β·Re χ_fund}·|Δ|² > 0 via the nested integral_pos
+      rw [show (0 : ℝ) < ∫ θ₁ in (0 : ℝ)..(2 * Real.pi), ∫ θ₂ in (0 : ℝ)..(2 * Real.pi),
+          (3 - su3WilsonAction θ₁ θ₂) * Real.exp (β * su3WilsonAction θ₁ θ₂) * ‖su3WeylDenominator θ₁ θ₂ (-(θ₁ + θ₂))‖ ^ 2 by
+        apply intervalIntegral.integral_pos (by norm_num [Real.pi_pos] : (0 : ℝ) < 2 * Real.pi)
+        · -- ContinuousOn of the inner integral
+          exact by
+            intro θ₁ hθ₁
+            apply intervalIntegral.integral_pos (by norm_num [Real.pi_pos] : (0 : ℝ) < 2 * Real.pi)
+            · exact (by fun_prop : ContinuousOn (fun θ₂ : ℝ => (3 - su3WilsonAction θ₁ θ₂) * Real.exp (β * su3WilsonAction θ₁ θ₂) * ‖su3WeylDenominator θ₁ θ₂ (-(θ₁ + θ₂))‖ ^ 2) (Set.Icc 0 (2 * Real.pi)))
+            · intro θ₂ hθ₂
+              exact su3_gap_integrand_nonneg β θ₁ θ₂ hβ
+            · refine ⟨Real.pi / 3, ?_, ?_⟩
+              · exact ⟨by norm_num [Real.pi_pos], by norm_num [Real.pi_pos]⟩
+              · simpa [sub_eq_add_neg, add_assoc] using su3_gap_integrand_pos_at β
+        · intro θ₁ hθ₁
+          apply intervalIntegral.integral_nonneg
+          intro θ₂ hθ₂
+          exact su3_gap_integrand_nonneg β θ₁ θ₂ hβ
+        · refine ⟨Real.pi, ?_, ?_⟩
+          · exact ⟨by norm_num [Real.pi_pos], by norm_num [Real.pi_pos]⟩
+          · apply intervalIntegral.integral_pos (by norm_num [Real.pi_pos] : (0 : ℝ) < 2 * Real.pi)
+            · exact (by fun_prop : ContinuousOn (fun θ₂ : ℝ => (3 - su3WilsonAction Real.pi θ₂) * Real.exp (β * su3WilsonAction Real.pi θ₂) * ‖su3WeylDenominator Real.pi θ₂ (-(Real.pi + θ₂))‖ ^ 2) (Set.Icc 0 (2 * Real.pi)))
+            · intro θ₂ hθ₂
+              exact su3_gap_integrand_nonneg β Real.pi θ₂ hβ
+            · refine ⟨Real.pi / 3, ?_, ?_⟩
+              · exact ⟨by norm_num [Real.pi_pos], by norm_num [Real.pi_pos]⟩
+              · simpa using su3_gap_integrand_pos_at β]
+    · exact (by continuity)
+    · exact (by continuity)
+  · exact (by continuity)
+  · exact (by continuity)
