@@ -77,3 +77,40 @@ theorem su3_adjoint_casimir_action (M : Matrix (Fin 3) (Fin 3) ℂ) (hM : Matrix
             rw [hM]
             simp [Matrix.sub_smul, Matrix.smul_smul]
             ring
+
+/-- **The SU(3) fundamental character's squared norm**: `|χ_fund|² = 3 + 2·(cos(θ₁−θ₂) + cos(θ₁+2θ₂) +
+cos(2θ₁+θ₂))` (the 3 diagonal + 6 cross terms of `(e^{iθ₁}+e^{iθ₂}+e^{−i(θ₁+θ₂)})`). The SU(3) analog of
+the SU(2) `|χ₁|² = 2 + 2cos(2θ)`. -/
+theorem su3_fundamental_char_norm (θ₁ θ₂ : ℝ) :
+    su3FundamentalCharacter θ₁ θ₂ * star (su3FundamentalCharacter θ₁ θ₂)
+      = 3 + 2 * (Real.cos (θ₁ - θ₂) + Real.cos (θ₁ + 2 * θ₂) + Real.cos (2 * θ₁ + θ₂)) := by
+  rw [su3FundamentalCharacter]
+  rw [star_add, star_add]
+  rw [Complex.star_exp, Complex.star_exp, Complex.star_exp]
+  rw [mul_add, add_mul, mul_add, add_mul, mul_add, add_mul]
+  rw [← Complex.exp_add, ← Complex.exp_add, ← Complex.exp_add, ← Complex.exp_add, ← Complex.exp_add,
+    ← Complex.exp_add, ← Complex.exp_add, ← Complex.exp_add, ← Complex.exp_add]
+  rw [← Complex.exp_add, ← Complex.exp_add, ← Complex.exp_add, ← Complex.exp_add, ← Complex.exp_add,
+    ← Complex.exp_add, ← Complex.exp_add, ← Complex.exp_add, ← Complex.exp_add]
+  -- now the 9 terms are e^{i·a}; the diagonal are e^{0}=1, the cross pair up to e^{ia}+e^{-ia}=2cos a
+  simp [Complex.exp_zero]
+  rw [show (Complex.exp (Complex.I * θ₁ - Complex.I * θ₁) + Complex.exp (Complex.I * θ₂ - Complex.I * θ₂) +
+      Complex.exp (-(Complex.I * (θ₁ + θ₂)) + Complex.I * (θ₁ + θ₂))) = 3 by
+        simp [Complex.exp_sub]
+        rw [show Complex.I * θ₁ - Complex.I * θ₁ = 0 by ring]
+        rw [show Complex.I * θ₂ - Complex.I * θ₂ = 0 by ring]
+        rw [show -(Complex.I * (θ₁ + θ₂)) + Complex.I * (θ₁ + θ₂) = 0 by ring]
+        simp [Complex.exp_zero]]
+  rw [exp_mul_I_add_exp_neg_mul_I (θ₁ - θ₂)]
+  rw [show Complex.exp (Complex.I * θ₁ - Complex.I * θ₂) + Complex.exp (Complex.I * θ₂ - Complex.I * θ₁) =
+       Complex.exp (Complex.I * (θ₁ - θ₂)) + Complex.exp (-(Complex.I * (θ₁ - θ₂))) by
+        ring_nf]
+  rw [exp_mul_I_add_exp_neg_mul_I (2 * θ₁ + θ₂)]
+  rw [show Complex.exp (Complex.I * θ₁ + Complex.I * (θ₁ + θ₂)) + Complex.exp (-(Complex.I * (θ₁ + θ₂)) - Complex.I * θ₁) =
+       Complex.exp (Complex.I * (2 * θ₁ + θ₂)) + Complex.exp (-(Complex.I * (2 * θ₁ + θ₂))) by
+        ring_nf]
+  rw [exp_mul_I_add_exp_neg_mul_I (θ₁ + 2 * θ₂)]
+  rw [show Complex.exp (Complex.I * θ₂ + Complex.I * (θ₁ + θ₂)) + Complex.exp (-(Complex.I * (θ₁ + θ₂)) - Complex.I * θ₂) =
+       Complex.exp (Complex.I * (θ₁ + 2 * θ₂)) + Complex.exp (-(Complex.I * (θ₁ + 2 * θ₂))) by
+        ring_nf]
+  ring
