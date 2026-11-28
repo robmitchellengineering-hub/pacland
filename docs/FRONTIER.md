@@ -1,52 +1,57 @@
-# The real frontier — read this before any Yang–Mills proof work
+# The real frontier — read before any Yang–Mills proof work (corrected 2026-11-28)
 
-Audited 2026-11-28 against the tower. The definitive maps already exist — read them **first** (a prior
-session worked a side-quest for ~50 rungs without reading them):
+**Trust the `.lean` files, not the older docs.** `MASS-GAP-STATE.md` / `MASS-GAP-CONSOLIDATION.md` are stale:
+they list `cheb_expansion` and the irreducible cubic as open, but both were discharged by later routes.
 
-- `docs/MASS-GAP-STATE.md` — proved (A) / vacuous (B) / open (C), with exact lemma names.
-- `docs/OPEN-RUNGS.md` — the two Clay halves stated precisely.
-- `docs/MASS-GAP-CONSOLIDATION.md` — the 3-mechanism map (spectral gap / running coupling / volume-uniformity).
-
-## The mass gap `m(β) ≥ A·e^(−cβ)` = 3 mechanisms
+## The mass gap `m(β) ≥ A·e^(−cβ)` — three mechanisms
 
 1. spectral gap = 2 (Casimir) — **PROVED** (`casimir_su2`, `massive_laplacian_gap`)
 2. running coupling `c = 12π²/11` — **PROVED** (`determinant_gives_exponent`)
-3. volume-uniformity (gap survives the thermodynamic + continuum limit) — **OPEN**
+3. volume-uniformity (gap survives thermodynamic + continuum limit) — the remaining lattice rung
 
-## The open rungs, in attack order
+## PROVED (kernel-checked, no `sorry`) — do NOT re-derive
 
-1. **`cheb_expansion`** — `cos^n(θ) = Σ_{k≤n} cheb n k · cos(kθ)` (the Chebyshev coefficient expansion).
-   The FIRST open lemma. Its induction is a `Finset.sum` reindexing + the `k=0` boundary fold `cos(−θ)=cos θ`;
-   it has resisted `sum_congr` (mismatched ranges), `mul_sum`+`ring_nf` (boundary unsolved), a 5-round subagent,
-   and the complex-binomial alternative `cos^n = 2^(−n) Σ (n choose j) cos((2j−n)θ)`. Chebyshev T/U are already
-   in Mathlib (`Polynomial.Chebyshev.T/U`); the coefficient recursion `cheb` + `cheb_nonneg` are already proved
-   in `ReflectionPositivity.lean`.
-2. **`cheb_expansion` ⟹ `cos_pow_posdef` ⟹ `PosDefKernel(exp(2β·cos))` ⟹ the covariance bound**
-   `⟨χ_j, Θχ_j⟩_μ ≤ ⟨χ_j, χ_j⟩_μ` (via `posdef_sum` over the nonneg `cheb` coefficients + `posdef_kernel_inner_product`
-   + `reflection_positivity_covariance_bound`). Everything in this chain except `cheb_expansion` is proved.
-3. **The volume-uniform FSS bound** — `fssGaussianDomination` / `gaussianDominationStatement` are a bare `def`
-   (no proof, no `sorry`). This is the Clay lattice rung (`ym-volume-uniform-su2 = FREE`).
-4. **The sharp `β·gap → 1/4`** — the irreducible cubic `C(Φ) = xΦ³ − 2Φ² − xΦ + 1 < 0` (Φ = I₀/I₁), the
-   Simpson–Spector/Segura second-order bound. Coefficient-wise Chu–Vandermonde route mapped in `BesselIntegral.lean`;
-   the sharp comparison `I₀(I₁²−I₀I₂) > I₁³/x` is NOT proved.
-5. **The continuum (Balaban) existence** — the multiscale small/large-field recursion + the a→0 convergence of
+- **OS reflection positivity / PSD chain** — `cos_pow_posdef` (PosDefKernel.lean:82) via the **binomial
+  rank-one** `cos_pow_rankone` (NOT `cheb_expansion`), `wilson_kernel_posdef` (:102, pointwise-limit of the
+  exp partial sums), `heat_kernel_posdef` (CosPowers.lean:396). `cheb_expansion` is **bypassed**, not open.
+- **The irreducible cubic + sharp β·gap → 1/4** — `sharp_cubic_nonpos` (`C(Φ)=xΦ³−2Φ²−xΦ+1 ≤ 0`,
+  BesselIntegral.lean:1733) + `sharp_gap_upper` (`1−I₁/I₀ ≤ 1/(2x)+1/(2x²)`, :1788). **Done.**
+- **The algebraic FSS join** — `su2_character_volume_uniform_fss` (FSSGaussianDomination.lean:977), a true
+  conditional: the FSS bound holds *given* the measure→kernel `hΘ`. (The ℓ² site/angle form of `hΘ` is FALSE —
+  `hTheta_false` :993; the honest input is `transferFactorization`.)
+- Casimir, running coupling, linear FSS chain, SU(2) character bounds, transfer-matrix machinery.
+
+## The open rungs (the real frontier)
+
+1. **`transferFactorization`** — the measure→kernel connection `∫ f·f∘Θ dμ = Σᵢⱼ fᵢfⱼ K(i,j)`
+   (FSSGaussianDomination.lean:1020, a `def`). On the lattice this is the **definition** of the transfer
+   kernel `transferKernel = exp(2β·cos)` (FullLattice.lean:359), so the measure→kernel identification is
+   discharged by construction (the FORCED `ym-h-theta-measure-kernel` claim); the open content is matching the
+   *Gibbs* reflected correlation to that defined kernel across the full lattice (the OS reconstruction `T=e^(−H)`).
+2. **The volume-uniform SU(2) FSS bound** — `fssGaussianDomination` / `gaussianDominationStatement` (bare
+   `def`, no proof). Assembling the PROVED PSD chain + the algebraic join + `transferFactorization` into the
+   actual Clay lattice rung (`ym-volume-uniform-su2`, verdict FREE).
+3. **The continuum (Balaban) existence** — the multiscale small/large-field recursion + the a→0 convergence of
    the full n-point Schwinger functions. The open Clay existence half (OpenAI's attempt is subsequential only).
 
 ## Traps — proof-shaped but proves NOTHING (do not count as progress)
 
 - `su2_mass_gap_join` (defines `m(β):=2e^(−cβ)` then `rfl`) — tautology.
-- Trivial transports `infrared_bound_gives_volume_uniform`, `running_coupling_is_mechanism_two`, `mass_gap_reduction*` — each `:= h`.
-- Orbit-curvature "theorems" (`connection_space_flat := 0=0`, `orbit_spectral_gap_derived := ∃κ>0` (κ=1), etc.) — real-arithmetic tautologies; 𝒜/𝒢 and the O'Neill formula are never defined.
+- Trivial transports (`infrared_bound_gives_volume_uniform`, `running_coupling_is_mechanism_two`,
+  `mass_gap_reduction*`) — each `:= h`.
+- Orbit-curvature "theorems" (`connection_space_flat := 0=0`, `orbit_spectral_gap_derived := ∃κ>0` (κ=1), …) —
+  real-arithmetic tautologies; 𝒜/𝒢 and the O'Neill formula are never defined.
 
-## Side quest (do NOT resume unless it is re-scoped toward rung 1–3)
+## Side quest (do NOT resume unless re-scoped toward the open rungs)
 
-The "effective-plaquette weight / general n-th Peter–Weyl convolution" (last session, ~50 rungs, PRs #646–#647):
-n=1,2 convolutions + the 4-link family + Fierz + conjugation average are genuinely new and kernel-checked, but
-they are the block-spin RG route (already FORCED via `RgFlow.lean`/`BlockSpin.lean`), **not** the open Clay rung.
-The general n-th convolution is open (Gegenbauer/Legendre addition, not in Mathlib), but discharging it does not
-discharge rung 1–3.
+The "effective-plaquette weight / general n-th Peter–Weyl convolution" (n=1,2 done, general OPEN via
+Gegenbauer/Legendre addition, not in Mathlib) is genuinely new but is the block-spin RG route (already FORCED
+via `RgFlow.lean`/`BlockSpin.lean`), **not** the open Clay rung.
 
-## The honest bottom line
+## Honest bottom line
 
-The lattice mass-gap half is proved. The two genuinely-open Clay halves are (i) the volume-uniform SU(2) FSS
-(attack: `cheb_expansion` first), and (ii) the continuum (Balaban) existence. Start at `cheb_expansion`.
+The lattice side is almost fully proved — the Casimir, the running coupling, the PSD chain (binomial rank-one),
+the cubic, and the sharp β·gap→1/4 are all kernel-checked. The two genuinely-open halves are (i) assembling the
+volume-uniform SU(2) FSS from `transferFactorization` + the proved PSD chain, and (ii) the continuum (Balaban)
+existence. Start at the `transferFactorization` / `fssGaussianDomination` assembly, not at `cheb_expansion` or
+the cubic (both done).
