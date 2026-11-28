@@ -360,3 +360,210 @@ theorem su3_weyl_measure_normalized :
     · exact (by continuity)
   · exact (by continuity)
   · exact (by continuity)
+
+/-- `∫∫ cos²(θ₁−θ₂) = 2π²` (the torus average of `cos²`). -/
+lemma double_integral_cos_sq :
+    ∫ θ₁ in (0 : ℝ)..(2 * Real.pi), ∫ θ₂ in (0 : ℝ)..(2 * Real.pi), (Real.cos (θ₁ - θ₂))^2 = 2 * Real.pi ^ 2 := by
+  rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => by rw [Real.cos_sq]; ring_nf))]
+  rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_add)]
+  · rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_const_mul)]
+    rw [intervalIntegral.integral_const_mul]
+    rw [double_integral_one]
+    rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => by ring_nf))]
+    rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_const_mul)]
+    rw [intervalIntegral.integral_const_mul]
+    rw [show ∫ θ₁ in (0 : ℝ)..(2 * Real.pi), ∫ θ₂ in (0 : ℝ)..(2 * Real.pi), Real.cos (2 * θ₁ - 2 * θ₂) = 0 by
+      rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_const_mul)]
+      rw [intervalIntegral.integral_const_mul]
+      rw [integral_cos_full_period (by norm_num : 2 ≠ 0)]
+      rw [mul_zero]
+      ring]
+    rw [mul_zero]
+    ring
+  · exact (by continuity)
+  · exact (by continuity)
+
+/-- `∫∫ cos(2θ₁−2θ₂)·cos(θ₁+2θ₂)·cos(2θ₁+θ₂) = 0` (the shifted triple vanishes). -/
+lemma double_integral_cos2A_cosB_cosC :
+    ∫ θ₁ in (0 : ℝ)..(2 * Real.pi), ∫ θ₂ in (0 : ℝ)..(2 * Real.pi),
+        Real.cos (2 * θ₁ - 2 * θ₂) * Real.cos (θ₁ + 2 * θ₂) * Real.cos (2 * θ₁ + θ₂) = 0 := by
+  rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => by
+    rw [Real.cos_mul_cos θ₁ 2 (θ₁ + 2 * θ₂) 3 1]
+    ring_nf))]
+  rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_add)]
+  · rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_const_mul)]
+    rw [intervalIntegral.integral_const_mul]
+    rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_const_mul)]
+    rw [intervalIntegral.integral_const_mul]
+    rw [integral_cos_full_period_shift (by norm_num : 2 ≠ 0)]
+    rw [mul_zero]
+    rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_const_mul)]
+    rw [intervalIntegral.integral_const_mul]
+    rw [integral_cos_full_period_shift (by norm_num : 2 ≠ 0)]
+    rw [mul_zero]
+    ring
+  · exact (by continuity)
+  · exact (by continuity)
+
+/-- `∫∫ cos(θ₁−θ₂)·(1−cos(θ₁−θ₂))·(1−cos(θ₁+2θ₂))·(1−cos(2θ₁+θ₂)) = −π²`. -/
+lemma double_integral_cos_prod :
+    ∫ θ₁ in (0 : ℝ)..(2 * Real.pi), ∫ θ₂ in (0 : ℝ)..(2 * Real.pi),
+        Real.cos (θ₁ - θ₂) * (1 - Real.cos (θ₁ - θ₂)) * (1 - Real.cos (θ₁ + 2 * θ₂)) * (1 - Real.cos (2 * θ₁ + θ₂)) = -Real.pi ^ 2 := by
+  rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => by ring))]
+  rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_sub)]
+  · rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_sub)]
+    · rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_sub)]
+      · rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_add)]
+        · rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_add)]
+          · rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_add)]
+            · rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_sub)]
+              · rw [intervalIntegral.integral_sub]
+                · rw [intervalIntegral.integral_sub]
+                  · rw [intervalIntegral.integral_sub]
+                    · rw [show ∫ θ₁, ∫ θ₂, Real.cos (θ₁ - θ₂) = 0 by
+                        rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => by rw [Real.cos_sub]; ring_nf))]
+                        rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_add)]
+                        · rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => by ring_nf))]
+                          rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_const_mul)]
+                          rw [intervalIntegral.integral_const_mul]
+                          rw [integral_cos_full_period (by norm_num : 1 ≠ 0)]
+                          rw [mul_zero]
+                          rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => by ring_nf))]
+                          rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_const_mul)]
+                          rw [intervalIntegral.integral_const_mul]
+                          rw [show ∫ θ₂, Real.sin θ₂ = 0 by
+                            rw [intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le (by nlinarith [Real.pi_pos]) (by continuity)
+                              (fun θ _ => by simpa using (Real.hasDerivAt_cos θ).neg)]
+                            simp [Real.cos_nat_mul_two_pi, Real.cos_zero]]
+                          rw [mul_zero]
+                          ring
+                        · exact (by continuity)
+                        · exact (by continuity)]
+                      rw [double_integral_cos_sq]
+                      rw [show ∫ θ₁, ∫ θ₂, Real.cos (θ₁ - θ₂) * Real.cos (θ₁ + 2 * θ₂) = 0 by
+                        rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => by
+                          rw [Real.cos_mul_cos θ₁ 2 (θ₁ + 2 * θ₂) 2 3]
+                          ring_nf))]
+                        rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_add)]
+                        · rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_const_mul)]
+                          rw [intervalIntegral.integral_const_mul]
+                          rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_const_mul)]
+                          rw [intervalIntegral.integral_const_mul]
+                          rw [integral_cos_full_period_shift (by norm_num : 2 ≠ 0)]
+                          rw [mul_zero]
+                          rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_const_mul)]
+                          rw [intervalIntegral.integral_const_mul]
+                          rw [integral_cos_full_period_shift (by norm_num : 3 ≠ 0)]
+                          rw [mul_zero]
+                          ring
+                        · exact (by continuity)
+                        · exact (by continuity)]
+                      rw [show ∫ θ₁, ∫ θ₂, Real.cos (θ₁ - θ₂) * Real.cos (2 * θ₁ + θ₂) = 0 by
+                        rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => by
+                          rw [Real.cos_mul_cos θ₁ 2 (2 * θ₁ + θ₂) 3 1]
+                          ring_nf))]
+                        rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_add)]
+                        · rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_const_mul)]
+                          rw [intervalIntegral.integral_const_mul]
+                          rw [integral_cos_full_period (by norm_num : 3 ≠ 0)]
+                          rw [mul_zero]
+                          rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_const_mul)]
+                          rw [intervalIntegral.integral_const_mul]
+                          rw [integral_cos_full_period_shift (by norm_num : 2 ≠ 0)]
+                          rw [mul_zero]
+                          ring
+                        · exact (by continuity)
+                        · exact (by continuity)]
+                      rw [show ∫ θ₁, ∫ θ₂, (Real.cos (θ₁ - θ₂))^2 * Real.cos (θ₁ + 2 * θ₂) = 0 by
+                        rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => by rw [Real.cos_sq]; ring_nf))]
+                        rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_add)]
+                        · rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_const_mul)]
+                          rw [intervalIntegral.integral_const_mul]
+                          rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_const_mul)]
+                          rw [intervalIntegral.integral_const_mul]
+                          rw [integral_cos_full_period_shift (by norm_num : 2 ≠ 0)]
+                          rw [mul_zero]
+                          rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => by ring_nf))]
+                          rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_const_mul)]
+                          rw [intervalIntegral.integral_const_mul]
+                          rw [integral_cos_full_period_shift (by norm_num : 4 ≠ 0)]
+                          rw [mul_zero]
+                          ring
+                        · exact (by continuity)
+                        · exact (by continuity)]
+                      rw [show ∫ θ₁, ∫ θ₂, (Real.cos (θ₁ - θ₂))^2 * Real.cos (2 * θ₁ + θ₂) = 0 by
+                        rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => by rw [Real.cos_sq]; ring_nf))]
+                        rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_add)]
+                        · rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_const_mul)]
+                          rw [intervalIntegral.integral_const_mul]
+                          rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_const_mul)]
+                          rw [intervalIntegral.integral_const_mul]
+                          rw [integral_cos_full_period_shift (by norm_num : 2 ≠ 0)]
+                          rw [mul_zero]
+                          rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => by ring_nf))]
+                          rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_const_mul)]
+                          rw [intervalIntegral.integral_const_mul]
+                          rw [integral_cos_full_period (by norm_num : 4 ≠ 0)]
+                          rw [mul_zero]
+                          ring
+                        · exact (by continuity)
+                        · exact (by continuity)]
+                      rw [double_integral_triple_cos]
+                      rw [show ∫ θ₁, ∫ θ₂, (Real.cos (θ₁ - θ₂))^2 * Real.cos (θ₁ + 2 * θ₂) * Real.cos (2 * θ₁ + θ₂) = 0 by
+                        rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => by rw [Real.cos_sq]; ring_nf))]
+                        rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_add)]
+                        · rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_const_mul)]
+                          rw [intervalIntegral.integral_const_mul]
+                          rw [show ∫ θ₁, ∫ θ₂, Real.cos (θ₁ + 2 * θ₂) * Real.cos (2 * θ₁ + θ₂) = 0 by
+                            rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => by
+                              rw [Real.cos_mul_cos θ₁ 2 (2 * θ₁ + θ₂) 3 3]
+                              ring_nf))]
+                            rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_add)]
+                            · rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_const_mul)]
+                              rw [intervalIntegral.integral_const_mul]
+                              rw [integral_cos_full_period_shift (by norm_num : 3 ≠ 0)]
+                              rw [mul_zero]
+                              rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_const_mul)]
+                              rw [intervalIntegral.integral_const_mul]
+                              rw [integral_cos_full_period (by norm_num : 1 ≠ 0)]
+                              rw [mul_zero]
+                              ring
+                            · exact (by continuity)
+                            · exact (by continuity)]
+                          rw [mul_zero]
+                          rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_const_mul)]
+                          rw [intervalIntegral.integral_const_mul]
+                          rw [double_integral_cos2A_cosB_cosC]
+                          rw [mul_zero]
+                          ring
+                        · exact (by continuity)
+                        · exact (by continuity)]
+                      ring
+                    · exact (by continuity)
+                  · exact (by continuity)
+                · exact (by continuity)
+              · exact (by continuity)
+            · exact (by continuity)
+          · exact (by continuity)
+        · exact (by continuity)
+      · exact (by continuity)
+    · exact (by continuity)
+  · exact (by continuity)
+  · exact (by continuity)
+
+/-- **The SU(3) cross-term integral**: `∫∫ cos(θ₁−θ₂)·|Δ|² = −8π²` (the `cos` weighting of the Weyl
+density — the input for the character orthogonality). -/
+theorem su3_char_orthogonality_cross :
+    ∫ θ₁ in (0 : ℝ)..(2 * Real.pi), ∫ θ₂ in (0 : ℝ)..(2 * Real.pi),
+        Real.cos (θ₁ - θ₂) * ‖su3WeylDenominator θ₁ θ₂ (-(θ₁ + θ₂))‖ ^ 2 = -8 * Real.pi ^ 2 := by
+  rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => su3_weyl_density θ₁ θ₂))]
+  rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => by
+    rw [show (Real.sin ((θ₁ - θ₂) / 2))^2 = (1 - Real.cos (θ₁ - θ₂)) / 2 by rw [Real.sin_sq]; ring]
+    rw [show (Real.sin ((θ₁ + 2 * θ₂) / 2))^2 = (1 - Real.cos (θ₁ + 2 * θ₂)) / 2 by rw [Real.sin_sq]; ring]
+    rw [show (Real.sin ((2 * θ₁ + θ₂) / 2))^2 = (1 - Real.cos (2 * θ₁ + θ₂)) / 2 by rw [Real.sin_sq]; ring]
+    ring))]
+  rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => by ring))]
+  rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_const_mul)]
+  rw [intervalIntegral.integral_const_mul]
+  rw [double_integral_cos_prod]
+  ring
