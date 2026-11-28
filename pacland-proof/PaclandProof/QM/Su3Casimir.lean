@@ -1,5 +1,6 @@
 import Mathlib
 import PaclandProof.QM.Su3Character
+import PaclandProof.QM.YMMassGap2D
 
 /-!
 # The SU(3) Casimir — the general-G finite-volume spectral gap
@@ -815,3 +816,17 @@ theorem su3_heat_kernel_bound (β θ₁ θ₂ : ℝ) (hβ : 0 ≤ β) :
   have h : β * su3WilsonAction θ₁ θ₂ ≤ β * 3 := mul_le_mul_of_nonneg_left (su3_wilson_action_le_three θ₁ θ₂) hβ
   rw [mul_comm β 3] at h
   exact Real.exp_le_exp.mpr h
+
+/-- **Reconciliation — the SU(3) fundamental Casimir is the general-N formula**: the Gell-Mann
+`Σₐ λₐ² = (16/3)·I` is `4·C₂(fund)·I`, where `C₂(fund) = casimirFund 3 = (3²−1)/(2·3) = 4/3`
+(the `λₐ = 2Tₐ` normalization gives `Σ λₐ² = 4·Σ Tₐ² = 4·C₂(fund)·I`). -/
+theorem su3_fundamental_casimir_eq_general :
+    (16 / 3 : ℂ) = 4 * (casimirFund 3 : ℂ) := by
+  norm_num [casimirFund]
+
+/-- **Reconciliation — the SU(3) adjoint/fundamental Casimir ratio is the general-N Weyl ratio**:
+`C₂(adj)/C₂(fund) = 12/(16/3) = 9/4 = 2N²/(N²−1)` for `N = 3` (from `su3_adjoint_casimir_action` = 12
+and `su3_fundamental_casimir` = 16/3). -/
+theorem su3_casimir_ratio_eq_general :
+    (12 / (16 / 3) : ℂ) = 2 * (3 : ℂ) ^ 2 / ((3 : ℂ) ^ 2 - 1) := by
+  norm_num
