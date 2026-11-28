@@ -136,6 +136,15 @@ theorem su3_weyl_denominator_norm (θ₁ θ₂ θ₃ : ℝ) :
   rw [abs_exp_sub_exp θ₁ θ₂, abs_exp_sub_exp θ₂ θ₃, abs_exp_sub_exp θ₁ θ₃]
   ring
 
+/-- **`e^{ib} + e^{−ib} = 2·cos b`** (the complex cosine identity at a real argument, via Euler's formula). -/
+lemma exp_mul_I_add_exp_neg_mul_I (b : ℝ) :
+    Complex.exp ((b : ℂ) * Complex.I) + Complex.exp (-((b : ℂ) * Complex.I)) = 2 * (Real.cos b : ℂ) := by
+  rw [← Complex.cos_add_sin_I (b : ℂ)]
+  rw [show -((b : ℂ) * Complex.I) = (-(b : ℂ)) * Complex.I by ring]
+  rw [← Complex.cos_sub_sin_I (b : ℂ)]
+  simp
+  ring
+
 end QM
 
 end
