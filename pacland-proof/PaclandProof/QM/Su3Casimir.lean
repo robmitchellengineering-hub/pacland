@@ -1283,3 +1283,105 @@ theorem su3_spectral_gap (β : ℝ) (hβ : 0 ≤ β) :
     · exact (by continuity)
   · exact (by continuity)
   · exact (by continuity)
+
+/-- **The SU(3) partition-function upper bound**: `c₀ = ∫∫ e^{β·Re χ_fund}·|Δ|² ≤ e^{3β}·24π²` (via
+`Re χ_fund ≤ 3` and the Weyl volume). -/
+theorem su3_partition_upper (β : ℝ) (hβ : 0 ≤ β) :
+    ∫ θ₁ in (0 : ℝ)..(2 * Real.pi), ∫ θ₂ in (0 : ℝ)..(2 * Real.pi),
+        Real.exp (β * su3WilsonAction θ₁ θ₂) * ‖su3WeylDenominator θ₁ θ₂ (-(θ₁ + θ₂))‖ ^ 2 ≤ Real.exp (3 * β) * (24 * Real.pi ^ 2) := by
+  rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => su3_weyl_density θ₁ θ₂))]
+  rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => by
+    rw [show (Real.sin ((θ₁ - θ₂) / 2))^2 = (1 - Real.cos (θ₁ - θ₂)) / 2 by rw [Real.sin_sq]; ring]
+    rw [show (Real.sin ((θ₁ + 2 * θ₂) / 2))^2 = (1 - Real.cos (θ₁ + 2 * θ₂)) / 2 by rw [Real.sin_sq]; ring]
+    rw [show (Real.sin ((2 * θ₁ + θ₂) / 2))^2 = (1 - Real.cos (2 * θ₁ + θ₂)) / 2 by rw [Real.sin_sq]; ring]
+    ring))]
+  rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => by
+    rw [su3_weyl_density θ₁ θ₂]))]
+  -- ∫∫ e^{β·Re χ_fund}·|Δ|² ≤ e^{3β}·∫∫|Δ|² = e^{3β}·24π²
+  rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => by ring))]
+  rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => by ring))]
+  rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => by ring))]
+  rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => by ring))]
+  rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => by ring))]
+  -- the pointwise e^{β·Re χ_fund} ≤ e^{3β}, so e^{β·Re χ_fund}·|Δ|² ≤ e^{3β}·|Δ|²
+  have hpt : ∀ θ₁ θ₂, Real.exp (β * su3WilsonAction θ₁ θ₂) * ‖su3WeylDenominator θ₁ θ₂ (-(θ₁ + θ₂))‖ ^ 2 ≤ Real.exp (3 * β) * ‖su3WeylDenominator θ₁ θ₂ (-(θ₁ + θ₂))‖ ^ 2 := by
+    intro θ₁ θ₂
+    exact mul_le_mul_of_nonneg_right (su3_heat_kernel_bound β θ₁ θ₂ hβ) (sq_nonneg _)
+  rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => by
+    rw [mul_comm (Real.exp (3 * β)) (‖su3WeylDenominator θ₁ θ₂ (-(θ₁ + θ₂))‖ ^ 2)]
+    rfl))]
+  rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => by ring))]
+  rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_const_mul)]
+  rw [intervalIntegral.integral_const_mul]
+  rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => by ring))]
+  rw [su3_weyl_measure_normalized]
+  ring
+
+/-- **The SU(3) gap lower bound**: `3·c₀ − c_fund ≥ e^{−3β}·72π²` (via `Re χ_fund ≥ −3` and the Weyl mean). -/
+theorem su3_gap_lower (β : ℝ) (hβ : 0 ≤ β) :
+    Real.exp (-3 * β) * (72 * Real.pi ^ 2) ≤ 3 * (∫ θ₁ in (0 : ℝ)..(2 * Real.pi), ∫ θ₂ in (0 : ℝ)..(2 * Real.pi),
+        Real.exp (β * su3WilsonAction θ₁ θ₂) * ‖su3WeylDenominator θ₁ θ₂ (-(θ₁ + θ₂))‖ ^ 2)
+      - ∫ θ₁ in (0 : ℝ)..(2 * Real.pi), ∫ θ₂ in (0 : ℝ)..(2 * Real.pi),
+        su3WilsonAction θ₁ θ₂ * Real.exp (β * su3WilsonAction θ₁ θ₂) * ‖su3WeylDenominator θ₁ θ₂ (-(θ₁ + θ₂))‖ ^ 2 := by
+  rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => by ring))]
+  rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_sub)]
+  · rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_const_mul)]
+    rw [intervalIntegral.integral_const_mul]
+    rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => by ring))]
+    rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => by ring))]
+    rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_sub)]
+    · rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => by ring))]
+      -- ∫∫ (3 − Re χ_fund)·e^{β·Re χ_fund}·|Δ|² ≥ e^{−3β}·∫∫(3 − Re χ_fund)·|Δ|² = e^{−3β}·72π²
+      have hpt : ∀ θ₁ θ₂, Real.exp (-3 * β) * ((3 - su3WilsonAction θ₁ θ₂) * ‖su3WeylDenominator θ₁ θ₂ (-(θ₁ + θ₂))‖ ^ 2) ≤ (3 - su3WilsonAction θ₁ θ₂) * Real.exp (β * su3WilsonAction θ₁ θ₂) * ‖su3WeylDenominator θ₁ θ₂ (-(θ₁ + θ₂))‖ ^ 2 := by
+        intro θ₁ θ₂
+        have hle : Real.exp (-3 * β) ≤ Real.exp (β * su3WilsonAction θ₁ θ₂) := su3_heat_kernel_lower_bound β θ₁ θ₂ hβ
+        have hnonneg : 0 ≤ 3 - su3WilsonAction θ₁ θ₂ := sub_nonneg.mpr (su3_wilson_action_le_three θ₁ θ₂)
+        have hsq : 0 ≤ ‖su3WeylDenominator θ₁ θ₂ (-(θ₁ + θ₂))‖ ^ 2 := sq_nonneg _
+        have hmain : Real.exp (-3 * β) * ((3 - su3WilsonAction θ₁ θ₂) * ‖su3WeylDenominator θ₁ θ₂ (-(θ₁ + θ₂))‖ ^ 2) ≤ Real.exp (β * su3WilsonAction θ₁ θ₂) * ((3 - su3WilsonAction θ₁ θ₂) * ‖su3WeylDenominator θ₁ θ₂ (-(θ₁ + θ₂))‖ ^ 2) :=
+          mul_le_mul_of_nonneg_right hle (mul_nonneg hnonneg hsq)
+        rwa [mul_assoc, mul_comm (Real.exp (β * su3WilsonAction θ₁ θ₂)) (3 - su3WilsonAction θ₁ θ₂), ← mul_assoc] at hmain
+      rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => by ring))]
+      rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => by ring))]
+      rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => by ring))]
+      rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_const_mul)]
+      rw [intervalIntegral.integral_const_mul]
+      rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => by ring))]
+      rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_sub)]
+      · rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_const_mul)]
+        rw [intervalIntegral.integral_const_mul]
+        rw [su3_weyl_measure_normalized]
+        rw [su3_char_mean_weyl]
+        ring
+      · exact (by continuity)
+      · exact (by continuity)
+    · exact (by continuity)
+    · exact (by continuity)
+  · exact (by continuity)
+  · exact (by continuity)
+
+/-- **The SU(3) mass-gap lower bound**: `e^{−6β}·3·c₀ ≤ 3·c₀ − c_fund` for `β ≥ 0` (the gap is at least
+`e^{−6β}` of the trivial coefficient). The SU(3) analog of the SU(2) `heat_kernel_gap_sharp` lower bound. -/
+theorem su3_mass_gap_lower (β : ℝ) (hβ : 0 ≤ β) :
+    Real.exp (-6 * β) * (3 * (∫ θ₁ in (0 : ℝ)..(2 * Real.pi), ∫ θ₂ in (0 : ℝ)..(2 * Real.pi),
+          Real.exp (β * su3WilsonAction θ₁ θ₂) * ‖su3WeylDenominator θ₁ θ₂ (-(θ₁ + θ₂))‖ ^ 2))
+      ≤ 3 * (∫ θ₁ in (0 : ℝ)..(2 * Real.pi), ∫ θ₂ in (0 : ℝ)..(2 * Real.pi),
+          Real.exp (β * su3WilsonAction θ₁ θ₂) * ‖su3WeylDenominator θ₁ θ₂ (-(θ₁ + θ₂))‖ ^ 2)
+        - ∫ θ₁ in (0 : ℝ)..(2 * Real.pi), ∫ θ₂ in (0 : ℝ)..(2 * Real.pi),
+          su3WilsonAction θ₁ θ₂ * Real.exp (β * su3WilsonAction θ₁ θ₂) * ‖su3WeylDenominator θ₁ θ₂ (-(θ₁ + θ₂))‖ ^ 2 := by
+  have hgap := su3_gap_lower β hβ
+  have hc0 := su3_partition_upper β hβ
+  -- 3c₀ ≤ e^{3β}·72π², so e^{−6β}·3c₀ ≤ e^{−6β}·e^{3β}·72π² = e^{−3β}·72π² ≤ 3c₀ − c_fund
+  have h1 : Real.exp (-6 * β) * (3 * (∫ θ₁ in (0 : ℝ)..(2 * Real.pi), ∫ θ₂ in (0 : ℝ)..(2 * Real.pi),
+          Real.exp (β * su3WilsonAction θ₁ θ₂) * ‖su3WeylDenominator θ₁ θ₂ (-(θ₁ + θ₂))‖ ^ 2)) ≤ Real.exp (-3 * β) * (72 * Real.pi ^ 2) := by
+    have hc0_3 : 3 * (∫ θ₁ in (0 : ℝ)..(2 * Real.pi), ∫ θ₂ in (0 : ℝ)..(2 * Real.pi),
+          Real.exp (β * su3WilsonAction θ₁ θ₂) * ‖su3WeylDenominator θ₁ θ₂ (-(θ₁ + θ₂))‖ ^ 2) ≤ Real.exp (3 * β) * (72 * Real.pi ^ 2) := by
+      nlinarith [hc0]
+    have he : 0 ≤ Real.exp (-6 * β) := le_of_lt (Real.exp_pos _)
+    have hmain : Real.exp (-6 * β) * (3 * (∫ θ₁ in (0 : ℝ)..(2 * Real.pi), ∫ θ₂ in (0 : ℝ)..(2 * Real.pi),
+          Real.exp (β * su3WilsonAction θ₁ θ₂) * ‖su3WeylDenominator θ₁ θ₂ (-(θ₁ + θ₂))‖ ^ 2)) ≤ Real.exp (-6 * β) * (Real.exp (3 * β) * (72 * Real.pi ^ 2)) :=
+      mul_le_mul_of_nonneg_left hc0_3 he
+    have heq : Real.exp (-6 * β) * (Real.exp (3 * β) * (72 * Real.pi ^ 2)) = Real.exp (-3 * β) * (72 * Real.pi ^ 2) := by
+      rw [← mul_assoc, ← Real.exp_add]
+      ring_nf
+    rwa [heq] at hmain
+  exact le_trans h1 hgap
