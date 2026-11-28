@@ -1779,4 +1779,11 @@ theorem su2_char_conv_n1 (A B : Matrix (Fin 2) (Fin 2) ℂ) (hA : A.det = 1) :
           field_simp [Real.pi_ne_zero]
           ring
 
+/-- **The second character moment**: `∫ χ₁(U₂)² dU₂ = 1` — the normalized `L²` mass of the fundamental character.
+Corollary of `su2_char_conv_n1` with `A = B = I` (then `χ₁(I)/2 = 2/2 = 1`). -/
+theorem su2_char_sq_moment :
+    (1 / (2 * Real.pi ^ 2) : ℂ) • ∫ θ₁ in (0 : ℝ)..Real.pi, ∫ θ₂ in (0 : ℝ)..Real.pi, ∫ φ in (0 : ℝ)..(2 * Real.pi),
+        (Matrix.trace (su2SphereQuaternion θ₁ θ₂ φ))^2 * (Real.sin θ₁)^2 * Real.sin θ₂ = 1 := by
+  simpa [Matrix.mul_one, Matrix.trace_one, inv_one] using su2_char_conv_n1 1 1 (by simp)
+
 
