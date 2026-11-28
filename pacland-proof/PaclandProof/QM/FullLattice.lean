@@ -816,4 +816,13 @@ theorem su2_trace_sq_eq_trace_sq_add_two (U : Matrix (Fin 2) (Fin 2) ℂ) (hU : 
   rw [su2_trace_one] at h
   exact h.symm
 
+/-- **The SU(2) Fierz identity** (entrywise): `Σᵢ (σᵢ)ₐᵦ·(σᵢ)ᶜᵈ = 2·δₐᵈ·δᶜᵇ − δₐᵦ·δᶜᵈ`. The tensor identity
+behind the 4-fold Pauli contractions of the 4-link. -/
+theorem su2_fierz (a b c d : Fin 2) :
+    (su2Pauli1 a b * su2Pauli1 c d + su2Pauli2 a b * su2Pauli2 c d + su2Pauli3 a b * su2Pauli3 c d) =
+      2 * (if a = d then 1 else 0) * (if c = b then 1 else 0) - (if a = b then 1 else 0) * (if c = d then 1 else 0) := by
+  fin_cases a <;> fin_cases b <;> fin_cases c <;> fin_cases d <;>
+    simp [su2Pauli1, su2Pauli2, su2Pauli3, complex_I_sq]
+  <;> ring
+
 end QM
