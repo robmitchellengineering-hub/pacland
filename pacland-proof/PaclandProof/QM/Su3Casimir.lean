@@ -56,3 +56,24 @@ theorem su3_fierz (M : Matrix (Fin 3) (Fin 3) ℂ) :
   <;> ring_nf
   <;> norm_num [complex_I_sq]
   <;> ring
+
+/-- **The SU(3) adjoint Casimir action**: `Σₐ [λₐ,[λₐ,M]] = 12·M` for traceless `M` (the double
+commutator, `Σ λₐ²M − 2Σ λₐMλₐ + MΣ λₐ²`). In the `2δ_ab` normalization the adjoint quadratic Casimir
+is `12`, so `C₂(adj)/C₂(fund) = 12/(16/3) = 9/4 = 2N²/(N²−1)` for `N = 3` — the `C₂(G)=N` that feeds
+the β-function `c = 12π²/(11N)`. -/
+theorem su3_adjoint_casimir_action (M : Matrix (Fin 3) (Fin 3) ℂ) (hM : Matrix.trace M = 0) :
+    (∑ a : Fin 8, (su3GellMann a ^ 2 * M - 2 • (su3GellMann a * M * su3GellMann a) + M * su3GellMann a ^ 2))
+      = (12 : ℂ) • M := by
+  calc
+    (∑ a : Fin 8, (su3GellMann a ^ 2 * M - 2 • (su3GellMann a * M * su3GellMann a) + M * su3GellMann a ^ 2))
+        = (∑ a : Fin 8, su3GellMann a ^ 2 * M) - (∑ a : Fin 8, 2 • (su3GellMann a * M * su3GellMann a)) + (∑ a : Fin 8, M * su3GellMann a ^ 2) := by
+            simp [Finset.sum_sub_distrib, Finset.sum_add_distrib]
+    _ = ((∑ a : Fin 8, su3GellMann a ^ 2) * M) - 2 • (∑ a : Fin 8, su3GellMann a * M * su3GellMann a) + (M * (∑ a : Fin 8, su3GellMann a ^ 2)) := by
+            simp [Matrix.sum_mul, Matrix.mul_sum, Finset.sum_smul, smul_eq_mul]
+    _ = (16 / 3 : ℂ) • M - 2 • ((2 : ℂ) • Matrix.trace M • (1 : Matrix (Fin 3) (Fin 3) ℂ) - (2 / 3 : ℂ) • M) + (16 / 3 : ℂ) • M := by
+            rw [su3_fundamental_casimir, su3_fierz M]
+            simp [Matrix.one_mul, Matrix.mul_one]
+    _ = (12 : ℂ) • M := by
+            rw [hM]
+            simp [Matrix.sub_smul, Matrix.smul_smul]
+            ring
