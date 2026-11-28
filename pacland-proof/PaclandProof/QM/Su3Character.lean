@@ -160,6 +160,19 @@ lemma exp_I_mul_add_exp_neg_I_mul (b : ℝ) :
   rw [mul_comm Complex.I (b : ℂ)]
   exact exp_mul_I_add_exp_neg_mul_I b
 
+/-- **The SU(2) character recurrence (Chebyshev U)**: `sin((n+2)θ) = 2cos θ·sin((n+1)θ) − sin(nθ)`.
+The induction step SEXTANT's synthesis identified for the general Peter–Weyl convolution
+`∫χₙχₘ = δₘₙ·χₙ(A⁻¹B)/(n+1)` — it lifts the proved n=1,2 base cases to every n. -/
+theorem su2_character_recurrence (n : ℕ) (θ : ℝ) :
+    Real.sin ((n + 2 : ℝ) * θ) = 2 * Real.cos θ * Real.sin ((n + 1 : ℝ) * θ) - Real.sin ((n : ℝ) * θ) := by
+  have h1 : (n + 2 : ℝ) * θ = (n + 1 : ℝ) * θ + θ := by ring
+  rw [h1]
+  rw [Real.sin_add]
+  have h2 : (n : ℝ) * θ = (n + 1 : ℝ) * θ - θ := by ring
+  rw [h2]
+  rw [Real.sin_sub]
+  ring
+
 end QM
 
 end
