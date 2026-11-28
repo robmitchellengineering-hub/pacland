@@ -64,6 +64,22 @@ theorem su3_fundamental_char_bounded (θ₁ θ₂ : ℝ) :
     _ ≤ ‖a‖ + ‖b‖ + ‖c‖ := htri
     _ = 3 := by rw [hna, hnb, hnc]; norm_num
 
+/-- The SU(3) **Weyl denominator** — the Vandermonde product over the three torus coordinates
+`Δ = (e^{iθ₁}−e^{iθ₂})(e^{iθ₂}−e^{iθ₃})(e^{iθ₁}−e^{iθ₃})`. This is the alternating function whose square
+gives the Weyl integration measure `|Δ|²`. -/
+def su3WeylDenominator (θ₁ θ₂ θ₃ : ℝ) : ℂ :=
+  (Complex.exp (Complex.I * θ₁) - Complex.exp (Complex.I * θ₂)) *
+  (Complex.exp (Complex.I * θ₂) - Complex.exp (Complex.I * θ₃)) *
+  (Complex.exp (Complex.I * θ₁) - Complex.exp (Complex.I * θ₃))
+
+/-- **The Weyl denominator is alternating**: swapping two torus coordinates flips the sign. This is
+the defining property that makes `Δ` (and hence `|Δ|²`) the Weyl integration measure, the SU(3) analog
+of the SU(2) `sin θ` denominator changing sign under `θ ↦ −θ`. -/
+theorem su3_weyl_denominator_antisymm (θ₁ θ₂ θ₃ : ℝ) :
+    su3WeylDenominator θ₂ θ₁ θ₃ = -su3WeylDenominator θ₁ θ₂ θ₃ := by
+  dsimp [su3WeylDenominator]
+  ring
+
 end QM
 
 end
