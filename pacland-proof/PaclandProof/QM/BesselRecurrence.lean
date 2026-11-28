@@ -2681,4 +2681,69 @@ theorem su2_4link_trace_integral (A B C : Matrix (Fin 2) (Fin 2) ℂ) :
     · exact (by continuity : Continuous (fun θ₂ : ℝ => (Real.cos θ₁)^4 * Matrix.trace (A * B * C) * (Real.sin θ₁)^2 * Real.sin θ₂)).intervalIntegrable 0 Real.pi
     · exact (by continuity : Continuous (fun θ₂ : ℝ => (Real.cos θ₁)^2 * Matrix.trace ((su2PauliVec ![..] * A + A * su2PauliVec ![..]) * B * (su2PauliVec ![..] * C + C * su2PauliVec ![..])) * (Real.sin θ₁)^2 * Real.sin θ₂)).intervalIntegrable 0 Real.pi
 
+/-- **The 4th-order matrix term** `∫∫∫ X·A·X·B·X·C·X·sin²θ₁·sin θ₂ = (π²/12)·[the three contractions]` (the
+matrix form; `su2_4link_term5` is its trace). -/
+theorem su2_4link_matrix5 (A B C : Matrix (Fin 2) (Fin 2) ℂ) :
+    ∫ θ₁ in (0 : ℝ)..Real.pi, ∫ θ₂ in (0 : ℝ)..Real.pi, ∫ φ in (0 : ℝ)..(2 * Real.pi),
+        (su2PauliVec ![Real.sin θ₁ * Real.cos θ₂, Real.sin θ₁ * Real.sin θ₂ * Real.cos φ, Real.sin θ₁ * Real.sin θ₂ * Real.sin φ] * A * su2PauliVec ![Real.sin θ₁ * Real.cos θ₂, Real.sin θ₁ * Real.sin θ₂ * Real.cos φ, Real.sin θ₁ * Real.sin θ₂ * Real.sin φ] * B * su2PauliVec ![Real.sin θ₁ * Real.cos θ₂, Real.sin θ₁ * Real.sin θ₂ * Real.cos φ, Real.sin θ₁ * Real.sin θ₂ * Real.sin φ] * C * su2PauliVec ![Real.sin θ₁ * Real.cos θ₂, Real.sin θ₁ * Real.sin θ₂ * Real.cos φ, Real.sin θ₁ * Real.sin θ₂ * Real.sin φ]) * (Real.sin θ₁)^2 * Real.sin θ₂
+      = (Real.pi ^ 2 / 12) • ((2 • Matrix.trace A • 1 - A) * B * (2 • Matrix.trace C • 1 - C) + su2_pauli_conj_sum_four A B C + su2_pauli_conj_sum_four_cross A B C) := by
+  ext a e
+  rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => intervalIntegral.integral_congr (fun φ _ => by
+    rw [su2_pauli_vec_mul_apply, su2_pauli_vec_mul_apply, su2_pauli_vec_mul_apply, su2_pauli_vec_mul_apply]
+    simp [su2PauliVec, su2Pauli1, su2Pauli2, su2Pauli3, Fin.sum_univ_two, Fin.sum_univ_three, complex_I_sq]
+    ring)))]
+  rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => intervalIntegral.integral_add))]
+  · rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => intervalIntegral.integral_add))]
+    · rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => intervalIntegral.integral_add))]
+      · rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_add)]
+        · rw [intervalIntegral.integral_add]
+          · rw [intervalIntegral.integral_add]
+            · rw [intervalIntegral.integral_add]
+              · -- the 9 diagonal + off-diagonal terms; 3 contractions survive
+                rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => intervalIntegral.integral_congr (fun φ _ => by ring)))]
+                rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => intervalIntegral.integral_congr (fun φ _ => by ring)))]
+                rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => intervalIntegral.integral_congr (fun φ _ => by ring)))]
+                rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => intervalIntegral.integral_const_mul))]
+                rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => intervalIntegral.integral_const_mul))]
+                rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_const_mul)]
+                rw [intervalIntegral.integral_const_mul]
+                rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => intervalIntegral.integral_congr (fun φ _ => by ring)))]
+                rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => intervalIntegral.integral_const_mul))]
+                rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_const_mul)]
+                rw [intervalIntegral.integral_const_mul]
+                rw [su2_direction_moment_x1_four]
+                rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => intervalIntegral.integral_congr (fun φ _ => by ring)))]
+                rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => intervalIntegral.integral_const_mul))]
+                rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_const_mul)]
+                rw [intervalIntegral.integral_const_mul]
+                rw [su2_direction_moment_x1_sq_x2_sq]
+                rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => intervalIntegral.integral_congr (fun φ _ => by ring)))]
+                rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => intervalIntegral.integral_const_mul))]
+                rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_const_mul)]
+                rw [intervalIntegral.integral_const_mul]
+                rw [su2_direction_moment_x1_sq_x2_sq]
+                rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => intervalIntegral.integral_congr (fun φ _ => by ring)))]
+                rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => intervalIntegral.integral_const_mul))]
+                rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_const_mul)]
+                rw [intervalIntegral.integral_const_mul]
+                rw [su2_direction_moment_x1_four]
+                rw [show (su2Pauli1 * A * su2Pauli1 * B * su2Pauli1 * C * su2Pauli1 + su2Pauli1 * A * su2Pauli2 * B * su2Pauli1 * C * su2Pauli2 + su2Pauli1 * A * su2Pauli3 * B * su2Pauli1 * C * su2Pauli3 + su2Pauli2 * A * su2Pauli1 * B * su2Pauli2 * C * su2Pauli1 + su2Pauli2 * A * su2Pauli2 * B * su2Pauli2 * C * su2Pauli2 + su2Pauli2 * A * su2Pauli3 * B * su2Pauli2 * C * su2Pauli3 + su2Pauli3 * A * su2Pauli1 * B * su2Pauli3 * C * su2Pauli1 + su2Pauli3 * A * su2Pauli2 * B * su2Pauli3 * C * su2Pauli2 + su2Pauli3 * A * su2Pauli3 * B * su2Pauli3 * C * su2Pauli3) = su2_pauli_conj_sum_four A B C by rfl]
+                rw [show (su2Pauli1 * A * su2Pauli1 * B * su2Pauli1 * C * su2Pauli1 + su2Pauli1 * A * su2Pauli2 * B * su2Pauli2 * C * su2Pauli1 + su2Pauli1 * A * su2Pauli3 * B * su2Pauli3 * C * su2Pauli1 + su2Pauli2 * A * su2Pauli1 * B * su2Pauli1 * C * su2Pauli2 + su2Pauli2 * A * su2Pauli2 * B * su2Pauli2 * C * su2Pauli2 + su2Pauli2 * A * su2Pauli3 * B * su2Pauli3 * C * su2Pauli2 + su2Pauli3 * A * su2Pauli1 * B * su2Pauli1 * C * su2Pauli3 + su2Pauli3 * A * su2Pauli2 * B * su2Pauli2 * C * su2Pauli3 + su2Pauli3 * A * su2Pauli3 * B * su2Pauli3 * C * su2Pauli3) = su2_pauli_conj_sum_four_cross A B C by rfl]
+                simp [Matrix.add_apply, Matrix.smul_apply, Matrix.mul_apply, Matrix.sub_apply, Matrix.one_apply_eq, Matrix.trace, Fin.sum_univ_two, smul_eq_mul]
+                ring
+              · exact (by continuity : Continuous (fun θ₁ : ℝ => (Real.sin θ₁)^6 * (Real.cos θ₂)^4 * Real.sin θ₂)).intervalIntegrable 0 Real.pi
+              · exact (by continuity : Continuous (fun θ₁ : ℝ => (Real.sin θ₁)^6 * (Real.cos θ₂)^4 * Real.sin θ₂)).intervalIntegrable 0 Real.pi
+            · exact (by continuity : Continuous (fun θ₂ : ℝ => (Real.sin θ₁)^6 * (Real.cos θ₂)^4 * Real.sin θ₂)).intervalIntegrable 0 Real.pi
+            · exact (by continuity : Continuous (fun θ₂ : ℝ => (Real.sin θ₁)^6 * (Real.cos θ₂)^4 * Real.sin θ₂)).intervalIntegrable 0 Real.pi
+          · exact (by continuity : Continuous (fun θ₂ : ℝ => (Real.sin θ₁)^6 * (Real.cos θ₂)^4 * Real.sin θ₂)).intervalIntegrable 0 Real.pi
+          · exact (by continuity : Continuous (fun θ₂ : ℝ => (Real.sin θ₁)^6 * (Real.cos θ₂)^4 * Real.sin θ₂)).intervalIntegrable 0 Real.pi
+        · exact (by continuity : Continuous (fun θ₂ : ℝ => (Real.sin θ₁)^6 * (Real.cos θ₂)^4 * Real.sin θ₂)).intervalIntegrable 0 Real.pi
+        · exact (by continuity : Continuous (fun θ₂ : ℝ => (Real.sin θ₁)^6 * (Real.cos θ₂)^4 * Real.sin θ₂)).intervalIntegrable 0 Real.pi
+      · exact (by continuity : Continuous (fun θ₂ : ℝ => (Real.sin θ₁)^6 * (Real.cos θ₂)^4 * Real.sin θ₂)).intervalIntegrable 0 Real.pi
+      · exact (by continuity : Continuous (fun θ₂ : ℝ => (Real.sin θ₁)^6 * (Real.cos θ₂)^4 * Real.sin θ₂)).intervalIntegrable 0 Real.pi
+    · exact (by continuity : Continuous (fun θ₂ : ℝ => (Real.sin θ₁)^6 * (Real.cos θ₂)^4 * Real.sin θ₂)).intervalIntegrable 0 Real.pi
+    · exact (by continuity : Continuous (fun θ₂ : ℝ => (Real.sin θ₁)^6 * (Real.cos θ₂)^4 * Real.sin θ₂)).intervalIntegrable 0 Real.pi
+  · exact (by continuity : Continuous (fun θ₂ : ℝ => (Real.sin θ₁)^6 * (Real.cos θ₂)^4 * Real.sin θ₂)).intervalIntegrable 0 Real.pi
+  · exact (by continuity : Continuous (fun θ₂ : ℝ => (Real.sin θ₁)^6 * (Real.cos θ₂)^4 * Real.sin θ₂)).intervalIntegrable 0 Real.pi
+
 
