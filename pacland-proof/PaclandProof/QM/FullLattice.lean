@@ -794,4 +794,16 @@ theorem su2_sphere_trace (θ₁ θ₂ φ : ℝ) : Matrix.trace (su2SphereQuatern
   unfold su2SphereQuaternion
   rw [su2_quaternion_trace]
 
+/-- **The generic conjugate expansion**: `(c·1 + i·X)·B·(c·1 − i·X) = c²·B + i·c·(X·B − B·X) + X·B·X` (the
+conjugate-quaternion version of `su2_conj_generic`). Behind the conjugation average `∫ U₂BU₂⁻¹ = Tr(B)·I/2`. -/
+theorem su2_conj_inv_generic (c : ℂ) (X B : Matrix (Fin 2) (Fin 2) ℂ) :
+    (c • 1 + Complex.I • X) * B * (c • 1 - Complex.I • X) =
+      c ^ 2 • B + Complex.I • c • (X * B - B * X) + X * B * X := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [Matrix.mul_apply, Matrix.add_apply, Matrix.smul_apply, smul_eq_mul, Matrix.one_apply_eq, Fin.sum_univ_two, complex_I_sq]
+  <;> ring_nf
+  <;> simp [complex_I_sq]
+  <;> ring
+
 end QM
