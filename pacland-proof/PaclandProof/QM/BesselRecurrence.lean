@@ -1982,4 +1982,32 @@ theorem integral_cos_four_sin_sq : ∫ θ in (0 : ℝ)..Real.pi, (Real.cos θ)^4
   · exact (by continuity : Continuous (fun θ : ℝ => (Real.cos θ)^2)).intervalIntegrable 0 Real.pi
   · exact (by continuity : Continuous (fun θ : ℝ => (Real.cos θ)^4 * (Real.sin θ)^2)).intervalIntegrable 0 Real.pi
 
+/-- `∫₀^π cos²θ·sin⁴θ = π/16` (via `cos²sin²·(1−cos²)`). -/
+theorem integral_cos_sq_sin_four : ∫ θ in (0 : ℝ)..Real.pi, (Real.cos θ)^2 * (Real.sin θ)^4 = Real.pi / 16 := by
+  rw [intervalIntegral.integral_congr (fun θ _ => by
+    rw [show (Real.sin θ)^4 = (Real.sin θ)^2 * (Real.sin θ)^2 by ring]
+    rw [Real.sin_sq]
+    ring)]
+  rw [intervalIntegral.integral_sub]
+  · rw [integral_cos_sq_sin_sq, integral_cos_four_sin_sq]
+    ring
+  · exact (by continuity : Continuous (fun θ : ℝ => (Real.cos θ)^2 * (Real.sin θ)^2)).intervalIntegrable 0 Real.pi
+  · exact (by continuity : Continuous (fun θ : ℝ => (Real.cos θ)^4 * (Real.sin θ)^2)).intervalIntegrable 0 Real.pi
+
+/-- **The nested 4th-order x₀ moment**: `∫∫∫ cos⁴θ₁·sin²θ₁·sin θ₂ = π²/4` (the φ·θ₂·θ₁ product). -/
+theorem su2_x0_four_nested :
+    ∫ θ₁ in (0 : ℝ)..Real.pi, ∫ θ₂ in (0 : ℝ)..Real.pi, ∫ φ in (0 : ℝ)..(2 * Real.pi),
+        (Real.cos θ₁)^4 * (Real.sin θ₁)^2 * Real.sin θ₂ = Real.pi ^ 2 / 4 := by
+  rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ =>
+    intervalIntegral.integral_const))]
+  rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => by ring))]
+  rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_const_mul)]
+  rw [intervalIntegral.integral_congr (fun θ₁ _ => by
+    rw [intervalIntegral.integral_const_mul]
+    rw [integral_sin_eq_two]
+    ring)]
+  rw [intervalIntegral.integral_const_mul]
+  rw [integral_cos_four_sin_sq]
+  ring
+
 
