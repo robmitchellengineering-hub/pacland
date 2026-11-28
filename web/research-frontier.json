@@ -145,6 +145,11 @@
       "name": "ym-continuum-reconstruction",
       "rung": "the OS→Wightman reconstruction: discharge the existence + spectral-convergence hypotheses of continuum_mass_gap / clay_mass_gap_of_bounded_antitone_uniform",
       "state": "resolved"
+    },
+    {
+      "name": "ym-collective-instanton",
+      "rung": "the explicit full-lattice collective instanton with the renormalized action — the instanton that carries the 12π²/11 exponent (vs the proved toy c=1 instanton)",
+      "state": "open"
     }
   ],
   "proved_layer": [
@@ -284,9 +289,16 @@
     "su2_char_conv_n1",
     "physical_mass_tendsto_sharp",
     "continuum_mass_gap_pos",
-    "continuum_mass_eq_quarter"
+    "continuum_mass_eq_quarter",
+    "os_reconstruction",
+    "os_reconstruction_full",
+    "os_reconstruction_actual",
+    "wightman_limit_stable",
+    "wightman_locality_limit",
+    "wightman_mass_gap_assembled",
+    "clay_assembly"
   ],
-  "to_establish": "The remaining piece is the continuum reconstruction: discharge the existence + spectral-convergence hypotheses of `continuum_mass_gap` / `clay_mass_gap_of_bounded_antitone_uniform` (the OS→Wightman reconstruction, scaffolded in OSAxioms.lean). The lattice half is now proved — animals bound, block-spin contraction, the hΘ measure↔kernel connection, and the heat-kernel spectral identification λ₁ = I₁/I₀.",
+  "to_establish": "The single open rung is the explicit full-lattice collective instanton with the renormalized action (the 12π²/11 instanton). Everything else — character orthogonality, the heat kernel, the spectral identification λ₁=I₁/I₀, the lattice mass gap m=1/4, the OS⟹Wightman reconstruction, and the Wightman mass gap — is kernel-checked (0 sorry/admit/axiom).",
   "equivalence_collapse": {
     "status": "partially established by the tower (verified, not assumed)",
     "bridges": [
