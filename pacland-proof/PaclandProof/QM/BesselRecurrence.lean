@@ -3042,4 +3042,14 @@ theorem su2_char2_conv (A B : Matrix (Fin 2) (Fin 2) ℂ) (hA : A.det = 1) (hB :
   · exact (by continuity : Continuous (fun θ₂ : ℝ => (Matrix.trace (su2Quaternion (cos θ₁) ![..] * A))^2 * (Matrix.trace (su2Quaternion (cos θ₁) ![..] * B))^2 * (sin θ₁)^2 * Real.sin θ₂)).intervalIntegrable 0 Real.pi
   · exact (by continuity : Continuous (fun θ₂ : ℝ => (Matrix.trace (su2Quaternion (cos θ₁) ![..] * A))^2 * (sin θ₁)^2 * Real.sin θ₂)).intervalIntegrable 0 Real.pi
 
+/-- **The character fusion (Chebyshev recurrence)**: `2·cos θ·sin((n+1)θ) = sin((n+2)θ) + sin(nθ)` — the
+`2x·Uₙ(x) = Uₙ₊₁(x) + Uₙ₋₁(x)` recurrence behind the SU(2) Clebsch–Gordan `2⊗(n+1) = (n+2)⊕n`. The induction key for
+the general character convolution. -/
+theorem su2_char_fusion (n : ℕ) (θ : ℝ) :
+    2 * Real.cos θ * Real.sin ((n + 1) * θ) = Real.sin ((n + 2) * θ) + Real.sin (n * θ) := by
+  rw [show (n + 2) * θ = (n + 1) * θ + θ by ring]
+  rw [show n * θ = (n + 1) * θ - θ by ring]
+  rw [Real.sin_add, Real.sin_sub]
+  ring
+
 
