@@ -125,6 +125,17 @@ lemma abs_exp_sub_exp (θ φ : ℝ) :
       nlinarith
   rw [hnorm]
 
+/-- **The SU(3) Weyl denominator's modulus** — `‖Δ‖ = 8·|sin((θ₁−θ₂)/2)|·|sin((θ₂−θ₃)/2)|·|sin((θ₁−θ₃)/2)|`.
+This is the SU(3) Weyl integration measure's density `|Δ|²` (up to the squaring), the 2-torus analog of
+the SU(2) `|sin θ|`. -/
+theorem su3_weyl_denominator_norm (θ₁ θ₂ θ₃ : ℝ) :
+    ‖su3WeylDenominator θ₁ θ₂ θ₃‖ =
+      8 * |Real.sin ((θ₁ - θ₂) / 2)| * |Real.sin ((θ₂ - θ₃) / 2)| * |Real.sin ((θ₁ - θ₃) / 2)| := by
+  rw [su3WeylDenominator]
+  rw [norm_mul, norm_mul]
+  rw [abs_exp_sub_exp θ₁ θ₂, abs_exp_sub_exp θ₂ θ₃, abs_exp_sub_exp θ₁ θ₃]
+  ring
+
 end QM
 
 end
