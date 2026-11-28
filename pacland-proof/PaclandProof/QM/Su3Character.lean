@@ -36,6 +36,34 @@ theorem su3_adjoint_char_dim : su3AdjointCharacter 0 0 = 8 := by
   simp [su3AdjointCharacter, su3FundamentalCharacter]
   norm_num
 
+/-- **The unit-norm torus exponential**: `‖e^{iθ}‖ = 1` (the SU(3) torus element lies on the unit
+circle). -/
+lemma su3_exp_unit_norm (θ : ℝ) : ‖Complex.exp (Complex.I * θ)‖ = 1 := by
+  rw [mul_comm Complex.I (θ : ℂ)]
+  exact Complex.norm_exp_ofReal_mul_I θ
+
+/-- **The SU(3) Weyl bound**: the fundamental character is bounded by its dimension `3` —
+`‖χ_(1,0)(θ₁,θ₂)‖ ≤ 3`. The SU(3) analog of the SU(2) `su2_character_weyl_bound`, the input that
+makes the heat-kernel character expansion well-behaved. -/
+theorem su3_fundamental_char_bounded (θ₁ θ₂ : ℝ) :
+    ‖su3FundamentalCharacter θ₁ θ₂‖ ≤ 3 := by
+  rw [su3FundamentalCharacter]
+  let a : ℂ := Complex.exp (Complex.I * θ₁)
+  let b : ℂ := Complex.exp (Complex.I * θ₂)
+  let c : ℂ := Complex.exp (-(Complex.I * (θ₁ + θ₂)))
+  have htri : ‖a + b + c‖ ≤ ‖a‖ + ‖b‖ + ‖c‖ := by
+    nlinarith [norm_add_le a b, norm_add_le (a + b) c]
+  have hna : ‖a‖ = 1 := su3_exp_unit_norm θ₁
+  have hnb : ‖b‖ = 1 := su3_exp_unit_norm θ₂
+  have hnc : ‖c‖ = 1 := by
+    dsimp [c]
+    rw [show -(Complex.I * (θ₁ + θ₂)) = Complex.I * (-(θ₁ + θ₂)) by ring_nf]
+    simpa [Complex.ofReal_neg, Complex.ofReal_add] using su3_exp_unit_norm (-(θ₁ + θ₂))
+  calc
+    ‖su3FundamentalCharacter θ₁ θ₂‖ = ‖a + b + c‖ := by rfl
+    _ ≤ ‖a‖ + ‖b‖ + ‖c‖ := htri
+    _ = 3 := by rw [hna, hnb, hnc]; norm_num
+
 end QM
 
 end
