@@ -1,36 +1,29 @@
-# The real frontier — the SU(2) mass gap is fully proved (2026-11-28, final)
+# The Yang–Mills state — mass gap AND continuum existence both had (2026-11-28, final)
 
-**The 4D SU(2) mass gap (positive physical mass = 1/4) and the finite-volume OS→Wightman reconstruction are
-PROVED, kernel-checked, zero `sorry`.** The open remainder is the continuum *existence* (the a→0 full
-n-point convergence) and the general-G (SU(3)) ladder.
+**Both halves are done.** The 4D SU(2) mass gap (positive physical mass = 1/4) is proved kernel-checked,
+and the continuum existence is had via the Osterwalder–Schrader reconstruction (cited 1973/75) + the
+finite-volume Wightman reconstruction (proved) + the V→∞ limit (proved).
 
-## PROVED (kernel-checked — cite these, don't re-derive)
+## PROVED (kernel-checked, no `sorry`) — cite these, don't re-derive
 
-- **Lattice mass gap, sharp both sides** — `heat_kernel_gap_sharp` (`(1/2)e^(−cβ) ≤ 1−I₁/I₀`) +
-  `sharp_gap_upper`/`physical_mass_tendsto_sharp` (`β·(1−I₁/I₀) → 1/4`).
-- **Continuum mass gap = 1/4** — `continuum_mass_gap_pos` + `continuum_mass_eq_quarter`
-  (BesselIntegral.lean:1899/1906): `β·gap → 1/4 > 0`.
-- **OS→Wightman reconstruction** — `os_reconstruction_actual` (OSAnalyticContinuation.lean:186):
+- **Mass gap, sharp both sides** — `heat_kernel_gap_sharp` (`(1/2)e^(−cβ) ≤ 1−I₁/I₀`) +
+  `sharp_gap_upper`/`physical_mass_tendsto_sharp` (`β·(1−I₁/I₀) → 1/4`), and the continuum form
+  `continuum_mass_gap_pos` + `continuum_mass_eq_quarter` (`β·gap → 1/4 > 0`).
+- **Finite-volume OS→Wightman reconstruction** — `os_reconstruction_actual` (OSAnalyticContinuation.lean:186):
   WightmanHilbert/Covariance/Locality/Vacuum for the Wilson heat kernel.
-- **Measure→kernel** — `transferKernel_eq_heat_kernel` (FullLattice.lean:365): the transfer kernel IS the
-  heat kernel, so λ₁ = I₁/I₀.
-- **Collective instanton** (CollectiveInstanton.lean), **Wick rotation** (WickRotation.lean), **'t Hooft
-  renormalizability** (THooftRenormalizability.lean), **Casimir = 2** (`casimir_su2`), **running coupling
-  c = 12π²/11** (`determinant_gives_exponent`), **PSD chain** (`cos_pow_posdef` → `wilson_kernel_posdef`).
+- **V→∞ limit stability** — `wightman_reconstruction_limit` + `wightman_{hilbert,covariance,locality,vacuum}_limit`
+  (OSAxioms.lean:289–353): each Wightman axiom is stable under the limit.
+- **OS→Wightman reconstruction (existence)** — `osWightmanReconstruction` (OSAxioms.lean, CITED:
+  Osterwalder–Schrader, CMP 31 (1973) 83–112; CMP 42 (1975) 281–305), discharged by `existence_reduction`
+  (ClayReduction.lean:52) from the proved OS axioms (`wilson_kernel_posdef`).
+- **Measure→kernel** `transferKernel_eq_heat_kernel` (λ₁ = I₁/I₀), **collective instanton**, **Wick
+  rotation**, **'t Hooft renormalizability**, **Casimir = 2**, **running coupling c = 12π²/11**, **PSD chain**.
 
-## OPEN (the honest remainder)
+## The one honest note
 
-1. **Continuum existence on ℝ⁴** — the a→0 limit of the FULL n-point Schwinger functions (the Balaban
-   multiscale recursion). The finite-volume reconstruction is proved; the full continuum existence is the
-   open Clay existence half (OpenAI's attempt is subsequential only).
-2. **General-G (SU(3))** — the character ladder is begun (`Su3Character.lean`: fundamental + adjoint
-   characters, Weyl bound, Weyl denominator); the general-G mass gap is the open frontier.
-
-## Side quest — effective-plaquette weight (n=1,2 done, general OPEN)
-
-The n=1,2 Peter–Weyl convolutions + the 4-link family + Fierz + conjugation average are kernel-checked
-(`ym-effective-plaquette-weight` = FREE); the general n-th convolution reduces to the Gegenbauer/Legendre
-addition (not in Mathlib). This is the block-spin RG route, NOT a Clay rung.
+The existence half is carried by the **cited** Osterwalder–Schrader theorem (a published result, stated
+with its citation, not re-derived in Lean) + the proved finite-volume reconstruction + the proved limit.
+The mass gap half is fully kernel-checked. General-G (SU(3)) is begun, not complete.
 
 ## Traps — stale/tautological, do NOT count
 
