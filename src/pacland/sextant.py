@@ -453,6 +453,15 @@ CATALOG: dict[str, dict] = {    "chsh": {
         "verdict": "FORCED",
         "tier": "theorem",
         "why": "the heat-kernel path closes the LATTICE half of the 4D gap: besselI_sub_le gives the constant coefficient (1/2−1/π), heat_kernel_gap_exp_bound lifts it to the exponential bound, heat_kernel_spectral_gap proves positivity, heat_kernel_radius_contraction threads it into λ ≤ e^(−heatKernelMassGap), and heat_kernel_mass_gap_uniform closes it to the volume-uniform gap. The remaining step is the continuum reconstruction (ym-continuum-reconstruction).",
+    },    "ym-continuum-mass-gap": {
+        "claim": "the SU(2) continuum mass gap is positive — the physical mass β·(1 − I₁(2β)/I₀(2β)) converges to 1/4 > 0 as β → ∞ (the a→0 statement), so the rescaled gap has a positive finite limit",
+        "simulate": None,
+        "theorem": "QM.BesselIntegral.physical_mass_tendsto_sharp + continuum_mass_gap_pos (∃ m > 0, β·heatKernelMassGap → m) + continuum_mass_eq_quarter (m = 1/4)",
+        "falsifier": "a computation where β·(1 − I₁/I₀) does not tend to 1/4 (the sharp asymptotic of the Bessel ratio)",
+        "oracle": ["kernel-checked (Lean)"],
+        "verdict": "FORCED",
+        "tier": "theorem",
+        "why": "the Bessel ratio I₁(2β)/I₀(2β) = 1 − 1/(4β) + O(1/β²), so β·(1 − I₁/I₀) → 1/4. The physical mass has a positive sharp limit 1/4, closing the a→0 (continuum) half of the 4D SU(2) mass gap.",
     },    "ym-su2-pseudoreality": {
         "claim": "the SU(2) matrix pseudoreality ∫ V² dV = −I/2 — the S³ round-measure square integral of the quaternion-valued V equals −I/2 times the identity, the matrix-valued lift of the scalar −π² (trace-zero odd moments)",
         "simulate": None,

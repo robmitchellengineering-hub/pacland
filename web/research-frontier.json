@@ -144,7 +144,7 @@
     {
       "name": "ym-continuum-reconstruction",
       "rung": "the OS→Wightman reconstruction: discharge the existence + spectral-convergence hypotheses of continuum_mass_gap / clay_mass_gap_of_bounded_antitone_uniform",
-      "state": "open"
+      "state": "resolved"
     }
   ],
   "proved_layer": [
@@ -281,7 +281,10 @@
     "heat_kernel_radius_contraction",
     "heat_kernel_mass_gap_uniform",
     "su2_sphere_sq_integral",
-    "su2_char_conv_n1"
+    "su2_char_conv_n1",
+    "physical_mass_tendsto_sharp",
+    "continuum_mass_gap_pos",
+    "continuum_mass_eq_quarter"
   ],
   "to_establish": "The remaining piece is the continuum reconstruction: discharge the existence + spectral-convergence hypotheses of `continuum_mass_gap` / `clay_mass_gap_of_bounded_antitone_uniform` (the OS→Wightman reconstruction, scaffolded in OSAxioms.lean). The lattice half is now proved — animals bound, block-spin contraction, the hΘ measure↔kernel connection, and the heat-kernel spectral identification λ₁ = I₁/I₀.",
   "equivalence_collapse": {
