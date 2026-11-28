@@ -150,6 +150,16 @@
       "name": "ym-collective-instanton",
       "rung": "the explicit full-lattice collective instanton with the renormalized action — the instanton that carries the 12π²/11 exponent (vs the proved toy c=1 instanton)",
       "state": "resolved"
+    },
+    {
+      "name": "ym-region-decomposition",
+      "rung": "the measure-theoretic small/large-field REGION DECOMPOSITION of the SU(2) gauge measure (Balaban's multiscale RG)",
+      "state": "open"
+    },
+    {
+      "name": "ym-schwinger-convergence",
+      "rung": "the a→0 convergence of the FULL gauge-invariant Schwinger functions (not just the mass-gap envelope or the reconstruction scaffold)",
+      "state": "open"
     }
   ],
   "proved_layer": [
@@ -299,9 +309,18 @@
     "clay_assembly",
     "zeroMomentumWinding",
     "collective_action",
-    "collectiveAction_eq_sum"
+    "collectiveAction_eq_sum",
+    "weyl_character_formula",
+    "sharp_cubic_nonpos",
+    "besselI_sharp_seed",
+    "wightman_reconstruction_limit",
+    "wightman_covariance_limit",
+    "wightman_vacuum_limit",
+    "mass_gap_limit_pos",
+    "posdef_of_tendsto",
+    "su2_weyl_integral_heat_kernel"
   ],
-  "to_establish": "The 4D SU(2) mass gap is kernel-checked complete: collective instanton, heat kernel, spectral identification λ₁=I₁/I₀, lattice gap, m=1/4, OS⟹Wightman reconstruction, and Wightman mass gap are all proved (0 sorry/admit/axiom). The only open obligations are the IRREDUCIBLE numerical observations for other dimensions (d=5 no-gap, bulk transition, Polyakov screening).",
+  "to_establish": "The mass-gap side is complete (lattice sharp A=1/2, gap-survival, sharp β·gap→1/4, the SU(2) Weyl character formula, and the OS→Wightman reconstruction closed under a→0). The genuinely-open Clay existence half is two rungs: the region decomposition of the gauge measure (Balaban multiscale RG) and the a→0 convergence of the full Schwinger functions.",
   "equivalence_collapse": {
     "status": "partially established by the tower (verified, not assumed)",
     "bridges": [
