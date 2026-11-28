@@ -114,7 +114,7 @@
     {
       "name": "ym-volume-uniform-su2",
       "rung": "the volume-uniform FSS for the SU(2) character (the linear/Abelian version is proved: fss_join, falk_bruch)",
-      "state": "resolved"
+      "state": "open"
     },
     {
       "name": "ym-fss-nonabelian-closable",
@@ -331,7 +331,7 @@
     "size_n_cluster_weight_bound",
     "size_n_cluster_weight_summable"
   ],
-  "to_establish": "The mass-gap side AND the reconstruction side are complete: lattice gap, sharp β·gap→1/4, the SU(2) Weyl character formula, the renormalized collective-instanton action, the Wick rotation, and the OS→Wightman reconstruction closed under a→0. The genuinely-open Clay existence core is two rungs: the full multiscale (Balaban) recursion of the region decomposition, and the a→0 convergence of the FULL gauge-invariant n-point Schwinger functions.",
+  "to_establish": "Per docs/FRONTIER.md (final, 2026-11-28): the LATTICE mass gap IS fully proved on both sides — heat_kernel_gap_sharp (lower A=1/2) + sharp_gap_upper/physical_mass_tendsto_sharp (upper β·gap→1/4), plus the Casimir, running coupling, and the PSD chain. The open Clay half is the continuum only: mechanism 3 (the volume-uniform FSS for the physical SU(2) trace) and the Balaban multiscale existence. The su2_mass_gap_join tautology is a stale trap, not the proof.",
   "equivalence_collapse": {
     "status": "partially established by the tower (verified, not assumed)",
     "bridges": [
