@@ -847,3 +847,38 @@ theorem su3_heat_kernel_lower_bound (β θ₁ θ₂ : ℝ) (hβ : 0 ≤ β) :
     have hle : -3 ≤ su3WilsonAction θ₁ θ₂ := su3_wilson_action_ge_neg_three θ₁ θ₂
     exact mul_le_mul_of_nonneg_left hle hβ
   exact Real.exp_le_exp.mpr h
+
+/-- **The SU(3) partition-function positivity**: `0 < ∫∫ e^{β·Re χ_fund}·|Δ|²` for `β ≥ 0` (the trivial
+heat-kernel coefficient `c₀ > 0`), via the lower bound `e^{β·Re χ_fund} ≥ e^{−3β}` and the Weyl volume
+`∫∫|Δ|² = 24π²`. The well-definedness of the spectral gap `λ₁ = c_fund/c₀`. -/
+theorem su3_partition_pos (β : ℝ) (hβ : 0 ≤ β) :
+    0 < ∫ θ₁ in (0 : ℝ)..(2 * Real.pi), ∫ θ₂ in (0 : ℝ)..(2 * Real.pi),
+        Real.exp (β * su3WilsonAction θ₁ θ₂) * ‖su3WeylDenominator θ₁ θ₂ (-(θ₁ + θ₂))‖ ^ 2 := by
+  -- ∫∫ e^{β·Re χ_fund}·|Δ|² ≥ e^{−3β}·∫∫|Δ|² = e^{−3β}·24π² > 0
+  have hnonneg : 0 ≤ ∫ θ₁ in (0 : ℝ)..(2 * Real.pi), ∫ θ₂ in (0 : ℝ)..(2 * Real.pi),
+      (Real.exp (β * su3WilsonAction θ₁ θ₂) - Real.exp (-3 * β)) * ‖su3WeylDenominator θ₁ θ₂ (-(θ₁ + θ₂))‖ ^ 2 := by
+    apply intervalIntegral.integral_nonneg
+    intro θ₁ hθ₁
+    apply intervalIntegral.integral_nonneg
+    intro θ₂ hθ₂
+    exact mul_nonneg (sub_nonneg.mpr (su3_heat_kernel_lower_bound β θ₁ θ₂ hβ)) (sq_nonneg _)
+  have hdecomp : ∫ θ₁ in (0 : ℝ)..(2 * Real.pi), ∫ θ₂ in (0 : ℝ)..(2 * Real.pi),
+        Real.exp (β * su3WilsonAction θ₁ θ₂) * ‖su3WeylDenominator θ₁ θ₂ (-(θ₁ + θ₂))‖ ^ 2
+      = Real.exp (-3 * β) * (∫ θ₁ in (0 : ℝ)..(2 * Real.pi), ∫ θ₂ in (0 : ℝ)..(2 * Real.pi),
+          ‖su3WeylDenominator θ₁ θ₂ (-(θ₁ + θ₂))‖ ^ 2)
+        + ∫ θ₁ in (0 : ℝ)..(2 * Real.pi), ∫ θ₂ in (0 : ℝ)..(2 * Real.pi),
+          (Real.exp (β * su3WilsonAction θ₁ θ₂) - Real.exp (-3 * β)) * ‖su3WeylDenominator θ₁ θ₂ (-(θ₁ + θ₂))‖ ^ 2 := by
+    rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => by ring))]
+    rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_add)]
+    · rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_const_mul)]
+      rw [intervalIntegral.integral_const_mul]
+      ring
+    · exact (by continuity)
+    · exact (by continuity)
+  rw [hdecomp]
+  have hvol : ∫ θ₁ in (0 : ℝ)..(2 * Real.pi), ∫ θ₂ in (0 : ℝ)..(2 * Real.pi),
+      ‖su3WeylDenominator θ₁ θ₂ (-(θ₁ + θ₂))‖ ^ 2 = 24 * Real.pi ^ 2 := su3_weyl_measure_normalized
+  rw [hvol]
+  have hpos : 0 < Real.exp (-3 * β) * (24 * Real.pi ^ 2) := by
+    positivity
+  nlinarith [hpos, hnonneg]
