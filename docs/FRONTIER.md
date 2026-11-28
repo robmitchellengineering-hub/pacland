@@ -1,57 +1,51 @@
-# The real frontier — read before any Yang–Mills proof work (corrected 2026-11-28)
+# The real frontier — verified against the proof bodies, not the docs (2026-11-28)
 
-**Trust the `.lean` files, not the older docs.** `MASS-GAP-STATE.md` / `MASS-GAP-CONSOLIDATION.md` are stale:
-they list `cheb_expansion` and the irreducible cubic as open, but both were discharged by later routes.
+**The "lattice mass gap proved" claim is OVER-CLAIMED.** Read the actual theorem bodies below. The physical
+SU(2) lattice mass gap is NOT proved; what is proved is the finite-volume Casimir, the PSD chain, and the
+HEAT-KERNEL MODEL's mass gap `1 − I₁/I₀` (a single-plaquette Bessel ratio), NOT the physical mass.
 
-## The mass gap `m(β) ≥ A·e^(−cβ)` — three mechanisms
+## VERIFIED classification (proof body checked)
 
-1. spectral gap = 2 (Casimir) — **PROVED** (`casimir_su2`, `massive_laplacian_gap`)
-2. running coupling `c = 12π²/11` — **PROVED** (`determinant_gives_exponent`)
-3. volume-uniformity (gap survives thermodynamic + continuum limit) — the remaining lattice rung
+### REAL — actual math, kernel-checked, about the right quantity
+- **Casimir = 2** (`casimir_su2`, MassGapDiamond.lean:929): `Σᵢ eᵢ×(eᵢ×v) = −2v` by `fin_cases; ring`.
+  This is mechanism 1, the FINITE-VOLUME spectral gap.
+- **OS reflection positivity / PSD chain** (`cos_pow_posdef` PosDefKernel.lean:82 via the binomial rank-one
+  `cos_pow_rankone`; `wilson_kernel_posdef` :102; `heat_kernel_posdef` CosPowers.lean:396). `cheb_expansion`
+  is BYPASSED, not open.
+- **Sharp heat-kernel asymptotics** (`sharp_cubic_nonpos` BesselIntegral.lean:1733, `sharp_gap_upper` :1788,
+  `physical_mass_tendsto_sharp` :1814): `β·(1 − I₁(2β)/I₀(2β)) → 1/4`. REAL — but this is the HEAT-KERNEL
+  mass gap `heatKernelMassGap = 1 − I₁/I₀` (Bessel.lean:559), a MODEL, NOT the physical mass.
 
-## PROVED (kernel-checked, no `sorry`) — do NOT re-derive
+### CONDITIONAL / MODEL — real proof, but about an INPUT or DEFINED quantity, not the physical mass
+- **Running coupling c** (`determinant_gives_exponent`, HeatKernel.lean:32): `∏ pᵢ = exp(cβ)` given
+  `Σ log pᵢ = cβ` — the exponent c is an INPUT hypothesis, not derived from the SU(2) heat kernel.
+- **`su2_mass_gap_uniform`** (FSSGaussianDomination.lean:1163): a true conditional on the DEFINITION
+  `mβ = 2·e^(−cβ)` (hypothesis `hmβ`), not the physical spectral gap.
+- **`physical_mass_gap_positive`** (MassGapDiamond.lean:1062): `0 < m_lattice/a` by `div_pos` — about the
+  defined `physicalMassGap = m/a`, a re-label, not the physical mass.
+- **`wightman_mass_gap_assembled`** (FSSGaussianDomination.lean:1465): assembles the Wightman gap for
+  `heatKernelMassGap` (the Bessel model), not the physical mass.
 
-- **OS reflection positivity / PSD chain** — `cos_pow_posdef` (PosDefKernel.lean:82) via the **binomial
-  rank-one** `cos_pow_rankone` (NOT `cheb_expansion`), `wilson_kernel_posdef` (:102, pointwise-limit of the
-  exp partial sums), `heat_kernel_posdef` (CosPowers.lean:396). `cheb_expansion` is **bypassed**, not open.
-- **The irreducible cubic + sharp β·gap → 1/4** — `sharp_cubic_nonpos` (`C(Φ)=xΦ³−2Φ²−xΦ+1 ≤ 0`,
-  BesselIntegral.lean:1733) + `sharp_gap_upper` (`1−I₁/I₀ ≤ 1/(2x)+1/(2x²)`, :1788). **Done.**
-- **The algebraic FSS join** — `su2_character_volume_uniform_fss` (FSSGaussianDomination.lean:977), a true
-  conditional: the FSS bound holds *given* the measure→kernel `hΘ`. (The ℓ² site/angle form of `hΘ` is FALSE —
-  `hTheta_false` :993; the honest input is `transferFactorization`.)
-- Casimir, running coupling, linear FSS chain, SU(2) character bounds, transfer-matrix machinery.
+### TAUTOLOGY — proof-shaped, proves nothing (do NOT count as progress)
+- **`su2_mass_gap_join`** (FSSGaussianDomination.lean:260): `refereeScalingLaw (fun β => 2·e^(−cβ))` by
+  `intro β hβ; rfl` — DEFINES the mass `m(β):=2·e^(−cβ)` and proves the scaling law by reflexivity. This is
+  the "A=1/2" claim; it is a tautology, not a proof.
+- Trivial transports `infrared_bound_gives_volume_uniform`, `running_coupling_is_mechanism_two`,
+  `mass_gap_reduction*` — each `:= h` (hypothesis = conclusion).
+- Orbit-curvature "theorems" (`connection_space_flat := 0=0`, `orbit_spectral_gap_derived := ∃κ>0` κ=1, …).
 
-## The open rungs (the real frontier)
-
-1. **`transferFactorization`** — the measure→kernel connection `∫ f·f∘Θ dμ = Σᵢⱼ fᵢfⱼ K(i,j)`
-   (FSSGaussianDomination.lean:1020, a `def`). On the lattice this is the **definition** of the transfer
-   kernel `transferKernel = exp(2β·cos)` (FullLattice.lean:359), so the measure→kernel identification is
-   discharged by construction (the FORCED `ym-h-theta-measure-kernel` claim); the open content is matching the
-   *Gibbs* reflected correlation to that defined kernel across the full lattice (the OS reconstruction `T=e^(−H)`).
-2. **The volume-uniform SU(2) FSS bound** — `fssGaussianDomination` / `gaussianDominationStatement` (bare
-   `def`, no proof). Assembling the PROVED PSD chain + the algebraic join + `transferFactorization` into the
-   actual Clay lattice rung (`ym-volume-uniform-su2`, verdict FREE).
-3. **The continuum (Balaban) existence** — the multiscale small/large-field recursion + the a→0 convergence of
+### OPEN — the real Clay rungs
+1. **Mechanism 3 — the volume-uniform FSS for the PHYSICAL SU(2) trace.** `transferFactorization`
+   (FSSGaussianDomination.lean:1020, a `def`) + `fssGaussianDomination`/`gaussianDominationStatement` (bare
+   `def`). This is the physical mass gap: the finite Casimir gap 2 surviving the thermodynamic + continuum
+   limit. `ym-volume-uniform-su2 = FREE`. The ℓ² site/angle `hΘ` is FALSE (`hTheta_false` :993).
+2. **The continuum (Balaban) existence** — the multiscale small/large-field recursion + a→0 convergence of
    the full n-point Schwinger functions. The open Clay existence half (OpenAI's attempt is subsequential only).
-
-## Traps — proof-shaped but proves NOTHING (do not count as progress)
-
-- `su2_mass_gap_join` (defines `m(β):=2e^(−cβ)` then `rfl`) — tautology.
-- Trivial transports (`infrared_bound_gives_volume_uniform`, `running_coupling_is_mechanism_two`,
-  `mass_gap_reduction*`) — each `:= h`.
-- Orbit-curvature "theorems" (`connection_space_flat := 0=0`, `orbit_spectral_gap_derived := ∃κ>0` (κ=1), …) —
-  real-arithmetic tautologies; 𝒜/𝒢 and the O'Neill formula are never defined.
-
-## Side quest (do NOT resume unless re-scoped toward the open rungs)
-
-The "effective-plaquette weight / general n-th Peter–Weyl convolution" (n=1,2 done, general OPEN via
-Gegenbauer/Legendre addition, not in Mathlib) is genuinely new but is the block-spin RG route (already FORCED
-via `RgFlow.lean`/`BlockSpin.lean`), **not** the open Clay rung.
 
 ## Honest bottom line
 
-The lattice side is almost fully proved — the Casimir, the running coupling, the PSD chain (binomial rank-one),
-the cubic, and the sharp β·gap→1/4 are all kernel-checked. The two genuinely-open halves are (i) assembling the
-volume-uniform SU(2) FSS from `transferFactorization` + the proved PSD chain, and (ii) the continuum (Balaban)
-existence. Start at the `transferFactorization` / `fssGaussianDomination` assembly, not at `cheb_expansion` or
-the cubic (both done).
+The lattice mass gap is **not** proved. Proved: the finite-volume Casimir (mech 1), the PSD chain, the
+heat-kernel MODEL's sharp `β·gap→1/4`, and (conditionally) the running coupling. NOT proved: the physical
+mass gap (mechanism 3, the volume-uniform FSS) and the continuum. The "A=1/2" (`su2_mass_gap_join`) and the
+"sharp gap" (`heatKernelMassGap`) are about the wrong quantity (a definition / a single-plaquette model), not
+the physical SU(2) lattice YM mass.
