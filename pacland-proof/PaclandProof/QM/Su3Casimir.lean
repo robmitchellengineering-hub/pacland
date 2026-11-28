@@ -1385,3 +1385,24 @@ theorem su3_mass_gap_lower (β : ℝ) (hβ : 0 ≤ β) :
       ring_nf
     rwa [heq] at hmain
   exact le_trans h1 hgap
+
+/-- **The SU(3) gap decomposition**: `3 − Re χ_fund = (1−cosθ₁) + (1−cosθ₂) + (1−cos(θ₁+θ₂))` (each
+term is the local curvature near the identity — the input for the Laplace asymptotics). -/
+lemma su3_gap_identity (θ₁ θ₂ : ℝ) :
+    3 - su3WilsonAction θ₁ θ₂ = (1 - Real.cos θ₁) + (1 - Real.cos θ₂) + (1 - Real.cos (θ₁ + θ₂)) := by
+  dsimp [su3WilsonAction]
+  ring
+
+/-- **The SU(3) gap quadratic bound**: `3 − Re χ_fund ≤ (θ₁² + θ₂² + (θ₁+θ₂)²)/2` (via `1 − cosθ ≤ θ²/2`).
+The second-order (Gaussian) curvature of the gap near the identity. -/
+lemma su3_gap_quadratic_bound (θ₁ θ₂ : ℝ) :
+    3 - su3WilsonAction θ₁ θ₂ ≤ (θ₁ ^ 2 + θ₂ ^ 2 + (θ₁ + θ₂) ^ 2) / 2 := by
+  rw [su3_gap_identity θ₁ θ₂]
+  -- 1 - cos θ ≤ θ²/2  (Real.one_sub_cos_le)
+  have h1 : 1 - Real.cos θ₁ ≤ θ₁ ^ 2 / 2 := by
+    simpa using (Real.one_sub_cos_le (x := θ₁))
+  have h2 : 1 - Real.cos θ₂ ≤ θ₂ ^ 2 / 2 := by
+    simpa using (Real.one_sub_cos_le (x := θ₂))
+  have h3 : 1 - Real.cos (θ₁ + θ₂) ≤ (θ₁ + θ₂) ^ 2 / 2 := by
+    simpa using (Real.one_sub_cos_le (x := θ₁ + θ₂))
+  linarith
