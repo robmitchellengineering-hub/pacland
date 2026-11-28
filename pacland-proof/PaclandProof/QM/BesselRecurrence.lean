@@ -1917,4 +1917,69 @@ theorem su2_effective_plaquette_weight (x : ℝ) (A B : Matrix (Fin 2) (Fin 2) �
   · exact (by continuity : Continuous (fun θ₁ : ℝ => (1 : ℂ) * (Real.sin θ₁)^2)).intervalIntegrable 0 Real.pi
   · exact (by continuity : Continuous (fun θ₁ : ℝ => (x : ℂ) * (Matrix.trace (su2SphereQuaternion θ₁ θ₂ φ * A) + Matrix.trace (su2SphereQuaternion θ₁ θ₂ φ * B)) * (Real.sin θ₁)^2)).intervalIntegrable 0 Real.pi
 
+/-- `∫₀^π cos(4·θ) = 0` (half-period). -/
+theorem integral_cos_four_half_period_zero : ∫ θ in (0 : ℝ)..Real.pi, Real.cos (4 * θ) = 0 := by
+  rw [intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le (le_of_lt Real.pi_pos) (by continuity)
+    (fun θ _ => by
+      have h : HasDerivAt (fun t : ℝ => Real.sin (4 * t) / 4) (Real.cos (4 * θ)) θ := by
+        simpa using ((Real.hasDerivAt_sin (4 * θ)).comp θ (hasDerivAt_const_mul 4 θ (hasDerivAt_id θ))).const_mul (1 / 4)
+      simpa [one_div] using h)]
+  rw [show Real.sin (4 * Real.pi) = 0 by simpa using (Real.sin_periodic 2 0)]
+  rw [Real.sin_zero]
+  ring
+
+/-- `∫₀^π cos²(2θ) = π/2` (via `cos² = (1 + cos 4θ)/2`). -/
+theorem integral_cos_sq_two_half : ∫ θ in (0 : ℝ)..Real.pi, (Real.cos (2 * θ))^2 = Real.pi / 2 := by
+  rw [intervalIntegral.integral_congr (fun θ _ => by rw [Real.cos_sq]; ring)]
+  rw [intervalIntegral.integral_add]
+  · rw [intervalIntegral.integral_const]
+    rw [intervalIntegral.integral_const_mul]
+    rw [integral_cos_four_half_period_zero]
+    ring
+  · exact (by continuity : Continuous (fun θ : ℝ => (1 : ℝ) / 2)).intervalIntegrable 0 Real.pi
+  · exact (by continuity : Continuous (fun θ : ℝ => Real.cos (4 * θ) / 2)).intervalIntegrable 0 Real.pi
+
+/-- `∫₀^π cos²θ·sin²θ = π/8` (via `cos²·sin² = (1 − cos²2θ)/4`). -/
+theorem integral_cos_sq_sin_sq : ∫ θ in (0 : ℝ)..Real.pi, (Real.cos θ)^2 * (Real.sin θ)^2 = Real.pi / 8 := by
+  rw [intervalIntegral.integral_congr (fun θ _ => by
+    rw [Real.cos_sq, Real.sin_sq]
+    ring_nf
+    rw [Real.cos_sq]] )]
+  rw [intervalIntegral.integral_sub]
+  · rw [intervalIntegral.integral_const]
+    rw [intervalIntegral.integral_const_mul]
+    rw [integral_cos_sq_two_half]
+    ring
+  · exact (by continuity : Continuous (fun θ : ℝ => (1 : ℝ) / 4)).intervalIntegrable 0 Real.pi
+  · exact (by continuity : Continuous (fun θ : ℝ => (Real.cos (2 * θ))^2 / 4)).intervalIntegrable 0 Real.pi
+
+/-- **The 4th-order x₀ moment**: `∫₀^π cos⁴θ·sin²θ = π/16` (via `2∫cos⁴sin² = ∫cos²sin² = π/8`). -/
+theorem integral_cos_four_sin_sq : ∫ θ in (0 : ℝ)..Real.pi, (Real.cos θ)^4 * (Real.sin θ)^2 = Real.pi / 16 := by
+  rw [intervalIntegral.integral_congr (fun θ _ => by
+    rw [show (Real.cos θ)^4 = (Real.cos θ)^2 * (Real.cos θ)^2 by ring]
+    ring)]
+  rw [intervalIntegral.integral_congr (fun θ _ => by
+    rw [Real.sin_sq]
+    ring)]
+  rw [intervalIntegral.integral_sub]
+  · rw [intervalIntegral.integral_congr (fun θ _ => by
+      rw [show (Real.cos θ)^2 = 1 - (Real.sin θ)^2 by rw [Real.sin_sq]; ring]
+      ring)]
+    rw [intervalIntegral.integral_sub]
+    · rw [show ∫ θ in (0 : ℝ)..Real.pi, (Real.cos θ)^2 = Real.pi / 2 by
+        rw [intervalIntegral.integral_congr (fun θ _ => by rw [Real.cos_sq]; ring)]
+        rw [intervalIntegral.integral_add]
+        · rw [intervalIntegral.integral_const]
+          rw [intervalIntegral.integral_const_mul]
+          rw [integral_cos_two_half_period_zero]
+          ring
+        · exact (by continuity : Continuous (fun θ : ℝ => (1 : ℝ) / 2)).intervalIntegrable 0 Real.pi
+        · exact (by continuity : Continuous (fun θ : ℝ => Real.cos (2 * θ) / 2)).intervalIntegrable 0 Real.pi]
+      rw [integral_cos_sq_sin_sq]
+      ring
+    · exact (by continuity : Continuous (fun θ : ℝ => (Real.cos θ)^2)).intervalIntegrable 0 Real.pi
+    · exact (by continuity : Continuous (fun θ : ℝ => (Real.cos θ)^2 * (Real.sin θ)^2)).intervalIntegrable 0 Real.pi
+  · exact (by continuity : Continuous (fun θ : ℝ => (Real.cos θ)^2)).intervalIntegrable 0 Real.pi
+  · exact (by continuity : Continuous (fun θ : ℝ => (Real.cos θ)^4 * (Real.sin θ)^2)).intervalIntegrable 0 Real.pi
+
 
