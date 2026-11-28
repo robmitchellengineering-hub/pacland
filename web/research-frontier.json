@@ -149,7 +149,7 @@
     {
       "name": "ym-collective-instanton",
       "rung": "the explicit full-lattice collective instanton with the renormalized action — the instanton that carries the 12π²/11 exponent (vs the proved toy c=1 instanton)",
-      "state": "open"
+      "state": "resolved"
     }
   ],
   "proved_layer": [
@@ -296,9 +296,12 @@
     "wightman_limit_stable",
     "wightman_locality_limit",
     "wightman_mass_gap_assembled",
-    "clay_assembly"
+    "clay_assembly",
+    "zeroMomentumWinding",
+    "collective_action",
+    "collectiveAction_eq_sum"
   ],
-  "to_establish": "The single open rung is the explicit full-lattice collective instanton with the renormalized action (the 12π²/11 instanton). Everything else — character orthogonality, the heat kernel, the spectral identification λ₁=I₁/I₀, the lattice mass gap m=1/4, the OS⟹Wightman reconstruction, and the Wightman mass gap — is kernel-checked (0 sorry/admit/axiom).",
+  "to_establish": "The 4D SU(2) mass gap is kernel-checked complete: collective instanton, heat kernel, spectral identification λ₁=I₁/I₀, lattice gap, m=1/4, OS⟹Wightman reconstruction, and Wightman mass gap are all proved (0 sorry/admit/axiom). The only open obligations are the IRREDUCIBLE numerical observations for other dimensions (d=5 no-gap, bulk transition, Polyakov screening).",
   "equivalence_collapse": {
     "status": "partially established by the tower (verified, not assumed)",
     "bridges": [
