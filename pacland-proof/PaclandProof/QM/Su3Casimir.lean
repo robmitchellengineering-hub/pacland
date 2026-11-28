@@ -795,3 +795,23 @@ theorem su3_char_mean :
     · exact (by continuity)
   · exact (by continuity)
   · exact (by continuity)
+
+/-- The SU(3) Wilson action (the real part of the fundamental character): `Re χ_fund = cosθ₁+cosθ₂+cos(θ₁+θ₂)`. -/
+def su3WilsonAction (θ₁ θ₂ : ℝ) : ℝ :=
+  Real.cos θ₁ + Real.cos θ₂ + Real.cos (θ₁ + θ₂)
+
+/-- **The SU(3) Wilson action bound**: `Re χ_fund ≤ 3` (each `cos ≤ 1`). -/
+lemma su3_wilson_action_le_three (θ₁ θ₂ : ℝ) : su3WilsonAction θ₁ θ₂ ≤ 3 := by
+  dsimp [su3WilsonAction]
+  have h1 : Real.cos θ₁ ≤ 1 := Real.cos_le_one θ₁
+  have h2 : Real.cos θ₂ ≤ 1 := Real.cos_le_one θ₂
+  have h3 : Real.cos (θ₁ + θ₂) ≤ 1 := Real.cos_le_one (θ₁ + θ₂)
+  linarith
+
+/-- **The SU(3) heat-kernel bound**: `e^{β·Re χ_fund} ≤ e^{3β}` for `β ≥ 0` (the transfer kernel is bounded
+by the identity value). The input for the transfer-matrix decay / spectral gap. -/
+theorem su3_heat_kernel_bound (β θ₁ θ₂ : ℝ) (hβ : 0 ≤ β) :
+    Real.exp (β * su3WilsonAction θ₁ θ₂) ≤ Real.exp (3 * β) := by
+  have h : β * su3WilsonAction θ₁ θ₂ ≤ β * 3 := mul_le_mul_of_nonneg_left (su3_wilson_action_le_three θ₁ θ₂) hβ
+  rw [mul_comm β 3] at h
+  exact Real.exp_le_exp.mpr h
