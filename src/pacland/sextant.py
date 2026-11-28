@@ -621,6 +621,17 @@ CATALOG: dict[str, dict] = {    "chsh": {
         "why": "supplies (part of) the hconv input to continuum_mass_gap — but only SUBSEQUENTIALLY (uniqueness of the infinite-volume limit not proved), so it does not by itself feed the carry-through. The mass gap is explicitly NOT claimed. Provisional Gross-committee judgment only; no journal peer review, no Clay ruling. Not imported into pacland (separate Mathlib, incompatible tower).",
     },
 
+    "ym-effective-plaquette-weight": {
+        "claim": "the exact effective-plaquette weight of the SU(2) block-spin step — ∫ e^{x·χ₁(U₂A)}·e^{x·χ₁(U₂B)} dU₂ = Σₙ cₙ(x)²·χₙ(A⁻¹B)/(n+1) via the n-th Peter-Weyl convolution ∫ χₙ(U₂A)·χₘ(U₂B) dU₂ = δₘₙ·χₙ(A⁻¹B)/(n+1) and the Weyl character formula e^{x·cos θ}·sin θ = Σₙ 2(n+1)·Iₙ₊₁(x)/x·sin((n+1)θ)",
+        "simulate": None,
+        "theorem": "the n=1 convolution su2_char_conv_n1 (∫χ₁(U₂A)χ₁(U₂B)=χ₁(A⁻¹B)/2, merged #642) + the n=2 convolution su2_char2_conv (∫χ₂(U₂A)χ₂(U₂B)=χ₂(A⁻¹B)/3) + su2_coupling_advance_x2 (the block-spin coupling advance x′=x²/2) + su2_effective_plaquette_weight + the 4-link family (su2_4link_trace_integral, su2_4link4_trace_integral) + su2_fierz + su2_pauli_conj_sum_four/_cross + su2_conj_inv_integral (∫U₂BU₂⁻¹=Tr(B)·I/2) + su2_cayley_hamilton + su2_char_fusion + weyl_character_formula + su2_chebyshev_phi_integral_2 (n=2 Gegenbauer φ-reduction)",
+        "falsifier": "a block-spin effective weight that is not the positive character expansion Σₙ cₙ(x)²·χₙ/(n+1) with cₙ = 2(n+1)Iₙ₊₁(x)/x, or a coupling advance ≠ x²/2",
+        "oracle": ["kernel-checked (Lean) — the n=1,2 cases + the coupling advance + the 4-link/Fierz machinery"],
+        "verdict": "FREE",
+        "tier": "conditional",
+        "why": "the n=1 and n=2 Peter-Weyl convolutions, the block-spin coupling advance x′=x²/2, the Weyl character formula, and the whole 4-link/Fierz/conjugation-average machinery are kernel-checked (zero sorry), but the GENERAL n-th convolution ∫χₙ(U₂A)χₘ(U₂B)=δₘₙ·χₙ(A⁻¹B)/(n+1) and hence the exact weight Σₙ cₙ(x)²χₙ(A⁻¹B)/(n+1) remain OPEN — they reduce to the Gegenbauer/Wigner-D (Legendre) character-addition formula, a substantial body not yet in the tower (the n=2 φ-reduction is landed; the arbitrary-n addition is not). The Clay problem is NOT solved by this: the lattice mass gap is proved, the continuum (Balaban) induction is the open half.",
+    },
+
 }
 
 VERDICT_GLYPH = {"FORCED": "●", "FREE": "○", "IMPOSSIBLE": "✕", "IRREDUCIBLE": "◐"}
