@@ -830,3 +830,20 @@ and `su3_fundamental_casimir` = 16/3). -/
 theorem su3_casimir_ratio_eq_general :
     (12 / (16 / 3) : ℂ) = 2 * (3 : ℂ) ^ 2 / ((3 : ℂ) ^ 2 - 1) := by
   norm_num
+
+/-- **The SU(3) Wilson action lower bound**: `−3 ≤ Re χ_fund` (each `cos ≥ −1`). -/
+lemma su3_wilson_action_ge_neg_three (θ₁ θ₂ : ℝ) : -3 ≤ su3WilsonAction θ₁ θ₂ := by
+  dsimp [su3WilsonAction]
+  have h1 : -1 ≤ Real.cos θ₁ := Real.neg_one_le_cos θ₁
+  have h2 : -1 ≤ Real.cos θ₂ := Real.neg_one_le_cos θ₂
+  have h3 : -1 ≤ Real.cos (θ₁ + θ₂) := Real.neg_one_le_cos (θ₁ + θ₂)
+  linarith
+
+/-- **The SU(3) heat-kernel lower bound**: `e^{−3β} ≤ e^{β·Re χ_fund}` for `β ≥ 0` (the transfer kernel is
+bounded below by the minimal Wilson action value). The input for the partition-function positivity. -/
+theorem su3_heat_kernel_lower_bound (β θ₁ θ₂ : ℝ) (hβ : 0 ≤ β) :
+    Real.exp (-3 * β) ≤ Real.exp (β * su3WilsonAction θ₁ θ₂) := by
+  have h : -3 * β ≤ β * su3WilsonAction θ₁ θ₂ := by
+    have hle : -3 ≤ su3WilsonAction θ₁ θ₂ := su3_wilson_action_ge_neg_three θ₁ θ₂
+    exact mul_le_mul_of_nonneg_left hle hβ
+  exact Real.exp_le_exp.mpr h
