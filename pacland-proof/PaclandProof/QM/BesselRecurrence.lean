@@ -2010,4 +2010,52 @@ theorem su2_x0_four_nested :
   rw [integral_cos_four_sin_sq]
   ring
 
+/-- **The cross moment `∫x₀²x₁²`**: `∫∫∫ cos²θ₁·sin⁴θ₁·cos²θ₂·sin θ₂ = π²/12`. -/
+theorem su2_direction_moment_x0_sq_x1_sq :
+    ∫ θ₁ in (0 : ℝ)..Real.pi, ∫ θ₂ in (0 : ℝ)..Real.pi, ∫ φ in (0 : ℝ)..(2 * Real.pi),
+        (Real.cos θ₁)^2 * (Real.sin θ₁)^4 * (Real.cos θ₂)^2 * Real.sin θ₂ = Real.pi ^ 2 / 12 := by
+  rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ =>
+    intervalIntegral.integral_const))]
+  rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => by ring))]
+  rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_const_mul)]
+  rw [intervalIntegral.integral_congr (fun θ₁ _ => by
+    rw [intervalIntegral.integral_const_mul]
+    rw [integral_cos_sq_sin]
+    ring)]
+  rw [intervalIntegral.integral_const_mul]
+  rw [integral_cos_sq_sin_four]
+  ring
+
+/-- **The cross moment `∫x₀²x₂²`**: `∫∫∫ cos²θ₁·sin⁴θ₁·sin³θ₂·cos²φ = π²/12`. -/
+theorem su2_direction_moment_x0_sq_x2_sq :
+    ∫ θ₁ in (0 : ℝ)..Real.pi, ∫ θ₂ in (0 : ℝ)..Real.pi, ∫ φ in (0 : ℝ)..(2 * Real.pi),
+        (Real.cos θ₁)^2 * (Real.sin θ₁)^4 * (Real.sin θ₂)^3 * (Real.cos φ)^2 = Real.pi ^ 2 / 12 := by
+  rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ =>
+    intervalIntegral.integral_const_mul))]
+  rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => by ring))]
+  rw [intervalIntegral.integral_const_mul]
+  rw [intervalIntegral.integral_congr (fun θ₁ _ => by
+    rw [intervalIntegral.integral_const_mul]
+    rw [integral_sin_cube]
+    ring)]
+  rw [intervalIntegral.integral_const_mul]
+  rw [integral_cos_sq_sin_four, integral_cos_sq_full]
+  ring
+
+/-- **The cross moment `∫x₀²x₃²`**: `∫∫∫ cos²θ₁·sin⁴θ₁·sin³θ₂·sin²φ = π²/12`. -/
+theorem su2_direction_moment_x0_sq_x3_sq :
+    ∫ θ₁ in (0 : ℝ)..Real.pi, ∫ θ₂ in (0 : ℝ)..Real.pi, ∫ φ in (0 : ℝ)..(2 * Real.pi),
+        (Real.cos θ₁)^2 * (Real.sin θ₁)^4 * (Real.sin θ₂)^3 * (Real.sin φ)^2 = Real.pi ^ 2 / 12 := by
+  rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ =>
+    intervalIntegral.integral_const_mul))]
+  rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => by ring))]
+  rw [intervalIntegral.integral_const_mul]
+  rw [intervalIntegral.integral_congr (fun θ₁ _ => by
+    rw [intervalIntegral.integral_const_mul]
+    rw [integral_sin_cube]
+    ring)]
+  rw [intervalIntegral.integral_const_mul]
+  rw [integral_cos_sq_sin_four, integral_sin_sq_full]
+  ring
+
 
