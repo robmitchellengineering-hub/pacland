@@ -806,4 +806,14 @@ theorem su2_conj_inv_generic (c : ℂ) (X B : Matrix (Fin 2) (Fin 2) ℂ) :
   <;> simp [complex_I_sq]
   <;> ring
 
+/-- **The trace-square identity**: `Tr(U)² = Tr(U²) + 2` for `det U = 1` (via `su2_trace_identity U U`). This is
+the `χ₂` relation `Tr(U)² − 1 = Tr(U²) + 1`. -/
+theorem su2_trace_sq_eq_trace_sq_add_two (U : Matrix (Fin 2) (Fin 2) ℂ) (hU : U.det = 1) :
+    Matrix.trace U * Matrix.trace U = Matrix.trace (U^2) + 2 := by
+  have h := su2_trace_identity U U hU
+  rw [← pow_two] at h
+  rw [Matrix.nonsing_inv_mul U (isUnit_iff_ne_zero.mpr (by rw [hU]; norm_num))] at h
+  rw [su2_trace_one] at h
+  exact h.symm
+
 end QM
