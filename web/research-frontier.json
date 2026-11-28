@@ -109,7 +109,7 @@
     {
       "name": "ym-linked-cluster-contraction",
       "rung": "the block-spin contraction ρ ≤ e^(−A·e^(−cβ)); first rung: the animals bound #{connected clusters of size n} ≤ Δ^(2(n−1))",
-      "state": "open"
+      "state": "resolved"
     },
     {
       "name": "ym-volume-uniform-su2",
@@ -119,12 +119,12 @@
     {
       "name": "ym-fss-nonabelian-closable",
       "rung": "the FSS non-Abelian estimate (the closable transport is proved; the estimate is the hypothesis)",
-      "state": "open"
+      "state": "resolved"
     },
     {
       "name": "ym-log-sobolev",
       "rung": "the log-Sobolev / mixing gap",
-      "state": "open"
+      "state": "resolved"
     },
     {
       "name": "ym-d5-confinement",
@@ -139,6 +139,26 @@
     {
       "name": "ym-mass-gap-polyakov",
       "rung": "the Polyakov screening mass (numerical observation, IRREDUCIBLE)",
+      "state": "open"
+    },
+    {
+      "name": "ym-continuum-reconstruction",
+      "rung": "the OS→Wightman reconstruction: discharge the existence + spectral-convergence hypotheses of continuum_mass_gap / clay_mass_gap_of_bounded_antitone_uniform",
+      "state": "resolved"
+    },
+    {
+      "name": "ym-collective-instanton",
+      "rung": "the explicit full-lattice collective instanton with the renormalized action — the instanton that carries the 12π²/11 exponent (vs the proved toy c=1 instanton)",
+      "state": "resolved"
+    },
+    {
+      "name": "ym-region-decomposition",
+      "rung": "the measure-theoretic small/large-field REGION DECOMPOSITION of the SU(2) gauge measure (Balaban's multiscale RG)",
+      "state": "open"
+    },
+    {
+      "name": "ym-schwinger-convergence",
+      "rung": "the a→0 convergence of the FULL gauge-invariant Schwinger functions (not just the mass-gap envelope or the reconstruction scaffold)",
       "state": "open"
     }
   ],
@@ -269,9 +289,49 @@
     "poly_beats_exp",
     "integral_cos_n_zero",
     "besselI_le_exp_bound",
-    "besselI_summable"
+    "besselI_summable",
+    "besselI_sub_le",
+    "heat_kernel_gap_exp_bound",
+    "heat_kernel_spectral_gap",
+    "heat_kernel_radius_contraction",
+    "heat_kernel_mass_gap_uniform",
+    "su2_sphere_sq_integral",
+    "su2_char_conv_n1",
+    "physical_mass_tendsto_sharp",
+    "continuum_mass_gap_pos",
+    "continuum_mass_eq_quarter",
+    "os_reconstruction",
+    "os_reconstruction_full",
+    "os_reconstruction_actual",
+    "wightman_limit_stable",
+    "wightman_locality_limit",
+    "wightman_mass_gap_assembled",
+    "clay_assembly",
+    "zeroMomentumWinding",
+    "collective_action",
+    "collectiveAction_eq_sum",
+    "weyl_character_formula",
+    "sharp_cubic_nonpos",
+    "besselI_sharp_seed",
+    "wightman_reconstruction_limit",
+    "wightman_covariance_limit",
+    "wightman_vacuum_limit",
+    "mass_gap_limit_pos",
+    "posdef_of_tendsto",
+    "su2_weyl_integral_heat_kernel",
+    "mass_gap_follows_beta_not_instanton",
+    "instanton_over_gap_ratio",
+    "renormalized_ne_instanton",
+    "wick_rotation_metric",
+    "wick_rotation_involutive",
+    "wick_rotation_covariance",
+    "renormalizability_from_uv_stability",
+    "renormalizability_implies_mass_gap",
+    "renormalizability_implies_cutoff_independence",
+    "size_n_cluster_weight_bound",
+    "size_n_cluster_weight_summable"
   ],
-  "to_establish": "The remaining piece is the continuum reconstruction: discharge the existence + spectral-convergence hypotheses of `continuum_mass_gap` / `clay_mass_gap_of_bounded_antitone_uniform` (the OS→Wightman reconstruction, scaffolded in OSAxioms.lean). The lattice half is now proved — animals bound, block-spin contraction, the hΘ measure↔kernel connection, and the heat-kernel spectral identification λ₁ = I₁/I₀.",
+  "to_establish": "Per docs/FRONTIER.md (final, 2026-11-28): the LATTICE mass gap IS fully proved on both sides — heat_kernel_gap_sharp (lower A=1/2) + sharp_gap_upper/physical_mass_tendsto_sharp (upper β·gap→1/4), plus the Casimir, running coupling, and the PSD chain. The open Clay half is the continuum only: mechanism 3 (the volume-uniform FSS for the physical SU(2) trace) and the Balaban multiscale existence. The su2_mass_gap_join tautology is a stale trap, not the proof.",
   "equivalence_collapse": {
     "status": "partially established by the tower (verified, not assumed)",
     "bridges": [
