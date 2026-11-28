@@ -1860,4 +1860,61 @@ theorem su2_u2_first_moment_zero :
     simp]
   <;> ring
 
+/-- **The trace first moment** `∫ Tr(U₂A) dU₂ = 0`: the trace form of `∫ U₂ dU₂ = 0`. -/
+theorem su2_trace_first_moment_zero (A : Matrix (Fin 2) (Fin 2) ℂ) :
+    ∫ θ₁ in (0 : ℝ)..Real.pi, ∫ θ₂ in (0 : ℝ)..Real.pi, ∫ φ in (0 : ℝ)..(2 * Real.pi),
+        Matrix.trace (su2SphereQuaternion θ₁ θ₂ φ * A) * (Real.sin θ₁)^2 * Real.sin θ₂ = 0 := by
+  rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ =>
+    intervalIntegral.integral_congr (fun φ _ => by
+      rw [Matrix.trace_mul_comm]
+      ring)))]
+  rw [← ContinuousLinearMap.integral_comp_comm]
+  · rw [← ContinuousLinearMap.integral_comp_comm]
+    · rw [← ContinuousLinearMap.integral_comp_comm]
+      · rw [su2_u2_first_moment_zero]
+        simp
+      · exact (by fun_prop : ContinuousLinearMap (Matrix (Fin 2) (Fin 2) ℂ) ℂ)
+    · exact (by fun_prop : ContinuousLinearMap (Matrix (Fin 2) (Fin 2) ℂ) ℂ)
+  · exact (by fun_prop : ContinuousLinearMap (Matrix (Fin 2) (Fin 2) ℂ) ℂ)
+
+/-- **The effective-plaquette weight** (linear approximation, exact): `∫ (1 + x·χ₁(U₂A))·(1 + x·χ₁(U₂B)) dU₂ =
+1 + x²/2·χ₁(A⁻¹B)` — the two-plaquette average collapses to the coupling advance `x′ = x²/2`. -/
+theorem su2_effective_plaquette_weight (x : ℝ) (A B : Matrix (Fin 2) (Fin 2) ℂ) (hA : A.det = 1) :
+    (1 / (2 * Real.pi ^ 2) : ℂ) • ∫ θ₁ in (0 : ℝ)..Real.pi, ∫ θ₂ in (0 : ℝ)..Real.pi, ∫ φ in (0 : ℝ)..(2 * Real.pi),
+        ((1 : ℂ) + (x : ℂ) * Matrix.trace (su2SphereQuaternion θ₁ θ₂ φ * A)) * ((1 : ℂ) + (x : ℂ) * Matrix.trace (su2SphereQuaternion θ₁ θ₂ φ * B)) * (Real.sin θ₁)^2 * Real.sin θ₂
+      = 1 + (x : ℂ)^2 / 2 * Matrix.trace (A⁻¹ * B) := by
+  rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => intervalIntegral.integral_congr (fun φ _ => by ring)))]
+  rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => intervalIntegral.integral_add))]
+  rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => intervalIntegral.integral_add))]
+  rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_add)]
+  rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_add)]
+  rw [intervalIntegral.integral_add]
+  rw [intervalIntegral.integral_add]
+  · -- the three terms: ∫1, ∫x(χ₁+χ₁'), ∫x²χ₁χ₁'
+    rw [show (1 / (2 * Real.pi ^ 2) : ℂ) • ∫ θ₁, ∫ θ₂, ∫ φ, (1 : ℂ) * (sin θ₁)^2 * sin θ₂ = 1 by
+      rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => intervalIntegral.integral_congr (fun φ _ => by ring)))]
+      rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => intervalIntegral.integral_const_mul))]
+      rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_const_mul)]
+      rw [intervalIntegral.integral_const_mul]
+      rw [su2_volume_nested]
+      norm_num [Real.pi_ne_zero]
+      ring]
+    rw [show (1 / (2 * Real.pi ^ 2) : ℂ) • ∫ θ₁, ∫ θ₂, ∫ φ, ((x : ℂ) * (Matrix.trace (su2SphereQuaternion θ₁ θ₂ φ * A) + Matrix.trace (su2SphereQuaternion θ₁ θ₂ φ * B))) * (sin θ₁)^2 * sin θ₂ = 0 by
+      rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => intervalIntegral.integral_congr (fun φ _ => by ring)))]
+      rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => intervalIntegral.integral_add))]
+      rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_add)]
+      rw [intervalIntegral.integral_add]
+      rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => intervalIntegral.integral_const_mul))]
+      rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_const_mul)]
+      rw [intervalIntegral.integral_const_mul]
+      rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => intervalIntegral.integral_const_mul))]
+      rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_const_mul)]
+      rw [intervalIntegral.integral_const_mul]
+      rw [su2_trace_first_moment_zero A, su2_trace_first_moment_zero B]
+      ring]
+    rw [su2_char_conv_n1 A B hA]
+    ring
+  · exact (by continuity : Continuous (fun θ₁ : ℝ => (1 : ℂ) * (Real.sin θ₁)^2)).intervalIntegrable 0 Real.pi
+  · exact (by continuity : Continuous (fun θ₁ : ℝ => (x : ℂ) * (Matrix.trace (su2SphereQuaternion θ₁ θ₂ φ * A) + Matrix.trace (su2SphereQuaternion θ₁ θ₂ φ * B)) * (Real.sin θ₁)^2)).intervalIntegrable 0 Real.pi
+
 
