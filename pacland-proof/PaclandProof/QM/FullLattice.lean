@@ -863,4 +863,25 @@ theorem su2_pauli_conj_sum_four_cross (A B C : Matrix (Fin 2) (Fin 2) ℂ) :
   <;> simp [complex_I_sq]
   <;> ring
 
+/-- **The inverse-trace relation**: `Tr(A⁻¹·B) = Tr(A)·Tr(B) − Tr(A·B)` for `det A = 1` (via `su2_trace_identity`).
+The key `A⁻¹B` → `A,B` relation for the n=2 convolution. -/
+theorem su2_trace_inv_mul (A B : Matrix (Fin 2) (Fin 2) ℂ) (hA : A.det = 1) :
+    Matrix.trace (A⁻¹ * B) = Matrix.trace A * Matrix.trace B - Matrix.trace (A * B) := by
+  have h := su2_trace_identity A B hA
+  rw [← h]
+  ring
+
+/-- **The inverse trace equals the trace**: `Tr(A⁻¹) = Tr(A)` for `det A = 1` (the SU(2) reality `Tr(U⁻¹)=Tr(U)`). -/
+theorem su2_trace_inv_eq (A : Matrix (Fin 2) (Fin 2) ℂ) (hA : A.det = 1) :
+    Matrix.trace (A⁻¹) = Matrix.trace A := by
+  have h := su2_trace_identity A (1 : Matrix (Fin 2) (Fin 2) ℂ) hA
+  rw [Matrix.mul_one] at h
+  rw [su2_trace_one] at h
+  -- h : Tr(A) + Tr(A⁻¹) = Tr(A)·2
+  calc
+    Matrix.trace (A⁻¹) = Matrix.trace A * 2 - Matrix.trace A := by
+      rw [← h]
+      ring
+    _ = Matrix.trace A := by ring
+
 end QM
