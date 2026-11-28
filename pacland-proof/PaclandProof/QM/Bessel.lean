@@ -1333,4 +1333,14 @@ theorem su2_character_orthonormal {n m : ℕ} :
     rw [if_neg h]
     ring
 
+/-- **The n=2 character (triple-angle)**: `sin(3θ) = sin θ·(4cos²θ − 1)`, i.e. `χ₂(θ) = sin(3θ)/sin θ =
+4cos²θ − 1 = Tr(U(θ))² − 1`. The fundamental-series character `χ₂` as the trace² − 1. -/
+theorem su2_char2_triple (θ : ℝ) :
+    Real.sin (3 * θ) = Real.sin θ * (4 * (Real.cos θ)^2 - 1) := by
+  rw [Real.sin_three_mul]
+  rw [show Real.sin θ ^ 3 = Real.sin θ * (1 - Real.cos θ ^ 2) by
+    rw [show Real.sin θ ^ 3 = Real.sin θ * Real.sin θ ^ 2 by ring]
+    rw [Real.sin_sq]]
+  ring
+
 end QM
