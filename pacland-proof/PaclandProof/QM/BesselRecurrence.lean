@@ -2173,4 +2173,47 @@ theorem su2_char_conv_torus_diag (n : ℕ) (θ_A θ_B : ℝ) :
   · exact (by continuity : Continuous (fun θ₂ : ℝ => Real.cos ((n + 1 : ℝ) * (θ_A - θ_B)) * (Real.sin θ₂)^2)).intervalIntegrable 0 Real.pi
   · exact (by continuity : Continuous (fun θ₂ : ℝ => Real.cos ((n + 1 : ℝ) * (θ_A + θ_B) + 2 * (n + 1 : ℝ) * θ₂) * (Real.sin θ₂)^2)).intervalIntegrable 0 Real.pi
 
+/-- **The n-th φ-angle cosine orthogonality**: `∫₀^{2π} cos((n+1)(φ−φ_A))·cos((n+1)(φ−φ_B)) dφ =
+π·cos((n+1)(φ_A−φ_B))`. Generalizes `cos_phi_orthogonality` (the n=0 case): the product-to-sum gives a constant
+(integrates to `2π·cos((n+1)(φ_A−φ_B))`) and a full-period cosine `cos(2(n+1)φ − C)` (vanishes). -/
+theorem su2_cos_phi_orthogonality_n (n : ℕ) (φ_A φ_B : ℝ) :
+    ∫ φ in (0 : ℝ)..(2 * Real.pi), Real.cos ((n + 1 : ℝ) * (φ - φ_A)) * Real.cos ((n + 1 : ℝ) * (φ - φ_B)) = Real.pi * Real.cos ((n + 1 : ℝ) * (φ_A - φ_B)) := by
+  have hprod : ∀ φ : ℝ, Real.cos ((n + 1 : ℝ) * (φ - φ_A)) * Real.cos ((n + 1 : ℝ) * (φ - φ_B))
+      = (Real.cos ((n + 1 : ℝ) * (φ_A - φ_B)) + Real.cos (2 * (n + 1 : ℝ) * φ - (n + 1 : ℝ) * (φ_A + φ_B))) / 2 := by
+    intro φ
+    have hsum : Real.cos ((n + 1 : ℝ) * (φ - φ_A) + (n + 1 : ℝ) * (φ - φ_B)) + Real.cos ((n + 1 : ℝ) * (φ - φ_A) - (n + 1 : ℝ) * (φ - φ_B))
+        = 2 * (Real.cos ((n + 1 : ℝ) * (φ - φ_A)) * Real.cos ((n + 1 : ℝ) * (φ - φ_B))) := by
+      nlinarith [Real.cos_add ((n + 1 : ℝ) * (φ - φ_A)) ((n + 1 : ℝ) * (φ - φ_B)), Real.cos_sub ((n + 1 : ℝ) * (φ - φ_A)) ((n + 1 : ℝ) * (φ - φ_B))]
+    have harg1 : (n + 1 : ℝ) * (φ - φ_A) + (n + 1 : ℝ) * (φ - φ_B) = 2 * (n + 1 : ℝ) * φ - (n + 1 : ℝ) * (φ_A + φ_B) := by ring
+    have harg2 : (n + 1 : ℝ) * (φ - φ_A) - (n + 1 : ℝ) * (φ - φ_B) = (n + 1 : ℝ) * (φ_B - φ_A) := by ring
+    rw [harg1, harg2] at hsum
+    rw [show (n + 1 : ℝ) * (φ_B - φ_A) = -((n + 1 : ℝ) * (φ_A - φ_B)) by ring] at hsum
+    rw [Real.cos_neg] at hsum
+    nlinarith [hsum]
+  rw [intervalIntegral.integral_congr (fun φ _ => hprod φ)]
+  rw [intervalIntegral.integral_div, intervalIntegral.integral_add]
+  · have hconst : ∫ φ in (0 : ℝ)..(2 * Real.pi), Real.cos ((n + 1 : ℝ) * (φ_A - φ_B)) = 2 * Real.pi * Real.cos ((n + 1 : ℝ) * (φ_A - φ_B)) := by
+      rw [intervalIntegral.integral_const]
+      ring
+    have hcos2 : ∫ φ in (0 : ℝ)..(2 * Real.pi), Real.cos (2 * (n + 1 : ℝ) * φ - (n + 1 : ℝ) * (φ_A + φ_B)) = 0 := by
+      have hderiv : ∀ φ : ℝ, HasDerivAt (fun t : ℝ => Real.sin (2 * (n + 1 : ℝ) * t - (n + 1 : ℝ) * (φ_A + φ_B)) / (2 * (n + 1 : ℝ))) (Real.cos (2 * (n + 1 : ℝ) * φ - (n + 1 : ℝ) * (φ_A + φ_B))) φ := by
+        intro φ
+        have hsin : HasDerivAt (fun t : ℝ => Real.sin (2 * (n + 1 : ℝ) * t - (n + 1 : ℝ) * (φ_A + φ_B))) (2 * (n + 1 : ℝ) * Real.cos (2 * (n + 1 : ℝ) * φ - (n + 1 : ℝ) * (φ_A + φ_B))) φ := by
+          have hlin : HasDerivAt (fun t : ℝ => 2 * (n + 1 : ℝ) * t - (n + 1 : ℝ) * (φ_A + φ_B)) (2 * (n + 1 : ℝ)) φ := by
+            simpa using ((hasDerivAt_const_mul (2 * (n + 1 : ℝ)) φ (hasDerivAt_id φ)).sub (hasDerivAt_const φ ((n + 1 : ℝ) * (φ_A + φ_B))))
+          exact (Real.hasDerivAt_sin (2 * (n + 1 : ℝ) * φ - (n + 1 : ℝ) * (φ_A + φ_B))).comp φ hlin
+        have hnz : 2 * (n + 1 : ℝ) ≠ 0 := by norm_num [show (n : ℝ) + 1 ≠ 0 by positivity]
+        simpa [div_eq_mul_inv, mul_assoc, hnz] using hsin.const_mul (1 / (2 * (n + 1 : ℝ)))
+      rw [intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le (by nlinarith [Real.pi_pos]) (by continuity) (fun φ hφ => hderiv φ)]
+      have hper : Real.sin (2 * (n + 1 : ℝ) * (2 * Real.pi) - (n + 1 : ℝ) * (φ_A + φ_B)) = Real.sin (2 * (n + 1 : ℝ) * 0 - (n + 1 : ℝ) * (φ_A + φ_B)) := by
+        rw [show 2 * (n + 1 : ℝ) * (2 * Real.pi) - (n + 1 : ℝ) * (φ_A + φ_B) = (-((n + 1 : ℝ) * (φ_A + φ_B))) + (4 * (n + 1) : ℕ) * Real.pi by ring]
+        rw [Real.sin_add_int_mul_two_pi (4 * (n + 1))]
+        rw [show 2 * (n + 1 : ℝ) * 0 - (n + 1 : ℝ) * (φ_A + φ_B) = -((n + 1 : ℝ) * (φ_A + φ_B)) by ring]
+      rw [hper]
+      ring
+    rw [hconst, hcos2]
+    ring
+  · exact (by continuity : Continuous (fun φ : ℝ => Real.cos ((n + 1 : ℝ) * (φ_A - φ_B)))).intervalIntegrable 0 (2 * Real.pi)
+  · exact (by continuity : Continuous (fun φ : ℝ => Real.cos (2 * (n + 1 : ℝ) * φ - (n + 1 : ℝ) * (φ_A + φ_B)))).intervalIntegrable 0 (2 * Real.pi)
+
 
