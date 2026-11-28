@@ -145,6 +145,14 @@ lemma exp_mul_I_add_exp_neg_mul_I (b : ℝ) :
   simp
   ring
 
+/-- **The SU(3) adjoint character is real** — `χ_adj = |χ_fund|² − 1 = normSq(χ_fund) − 1`, a real-valued
+class function (the trace of an SU(3) matrix is complex, but the adjoint's is real). -/
+theorem su3_adjoint_char_real (θ₁ θ₂ : ℝ) :
+    (su3AdjointCharacter θ₁ θ₂).im = 0 := by
+  dsimp [su3AdjointCharacter]
+  simp [Complex.normSq_apply]
+  ring
+
 end QM
 
 end
