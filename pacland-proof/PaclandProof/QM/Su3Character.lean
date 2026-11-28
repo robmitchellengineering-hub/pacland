@@ -153,6 +153,13 @@ theorem su3_adjoint_char_real (θ₁ θ₂ : ℝ) :
   simp [Complex.normSq_apply]
   ring
 
+/-- **`e^{I·b} + e^{−I·b} = 2cos b`** — the cosine identity with `I` on the left (matching the torus
+exponents `I·θ`), the input for the SU(3) character's cosine form. -/
+lemma exp_I_mul_add_exp_neg_I_mul (b : ℝ) :
+    Complex.exp (Complex.I * (b : ℂ)) + Complex.exp (-(Complex.I * (b : ℂ))) = 2 * (Real.cos b : ℂ) := by
+  rw [mul_comm Complex.I (b : ℂ)]
+  exact exp_mul_I_add_exp_neg_mul_I b
+
 end QM
 
 end
