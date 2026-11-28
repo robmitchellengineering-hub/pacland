@@ -909,4 +909,24 @@ theorem su2_trace_sq_mul (A B : Matrix (Fin 2) (Fin 2) ℂ) (hA : A.det = 1) :
   rw [Matrix.one_mul]
   simp [smul_eq_mul]
 
+/-- **The quaternion product trace**: `Tr((x₀·I + i·x⃗·σ⃗)·(y₀·I + i·y⃗·σ⃗)) = 2·(x₀·y₀ − x⃗·y⃗)` — the scalar part of
+the product, i.e. the product-angle `cos θ_{UV}`. The key to the character addition formula. -/
+theorem su2_quaternion_mul_trace (x₀ y₀ : ℝ) (x y : Fin 3 → ℝ) :
+    Matrix.trace (su2Quaternion x₀ x * su2Quaternion y₀ y) = 2 * (x₀ * y₀ - ∑ i : Fin 3, x i * y i) := by
+  unfold su2Quaternion
+  simp [Matrix.mul_apply, Matrix.add_apply, Matrix.smul_apply, smul_eq_mul, Matrix.one_apply_eq, Matrix.trace, Fin.sum_univ_two, su2PauliVec, su2Pauli1, su2Pauli2, su2Pauli3, Fin.sum_univ_three, complex_I_sq]
+  ring_nf
+  norm_num [complex_I_sq]
+  ring
+
+/-- **The sphere-product trace**: `Tr(su2SphereQuaternion θ₁ θ₂ φ · (y₀,y⃗)) = 2·(cos θ₁·y₀ − sin θ₁·(u⃗·y⃗))` where
+`u⃗ = (cos θ₂, sin θ₂ cos φ, sin θ₂ sin φ)`. -/
+theorem su2_sphere_mul_trace (θ₁ θ₂ φ y₀ : ℝ) (y : Fin 3 → ℝ) :
+    Matrix.trace (su2SphereQuaternion θ₁ θ₂ φ * su2Quaternion y₀ y)
+      = 2 * (Real.cos θ₁ * y₀ - Real.sin θ₁ * (Real.cos θ₂ * y 0 + Real.sin θ₂ * Real.cos φ * y 1 + Real.sin θ₂ * Real.sin φ * y 2)) := by
+  unfold su2SphereQuaternion
+  rw [su2_quaternion_mul_trace]
+  simp [Fin.sum_univ_three]
+  ring
+
 end QM
