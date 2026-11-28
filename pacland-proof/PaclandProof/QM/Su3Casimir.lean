@@ -1417,3 +1417,25 @@ lemma su3_wilson_action_ge_quadratic (θ₁ θ₂ : ℝ) :
   have h2 : 1 - θ₂ ^ 2 / 2 ≤ Real.cos θ₂ := Real.one_sub_sq_div_two_le_cos
   have h3 : 1 - (θ₁ + θ₂) ^ 2 / 2 ≤ Real.cos (θ₁ + θ₂) := Real.one_sub_sq_div_two_le_cos
   linarith
+
+/-- **The SU(3) Weyl density polynomial upper bound**: `|Δ|² ≤ (θ₁−θ₂)²·(θ₁+2θ₂)²·(2θ₁+θ₂)²`
+(via `|sin x| ≤ |x|`, so `64·sin²(x/2) ≤ x²`). The degree-6 bound that makes the near-identity Gaussian
+integral finite. -/
+lemma su3_weyl_density_le_poly (θ₁ θ₂ : ℝ) :
+    ‖su3WeylDenominator θ₁ θ₂ (-(θ₁ + θ₂))‖ ^ 2 ≤ (θ₁ - θ₂) ^ 2 * (θ₁ + 2 * θ₂) ^ 2 * (2 * θ₁ + θ₂) ^ 2 := by
+  rw [su3_weyl_density θ₁ θ₂]
+  have h1 : (Real.sin ((θ₁ - θ₂) / 2))^2 ≤ ((θ₁ - θ₂) / 2)^2 := by
+    have h : |Real.sin ((θ₁ - θ₂) / 2)| ≤ |(θ₁ - θ₂) / 2| := Real.abs_sin_le_abs ((θ₁ - θ₂) / 2)
+    have hsq := sq_le_sq.mpr h
+    simpa [sq_abs, abs_sq] using hsq
+  have h2 : (Real.sin ((θ₁ + 2 * θ₂) / 2))^2 ≤ ((θ₁ + 2 * θ₂) / 2)^2 := by
+    have h : |Real.sin ((θ₁ + 2 * θ₂) / 2)| ≤ |(θ₁ + 2 * θ₂) / 2| := Real.abs_sin_le_abs ((θ₁ + 2 * θ₂) / 2)
+    have hsq := sq_le_sq.mpr h
+    simpa [sq_abs, abs_sq] using hsq
+  have h3 : (Real.sin ((2 * θ₁ + θ₂) / 2))^2 ≤ ((2 * θ₁ + θ₂) / 2)^2 := by
+    have h : |Real.sin ((2 * θ₁ + θ₂) / 2)| ≤ |(2 * θ₁ + θ₂) / 2| := Real.abs_sin_le_abs ((2 * θ₁ + θ₂) / 2)
+    have hsq := sq_le_sq.mpr h
+    simpa [sq_abs, abs_sq] using hsq
+  have hnonneg : (0 : ℝ) ≤ 64 ∧ 0 ≤ (Real.sin ((θ₁ - θ₂) / 2))^2 ∧ 0 ≤ (Real.sin ((θ₁ + 2 * θ₂) / 2))^2 ∧ 0 ≤ (Real.sin ((2 * θ₁ + θ₂) / 2))^2 := by
+    refine ⟨by norm_num, sq_nonneg _, sq_nonneg _, sq_nonneg _⟩
+  nlinarith [mul_le_mul (mul_le_mul h1 h2 (sq_nonneg _) (sq_nonneg _)) h3 (sq_nonneg _) (by positivity : (0 : ℝ) ≤ 64 * (Real.sin ((θ₁ - θ₂) / 2))^2 * (Real.sin ((θ₁ + 2 * θ₂) / 2))^2)]
