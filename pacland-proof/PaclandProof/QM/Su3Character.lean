@@ -80,6 +80,15 @@ theorem su3_weyl_denominator_antisymm (θ₁ θ₂ θ₃ : ℝ) :
   dsimp [su3WeylDenominator]
   ring
 
+/-- **`e^{ib} − e^{−ib} = 2i·sin b`** (the complex sine identity at a real argument, via Euler's formula). -/
+lemma exp_mul_I_sub_exp_neg_mul_I (b : ℝ) :
+    Complex.exp ((b : ℂ) * Complex.I) - Complex.exp (-((b : ℂ) * Complex.I)) = 2 * Complex.I * (Real.sin b : ℂ) := by
+  rw [← Complex.cos_add_sin_I (b : ℂ)]
+  rw [show -((b : ℂ) * Complex.I) = (-(b : ℂ)) * Complex.I by ring]
+  rw [← Complex.cos_sub_sin_I (b : ℂ)]
+  simp
+  ring
+
 end QM
 
 end
