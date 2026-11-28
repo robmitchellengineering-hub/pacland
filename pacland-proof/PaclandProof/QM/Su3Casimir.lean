@@ -114,3 +114,22 @@ theorem su3_fundamental_char_norm (θ₁ θ₂ : ℝ) :
        Complex.exp (Complex.I * (θ₁ + 2 * θ₂)) + Complex.exp (-(Complex.I * (θ₁ + 2 * θ₂))) by
         ring_nf]
   ring
+
+/-- **The SU(3) Weyl density** (θ₃ = −θ₁−θ₂): `|Δ|² = 64·sin²((θ₁−θ₂)/2)·sin²((θ₁+2θ₂)/2)·sin²((2θ₁+θ₂)/2)`
+— the SU(3) Weyl integration measure's density, the 2-torus analog of the SU(2) `sin²θ`. -/
+theorem su3_weyl_density (θ₁ θ₂ : ℝ) :
+    ‖su3WeylDenominator θ₁ θ₂ (-(θ₁ + θ₂))‖ ^ 2 =
+      64 * (Real.sin ((θ₁ - θ₂) / 2))^2 * (Real.sin ((θ₁ + 2 * θ₂) / 2))^2 * (Real.sin ((2 * θ₁ + θ₂) / 2))^2 := by
+  rw [su3_weyl_denominator_norm θ₁ θ₂ (-(θ₁ + θ₂))]
+  rw [sq, sq, sq]
+  rw [show (8 : ℝ) * 8 = 64 by norm_num]
+  rw [show |Real.sin ((θ₁ + 2 * θ₂) / 2)| = |Real.sin ((-(θ₁ + θ₂)) - θ₂ |> fun _ => (θ₂ - (-(θ₁ + θ₂))) / 2)| by
+    rw [show (θ₂ - (-(θ₁ + θ₂))) / 2 = (θ₁ + 2 * θ₂) / 2 by ring]
+    rfl]
+  rw [show |Real.sin ((2 * θ₁ + θ₂) / 2)| = |Real.sin ((θ₁ - (-(θ₁ + θ₂))) / 2)| by
+    rw [show (θ₁ - (-(θ₁ + θ₂))) / 2 = (2 * θ₁ + θ₂) / 2 by ring]
+    rfl]
+  rw [show |Real.sin ((θ₁ - θ₂) / 2)| ^ 2 = (Real.sin ((θ₁ - θ₂) / 2))^2 by rw [sq_abs]]
+  rw [show |Real.sin ((θ₁ + 2 * θ₂) / 2)| ^ 2 = (Real.sin ((θ₁ + 2 * θ₂) / 2))^2 by rw [sq_abs]]
+  rw [show |Real.sin ((2 * θ₁ + θ₂) / 2)| ^ 2 = (Real.sin ((2 * θ₁ + θ₂) / 2))^2 by rw [sq_abs]]
+  ring
