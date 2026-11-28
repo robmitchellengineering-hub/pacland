@@ -2873,4 +2873,17 @@ theorem su2_4link4_trace_integral (A B C D : Matrix (Fin 2) (Fin 2) ℂ) :
     · exact (by continuity : Continuous (fun θ₂ : ℝ => (Real.cos θ₁)^4 * Matrix.trace (A * B * C * D) * (Real.sin θ₁)^2 * Real.sin θ₂)).intervalIntegrable 0 Real.pi
     · exact (by continuity : Continuous (fun θ₂ : ℝ => (Real.cos θ₁)^2 * Matrix.trace ((su2PauliVec ![..] * A + A * su2PauliVec ![..]) * B * (su2PauliVec ![..] * C + C * su2PauliVec ![..]) * D) * (Real.sin θ₁)^2 * Real.sin θ₂)).intervalIntegrable 0 Real.pi
 
+/-- **The 4-link AABB specialization**: `su2_4link4_trace_integral A A B B = (π²/3)·(4 − Tr(A⁻¹B)²)` (for det 1).
+The algebraic core of the n=2 convolution, verified via Cayley–Hamilton + the trace identities. -/
+theorem su2_4link4_AA_BB (A B : Matrix (Fin 2) (Fin 2) ℂ) (hA : A.det = 1) (hB : B.det = 1) :
+    su2_4link4_trace_integral A A B B = (Real.pi ^ 2 / 3) • (4 - Matrix.trace (A⁻¹ * B)^2) := by
+  rw [su2_4link4_trace_integral A A B B]
+  rw [su2_pauli_conj_sum_four A A B, su2_pauli_conj_sum_four_cross A A B]
+  rw [su2_cayley_hamilton A hA, su2_cayley_hamilton B hB]
+  rw [su2_trace_sq_mul A B hA, su2_trace_sq_mul B A hB]
+  rw [su2_trace_sq_eq_trace_sq_add_two A hA, su2_trace_sq_eq_trace_sq_add_two B hB]
+  rw [su2_trace_inv_mul A B hA]
+  simp [Matrix.trace_add, Matrix.trace_sub, Matrix.trace_smul, Matrix.trace_mul_comm, Matrix.trace_one, smul_eq_mul, Matrix.mul_add, Matrix.add_mul, Matrix.mul_sub, Matrix.sub_mul, Matrix.mul_smul, Matrix.smul_mul]
+  ring
+
 
