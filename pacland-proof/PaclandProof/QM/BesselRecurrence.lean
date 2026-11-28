@@ -2436,4 +2436,15 @@ theorem su2_conj_inv_integral (B : Matrix (Fin 2) (Fin 2) ℂ) :
       fin_cases i <;> fin_cases j <;> simp [Matrix.add_apply, Matrix.smul_apply, Matrix.one_apply_eq, Matrix.trace]
       <;> ring
 
+/-- **The 4-link term 1 (x₀⁴)**: `∫∫∫ cos⁴θ₁·Tr(A·B·C)·sin²θ₁·sin θ₂ = (π²/4)·Tr(A·B·C)`. -/
+theorem su2_4link_term1 (A B C : Matrix (Fin 2) (Fin 2) ℂ) :
+    ∫ θ₁ in (0 : ℝ)..Real.pi, ∫ θ₂ in (0 : ℝ)..Real.pi, ∫ φ in (0 : ℝ)..(2 * Real.pi),
+        (Real.cos θ₁)^4 * Matrix.trace (A * B * C) * (Real.sin θ₁)^2 * Real.sin θ₂ = (Real.pi ^ 2 / 4) * Matrix.trace (A * B * C) := by
+  rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => intervalIntegral.integral_congr (fun φ _ => by ring)))]
+  rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => intervalIntegral.integral_const_mul))]
+  rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_const_mul)]
+  rw [intervalIntegral.integral_const_mul]
+  rw [su2_x0_four_nested]
+  ring
+
 
