@@ -3052,4 +3052,16 @@ theorem su2_char_fusion (n : ℕ) (θ : ℝ) :
   rw [Real.sin_add, Real.sin_sub]
   ring
 
+/-- **The φ-integral of `U₂`**: `∫₀^{2π} U₂(a − b·cos φ) dφ = 2π·U₂(a) + 4π·b²` (the n=2 case of the Gegenbauer
+φ-reduction; the n≥2 term does NOT collapse to `2π·Uₙ(a)`). -/
+theorem su2_chebyshev_phi_integral_2 (a b : ℝ) :
+    ∫ φ in (0 : ℝ)..(2 * Real.pi), (4 * (a - b * Real.cos φ)^2 - 1) = 2 * Real.pi * (4 * a^2 - 1) + 4 * Real.pi * b^2 := by
+  rw [intervalIntegral.integral_congr (fun φ _ => by ring)]
+  rw [intervalIntegral.integral_sub, intervalIntegral.integral_add, intervalIntegral.integral_add]
+  · rw [intervalIntegral.integral_const_mul, intervalIntegral.integral_const_mul, intervalIntegral.integral_const_mul]
+    rw [intervalIntegral.integral_const, intervalIntegral.integral_const, integral_cos_sq_full]
+    ring
+  · exact (by continuity : Continuous (fun φ : ℝ => 4 * a^2)).intervalIntegrable 0 (2 * Real.pi)
+  · exact (by continuity : Continuous (fun φ : ℝ => 4 * (-2 * a * b * Real.cos φ) + 4 * (b * Real.cos φ)^2)).intervalIntegrable 0 (2 * Real.pi)
+
 
