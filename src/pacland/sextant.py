@@ -632,6 +632,16 @@ CATALOG: dict[str, dict] = {    "chsh": {
         "why": "the n=1 and n=2 Peter-Weyl convolutions, the block-spin coupling advance x′=x²/2, the Weyl character formula, and the whole 4-link/Fierz/conjugation-average machinery are kernel-checked (zero sorry), but the GENERAL n-th convolution ∫χₙ(U₂A)χₘ(U₂B)=δₘₙ·χₙ(A⁻¹B)/(n+1) and hence the exact weight Σₙ cₙ(x)²χₙ(A⁻¹B)/(n+1) remain OPEN — they reduce to the Gegenbauer/Wigner-D (Legendre) character-addition formula, a substantial body not yet in the tower (the n=2 φ-reduction is landed; the arbitrary-n addition is not). The Clay problem is NOT solved by this: the lattice mass gap is proved, the continuum (Balaban) induction is the open half.",
     },
 
+    "ym-sun-framework": {
+        "claim": "the parameterised SU(N) framework — casimirFund N = (N²−1)/(2N), the adjoint Casimir C₂(G) = N, oneLoopBeta N = 11N/(48π²), asymptoticFreedomExponent N = 24π²/(11N), and the exact 2D mass gap massGap2D g L N = g²L(N²−1)/(4N) with positivity for N ≥ 2 — with SU(2) and SU(3) as independently verified special cases",
+        "simulate": None,
+        "theorem": "QM.SuNFramework (casimirAdjoint N = N, casimir_ratio_general N = 2N²/(N²−1), su2/su3_casimirFund_eq, su2/su3_adjoint_eq_framework, su2/su3_exponent_eq_framework, su2/su3_massGap2D_eq, massGap2D_pos_framework) + QM.YMMassGap2D.casimirFund/massGap2D + QM.OneLoopBeta.oneLoopBeta + QM.SuNStructure.su2_adjoint_casimir + QM.Su3Casimir.su3_fundamental_casimir_eq_general/su3_casimir_ratio_eq_general",
+        "falsifier": "a special case (N=2 or N=3) that fails to match the computed Casimir/β-function/2D-mass-gap value",
+        "oracle": ["kernel-checked (Lean)"],
+        "verdict": "FORCED",
+        "tier": "theorem",
+        "why": "the parameterised SU(N) framework is kernel-checked: the general-N Casimir, β-function and 2D mass gap are consolidated into one file, and SU(2) + SU(3) are independently verified as explicit instantiations (su3_fundamental_casimir_eq_general = 4·casimirFund 3, and the ratio 2N²/(N²−1) = 9/4 at N=3). The 4D lattice mass gap and the continuum Clay problem are OUT of scope — this is the algebraic/2D structure.",
+    },
 }
 
 VERDICT_GLYPH = {"FORCED": "●", "FREE": "○", "IMPOSSIBLE": "✕", "IRREDUCIBLE": "◐"}
