@@ -825,4 +825,23 @@ theorem su2_fierz (a b c d : Fin 2) :
     simp [su2Pauli1, su2Pauli2, su2Pauli3, complex_I_sq]
   <;> ring
 
+/-- **The 4-fold Pauli contraction** `Σᵢⱼ σᵢAσⱼBσᵢCσⱼ = 4·(C·B·A) − 2·Tr(A·B)·C − 2·Tr(B·C)·A + A·B·C`. -/
+theorem su2_pauli_conj_sum_four (A B C : Matrix (Fin 2) (Fin 2) ℂ) :
+    (su2Pauli1 * A * su2Pauli1 * B * su2Pauli1 * C * su2Pauli1
+      + su2Pauli1 * A * su2Pauli2 * B * su2Pauli1 * C * su2Pauli2
+      + su2Pauli1 * A * su2Pauli3 * B * su2Pauli1 * C * su2Pauli3
+      + su2Pauli2 * A * su2Pauli1 * B * su2Pauli2 * C * su2Pauli1
+      + su2Pauli2 * A * su2Pauli2 * B * su2Pauli2 * C * su2Pauli2
+      + su2Pauli2 * A * su2Pauli3 * B * su2Pauli2 * C * su2Pauli3
+      + su2Pauli3 * A * su2Pauli1 * B * su2Pauli3 * C * su2Pauli1
+      + su2Pauli3 * A * su2Pauli2 * B * su2Pauli3 * C * su2Pauli2
+      + su2Pauli3 * A * su2Pauli3 * B * su2Pauli3 * C * su2Pauli3)
+      = (4 : ℂ) • (C * B * A) - (2 : ℂ) • Matrix.trace (A * B) • C - (2 : ℂ) • Matrix.trace (B * C) • A + A * B * C := by
+  ext a e
+  fin_cases a <;> fin_cases e <;>
+    simp [su2Pauli1, su2Pauli2, su2Pauli3, Matrix.mul_apply, Matrix.vecMul, Matrix.vecHead, Matrix.vecTail, Fin.sum_univ_two, Matrix.trace, smul_eq_mul]
+  <;> ring_nf
+  <;> simp [complex_I_sq]
+  <;> ring
+
 end QM
