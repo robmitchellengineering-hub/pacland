@@ -884,4 +884,29 @@ theorem su2_trace_inv_eq (A : Matrix (Fin 2) (Fin 2) ℂ) (hA : A.det = 1) :
       ring
     _ = Matrix.trace A := by ring
 
+/-- **The 2×2 Cayley–Hamilton**: `A² = Tr(A)·A − det(A)·I` (for the 2×2 matrices). -/
+theorem su2_cayley_hamilton_det (A : Matrix (Fin 2) (Fin 2) ℂ) :
+    A^2 = Matrix.trace A • A - A.det • (1 : Matrix (Fin 2) (Fin 2) ℂ) := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [pow_two, Matrix.mul_apply, Matrix.sub_apply, Matrix.smul_apply, smul_eq_mul, Matrix.one_apply_eq, Matrix.trace, Fin.sum_univ_two, Matrix.det_fin_two]
+  <;> ring
+
+/-- **The SU(2) Cayley–Hamilton**: `A² = Tr(A)·A − I` for `det A = 1`. -/
+theorem su2_cayley_hamilton (A : Matrix (Fin 2) (Fin 2) ℂ) (hA : A.det = 1) :
+    A^2 = Matrix.trace A • A - (1 : Matrix (Fin 2) (Fin 2) ℂ) := by
+  rw [su2_cayley_hamilton_det A]
+  rw [hA]
+  simp
+
+/-- **The higher trace identity**: `Tr(A²·B) = Tr(A)·Tr(A·B) − Tr(B)` for `det A = 1` (via Cayley–Hamilton). -/
+theorem su2_trace_sq_mul (A B : Matrix (Fin 2) (Fin 2) ℂ) (hA : A.det = 1) :
+    Matrix.trace (A^2 * B) = Matrix.trace A * Matrix.trace (A * B) - Matrix.trace B := by
+  rw [su2_cayley_hamilton A hA]
+  rw [Matrix.sub_mul]
+  rw [Matrix.smul_mul]
+  rw [Matrix.trace_sub, Matrix.trace_smul]
+  rw [Matrix.one_mul]
+  simp [smul_eq_mul]
+
 end QM
