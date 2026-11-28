@@ -651,3 +651,147 @@ theorem su3_char_norm :
     · exact (by continuity)
   · exact (by continuity)
   · exact (by continuity)
+
+/-- `∫₀^{2π} sin(k·θ) dθ = 0` for `k ≠ 0` (the full-period sine orthogonality). -/
+theorem integral_sin_full_period {k : ℕ} (hk : k ≠ 0) :
+    ∫ θ in (0 : ℝ)..(2 * Real.pi), Real.sin ((k : ℝ) * θ) = 0 := by
+  rw [intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le (by nlinarith [Real.pi_pos]) (by continuity)
+    (fun θ _ => by
+      have h : HasDerivAt (fun t : ℝ => -(Real.cos ((k : ℝ) * t)) / (k : ℝ)) (Real.sin ((k : ℝ) * θ)) θ := by
+        have hc : HasDerivAt (fun t : ℝ => Real.cos ((k : ℝ) * t)) (-((k : ℝ) * Real.sin ((k : ℝ) * θ))) θ := by
+          simpa [mul_comm] using (Real.hasDerivAt_cos ((k : ℝ) * θ)).comp θ (hasDerivAt_const_mul (k : ℝ) θ (hasDerivAt_id θ))
+        have hkz : (k : ℝ) ≠ 0 := by exact_mod_cast hk
+        simpa [div_eq_mul_inv, hkz, mul_comm, mul_left_comm, mul_assoc] using hc.neg.const_mul ((k : ℝ)⁻¹)
+      exact h)]
+  rw [show (k : ℝ) * (2 * Real.pi) = (2 * k : ℕ) * Real.pi by ring]
+  rw [show (k : ℝ) * 0 = 0 by ring]
+  simp [Real.cos_zero, Real.cos_nat_mul_two_pi]
+
+/-- **The SU(3) fundamental character mean**: `∫∫ χ_fund = 0` (the fundamental is orthogonal to the
+trivial character — the off-diagonal orthogonality). The SU(3) analog of `hTheta_character_mean`. -/
+theorem su3_char_mean :
+    ∫ θ₁ in (0 : ℝ)..(2 * Real.pi), ∫ θ₂ in (0 : ℝ)..(2 * Real.pi), su3FundamentalCharacter θ₁ θ₂ = 0 := by
+  rw [su3FundamentalCharacter]
+  rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_add)]
+  · rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_add)]
+    · rw [intervalIntegral.integral_add]
+      · rw [intervalIntegral.integral_add]
+        · -- ∫∫ e^{iθ₁} = ∫∫ cos θ₁ + i·sin θ₁ = 0
+          rw [show (∫ θ₁, ∫ θ₂, Complex.exp (Complex.I * θ₁)) = 0 by
+            rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => by
+              rw [← Complex.cos_add_sin_I θ₁]
+              ring))]
+            rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_add)]
+            · rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_const_mul)]
+              rw [intervalIntegral.integral_const_mul]
+              rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_const)]
+              rw [intervalIntegral.integral_const]
+              rw [integral_cos_full_period (by norm_num : 1 ≠ 0)]
+              rw [mul_zero]
+              rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_const_mul)]
+              rw [intervalIntegral.integral_const_mul]
+              rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_const)]
+              rw [intervalIntegral.integral_const]
+              rw [integral_sin_full_period (by norm_num : 1 ≠ 0)]
+              rw [mul_zero]
+              ring
+            · exact (by continuity)
+            · exact (by continuity)]
+          rw [show (∫ θ₁, ∫ θ₂, Complex.exp (Complex.I * θ₂)) = 0 by
+            rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => by
+              rw [← Complex.cos_add_sin_I θ₂]
+              ring))]
+            rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_add)]
+            · rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_const_mul)]
+              rw [intervalIntegral.integral_const_mul]
+              rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_const)]
+              rw [intervalIntegral.integral_const]
+              rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_const_mul)]
+              rw [intervalIntegral.integral_const_mul]
+              rw [integral_sin_full_period (by norm_num : 1 ≠ 0)]
+              rw [mul_zero]
+              rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_const)]
+              rw [intervalIntegral.integral_const]
+              rw [integral_cos_full_period (by norm_num : 1 ≠ 0)]
+              rw [mul_zero]
+              ring
+            · exact (by continuity)
+            · exact (by continuity)]
+          rw [show (∫ θ₁, ∫ θ₂, Complex.exp (-(Complex.I * (θ₁ + θ₂)))) = 0 by
+            rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => by
+              rw [Complex.exp_neg]
+              rw [show Complex.exp (Complex.I * (θ₁ + θ₂)) = Complex.cos (θ₁ + θ₂) + Complex.I * Real.sin (θ₁ + θ₂) by
+                rw [← Complex.cos_add_sin_I (θ₁ + θ₂)]
+                ring]
+              ring))]
+            rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_sub)]
+            · rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_add)]
+              · rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_const_mul)]
+                rw [intervalIntegral.integral_const_mul]
+                rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_const_mul)]
+                rw [intervalIntegral.integral_const_mul]
+                rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_const)]
+                rw [intervalIntegral.integral_const]
+                rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_const)]
+                rw [intervalIntegral.integral_const]
+                rw [show ∫ θ₁, ∫ θ₂, Real.cos (θ₁ + θ₂) = 0 by
+                  rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => by rw [Real.cos_add]; ring_nf))]
+                  rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_sub)]
+                  · rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_const_mul)]
+                    rw [intervalIntegral.integral_const_mul]
+                    rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_const)]
+                    rw [intervalIntegral.integral_const]
+                    rw [integral_cos_full_period (by norm_num : 1 ≠ 0)]
+                    rw [mul_zero]
+                    rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_const_mul)]
+                    rw [intervalIntegral.integral_const_mul]
+                    rw [integral_sin_full_period (by norm_num : 1 ≠ 0)]
+                    rw [mul_zero]
+                    rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_const_mul)]
+                    rw [intervalIntegral.integral_const_mul]
+                    rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_const)]
+                    rw [intervalIntegral.integral_const]
+                    rw [integral_sin_full_period (by norm_num : 1 ≠ 0)]
+                    rw [mul_zero]
+                    ring
+                  · exact (by continuity)
+                  · exact (by continuity)]
+                rw [mul_zero]
+                rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_const_mul)]
+                rw [intervalIntegral.integral_const_mul]
+                rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_const)]
+                rw [intervalIntegral.integral_const]
+                rw [show ∫ θ₁, ∫ θ₂, Real.sin (θ₁ + θ₂) = 0 by
+                  rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => by rw [Real.sin_add]; ring_nf))]
+                  rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_add)]
+                  · rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_const_mul)]
+                    rw [intervalIntegral.integral_const_mul]
+                    rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_const)]
+                    rw [intervalIntegral.integral_const]
+                    rw [integral_sin_full_period (by norm_num : 1 ≠ 0)]
+                    rw [mul_zero]
+                    rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_const_mul)]
+                    rw [intervalIntegral.integral_const_mul]
+                    rw [integral_cos_full_period (by norm_num : 1 ≠ 0)]
+                    rw [mul_zero]
+                    rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_const_mul)]
+                    rw [intervalIntegral.integral_const_mul]
+                    rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_const)]
+                    rw [intervalIntegral.integral_const]
+                    rw [integral_cos_full_period (by norm_num : 1 ≠ 0)]
+                    rw [mul_zero]
+                    ring
+                  · exact (by continuity)
+                  · exact (by continuity)]
+                rw [mul_zero]
+                ring
+              · exact (by continuity)
+              · exact (by continuity)
+            · exact (by continuity)
+            · exact (by continuity)]
+          simp
+        · exact (by continuity)
+      · exact (by continuity)
+    · exact (by continuity)
+  · exact (by continuity)
+  · exact (by continuity)
