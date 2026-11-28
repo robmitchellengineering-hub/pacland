@@ -1823,4 +1823,41 @@ theorem su2_coupling_advance_x2 (A B : Matrix (Fin 2) (Fin 2) ℂ) (hA : A.det =
     ring]
   ring
 
+/-- **The first moment `∫ U₂ dU₂ = 0`** (matrix form): `∫∫∫ su2SphereQuaternion·sin²θ₁·sin θ₂ = 0` — the `∫x₀ = 0`
+and `∫xᵢ = 0` first moments kill every entry. The x¹ coefficient of the effective plaquette weight vanishes. -/
+theorem su2_u2_first_moment_zero :
+    ∫ θ₁ in (0 : ℝ)..Real.pi, ∫ θ₂ in (0 : ℝ)..Real.pi, ∫ φ in (0 : ℝ)..(2 * Real.pi),
+        (su2SphereQuaternion θ₁ θ₂ φ) * (Real.sin θ₁)^2 * Real.sin θ₂ = 0 := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [intervalIntegral.integral_apply, Matrix.smul_apply, smul_eq_mul, su2SphereQuaternion, su2Quaternion, Matrix.add_apply, su2PauliVec, su2Pauli1, su2Pauli2, su2Pauli3, Fin.sum_univ_two, Complex.ofReal_mul]
+  <;> rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => intervalIntegral.integral_add))]
+  <;> rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => intervalIntegral.integral_congr (fun φ _ => by ring)))]
+  <;> rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_add)]
+  <;> rw [intervalIntegral.integral_add]
+  <;> simp [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => intervalIntegral.integral_congr (fun φ _ => by ring)))]
+  <;> rw [su2_trace_weyl_eq_zero]
+  <;> rw [show ∫ θ₁ in (0 : ℝ)..Real.pi, ∫ θ₂ in (0 : ℝ)..Real.pi, ∫ φ in (0 : ℝ)..(2 * Real.pi), Real.sin θ₁ * Real.cos θ₂ * (Real.sin θ₁)^2 * Real.sin θ₂ = 0 by
+    rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => intervalIntegral.integral_congr (fun φ _ => by ring)))]
+    rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => intervalIntegral.integral_const))]
+    rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => by ring))]
+    rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_const_mul)]
+    rw [intervalIntegral.integral_congr (fun θ₁ _ => by rw [integral_cos_mul_sin_zero]; ring)]
+    simp]
+  <;> rw [show ∫ θ₁ in (0 : ℝ)..Real.pi, ∫ θ₂ in (0 : ℝ)..Real.pi, ∫ φ in (0 : ℝ)..(2 * Real.pi), Real.sin θ₁ * Real.sin θ₂ * Real.cos φ * (Real.sin θ₁)^2 * Real.sin θ₂ = 0 by
+    rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => intervalIntegral.integral_congr (fun φ _ => by ring)))]
+    rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => intervalIntegral.integral_const_mul))]
+    rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => by ring))]
+    rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_const_mul)]
+    rw [intervalIntegral.integral_congr (fun θ₁ _ => by rw [integral_cos_full_period_zero]; ring)]
+    simp]
+  <;> rw [show ∫ θ₁ in (0 : ℝ)..Real.pi, ∫ θ₂ in (0 : ℝ)..Real.pi, ∫ φ in (0 : ℝ)..(2 * Real.pi), Real.sin θ₁ * Real.sin θ₂ * Real.sin φ * (Real.sin θ₁)^2 * Real.sin θ₂ = 0 by
+    rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => intervalIntegral.integral_congr (fun φ _ => by ring)))]
+    rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => intervalIntegral.integral_const_mul))]
+    rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => by ring))]
+    rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_const_mul)]
+    rw [intervalIntegral.integral_congr (fun θ₁ _ => by rw [integral_sin_full_period_zero]; ring)]
+    simp]
+  <;> ring
+
 
