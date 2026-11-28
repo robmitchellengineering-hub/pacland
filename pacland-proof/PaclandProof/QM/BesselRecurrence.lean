@@ -2262,4 +2262,75 @@ theorem su2_char2_sq_moment :
   · exact (by continuity : Continuous (fun θ₂ : ℝ => 16 * (Real.cos θ₁)^4 * (Real.sin θ₁)^2 * Real.sin θ₂)).intervalIntegrable 0 Real.pi
   · exact (by continuity : Continuous (fun θ₂ : ℝ => (8 * (Real.cos θ₁)^2 + (1 : ℝ)) * (Real.sin θ₁)^2 * Real.sin θ₂)).intervalIntegrable 0 Real.pi
 
+/-- `∫₀^π sin⁶θ = 5π/16` (via `sin⁶ = sin⁴·(1−cos²)`). -/
+theorem integral_sin_six : ∫ θ in (0 : ℝ)..Real.pi, (Real.sin θ)^6 = 5 * Real.pi / 16 := by
+  rw [intervalIntegral.integral_congr (fun θ _ => by
+    rw [show (Real.sin θ)^6 = (Real.sin θ)^4 * (1 - (Real.cos θ)^2) by
+      rw [show (Real.sin θ)^6 = (Real.sin θ)^4 * (Real.sin θ)^2 by ring]
+      rw [Real.sin_sq]
+      ring])]
+  rw [intervalIntegral.integral_sub]
+  · rw [integral_sin_four, integral_cos_sq_sin_four]
+    ring
+  · exact (by continuity : Continuous (fun θ : ℝ => (Real.sin θ)^4)).intervalIntegrable 0 Real.pi
+  · exact (by continuity : Continuous (fun θ : ℝ => (Real.cos θ)^2 * (Real.sin θ)^4)).intervalIntegrable 0 Real.pi
+
+/-- `∫₀^π cos⁴θ·sinθ = 2/5` (the antiderivative `−cos⁵θ/5`). -/
+theorem integral_cos_four_sin : ∫ θ in (0 : ℝ)..Real.pi, (Real.cos θ)^4 * Real.sin θ = 2 / 5 := by
+  rw [intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le (le_of_lt Real.pi_pos) (by continuity)
+    (fun θ _ => by
+      have h : HasDerivAt (fun t : ℝ => - (Real.cos t)^5 / 5) ((Real.cos θ)^4 * Real.sin θ) θ := by
+        have hcos : HasDerivAt (fun t : ℝ => (Real.cos t)^5) (5 * (Real.cos θ)^4 * (-Real.sin θ)) θ := by
+          simpa using ((Real.hasDerivAt_cos θ).pow 5).const_mul 1
+        convert hcos.neg.const_mul (1 / 5) using 1
+        · ring
+        · ring
+      exact h)]
+  norm_num [Real.cos_zero, Real.cos_pi]
+
+/-- `∫₀^π cos²θ·sin³θ = 4/15` (via `cos²sin³ = cos²sin·(1−cos²)`). -/
+theorem integral_cos_sq_sin_cube : ∫ θ in (0 : ℝ)..Real.pi, (Real.cos θ)^2 * (Real.sin θ)^3 = 4 / 15 := by
+  rw [intervalIntegral.integral_congr (fun θ _ => by
+    rw [show (Real.sin θ)^3 = (Real.sin θ) * (1 - (Real.cos θ)^2) by
+      rw [show (Real.sin θ)^3 = (Real.sin θ) * (Real.sin θ)^2 by ring]
+      rw [Real.sin_sq]
+      ring])]
+  rw [intervalIntegral.integral_sub]
+  · rw [integral_cos_sq_sin, integral_cos_four_sin]
+    ring
+  · exact (by continuity : Continuous (fun θ : ℝ => (Real.cos θ)^2 * Real.sin θ)).intervalIntegrable 0 Real.pi
+  · exact (by continuity : Continuous (fun θ : ℝ => (Real.cos θ)^4 * Real.sin θ)).intervalIntegrable 0 Real.pi
+
+/-- **The 4th-order direction moment `∫x₁⁴`**: `∫∫∫ sin⁶θ₁·cos⁴θ₂·sin θ₂ = π²/4`. -/
+theorem su2_direction_moment_x1_four :
+    ∫ θ₁ in (0 : ℝ)..Real.pi, ∫ θ₂ in (0 : ℝ)..Real.pi, ∫ φ in (0 : ℝ)..(2 * Real.pi),
+        (Real.sin θ₁)^6 * (Real.cos θ₂)^4 * Real.sin θ₂ = Real.pi ^ 2 / 4 := by
+  rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ =>
+    intervalIntegral.integral_const))]
+  rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => by ring))]
+  rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_const_mul)]
+  rw [intervalIntegral.integral_congr (fun θ₁ _ => by
+    rw [intervalIntegral.integral_const_mul]
+    rw [integral_cos_four_sin]
+    ring)]
+  rw [intervalIntegral.integral_const_mul]
+  rw [integral_sin_six]
+  ring
+
+/-- **The 4th-order cross direction moment `∫x₁²x₂²`**: `∫∫∫ sin⁶θ₁·cos²θ₂·sin³θ₂·cos²φ = π²/12`. -/
+theorem su2_direction_moment_x1_sq_x2_sq :
+    ∫ θ₁ in (0 : ℝ)..Real.pi, ∫ θ₂ in (0 : ℝ)..Real.pi, ∫ φ in (0 : ℝ)..(2 * Real.pi),
+        (Real.sin θ₁)^6 * (Real.cos θ₂)^2 * (Real.sin θ₂)^3 * (Real.cos φ)^2 = Real.pi ^ 2 / 12 := by
+  rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ =>
+    intervalIntegral.integral_const_mul))]
+  rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => by ring))]
+  rw [intervalIntegral.integral_const_mul]
+  rw [intervalIntegral.integral_congr (fun θ₁ _ => by
+    rw [intervalIntegral.integral_const_mul]
+    rw [integral_cos_sq_sin_cube]
+    ring)]
+  rw [intervalIntegral.integral_const_mul]
+  rw [integral_sin_six, integral_cos_sq_full]
+  ring
+
 
