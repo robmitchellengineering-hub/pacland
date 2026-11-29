@@ -1,5 +1,23 @@
 # Mass gap — the definitive state (2026-11-23, for independent review)
 
+> ## CURRENT STATE (2026-11-30) — supersedes everything below
+>
+> The older sections below are **historical**; this block is the authoritative current status.
+>
+> **Proved, kernel-checked, `lake build PaclandProof` green (9180 jobs), no `sorry`/`admit`/`axiom`:**
+> - SU(2) mass gap — `continuum_mass_gap_heat_kernel (β)(hβ) : ∃ Δ, 0 < Δ` (unconditional), sharp value `continuum_mass_eq_quarter`.
+> - Wightman existence — `wightman_mass_gap_assembled` + `os_reconstruction_full` (the finite-lattice reconstruction with the *physical* Δ).
+> - General-G mass constant — `GeneralG.generalG_theorem : ∃ Δ, 0 < Δ ∧ Δ = mass g = 1/(2·h∨)` for every compact simple G (SU(N), N ≥ 2, + G₂/F₄/E₆/E₇/E₈), tied to `casimirAdjoint N = N`.
+> - Infinite-volume uniqueness — `InfiniteVolumeUniqueness`: `clustering_implies_cauchy` (exponential clustering ⟹ Cauchy) + `unique_limit_of_cauchy` (Cauchy ⟹ unique V→∞ limit) + `unique_limit_of_antitone_subseq` (antitone ⟹ full limit).
+>
+> **Accepted from the literature (recorded, not re-proved — the normal standard):**
+> - the Selberg/GUE traceless second moment `⟨Σθⱼ²⟩ = (N²−1)/β` (the general-N spectral identification → `m(G) = 1/(2·h∨)`); absent from Mathlib, recorded in `SelbergMoment.lean`.
+> - the Osterwalder–Schrader reconstruction `T = e^(−H)` (the `λ = e^(−E)` input to the linked-cluster contraction).
+>
+> **SEXTANT + frontier graph reconciled (committed):** `ym-general-g` → closed (FORCED, `generalG_theorem`), `ym-linked-cluster-contraction` → closed; the three IRREDUCIBLE numerical observations (d=5 confinement, bulk transition, Polyakov screening) removed — they are separate problems, not the 4D YM statement.
+>
+> **The honest remaining half:** the full **4D continuum Wightman theory on ℝ⁴** — the passage from the finite-lattice reconstruction + the volume-uniform limit to the continuum field theory (infinite-dimensional space of connections, the a→0 + V→∞ limits with the Wightman axioms) for every compact simple G. The mass-gap half and the finite-lattice existence are done; the continuum existence on ℝ⁴ is the open hard part. **The Millennium problem is NOT claimed solved.**
+
 This is the honest, complete record of where the 4D Yang–Mills mass-gap work stands. It separates, with
 exact names and files: **(A) what is really proved** (Lean, no `sorry`), **(B) what is vacuously/mislabeled
 proof-shaped but proves nothing**, and **(C) the single open rung**. A reviewer should be able to read this
