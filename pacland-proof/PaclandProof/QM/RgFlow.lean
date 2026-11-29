@@ -800,3 +800,11 @@ theorem effective_action_tendsto {G : Type*} [CommGroup G]
   refine tendsto_const_nhds.congr' ?_
   filter_upwards [Filter.eventually_ge_atTop N] with k hk
   exact (effective_action_converges S V N hS k hk).symm
+
+/-- **A sequence has at most one limit** — in a T2 (Hausdorff) space, if `m` tends to both `a` and `b` along
+`atTop`, then `a = b`. This is the general uniqueness of limits that stage 4's "subsequential ⟹ unique"
+rests on (Mathlib's `tendsto_nhds_unique`). -/
+theorem tendsto_unique {β : Type*} [TopologicalSpace β] [T2Space β]
+    {m : ℕ → β} {a b : β} (ha : Filter.Tendsto m Filter.atTop (nhds a))
+    (hb : Filter.Tendsto m Filter.atTop (nhds b)) : a = b :=
+  tendsto_nhds_unique ha hb
