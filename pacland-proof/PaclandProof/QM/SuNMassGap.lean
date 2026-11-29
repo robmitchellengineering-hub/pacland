@@ -202,3 +202,15 @@ lemma one_sub_cos_le_sq (θ : ℝ) : 1 - Real.cos θ ≤ θ ^ 2 / 2 := by
     nlinarith [hsq]
   have h3 : 2 * (θ / 2) ^ 2 = θ ^ 2 / 2 := by ring
   rwa [h3] at h2
+
+/-- **The SU(N) gap quadratic upper bound** — `N − Re χ_fund ≤ (Σ θ_j²)/2` (each `1 − cos θ_j ≤ θ_j²/2`,
+summed). This is the quadratic approximation of the gap near the identity, the input for the upper half of
+the stationary-phase asymptotics of the heat kernel. -/
+lemma suN_gap_quadratic_upper (N : ℕ) (θ : Fin N → ℝ) :
+    (N : ℝ) - suNWilsonAction N θ ≤ (∑ j : Fin N, θ j ^ 2) / 2 := by
+  rw [suN_gap_identity N θ]
+  calc
+    ∑ j : Fin N, (1 - Real.cos (θ j)) ≤ ∑ j : Fin N, (θ j) ^ 2 / 2 := by
+      exact Finset.sum_le_sum (fun j _ => one_sub_cos_le_sq (θ j))
+    _ = (∑ j : Fin N, θ j ^ 2) / 2 := by
+      rw [Finset.sum_div]
