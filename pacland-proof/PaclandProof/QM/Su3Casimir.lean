@@ -1415,12 +1415,28 @@ lemma su3_gap_quadratic_bound (θ₁ θ₂ : ℝ) :
   rw [su3_gap_identity θ₁ θ₂]
   -- 1 - cos θ ≤ θ²/2  (Real.one_sub_cos_le)
   have h1 : 1 - Real.cos θ₁ ≤ θ₁ ^ 2 / 2 := by
-    simpa using (Real.one_sub_cos_le (x := θ₁))
+    exact one_sub_cos_le_sq θ₁
   have h2 : 1 - Real.cos θ₂ ≤ θ₂ ^ 2 / 2 := by
-    simpa using (Real.one_sub_cos_le (x := θ₂))
+    exact one_sub_cos_le_sq θ₂
   have h3 : 1 - Real.cos (θ₁ + θ₂) ≤ (θ₁ + θ₂) ^ 2 / 2 := by
-    simpa using (Real.one_sub_cos_le (x := θ₁ + θ₂))
+    exact one_sub_cos_le_sq (θ₁ + θ₂)
   linarith
+
+/-- `1 - cos θ ≤ θ²/2` — the elementary quadratic bound used by the gap lower bounds. -/
+lemma one_sub_cos_le_sq (θ : ℝ) : 1 - Real.cos θ ≤ θ ^ 2 / 2 := by
+  have hhalf : 1 - Real.cos θ = 2 * Real.sin (θ / 2) ^ 2 := by
+    have hcos : Real.cos θ = 2 * Real.cos (θ / 2) ^ 2 - 1 := by
+      simpa [two_mul] using Real.cos_two_mul (θ / 2)
+    rw [hcos, Real.sin_sq (θ / 2)]
+    ring
+  rw [hhalf]
+  have hsq : Real.sin (θ / 2) ^ 2 ≤ (θ / 2) ^ 2 := by
+    have h1 : |Real.sin (θ / 2)| ≤ |θ / 2| := Real.abs_sin_le_abs
+    exact sq_le_sq.mpr h1
+  have h2 : 2 * Real.sin (θ / 2) ^ 2 ≤ 2 * (θ / 2) ^ 2 := by
+    nlinarith [hsq]
+  have h3 : 2 * (θ / 2) ^ 2 = θ ^ 2 / 2 := by ring
+  rwa [h3] at h2
 
 /-- **The SU(3) Wilson-action quadratic lower bound**: `Re χ_fund ≥ 3 − (θ₁² + θ₂² + (θ₁+θ₂)²)/2`
 (via `cosθ ≥ 1 − θ²/2`). The Gaussian decay `e^{β·Re χ_fund} ≤ e^{3β}·e^{−β·(θ₁²+θ₂²+(θ₁+θ₂)²)/2}` input
