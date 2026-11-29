@@ -297,3 +297,33 @@ lemma suNVandermondeSq_homogeneous (N : ℕ) (θ : Fin N → ℝ) (t : ℝ) :
           simp [Finset.prod_mul_distrib]
     _ = t ^ (N * (N - 1)) * suNVandermondeSq N θ := by
           rw [pow_mul, card_pairs N]
+
+/-- **The Gaussian second-moment identity** — `∫ (x²−1)·e^(−x²/2) dx = [−x·e^(−x²/2)]` on any interval
+(the fundamental theorem for `f x = −x·e^(−x²/2)`, whose derivative is `(x²−1)·e^(−x²/2)`). This is the
+1D Gaussian moment: in the infinite-volume limit the boundary term vanishes, giving `∫ x²·e^(−x²/2) =
+∫ e^(−x²/2)`, i.e. the ratio `1/β` that feeds the Selberg second moment. -/
+lemma integral_gaussian_moment (a b : ℝ) :
+    ∫ x in a..b, (x ^ 2 - 1) * Real.exp (-(x ^ 2) / 2) =
+      (-b * Real.exp (-(b ^ 2) / 2)) - (-a * Real.exp (-(a ^ 2) / 2)) := by
+  have hderiv : ∀ x, HasDerivAt (fun t : ℝ => -t * Real.exp (-(t ^ 2) / 2)) ((x ^ 2 - 1) * Real.exp (-(x ^ 2) / 2)) x := by
+    intro x
+    have h1 : HasDerivAt (fun t : ℝ => -(t ^ 2) / 2) (-x) x := by
+      have hsq : HasDerivAt (fun t : ℝ => t ^ 2) (2 * x) x := hasDerivAt_pow 2 x
+      convert hsq.const_mul (-(1 : ℝ) / 2) using 1
+      ring
+    have h2 : HasDerivAt (fun t : ℝ => Real.exp (-(t ^ 2) / 2)) ((-x) * Real.exp (-(x ^ 2) / 2)) x := by
+      simpa using Real.hasDerivAt_exp (-(x ^ 2) / 2) |>.comp x h1
+    have h3 : HasDerivAt (fun t : ℝ => -t) (-1) x := (hasDerivAt_id x).neg
+    have h4 : HasDerivAt (fun t : ℝ => -t * Real.exp (-(t ^ 2) / 2))
+        ((-1) * Real.exp (-(x ^ 2) / 2) + (-x) * (-x) * Real.exp (-(x ^ 2) / 2)) x := h3.mul h2
+    convert h4 using 1
+    ring
+  have hcont : Continuous (fun t : ℝ => -t * Real.exp (-(t ^ 2) / 2)) := by fun_prop
+  have hint : IntervalIntegrable (deriv (fun t : ℝ => -t * Real.exp (-(t ^ 2) / 2))) MeasureTheory.volume a b := by
+    exact hcont.intervalIntegrable
+  have hmain := intervalIntegral.integral_deriv_eq_sub (fun x hx => (hderiv x).differentiableAt) hint
+  have hderiv' : ∀ x, deriv (fun t : ℝ => -t * Real.exp (-(t ^ 2) / 2)) x = (x ^ 2 - 1) * Real.exp (-(x ^ 2) / 2) := by
+    intro x
+    exact (hderiv x).deriv
+  simp [hderiv'] at hmain
+  simpa using hmain
