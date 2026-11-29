@@ -852,3 +852,30 @@ theorem gibbsMoment_integrand_measurable {G : Type*} [MeasurableSpace G]
     (S : G → ℝ) (β : ℝ) (f g : G → ℝ) (hS : Measurable S) (hf : Measurable f) (hg : Measurable g) :
     Measurable (fun U => f U * g U * Real.exp (-β * S U)) := by
   exact (hf.mul hg).mul (Real.continuous_exp.measurable.comp (hS.const_mul (-β)))
+
+/-- **The Gibbs-moment lift (the DCT discharge)** — the correlation `gibbsMoment (S n) μ β f g =
+∫ f·g·e^(−β·S n) dμ` converges to `gibbsMoment Slim μ β f g`, by the dominated-convergence theorem. The four
+inputs: the integrand is measurable (gibbsMoment_integrand_measurable), the bound `‖f‖·‖g‖` is integrable
+(hypothesis), the integrand is pointwise bounded (gibbsMoment_integrand_le_bound), and the integrand
+converges pointwise (gibbsMoment_integrand_tendsto). This closes `gibbs_moment_lift`: the effective-action
+convergence passes to the n-point correlation. -/
+theorem gibbs_moment_lift {G : Type*} [MeasurableSpace G]
+    (S : ℕ → G → ℝ) (Slim : G → ℝ) (μ : MeasureTheory.Measure G) (β : ℝ) (f g : G → ℝ)
+    (hSmeas : ∀ n, Measurable (S n))
+    (hfmeas : Measurable f) (hgmeas : Measurable g)
+    (hbound : MeasureTheory.Integrable (fun U => ‖f U‖ * ‖g U‖) μ)
+    (hβ : 0 ≤ β) (hSnonneg : ∀ n U, 0 ≤ S n U)
+    (hSlim : ∀ᵐ U ∂μ, Filter.Tendsto (fun n : ℕ => S n U) Filter.atTop (nhds (Slim U))) :
+    Filter.Tendsto (fun n : ℕ => gibbsMoment (S n) μ β f g) Filter.atTop (nhds (gibbsMoment Slim μ β f g)) := by
+  refine MeasureTheory.tendsto_integral_of_dominated_convergence
+    (fun U => ‖f U‖ * ‖g U‖) (F := fun n U => f U * g U * Real.exp (-β * S n U))
+    (f := fun U => f U * g U * Real.exp (-β * Slim U))
+    ?_ ?_ ?_ ?_
+  · intro n
+    exact (gibbsMoment_integrand_measurable (S n) β f g (hSmeas n) hfmeas hgmeas).aestronglyMeasurable
+  · exact hbound
+  · intro n
+    filter_upwards with U
+    exact gibbsMoment_integrand_le_bound (S n) β f g U hβ (hSnonneg n U)
+  · filter_upwards [hSlim] with U hU
+    exact gibbsMoment_integrand_tendsto S Slim β f g U hU
