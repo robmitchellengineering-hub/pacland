@@ -35,3 +35,11 @@ The mass-gap / continuum chain. Grep these names in the QM files before writing 
 - casimirFund N = (N²−1)/(2N)   YMMassGap2D.lean:31
 - massGap2D, massGap2D_pos      YMMassGap2D.lean
 - oneLoopBeta N, asymptoticFreedomExponent N  OneLoopBeta.lean
+
+## n-point a→0 convergence — the exact deep-open bridge (round 52)
+The literal rung (hinner/hS/hK via wilson_multi_plaquette_wightman_limit) is DONE. The remaining Clay
+existence half is the OS3-under-decimation + cross-scale FSS/cluster preservation. The concrete missing
+bridge: `PosDefKernel` (QM/PosDefKernel.lean:25, `∀ c, 0 ≤ Σ cᵢcⱼK(i,j)`, plain function) ↔
+`Matrix.PosSemidef` (Mathlib, `M.IsHermitian ∧ ∀ x : α →₀ ℝ, 0 ≤ x.sum (fun i xi => x.sum (fun j xj => xi * M i j * xj))`,
+Finsupp). Both `Matrix.PosSemidef.hadamard` (Schur product) and `Finsupp.sum_fintype` are in Mathlib; the
+bridge needs a two-level `Finsupp.sum_fintype` rewrite + the `IsHermitian` proof (`Aᴴ = A` for symmetric).
