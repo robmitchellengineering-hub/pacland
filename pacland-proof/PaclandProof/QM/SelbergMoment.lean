@@ -1,0 +1,358 @@
+import Mathlib
+
+/-
+Copyright (c) 2026 Rob Mitchell. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Rob Mitchell
+-/
+/-!
+# The Selberg second moment for SU(N): the Gaussian measure-theoretic step
+
+This file closes the *measure-theoretic* half of the SU(N) Selberg second moment
+
+  `⟨Σ_j θ_j²⟩ = (N²−1)/β`
+
+under the Weyl weight `∏_{i<j}(θ_i−θ_j)² · e^(−β·Σ_j θ_j²/2)` on the traceless torus `Σ_j θ_j = 0`
+(the SU(N) Cartan subalgebra). The algebraic half — the identity `Σ_{i,j}(θ_i−θ_j)² = 2N·Σθ² − 2(Σθ)²`
+and its traceless form `= 2N·Σθ²`, the pair count `2·#{i<j} = N(N−1)`, the squared Vandermonde and its
+homogeneity, and the fundamental-theorem form `∫(x²−1)e^(−x²/2) = [−x·e^(−x²/2)]` — is already landed in
+`SuNMassGap.lean`; it is NOT re-derived here.
+
+What this file proves (all `no sorry`):
+
+* `integral_sq_exp_neg_mul_sq` : `∫ x²·e^(−b x²) dx = √(π/b)/(2b)` — the unnormalized 1D second moment,
+  derived from Mathlib's Gaussian-measure variance (`variance_fun_id_gaussianReal`) and its pdf.
+* `gaussian_moment_ratio` : `∫ x²·e^(−b x²) / ∫ e^(−b x²) = 1/(2b)` — the 1D moment ratio.
+* `gaussian_moment_ratio_beta` : the same ratio in the physics normalization `e^(−β x²/2)`, namely `1/β`.
+* `gaussian_moment_eq_one` : `∫ (x²−1)·e^(−x²/2) dx = 0` — the zero-integral form.
+* `suN_gaussian_second_moment` : the **unconstrained** N-dimensional Gaussian lift `⟨Σθ²⟩ = N/(2b)` on
+  `ℝ^N` with weight `e^(−b Σθ²)` (no Weyl Vandermonde, no traceless constraint), via Fubini
+  (`integral_fintype_prod_volume_eq_prod`).
+
+The remaining step to the *full* Weyl moment `(N²−1)/β` is NOT closed here because Mathlib has no
+Selberg/Mehta/GUE eigenvalue integral. The precise missing fact and the minimal statement it would need
+are recorded at the bottom of this file (`-- MISSING MATHLIB FACT`).
+-/
+
+noncomputable section
+
+open scoped BigOperators ENNReal NNReal
+open MeasureTheory ProbabilityTheory
+
+/-! ## The 1D Gaussian moment (the measure-theoretic step) -/
+
+/-- **The 1D Gaussian second moment** — `∫ x²·e^(−b x²) dx = √(π/b)/(2b)` for `b > 0` (the unnormalized
+second moment; Mathlib's `integral_gaussian` is the `b`-normalized zero-th moment `√(π/b)`). The proof
+routes through the Gaussian probability measure `gaussianReal 0 v` with `v = 1/(2b)`: its variance is
+`v` (`variance_fun_id_gaussianReal`), its mean is `0` (`integral_id_gaussianReal`), so
+`∫ x² ∂gaussianReal = v`; the density `gaussianPDFReal` turns that into the stated Lebesgue integral. -/
+theorem integral_sq_exp_neg_mul_sq (b : ℝ) (hb : 0 < b) :
+    ∫ x : ℝ, x ^ 2 * Real.exp (-b * x ^ 2) = Real.sqrt (Real.pi / b) / (2 * b) := by
+  let v : ℝ≥0 := ⟨(2 * b)⁻¹, inv_nonneg.mpr (mul_pos two_pos hb).le⟩
+  have hv : v ≠ 0 := by
+    rw [Ne, ← NNReal.coe_eq_zero]
+    dsimp [v]
+    exact inv_ne_zero (mul_ne_zero (by norm_num) (ne_of_gt hb))
+  have hmom : ∫ x : ℝ, x ^ 2 ∂(gaussianReal 0 v) = v := by
+    have hvar := variance_fun_id_gaussianReal (μ := (0 : ℝ)) (v := v)
+    rw [variance_eq_integral] at hvar
+    · rw [integral_id_gaussianReal] at hvar
+      simpa using hvar
+    · fun_prop
+  have hden : (2 * (v : ℝ))⁻¹ = b := by
+    change (2 * (2 * b)⁻¹)⁻¹ = b
+    field_simp [ne_of_gt hb]
+  have hsqrt : Real.sqrt (2 * Real.pi * (v : ℝ)) = Real.sqrt (Real.pi / b) := by
+    change Real.sqrt (2 * Real.pi * (2 * b)⁻¹) = Real.sqrt (Real.pi / b)
+    congr 1
+    field_simp [ne_of_gt hb]
+  have hexp : ∀ x : ℝ, Real.exp (-(x ^ 2) / (2 * (v : ℝ))) = Real.exp (-b * x ^ 2) := by
+    intro x
+    congr 1
+    rw [div_eq_mul_inv]
+    rw [hden]
+    ring
+  have hpdf0 : ∀ x : ℝ, gaussianPDFReal (0 : ℝ) v x =
+      (Real.sqrt (2 * Real.pi * (v : ℝ)))⁻¹ * Real.exp (-b * x ^ 2) := by
+    intro x
+    dsimp [gaussianPDFReal]
+    rw [show (x - 0) = x by ring]
+    rw [show Real.exp (-(x ^ 2) / (2 * ↑v)) = Real.exp (-b * x ^ 2) by exact hexp x]
+  have hpdf : ∀ x : ℝ, (gaussianPDFReal (0 : ℝ) v x) * x ^ 2 =
+      (Real.sqrt (2 * Real.pi * (v : ℝ)))⁻¹ * (x ^ 2 * Real.exp (-b * x ^ 2)) := by
+    intro x
+    rw [hpdf0 x]
+    ring
+  have h1 : ∫ x : ℝ, (gaussianPDFReal (0 : ℝ) v x) * x ^ 2 = v := by
+    change ∫ x : ℝ, (gaussianPDFReal (0 : ℝ) v x) • x ^ 2 = v
+    rw [← integral_gaussianReal_eq_integral_smul (μ := (0 : ℝ)) (v := v) hv (f := fun x => x ^ 2)]
+    exact hmom
+  have h2 : ∫ x : ℝ, (gaussianPDFReal (0 : ℝ) v x) * x ^ 2 =
+      (Real.sqrt (2 * Real.pi * (v : ℝ)))⁻¹ * (∫ x : ℝ, x ^ 2 * Real.exp (-b * x ^ 2)) := by
+    calc
+      ∫ x : ℝ, (gaussianPDFReal (0 : ℝ) v x) * x ^ 2
+          = ∫ x : ℝ, (Real.sqrt (2 * Real.pi * (v : ℝ)))⁻¹ * (x ^ 2 * Real.exp (-b * x ^ 2)) := by
+              apply integral_congr_ae
+              filter_upwards with x
+              exact hpdf x
+      _ = (Real.sqrt (2 * Real.pi * (v : ℝ)))⁻¹ * (∫ x : ℝ, x ^ 2 * Real.exp (-b * x ^ 2)) := by
+              rw [integral_const_mul]
+  have h3 : (Real.sqrt (2 * Real.pi * (v : ℝ)))⁻¹ * (∫ x : ℝ, x ^ 2 * Real.exp (-b * x ^ 2)) = v := by
+    rw [← h2]
+    exact h1
+  rw [hsqrt] at h3
+  have hsqrt_pos : 0 < Real.sqrt (Real.pi / b) := Real.sqrt_pos.mpr (div_pos Real.pi_pos hb)
+  have hsqrt_ne : Real.sqrt (Real.pi / b) ≠ 0 := ne_of_gt hsqrt_pos
+  have h4 : ∫ x : ℝ, x ^ 2 * Real.exp (-b * x ^ 2) = (v : ℝ) * Real.sqrt (Real.pi / b) := by
+    have hleft : Real.sqrt (Real.pi / b) * ((Real.sqrt (Real.pi / b))⁻¹ * (∫ x : ℝ, x ^ 2 * Real.exp (-b * x ^ 2))) = Real.sqrt (Real.pi / b) * (v : ℝ) := by
+      rw [h3]
+    have hcancel : Real.sqrt (Real.pi / b) * ((Real.sqrt (Real.pi / b))⁻¹ * (∫ x : ℝ, x ^ 2 * Real.exp (-b * x ^ 2))) = ∫ x : ℝ, x ^ 2 * Real.exp (-b * x ^ 2) := by
+      rw [← mul_assoc, mul_inv_cancel₀ hsqrt_ne, one_mul]
+    rw [hcancel] at hleft
+    exact hleft.trans (mul_comm _ _)
+  rw [h4]
+  have hvval : (v : ℝ) = (2 * b)⁻¹ := by dsimp [v]; rfl
+  rw [hvval, div_eq_mul_inv]
+  ring
+
+/-- **The 1D Gaussian moment ratio** — `∫ x²·e^(−b x²) / ∫ e^(−b x²) = 1/(2b)` for `b > 0`. -/
+theorem gaussian_moment_ratio (b : ℝ) (hb : 0 < b) :
+    (∫ x : ℝ, x ^ 2 * Real.exp (-b * x ^ 2)) / (∫ x : ℝ, Real.exp (-b * x ^ 2)) = 1 / (2 * b) := by
+  rw [integral_sq_exp_neg_mul_sq b hb, integral_gaussian b]
+  have hsqrt_pos : 0 < Real.sqrt (Real.pi / b) := Real.sqrt_pos.mpr (div_pos Real.pi_pos hb)
+  field_simp [ne_of_gt hsqrt_pos]
+
+/-- **The 1D Gaussian moment ratio in the physics normalization `e^(−β x²/2)`** — the ratio is `1/β`.
+This is the literal 1D form of the GOAL: with `β` in the exponent as in the Weyl weight, each Cartan
+angle contributes `1/β` to the second moment. -/
+theorem gaussian_moment_ratio_beta (β : ℝ) (hβ : 0 < β) :
+    (∫ x : ℝ, x ^ 2 * Real.exp (-(β * x ^ 2) / 2)) / (∫ x : ℝ, Real.exp (-(β * x ^ 2) / 2)) = 1 / β := by
+  let b : ℝ := β / 2
+  have hb : 0 < b := div_pos hβ two_pos
+  have hmain := gaussian_moment_ratio b hb
+  have hpoint : ∀ x : ℝ, Real.exp (-b * x ^ 2) = Real.exp (-(β * x ^ 2) / 2) := by
+    intro x; congr 1; dsimp [b]; ring
+  have hnum : (∫ x : ℝ, x ^ 2 * Real.exp (-b * x ^ 2)) = ∫ x : ℝ, x ^ 2 * Real.exp (-(β * x ^ 2) / 2) := by
+    apply integral_congr_ae; filter_upwards with x; rw [hpoint x]
+  have hden : (∫ x : ℝ, Real.exp (-b * x ^ 2)) = ∫ x : ℝ, Real.exp (-(β * x ^ 2) / 2) := by
+    apply integral_congr_ae; filter_upwards with x; rw [hpoint x]
+  rw [hnum, hden] at hmain
+  dsimp [b] at hmain
+  have hrhs : 1 / (2 * (β / 2)) = 1 / β := by
+    field_simp [ne_of_gt hβ]
+  simpa [hrhs] using hmain
+
+/-- **`∫ (x² − 1)·e^(−x²/2) dx = 0` over `ℝ`** — the equivalent zero-integral form of the 1D moment
+(the `β = 1` case of the ratio, which the GOAL lists as the alternative statement). -/
+theorem gaussian_moment_eq_one :
+    ∫ x : ℝ, (x ^ 2 - 1) * Real.exp (-(x ^ 2) / 2) = 0 := by
+  have hnum : (∫ x : ℝ, x ^ 2 * Real.exp (-(x ^ 2) / 2)) = ∫ x : ℝ, Real.exp (-(x ^ 2) / 2) := by
+    have hden_ne : (∫ x : ℝ, Real.exp (-(x ^ 2) / 2)) ≠ 0 := by
+      have hval : (∫ x : ℝ, Real.exp (-(x ^ 2) / 2)) = Real.sqrt (Real.pi / (1 / 2 : ℝ)) := by
+        calc
+          (∫ x : ℝ, Real.exp (-(x ^ 2) / 2)) = ∫ x : ℝ, Real.exp (-(1 / 2 : ℝ) * x ^ 2) := by
+            apply integral_congr_ae
+            filter_upwards with x
+            congr 1
+            ring
+          _ = Real.sqrt (Real.pi / (1 / 2 : ℝ)) := by
+            rw [integral_gaussian (1 / 2 : ℝ)]
+      rw [hval]
+      positivity
+    have h' : (∫ x : ℝ, x ^ 2 * Real.exp (-(x ^ 2) / 2)) / (∫ x : ℝ, Real.exp (-(x ^ 2) / 2)) = 1 := by
+      simpa using (gaussian_moment_ratio_beta (1 : ℝ) (by norm_num))
+    rw [div_eq_iff hden_ne] at h'
+    simpa using h'
+  have hsub : (∫ x : ℝ, (x ^ 2 - 1) * Real.exp (-(x ^ 2) / 2))
+      = (∫ x : ℝ, x ^ 2 * Real.exp (-(x ^ 2) / 2)) - ∫ x : ℝ, Real.exp (-(x ^ 2) / 2) := by
+    rw [← integral_sub]
+    · apply integral_congr_ae
+      filter_upwards with x
+      ring_nf
+    · have hfun : (fun x : ℝ => x ^ 2 * Real.exp (-(x ^ 2) / 2)) = fun x : ℝ => x ^ 2 * Real.exp (-(1 / 2 : ℝ) * x ^ 2) := by
+        ext x; congr 1; ring
+      simpa [hfun] using (integrable_rpow_mul_exp_neg_mul_sq (b := (1 / 2 : ℝ)) (by norm_num) (s := (2 : ℝ)) (by norm_num))
+    · have hfun : (fun x : ℝ => Real.exp (-(x ^ 2) / 2)) = fun x : ℝ => Real.exp (-(1 / 2 : ℝ) * x ^ 2) := by
+        ext x; congr 1; ring
+      simpa [hfun] using (integrable_exp_neg_mul_sq (by norm_num : 0 < (1 / 2 : ℝ)))
+  rw [hsub, hnum]
+  ring
+
+/-! ## The N-dimensional Gaussian lift (unconstrained) -/
+
+/-- **The pair count product form** — `∏_k (if k = j then M else Z) = M · Z^(N−1)` (one `M` at `k = j`,
+`N−1` copies of `Z` elsewhere). The bookkeeping behind the coordinate Fubini split. -/
+lemma prod_ite_const (N : ℕ) (j : Fin N) (M Z : ℝ) :
+    (∏ k : Fin N, (if k = j then M else Z)) = M * Z ^ (N - 1) := by
+  rw [Finset.prod_ite]
+  have h1 : (Finset.univ.filter (fun k : Fin N => k = j)) = {j} := by
+    ext k; simp
+  have h2 : (Finset.univ.filter (fun k : Fin N => ¬ k = j)) = Finset.univ.erase j := by
+    ext k; simp [eq_comm]
+  rw [h1, h2]
+  simp [Finset.prod_const, Finset.card_erase_of_mem]
+
+/-- **The SU(N) Gaussian weight factorizes over the Cartan angles** — `e^(−b Σθ²) = ∏_j e^(−b θ_j²)`.
+This is the reason the unconstrained Gaussian measure is a product measure, hence the Fubini lift. -/
+lemma exp_neg_b_sum_sq (N : ℕ) (b : ℝ) (θ : Fin N → ℝ) :
+    Real.exp (-b * (∑ j : Fin N, θ j ^ 2)) = ∏ j : Fin N, Real.exp (-b * θ j ^ 2) := by
+  rw [show -b * (∑ j : Fin N, θ j ^ 2) = ∑ j : Fin N, (-b * θ j ^ 2) by
+    rw [Finset.mul_sum]]
+  rw [Real.exp_sum]
+
+/-- **Pointwise coordinate split** — `θ_j² · e^(−b Σθ²)` is the product over `k` of `e^(−b θ_k²)` for
+`k ≠ j` and `θ_j²·e^(−b θ_j²)` at `k = j`. This is the identity that lets Fubini pull the `j`-th second
+moment out of the product. -/
+lemma sq_mul_exp_neg_b_sum_sq_eq_prod (N : ℕ) (b : ℝ) (j : Fin N) (θ : Fin N → ℝ) :
+    θ j ^ 2 * Real.exp (-b * (∑ k : Fin N, θ k ^ 2)) =
+      ∏ k : Fin N, ((if k = j then θ k ^ 2 else 1) * Real.exp (-b * θ k ^ 2)) := by
+  rw [exp_neg_b_sum_sq N b θ]
+  calc
+    θ j ^ 2 * (∏ k : Fin N, Real.exp (-b * θ k ^ 2))
+        = (∏ k : Fin N, (if k = j then θ k ^ 2 else 1)) * (∏ k : Fin N, Real.exp (-b * θ k ^ 2)) := by
+            congr 1
+            simp
+    _ = ∏ k : Fin N, ((if k = j then θ k ^ 2 else 1) * Real.exp (-b * θ k ^ 2)) := by
+            rw [Finset.prod_mul_distrib]
+
+/-- **Integrability of `θ_j² · e^(−b Σθ²)` on `ℝ^N`** — each coordinate factor is a Gaussian moment,
+so the product is integrable (`Integrable.fintype_prod`). -/
+lemma integrable_sq_mul_exp (N : ℕ) (b : ℝ) (hb : 0 < b) (j : Fin N) :
+    Integrable (fun θ : Fin N → ℝ => θ j ^ 2 * Real.exp (-b * (∑ k : Fin N, θ k ^ 2))) := by
+  rw [show (fun θ : Fin N → ℝ => θ j ^ 2 * Real.exp (-b * (∑ k : Fin N, θ k ^ 2)))
+      = fun θ => ∏ k : Fin N, ((if k = j then θ k ^ 2 else 1) * Real.exp (-b * θ k ^ 2)) by
+    funext θ
+    exact sq_mul_exp_neg_b_sum_sq_eq_prod N b j θ]
+  change Integrable (fun θ : Fin N → ℝ => ∏ k : Fin N, ((if k = j then θ k ^ 2 else 1) * Real.exp (-b * θ k ^ 2))) (Measure.pi (fun _ : Fin N => volume))
+  refine Integrable.fintype_prod (μ := fun _ : Fin N => volume) (f := fun k x => (if k = j then x ^ 2 else 1) * Real.exp (-b * x ^ 2)) ?_
+  intro k
+  by_cases hkj : k = j
+  · simp [hkj]
+    simpa using integrable_rpow_mul_exp_neg_mul_sq (b := b) hb (s := (2 : ℝ)) (by norm_num)
+  · simp [hkj]
+    simpa using integrable_exp_neg_mul_sq hb
+
+/-- **The `j`-th coordinate second moment** — `∫ θ_j² · e^(−b Σθ²) dθ = M · Z^(N−1)` where
+`M = ∫ x² e^(−b x²)` and `Z = ∫ e^(−b x²)`. The `j`-th coordinate carries the second moment; the other
+`N−1` coordinates each contribute a Gaussian normalization factor. -/
+lemma integral_sq_coord_gaussian (N : ℕ) (b : ℝ) (hb : 0 < b) (j : Fin N) :
+    ∫ θ : Fin N → ℝ, θ j ^ 2 * Real.exp (-b * (∑ k : Fin N, θ k ^ 2))
+      = (∫ x : ℝ, x ^ 2 * Real.exp (-b * x ^ 2)) * (∫ x : ℝ, Real.exp (-b * x ^ 2)) ^ (N - 1) := by
+  rw [show (∫ θ : Fin N → ℝ, θ j ^ 2 * Real.exp (-b * (∑ k : Fin N, θ k ^ 2))) =
+      ∫ θ : Fin N → ℝ, ∏ k : Fin N, ((if k = j then θ k ^ 2 else 1) * Real.exp (-b * θ k ^ 2)) by
+    apply integral_congr_ae
+    filter_upwards with θ
+    exact sq_mul_exp_neg_b_sum_sq_eq_prod N b j θ]
+  rw [integral_fintype_prod_volume_eq_prod (f := fun k x => (if k = j then x ^ 2 else 1) * Real.exp (-b * x ^ 2))]
+  have hfactor : (∏ k : Fin N, ∫ x : ℝ, ((if k = j then x ^ 2 else 1) * Real.exp (-b * x ^ 2)))
+      = (∫ x : ℝ, x ^ 2 * Real.exp (-b * x ^ 2)) * (∫ x : ℝ, Real.exp (-b * x ^ 2)) ^ (N - 1) := by
+    have hEq : (∏ k : Fin N, ∫ x : ℝ, ((if k = j then x ^ 2 else 1) * Real.exp (-b * x ^ 2)))
+        = ∏ k : Fin N, (if k = j then ∫ x : ℝ, x ^ 2 * Real.exp (-b * x ^ 2) else ∫ x : ℝ, Real.exp (-b * x ^ 2)) := by
+      apply Finset.prod_congr rfl
+      intro k hk
+      by_cases hkj : k = j
+      · simp [hkj]
+      · simp [hkj]
+    rw [hEq]
+    exact prod_ite_const N j (∫ x : ℝ, x ^ 2 * Real.exp (-b * x ^ 2)) (∫ x : ℝ, Real.exp (-b * x ^ 2))
+  rw [hfactor]
+
+/-- **The SU(N) unconstrained Gaussian second moment** — on `ℝ^N` with weight `e^(−b Σθ²)` (no Weyl
+Vandermonde, no traceless constraint), `⟨Σ θ_j²⟩ = N/(2b)`. This is the baseline: each of the `N` free
+Cartan angles contributes `1/(2b)`. The Weyl measure (Vandermonde factor + traceless constraint) corrects
+this from `N` to `N²−1` (the adjoint dimension) — see the MISSING MATHLIB FACT note below. -/
+theorem suN_gaussian_second_moment (N : ℕ) (b : ℝ) (hb : 0 < b) (hN : 1 ≤ N) :
+    (∫ θ : Fin N → ℝ, (∑ j : Fin N, θ j ^ 2) * Real.exp (-b * (∑ j : Fin N, θ j ^ 2)))
+      / (∫ θ : Fin N → ℝ, Real.exp (-b * (∑ j : Fin N, θ j ^ 2))) = (N : ℝ) / (2 * b) := by
+  let Z : ℝ := ∫ x : ℝ, Real.exp (-b * x ^ 2)
+  let M : ℝ := ∫ x : ℝ, x ^ 2 * Real.exp (-b * x ^ 2)
+  have hden : ∫ θ : Fin N → ℝ, Real.exp (-b * (∑ j : Fin N, θ j ^ 2)) = Z ^ N := by
+    rw [show (∫ θ : Fin N → ℝ, Real.exp (-b * (∑ j : Fin N, θ j ^ 2))) =
+        ∫ θ : Fin N → ℝ, ∏ j : Fin N, Real.exp (-b * θ j ^ 2) by
+      apply integral_congr_ae
+      filter_upwards with θ
+      exact exp_neg_b_sum_sq N b θ]
+    rw [integral_fintype_prod_volume_eq_pow (f := fun x : ℝ => Real.exp (-b * x ^ 2))]
+    simp [Z]
+  have hnum : ∫ θ : Fin N → ℝ, (∑ j : Fin N, θ j ^ 2) * Real.exp (-b * (∑ j : Fin N, θ j ^ 2))
+      = (N : ℝ) * M * Z ^ (N - 1) := by
+    rw [show (∫ θ : Fin N → ℝ, (∑ j : Fin N, θ j ^ 2) * Real.exp (-b * (∑ j : Fin N, θ j ^ 2)))
+        = ∫ θ : Fin N → ℝ, ∑ j : Fin N, θ j ^ 2 * Real.exp (-b * (∑ k : Fin N, θ k ^ 2)) by
+      apply integral_congr_ae
+      filter_upwards with θ
+      rw [Finset.sum_mul]]
+    rw [integral_finsetSum Finset.univ (by
+      intro j hj
+      exact integrable_sq_mul_exp N b hb j)]
+    simp_rw [integral_sq_coord_gaussian N b hb]
+    simp [M, Z, Finset.sum_const, nsmul_eq_mul, mul_comm, mul_left_comm]
+  have hZ_pos : 0 < Z := by
+    dsimp [Z]
+    rw [integral_gaussian b]
+    exact Real.sqrt_pos.mpr (div_pos Real.pi_pos hb)
+  have hZ_ne : Z ≠ 0 := ne_of_gt hZ_pos
+  have hMZ : M / Z = 1 / (2 * b) := by
+    dsimp [M, Z]
+    exact gaussian_moment_ratio b hb
+  have hpow : Z ^ (N - 1) * Z = Z ^ N := by
+    rw [← pow_succ]
+    rw [Nat.sub_add_cancel hN]
+  have hratio_full : (N : ℝ) * M * Z ^ (N - 1) / (Z ^ N) = (N : ℝ) / (2 * b) := by
+    calc
+      (N : ℝ) * M * Z ^ (N - 1) / (Z ^ N) = (N : ℝ) * (M / Z) := by
+        field_simp [hZ_ne]
+        rw [mul_assoc, hpow]
+      _ = (N : ℝ) / (2 * b) := by
+        rw [hMZ]
+        field_simp [ne_of_gt hb]
+  rw [hnum, hden]
+  exact hratio_full
+
+/-- **The SU(N) unconstrained Gaussian second moment in the physics normalization `e^(−β Σθ²/2)`** —
+`⟨Σ θ_j²⟩ = N/β`. The `b`-form of `suN_gaussian_second_moment` at `b = β/2`. -/
+theorem suN_gaussian_second_moment_beta (N : ℕ) (β : ℝ) (hβ : 0 < β) (hN : 1 ≤ N) :
+    (∫ θ : Fin N → ℝ, (∑ j : Fin N, θ j ^ 2) * Real.exp (-(β * (∑ j : Fin N, θ j ^ 2)) / 2))
+      / (∫ θ : Fin N → ℝ, Real.exp (-(β * (∑ j : Fin N, θ j ^ 2)) / 2)) = (N : ℝ) / β := by
+  let b : ℝ := β / 2
+  have hb : 0 < b := div_pos hβ two_pos
+  have hmain := suN_gaussian_second_moment N b hb hN
+  have hpoint : ∀ θ : Fin N → ℝ, Real.exp (-b * (∑ j : Fin N, θ j ^ 2)) = Real.exp (-(β * (∑ j : Fin N, θ j ^ 2)) / 2) := by
+    intro θ; congr 1; dsimp [b]; ring
+  have hnum : (∫ θ : Fin N → ℝ, (∑ j : Fin N, θ j ^ 2) * Real.exp (-b * (∑ j : Fin N, θ j ^ 2))) = ∫ θ : Fin N → ℝ, (∑ j : Fin N, θ j ^ 2) * Real.exp (-(β * (∑ j : Fin N, θ j ^ 2)) / 2) := by
+    apply integral_congr_ae; filter_upwards with θ; rw [hpoint θ]
+  have hden : (∫ θ : Fin N → ℝ, Real.exp (-b * (∑ j : Fin N, θ j ^ 2))) = ∫ θ : Fin N → ℝ, Real.exp (-(β * (∑ j : Fin N, θ j ^ 2)) / 2) := by
+    apply integral_congr_ae; filter_upwards with θ; rw [hpoint θ]
+  rw [hnum, hden] at hmain
+  dsimp [b] at hmain
+  have hrhs : (N : ℝ) / (2 * (β / 2)) = (N : ℝ) / β := by
+    field_simp [ne_of_gt hβ]
+  simpa [hrhs] using hmain
+
+/-!
+## MISSING MATHLIB FACT (the remaining step to `(N²−1)/β`)
+
+The full GOAL is the **Weyl** second moment — the same ratio but with the Vandermonde weight
+`∏_{i<j}(θ_i−θ_j)²` and the traceless constraint `Σθ=0`:
+
+  `⟨Σ_j θ_j²⟩_Weyl := (∫_{Σθ=0} (Σθ²)·∏_{i<j}(θ_i−θ_j)²·e^(−b Σθ²) dθ) /
+                     (∫_{Σθ=0} ∏_{i<j}(θ_i−θ_j)²·e^(−b Σθ²) dθ)  =  (N²−1)/(2b)`.
+
+The algebraic bridge is already landed (`sum_sq_sub_traceless` in `SuNMassGap.lean`): on `Σθ=0`,
+`Σθ² = (1/(2N))·Σ_{i,j}(θ_i−θ_j)²`, so the GOAL is equivalent to the eigenvalue-pair second moment
+`⟨Σ_{i,j}(θ_i−θ_j)²⟩_Weyl = 2N(N²−1)/(2b)`. What is missing is the measure-theoretic fact that computes
+*that* expectation. Mathlib (v4.35.0) has no Selberg / Mehta / GUE eigenvalue integral: there is no
+`∫_{ℝ^N} ∏_{i<j}(θ_i−θ_j)²·e^(−b Σθ²)` closed form and no traceless-GUE second moment. The minimal
+statement it would need (as a new theorem, or an axiom only if the human chooses) is:
+
+  `theorem gue_traceless_second_moment (N : ℕ) (b : ℝ) (hb : 0 < b) (hN : 1 ≤ N) :
+      (∫ θ : Fin N → ℝ, (∑ j : Fin N, θ j ^ 2) * suNVandermondeSq N θ * Real.exp (-b * (∑ j : Fin N, θ j ^ 2)))
+        / (∫ θ : Fin N → ℝ, suNVandermondeSq N θ * Real.exp (-b * (∑ j : Fin N, θ j ^ 2)))
+        = ((N : ℝ) ^ 2 - 1) / (2 * b)`
+
+(optionally with the traceless `δ(Σθ)` handled via a pushforward along `Σθ`, or via the matrix model:
+the traceless Hermitian GUE `e^(−b·Tr H²/2)` has `⟨Tr H²⟩ = (N²−1)/(2b)` because `Tr H²` is the sum of
+`N²−1 = dim su(N)` independent squared Gaussians). Combined with `sum_sq_sub_traceless` this closes the
+GOAL `⟨Σθ²⟩ = (N²−1)/β` (recall `b = β/2`).
+-/
+
+end
