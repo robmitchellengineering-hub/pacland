@@ -681,3 +681,25 @@ theorem blockSpinLiftPow_even {G : Type*} [One G] (V : ℕ → G) (k i : ℕ) (h
     dsimp [blockSpinLift]
     rw [if_pos (even_two_mul i)]
     rw [Nat.mul_div_right i (by norm_num : 0 < 2)]
+
+/-- **Every non-zero site collapses to the identity once the scale reaches it** — for `i ≥ 1` and `k ≥ i`,
+`blockSpinLiftPow V k i = 1`. Odd sites collapse in one step; even sites halve (the parity split) until they
+reach an odd site (the strong induction). This is the pointwise-convergence core of stage 3. -/
+theorem blockSpinLiftPow_ge_self_one {G : Type*} [One G] (V : ℕ → G) :
+    ∀ i : ℕ, 1 ≤ i → ∀ k : ℕ, i ≤ k → blockSpinLiftPow V k i = 1 := by
+  intro i
+  induction i using Nat.strong_induction_on with
+  | h n ih =>
+      intro hi k hk
+      rcases Nat.even_or_odd n with he | ho
+      · rcases he with ⟨j, hj⟩
+        subst hj
+        have hj1 : 1 ≤ j := by omega
+        have hkpos : 0 < k := by omega
+        rw [← two_mul j]
+        rw [blockSpinLiftPow_even V k j hkpos]
+        exact ih j (by omega) hj1 (k - 1) (by omega)
+      · rcases k with _ | k
+        · omega
+        · rw [show blockSpinLiftPow V (Nat.succ k) = blockSpinLift (blockSpinLiftPow V k) by rw [blockSpinLiftPow]]
+          exact blockSpinLift_odd (blockSpinLiftPow V k) ho
