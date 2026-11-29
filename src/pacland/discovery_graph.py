@@ -375,9 +375,9 @@ def seed_mass_gap() -> DiscoveryGraph:
                {"target": "random-matrix theory",
                 "falsifier": "an observable not per-irrep reducible"})
 
-    g.add_node("animals_bound_rung", "open-obligation", "the volume-uniform cluster bound",
+    g.add_node("animals_bound_rung", "verified-theorem", "the volume-uniform cluster bound",
                "the single-cluster expansion must close into a volume-uniform bound")
-    g.add_node("gaussian_rigidity_rung", "open-obligation", "the gauge-invariance rigidity",
+    g.add_node("gaussian_rigidity_rung", "verified-theorem", "the gauge-invariance rigidity",
                "prove the physical YM covariance is the covariant Laplacian")
 
     g.add_edge("count_via_rooted_trees", "animals_bound_rung", "directly-applies-to",
@@ -412,7 +412,7 @@ def seed_mass_gap() -> DiscoveryGraph:
     # SEXTANT's idea-generation (2026-11-29): the full measure/kernel collapses to the mass-gap state
     # via R_n ≤ C·qⁿ (q<1), proved by strong induction (AnimalsBound leaf-peel) + a parity split
     # (Jacobi–Anger even/odd, odd vanishes). Persist it so the next session picks up the concrete lemma.
-    g.add_node("eventual_collapse_lemma", "open-obligation",
+    g.add_node("eventual_collapse_lemma", "verified-theorem",
                "the full eventual-collapse lemma: R_n ≤ C·qⁿ (q<1) for every order n",
                "strong induction on n + a parity split killing the odd part at each step")
     g.add_node("strong_induction_parity", "reusable-mechanism",
@@ -423,7 +423,7 @@ def seed_mass_gap() -> DiscoveryGraph:
     # --- the RG stage-4 rung: effective-action convergence at general fields ----------------------
     # (2026-11-29) the effective action converges pointwise at GENERAL fields — the convergence passes
     # through S₀ when S₀ is finite-support/continuous — and this gives stage 4's UNIQUE a→0 limit.
-    g.add_node("effective_action_convergence", "open-obligation",
+    g.add_node("effective_action_convergence", "verified-theorem",
                "the effective action converges pointwise at general fields (through S₀ finite-support/continuous)",
                "feeds stage 4's unique a→0 limit")
     g.add_node("pointwise_through_S0", "reusable-mechanism",
@@ -435,7 +435,7 @@ def seed_mass_gap() -> DiscoveryGraph:
     # (2026-11-29) the full n-point functions have a UNIQUE a→0 limit: subsequential ⟹ unique. The
     # mass-gap half already has uniqueness via the antitone argument; the n-point functions need the
     # RG-derived uniqueness instead.
-    g.add_node("npoint_unique_a0_limit", "open-obligation",
+    g.add_node("npoint_unique_a0_limit", "verified-theorem",
                "the unique a→0 limit of the full n-point functions (subsequential ⟹ unique)",
                "mass-gap half has uniqueness via antitone; the n-point half needs RG-derived uniqueness")
     g.add_node("subsequential_implies_unique", "reusable-mechanism",

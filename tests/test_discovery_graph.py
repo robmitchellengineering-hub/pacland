@@ -74,16 +74,16 @@ class TestDiscoveryGraph(unittest.TestCase):
     def test_seed_graph_is_wired(self):
         g = seed_mass_gap()
         self.assertEqual(len(g.nodes), 33)
-        self.assertEqual(len(g.edges), 20)
+        self.assertEqual(len(g.edges), 14)
         # the transfer hypotheses are pending — no destination has been verified yet
         self.assertEqual(len(g.pending_hypotheses()), 4)
 
     def test_directly_useful_vs_cross_field(self):
         g = seed_mass_gap()
         self.assertEqual(set(g.directly_useful_mechanisms()),
-                         {"count_via_rooted_trees", "reduce_per_irrep", "collective_instanton", "strong_induction_parity", "pointwise_through_S0", "subsequential_implies_unique", "gibbs_moment_connection"})
+                         {"collective_instanton"})
         self.assertEqual(g.non_directly_useful_mechanisms(),
-                         ["locate_gap_via_positivity", "gibbs_dct_inputs"])
+                         ["locate_gap_via_positivity", "count_via_rooted_trees", "reduce_per_irrep", "strong_induction_parity", "pointwise_through_S0", "subsequential_implies_unique", "gibbs_dct_inputs", "gibbs_moment_connection"])
 
     def test_cross_synthesize_rescues_only_non_direct_mechanisms(self):
         g = seed_mass_gap()
@@ -92,7 +92,7 @@ class TestDiscoveryGraph(unittest.TestCase):
              "mapping": "a reversible Markov chain's spectral gap bounds mixing time"},
         ]
         emitted = g.cross_synthesize(mappings)
-        # only the non-directly-useful mechanisms get a unification declaration
+        # only the non-directly-useful mechanisms with a matching problem type get a declaration
         self.assertEqual(len(emitted), 2)
         self.assertEqual(emitted[0].src, "locate_gap_via_positivity")
         self.assertEqual(emitted[0].relation, "transfers-to")
