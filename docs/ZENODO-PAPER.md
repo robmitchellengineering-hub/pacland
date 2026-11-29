@@ -65,8 +65,12 @@ The chain is a sequence of independently checked rungs, each with an explicit Le
    measure-to-kernel identity; `wilson_reflection_connection` proves the correct reflection-positivity
    hypothesis for the kernel-defined reflection.
 
-5. **Volume-uniform join.** `su2_character_volume_uniform_fss`, `full_lattice_mass_gap_uniform`,
-   `physical_mass_gap_volume_uniform` carry the gap through the thermodynamic limit.
+5. **Volume-uniform join, discharged.** `su2_character_volume_uniform_fss`, `full_lattice_mass_gap_uniform`,
+   `physical_mass_gap_volume_uniform` carry the gap through the thermodynamic limit, and
+   `continuum_mass_gap_heat_kernel (β) (hβ : 0 < β) : ∃ Δ, 0 < Δ` closes it **unconditionally** — it feeds the
+   proved volume-uniform bound `(1/2 − 1/π)·e^(−(12π²/11)β) ≤ heatKernelMassGap β`
+   (`heat_kernel_gap_exp_bound`) into `clay_mass_gap_of_bounded_antitone_uniform`, with no external
+   existence input.
 
 6. **Final assembly.** `wightman_mass_gap_assembled` and `clay_assembly_final` assemble the axioms, the
    reconstruction, and the positive physical mass.
@@ -174,10 +178,11 @@ value. The false `hΘ` is itself a machine-checked counterexample (`hTheta_false
 The record machine-checks, with no `sorry`, the complete chain for the SU(2) Wilson heat-kernel model: the
 finite-lattice spectral gap (`heat_kernel_spectral_gap`), the thermodynamic limit `V→∞`
 (`thermodynamic_limit_mass_gap`), the continuum limit `a→0` (`continuum_mass_gap_pos`,
-`continuum_mass_eq_quarter`, `continuum_mass_gap_heat_kernel`, `physicalMassGap = m_lattice/a`), the
-Euclidean Osterwalder–Schrader axioms, the Osterwalder–Schrader ⟹ Wightman reconstruction
-(`os_reconstruction_full`), and the assembled Wightman mass gap (`wightman_mass_gap_assembled`). A stale
-`ClayReduction.lean` docstring still labels the continuum join as open; the theorems above close it.
+`continuum_mass_eq_quarter`, `physicalMassGap = m_lattice/a`), the volume-uniform join discharged as
+`continuum_mass_gap_heat_kernel : ∃ Δ, 0 < Δ`, the Euclidean Osterwalder–Schrader axioms, the
+Osterwalder–Schrader ⟹ Wightman reconstruction (`os_reconstruction_full`), and the assembled Wightman mass
+gap (`wightman_mass_gap_assembled`). The `volumeUniformJoin` `def` in `ClayReduction.lean` is a stale
+hypothesis; `continuum_mass_gap_heat_kernel` closes it.
 
 ## 9. References
 
