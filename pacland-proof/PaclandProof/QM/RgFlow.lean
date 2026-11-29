@@ -573,3 +573,13 @@ the honest fiber integral, not the symbolic lift. -/
 noncomputable def blockSpinPairEffectiveAction {G : Type*} [CommGroup G] [MeasurableSpace G]
     (S : G → G → ℝ) (μ : MeasureTheory.Measure G) (β : ℝ) : G → ℝ :=
   fun V => -Real.log (∫ w, Real.exp (-β * S (V * w⁻¹) w) ∂μ)
+
+/-- **The fiber integral is non-negative** — the integrand `e^(−β·S(V·w⁻¹, w))` is strictly positive, so its
+integral against the Haar measure is non-negative. The effective action's `−log` is therefore well-defined
+(its argument is a non-negative density mass). -/
+theorem blockSpinPairEffectiveAction_integral_nonneg {G : Type*} [CommGroup G] [MeasurableSpace G]
+    (S : G → G → ℝ) (μ : MeasureTheory.Measure G) (β : ℝ) (V : G) :
+    0 ≤ ∫ w, Real.exp (-β * S (V * w⁻¹) w) ∂μ := by
+  apply MeasureTheory.integral_nonneg
+  intro w
+  exact (Real.exp_pos _).le
