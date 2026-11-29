@@ -469,3 +469,18 @@ lemma prod_range_even_odd {G : Type*} [CommMonoid G] (f : ℕ → G) (n : ℕ) :
     rw [ih]
     rw [Finset.prod_range_succ, Finset.prod_range_succ]
     ac_rfl
+
+/-- **The 2D block-spin decimation** — the coarse link is the product of the four fine links in the `2×2`
+block. -/
+noncomputable def blockSpin2D {G : Type*} [CommGroup G] (U : ℕ → ℕ → G) (i j : ℕ) : G :=
+  U (2 * i) (2 * j) * U (2 * i + 1) (2 * j) * U (2 * i) (2 * j + 1) * U (2 * i + 1) (2 * j + 1)
+
+/-- **The 2D block-spin preserves the total holonomy** — the product over the `2n × 2n` fine links equals
+the product over the `n × n` coarse links. -/
+theorem blockSpin2D_preserves_holonomy {G : Type*} [CommGroup G] (U : ℕ → ℕ → G) (n : ℕ) :
+    (∏ i ∈ Finset.range (2 * n), ∏ j ∈ Finset.range (2 * n), U i j)
+      = (∏ i ∈ Finset.range n, ∏ j ∈ Finset.range n, blockSpin2D U i j) := by
+  rw [prod_range_even_odd (fun i => ∏ j ∈ Finset.range (2 * n), U i j) n]
+  rw [Finset.prod_congr rfl (fun a _ => prod_range_even_odd (fun j => U (2 * a) j) n)]
+  rw [Finset.prod_congr rfl (fun a _ => prod_range_even_odd (fun j => U (2 * a + 1) j) n)]
+  simp [blockSpin2D, Finset.prod_mul_distrib, mul_assoc, mul_comm, mul_left_comm]
