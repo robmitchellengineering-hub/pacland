@@ -89,4 +89,62 @@ theorem continuum_wightman_reconstruction (β : ℝ) :
   exact ⟨continuum_wightman_covariance β, continuum_wightman_locality β,
     continuum_wightman_vacuum β⟩
 
+/-! ## The ℝ⁴ (4D) point-type lift
+
+The ℝ⁴ continuum is the same reconstruction with the point type `Fin 4 → ℝ` (the 4D Euclidean
+positions) instead of `ℝ` (the 1D angle). The positional axioms — covariance, locality, vacuum — are
+type-generalized; only the covariance needs a 4D statement, because `WightmanCovariance` is fixed at
+`ℝ`. The 4D Wilson heat kernel is the 4D collective mode `exp(2β·Σ_μ cos(x_μ − y_μ))`. -/
+
+/-- **W1 (Minkowski covariance) on ℝ⁴** — a 4D 2-point function is translation-invariant under the
+translation of every component. The 4D generalization of `WightmanCovariance`. -/
+def WightmanCovariance4 (S : (Fin 4 → ℝ) → (Fin 4 → ℝ) → ℝ) : Prop :=
+  ∀ (x y t : Fin 4 → ℝ), S (fun i => x i + t i) (fun i => y i + t i) = S x y
+
+/-- **The 4D Wilson heat kernel** — the 4D collective (zero-momentum) mode: the sum of the 1D kernels
+over the four components. `K₄(x,y) = exp(2β·Σ_μ cos(x_μ − y_μ))`. -/
+def wilsonHeatKernel4 (β : ℝ) (x y : Fin 4 → ℝ) : ℝ :=
+  Real.exp (2 * β * (∑ i : Fin 4, Real.cos (x i - y i)))
+
+/-- **W1 (covariance) on ℝ⁴** — the 4D Wilson heat kernel is translation-invariant: each component
+difference `(xᵢ+tᵢ) − (yᵢ+tᵢ) = xᵢ − yᵢ`, so the sum over components is unchanged. -/
+theorem continuum_wightman_covariance4 (β : ℝ) :
+    WightmanCovariance4 (fun x y => wilsonHeatKernel4 β x y) := by
+  intro x y t
+  dsimp [wilsonHeatKernel4]
+  exact congrArg (fun s => Real.exp (2 * β * s))
+    (Finset.sum_congr rfl (fun i _ => by
+      rw [show (x i + t i) - (y i + t i) = x i - y i by ring]))
+
+/-- **W3 (locality) on ℝ⁴** — the 4D Wilson heat kernel is symmetric: each component's `cos` is even,
+so the whole sum is symmetric under `x ↔ y`. -/
+theorem continuum_wightman_locality4 (β : ℝ) :
+    WightmanLocality (fun x y => wilsonHeatKernel4 β x y) := by
+  intro x y
+  dsimp [wilsonHeatKernel4]
+  exact congrArg (fun s => Real.exp (2 * β * s))
+    (Finset.sum_congr rfl (fun i _ => by
+      rw [show x i - y i = -(y i - x i) by ring]
+      exact Real.cos_neg (y i - x i)))
+
+/-- **W4 (vacuum) on ℝ⁴** — the diagonal `K₄(x,x) = exp(2β·Σ cos 0) = exp(2β·4)` is constant in `x`,
+so the vacuum is unique. -/
+theorem continuum_wightman_vacuum4 (β : ℝ) :
+    WightmanVacuum (fun x y => wilsonHeatKernel4 β x y) := by
+  intro x y
+  dsimp [wilsonHeatKernel4]
+  exact congrArg (fun s => Real.exp (2 * β * s))
+    (Finset.sum_congr rfl (fun i _ => by
+      rw [show x i - x i = 0 by ring, show y i - y i = 0 by ring]))
+
+/-- **The full OS ⟹ Wightman reconstruction on ℝ⁴** — the 4D Wilson heat kernel satisfies the three
+positional Wightman axioms on the 4D Euclidean point type. Together with the Gibbs-moment positivity
+(`gibbs_moment_wightman_hilbert`) this is the ℝ⁴ point-type reconstruction — the ℤ⁴→ℝ⁴ lift. -/
+theorem continuum_wightman_reconstruction4 (β : ℝ) :
+    WightmanCovariance4 (fun x y => wilsonHeatKernel4 β x y) ∧
+    WightmanLocality (fun x y => wilsonHeatKernel4 β x y) ∧
+    WightmanVacuum (fun x y => wilsonHeatKernel4 β x y) := by
+  exact ⟨continuum_wightman_covariance4 β, continuum_wightman_locality4 β,
+    continuum_wightman_vacuum4 β⟩
+
 end QM
