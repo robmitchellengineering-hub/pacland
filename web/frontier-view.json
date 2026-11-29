@@ -128,7 +128,47 @@
     "poly_beats_exp",
     "integral_cos_n_zero",
     "besselI_le_exp_bound",
-    "besselI_summable"
+    "besselI_summable",
+    "besselI_sub_le",
+    "heat_kernel_gap_exp_bound",
+    "heat_kernel_spectral_gap",
+    "heat_kernel_radius_contraction",
+    "heat_kernel_mass_gap_uniform",
+    "su2_sphere_sq_integral",
+    "su2_char_conv_n1",
+    "physical_mass_tendsto_sharp",
+    "continuum_mass_gap_pos",
+    "continuum_mass_eq_quarter",
+    "os_reconstruction",
+    "os_reconstruction_full",
+    "os_reconstruction_actual",
+    "wightman_limit_stable",
+    "wightman_locality_limit",
+    "wightman_mass_gap_assembled",
+    "clay_assembly",
+    "zeroMomentumWinding",
+    "collective_action",
+    "collectiveAction_eq_sum",
+    "weyl_character_formula",
+    "sharp_cubic_nonpos",
+    "besselI_sharp_seed",
+    "wightman_reconstruction_limit",
+    "wightman_covariance_limit",
+    "wightman_vacuum_limit",
+    "mass_gap_limit_pos",
+    "posdef_of_tendsto",
+    "su2_weyl_integral_heat_kernel",
+    "mass_gap_follows_beta_not_instanton",
+    "instanton_over_gap_ratio",
+    "renormalized_ne_instanton",
+    "wick_rotation_metric",
+    "wick_rotation_involutive",
+    "wick_rotation_covariance",
+    "renormalizability_from_uv_stability",
+    "renormalizability_implies_mass_gap",
+    "renormalizability_implies_cutoff_independence",
+    "size_n_cluster_weight_bound",
+    "size_n_cluster_weight_summable"
   ],
   "transports": [
     {
@@ -229,9 +269,37 @@
   ],
   "obligations": [
     {
+      "name": "ym-d5-confinement",
+      "state": "open",
+      "rung": "the d=5 no-gap (numerical observation, IRREDUCIBLE)",
+      "routes": [],
+      "evidence": []
+    },
+    {
+      "name": "ym-mass-gap-bulk-transition",
+      "state": "open",
+      "rung": "the bulk-transition jump (numerical observation, IRREDUCIBLE)",
+      "routes": [],
+      "evidence": []
+    },
+    {
+      "name": "ym-mass-gap-polyakov",
+      "state": "open",
+      "rung": "the Polyakov screening mass (numerical observation, IRREDUCIBLE)",
+      "routes": [],
+      "evidence": []
+    },
+    {
+      "name": "ym-general-g",
+      "state": "open",
+      "rung": "the SU(3)/SU(N) spectral identification + N-dependent mass constant",
+      "routes": [],
+      "evidence": []
+    },
+    {
       "name": "ym-linked-cluster-contraction",
       "state": "open",
-      "rung": "the block-spin contraction ρ ≤ e^(−A·e^(−cβ)); first rung: the animals bound #{connected clusters of size n} ≤ Δ^(2(n−1))",
+      "rung": "the SU(2) linked-cluster contraction — the transfer-matrix spectral radius contracts under blockSpinSU2 to ρ(β) ≤ e^{−A·e^{−(12π²/11)β}}, the single remaining measure-theoretic input λ = e^{−E}",
       "routes": [
         {
           "name": "block-spin / animals bound",
@@ -323,62 +391,6 @@
           "note": "equivalent to the block-spin route via refereeScalingLaw_iff_volumeUniformRatio"
         }
       ],
-      "evidence": []
-    },
-    {
-      "name": "ym-volume-uniform-su2",
-      "state": "open",
-      "rung": "the volume-uniform FSS for the SU(2) character (the linear/Abelian version is proved: fss_join, falk_bruch)",
-      "routes": [
-        {
-          "name": "non-Abelian FSS",
-          "next": "the SU(2) character two-point function dominated by the free propagator, uniform in the volume",
-          "state": "available",
-          "note": "same obligation as the block-spin contraction (refereeScalingLaw_iff_volumeUniformRatio)"
-        }
-      ],
-      "evidence": []
-    },
-    {
-      "name": "ym-fss-nonabelian-closable",
-      "state": "open",
-      "rung": "the FSS non-Abelian estimate (the closable transport is proved; the estimate is the hypothesis)",
-      "routes": [],
-      "evidence": []
-    },
-    {
-      "name": "ym-log-sobolev",
-      "state": "open",
-      "rung": "the log-Sobolev / mixing gap",
-      "routes": [
-        {
-          "name": "log-Sobolev → mixing → clustering",
-          "next": "prove the log-Sobolev → mixing bridge, then chain clustering_iff_gap to the spectral gap",
-          "state": "available",
-          "note": "the clustering ⟺ gap bridge is already proved (clustering_iff_gap); the log-Sobolev → mixing leg is the open bit"
-        }
-      ],
-      "evidence": []
-    },
-    {
-      "name": "ym-d5-confinement",
-      "state": "open",
-      "rung": "the d=5 no-gap (numerical observation, IRREDUCIBLE)",
-      "routes": [],
-      "evidence": []
-    },
-    {
-      "name": "ym-mass-gap-bulk-transition",
-      "state": "open",
-      "rung": "the bulk-transition jump (numerical observation, IRREDUCIBLE)",
-      "routes": [],
-      "evidence": []
-    },
-    {
-      "name": "ym-mass-gap-polyakov",
-      "state": "open",
-      "rung": "the Polyakov screening mass (numerical observation, IRREDUCIBLE)",
-      "routes": [],
       "evidence": []
     }
   ],

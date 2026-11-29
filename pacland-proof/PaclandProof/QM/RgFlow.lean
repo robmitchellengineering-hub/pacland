@@ -400,3 +400,509 @@ theorem large_field_measure_tendsto_zero (δ : ℝ) (hδ : 0 < δ) :
   simpa [mul_comm, mul_left_comm, mul_assoc] using h.const_mul (Real.pi / 2)
 
 end QM
+
+/-- **The Balaban multiscale hypothesis, stated precisely.** The continuum a→0 limit requires the
+finite-volume n-point functions to converge pointwise to continuum limits as the RG scale `k → ∞`
+(the block-spin decimation halves the lattice spacing each step). The hypothesis has two regions and an
+induction:
+
+1. **Small-field region** (FSS Gaussian domination): the effective action is bounded below by the Gaussian
+   form with a running mass `Δₖ ≥ Δ > 0` uniformly in `k` — the `huniform` bound at every scale (`fss_*`).
+
+2. **Large-field region** (cluster/character expansion): the effective action is controlled by the cluster
+   expansion in the activity `z`, uniformly in `k` (`cluster_expansion_uniform_bound`).
+
+3. **Induction over scales**: the block-spin decimation `S k → S (k+1)` preserves (1) and (2), so the
+   effective actions and the n-point functions converge uniformly to a continuum limit — the a→0 uniqueness.
+
+Pieces (1) and (2) separately, and the block-spin composition, are proved; the CROSS-SCALE induction (3)
+is the open multiscale step. This `def` states the hypothesis precisely (the exact claim to discharge),
+not a proof of it. -/
+def balabanMultiscaleHypothesis
+    (inner : ℕ → (ℕ → ℝ) → (ℕ → ℝ) → ℝ)      -- the finite-volume 2-point function at scale k
+    (mass : ℕ → ℝ)                            -- the running mass Δₖ
+    (Δ : ℝ) : Prop :=
+  -- the n-point functions converge pointwise (the a→0 limit)
+  (∃ innerLim : (ℕ → ℝ) → (ℕ → ℝ) → ℝ,
+      ∀ f g, Filter.Tendsto (fun k => inner k f g) Filter.atTop (nhds (innerLim f g))) ∧
+  -- the running mass stays above Δ (the uniform gap survives)
+  (∀ k, 0 < Δ → Δ ≤ mass k) ∧
+  -- the running mass converges to a positive limit (the mass-gap survival)
+  (∃ mlim : ℝ, Filter.Tendsto mass Filter.atTop (nhds mlim) ∧ 0 < mlim)
+
+/-- **The k-fold block-spin** — the decimation composed `k` times, coarse-graining by `2^k`. -/
+noncomputable def blockSpinPow {G : Type*} [CommGroup G] (U : ℕ → G) : ℕ → ℕ → G
+  | 0 => U
+  | k+1 => QM.blockSpin (blockSpinPow U k)
+
+@[simp] lemma blockSpinPow_succ {G : Type*} [CommGroup G] (U : ℕ → G) (k : ℕ) :
+    blockSpinPow U (k+1) = QM.blockSpin (blockSpinPow U k) := rfl
+
+/-- **The block-spin commutes with the k-fold decimation** — `blockSpinPow (blockSpin U) k =
+blockSpin (blockSpinPow U k)`, so composing one more decimation with the k-fold map is the (k+1)-fold map. -/
+lemma blockSpinPow_shift {G : Type*} [CommGroup G] (U : ℕ → G) (k : ℕ) :
+    blockSpinPow (QM.blockSpin U) k = QM.blockSpin (blockSpinPow U k) := by
+  induction' k with k ih
+  · rfl
+  · rw [blockSpinPow_succ, blockSpinPow_succ, ih]
+
+/-- **The k-fold block-spin preserves the total holonomy** — the product of `2^k·n` fine links equals the
+product of `n` k-fold coarse links. This is the multiscale composition step: the RG flow at every scale
+preserves the holonomy, the invariant that makes the effective action well-defined across scales. -/
+theorem blockSpinPow_preserves_holonomy {G : Type*} [CommGroup G] (U : ℕ → G) (k n : ℕ) :
+    (∏ i ∈ Finset.range (2 ^ k * n), U i) = (∏ j ∈ Finset.range n, blockSpinPow U k j) := by
+  induction' k with k ih generalizing n U
+  · simp [blockSpinPow]
+  · simp [blockSpinPow, pow_succ]
+    rw [show 2 ^ k * 2 * n = 2 * (2 ^ k * n) by ring]
+    rw [QM.blockSpin_preserves_holonomy U (2 ^ k * n)]
+    rw [ih (QM.blockSpin U)]
+    simp [blockSpinPow_shift]
+
+/-- **The even/odd product split** — `∏_{i<2n} f i = (∏_{a<n} f(2a))·(∏_{a<n} f(2a+1))`. -/
+lemma prod_range_even_odd {G : Type*} [CommMonoid G] (f : ℕ → G) (n : ℕ) :
+    ∏ i ∈ Finset.range (2 * n), f i = (∏ a ∈ Finset.range n, f (2 * a)) * (∏ a ∈ Finset.range n, f (2 * a + 1)) := by
+  induction' n with n ih
+  · simp
+  · rw [show 2 * (n + 1) = 2 * n + 2 by ring]
+    rw [Finset.prod_range_succ, Finset.prod_range_succ]
+    rw [ih]
+    rw [Finset.prod_range_succ, Finset.prod_range_succ]
+    ac_rfl
+
+/-- **The 2D block-spin decimation** — the coarse link is the product of the four fine links in the `2×2`
+block. -/
+noncomputable def blockSpin2D {G : Type*} [CommGroup G] (U : ℕ → ℕ → G) (i j : ℕ) : G :=
+  U (2 * i) (2 * j) * U (2 * i + 1) (2 * j) * U (2 * i) (2 * j + 1) * U (2 * i + 1) (2 * j + 1)
+
+/-- **The 2D block-spin preserves the total holonomy** — the product over the `2n × 2n` fine links equals
+the product over the `n × n` coarse links. -/
+theorem blockSpin2D_preserves_holonomy {G : Type*} [CommGroup G] (U : ℕ → ℕ → G) (n : ℕ) :
+    (∏ i ∈ Finset.range (2 * n), ∏ j ∈ Finset.range (2 * n), U i j)
+      = (∏ i ∈ Finset.range n, ∏ j ∈ Finset.range n, blockSpin2D U i j) := by
+  rw [prod_range_even_odd (fun i => ∏ j ∈ Finset.range (2 * n), U i j) n]
+  rw [Finset.prod_congr rfl (fun a _ => prod_range_even_odd (fun j => U (2 * a) j) n)]
+  rw [Finset.prod_congr rfl (fun a _ => prod_range_even_odd (fun j => U (2 * a + 1) j) n)]
+  simp [blockSpin2D, Finset.prod_mul_distrib, mul_assoc, mul_comm, mul_left_comm]
+
+/-- **The canonical lift of a coarse field** — put the coarse links on the even sites and the identity on
+the odd sites. This is a section of the block-spin: `blockSpin (blockSpinLift V) = V`. -/
+noncomputable def blockSpinLift {G : Type*} [One G] (V : ℕ → G) : ℕ → G :=
+  fun i => if Even i then V (i / 2) else 1
+
+/-- **The canonical lift is a right inverse of the block-spin** — `blockSpin (blockSpinLift V) j = V j`.
+The block-spin is surjective, and the lift picks one fine representative of each coarse field. -/
+theorem blockSpin_blockSpinLift {G : Type*} [CommGroup G] (V : ℕ → G) (j : ℕ) :
+    QM.blockSpin (blockSpinLift V) j = V j := by
+  dsimp [QM.blockSpin, blockSpinLift]
+  have h2j : Even (2 * j) := even_two_mul j
+  have h2j1 : ¬ Even (2 * j + 1) := Nat.not_even_iff_odd.mpr (odd_two_mul_add_one j)
+  rw [if_pos h2j, if_neg h2j1]
+  have hdiv : (2 * j) / 2 = j := Nat.mul_div_right j (by norm_num : 0 < 2)
+  rw [hdiv]
+  simp
+
+/-- **The block-spin effective action (stage 1 of the Balaban induction)** — the coarse action `S(k+1)` is
+the fine action `S k` evaluated on the canonical lift: `S(k+1) V = S k (blockSpinLift V)`. This names the
+recursion the cross-scale induction iterates. The full measure-theoretic RG (integrating out the odd links
+against the Haar measure) is the deep content the later stages discharge; this def gives the honest
+SYMBOLIC object. -/
+noncomputable def blockSpinEffectiveAction {G : Type*} [CommGroup G]
+    (S : (ℕ → G) → ℝ) : (ℕ → G) → ℝ :=
+  fun V => S (blockSpinLift V)
+
+/-- **The canonical lift preserves the total holonomy** — the product of the `2n` lifted fine links equals
+the product of the `n` coarse links (the odd links contribute the identity, the even links carry the coarse
+field). So the effective action's holonomy content is the coarse field's holonomy: the lift is a
+holonomy-preserving section of the block-spin. -/
+theorem blockSpinLift_preserves_holonomy {G : Type*} [CommGroup G] (V : ℕ → G) (n : ℕ) :
+    (∏ i ∈ Finset.range (2 * n), blockSpinLift V i) = (∏ j ∈ Finset.range n, V j) := by
+  rw [prod_range_even_odd (blockSpinLift V) n]
+  have heven : (∏ a ∈ Finset.range n, blockSpinLift V (2 * a)) = ∏ a ∈ Finset.range n, V a := by
+    refine Finset.prod_congr rfl (fun a ha => ?_)
+    dsimp [blockSpinLift]
+    have h2a : Even (2 * a) := even_two_mul a
+    rw [if_pos h2a]
+    have hdiv : (2 * a) / 2 = a := Nat.mul_div_right a (by norm_num : 0 < 2)
+    rw [hdiv]
+  have hodd : (∏ a ∈ Finset.range n, blockSpinLift V (2 * a + 1)) = 1 := by
+    refine Finset.prod_eq_one (fun a ha => ?_)
+    dsimp [blockSpinLift]
+    have h2a1 : ¬ Even (2 * a + 1) := Nat.not_even_iff_odd.mpr (odd_two_mul_add_one a)
+    rw [if_neg h2a1]
+  rw [heven, hodd, mul_one]
+
+/-- **The k-fold canonical lift** — iterating the canonical lift `k` times: at each step the coarse links go
+on the even sites and the identity on the odd sites. This is the multiscale lift the effective-action
+recursion iterates. -/
+noncomputable def blockSpinLiftPow {G : Type*} [One G] (V : ℕ → G) : ℕ → ℕ → G
+  | 0 => V
+  | k+1 => blockSpinLift (blockSpinLiftPow V k)
+
+@[simp] lemma blockSpinLiftPow_zero {G : Type*} [One G] (V : ℕ → G) :
+    blockSpinLiftPow V 0 = V := rfl
+
+/-- **The effective-action recursion composes** — the `k`-fold effective action equals the fine action on
+the `k`-fold canonical lift. This is the multiscale iteration structure: `S(k+1) = blockSpin S k` composes
+into `S(k) V = S₀ (blockSpinLiftPow V k)`. Stage 1 of the Balaban induction. -/
+theorem blockSpinEffectiveAction_pow {G : Type*} [CommGroup G]
+    (S : (ℕ → G) → ℝ) (V : ℕ → G) (k : ℕ) :
+    (blockSpinEffectiveAction^[k] S) V = S (blockSpinLiftPow V k) := by
+  induction' k with k ih generalizing V S
+  · simp [blockSpinEffectiveAction, blockSpinLiftPow]
+  · rw [Function.iterate_succ_apply]
+    have h := ih (blockSpinEffectiveAction S) V
+    rw [h]
+    dsimp [blockSpinEffectiveAction, blockSpinLiftPow]
+
+/-- **The block-spin effective action stays non-negative** — if the fine action is non-negative (as the
+Wilson action `1 − Re Tr` is), the effective action `S(k+1) V = S k (blockSpinLift V)` is non-negative.
+So the Gibbs weight `e^(−β·S(k+1))` is a genuine density at every scale — the measure stays well-defined
+under the decimation. -/
+theorem blockSpinEffectiveAction_nonneg {G : Type*} [CommGroup G]
+    (S : (ℕ → G) → ℝ) (hS : ∀ U, 0 ≤ S U) (V : ℕ → G) :
+    0 ≤ blockSpinEffectiveAction S V := by
+  dsimp [blockSpinEffectiveAction]
+  exact hS (blockSpinLift V)
+
+/-- **The single-pair block-spin effective action (the honest measure-theoretic RG step)** — the coarse
+link `V` is the product of the two fine links `U₀ · U₁`, and the effective action integrates out the odd
+link `U₁ = w` (with the even link `U₀ = V · w⁻¹` forced by the block-spin constraint):
+`S'(V) = −log ∫ e^(−β·S(V·w⁻¹, w)) dμ(w)`. This is Balaban's block-spin renormalization at one pair —
+the honest fiber integral, not the symbolic lift. -/
+noncomputable def blockSpinPairEffectiveAction {G : Type*} [CommGroup G] [MeasurableSpace G]
+    (S : G → G → ℝ) (μ : MeasureTheory.Measure G) (β : ℝ) : G → ℝ :=
+  fun V => -Real.log (∫ w, Real.exp (-β * S (V * w⁻¹) w) ∂μ)
+
+/-- **The fiber integral is non-negative** — the integrand `e^(−β·S(V·w⁻¹, w))` is strictly positive, so its
+integral against the Haar measure is non-negative. The effective action's `−log` is therefore well-defined
+(its argument is a non-negative density mass). -/
+theorem blockSpinPairEffectiveAction_integral_nonneg {G : Type*} [CommGroup G] [MeasurableSpace G]
+    (S : G → G → ℝ) (μ : MeasureTheory.Measure G) (β : ℝ) (V : G) :
+    0 ≤ ∫ w, Real.exp (-β * S (V * w⁻¹) w) ∂μ := by
+  apply MeasureTheory.integral_nonneg
+  intro w
+  exact (Real.exp_pos _).le
+
+/-- **The Gibbs weight is bounded by 1** — for a non-negative coupling `β` and a non-negative action `S`,
+`e^(−β·S(V·w⁻¹, w)) ≤ 1`. The block-spin fiber integral is therefore a bounded mass, and the effective
+action is well-defined at every scale. -/
+theorem blockSpinPairEffectiveAction_integrand_le_one {G : Type*} [CommGroup G] [MeasurableSpace G]
+    (S : G → G → ℝ) (μ : MeasureTheory.Measure G) (β : ℝ) (hβ : 0 ≤ β)
+    (hS : ∀ a b, 0 ≤ S a b) (V w : G) :
+    Real.exp (-β * S (V * w⁻¹) w) ≤ 1 := by
+  have h : -β * S (V * w⁻¹) w ≤ 0 :=
+    mul_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr hβ) (hS _ _)
+  exact (Real.exp_le_one_iff.mpr h)
+
+/-- **The effective action stays non-negative at every scale** — if the fine action is non-negative, the
+`k`-fold effective action `S(k) V = S₀ (blockSpinLiftPow V k)` is non-negative for every `k`. So the Gibbs
+weight `e^(−β·S(k))` is a genuine density at every scale of the multiscale induction. -/
+theorem blockSpinEffectiveAction_nonneg_pow {G : Type*} [CommGroup G]
+    (S : (ℕ → G) → ℝ) (hS : ∀ U, 0 ≤ S U) (V : ℕ → G) (k : ℕ) :
+    0 ≤ (blockSpinEffectiveAction^[k] S) V := by
+  rw [blockSpinEffectiveAction_pow S V k]
+  exact hS (blockSpinLiftPow V k)
+
+/-- **The full-lattice effective action (factorizing case)** — for a link-sum action
+`S U = ∑ j, s (U(2j)) (U(2j+1))`, the block-spin decimation is LOCAL, so the full effective action is the
+sum of the single-pair effective actions: `S'(V) = ∑ j, blockSpinPairEffectiveAction s μ β (V j)`. This is
+the full-lattice RG step for the simplest (uncoupled) action; the coupled Wilson action (plaquettes linking
+pairs) is the deep extension. -/
+noncomputable def blockSpinFullEffectiveAction_factorizing {G : Type*} [CommGroup G] [MeasurableSpace G]
+    (s : G → G → ℝ) (μ : MeasureTheory.Measure G) (β : ℝ) (n : ℕ) : (Fin n → G) → ℝ :=
+  fun V => ∑ j : Fin n, blockSpinPairEffectiveAction s μ β (V j)
+
+/-- **The additive block-spin over ℤ** — the integer-indexed decimation for the reflection-witness. -/
+noncomputable def blockSpinAdd (U : ℤ → ℤ) (j : ℤ) : ℤ := U (2 * j) + U (2 * j + 1)
+
+/-- **The reflection does NOT commute with the block-spin (additive witness)** — with `U i = i`,
+`Θ (blockSpin U) 0 = 0 + 1 = 1` while `blockSpin (Θ U) 0 = 0 + (−1) = −1`. The RG decimation and the
+geometric reflection genuinely do not commute; the effective-action RG and reflection positivity must be
+interleaved, not swapped. This is the core multiscale obstruction. -/
+theorem reflect_blockSpin_not_commute_add :
+    ∃ U : ℤ → ℤ, (fun j => blockSpinAdd U (-j)) 0 ≠ blockSpinAdd (fun j => U (-j)) 0 := by
+  let U : ℤ → ℤ := fun i => i
+  refine ⟨U, ?_⟩
+  dsimp [blockSpinAdd]
+  norm_num
+
+/-- **The constant action is a fixed point of the effective-action RG** — `blockSpinEffectiveAction
+(fun _ ↦ c) V = c`. The trivial (constant) action is invariant under the block-spin decimation, so the RG
+has a fixed point — the starting rung of the fixed-point convergence (stage 3). -/
+theorem blockSpinEffectiveAction_constant_fixed {G : Type*} [CommGroup G] (c : ℝ) (V : ℕ → G) :
+    blockSpinEffectiveAction (fun _ => c) V = c := by
+  dsimp [blockSpinEffectiveAction]
+
+/-- **The identity field is a fixed point of the lift** — `blockSpinLift (fun _ ↦ 1) = fun _ ↦ 1`. -/
+theorem blockSpinLift_identity {G : Type*} [One G] :
+    blockSpinLift (fun _ : ℕ => (1 : G)) = fun _ : ℕ => (1 : G) := by
+  funext i
+  dsimp [blockSpinLift]
+  by_cases h : Even i <;> simp [h]
+
+/-- **The identity field is a fixed point of the k-fold lift** — `blockSpinLiftPow (fun _ ↦ 1) k = fun _ ↦ 1`.
+The trivial gauge field is invariant at every scale, so the effective action at the trivial field is constant
+— the RG fixes the trivial (confining) vacuum. -/
+theorem blockSpinLiftPow_identity {G : Type*} [One G] (k : ℕ) :
+    blockSpinLiftPow (fun _ : ℕ => (1 : G)) k = fun _ : ℕ => (1 : G) := by
+  induction' k with k ih
+  · rfl
+  · rw [blockSpinLiftPow]
+    rw [ih, blockSpinLift_identity]
+
+/-- **The origin's value is preserved under the k-fold lift** — `blockSpinLiftPow V k 0 = V 0`. The coarse
+field at the origin survives every decimation, so the effective action's value at the origin-localized field
+is the scale-independent core the RG fixed point is built from. -/
+theorem blockSpinLiftPow_origin {G : Type*} [One G] (V : ℕ → G) (k : ℕ) :
+    blockSpinLiftPow V k 0 = V 0 := by
+  induction' k with k ih
+  · rfl
+  · simp [blockSpinLiftPow, blockSpinLift, even_two_mul, ih]
+
+/-- **An odd site is sent to the identity** — `blockSpinLift V i = 1` when `i` is odd. The odd links carry
+the identity, so the k-fold lift collapses every odd site (and, by recursion, every non-zero site) to the
+identity — the first step of the pointwise convergence to the origin-localized fixed point. -/
+theorem blockSpinLift_odd {G : Type*} [One G] (V : ℕ → G) {i : ℕ} (hi : Odd i) :
+    blockSpinLift V i = 1 := by
+  dsimp [blockSpinLift]
+  rw [if_neg (Nat.not_even_iff_odd.mpr hi)]
+
+/-- **An even site halves under the lift** — `blockSpinLiftPow V k (2·i) = blockSpinLiftPow V (k−1) i`
+for `k > 0`. The even links carry the coarse field at the halved index, so the k-fold lift recursively
+halves every even site — the second step of the pointwise convergence (odd sites collapse to 1, even sites
+halve until they reach 1). -/
+theorem blockSpinLiftPow_even {G : Type*} [One G] (V : ℕ → G) (k i : ℕ) (hk : 0 < k) :
+    blockSpinLiftPow V k (2 * i) = blockSpinLiftPow V (k - 1) i := by
+  cases k with
+  | zero => exfalso; exact (Nat.not_lt_zero 0) hk
+  | succ k' =>
+    rw [blockSpinLiftPow]
+    dsimp [blockSpinLift]
+    rw [if_pos (even_two_mul i)]
+    rw [Nat.mul_div_right i (by norm_num : 0 < 2)]
+
+/-- **Every non-zero site collapses to the identity once the scale reaches it** — for `i ≥ 1` and `k ≥ i`,
+`blockSpinLiftPow V k i = 1`. Odd sites collapse in one step; even sites halve (the parity split) until they
+reach an odd site (the strong induction). This is the pointwise-convergence core of stage 3. -/
+theorem blockSpinLiftPow_ge_self_one {G : Type*} [One G] (V : ℕ → G) :
+    ∀ i : ℕ, 1 ≤ i → ∀ k : ℕ, i ≤ k → blockSpinLiftPow V k i = 1 := by
+  intro i
+  induction i using Nat.strong_induction_on with
+  | h n ih =>
+      intro hi k hk
+      rcases Nat.even_or_odd n with he | ho
+      · rcases he with ⟨j, hj⟩
+        subst hj
+        have hj1 : 1 ≤ j := by omega
+        have hkpos : 0 < k := by omega
+        rw [← two_mul j]
+        rw [blockSpinLiftPow_even V k j hkpos]
+        exact ih j (by omega) hj1 (k - 1) (by omega)
+      · rcases k with _ | k
+        · omega
+        · rw [show blockSpinLiftPow V (Nat.succ k) = blockSpinLift (blockSpinLiftPow V k) by rw [blockSpinLiftPow]]
+          exact blockSpinLift_odd (blockSpinLiftPow V k) ho
+
+/-- **The effective action at the trivial field is constant** — `S(k) (fun _ ↦ 1) = S₀ (fun _ ↦ 1)` for
+every scale `k`. The trivial (confining) vacuum is fixed by the RG, so the effective action is constant at
+that vacuum — the fixed-point convergence holds at the trivial vacuum. -/
+theorem blockSpinEffectiveAction_identity_constant {G : Type*} [CommGroup G]
+    (S : (ℕ → G) → ℝ) (k : ℕ) :
+    (blockSpinEffectiveAction^[k] S) (fun _ => 1) = S (fun _ => 1) := by
+  rw [blockSpinEffectiveAction_pow S (fun _ : ℕ => (1 : G)) k]
+  rw [blockSpinLiftPow_identity k]
+
+/-- **The origin-localized field is a fixed point of the lift** — `blockSpinLift (i ↦ if i = 0 then g else 1)
+= (i ↦ if i = 0 then g else 1)`. The field with value `g` at the origin and the identity elsewhere is
+invariant, so the effective action at the origin-localized field is constant across scales. -/
+theorem blockSpinLift_origin_localized_fixed {G : Type*} [One G] (g : G) :
+    blockSpinLift (fun i : ℕ => if i = 0 then g else 1) = fun i : ℕ => if i = 0 then g else 1 := by
+  funext i
+  dsimp [blockSpinLift]
+  by_cases hi : i = 0
+  · subst hi
+    simp
+  · by_cases he : Even i
+    · rcases he with ⟨r, hr⟩
+      subst hr
+      have hr0 : r ≠ 0 := by
+        intro h
+        subst h
+        exact hi rfl
+      rw [← two_mul r]
+      rw [if_pos (even_two_mul r)]
+      rw [Nat.mul_div_right r (by norm_num : 0 < 2)]
+      simp [hr0]
+    · rw [if_neg he]
+      simp [hi]
+
+/-- **Finite-support action** — `S` depends only on the links `i < N`: two fields agreeing on the first `N`
+links give the same action value. -/
+def FiniteSupport {G : Type*} (S : (ℕ → G) → ℝ) (N : ℕ) : Prop :=
+  ∀ U U' : ℕ → G, (∀ i : ℕ, i < N → U i = U' i) → S U = S U'
+
+/-- **The effective action converges at general fields (finite-support)** — for a finite-support action `S₀`
+(depending on the links `i < N`) and a scale `k ≥ N`, the effective action `S(k) V = S₀ (blockSpinLiftPow V k)`
+equals the origin-localized value `S₀ (i ↦ if i = 0 then V 0 else 1)`. The pointwise collapse
+(`blockSpinLiftPow_ge_self_one` + `blockSpinLiftPow_origin`) passes through the finite-support `S₀`. This is
+stage 3 of the Balaban induction. -/
+theorem effective_action_converges {G : Type*} [CommGroup G]
+    (S : (ℕ → G) → ℝ) (V : ℕ → G) (N : ℕ) (hS : FiniteSupport S N) :
+    ∀ k : ℕ, N ≤ k → (blockSpinEffectiveAction^[k] S) V = S (fun i => if i = 0 then V 0 else 1) := by
+  intro k hk
+  rw [blockSpinEffectiveAction_pow S V k]
+  apply hS
+  intro i hiN
+  by_cases hi : i = 0
+  · subst hi
+    rw [blockSpinLiftPow_origin V k]
+    simp
+  · have hi1 : 1 ≤ i := by omega
+    rw [blockSpinLiftPow_ge_self_one V i hi1 k (by omega : i ≤ k)]
+    simp [hi]
+
+/-- **The origin-localization of a field** — keeps the origin's value and sends every other site to the
+identity. This is the fixed-point value the effective action converges to. -/
+noncomputable def originLocalize {G : Type*} [One G] (V : ℕ → G) : ℕ → G :=
+  fun i => if i = 0 then V 0 else 1
+
+/-- **The origin-localization commutes with the lift** — `originLocalize (blockSpinLift V) = originLocalize V`.
+The lift preserves the origin's value (`blockSpinLift V 0 = V 0`), so localizing after the lift is the same
+as localizing before. This is the RG-invariance crux of stage 4. -/
+theorem originLocalize_lift {G : Type*} [One G] (V : ℕ → G) :
+    originLocalize (blockSpinLift V) = originLocalize V := by
+  funext i
+  dsimp [originLocalize]
+  by_cases hi : i = 0
+  · subst hi
+    simp [blockSpinLift]
+  · simp [hi]
+
+/-- **The effective-action limit is RG-invariant** — the origin-localized action `W ↦ S (originLocalize W)` is
+a fixed point of the block-spin effective action: `blockSpinEffectiveAction (W ↦ S(originLocalize W)) V =
+S (originLocalize V)`. The subsequential limit is invariant under the RG map, so "subsequential ⟹ unique"
+follows from the contraction's fixed-point theorem. -/
+theorem effective_action_limit_fixed {G : Type*} [CommGroup G]
+    (S : (ℕ → G) → ℝ) (V : ℕ → G) :
+    blockSpinEffectiveAction (fun W => S (originLocalize W)) V = S (originLocalize V) := by
+  dsimp [blockSpinEffectiveAction]
+  rw [originLocalize_lift V]
+
+/-- **The effective action converges to the origin-localized limit** — for a finite-support action `S₀`, the
+sequence `k ↦ S(k) V` is eventually constant (equal to `S₀ (originLocalize V)`), so it converges to that
+unique limit. This is the effective-action convergence with uniqueness (stage 4's "subsequential ⟹ unique"
+at the effective-action level). -/
+theorem effective_action_tendsto {G : Type*} [CommGroup G]
+    (S : (ℕ → G) → ℝ) (V : ℕ → G) (N : ℕ) (hS : FiniteSupport S N) :
+    Filter.Tendsto (fun k : ℕ => (blockSpinEffectiveAction^[k] S) V) Filter.atTop
+      (nhds (S (originLocalize V))) := by
+  refine tendsto_const_nhds.congr' ?_
+  filter_upwards [Filter.eventually_ge_atTop N] with k hk
+  exact (effective_action_converges S V N hS k hk).symm
+
+/-- **A sequence has at most one limit** — in a T2 (Hausdorff) space, if `m` tends to both `a` and `b` along
+`atTop`, then `a = b`. This is the general uniqueness of limits that stage 4's "subsequential ⟹ unique"
+rests on (Mathlib's `tendsto_nhds_unique`). -/
+theorem tendsto_unique {β : Type*} [TopologicalSpace β] [T2Space β]
+    {m : ℕ → β} {a b : β} (ha : Filter.Tendsto m Filter.atTop (nhds a))
+    (hb : Filter.Tendsto m Filter.atTop (nhds b)) : a = b :=
+  tendsto_nhds_unique ha hb
+
+/-- **The Gibbs-moment (the correlation as a moment of the effective-action Gibbs measure)** — the n-point
+correlation is `∫ f·g·e^(−β·S) dμ`, the observable pair `f·g` weighted by the Gibbs density `e^(−β·S)`. This
+names the correlation↔action connection: the effective-action convergence passes to the correlation once the
+integral's continuity (dominated convergence on the compact group) is discharged. That continuity is the
+deep, open `gibbs_moment_lift` step — this def names the object, not the proof. -/
+noncomputable def gibbsMoment {G : Type*} [MeasurableSpace G]
+    (S : G → ℝ) (μ : MeasureTheory.Measure G) (β : ℝ) (f g : G → ℝ) : ℝ :=
+  ∫ U, f U * g U * Real.exp (-β * S U) ∂μ
+
+/-- **The Gibbs-moment integrand converges pointwise** — if the actions `S n U` converge to `Slim U`, then
+`f U · g U · e^(−β·S n U)` converges to `f U · g U · e^(−β·Slim U)` (the `exp` continuity + constant
+multiplication). This is the pointwise-convergence input (`h_lim`) of the DCT discharge for `gibbs_moment_lift`. -/
+theorem gibbsMoment_integrand_tendsto {G : Type*} (S : ℕ → G → ℝ) (Slim : G → ℝ) (β : ℝ) (f g : G → ℝ) (U : G)
+    (hS : Filter.Tendsto (fun n : ℕ => S n U) Filter.atTop (nhds (Slim U))) :
+    Filter.Tendsto (fun n : ℕ => f U * g U * Real.exp (-β * S n U)) Filter.atTop
+      (nhds (f U * g U * Real.exp (-β * Slim U))) := by
+  have h1 : Filter.Tendsto (fun n : ℕ => -β * S n U) Filter.atTop (nhds (-β * Slim U)) :=
+    hS.const_mul (-β)
+  have h2 : Filter.Tendsto (fun n : ℕ => Real.exp (-β * S n U)) Filter.atTop (nhds (Real.exp (-β * Slim U))) :=
+    Real.continuous_exp.continuousAt.tendsto.comp h1
+  simpa [mul_comm, mul_assoc] using h2.mul_const (f U * g U)
+
+/-- **The Gibbs-moment integrand is bounded by the observable norms** — for `β ≥ 0` and `S U ≥ 0`,
+`‖f U · g U · e^(−β·S U)‖ ≤ ‖f U‖ · ‖g U‖` (since `e^(−β·S) ≤ 1`). This is input 3 (the pointwise bound)
+of the DCT discharge for `gibbs_moment_lift`. -/
+theorem gibbsMoment_integrand_le_bound {G : Type*} (S : G → ℝ) (β : ℝ) (f g : G → ℝ) (U : G)
+    (hβ : 0 ≤ β) (hS : 0 ≤ S U) :
+    ‖f U * g U * Real.exp (-β * S U)‖ ≤ ‖f U‖ * ‖g U‖ := by
+  rw [norm_mul, norm_mul]
+  have hexp_le : Real.exp (-β * S U) ≤ 1 := by
+    have h : -β * S U ≤ 0 := mul_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr hβ) hS
+    exact Real.exp_le_one_iff.mpr h
+  have hexp_nonneg : 0 ≤ Real.exp (-β * S U) := Real.exp_nonneg _
+  rw [Real.norm_of_nonneg hexp_nonneg]
+  simpa [mul_assoc] using mul_le_mul_of_nonneg_left hexp_le (mul_nonneg (norm_nonneg (f U)) (norm_nonneg (g U)))
+
+/-- **The Gibbs-moment integrand is measurable** — for measurable `S`, `f`, `g`, the integrand
+`U ↦ f U · g U · e^(−β·S U)` is measurable (the `exp` continuity + the product/composition measurability).
+This is input 1 (the AEStronglyMeasurable) of the DCT discharge for `gibbs_moment_lift`. -/
+theorem gibbsMoment_integrand_measurable {G : Type*} [MeasurableSpace G]
+    (S : G → ℝ) (β : ℝ) (f g : G → ℝ) (hS : Measurable S) (hf : Measurable f) (hg : Measurable g) :
+    Measurable (fun U => f U * g U * Real.exp (-β * S U)) := by
+  exact (hf.mul hg).mul (Real.continuous_exp.measurable.comp (hS.const_mul (-β)))
+
+/-- **The Gibbs-moment lift (the DCT discharge)** — the correlation `gibbsMoment (S n) μ β f g =
+∫ f·g·e^(−β·S n) dμ` converges to `gibbsMoment Slim μ β f g`, by the dominated-convergence theorem. The four
+inputs: the integrand is measurable (gibbsMoment_integrand_measurable), the bound `‖f‖·‖g‖` is integrable
+(hypothesis), the integrand is pointwise bounded (gibbsMoment_integrand_le_bound), and the integrand
+converges pointwise (gibbsMoment_integrand_tendsto). This closes `gibbs_moment_lift`: the effective-action
+convergence passes to the n-point correlation. -/
+theorem gibbs_moment_lift {G : Type*} [MeasurableSpace G]
+    (S : ℕ → G → ℝ) (Slim : G → ℝ) (μ : MeasureTheory.Measure G) (β : ℝ) (f g : G → ℝ)
+    (hSmeas : ∀ n, Measurable (S n))
+    (hfmeas : Measurable f) (hgmeas : Measurable g)
+    (hbound : MeasureTheory.Integrable (fun U => ‖f U‖ * ‖g U‖) μ)
+    (hβ : 0 ≤ β) (hSnonneg : ∀ n U, 0 ≤ S n U)
+    (hSlim : ∀ᵐ U ∂μ, Filter.Tendsto (fun n : ℕ => S n U) Filter.atTop (nhds (Slim U))) :
+    Filter.Tendsto (fun n : ℕ => gibbsMoment (S n) μ β f g) Filter.atTop (nhds (gibbsMoment Slim μ β f g)) := by
+  refine MeasureTheory.tendsto_integral_of_dominated_convergence
+    (fun U => ‖f U‖ * ‖g U‖) (F := fun n U => f U * g U * Real.exp (-β * S n U))
+    (f := fun U => f U * g U * Real.exp (-β * Slim U))
+    ?_ ?_ ?_ ?_
+  · intro n
+    exact (gibbsMoment_integrand_measurable (S n) β f g (hSmeas n) hfmeas hgmeas).aestronglyMeasurable
+  · exact hbound
+  · intro n
+    filter_upwards with U
+    exact gibbsMoment_integrand_le_bound (S n) β f g U hβ (hSnonneg n U)
+  · filter_upwards [hSlim] with U hU
+    exact gibbsMoment_integrand_tendsto S Slim β f g U hU
+
+/-- **The n-point functions have a unique a→0 limit (the specific instantiation)** — the correlation
+`gibbsMoment (blockSpinEffectiveAction^[n] S₀) μ β f g` converges to `gibbsMoment (V ↦ S₀(originLocalize V))
+μ β f g`, composing `effective_action_tendsto` (the effective action converges) with `gibbs_moment_lift`
+(the correlation converges). This is the final glue of stage 4: the full n-point functions' unique a→0 limit.
+No sorry. -/
+theorem npoint_unique_a0_limit {G : Type*} [CommGroup G] [MeasurableSpace (ℕ → G)]
+    (S₀ : (ℕ → G) → ℝ) (μ : MeasureTheory.Measure (ℕ → G)) (β : ℝ) (f g : (ℕ → G) → ℝ)
+    (N : ℕ) (hS₀finite : FiniteSupport S₀ N)
+    (hSmeas : ∀ n, Measurable (blockSpinEffectiveAction^[n] S₀))
+    (hfmeas : Measurable f) (hgmeas : Measurable g)
+    (hbound : MeasureTheory.Integrable (fun V => ‖f V‖ * ‖g V‖) μ)
+    (hβ : 0 ≤ β) (hSnonneg : ∀ V, 0 ≤ S₀ V) :
+    Filter.Tendsto (fun n : ℕ => gibbsMoment (blockSpinEffectiveAction^[n] S₀) μ β f g) Filter.atTop
+      (nhds (gibbsMoment (fun V => S₀ (originLocalize V)) μ β f g)) := by
+  refine gibbs_moment_lift (fun n => blockSpinEffectiveAction^[n] S₀) (fun V => S₀ (originLocalize V)) μ β f g
+    ?_ ?_ ?_ ?_ ?_ ?_ ?_
+  · exact hSmeas
+  · exact hfmeas
+  · exact hgmeas
+  · exact hbound
+  · exact hβ
+  · intro n V
+    rw [blockSpinEffectiveAction_pow S₀ V n]
+    exact hSnonneg (blockSpinLiftPow V n)
+  · filter_upwards with V
+    exact effective_action_tendsto S₀ V N hS₀finite

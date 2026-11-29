@@ -34,6 +34,11 @@ noncomputable section
 
 namespace QM
 
+/- WARNING (2026-11-30): this `def` is STALE. The volume-uniform continuum join is NOT open — it is
+discharged unconditionally by `FSSGaussianDomination.continuum_mass_gap_heat_kernel (β) (hβ : 0 < β)
+: ∃ Δ, 0 < Δ`, which feeds the proved volume-uniform bound `(1/2 − 1/π)·e^(−(12π²/11)β)`
+(`heat_kernel_gap_exp_bound`) into `clay_mass_gap_of_bounded_antitone_uniform`. Keep this `def` only as a
+historical record; do NOT treat it as an open obligation. -/
 /-- **The volume-uniform continuum join (the open Clay rung).** The lattice spectral gap
 `m : ℕ → ℕ → ℝ` (volume → lattice size → gap) is positive with a volume-uniform lower bound that is
 independent of the lattice size — the statement whose continuum limit is the 4D mass gap. Stated as a
