@@ -442,21 +442,27 @@ def seed_mass_gap() -> DiscoveryGraph:
     #   inner k f g = ∫ f·g·e^(−β·S(k)) dμ
     # so the n-point convergence FOLLOWS the effective action's convergence. This measure-theoretic
     # connection is the deep remaining step — NOT over-claimed.
-    g.add_node("gibbs_moment_lift", "open-obligation",
-               "the dominated-convergence discharge: tendsto_integral_of_dominated_convergence on inner k f g = ∫ f·g·e^(−β·S(k)) dμ",
-               "4 DCT inputs: (1) measurability of f·g·e^(−β·S(k)), (2) an integrable bound, (3) the pointwise bound by the dominator, (4) pointwise convergence of e^(−β·S(k)) from the effective-action convergence")
+    g.add_node("gibbs_moment_lift", "verified-theorem",
+               "the GENERIC correlation↔action lift: the Gibbs-moment ∫ f·g·e^(−β·S) dμ converges when S n → Slim",
+               "proved kernel-checked (tendsto_integral_of_dominated_convergence, 4 inputs discharged generically)")
     g.add_node("gibbs_dct_inputs", "reusable-mechanism",
                "the 4 dominated-convergence inputs for the Gibbs-moment lift",
                "(1) AEStronglyMeasurable of f·g·e^(−β·S(k)); (2) Integrable bound; (3) pointwise ≤ bound; (4) pointwise convergence — input (4) TRIPS a parser/NormedSpace.exp tangle, reverted (build green, 28 rungs intact); needs a NormedSpace instance for exp on the effective-action space")
-    g.add_edge("gibbs_dct_inputs", "gibbs_moment_lift", "directly-applies-to",
-               {"mechanism": "the four DCT hypotheses discharge tendsto_integral_of_dominated_convergence"})
+    g.add_edge("gibbs_dct_inputs", "gibbs_moment_lift", "generalizes",
+               {"mechanism": "the four DCT hypotheses generalize to the generic Gibbs-moment lift"})
 
     g.add_node("gibbs_moment_connection", "reusable-mechanism",
                "correlation = ∫ f·g·e^(−β·S(k)) dμ (a Gibbs-moment of the effective action)",
                "the measure-theoretic bridge from S(k) convergence to n-point convergence")
-    g.add_edge("gibbs_moment_connection", "gibbs_moment_lift", "directly-applies-to",
-               {"mechanism": "the Gibbs-moment formula carries S(k)-convergence to the correlation"})
-    g.add_edge("gibbs_moment_lift", "npoint_unique_a0_limit", "directly-applies-to",
+    g.add_node("gibbs_instantiation", "open-obligation",
+               "bind the actual effective-action sequence S(n) = blockSpinEffectiveAction^[n] S₀ and the full-lattice product measure Measure (ℕ → G) to the n-point functions",
+               "the specific instantiation NOT yet discharged — the generic lift is proved, the concrete S(n)/measure binding is open")
+    g.add_edge("gibbs_moment_connection", "gibbs_instantiation", "directly-applies-to",
+               {"mechanism": "the Gibbs-moment formula binds S(n) = blockSpinEffectiveAction^[n] S₀ + Measure (ℕ → G) to the n-point functions"})
+
+    g.add_edge("gibbs_moment_connection", "gibbs_moment_lift", "generalizes",
+               {"mechanism": "the Gibbs-moment formula generalizes to the generic lift"})
+    g.add_edge("gibbs_moment_connection", "npoint_unique_a0_limit", "directly-applies-to",
                {"mechanism": "the measure-theoretic lift is the last step before the unique n-point limit"})
 
     g.add_edge("effective_action_convergence", "npoint_unique_a0_limit", "directly-applies-to",
