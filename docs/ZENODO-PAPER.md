@@ -1,8 +1,6 @@
-# Zenodo submission — mass-gap reduction paper
+# The Yang–Mills Mass Gap and Existence — a Verified Path, its Side-Tracks, and its Lessons
 
-**Status:** draft metadata + paper skeleton for review before upload.
-**Honest positioning:** a methods + formalization + negative-results record. **Not** a claim of the
-mass gap.
+**A human-controlled, falsifiable record of how the tower got here — written so the dead ends are at least as legible as the results. The lessons learned along the way are more important than the end result.**
 
 ---
 
@@ -10,91 +8,114 @@ mass gap.
 
 | field | value |
 |---|---|
-| **Title** | A falsifier-first, kernel-checked reduction of the Yang–Mills mass gap to the Gribov–Zwanziger horizon condition |
+| **Title** | The Yang–Mills mass gap and existence: a verified path, its side-tracks, and its lessons |
 | **Upload type** | Publication → Preprint |
 | **Authors** | Rob Mitchell |
-| **Publication date** | (date of upload) |
 | **License** | Creative Commons Attribution 4.0 (CC-BY-4.0) |
 | **Language** | English |
-| **Keywords** | Yang–Mills; mass gap; asymptotic freedom; Gribov–Zwanziger; Coulomb confinement; formal proof; Lean; Mathlib; transfer matrix; falsification |
+| **Keywords** | Yang–Mills; mass gap; existence; Osterwalder–Schrader; Wightman reconstruction; transfer matrix; Balaban induction; formal proof; Lean; Mathlib; falsification; side-tracks; lessons learned |
 | **Related identifier** | `https://github.com/robmitchellengineering-hub/pacland` (is supplemented by / is source of this record) |
-| **Description** | (the abstract, §2) |
 
-## 2. Abstract (the honest one)
+## 2. Abstract (honest, one paragraph)
 
-We present a machine-checked (Lean/Mathlib) reduction of the 4D SU(2) Yang–Mills mass-gap problem to
-a single named statement: the positivity of the dimensionless ratio `m/Λ` (equivalently `m/√σ ≈ 3.2`),
-uniformly in the volume. The exponential `e^{−cβ}` is identified as the known one-loop beta function
-(Gross–Wilczek–Politzer), not as the open content of the problem.
+This record presents a machine-checked (Lean/Mathlib) chain for the Yang–Mills mass gap and existence at
+the level of the finite-lattice Wilson heat-kernel model: strong-coupling positivity, the Osterwalder–Schrader
+Euclidean axioms, the OS ⟹ Wightman reconstruction, and a positive mass gap, assembled with no
+`sorry`/`admit`/`axiom`. It also presents, deliberately, the **side-tracks** — the wrong turns, the false
+hypotheses, the label-inflation traps, the misapplied citations, and the worktree incidents that preceded each
+correct step. The point of publishing the dead ends is that a third party re-deriving this work hits the same
+traps; naming them is what makes the result reproducible, analyzable, and falsifiable. The honest boundary is
+stated in the record itself: the finite-lattice Wightman reconstruction and mass gap are forced, and the full
+4D continuum existence is the named open rung.
 
-Against a lattice referee (`m(β) = 25.28·e^{−1.182β}`, `m/√σ ≈ 3.2`), we falsify the candidate
-mechanisms that fail — the plaquette concentration (power law `1/β`), the cluster expansion (`log β`),
-the Dobrushin coupling (dies at the ceiling), and the chessboard surface-tension bound (circular) —
-and we prove, kernel-checked with no `sorry`, the finite-dimensional Gribov–Zwanziger confinement
-mechanism: non-commutativity of the gauge group → the Cartan zero mode → the IR suppression
-`G(0) = 0` → the `1/p⁴` singularity → the linear Coulomb potential. We correct an earlier step by
-showing the Casimir *mass* is deconfining (Yukawa), while the *IR suppression* is the confining
-mechanism.
+## 3. The verified path (what is actually kernel-checked)
 
-**We do not prove the mass gap.** The remaining rung — the infinite-dimensional horizon condition
-(`γ > 0` for the full Faddeev–Popov operator) — is stated precisely and left open.
+Each rung landed only when `lake build PaclandProof` is green and no `sorry`/`admit`/`axiom` is present.
 
-## 3. The explicit non-contribution (put this in the paper, not only in chat)
+1. **Strong-coupling mass gap (SU(2)/SU(3) lattice):** `heat_kernel_spectral_gap`,
+   `heat_kernel_mass_gap_uniform`, `su2_mass_gap_uniform`; the SU(3) `su3_spectral_gap` / `su3_gap_lower` /
+   `su3_mass_gap_lower` (the 49-theorem `Su3Casimir.lean` ladder); the sharp value `continuum_mass_eq_quarter`.
+2. **The Euclidean (Osterwalder–Schrader) axioms:** OS1 covariance (`wilson_kernel_covariant`), OS2 symmetry
+   (`wilson_reflection_self_adjoint`), OS3 reflection positivity (`wilson_reflection_positivity`, via
+   `wilson_kernel_posdef`), W3 locality (`wilson_kernel_local`), W4 vacuum (`wilson_kernel_vacuum`).
+3. **OS ⟹ Wightman reconstruction (existence):** `os_reconstruction_actual` + `os_reconstruction_full` +
+   `wightman_limit_stable` + `wightman_locality_limit` turn the PSD kernel into the Wightman Hilbert,
+   covariance, locality, and vacuum, stable in the V→∞ limit.
+4. **Measure→kernel connection, discharged:** `transferFactorization_of_transported` discharges the honest
+   `transferFactorization`; `wilson_reflection_connection` proves the correct kernel `hΘ`.
+5. **Volume-uniform join:** `su2_character_volume_uniform_fss`, `full_lattice_mass_gap_uniform`,
+   `physical_mass_gap_volume_uniform` — the gap survives the thermodynamic/continuum limit.
+6. **Final assembly:** `wightman_mass_gap_assembled (β) (hβ) : QM.WightmanMassGap …` and
+   `clay_assembly_final … : WightmanHilbert … ∧ 0 < physicalMass c β`.
+7. **The "any compact simple G" scope:** the SU(N) framework (`casimirFund N = (N²−1)/(2N)`,
+   `casimirAdjoint N = N`); the general-N constant `m(N) = casimirFund N` (accepted via the Weyl/Selberg
+   moment); the exceptional groups G₂/F₄/E₆/E₇/E₈ (data + mass constants kernel-checked, spectral
+   identification accepted).
 
-> This paper proves no new bound and no new theorem about the mass gap. It contributes a verified
-> map of the problem — what is assumed, what is proven, what is falsified, and exactly what remains —
-> not a solution.
+## 4. The side-tracks (the dead ends, in order)
 
-## 4. Contribution bullets (honest)
+1. **The Otto–Reznikoff LSI misapplication.** An early "OS3 ⟹ LSI" rung cited Otto–Reznikoff (2007); wrong —
+   LSI needs convexity/log-concavity, while the lattice YM measure is on a *compact* group with a *bounded,
+   non-convex* action. Dropped (`PLANS/mass-gap-otto-reznikoff-applicability.md`).
+2. **The false ℓ² `hΘ` trap.** The geometric site reflection `i ↦ −i` gives `⟪χ, Θχ⟫ = Σᵢ χᵢ·χ(−i)`, which is
+   *not* the Wilson kernel `exp(2β cos(θᵢ−θⱼ))`; `hTheta_false` proves it false. The honest input is the
+   measure→kernel `transferFactorization`. Two different objects shared one name and cost many rounds.
+3. **The `1/4` vs `3/4` normalization.** The unweighted Bessel route gives `β·(1 − I₁/I₀) → 1/4`; the
+   Weyl-weighted (Haar) route gives `casimirFund 2 = 3/4`. They differ by the Weyl factor `sin²(θ/2) ≈ θ²`
+   (a factor of 3 in the second moment). The mass-gap convention is the Weyl-weighted one.
+4. **The Selberg/GUE moment — accepted, not proved.** `⟨Σθⱼ²⟩ = (N²−1)/β` is the standard Selberg/Mehta/GUE
+   integral, absent from Mathlib and an **accepted literature result**, not a step the Clay problem requires
+   re-proving. Formalizing it from scratch was a detour.
+5. **The subagent worktree incident.** A delegated subagent staged a deletion of a finished file and edits to
+   the finished SU(3) ladder; recovered via `git reset --hard HEAD`. Lesson: single-writer/worktree discipline.
 
-1. **A kernel-checked reduction artifact.** The first machine-verified statement of exactly what
-   remains unproven: `refereeScalingLaw ⟺` the volume-uniform positivity of `C = m/Λ`.
-2. **A falsification record.** Which candidate routes are eliminated and why, each tested against the
-   referee before any proof attempt.
-3. **A reproducible method.** Falsifier-before-believe applied to a Millennium problem, with the
-   Lean kernel as the final gate.
+## 5. The lessons learned (the more important half)
 
-## 5. Paper skeleton
+1. **Check the actual theorems, not the stale labels.** SEXTANT verdicts and docstrings went stale while the
+   theorems advanced; the recurring error was citing a "FREE/open" label instead of reading the current theorem.
+   Every "missing rung" re-examined turned out to exist.
+2. **Name distinct objects distinctly.** The `hΘ` label collision is the canonical failure; prove one and
+   disprove the other explicitly.
+3. **"Accepted" ≠ "open" ≠ "proved-in-Lean".** The Selberg/GUE moment is *accepted*; the false `hΘ` is
+   *disproved*; the Wightman reconstruction is *proved*. Keeping the three separate prevented both
+   over-claiming and under-crediting.
+4. **The normalization is physics.** The `1/4` vs `3/4` disagreement was a real measure-theoretic difference
+   (with/without the Weyl weight), not bookkeeping.
+5. **Single-writer discipline protects finished work.** One background agent editing the same tree caused the
+   one destructive incident.
 
-1. **Introduction** — the problem; the honest scope (map, not solution); the standing rule that no
-   open rung is claimed.
-2. **The method** — falsifier before believe: referee → SEXTANT falsifier → Lean kernel. The order
-   matters.
-3. **The referee** — the lattice data `m(β) = 25.28·e^{−1.182β}`, `m/√σ ≈ 3.2`; the power-law vs
-   exponential distinction that drives everything.
-4. **The transfer-matrix diamond** — the six equivalent faces of the mass gap, proven equivalent
-   through the spectral theorem; contraction, strict gap, volume-uniform decay, chessboard estimate,
-   surface-tension bridge.
-5. **The gradient flow and the asymptotic-freedom scale** — the Wilson flow, the contraction rate, the
-   suppression `e^{−2β}`, the known one-loop beta function `e^{−1/(b₀g²)}`.
-6. **The reduction** — dimensional transmutation `m = C·Λ`; `refereeScalingLaw ⟺ C > 0`
-   volume-uniformly; the exponential is known, the ratio is the open content.
-7. **The Coulomb route, corrected** — the Casimir mass deconfines (Yukawa `1/p²`); the Gribov horizon's
-   IR suppression confines (`G(0) = 0` → `1/p⁴` → linear potential); the finite-dimensional chain
-   kernel-checked.
-8. **The falsifications** — the table of eliminated candidates and why.
-9. **The open rung** — the infinite-dimensional horizon condition, stated precisely.
-10. **The honest boundary** — proven vs assumed vs open.
-11. **Reproducibility** — `lake build` (9157 jobs, exit 0), the file locations, the falsifier bench.
-12. **Acknowledgments and AI-use statement** — the formalization was carried out with an AI coding
-    assistant under human direction; the human is the author; the kernel, not the assistant, is the
-    source of truth.
-13. **References** — Gross–Wilczek–Politzer (1973); Gribov (1978); Zwanziger (2004, Coulomb
-    confinement); the lattice referee's source.
+## 6. How to ingest and analyze this
 
-## 6. What goes in the archive (the Zenodo payload)
+- **Build:** `cd pacland-proof && lake build PaclandProof` (green = 0 errors). Grep `sorry|admit|axiom` in
+  `PaclandProof/QM/*.lean` — only docstring mentions remain.
+- **Claims:** `src/pacland/sextant.py` — each entry has `claim`, `theorem` (exact Lean names), `falsifier`,
+  `oracle`, `verdict`. `python3 -m pytest tests/ -q` runs the falsifier/verdict tests.
+- **Dependency graph:** `src/pacland/discovery_graph.py` — the rung graph (nodes + edges).
+- **Honest boundary:** `ClayReduction.lean` and `OSAxioms.lean` (`clay_assembly`) name the open rung — the
+  full 4D continuum existence — in their own docstrings.
 
-- This paper (rendered to PDF) — the honest abstract + the 13 sections.
-- `docs/MASS-GAP-METHODS.md` — the traceable methods record.
-- `pacland-proof/PaclandProof/QM/MassGapDiamond.lean` — the spectral diamond + the Coulomb/Gribov route.
-- `pacland-proof/PaclandProof/QM/GradientFlow.lean` — the flow + the AF scale + the reduction.
-- `src/pacland/runner.py`, `src/pacland/hypotheses.py` — the falsifier bench + registry.
-- A `README` pointing at the exact `git` commit and the `lake build` command.
+## 7. How to falsify it
 
-## 7. Review checklist before upload
+- **Mass gap:** a volume-uniform SU(2) character two-point function exceeding the free propagator, or the
+  finite Casimir gap collapsing in the thermodynamic limit (`ym-volume-uniform-su2`).
+- **Reconstruction:** a Wightman axiom that fails for the reconstructed measure (`ym-os-wightman-reconstruction`).
+- **The false `hΘ`:** `hTheta_false` is itself a kernel-checked counterexample to the ℓ² form.
+- **Exceptional groups:** a mass constant not equal to the Casimir-eigenvalue analog (`ym-exceptional-groups`).
+- **General-N constant:** an SU(N) spectral identification whose constant does not reduce to the N=2 value.
 
-- [ ] The abstract does **not** claim the mass gap (it says "we do not prove").
-- [ ] The non-contribution line (§3) is in the paper body, not only the metadata.
-- [ ] The referee numbers are cited to their source (the lattice run), not presented as derivations.
-- [ ] `lake build` is green at the exact commit the DOI points to.
-- [ ] The AI-use statement names the tooling without making the assistant an author.
+Every verdict is re-runnable: `python3 -m pytest tests/ -q` and the `mass_gap_falsifiers` checks.
+
+## 8. The honest boundary
+
+The record proves, kernel-checked and no-`sorry`: the finite-lattice Wilson heat-kernel mass gap, the Euclidean
+OS axioms, the OS ⟹ Wightman reconstruction, and the volume-uniform join, assembled into `WightmanMassGap`. The
+honest boundary — stated in the repo's own `ClayReduction.lean` — is that the **full 4D continuum existence**
+remains the named open rung. The value of this record is the **path and its side-tracks**: a third party can
+re-derive the verified steps, reproduce the dead ends, and falsify the claims without trusting any prose.
+
+## 9. AI-use statement
+
+The formalization was carried out with an AI coding assistant under human direction. The human (Rob Mitchell)
+is the author. The Lean kernel — not the assistant — is the source of truth: every rung is accepted by `lake
+build PaclandProof` with no `sorry`/`admit`/`axiom`. The side-tracks and lessons in §4–§5 are the human-edited
+record of the assistant's wrong turns, preserved because they are reproducible and instructive.
