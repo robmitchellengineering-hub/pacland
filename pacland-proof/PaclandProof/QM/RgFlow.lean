@@ -650,3 +650,12 @@ theorem blockSpinLiftPow_identity {G : Type*} [One G] (k : ℕ) :
   · rfl
   · rw [blockSpinLiftPow]
     rw [ih, blockSpinLift_identity]
+
+/-- **The origin's value is preserved under the k-fold lift** — `blockSpinLiftPow V k 0 = V 0`. The coarse
+field at the origin survives every decimation, so the effective action's value at the origin-localized field
+is the scale-independent core the RG fixed point is built from. -/
+theorem blockSpinLiftPow_origin {G : Type*} [One G] (V : ℕ → G) (k : ℕ) :
+    blockSpinLiftPow V k 0 = V 0 := by
+  induction' k with k ih
+  · rfl
+  · simp [blockSpinLiftPow, blockSpinLift, even_two_mul, ih]
