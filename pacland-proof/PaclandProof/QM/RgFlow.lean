@@ -564,3 +564,12 @@ theorem blockSpinEffectiveAction_nonneg {G : Type*} [CommGroup G]
     0 ≤ blockSpinEffectiveAction S V := by
   dsimp [blockSpinEffectiveAction]
   exact hS (blockSpinLift V)
+
+/-- **The single-pair block-spin effective action (the honest measure-theoretic RG step)** — the coarse
+link `V` is the product of the two fine links `U₀ · U₁`, and the effective action integrates out the odd
+link `U₁ = w` (with the even link `U₀ = V · w⁻¹` forced by the block-spin constraint):
+`S'(V) = −log ∫ e^(−β·S(V·w⁻¹, w)) dμ(w)`. This is Balaban's block-spin renormalization at one pair —
+the honest fiber integral, not the symbolic lift. -/
+noncomputable def blockSpinPairEffectiveAction {G : Type*} [CommGroup G] [MeasurableSpace G]
+    (S : G → G → ℝ) (μ : MeasureTheory.Measure G) (β : ℝ) : G → ℝ :=
+  fun V => -Real.log (∫ w, Real.exp (-β * S (V * w⁻¹) w) ∂μ)
