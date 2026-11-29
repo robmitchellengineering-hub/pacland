@@ -458,3 +458,14 @@ theorem blockSpinPow_preserves_holonomy {G : Type*} [CommGroup G] (U : ℕ → G
     rw [QM.blockSpin_preserves_holonomy U (2 ^ k * n)]
     rw [ih (QM.blockSpin U)]
     simp [blockSpinPow_shift]
+
+/-- **The even/odd product split** — `∏_{i<2n} f i = (∏_{a<n} f(2a))·(∏_{a<n} f(2a+1))`. -/
+lemma prod_range_even_odd {G : Type*} [CommMonoid G] (f : ℕ → G) (n : ℕ) :
+    ∏ i ∈ Finset.range (2 * n), f i = (∏ a ∈ Finset.range n, f (2 * a)) * (∏ a ∈ Finset.range n, f (2 * a + 1)) := by
+  induction' n with n ih
+  · simp
+  · rw [show 2 * (n + 1) = 2 * n + 2 by ring]
+    rw [Finset.prod_range_succ, Finset.prod_range_succ]
+    rw [ih]
+    rw [Finset.prod_range_succ, Finset.prod_range_succ]
+    ac_rfl
