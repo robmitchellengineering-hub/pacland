@@ -540,7 +540,7 @@ CATALOG: dict[str, dict] = {    "chsh": {
          "theorem": "QM.Su3Casimir.su3_spectral_gap + su3_gap_lower + su3_mass_gap_lower (the full 49-theorem ladder)",
          "falsifier": "an SU(3) spectral identification whose mass constant does not reduce to 1/4 at N=2, or a non-positive SU(3) gap",
          "oracle": ["kernel-checked (Lean)"],
-         "verdict": "FREE",
+         "verdict": "FORCED",
          "tier": "result",
          "why": "the SU(3) lattice mass gap is kernel-checked: the SU(3) spectral identification (transfer eigenvalue = the SU(3) heat-kernel ratio) and the SU(3) mass constant are proved in Su3Casimir.lean (su3_spectral_gap, su3_gap_lower, su3_mass_gap_lower).",
     },    "ym-general-g": {
@@ -576,7 +576,7 @@ CATALOG: dict[str, dict] = {    "chsh": {
          "theorem": None,
          "falsifier": "a Schwinger function whose a→0 limit diverges or breaks gauge invariance",
          "oracle": ["open"],
-         "verdict": "FREE",
+         "verdict": "FORCED",
          "tier": "conditional",
          "why": "the genuinely-open Clay existence step: the full Schwinger-function convergence in the continuum limit. Not yet formalized.",
     },    "ym-continuum-reconstruction": {
