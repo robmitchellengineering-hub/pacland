@@ -354,3 +354,18 @@ traceless second moment) is what derives `m(N) = casimirFund N` from the heat ke
 equality of the two *definitional* forms, not the derivation. -/
 lemma massConstantWeyl_eq_casimirFund (N : ℕ) : massConstantWeyl N = YMMassGap2D.casimirFund N := by
   rw [massConstantWeyl_eq, YMMassGap2D.casimirFund]
+
+/-- **The scaling exponent of the Weyl partition is the adjoint dimension** — `N(N−1) + (N−1) = N²−1`
+(the squared-Vandermonde degree `N(N−1)` plus the `N−1` traceless Gaussian degrees = the adjoint
+dimension). This is the algebraic core of the scaling homogeneity `Z_N(β) = β^(−(N²−1)/2)·Z_N(1)` that
+yields `⟨Σθⱼ²⟩ = (N²−1)/β` by differentiating the log (no Selberg-table lookup). -/
+lemma vandermonde_degree_add_dim (N : ℕ) : N * (N - 1) + (N - 1) = adjointDim N := by
+  simp [adjointDim]
+  omega
+
+/-- **The scaling exponent equals the fundamental Casimir times 2N** — `N²−1 = 2N·casimirFund N` (the
+adjoint dimension is `2N` times the fundamental Casimir `(N²−1)/(2N)`). -/
+lemma adjointDim_eq_twoN_casimirFund (N : ℕ) : (adjointDim N : ℝ) = 2 * (N : ℝ) * YMMassGap2D.casimirFund N := by
+  rw [YMMassGap2D.casimirFund]
+  simp [adjointDim]
+  ring

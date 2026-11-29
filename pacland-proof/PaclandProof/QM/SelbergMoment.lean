@@ -362,3 +362,5 @@ lemma trace_mul_eq_sum (N : ℕ) (H : Matrix (Fin N) (Fin N) ℂ) :
     (H * H).trace = ∑ i : Fin N, ∑ j : Fin N, H i j * H j i := by
   simp [Matrix.trace, Matrix.mul_apply, Matrix.diag]
 
+
+
