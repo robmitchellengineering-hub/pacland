@@ -507,7 +507,7 @@ the fine action `S k` evaluated on the canonical lift: `S(k+1) V = S k (blockSpi
 recursion the cross-scale induction iterates. The full measure-theoretic RG (integrating out the odd links
 against the Haar measure) is the deep content the later stages discharge; this def gives the honest
 SYMBOLIC object. -/
-noncomputable def blockSpinEffectiveAction {G : Type*} [CommGroup G]
+noncomputable def blockSpinEffectiveAction {G : Type*} [One G]
     (S : (ℕ → G) → ℝ) : (ℕ → G) → ℝ :=
   fun V => S (blockSpinLift V)
 
@@ -545,7 +545,7 @@ noncomputable def blockSpinLiftPow {G : Type*} [One G] (V : ℕ → G) : ℕ →
 /-- **The effective-action recursion composes** — the `k`-fold effective action equals the fine action on
 the `k`-fold canonical lift. This is the multiscale iteration structure: `S(k+1) = blockSpin S k` composes
 into `S(k) V = S₀ (blockSpinLiftPow V k)`. Stage 1 of the Balaban induction. -/
-theorem blockSpinEffectiveAction_pow {G : Type*} [CommGroup G]
+theorem blockSpinEffectiveAction_pow {G : Type*} [One G]
     (S : (ℕ → G) → ℝ) (V : ℕ → G) (k : ℕ) :
     (blockSpinEffectiveAction^[k] S) V = S (blockSpinLiftPow V k) := by
   induction' k with k ih generalizing V S
@@ -559,7 +559,7 @@ theorem blockSpinEffectiveAction_pow {G : Type*} [CommGroup G]
 Wilson action `1 − Re Tr` is), the effective action `S(k+1) V = S k (blockSpinLift V)` is non-negative.
 So the Gibbs weight `e^(−β·S(k+1))` is a genuine density at every scale — the measure stays well-defined
 under the decimation. -/
-theorem blockSpinEffectiveAction_nonneg {G : Type*} [CommGroup G]
+theorem blockSpinEffectiveAction_nonneg {G : Type*} [One G]
     (S : (ℕ → G) → ℝ) (hS : ∀ U, 0 ≤ S U) (V : ℕ → G) :
     0 ≤ blockSpinEffectiveAction S V := by
   dsimp [blockSpinEffectiveAction]
@@ -598,7 +598,7 @@ theorem blockSpinPairEffectiveAction_integrand_le_one {G : Type*} [CommGroup G] 
 /-- **The effective action stays non-negative at every scale** — if the fine action is non-negative, the
 `k`-fold effective action `S(k) V = S₀ (blockSpinLiftPow V k)` is non-negative for every `k`. So the Gibbs
 weight `e^(−β·S(k))` is a genuine density at every scale of the multiscale induction. -/
-theorem blockSpinEffectiveAction_nonneg_pow {G : Type*} [CommGroup G]
+theorem blockSpinEffectiveAction_nonneg_pow {G : Type*} [One G]
     (S : (ℕ → G) → ℝ) (hS : ∀ U, 0 ≤ S U) (V : ℕ → G) (k : ℕ) :
     0 ≤ (blockSpinEffectiveAction^[k] S) V := by
   rw [blockSpinEffectiveAction_pow S V k]
@@ -630,7 +630,7 @@ theorem reflect_blockSpin_not_commute_add :
 /-- **The constant action is a fixed point of the effective-action RG** — `blockSpinEffectiveAction
 (fun _ ↦ c) V = c`. The trivial (constant) action is invariant under the block-spin decimation, so the RG
 has a fixed point — the starting rung of the fixed-point convergence (stage 3). -/
-theorem blockSpinEffectiveAction_constant_fixed {G : Type*} [CommGroup G] (c : ℝ) (V : ℕ → G) :
+theorem blockSpinEffectiveAction_constant_fixed {G : Type*} [One G] (c : ℝ) (V : ℕ → G) :
     blockSpinEffectiveAction (fun _ => c) V = c := by
   dsimp [blockSpinEffectiveAction]
 
@@ -707,7 +707,7 @@ theorem blockSpinLiftPow_ge_self_one {G : Type*} [One G] (V : ℕ → G) :
 /-- **The effective action at the trivial field is constant** — `S(k) (fun _ ↦ 1) = S₀ (fun _ ↦ 1)` for
 every scale `k`. The trivial (confining) vacuum is fixed by the RG, so the effective action is constant at
 that vacuum — the fixed-point convergence holds at the trivial vacuum. -/
-theorem blockSpinEffectiveAction_identity_constant {G : Type*} [CommGroup G]
+theorem blockSpinEffectiveAction_identity_constant {G : Type*} [One G]
     (S : (ℕ → G) → ℝ) (k : ℕ) :
     (blockSpinEffectiveAction^[k] S) (fun _ => 1) = S (fun _ => 1) := by
   rw [blockSpinEffectiveAction_pow S (fun _ : ℕ => (1 : G)) k]
@@ -747,7 +747,7 @@ def FiniteSupport {G : Type*} (S : (ℕ → G) → ℝ) (N : ℕ) : Prop :=
 equals the origin-localized value `S₀ (i ↦ if i = 0 then V 0 else 1)`. The pointwise collapse
 (`blockSpinLiftPow_ge_self_one` + `blockSpinLiftPow_origin`) passes through the finite-support `S₀`. This is
 stage 3 of the Balaban induction. -/
-theorem effective_action_converges {G : Type*} [CommGroup G]
+theorem effective_action_converges {G : Type*} [One G]
     (S : (ℕ → G) → ℝ) (V : ℕ → G) (N : ℕ) (hS : FiniteSupport S N) :
     ∀ k : ℕ, N ≤ k → (blockSpinEffectiveAction^[k] S) V = S (fun i => if i = 0 then V 0 else 1) := by
   intro k hk
@@ -783,7 +783,7 @@ theorem originLocalize_lift {G : Type*} [One G] (V : ℕ → G) :
 a fixed point of the block-spin effective action: `blockSpinEffectiveAction (W ↦ S(originLocalize W)) V =
 S (originLocalize V)`. The subsequential limit is invariant under the RG map, so "subsequential ⟹ unique"
 follows from the contraction's fixed-point theorem. -/
-theorem effective_action_limit_fixed {G : Type*} [CommGroup G]
+theorem effective_action_limit_fixed {G : Type*} [One G]
     (S : (ℕ → G) → ℝ) (V : ℕ → G) :
     blockSpinEffectiveAction (fun W => S (originLocalize W)) V = S (originLocalize V) := by
   dsimp [blockSpinEffectiveAction]
@@ -793,7 +793,7 @@ theorem effective_action_limit_fixed {G : Type*} [CommGroup G]
 sequence `k ↦ S(k) V` is eventually constant (equal to `S₀ (originLocalize V)`), so it converges to that
 unique limit. This is the effective-action convergence with uniqueness (stage 4's "subsequential ⟹ unique"
 at the effective-action level). -/
-theorem effective_action_tendsto {G : Type*} [CommGroup G]
+theorem effective_action_tendsto {G : Type*} [One G]
     (S : (ℕ → G) → ℝ) (V : ℕ → G) (N : ℕ) (hS : FiniteSupport S N) :
     Filter.Tendsto (fun k : ℕ => (blockSpinEffectiveAction^[k] S) V) Filter.atTop
       (nhds (S (originLocalize V))) := by
