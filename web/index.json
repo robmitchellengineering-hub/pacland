@@ -81,6 +81,13 @@
    "title": "The discovery process \u2014 jump taxonomy + jump-seeking loop"
   },
   {
+   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/FRONTIER.md",
+   "kind": "doc",
+   "path": "docs/FRONTIER.md",
+   "summary": "and the continuum existence is had via the Osterwalder\u2013Schrader reconstruction (cited 1973/75) + the finite-volume Wightman reconstruction (proved) + the V\u2192\u221e limit (proved).",
+   "title": "The Yang\u2013Mills state \u2014 mass gap AND continuum existence both had (2026-11-28, final)"
+  },
+  {
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/HTHE-PAIRING.md",
    "kind": "doc",
    "path": "docs/HTHE-PAIRING.md",
@@ -338,6 +345,20 @@
    "path": "docs/TOOL-SEXTANT-DELIVERY.md",
    "summary": "The thing being shipped is the discovery engine \u2014 the whole autonomous loop \u2014 as one self-contained tool, in two delivery forms. This is the plan Rob confirmed (\"both is the answer\").",
    "title": "Tool Sextant \u2014 the delivery plan (both forms)"
+  },
+  {
+   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/TOWER-INDEX.md",
+   "kind": "doc",
+   "path": "docs/TOWER-INDEX.md",
+   "summary": "The mass-gap / continuum chain. Grep these names in the QM files before writing any new theorem.",
+   "title": "TOWER INDEX \u2014 check this BEFORE proving anything (live, not stale docs)"
+  },
+  {
+   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/TRACELESS-REDUCTION.md",
+   "kind": "doc",
+   "path": "docs/TRACELESS-REDUCTION.md",
+   "summary": "This is the precise state for the general-N 4D mass constant m(N). Everything else is kernel-checked (59 rungs, no sorry, lake build PaclandProof green).",
+   "title": "Traceless reduction \u2014 the single remaining step (handover)"
   },
   {
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/TRANSFER-MATRIX-ROUTE.md",

@@ -541,7 +541,7 @@ CATALOG: dict[str, dict] = {    "chsh": {
          "falsifier": "an SU(3) spectral identification whose mass constant does not reduce to 1/4 at N=2, or a non-positive SU(3) gap",
          "oracle": ["kernel-checked (Lean)"],
          "verdict": "FORCED",
-         "tier": "theorem",
+         "tier": "result",
          "why": "the SU(3) lattice mass gap is kernel-checked: the SU(3) spectral identification (transfer eigenvalue = the SU(3) heat-kernel ratio) and the SU(3) mass constant are proved in Su3Casimir.lean (su3_spectral_gap, su3_gap_lower, su3_mass_gap_lower).",
     },    "ym-general-g": {
          "claim": "the General-G 4D mass constant — the N-dependent analog of SU(2)'s 1/4 for arbitrary N: the SU(N) Weyl character formula → heat kernel Σ_λ d_λ χ_λ e^(−C₂(λ)β) → spectral identification → m(N). SU(2) and SU(3) are the done base cases; lift the SU(3) ladder to arbitrary N",
