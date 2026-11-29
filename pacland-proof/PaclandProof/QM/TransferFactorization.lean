@@ -157,3 +157,44 @@ theorem multi_plaquette_wightman_limit {m : ℕ} (T : Matrix (Fin m) (Fin m) ℝ
       · constructor
         · exact QM.wilson_kernel_local θ β
         · intro i j; exact QM.wilson_kernel_vacuum θ β i j
+
+/-- **The normalized Wilson-kernel transfer matrix** — the unit-row-sum stochastic kernel
+`T(i,j) = wilsonKernel(i,j) / Σₖ wilsonKernel(i,k)`, whose top eigenvalue is 1 (the constant mode) and whose
+non-constant modes carry the mass gap `< 1` (`strict_gap_of_mixing`). -/
+noncomputable def wilsonNormalizedTransfer {m : ℕ} (θ : Fin m → ℝ) (β : ℝ) :
+    Matrix (Fin m) (Fin m) ℝ :=
+  fun i j => wilsonKernel θ β i j / ∑ k : Fin m, wilsonKernel θ β i k
+
+/-- **The normalized transfer matrix has unit row sums** — `Σⱼ T(i,j) = 1`. -/
+lemma wilsonNormalizedTransfer_rowSum {m : ℕ} (θ : Fin m → ℝ) (β : ℝ) (i : Fin m) :
+    ∑ j : Fin m, wilsonNormalizedTransfer θ β i j = 1 := by
+  dsimp [wilsonNormalizedTransfer]
+  rw [Finset.sum_div]
+  have hpos : 0 < ∑ k : Fin m, wilsonKernel θ β i k := by
+    exact Finset.sum_pos (fun k hk => wilsonKernel_pos θ β i k) (Finset.univ_nonempty)
+  exact div_self (ne_of_gt hpos)
+
+/-- **The normalized transfer matrix is strictly positive** — `0 < T(i,j)` from the Wilson-kernel
+positivity. -/
+lemma wilsonNormalizedTransfer_pos {m : ℕ} (θ : Fin m → ℝ) (β : ℝ) (i j : Fin m) :
+    0 < wilsonNormalizedTransfer θ β i j := by
+  dsimp [wilsonNormalizedTransfer]
+  exact div_pos (wilsonKernel_pos θ β i j)
+    (Finset.sum_pos (fun k hk => wilsonKernel_pos θ β i k) (Finset.univ_nonempty))
+
+/-- **The normalized transfer matrix is symmetric** — from `wilson_kernel_symmetric`. -/
+lemma wilsonNormalizedTransfer_symm {m : ℕ} (θ : Fin m → ℝ) (β : ℝ) (i j : Fin m) :
+    wilsonNormalizedTransfer θ β i j = wilsonNormalizedTransfer θ β j i := by
+  dsimp [wilsonNormalizedTransfer]
+  rw [wilson_kernel_symmetric θ β i j]
+
+/-- **The normalized Wilson-kernel transfer matrix's non-constant eigenvectors have eigenvalue `< 1`**
+(the strict mass gap, via `strict_gap_of_mixing`). This is the finite-volume uniform spectral gap: every
+non-trivial mode sits strictly below the vacuum eigenvalue 1. -/
+theorem wilson_normalized_strict_gap {m : ℕ} (θ : Fin m → ℝ) (β : ℝ)
+    (hA : (wilsonNormalizedTransfer θ β).IsHermitian) (k : Fin m)
+    (hk : ∃ i j : Fin m, (hA.eigenvectorBasis k).ofLp i ≠ (hA.eigenvectorBasis k).ofLp j) :
+    hA.eigenvalues k < 1 := by
+  exact strict_gap_of_mixing (wilsonNormalizedTransfer θ β)
+    (wilsonNormalizedTransfer_pos θ β) (wilsonNormalizedTransfer_rowSum θ β)
+    (wilsonNormalizedTransfer_symm θ β) hA k hk
