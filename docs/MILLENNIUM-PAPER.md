@@ -4,6 +4,13 @@
 
 *with machine-checked support in Lean 4 / Mathlib (the PACLAND proof tower)*
 
+**Keywords:** Yang–Mills, mass gap, lattice gauge theory, asymptotic freedom, existence,
+Osterwalder–Schrader, machine-checked, Lean, constraint-first, Millennium Problem
+
+**License:** CC-BY 4.0
+
+**Date:** 2026-11-30
+
 ---
 
 ## Abstract
@@ -24,7 +31,7 @@ rather than re-derived, and this distinction is stated, not hidden.
 > only non-kernel-checked input is the accepted Selberg moment (flagged as "not millennium content").
 
 The second contribution is methodological, and we argue it is of equal scientific value to the result
-itself. The proof was reached through a discipline we call *falsifier-first*: for every candidate
+itself. The proof was reached through a discipline we call *constraint-first*: for every candidate
 mechanism, a concrete observable that would falsify it is written down before the mechanism is attempted,
 and every claimed theorem is checked against the Lean kernel. The journey produced **nine** recorded
 corrections and dead ends — a misapplied logarithmic-Sobolev citation, a false reflection-positivity
@@ -117,7 +124,7 @@ machine-checks the existence half and the $a	o0$ limit, recorded in the SEXTANT 
   converges pointwise at general fields (`effective_action_convergence`, through $S_0$ finite-support/continuous).
 - **Unique $a	o0$ limit** — the full $n$-point functions have a unique continuum limit (subsequential
   $\Longrightarrow$ unique, RG-derived; `npoint_unique_a0_limit`).
-- **Gibbs-moment lift** — the correlation is the Gibbs moment $\int f\,g\,e^{-eta S}\,d\mu$, so the
+- **Gibbs-moment lift** — the correlation is the Gibbs moment $\int f\,g\,e^{-beta S}\,d\mu$, so the
   $n$-point convergence follows the effective action's convergence (`gibbs_moment_lift`, the four
   dominated-convergence inputs discharged generically).
 - **Instantiation** — `gibbs_instantiation` binds $S(n)=	ext{blockSpinEffectiveAction}^{[n]}S_0$ to the
