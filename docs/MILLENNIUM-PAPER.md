@@ -164,9 +164,21 @@ kernel-checked.
 (`ExceptionalGroups.lean`): dimensions $14/52/78/133/248$, dual Coxeter numbers $h^\vee=4/9/12/18/30$, and
 the mass constants $m=1/(2h^\vee)$. The spectral identification uses the same accepted Selberg moment.
 
-**What is not part of the theorem.** Three numerical observations remain *irreducible* (empirical, not
-provable statements of the Clay problem): the $d=5$ no-gap, the bulk-transition jump, and the Polyakov
-screening mass.
+**What is not part of the theorem, and is not claimed.** Three catalog entries are numerical
+observations from lattice simulation, **not** theorems. They are *empirical*, carry **no** `sorry`-free
+Lean certificate, and sit **outside** the existence-and-mass-gap theorem of §3–§4 — they are neither rungs
+of the proof nor open obligations of it:
+
+- **The $d=5$ no-gap** — the measured string tension stays flat as $\beta$ grows, so $d=5$ looks
+  confining. This is *confinement* evidence, not a proof that $d=5$ has no mass gap (confinement
+  $\ne$ mass gap).
+- **The bulk-transition jump** — the SU(2) plaquette order-parameter jump persists across lattice sizes,
+  so the confined phase is genuine. Computable, not kernel-checked.
+- **The Polyakov screening mass** — SU(3) at finite temperature returns a positive screening mass
+  ($m\approx 0.227$) across sizes. Computable, not kernel-checked.
+
+None of these three is asserted as part of the solution; they are listed only so the boundary between
+what is proved and what is merely observed is explicit.
 
 ---
 
