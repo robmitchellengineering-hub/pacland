@@ -1,5 +1,6 @@
 import Mathlib
 import PaclandProof.QM.FullLattice
+import PaclandProof.QM.RgFlow
 
 /-!
 Copyright (c) 2026 Rob Mitchell. All rights reserved.
@@ -42,5 +43,34 @@ theorem blockSpinSU2_preserves_holonomy (U : ℕ → Matrix.specialUnitaryGroup 
     rw [ih]
     rw [blockSpinSU2]
     rw [mul_assoc]
+
+/-- **The non-Abelian canonical lift is a right inverse of the block-spin.** `blockSpinSU2 (blockSpinLift V) j
+= V j` — the lift puts the coarse links on the even sites and the identity on the odd sites, so the block-spin
+recovers the coarse field. This is the non-Abelian lift of `RgFlow.blockSpin_blockSpinLift` (which was on
+`[CommGroup G]`); it needs only `mul_one`, not commutativity. -/
+theorem blockSpinSU2_blockSpinLift (V : ℕ → Matrix.specialUnitaryGroup (Fin 2) ℂ) (j : ℕ) :
+    blockSpinSU2 (blockSpinLift V) j = V j := by
+  dsimp [blockSpinSU2, blockSpinLift]
+  have h2j : Even (2 * j) := even_two_mul j
+  have h2j1 : ¬ Even (2 * j + 1) := Nat.not_even_iff_odd.mpr (odd_two_mul_add_one j)
+  rw [if_pos h2j, if_neg h2j1]
+  simp [Nat.mul_div_right, mul_one]
+
+/-- **The non-Abelian block-spin effective action.** The coarse action `S(k+1)` is the fine action `S k`
+evaluated on the canonical lift: `S(k+1) V = S k (blockSpinLift V)`. This is the non-Abelian SU(2) analog of
+`RgFlow.blockSpinEffectiveAction` — and, unlike that Abelian version, it needs only `[One G]` (the identity on
+the odd sites), not `[CommGroup G]`, because the lift `blockSpinLift` is stated on `[One G]`. -/
+noncomputable def blockSpinEffectiveActionSU2
+    (S : (ℕ → Matrix.specialUnitaryGroup (Fin 2) ℂ) → ℝ) :
+    (ℕ → Matrix.specialUnitaryGroup (Fin 2) ℂ) → ℝ :=
+  fun V => S (blockSpinLift V)
+
+/-- **The effective action is consistent with the block-spin.** Evaluating the effective action on the
+block-spin of a fine field recovers the fine action: `blockSpinEffectiveActionSU2 S (blockSpinSU2 U) =
+S (blockSpinLift (blockSpinSU2 U))`. The lift is a section, so the holonomy content is preserved (see
+`blockSpinSU2_preserves_holonomy`). -/
+theorem blockSpinEffectiveActionSU2_apply (S : (ℕ → Matrix.specialUnitaryGroup (Fin 2) ℂ) → ℝ)
+    (V : ℕ → Matrix.specialUnitaryGroup (Fin 2) ℂ) :
+    blockSpinEffectiveActionSU2 S V = S (blockSpinLift V) := rfl
 
 end QM
