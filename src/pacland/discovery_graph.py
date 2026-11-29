@@ -443,8 +443,14 @@ def seed_mass_gap() -> DiscoveryGraph:
     # so the n-point convergence FOLLOWS the effective action's convergence. This measure-theoretic
     # connection is the deep remaining step — NOT over-claimed.
     g.add_node("gibbs_moment_lift", "open-obligation",
-               "lift effective-action uniqueness to the full n-point functions: inner k f g = ∫ f·g·e^(−β·S(k)) dμ",
-               "the correlation as a Gibbs-moment of the effective action; convergence follows the effective action's")
+               "the dominated-convergence discharge: tendsto_integral_of_dominated_convergence on inner k f g = ∫ f·g·e^(−β·S(k)) dμ",
+               "4 DCT inputs: (1) measurability of f·g·e^(−β·S(k)), (2) an integrable bound, (3) the pointwise bound by the dominator, (4) pointwise convergence of e^(−β·S(k)) from the effective-action convergence")
+    g.add_node("gibbs_dct_inputs", "reusable-mechanism",
+               "the 4 dominated-convergence inputs for the Gibbs-moment lift",
+               "(1) AEStronglyMeasurable of f·g·e^(−β·S(k)); (2) Integrable bound; (3) pointwise ≤ bound; (4) pointwise convergence of the integrand")
+    g.add_edge("gibbs_dct_inputs", "gibbs_moment_lift", "directly-applies-to",
+               {"mechanism": "the four DCT hypotheses discharge tendsto_integral_of_dominated_convergence"})
+
     g.add_node("gibbs_moment_connection", "reusable-mechanism",
                "correlation = ∫ f·g·e^(−β·S(k)) dμ (a Gibbs-moment of the effective action)",
                "the measure-theoretic bridge from S(k) convergence to n-point convergence")
