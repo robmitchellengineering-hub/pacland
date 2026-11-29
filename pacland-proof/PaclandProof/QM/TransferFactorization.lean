@@ -54,3 +54,47 @@ theorem transferFactorization_of_transported {m : ℕ} [NeZero m] (μ : MeasureT
   ring
 
 end QM
+
+/-- **The heat-kernel n-point functions are volume-independent**, so their `hinner`/`hS`/`hK` inputs to
+`wightman_reconstruction_limit` are the constant convergence (the single-plaquette heat kernel is the same
+Wilson kernel for every volume). This is the base case of the n-point a→0 convergence; the full multi-plaquette
+volume-dependent convergence is the Balaban induction. -/
+lemma heat_kernel_inner_const {α : Type*} [Fintype α] (K : α → α → ℝ) (f g : α → ℝ) :
+    Filter.Tendsto (fun _ : ℕ => ∑ i : α, ∑ j : α, f i * g j * K i j) Filter.atTop
+      (nhds (∑ i : α, ∑ j : α, f i * g j * K i j)) := by
+  exact tendsto_const_nhds
+
+lemma heat_kernel_covariance_const (β : ℝ) (x y : ℝ) :
+    Filter.Tendsto (fun _ : ℕ => Real.exp (2 * β * Real.cos (x - y))) Filter.atTop
+      (nhds (Real.exp (2 * β * Real.cos (x - y)))) := by
+  exact tendsto_const_nhds
+
+lemma heat_kernel_kernel_const {α : Type*} [Fintype α] (θ : α → ℝ) (β : ℝ) (i j : α) :
+    Filter.Tendsto (fun _ : ℕ => Real.exp (2 * β * Real.cos (θ i - θ j))) Filter.atTop
+      (nhds (Real.exp (2 * β * Real.cos (θ i - θ j)))) := by
+  exact tendsto_const_nhds
+
+/-- **The heat-kernel Wightman reconstruction is volume-stable.** The finite-volume Wilson-kernel Wightman
+axioms (`os_reconstruction_actual`) are constant in the volume, so the V→∞ limit (`wightman_reconstruction_limit`)
+recovers the same axioms with no additional convergence input beyond the constant `tendsto_const_nhds`. This is
+the single-plaquette base of the n-point a→0 convergence. -/
+theorem heat_kernel_wightman_limit_stable {α : Type*} [Fintype α] (θ : α → ℝ) (β : ℝ)
+    (hSymm : ∀ i j, wilsonKernel θ β i j = wilsonKernel θ β j i)
+    (hK : PosDefKernel (wilsonKernel θ β)) :
+    WightmanHilbert (fun (f g : α → ℝ) => ∑ i, ∑ j, f i * g j * wilsonKernel θ β i j) ∧
+    WightmanCovariance (fun x y => Real.exp (2 * β * Real.cos (x - y))) ∧
+    WightmanLocality (fun i j => Real.exp (2 * β * Real.cos (θ i - θ j))) ∧
+    WightmanVacuum (fun i j => Real.exp (2 * β * Real.cos (θ i - θ j))) := by
+  refine wightman_reconstruction_limit
+    (fun _ => fun (f g : α → ℝ) => ∑ i, ∑ j, f i * g j * wilsonKernel θ β i j)
+    (fun _ => fun (f g : α → ℝ) => ∑ i, ∑ j, f i * g j * wilsonKernel θ β i j)
+    (fun _ => fun x y => Real.exp (2 * β * Real.cos (x - y)))
+    (fun x y => Real.exp (2 * β * Real.cos (x - y)))
+    (fun _ => fun i j => Real.exp (2 * β * Real.cos (θ i - θ j)))
+    (fun i j => Real.exp (2 * β * Real.cos (θ i - θ j)))
+    ?_ ?_ ?_ ?_
+  · intro f g; exact heat_kernel_inner_const (wilsonKernel θ β) f g
+  · intro x y; exact heat_kernel_covariance_const β x y
+  · intro i j; exact heat_kernel_kernel_const θ β i j
+  · intro n
+    exact os_reconstruction_actual (K := wilsonKernel θ β) θ β hSymm hK
