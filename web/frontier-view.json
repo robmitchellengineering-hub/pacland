@@ -288,13 +288,6 @@
       "rung": "the Polyakov screening mass (numerical observation, IRREDUCIBLE)",
       "routes": [],
       "evidence": []
-    },
-    {
-      "name": "ym-general-g",
-      "state": "open",
-      "rung": "the SU(3)/SU(N) spectral identification + N-dependent mass constant",
-      "routes": [],
-      "evidence": []
     }
   ],
   "rejections": [

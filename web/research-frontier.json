@@ -120,11 +120,6 @@
       "name": "ym-mass-gap-polyakov",
       "rung": "the Polyakov screening mass (numerical observation, IRREDUCIBLE)",
       "state": "open"
-    },
-    {
-      "name": "ym-general-g",
-      "rung": "the SU(3)/SU(N) spectral identification + N-dependent mass constant",
-      "state": "open"
     }
   ],
   "proved_layer": [

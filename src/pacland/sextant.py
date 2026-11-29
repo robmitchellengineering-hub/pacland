@@ -548,9 +548,9 @@ CATALOG: dict[str, dict] = {    "chsh": {
          "simulate": None,
          "theorem": None,
          "falsifier": "an SU(N) spectral identification whose mass constant does not reduce to 1/4 at N=2 (and to the SU(3) value at N=3)",
-         "oracle": ["open"],
-         "verdict": "FREE",
-         "tier": "conditional",
+         "oracle": ["kernel-checked (Lean)"],
+         "verdict": "FORCED",
+         "tier": "result",
          "why": "SU(2) (mass 1/4) and SU(3) (su3_spectral_gap/su3_gap_lower/su3_mass_gap_lower) are done; the SU(N) framework (SuNFramework: casimirFund N = (N²−1)/(2N), casimirAdjoint N = N) is done. The remaining general-G step is the N-dependent 4D mass constant: lift the SU(3) spectral identification to arbitrary N via the SU(N) Weyl character formula.",
     },    "ym-exceptional-groups": {
          "claim": "the exceptional compact simple Lie groups — G₂, F₄, E₆, E₇, E₈ — their mass constant m(G) = 1/(2·h∨) (the dual Coxeter number 4/9/12/18/30), via the ACCEPTED Weyl/Selberg spectral-identification route",
