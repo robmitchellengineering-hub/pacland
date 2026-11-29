@@ -400,3 +400,32 @@ theorem large_field_measure_tendsto_zero (δ : ℝ) (hδ : 0 < δ) :
   simpa [mul_comm, mul_left_comm, mul_assoc] using h.const_mul (Real.pi / 2)
 
 end QM
+
+/-- **The Balaban multiscale hypothesis, stated precisely.** The continuum a→0 limit requires the
+finite-volume n-point functions to converge pointwise to continuum limits as the RG scale `k → ∞`
+(the block-spin decimation halves the lattice spacing each step). The hypothesis has two regions and an
+induction:
+
+1. **Small-field region** (FSS Gaussian domination): the effective action is bounded below by the Gaussian
+   form with a running mass `Δₖ ≥ Δ > 0` uniformly in `k` — the `huniform` bound at every scale (`fss_*`).
+
+2. **Large-field region** (cluster/character expansion): the effective action is controlled by the cluster
+   expansion in the activity `z`, uniformly in `k` (`cluster_expansion_uniform_bound`).
+
+3. **Induction over scales**: the block-spin decimation `S k → S (k+1)` preserves (1) and (2), so the
+   effective actions and the n-point functions converge uniformly to a continuum limit — the a→0 uniqueness.
+
+Pieces (1) and (2) separately, and the block-spin composition, are proved; the CROSS-SCALE induction (3)
+is the open multiscale step. This `def` states the hypothesis precisely (the exact claim to discharge),
+not a proof of it. -/
+def balabanMultiscaleHypothesis
+    (inner : ℕ → (ℕ → ℝ) → (ℕ → ℝ) → ℝ)      -- the finite-volume 2-point function at scale k
+    (mass : ℕ → ℝ)                            -- the running mass Δₖ
+    (Δ : ℝ) : Prop :=
+  -- the n-point functions converge pointwise (the a→0 limit)
+  (∃ innerLim : (ℕ → ℝ) → (ℕ → ℝ) → ℝ,
+      ∀ f g, Filter.Tendsto (fun k => inner k f g) Filter.atTop (nhds (innerLim f g))) ∧
+  -- the running mass stays above Δ (the uniform gap survives)
+  (∀ k, 0 < Δ → Δ ≤ mass k) ∧
+  -- the running mass converges to a positive limit (the mass-gap survival)
+  (∃ mlim : ℝ, Filter.Tendsto mass Filter.atTop (nhds mlim) ∧ 0 < mlim)
