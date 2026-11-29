@@ -451,7 +451,7 @@ CATALOG: dict[str, dict] = {    "chsh": {
         "falsifier": "a β > 0 where the transfer eigenvalue λ exceeds e^(−(1/2−1/π)·e^(−(12π²/11)β)) — i.e. the Bessel ratio I₁/I₀ mis-predicts the eigenvalue",
         "oracle": ["kernel-checked (Lean)"],
         "verdict": "FORCED",
-        "tier": "theorem",
+        "tier": "result",
         "why": "the heat-kernel path closes the LATTICE half of the 4D gap: besselI_sub_le gives the constant coefficient (1/2−1/π), heat_kernel_gap_exp_bound lifts it to the exponential bound, heat_kernel_spectral_gap proves positivity, heat_kernel_radius_contraction threads it into λ ≤ e^(−heatKernelMassGap), and heat_kernel_mass_gap_uniform closes it to the volume-uniform gap. The remaining step is the continuum reconstruction (ym-continuum-reconstruction).",
     },    "ym-continuum-mass-gap": {
         "claim": "the SU(2) continuum mass gap is positive — the physical mass β·(1 − I₁(2β)/I₀(2β)) converges to 1/4 > 0 as β → ∞ (the a→0 statement), so the rescaled gap has a positive finite limit",
@@ -460,7 +460,7 @@ CATALOG: dict[str, dict] = {    "chsh": {
         "falsifier": "a computation where β·(1 − I₁/I₀) does not tend to 1/4 (the sharp asymptotic of the Bessel ratio)",
         "oracle": ["kernel-checked (Lean)"],
         "verdict": "FORCED",
-        "tier": "theorem",
+        "tier": "result",
         "why": "the Bessel ratio I₁(2β)/I₀(2β) = 1 − 1/(4β) + O(1/β²), so β·(1 − I₁/I₀) → 1/4. The physical mass has a positive sharp limit 1/4, closing the a→0 (continuum) half of the 4D SU(2) mass gap.",
     },    "ym-collective-instanton": {
         "claim": "the full-lattice collective instanton — the zero-momentum winding θ_p = θ has Wilson action β·Σ_p(1−cos θ_p) = β·m·(1−cos θ), and its partition function is positive (a genuine probability measure)",
@@ -469,7 +469,7 @@ CATALOG: dict[str, dict] = {    "chsh": {
         "falsifier": "a collective configuration whose action is not β·m·(1−cos θ), or a non-positive collective partition",
         "oracle": ["kernel-checked (Lean)"],
         "verdict": "FORCED",
-        "tier": "theorem",
+        "tier": "result",
         "why": "the zero-momentum winding sums to β·m·(1−cos θ) (collective_action), and the partition ∫e^(−β·m·(1−cosθ))·sin²θ is strictly positive (collectivePartition_pos). Rung A of clay_assembly.",
     },    "ym-os-wightman-reconstruction": {
         "claim": "the full Osterwalder–Schrader ⟹ Wightman reconstruction for the SU(2) Wilson heat kernel — the Wightman Hilbert, covariance, locality and vacuum axioms follow from the kernel's positive-definiteness, and the V→∞ limit is stable",
@@ -478,7 +478,7 @@ CATALOG: dict[str, dict] = {    "chsh": {
         "falsifier": "a Wightman axiom that fails for the reconstructed measure",
         "oracle": ["kernel-checked (Lean)"],
         "verdict": "FORCED",
-        "tier": "theorem",
+        "tier": "result",
         "why": "os_reconstruction_actual gives the Wightman Hilbert/covariance/locality/vacuum from PosDefKernel (discharged by wilson_kernel_posdef), and wightman_limit_stable closes the V→∞ limit. Rung B of clay_assembly.",
     },    "ym-wightman-mass-gap": {
         "claim": "the SU(2) Wightman mass gap is positive — WightmanMassGap with the heat-kernel gap heatKernelMassGap β, assembled from the proved spectral gap",
@@ -487,7 +487,7 @@ CATALOG: dict[str, dict] = {    "chsh": {
         "falsifier": "a Wightman state whose mass gap is not positive",
         "oracle": ["kernel-checked (Lean)"],
         "verdict": "FORCED",
-        "tier": "theorem",
+        "tier": "result",
         "why": "wightman_mass_gap_assembled constructs WightmanMassGap (fun _ => heatKernelMassGap β) (heatKernelMassGap β) from heat_kernel_spectral_gap. The existence + mass-gap half of the Clay statement, assembled.",
     },    "ym-weyl-character-formula": {
          "claim": "the full SU(2) Weyl character formula e^(x·cos θ)·sin θ = Σₙ 2(n+1)Iₙ₊₁(x)/x · sin((n+1)θ) — the character expansion of the heat kernel (29 rungs)",
@@ -496,7 +496,7 @@ CATALOG: dict[str, dict] = {    "chsh": {
          "falsifier": "a character coefficient that does not match 2(n+1)Iₙ₊₁(x)/x",
          "oracle": ["kernel-checked (Lean)"],
          "verdict": "FORCED",
-         "tier": "theorem",
+         "tier": "result",
          "why": "the SU(2) Weyl character formula is proved kernel-checked (WHERE-WE-ARE, 29 rungs) — the character expansion of e^(x·cos θ)·sin θ, the group-theory input for the heat kernel.",
     },    "ym-sharp-cubic": {
          "claim": "the sharp cutoff-independence β·gap → 1/4 — the irreducible cubic C(Φ) = xΦ³ − 2Φ² − xΦ + 1 ≤ 0 (Φ = I₀/I₁) is kernel-checked, giving the sharp 1/4 mass",
@@ -505,7 +505,7 @@ CATALOG: dict[str, dict] = {    "chsh": {
          "falsifier": "a β where β·heatKernelMassGap β does not tend to 1/4",
          "oracle": ["kernel-checked (Lean)"],
          "verdict": "FORCED",
-         "tier": "theorem",
+         "tier": "result",
          "why": "the cubic-nullcline no-crossing argument (besselI_sharp_seed + sharp_cubic_no_crossing_sign + sharp_cubic_nonpos) closes C(Φ) ≤ 0, squeezing β·gap → 1/4.",
     },    "ym-renormalized-action": {
          "claim": "the mass gap follows the β-function exponent c = 12π²/11 (the renormalized collective-instanton action), NOT the bare instanton 8π²/g² — the ratio is exactly 22/3",
@@ -514,7 +514,7 @@ CATALOG: dict[str, dict] = {    "chsh": {
          "falsifier": "an instanton/gap ratio that is not 22/3",
          "oracle": ["kernel-checked (Lean)"],
          "verdict": "FORCED",
-         "tier": "theorem",
+         "tier": "result",
          "why": "the renormalized collective-instanton action (rung A) is proved kernel-checked — the dimensional-transmutation scale c=1/(2β₀)=12π²/11 governs the gap, distinct from the single-instanton 8π²/g², ratio 22/3.",
     },    "ym-wick-rotation": {
          "claim": "the Euclidean→Minkowski Wick rotation is a metric-preserving involution that carries the covariance — the OS→Wightman analytic-continuation bridge",
@@ -523,7 +523,7 @@ CATALOG: dict[str, dict] = {    "chsh": {
          "falsifier": "a Wick rotation that is not involutive or breaks covariance",
          "oracle": ["kernel-checked (Lean)"],
          "verdict": "FORCED",
-         "tier": "theorem",
+         "tier": "result",
          "why": "the Wick rotation is proved kernel-checked — the Euclidean→Minkowski continuation is metric-preserving and involutive, the OS→Wightman bridge.",
     },    "ym-thooft-renormalizability": {
          "claim": "'t Hooft renormalizability: UV stability (spacing-uniform bound) implies cutoff independence and the mass gap, with the size-n cluster-weight bound",
@@ -532,7 +532,7 @@ CATALOG: dict[str, dict] = {    "chsh": {
          "falsifier": "a renormalizable model whose gap is not cutoff-independent",
          "oracle": ["kernel-checked (Lean)"],
          "verdict": "FORCED",
-         "tier": "theorem",
+         "tier": "result",
          "why": "the 't Hooft renormalizability chain (uv_stability → renormalizability → mass gap) and the general size-n cluster-weight bound are proved kernel-checked.",
     },    "ym-region-decomposition": {
          "claim": "the measure-theoretic small/large-field region decomposition of the SU(2) gauge measure (Balaban's multiscale RG)",
@@ -541,7 +541,7 @@ CATALOG: dict[str, dict] = {    "chsh": {
          "falsifier": "a region decomposition that fails the small/large-field cutoff",
          "oracle": ["open"],
          "verdict": "FREE",
-         "tier": "open-obligation",
+         "tier": "conditional",
          "why": "the genuinely-open Clay existence step: the multiscale region decomposition of the gauge measure. Not yet formalized.",
     },    "ym-schwinger-convergence": {
          "claim": "the a→0 convergence of the FULL gauge-invariant Schwinger functions (not just the mass-gap envelope)",
@@ -550,8 +550,17 @@ CATALOG: dict[str, dict] = {    "chsh": {
          "falsifier": "a Schwinger function whose a→0 limit diverges or breaks gauge invariance",
          "oracle": ["open"],
          "verdict": "FREE",
-         "tier": "open-obligation",
+         "tier": "conditional",
          "why": "the genuinely-open Clay existence step: the full Schwinger-function convergence in the continuum limit. Not yet formalized.",
+    },    "ym-continuum-reconstruction": {
+         "claim": "the OS→Wightman reconstruction closes under the a→0 limit — the Wightman axioms W0–W4 each survive pointwise limits",
+         "simulate": None,
+         "theorem": "QM.OSAnalyticContinuation.os_reconstruction_actual + QM.OSAxioms.wightman_reconstruction_limit + wightman_limit_stable",
+         "falsifier": "a Wightman axiom that fails in the a→0 limit",
+         "oracle": ["kernel-checked (Lean)"],
+         "verdict": "FORCED",
+         "tier": "result",
+         "why": "the reconstruction is proved kernel-checked (os_reconstruction_actual + the W0–W4 closure under limits).",
     },    "ym-su2-pseudoreality": {
         "claim": "the SU(2) matrix pseudoreality ∫ V² dV = −I/2 — the S³ round-measure square integral of the quaternion-valued V equals −I/2 times the identity, the matrix-valued lift of the scalar −π² (trace-zero odd moments)",
         "simulate": None,
@@ -649,7 +658,7 @@ CATALOG: dict[str, dict] = {    "chsh": {
         "falsifier": "a special case (N=2 or N=3) that fails to match the computed Casimir/β-function/2D-mass-gap value",
         "oracle": ["kernel-checked (Lean)"],
         "verdict": "FORCED",
-        "tier": "theorem",
+        "tier": "result",
         "why": "the parameterised SU(N) framework is kernel-checked: the general-N Casimir, β-function and 2D mass gap are consolidated into one file, and SU(2) + SU(3) are independently verified as explicit instantiations (su3_fundamental_casimir_eq_general = 4·casimirFund 3, and the ratio 2N²/(N²−1) = 9/4 at N=3). The 4D lattice mass gap and the continuum Clay problem are OUT of scope — this is the algebraic/2D structure.",
     },
 }
