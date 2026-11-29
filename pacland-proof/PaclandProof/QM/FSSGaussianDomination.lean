@@ -393,6 +393,15 @@ are the remaining OS axioms, each discharged structurally. -/
 theorem os_axioms_wilson {m : ℕ} (θ : Fin m → ℝ) (β : ℝ) (hβ : 0 ≤ β) :
     QM.PosDefKernel (fun i j => wilsonKernel θ β i j) := QM.wilson_kernel_posdef θ β hβ
 
+/-- **The block-spin decimation preserves the Wilson kernel's reflection positivity** — for any two
+block maps `f g : Fin n → Fin m` (e.g. the even/odd coarse-graining `f j = 2j`, `g j = 2j+1`), the block
+kernel `wilsonKernel θ β (f i) (f j) * wilsonKernel θ β (g i) (g j)` is PSD. This is the OS3-under-
+decimation instantiation: reflection positivity survives one block-spin decimation of the Wilson kernel. -/
+theorem wilson_block_posdef {m n : ℕ} (θ : Fin m → ℝ) (β : ℝ) (hβ : 0 ≤ β)
+    (f g : Fin n → Fin m) :
+    QM.PosDefKernel (fun i j => wilsonKernel θ β (f i) (f j) * wilsonKernel θ β (g i) (g j)) := by
+  exact posdef_block (QM.wilson_kernel_posdef θ β hβ) (wilson_kernel_symmetric θ β) f g
+
 /-- **The kernel-defined reflection `Θ`** — the STRUCTURAL operator on the finite lattice whose matrix
 is the Wilson kernel: `Θ f j = ∑ i, f i · exp(2β·cos(θᵢ−θⱼ))`. The reflection is specified by its action
 on the lattice field, so the connection `hΘ` (the reflected correlation equals the kernel's quadratic
