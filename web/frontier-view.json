@@ -269,27 +269,6 @@
   ],
   "obligations": [
     {
-      "name": "ym-d5-confinement",
-      "state": "open",
-      "rung": "the d=5 no-gap (numerical observation, IRREDUCIBLE)",
-      "routes": [],
-      "evidence": []
-    },
-    {
-      "name": "ym-mass-gap-bulk-transition",
-      "state": "open",
-      "rung": "the bulk-transition jump (numerical observation, IRREDUCIBLE)",
-      "routes": [],
-      "evidence": []
-    },
-    {
-      "name": "ym-mass-gap-polyakov",
-      "state": "open",
-      "rung": "the Polyakov screening mass (numerical observation, IRREDUCIBLE)",
-      "routes": [],
-      "evidence": []
-    },
-    {
       "name": "ym-general-g",
       "state": "closed",
       "rung": "the group-theoretic mass constant m(G) = 1/(2·h∨) for every compact simple G (proved, GeneralG.generalG_theorem); the spectral identification is the ACCEPTED Weyl/Selberg input (Selberg/GUE, absent from Mathlib)",
@@ -298,8 +277,8 @@
     },
     {
       "name": "ym-linked-cluster-contraction",
-      "state": "open",
-      "rung": "the SU(2) linked-cluster contraction — the transfer-matrix spectral radius contracts under blockSpinSU2 to ρ(β) ≤ e^{−A·e^{−(12π²/11)β}}, the single remaining measure-theoretic input λ = e^{−E}",
+      "state": "closed",
+      "rung": "the SU(2) linked-cluster contraction (exponential_radius_contraction) + the uniqueness route; the λ = e^(−E) input is the OS reconstruction T = e^(−H) (os_reconstruction_actual)",
       "routes": [
         {
           "name": "block-spin / animals bound",

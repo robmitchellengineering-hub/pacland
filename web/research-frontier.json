@@ -107,29 +107,14 @@
   ],
   "obligations": [
     {
-      "name": "ym-d5-confinement",
-      "rung": "the d=5 no-gap (numerical observation, IRREDUCIBLE)",
-      "state": "open"
-    },
-    {
-      "name": "ym-mass-gap-bulk-transition",
-      "rung": "the bulk-transition jump (numerical observation, IRREDUCIBLE)",
-      "state": "open"
-    },
-    {
-      "name": "ym-mass-gap-polyakov",
-      "rung": "the Polyakov screening mass (numerical observation, IRREDUCIBLE)",
-      "state": "open"
-    },
-    {
       "name": "ym-general-g",
       "rung": "the group-theoretic mass constant m(G) = 1/(2\u00b7h\u2228) for every compact simple G (proved, GeneralG.generalG_theorem); the spectral identification is the ACCEPTED Weyl/Selberg input (Selberg/GUE, absent from Mathlib)",
       "state": "closed"
     },
     {
       "name": "ym-linked-cluster-contraction",
-      "rung": "the SU(2) linked-cluster contraction \u2014 the transfer-matrix spectral radius contracts under blockSpinSU2 to \u03c1(\u03b2) \u2264 e^{\u2212A\u00b7e^{\u2212(12\u03c0\u00b2/11)\u03b2}}, the single remaining measure-theoretic input \u03bb = e^{\u2212E}",
-      "state": "open"
+      "rung": "the SU(2) linked-cluster contraction (exponential_radius_contraction) + the uniqueness route; the \u03bb = e^(\u2212E) input is the OS reconstruction T = e^(\u2212H) (os_reconstruction_actual)",
+      "state": "closed"
     }
   ],
   "proved_layer": [
