@@ -100,3 +100,18 @@ lemma suN_gap_integrand_nonneg (N : ℕ) (β : ℝ) (θ : Fin N → ℝ) (hβ : 
   have h2 : 0 ≤ Real.exp (β * suNWilsonAction N θ) := (Real.exp_pos _).le
   have h3 : 0 ≤ ‖suNWeylDenominator N θ‖ ^ 2 := sq_nonneg _
   exact mul_nonneg (mul_nonneg h1 h2) h3
+
+/-- **The SU(N) pointwise mass-gap lower inequality** — `e^{−Nβ}·(N − Re χ_fund)·|Δ|² ≤
+(N − Re χ_fund)·e^{β·Re χ_fund}·|Δ|²` for `β ≥ 0` (the heat-kernel lower bound weighted by the non-negative
+gap factor). The N-dimensional analog of the pointwise step in the SU(3) `su3_gap_lower` — the input for
+`e^{−Nβ}·(volume) ≤ N·c₀ − c_fund`. -/
+lemma suN_gap_pointwise_lower (N : ℕ) (β : ℝ) (θ : Fin N → ℝ) (hβ : 0 ≤ β) :
+    Real.exp (-N * β) * (((N : ℝ) - suNWilsonAction N θ) * ‖suNWeylDenominator N θ‖ ^ 2)
+      ≤ ((N : ℝ) - suNWilsonAction N θ) * Real.exp (β * suNWilsonAction N θ) * ‖suNWeylDenominator N θ‖ ^ 2 := by
+  have hle : Real.exp (-N * β) ≤ Real.exp (β * suNWilsonAction N θ) := suN_heat_kernel_lower_bound N β θ hβ
+  have hnonneg : 0 ≤ (N : ℝ) - suNWilsonAction N θ := sub_nonneg.mpr (suN_wilson_action_le_N N θ)
+  have hsq : 0 ≤ ‖suNWeylDenominator N θ‖ ^ 2 := sq_nonneg _
+  have hmain : Real.exp (-N * β) * (((N : ℝ) - suNWilsonAction N θ) * ‖suNWeylDenominator N θ‖ ^ 2) ≤
+      Real.exp (β * suNWilsonAction N θ) * (((N : ℝ) - suNWilsonAction N θ) * ‖suNWeylDenominator N θ‖ ^ 2) :=
+    mul_le_mul_of_nonneg_right hle (mul_nonneg hnonneg hsq)
+  rwa [mul_assoc, mul_comm (Real.exp (β * suNWilsonAction N θ)) ((N : ℝ) - suNWilsonAction N θ), ← mul_assoc] at hmain
