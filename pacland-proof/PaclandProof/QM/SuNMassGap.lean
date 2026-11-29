@@ -183,3 +183,22 @@ theorem suNCharAdjoint_at_identity_nonneg (N : ℕ) (hN : 1 ≤ N) : 0 ≤ (N : 
       exact sq_le_sq.mpr hn
     linarith
   exact h
+
+/-- **The cosine quadratic upper bound** — `1 − cos θ ≤ θ²/2` (the local curvature input for the
+stationary-phase asymptotics of the heat kernel). Proof: `1 − cos θ = 2·sin²(θ/2) ≤ 2·(θ/2)² = θ²/2`. -/
+lemma one_sub_cos_le_sq (θ : ℝ) : 1 - Real.cos θ ≤ θ ^ 2 / 2 := by
+  have hhalf : 1 - Real.cos θ = 2 * Real.sin (θ / 2) ^ 2 := by
+    have hcos : Real.cos θ = 2 * Real.cos (θ / 2) ^ 2 - 1 := by
+      simpa [two_mul] using Real.cos_two_mul (θ / 2)
+    rw [hcos, Real.sin_sq (θ / 2)]
+    ring
+  rw [hhalf]
+  have hsq : Real.sin (θ / 2) ^ 2 ≤ (θ / 2) ^ 2 := by
+    have h1 : |Real.sin (θ / 2)| ≤ |θ / 2| := Real.abs_sin_le_abs
+    have h2 : |Real.sin (θ / 2)| ^ 2 ≤ |θ / 2| ^ 2 := by
+      exact sq_le_sq.mpr h1
+    simpa [sq_abs] using h2
+  have h2 : 2 * Real.sin (θ / 2) ^ 2 ≤ 2 * (θ / 2) ^ 2 := by
+    nlinarith [hsq]
+  have h3 : 2 * (θ / 2) ^ 2 = θ ^ 2 / 2 := by ring
+  rwa [h3] at h2
