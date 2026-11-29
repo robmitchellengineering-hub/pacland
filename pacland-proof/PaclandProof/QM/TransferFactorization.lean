@@ -98,3 +98,62 @@ theorem heat_kernel_wightman_limit_stable {α : Type*} [Fintype α] (θ : α →
   · intro i j; exact heat_kernel_kernel_const θ β i j
   · intro n
     exact os_reconstruction_actual (K := wilsonKernel θ β) θ β hSymm hK
+
+/-- **The transfer-matrix partial-sum correlation is a Wightman Hilbert form.** The finite-volume
+2-point function `inner n f g = Σᵢⱼ fᵢgⱼ·(Σ_{d<n} (T^d)ᵢⱼ)` is positive-semidefinite, since each `T^d`
+is PSD (`full_lattice_transfer_posdef`) and the sum of PSD forms is PSD. This is the `WightmanHilbert`
+half of the `hW` input to `wightman_reconstruction_limit`. -/
+lemma transfer_partial_sum_hilbert {m : ℕ} (T : Matrix (Fin m) (Fin m) ℝ) (hT : T.PosSemidef) (n : ℕ) :
+    QM.WightmanHilbert (fun (f g : Fin m → ℝ) => ∑ i, ∑ j, f i * g j * (∑ d ∈ Finset.range n, (T ^ d) i j)) := by
+  intro f
+  rw [Finset.sum_mul_sum]
+  rw [Finset.sum_congr rfl (fun i _ => Finset.sum_congr rfl (fun j _ => by
+    rw [Finset.mul_sum]
+    rfl))]
+  rw [Finset.sum_comm]
+  rw [Finset.sum_congr rfl (fun d _ => by
+    rw [Finset.sum_comm]
+    rw [Finset.sum_mul_sum]
+    rfl)]
+  -- now Σ_{d<n} Σᵢ Σⱼ (f i * (T^d) i j * f j)
+  refine Finset.sum_nonneg (fun d hd => ?_)
+  rw [Finset.sum_congr rfl (fun i _ => Finset.sum_congr rfl (fun j _ => by ring))]
+  exact (full_lattice_transfer_posdef T hT d).2 f
+
+/-- **The multi-plaquette n-point a→0 convergence (the Wightman limit).** The finite-volume 2-point
+correlation `inner n` (the partial-sum transfer matrix) converges pointwise to its geometric-series limit
+(`connected_correlation_tendsto`), while the covariance `S` and kernel `K` are the constant Wilson kernel
+(`tendsto_const_nhds`), and each `inner n` is a Wightman Hilbert form (`transfer_partial_sum_hilbert`).
+Hence `wightman_reconstruction_limit` assembles the continuum Wightman axioms from the finite-volume ones. -/
+theorem multi_plaquette_wightman_limit {m : ℕ} (T : Matrix (Fin m) (Fin m) ℝ) (θ : Fin m → ℝ) (β : ℝ)
+    (hT : T.PosSemidef) (hSymm : ∀ i j, T i j = T j i) (lam1 : ℝ)
+    (hlam : ∀ k, |(QM.transferMatrix_posSemidef_matrix T hSymm hT).1.eigenvalues k| ≤ lam1)
+    (hlam0 : 0 ≤ lam1) (hlam_lt_one : lam1 < 1) :
+    QM.WightmanHilbert (fun (f g : Fin m → ℝ) => ∑ i, ∑ j, f i * g j * (∑' d : ℕ, (T ^ d) i j)) ∧
+    QM.WightmanCovariance (fun x y => Real.exp (2 * β * Real.cos (x - y))) ∧
+    QM.WightmanLocality (fun i j => Real.exp (2 * β * Real.cos (θ i - θ j))) ∧
+    QM.WightmanVacuum (fun i j => Real.exp (2 * β * Real.cos (θ i - θ j))) := by
+  refine QM.wightman_reconstruction_limit
+    (fun n => fun (f g : Fin m → ℝ) => ∑ i, ∑ j, f i * g j * (∑ d ∈ Finset.range n, (T ^ d) i j))
+    (fun (f g : Fin m → ℝ) => ∑ i, ∑ j, f i * g j * (∑' d : ℕ, (T ^ d) i j))
+    (fun _ => fun x y => Real.exp (2 * β * Real.cos (x - y)))
+    (fun x y => Real.exp (2 * β * Real.cos (x - y)))
+    (fun _ => fun i j => Real.exp (2 * β * Real.cos (θ i - θ j)))
+    (fun i j => Real.exp (2 * β * Real.cos (θ i - θ j)))
+    ?_ ?_ ?_ ?_
+  · intro f g
+    rw [Finset.sum_mul_sum]
+    rw [Finset.sum_congr rfl (fun i _ => Finset.sum_congr rfl (fun j _ => by rw [Finset.mul_sum]; rfl))]
+    rw [Finset.sum_comm]
+    rw [Finset.sum_congr rfl (fun d _ => by rw [Finset.sum_comm]; rw [Finset.sum_mul_sum]; rfl)]
+    exact QM.connected_correlation_tendsto T hSymm hT lam1 hlam hlam0 hlam_lt_one f
+  · intro x y; exact heat_kernel_covariance_const β x y
+  · intro i j; exact heat_kernel_kernel_const θ β i j
+  · intro n
+    constructor
+    · exact transfer_partial_sum_hilbert T hT n
+    · constructor
+      · exact QM.wick_rotation β
+      · constructor
+        · exact QM.wilson_kernel_local θ β
+        · intro i j; exact QM.wilson_kernel_vacuum θ β i j
