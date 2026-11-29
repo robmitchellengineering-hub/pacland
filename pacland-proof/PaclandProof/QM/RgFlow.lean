@@ -594,3 +594,12 @@ theorem blockSpinPairEffectiveAction_integrand_le_one {G : Type*} [CommGroup G] 
   have h : -β * S (V * w⁻¹) w ≤ 0 :=
     mul_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr hβ) (hS _ _)
   exact (Real.exp_le_one_iff.mpr h)
+
+/-- **The effective action stays non-negative at every scale** — if the fine action is non-negative, the
+`k`-fold effective action `S(k) V = S₀ (blockSpinLiftPow V k)` is non-negative for every `k`. So the Gibbs
+weight `e^(−β·S(k))` is a genuine density at every scale of the multiscale induction. -/
+theorem blockSpinEffectiveAction_nonneg_pow {G : Type*} [CommGroup G]
+    (S : (ℕ → G) → ℝ) (hS : ∀ U, 0 ≤ S U) (V : ℕ → G) (k : ℕ) :
+    0 ≤ (blockSpinEffectiveAction^[k] S) V := by
+  rw [blockSpinEffectiveAction_pow S V k]
+  exact hS (blockSpinLiftPow V k)
