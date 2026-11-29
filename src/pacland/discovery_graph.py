@@ -437,6 +437,22 @@ def seed_mass_gap() -> DiscoveryGraph:
                "uniqueness of the a→0 limit from subsequential convergence + the RG flow")
     g.add_edge("subsequential_implies_unique", "npoint_unique_a0_limit", "directly-applies-to",
                {"mechanism": "subsequential ⟹ unique, RG-derived (not antitone)"})
+    # --- the HONEST deep remaining step: the Gibbs-moment lift ------------------------------------
+    # (2026-11-29) the correlation is a Gibbs-moment of the effective action:
+    #   inner k f g = ∫ f·g·e^(−β·S(k)) dμ
+    # so the n-point convergence FOLLOWS the effective action's convergence. This measure-theoretic
+    # connection is the deep remaining step — NOT over-claimed.
+    g.add_node("gibbs_moment_lift", "open-obligation",
+               "lift effective-action uniqueness to the full n-point functions: inner k f g = ∫ f·g·e^(−β·S(k)) dμ",
+               "the correlation as a Gibbs-moment of the effective action; convergence follows the effective action's")
+    g.add_node("gibbs_moment_connection", "reusable-mechanism",
+               "correlation = ∫ f·g·e^(−β·S(k)) dμ (a Gibbs-moment of the effective action)",
+               "the measure-theoretic bridge from S(k) convergence to n-point convergence")
+    g.add_edge("gibbs_moment_connection", "gibbs_moment_lift", "directly-applies-to",
+               {"mechanism": "the Gibbs-moment formula carries S(k)-convergence to the correlation"})
+    g.add_edge("gibbs_moment_lift", "npoint_unique_a0_limit", "directly-applies-to",
+               {"mechanism": "the measure-theoretic lift is the last step before the unique n-point limit"})
+
     g.add_edge("effective_action_convergence", "npoint_unique_a0_limit", "directly-applies-to",
                {"mechanism": "the general-field convergence feeds the full n-point unique limit"})
 

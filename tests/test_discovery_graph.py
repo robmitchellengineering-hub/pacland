@@ -73,15 +73,15 @@ class TestDiscoveryGraph(unittest.TestCase):
 
     def test_seed_graph_is_wired(self):
         g = seed_mass_gap()
-        self.assertEqual(len(g.nodes), 27)
-        self.assertEqual(len(g.edges), 19)
+        self.assertEqual(len(g.nodes), 29)
+        self.assertEqual(len(g.edges), 20)
         # the transfer hypotheses are pending — no destination has been verified yet
         self.assertEqual(len(g.pending_hypotheses()), 4)
 
     def test_directly_useful_vs_cross_field(self):
         g = seed_mass_gap()
         self.assertEqual(set(g.directly_useful_mechanisms()),
-                         {"count_via_rooted_trees", "reduce_per_irrep", "collective_instanton", "strong_induction_parity", "pointwise_through_S0", "subsequential_implies_unique"})
+                         {"count_via_rooted_trees", "reduce_per_irrep", "collective_instanton", "strong_induction_parity", "pointwise_through_S0", "subsequential_implies_unique", "gibbs_moment_connection"})
         self.assertEqual(g.non_directly_useful_mechanisms(),
                          ["locate_gap_via_positivity"])
 
