@@ -1,5 +1,6 @@
 import Mathlib
 import PaclandProof.QM.ExceptionalGroups
+import PaclandProof.QM.SuNFramework
 
 /-!
 Copyright (c) 2026 Rob Mitchell. All rights reserved.
@@ -59,6 +60,20 @@ def dualCoxeter : G → ℕ
 /-- The general-G mass gap constant `m(G) = 1/(2·h∨)` — the same `1/(2·casimirAdjoint)` form carried
 to every compact simple G. -/
 def mass (g : G) : ℝ := 1 / (2 * (dualCoxeter g : ℝ))
+
+/-- **The SU(N) dual Coxeter number is the adjoint Casimir** — `(dualCoxeter (G.su N) : ℝ) =
+casimirAdjoint N = N` (the SU(N) framework's adjoint Casimir, kernel-checked in `SuNFramework`). This is
+the tie that lifts the general-G mass constant straight from the SU(N) Casimir framework (per the chosen
+route: the removed SU(3) ladder is not needed). -/
+theorem dualCoxeter_su_eq_casimirAdjoint (N : ℕ) :
+    (dualCoxeter (G.su N) : ℝ) = QM.casimirAdjoint N := by
+  simp [dualCoxeter, QM.casimirAdjoint]
+
+/-- **The SU(N) general-G mass equals the framework mass constant** — `mass (G.su N) = 1/(2·casimirAdjoint N)`,
+the same `massConstant N = 1/(2·casimirAdjoint N)` form kernel-checked in `SuNMassGap`. -/
+theorem mass_suN_eq_framework (N : ℕ) :
+    mass (G.su N) = 1 / (2 * QM.casimirAdjoint N) := by
+  simp [mass, dualCoxeter, QM.casimirAdjoint]
 
 /-- **SU(2)**: `m(SU(2)) = 1/4` — the kernel-checked `massConstant_su2` value. -/
 theorem mass_su2 : mass (G.su 2) = (1 : ℝ) / 4 := by
