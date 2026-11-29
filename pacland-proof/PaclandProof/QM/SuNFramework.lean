@@ -56,7 +56,6 @@ theorem casimir_ratio_general (N : ℕ) (hN : 2 ≤ N) :
   dsimp [casimirAdjoint, casimirFund]
   have hNpos : (N : ℝ) ≠ 0 := by exact_mod_cast (ne_of_gt (lt_of_lt_of_le (by norm_num : (0:ℕ) < 2) hN))
   field_simp [hNpos]
-  ring
 
 /-- **SU(3) adjoint/fundamental ratio instantiated**: `C₂(adj)/C₂(fund) = 9/4` at N = 3. -/
 theorem su3_casimir_ratio_eq_framework : casimirAdjoint 3 / casimirFund 3 = (9 : ℝ) / 4 := by
