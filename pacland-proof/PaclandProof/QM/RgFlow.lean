@@ -570,14 +570,14 @@ link `V` is the product of the two fine links `U₀ · U₁`, and the effective 
 link `U₁ = w` (with the even link `U₀ = V · w⁻¹` forced by the block-spin constraint):
 `S'(V) = −log ∫ e^(−β·S(V·w⁻¹, w)) dμ(w)`. This is Balaban's block-spin renormalization at one pair —
 the honest fiber integral, not the symbolic lift. -/
-noncomputable def blockSpinPairEffectiveAction {G : Type*} [CommGroup G] [MeasurableSpace G]
+noncomputable def blockSpinPairEffectiveAction {G : Type*} [Group G] [MeasurableSpace G]
     (S : G → G → ℝ) (μ : MeasureTheory.Measure G) (β : ℝ) : G → ℝ :=
   fun V => -Real.log (∫ w, Real.exp (-β * S (V * w⁻¹) w) ∂μ)
 
 /-- **The fiber integral is non-negative** — the integrand `e^(−β·S(V·w⁻¹, w))` is strictly positive, so its
 integral against the Haar measure is non-negative. The effective action's `−log` is therefore well-defined
 (its argument is a non-negative density mass). -/
-theorem blockSpinPairEffectiveAction_integral_nonneg {G : Type*} [CommGroup G] [MeasurableSpace G]
+theorem blockSpinPairEffectiveAction_integral_nonneg {G : Type*} [Group G] [MeasurableSpace G]
     (S : G → G → ℝ) (μ : MeasureTheory.Measure G) (β : ℝ) (V : G) :
     0 ≤ ∫ w, Real.exp (-β * S (V * w⁻¹) w) ∂μ := by
   apply MeasureTheory.integral_nonneg
@@ -587,7 +587,7 @@ theorem blockSpinPairEffectiveAction_integral_nonneg {G : Type*} [CommGroup G] [
 /-- **The Gibbs weight is bounded by 1** — for a non-negative coupling `β` and a non-negative action `S`,
 `e^(−β·S(V·w⁻¹, w)) ≤ 1`. The block-spin fiber integral is therefore a bounded mass, and the effective
 action is well-defined at every scale. -/
-theorem blockSpinPairEffectiveAction_integrand_le_one {G : Type*} [CommGroup G] [MeasurableSpace G]
+theorem blockSpinPairEffectiveAction_integrand_le_one {G : Type*} [Group G] [MeasurableSpace G]
     (S : G → G → ℝ) (μ : MeasureTheory.Measure G) (β : ℝ) (hβ : 0 ≤ β)
     (hS : ∀ a b, 0 ≤ S a b) (V w : G) :
     Real.exp (-β * S (V * w⁻¹) w) ≤ 1 := by
@@ -609,7 +609,7 @@ theorem blockSpinEffectiveAction_nonneg_pow {G : Type*} [One G]
 sum of the single-pair effective actions: `S'(V) = ∑ j, blockSpinPairEffectiveAction s μ β (V j)`. This is
 the full-lattice RG step for the simplest (uncoupled) action; the coupled Wilson action (plaquettes linking
 pairs) is the deep extension. -/
-noncomputable def blockSpinFullEffectiveAction_factorizing {G : Type*} [CommGroup G] [MeasurableSpace G]
+noncomputable def blockSpinFullEffectiveAction_factorizing {G : Type*} [Group G] [MeasurableSpace G]
     (s : G → G → ℝ) (μ : MeasureTheory.Measure G) (β : ℝ) (n : ℕ) : (Fin n → G) → ℝ :=
   fun V => ∑ j : Fin n, blockSpinPairEffectiveAction s μ β (V j)
 
@@ -885,7 +885,7 @@ theorem gibbs_moment_lift {G : Type*} [MeasurableSpace G]
 μ β f g`, composing `effective_action_tendsto` (the effective action converges) with `gibbs_moment_lift`
 (the correlation converges). This is the final glue of stage 4: the full n-point functions' unique a→0 limit.
 No sorry. -/
-theorem npoint_unique_a0_limit {G : Type*} [CommGroup G] [MeasurableSpace (ℕ → G)]
+theorem npoint_unique_a0_limit {G : Type*} [Group G] [MeasurableSpace (ℕ → G)]
     (S₀ : (ℕ → G) → ℝ) (μ : MeasureTheory.Measure (ℕ → G)) (β : ℝ) (f g : (ℕ → G) → ℝ)
     (N : ℕ) (hS₀finite : FiniteSupport S₀ N)
     (hSmeas : ∀ n, Measurable (blockSpinEffectiveAction^[n] S₀))
