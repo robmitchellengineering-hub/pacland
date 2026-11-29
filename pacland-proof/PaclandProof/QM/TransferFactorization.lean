@@ -157,3 +157,60 @@ theorem multi_plaquette_wightman_limit {m : ℕ} (T : Matrix (Fin m) (Fin m) ℝ
       · constructor
         · exact QM.wilson_kernel_local θ β
         · intro i j; exact QM.wilson_kernel_vacuum θ β i j
+
+/-- **The equispaced lattice angles** — `θᵢ = 2πi/m`, at which the Wilson-kernel row sums are constant. -/
+noncomputable def equispacedAngles {m : ℕ} : Fin m → ℝ := fun i => 2 * Real.pi * (i : ℝ) / m
+
+/-- **The cyclic-shift identity** — at the equispaced angles, `cos(θᵢ − θₖ) = cos(θᵢ₋ₖ)`, i.e. the kernel
+depends only on the modular difference `i − k`, by the `2π`-periodicity of cosine. -/
+lemma cos_equispaced_shift {m : ℕ} (i k : Fin m) :
+    Real.cos (equispacedAngles i - equispacedAngles k) = Real.cos (equispacedAngles (i - k)) := by
+  dsimp [equispacedAngles]
+  -- 2π((i:ℝ)-(k:ℝ))/m = 2π((i-k):ℝ)/m + 2π·q for some integer q
+  have hq : ∃ q : ℤ, ((i : ℝ) - (k : ℝ)) / m = ((i - k : Fin m) : ℝ) / m + q := by
+    -- (i.val - k.val) - (i-k).val is an integer multiple of m
+    refine ⟨((i : ℤ) - (k : ℤ) - ((i - k : Fin m) : ℤ)) / m, ?_⟩
+    have hdiff : ((i : ℤ) - (k : ℤ) - ((i - k : Fin m) : ℤ)) % m = 0 := by
+      -- Fin.coe_sub: ↑(i-k) = (m - ↑k + ↑i) % m, so the difference is divisible by m
+      rw [Fin.coe_sub]
+      -- (i - k - (m - k + i) % m) % m = 0
+      omega
+    have hmul : ((i : ℤ) - (k : ℤ) - ((i - k : Fin m) : ℤ)) = (((i : ℤ) - (k : ℤ) - ((i - k : Fin m) : ℤ)) / m) * m := by
+      omega
+    rw [← hmul]
+    field_simp
+    ring
+  rcases hq with ⟨q, hq⟩
+  rw [hq]
+  rw [show (equispacedAngles (i - k)) = 2 * Real.pi * ((i - k : Fin m) : ℝ) / m by rfl]
+  -- cos(2π((i-k)/m) + 2π·q) = cos(2π((i-k)/m))
+  rw [Real.cos_add_int_mul_two_pi]
+
+/-- **The Wilson-kernel row sums are constant at the equispaced angles** — the cyclic reindexing
+`k ↦ i − k` is a bijection, so `Σₖ e^{2β·cos(θᵢ−θₖ)}` is independent of `i`. This is the doubly-stochastic
+(symmetric unit-row-sum) condition. -/
+lemma wilsonKernel_rowSum_const_equispaced {m : ℕ} (β : ℝ) (i j : Fin m) :
+    ∑ k : Fin m, FSSGaussianDomination.wilsonKernel equispacedAngles β i k
+      = ∑ k : Fin m, FSSGaussianDomination.wilsonKernel equispacedAngles β j k := by
+  -- both sides equal Σᵣ e^{2β·cos(θᵣ)} by the bijection r = i − k (resp. j − k)
+  have hI : ∑ k : Fin m, FSSGaussianDomination.wilsonKernel equispacedAngles β i k
+      = ∑ r : Fin m, FSSGaussianDomination.wilsonKernel equispacedAngles β r 0 := by
+    refine Finset.sum_bij (fun k _ => i - k) ?_ ?_ ?_ ?_
+    · intro k hk; simp
+    · intro a ha b hb h; exact Fin.sub_right_injective h
+    · intro b hb; refine ⟨i - b, by simp, ?_⟩; simp [sub_sub_cancel]
+    · intro k hk
+      rw [FSSGaussianDomination.wilsonKernel]
+      rw [cos_equispaced_shift i k]
+      rfl
+  have hJ : ∑ k : Fin m, FSSGaussianDomination.wilsonKernel equispacedAngles β j k
+      = ∑ r : Fin m, FSSGaussianDomination.wilsonKernel equispacedAngles β r 0 := by
+    refine Finset.sum_bij (fun k _ => j - k) ?_ ?_ ?_ ?_
+    · intro k hk; simp
+    · intro a ha b hb h; exact Fin.sub_right_injective h
+    · intro b hb; refine ⟨j - b, by simp, ?_⟩; simp [sub_sub_cancel]
+    · intro k hk
+      rw [FSSGaussianDomination.wilsonKernel]
+      rw [cos_equispaced_shift j k]
+      rfl
+  rw [hI, hJ]
