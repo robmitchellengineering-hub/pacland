@@ -447,7 +447,7 @@ def seed_mass_gap() -> DiscoveryGraph:
                "4 DCT inputs: (1) measurability of f·g·e^(−β·S(k)), (2) an integrable bound, (3) the pointwise bound by the dominator, (4) pointwise convergence of e^(−β·S(k)) from the effective-action convergence")
     g.add_node("gibbs_dct_inputs", "reusable-mechanism",
                "the 4 dominated-convergence inputs for the Gibbs-moment lift",
-               "(1) AEStronglyMeasurable of f·g·e^(−β·S(k)); (2) Integrable bound; (3) pointwise ≤ bound; (4) pointwise convergence of the integrand")
+               "(1) AEStronglyMeasurable of f·g·e^(−β·S(k)); (2) Integrable bound; (3) pointwise ≤ bound; (4) pointwise convergence — input (4) TRIPS a parser/NormedSpace.exp tangle, reverted (build green, 28 rungs intact); needs a NormedSpace instance for exp on the effective-action space")
     g.add_edge("gibbs_dct_inputs", "gibbs_moment_lift", "directly-applies-to",
                {"mechanism": "the four DCT hypotheses discharge tendsto_integral_of_dominated_convergence"})
 
