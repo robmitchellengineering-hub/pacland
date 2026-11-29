@@ -239,3 +239,33 @@ lemma sum_sq_sub_traceless (N : ℕ) (θ : Fin N → ℝ) (h : ∑ j : Fin N, θ
     (∑ i : Fin N, ∑ j : Fin N, (θ i - θ j) ^ 2) = 2 * (N : ℝ) * (∑ j : Fin N, θ j ^ 2) := by
   rw [sum_sq_sub N θ, h]
   simp
+
+/-- **The pair count** — `2·#{i<j} = N(N−1)` (the number of ordered pairs `i<j` in `Fin N` is
+`N(N−1)/2`). This is the degree of the squared Vandermonde `∏_{i<j}(θᵢ−θⱼ)²`, the input for the
+homogeneity argument of the Selberg second moment. -/
+lemma card_pairs (N : ℕ) : 2 * (∑ i : Fin N, ∑ j : Fin N, (if i < j then (1 : ℕ) else 0)) = N * (N - 1) := by
+  have hper : ∀ i : Fin N, ∑ j : Fin N, (if i < j then (1 : ℕ) else 0) = N - 1 - (i : ℕ) := by
+    intro i
+    rw [← Finset.card_filter]
+    have hcard : (Finset.filter (fun j : Fin N => i < j) Finset.univ).card = N - 1 - (i : ℕ) := by
+      rw [show Finset.filter (fun j : Fin N => i < j) Finset.univ = Finset.Ioi i by
+        ext j; simp [Finset.mem_Ioi]]
+      simp [Finset.card_Ioi]
+    exact hcard
+  have hsum : ∑ i : Fin N, ∑ j : Fin N, (if i < j then (1 : ℕ) else 0) = ∑ i : Fin N, (N - 1 - (i : ℕ)) := by
+    exact Finset.sum_congr rfl (fun i _ => hper i)
+  rw [hsum]
+  -- ∑_{i : Fin N} (N-1-i) = ∑_{k ∈ range N} k = N(N-1)/2
+  have hreindex : ∑ i : Fin N, (N - 1 - (i : ℕ)) = ∑ k ∈ Finset.range N, (N - 1 - k) := by
+    rw [Finset.sum_fin_eq_sum_range]
+  rw [hreindex]
+  have hid : ∑ k ∈ Finset.range N, (N - 1 - k) = ∑ k ∈ Finset.range N, k := by
+    -- the map k ↦ N-1-k is a bijection of range N
+    rw [← Finset.sum_nbij (fun k => N - 1 - k) (fun k hk => by
+      simp at hk ⊢
+      omega) (fun k hk => by simp) (fun a b ha hb h => by
+      exact Nat.sub_right_injective h) (fun k hk => ⟨N - 1 - k, by simp at hk ⊢; omega, by
+      simp; omega⟩)]
+    simp
+  rw [hid, Finset.sum_range_id]
+  omega
