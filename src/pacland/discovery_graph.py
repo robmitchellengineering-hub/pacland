@@ -396,8 +396,8 @@ def seed_mass_gap() -> DiscoveryGraph:
                "the zero-momentum collective mode carries the volume-m action",
                "the soft mode the drift vanishes on: uniform winding θ_p=θ, action β·m·(1−cos θ)")
     g.add_node("general_N_mass_constant", "open-obligation",
-               "the exact N-dependence of m(N) is NOT settled",
-               "RESOLVED physics (2026-11-30): the Weyl-weighted second moment is ⟨Σθ_j²⟩ = (N²−1)/β = C₂(fund) (the fundamental Casimir = the ACTUAL mass), while the SU(2) '1/4' is the UNWEIGHTED Bessel I₁/I₀ expectation gap (⟨Σθ_j²/2⟩/N = 1/(4β), constant). Two normalizations (with vs without |Δ|²). Settling step = formalize the N-dim Selberg second moment under ∏_{i<j}(θ_i−θ_j)² on the traceless torus -> m(N) = (N²−1)/(2N) = casimirFund N if the Weyl weight is the correct measure; the definitional 1/(2N) matches the base case only because N=2 conflates the unweighted convention.")
+               "the Selberg second moment decides m(N): ⟨Σθⱼ²⟩ = (N²−1)/β",
+               "algebraic core landed: Σ_{i<j}(θᵢ−θⱼ)² = N·Σθⱼ² on the traceless torus; remaining = the measure-theoretic Selberg second moment ⟨Σθⱼ²⟩ = (N²−1)/β under the Weyl weight ∏(θᵢ−θⱼ)²·e^(−βΣθⱼ²/2) (a multi-dimensional Lebesgue integral + homogeneity); it decides casimirFund N=(N²−1)/(2N) (Weyl-weighted) vs 1/(2N) (unweighted) — neither over-claimed")
     g.add_node("exceptional_groups", "open-obligation",
                "the exceptional compact simple Lie groups G₂, F₄, E₆, E₇, E₈",
                "the remaining compact simple algebras beyond the SU(N) classical series — their spectral identification + mass constant")
