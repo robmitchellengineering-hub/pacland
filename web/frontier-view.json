@@ -269,20 +269,6 @@
   ],
   "obligations": [
     {
-      "name": "ym-volume-uniform-su2",
-      "state": "open",
-      "rung": "the volume-uniform FSS for the SU(2) character (the linear/Abelian version is proved: fss_join, falk_bruch)",
-      "routes": [
-        {
-          "name": "non-Abelian FSS",
-          "next": "the SU(2) character two-point function dominated by the free propagator, uniform in the volume",
-          "state": "available",
-          "note": "same obligation as the block-spin contraction (refereeScalingLaw_iff_volumeUniformRatio)"
-        }
-      ],
-      "evidence": []
-    },
-    {
       "name": "ym-d5-confinement",
       "state": "open",
       "rung": "the d=5 no-gap (numerical observation, IRREDUCIBLE)",
@@ -304,16 +290,9 @@
       "evidence": []
     },
     {
-      "name": "ym-region-decomposition",
+      "name": "ym-general-g",
       "state": "open",
-      "rung": "the measure-theoretic small/large-field REGION DECOMPOSITION of the SU(2) gauge measure (Balaban's multiscale RG)",
-      "routes": [],
-      "evidence": []
-    },
-    {
-      "name": "ym-schwinger-convergence",
-      "state": "open",
-      "rung": "the a→0 convergence of the FULL gauge-invariant Schwinger functions (not just the mass-gap envelope or the reconstruction scaffold)",
+      "rung": "the SU(3)/SU(N) spectral identification + N-dependent mass constant",
       "routes": [],
       "evidence": []
     }

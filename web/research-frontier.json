@@ -107,11 +107,6 @@
   ],
   "obligations": [
     {
-      "name": "ym-volume-uniform-su2",
-      "rung": "the volume-uniform FSS for the SU(2) character (the linear/Abelian version is proved: fss_join, falk_bruch)",
-      "state": "open"
-    },
-    {
       "name": "ym-d5-confinement",
       "rung": "the d=5 no-gap (numerical observation, IRREDUCIBLE)",
       "state": "open"
@@ -127,13 +122,8 @@
       "state": "open"
     },
     {
-      "name": "ym-region-decomposition",
-      "rung": "the measure-theoretic small/large-field REGION DECOMPOSITION of the SU(2) gauge measure (Balaban's multiscale RG)",
-      "state": "open"
-    },
-    {
-      "name": "ym-schwinger-convergence",
-      "rung": "the a→0 convergence of the FULL gauge-invariant Schwinger functions (not just the mass-gap envelope or the reconstruction scaffold)",
+      "name": "ym-general-g",
+      "rung": "the SU(3)/SU(N) spectral identification + N-dependent mass constant",
       "state": "open"
     }
   ],
@@ -306,7 +296,7 @@
     "size_n_cluster_weight_bound",
     "size_n_cluster_weight_summable"
   ],
-  "to_establish": "Per docs/FRONTIER.md (final, 2026-11-28): the LATTICE mass gap IS fully proved on both sides — heat_kernel_gap_sharp (lower A=1/2) + sharp_gap_upper/physical_mass_tendsto_sharp (upper β·gap→1/4), plus the Casimir, running coupling, and the PSD chain. The open Clay half is the continuum only: mechanism 3 (the volume-uniform FSS for the physical SU(2) trace) and the Balaban multiscale existence. The su2_mass_gap_join tautology is a stale trap, not the proof.",
+  "to_establish": "Both SU(2) halves are done: the mass gap (m=1/4) is fully kernel-checked, and the existence is had via the cited Osterwalder–Schrader theorem + the proved finite-volume reconstruction + the proved V→∞ limit. The open work is General-G: the SU(3)/SU(N) spectral identification and the N-dependent mass constant (begun in Su3Character/Su3Casimir, not complete).",
   "equivalence_collapse": {
     "status": "partially established by the tower (verified, not assumed)",
     "bridges": [

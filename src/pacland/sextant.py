@@ -534,6 +534,15 @@ CATALOG: dict[str, dict] = {    "chsh": {
          "verdict": "FORCED",
          "tier": "result",
          "why": "the 't Hooft renormalizability chain (uv_stability → renormalizability → mass gap) and the general size-n cluster-weight bound are proved kernel-checked.",
+    },    "ym-general-g": {
+         "claim": "the General-G (SU(3)/SU(N)) mass gap — the SU(N) spectral identification (transfer eigenvalue = the SU(N) heat-kernel ratio) and the N-dependent mass constant (the analog of SU(2)'s 1/4)",
+         "simulate": None,
+         "theorem": None,
+         "falsifier": "an SU(N) spectral identification whose mass constant does not reduce to 1/4 at N=2",
+         "oracle": ["open"],
+         "verdict": "FREE",
+         "tier": "conditional",
+         "why": "the SU(2) mass gap (both halves) is done; the SU(3)/SU(N) generalization is begun (Su3Character + Su3Casimir) but the spectral identification + N-dependent mass constant are open.",
     },    "ym-region-decomposition": {
          "claim": "the measure-theoretic small/large-field region decomposition of the SU(2) gauge measure (Balaban's multiscale RG)",
          "simulate": None,
