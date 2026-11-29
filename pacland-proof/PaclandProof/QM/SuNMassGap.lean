@@ -16,6 +16,7 @@ The SU(2)/SU(3) ladders are DONE (Su3Casimir.lean); this file lifts them, it doe
 noncomputable section
 
 open scoped BigOperators
+open QM
 
 /-- **The SU(N) Wilson action** — the real part of the fundamental character on the maximal torus:
 `Re χ_fund(θ) = Σ_j cos θ_j`. For N=2 this is `cos θ` (the SU(2) case) and for N=3 it is
@@ -39,7 +40,9 @@ def suNCharFund (N : ℕ) (θ : Fin N → ℝ) : ℂ :=
 
 /-- **The SU(N) Wilson action is the real part of the fundamental character** — `Re χ_fund = Σ_j cos θ_j`. -/
 lemma suNCharFund_re (N : ℕ) (θ : Fin N → ℝ) : (suNCharFund N θ).re = suNWilsonAction N θ := by
-  simp [suNCharFund, suNWilsonAction, Complex.exp_ofReal_mul_I_re]
+  simp [suNCharFund, suNWilsonAction]
+  simp_rw [mul_comm Complex.I]
+  simp [Complex.exp_ofReal_mul_I_re]
 
 /-- **The SU(N) Weyl denominator** on the maximal torus: `Δ(θ) = ∏_{i<j} (e^{iθ_i} − e^{iθ_j})`. Its
 absolute square is the SU(N) measure factor `∏_{i<j} |e^{iθ_i} − e^{iθ_j}|²` that weights the spectral
@@ -53,6 +56,9 @@ lemma su2_suNWilsonAction (θ₀ θ₁ : ℝ) : suNWilsonAction 2 (fun i => if i
   simp [suNWilsonAction]
 
 end
+
+open scoped BigOperators
+open QM
 
 /-- **The SU(N) Wilson-action lower bound** — `−N ≤ Re χ_fund` (each `cos θ_j ≥ −1`, N terms). -/
 lemma suN_wilson_action_ge_neg_N (N : ℕ) (θ : Fin N → ℝ) : -(N : ℝ) ≤ suNWilsonAction N θ := by
@@ -80,7 +86,7 @@ theorem suN_heat_kernel_lower_bound (N : ℕ) (β : ℝ) (θ : Fin N → ℝ) (h
       _ ≤ β * suNWilsonAction N θ := by
         have hm : (-N : ℝ) * β ≤ β * suNWilsonAction N θ := by
           have hle : (-N : ℝ) ≤ suNWilsonAction N θ := suN_wilson_action_ge_neg_N N θ
-          exact mul_le_mul_of_nonneg_left hle hβ
+          simpa [mul_comm] using (mul_le_mul_of_nonneg_left hle hβ)
         exact hm
   simpa [mul_comm] using Real.exp_le_exp.mpr h1
 
@@ -116,7 +122,7 @@ lemma suN_gap_pointwise_lower (N : ℕ) (β : ℝ) (θ : Fin N → ℝ) (hβ : 0
   have hmain : Real.exp (-N * β) * (((N : ℝ) - suNWilsonAction N θ) * ‖suNWeylDenominator N θ‖ ^ 2) ≤
       Real.exp (β * suNWilsonAction N θ) * (((N : ℝ) - suNWilsonAction N θ) * ‖suNWeylDenominator N θ‖ ^ 2) :=
     mul_le_mul_of_nonneg_right hle (mul_nonneg hnonneg hsq)
-  rwa [mul_assoc, mul_comm (Real.exp (β * suNWilsonAction N θ)) ((N : ℝ) - suNWilsonAction N θ), ← mul_assoc] at hmain
+  simpa [mul_assoc, mul_comm, mul_left_comm] using hmain
 
 /-- **The SU(N) 4D mass constant** — the N-dependent analog of SU(2)'s `1/4`: `m(N) = 1/(2·C₂(adj)) =
 1/(2N)` (the adjoint Casimir is the lowest non-trivial mode of the heat kernel, so the sharp mass is the
@@ -128,15 +134,15 @@ def massConstant (N : ℕ) : ℝ := 1 / (2 * casimirAdjoint N)
 /-- **The SU(2) mass constant is `1/4`** — `m(2) = 1/(2·2) = 1/4`, matching the sharp cutoff-independence
 `β·(1 − I₁/I₀) → 1/4` proved in the SU(2) ladder. -/
 theorem massConstant_su2 : massConstant 2 = (1 : ℝ) / 4 := by
-  simp [massConstant, casimirAdjoint]
+  norm_num [massConstant, casimirAdjoint]
 
 /-- **The SU(3) mass constant is `1/6`** — `m(3) = 1/(2·3) = 1/6` (the adjoint Casimir `C₂(adj) = 3`). -/
 theorem massConstant_su3 : massConstant 3 = (1 : ℝ) / 6 := by
-  simp [massConstant, casimirAdjoint]
+  norm_num [massConstant, casimirAdjoint]
 
 /-- **The SU(N) mass constant is positive for N ≥ 1** — `0 < m(N)` (the adjoint Casimir is positive). -/
 theorem massConstant_pos (N : ℕ) (hN : 1 ≤ N) : 0 < massConstant N := by
-  dsimp [massConstant]
+  dsimp [massConstant, casimirAdjoint]
   positivity
 
 /-- **The SU(N) fundamental-representation dimension** — `d_fund = N` (the Weyl dimension formula
@@ -178,13 +184,11 @@ theorem suNCharAdjoint_at_identity (N : ℕ) : suNCharAdjoint N (fun _ => 0) = (
 
 /-- **The SU(N) adjoint character is real and non-negative at the identity** — `χ_adj(0) = N²−1 ≥ 0` for
 N ≥ 1 (the adjoint dimension). -/
-theorem suNCharAdjoint_at_identity_nonneg (N : ℕ) (hN : 1 ≤ N) : 0 ≤ (N : ℂ) ^ 2 - 1 := by
-  have h : (0 : ℂ) ≤ (N : ℂ) ^ 2 - 1 := by
-    have hsq : 1 ≤ (N : ℂ) ^ 2 := by
-      have hn : (1 : ℂ) ≤ (N : ℂ) := by exact_mod_cast hN
-      exact sq_le_sq.mpr hn
-    linarith
-  exact h
+theorem suNCharAdjoint_at_identity_nonneg (N : ℕ) (hN : 1 ≤ N) : 0 ≤ (N : ℝ) ^ 2 - 1 := by
+  have hN' : 1 ≤ (N : ℝ) := by exact_mod_cast hN
+  have hN2 : 1 ≤ (N : ℝ) ^ 2 := by
+    nlinarith [mul_self_le_mul_self (by norm_num : (0:ℝ) ≤ 1) hN']
+  nlinarith
 
 /-- **The cosine quadratic upper bound** — `1 − cos θ ≤ θ²/2` (the local curvature input for the
 stationary-phase asymptotics of the heat kernel). Proof: `1 − cos θ = 2·sin²(θ/2) ≤ 2·(θ/2)² = θ²/2`. -/
@@ -197,9 +201,7 @@ lemma one_sub_cos_le_sq (θ : ℝ) : 1 - Real.cos θ ≤ θ ^ 2 / 2 := by
   rw [hhalf]
   have hsq : Real.sin (θ / 2) ^ 2 ≤ (θ / 2) ^ 2 := by
     have h1 : |Real.sin (θ / 2)| ≤ |θ / 2| := Real.abs_sin_le_abs
-    have h2 : |Real.sin (θ / 2)| ^ 2 ≤ |θ / 2| ^ 2 := by
-      exact sq_le_sq.mpr h1
-    simpa [sq_abs] using h2
+    exact sq_le_sq.mpr h1
   have h2 : 2 * Real.sin (θ / 2) ^ 2 ≤ 2 * (θ / 2) ^ 2 := by
     nlinarith [hsq]
   have h3 : 2 * (θ / 2) ^ 2 = θ ^ 2 / 2 := by ring
@@ -229,8 +231,8 @@ lemma sum_sq_sub (N : ℕ) (θ : Fin N → ℝ) :
           simp [sub_sq]
     _ = ∑ i : Fin N, ((Fintype.card (Fin N) : ℝ) * θ i ^ 2 - 2 * θ i * (∑ j : Fin N, θ j) + ∑ j : Fin N, θ j ^ 2) := by
           simp [Finset.mul_sum, Finset.sum_mul, Finset.sum_sub_distrib, Finset.sum_add_distrib]
-    _ = (N : ℝ) * (∑ i : Fin N, θ i ^ 2) - 2 * (∑ i : Fin N, θ i) * (∑ j : Fin N, θ j) + (N : ℝ) * (∑ j : Fin N, θ j ^ 2) := by
-          simp [Finset.sum_sub_distrib, Finset.sum_add_distrib, Finset.mul_sum, Finset.sum_mul]
+    _ = (N : ℝ) * (∑ j : Fin N, θ j ^ 2) - 2 * (∑ j : Fin N, θ j) * (∑ j : Fin N, θ j) + (N : ℝ) * (∑ j : Fin N, θ j ^ 2) := by
+          simp [Finset.sum_sub_distrib, Finset.sum_add_distrib, Finset.mul_sum, Finset.sum_mul, mul_comm]
     _ = 2 * (N : ℝ) * (∑ j : Fin N, θ j ^ 2) - 2 * (∑ j : Fin N, θ j) ^ 2 := by
           ring
 
@@ -338,36 +340,52 @@ def massConstantWeyl (N : ℕ) : ℝ := (adjointDim N : ℝ) / (2 * (N : ℝ))
 
 /-- **The Weyl-weighted mass constant equals the fundamental Casimir** — `m_Weyl(N) = (N²−1)/(2N) =
 casimirFund N` (the SU(N) fundamental Casimir's standard value). -/
-lemma massConstantWeyl_eq (N : ℕ) : massConstantWeyl N = ((N : ℝ) ^ 2 - 1) / (2 * (N : ℝ)) := by
+lemma massConstantWeyl_eq (N : ℕ) (hN : 1 ≤ N) : massConstantWeyl N = ((N : ℝ) ^ 2 - 1) / (2 * (N : ℝ)) := by
   simp [massConstantWeyl, adjointDim]
+  have hN2 : 1 ≤ N * N := by nlinarith [hN]
+  rw [Nat.cast_sub hN2]
+  push_cast
+  ring
 
 /-- **The two mass-constant conventions differ by the adjoint dimension** — `m_Weyl(N) = m(N)·(N²−1)`
 (the Weyl-weighted mass is the unweighted `1/(2N)` scaled by `d_adj = N²−1`). This records the
 normalization tension: at N=2, `m_Weyl = 1/4·3 = 3/4` while the goal's unweighted `m(2) = 1/4`. -/
-lemma massConstantWeyl_vs_massConstant (N : ℕ) :
+lemma massConstantWeyl_vs_massConstant (N : ℕ) (hN : 1 ≤ N) :
     massConstantWeyl N = massConstant N * ((N : ℝ) ^ 2 - 1) := by
-  rw [massConstantWeyl_eq, massConstant]
-  simp [casimirAdjoint, div_eq_mul_inv, mul_assoc, mul_comm, mul_left_comm]
+  rw [massConstantWeyl_eq N hN, massConstant]
+  simp [casimirAdjoint]
+  ring_nf
 
 /-- **The Weyl-weighted mass constant equals the fundamental Casimir** — `m_Weyl(N) = casimirFund N`
 (the SU(N) fundamental Casimir, `(N²−1)/(2N)`). This ties the general-N mass constant's Weyl-weighted form
 to the already-kernel-checked `casimirFund` (YMMassGap2D). The spectral identification (the Selberg/GUE
 traceless second moment) is what derives `m(N) = casimirFund N` from the heat kernel; this lemma records the
 equality of the two *definitional* forms, not the derivation. -/
-lemma massConstantWeyl_eq_casimirFund (N : ℕ) : massConstantWeyl N = YMMassGap2D.casimirFund N := by
-  rw [massConstantWeyl_eq, YMMassGap2D.casimirFund]
+lemma massConstantWeyl_eq_casimirFund (N : ℕ) (hN : 1 ≤ N) : massConstantWeyl N = casimirFund N := by
+  rw [massConstantWeyl_eq N hN, casimirFund]
 
 /-- **The scaling exponent of the Weyl partition is the adjoint dimension** — `N(N−1) + (N−1) = N²−1`
 (the squared-Vandermonde degree `N(N−1)` plus the `N−1` traceless Gaussian degrees = the adjoint
 dimension). This is the algebraic core of the scaling homogeneity `Z_N(β) = β^(−(N²−1)/2)·Z_N(1)` that
 yields `⟨Σθⱼ²⟩ = (N²−1)/β` by differentiating the log (no Selberg-table lookup). -/
 lemma vandermonde_degree_add_dim (N : ℕ) : N * (N - 1) + (N - 1) = adjointDim N := by
-  simp [adjointDim]
-  omega
+  cases N with
+  | zero => norm_num [adjointDim]
+  | succ n =>
+      simp [adjointDim]
+      have h : (n + 1) * (n + 1) = (n + 1) * n + (n + 1) := by ring
+      rw [h]
+      omega
 
 /-- **The scaling exponent equals the fundamental Casimir times 2N** — `N²−1 = 2N·casimirFund N` (the
 adjoint dimension is `2N` times the fundamental Casimir `(N²−1)/(2N)`). -/
-lemma adjointDim_eq_twoN_casimirFund (N : ℕ) : (adjointDim N : ℝ) = 2 * (N : ℝ) * YMMassGap2D.casimirFund N := by
-  rw [YMMassGap2D.casimirFund]
+lemma adjointDim_eq_twoN_casimirFund (N : ℕ) (hN : 1 ≤ N) : (adjointDim N : ℝ) = 2 * (N : ℝ) * casimirFund N := by
+  rw [casimirFund]
   simp [adjointDim]
-  ring
+  have hN2 : 1 ≤ N * N := by nlinarith [hN]
+  rw [Nat.cast_sub hN2]
+  push_cast
+  have hN0 : (N : ℝ) ≠ 0 := by
+    have hN' : 1 ≤ (N : ℝ) := by exact_mod_cast hN
+    nlinarith
+  field_simp [hN0]
