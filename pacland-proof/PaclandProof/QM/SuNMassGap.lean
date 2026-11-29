@@ -269,3 +269,31 @@ lemma card_pairs (N : ℕ) : 2 * (∑ i : Fin N, ∑ j : Fin N, (if i < j then (
     simp
   rw [hid, Finset.sum_range_id]
   omega
+
+/-- **The real squared Vandermonde** — `∏_{i<j} (θ_i − θ_j)²` (the near-identity form of the Weyl
+denominator's absolute square, the measure weight in the Selberg integral). -/
+def suNVandermondeSq (N : ℕ) (θ : Fin N → ℝ) : ℝ :=
+  ∏ i : Fin N, ∏ j : Fin N, if i < j then (θ i - θ j) ^ 2 else 1
+
+/-- **The squared Vandermonde is homogeneous of degree `N(N−1)`** — scaling the angles by `t` scales
+`∏_{i<j}(θᵢ−θⱼ)²` by `t^(N(N−1))` (each of the `N(N−1)/2` factors contributes `t²`). This is the degree
+input for the homogeneity argument of the Selberg second moment. -/
+lemma suNVandermondeSq_homogeneous (N : ℕ) (θ : Fin N → ℝ) (t : ℝ) :
+    suNVandermondeSq N (fun i => t * θ i) = t ^ (N * (N - 1)) * suNVandermondeSq N θ := by
+  dsimp [suNVandermondeSq]
+  calc
+    (∏ i : Fin N, ∏ j : Fin N, if i < j then (t * θ i - t * θ j) ^ 2 else 1)
+        = ∏ i : Fin N, ∏ j : Fin N, if i < j then (t ^ 2) * (θ i - θ j) ^ 2 else 1 := by
+          refine Finset.prod_congr rfl (fun i _ => Finset.prod_congr rfl (fun j _ => ?_))
+          by_cases h : i < j
+          · simp [h, mul_sub, sub_mul]
+            ring
+          · simp [h]
+    _ = (t ^ 2) ^ (∑ i : Fin N, ∑ j : Fin N, (if i < j then (1 : ℕ) else 0)) * suNVandermondeSq N θ := by
+          rw [suNVandermondeSq]
+          simp_rw [Finset.prod_mul_distrib]
+          simp_rw [Finset.prod_const]
+          rw [← Finset.prod_mul_distrib]
+          simp [Finset.prod_mul_distrib]
+    _ = t ^ (N * (N - 1)) * suNVandermondeSq N θ := by
+          rw [pow_mul, card_pairs N]
