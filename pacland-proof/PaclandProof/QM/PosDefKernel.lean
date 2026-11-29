@@ -205,3 +205,42 @@ lemma posdef_hadamard {α : Type*} [Fintype α] [DecidableEq α] {K L : α → �
     rw [h1] at h'
     exact h'
   exact hquad
+
+/-- **The coarse-graining (reindexing) preserves PSD** — the pullback of a symmetric PSD kernel under
+any map `f : β → α` is PSD. This is the OS3-under-decimation fact: the coarse kernel `K (f i) (f j)`
+(where `f` collapses blocks of fine links into one coarse link) stays reflection-positive, via Mathlib's
+`Matrix.PosSemidef.submatrix`. -/
+lemma posdef_submatrix {α β : Type*} [Fintype α] [Fintype β] [DecidableEq α] [DecidableEq β]
+    {K : α → α → ℝ} (hK : QM.PosDefKernel K) (hKsym : ∀ i j, K i j = K j i) (f : β → α) :
+    QM.PosDefKernel (fun i j => K (f i) (f j)) := by
+  intro c
+  let A : Matrix α α ℝ := fun i j => K i j
+  have hA : A.PosSemidef := by
+    constructor
+    · rw [Matrix.IsHermitian]
+      ext i j
+      rw [Matrix.conjTranspose_apply A j i]
+      dsimp [A]
+      exact hKsym j i
+    · intro x
+      dsimp [A]
+      change 0 ≤ x.sum (fun i xi => x.sum (fun j xj => xi * K i j * xj))
+      have h1 : x.sum (fun i xi => x.sum (fun j xj => xi * K i j * xj))
+          = ∑ i, ∑ j, (x i) * K i j * (x j) := by
+        rw [Finsupp.sum_fintype x (fun i xi => x.sum (fun j xj => xi * K i j * xj)) (by intro i; simp [Finsupp.sum])]
+        refine Finset.sum_congr rfl (fun i _ => ?_)
+        rw [Finsupp.sum_fintype x (fun j xj => (x i) * K i j * xj) (by intro j; simp [Finsupp.sum])]
+      rw [h1]
+      simpa [mul_comm, mul_left_comm, mul_assoc] using (hK (fun i => x i))
+  have hsub : (A.submatrix f f).PosSemidef := Matrix.PosSemidef.submatrix hA f
+  have h' := hsub.2 (Finsupp.equivFunOnFinite.symm c)
+  dsimp [A] at h'
+  change 0 ≤ (Finsupp.equivFunOnFinite.symm c).sum (fun i xi => (Finsupp.equivFunOnFinite.symm c).sum (fun j xj => xi * K (f i) (f j) * xj)) at h'
+  have h1 : (Finsupp.equivFunOnFinite.symm c).sum (fun i xi => (Finsupp.equivFunOnFinite.symm c).sum (fun j xj => xi * K (f i) (f j) * xj))
+      = ∑ i, ∑ j, c i * c j * K (f i) (f j) := by
+    rw [Finsupp.sum_fintype (Finsupp.equivFunOnFinite.symm c) (fun i xi => (Finsupp.equivFunOnFinite.symm c).sum (fun j xj => xi * K (f i) (f j) * xj)) (by intro i; simp [Finsupp.sum])]
+    refine Finset.sum_congr rfl (fun i _ => ?_)
+    rw [Finsupp.sum_fintype (Finsupp.equivFunOnFinite.symm c) (fun j xj => (Finsupp.equivFunOnFinite.symm c) i * K (f i) (f j) * xj) (by intro j; simp [Finsupp.sum])]
+    simp [mul_comm, mul_left_comm, mul_assoc]
+  rw [h1] at h'
+  exact h'
