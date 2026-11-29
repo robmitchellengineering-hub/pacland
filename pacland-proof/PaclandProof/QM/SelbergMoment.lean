@@ -364,3 +364,22 @@ lemma trace_mul_eq_sum (N : ℕ) (H : Matrix (Fin N) (Fin N) ℂ) :
 
 
 
+
+
+/-- **The real part of the trace of the square of a Hermitian matrix is the sum of the squared moduli** —
+`Re(Tr(H²)) = Σ_{i,j} |H_ij|²`. The Hermitian Frobenius step of the matrix-model derivation. -/
+lemma trace_mul_self_re_eq_sum_normSq (N : ℕ) (H : Matrix (Fin N) (Fin N) ℂ) (hH : H.IsHermitian) :
+    ((H * H).trace).re = ∑ i : Fin N, ∑ j : Fin N, Complex.normSq (H i j) := by
+  rw [trace_mul_eq_sum N H]
+  rw [Complex.re_sum]
+  refine Finset.sum_congr rfl ?_
+  intro i hi
+  rw [Complex.re_sum]
+  refine Finset.sum_congr rfl ?_
+  intro j hj
+  have hHerm : H j i = star (H i j) := by
+    have h := congr_fun (congr_fun hH j) i
+    simpa [Matrix.conjTranspose_apply] using h.symm
+  rw [hHerm]
+  rw [Complex.normSq_apply]
+  simp [Complex.mul_re, Complex.mul_im, sq, mul_comm, mul_left_comm, mul_assoc]
