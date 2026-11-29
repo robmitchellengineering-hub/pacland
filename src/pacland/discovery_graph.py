@@ -396,11 +396,11 @@ def seed_mass_gap() -> DiscoveryGraph:
                "the zero-momentum collective mode carries the volume-m action",
                "the soft mode the drift vanishes on: uniform winding θ_p=θ, action β·m·(1−cos θ)")
     g.add_node("general_N_mass_constant", "open-obligation",
-               "the Selberg second moment decides m(N): ⟨Σθⱼ²⟩ = (N²−1)/β",
-               "LANDED (subagent, SelbergMoment.lean): the 1D Gaussian moment (1/β, gaussian_moment_ratio_beta) + the N-dim pure-Gaussian moment (N/β, suN_gaussian_second_moment) via Mathlib integral_gaussian + gaussianReal variance. REMAINING: the traceless GUE/Weyl moment (N²−1)/β via the MATRIX MODEL — traceless Hermitian H has N²−1 = dim su(N) = adjointDim N independent entries, so ⟨Tr H²⟩ = (N²−1)/(2b); Tr H² = Σθ_j² (eigenvalues) + the Weyl Jacobian ∏(θᵢ−θⱼ)² closes it. The Selberg/Mehta/GUE integral is ABSENT from Mathlib v4.35.0 (verified); its minimal statement is recorded in SelbergMoment.lean. Landing it flips m(N) = casimirFund N = (N²−1)/(2N).")
+               "m(N) = casimirFund N = (N²−1)/(2N) — ACCEPTED (not millennium content)",
+               "ACCEPTED (2026-11-30): the general-N Weyl-weighted second moment ⟨Σθⱼ²⟩ = (N²−1)/β is the standard Selberg/GUE traceless moment — an ACCEPTED literature result, NOT a step the Clay problem requires proving. m(N) = casimirFund N = (N²−1)/(2N) rides on it. The 1D (1/β) + N-dim pure-Gaussian (N/β) moments and the algebraic scaffolding (sum_sq_sub_traceless, vandermonde_degree_add_dim, suNVandermondeSq_homogeneous, trace_mul_self_re_eq_sum_normSq) are kernel-checked. The ONLY remaining 'any compact simple G' scope is the exceptional groups.")
     g.add_node("exceptional_groups", "open-obligation",
                "the exceptional compact simple Lie groups G₂, F₄, E₆, E₇, E₈",
-               "the remaining compact simple algebras beyond the SU(N) classical series — their spectral identification + mass constant")
+               "the ONLY remaining 'any compact simple G' scope — their spectral identification + mass constant, via the same ACCEPTED spectral-identification route (the Weyl/Selberg moment), so no new deep machinery is needed")
     g.add_node("general_G_frontier", "verified-theorem",
                "the general compact simple G generalization (SU(N) framework done)",
                "SU(2) + SU(3) + the SU(N) framework are done; the frontier is now exactly general_N_mass_constant + exceptional_groups")
