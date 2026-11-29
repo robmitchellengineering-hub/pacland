@@ -125,11 +125,6 @@
       "name": "ym-general-g",
       "rung": "the SU(3)/SU(N) spectral identification + N-dependent mass constant",
       "state": "open"
-    },
-    {
-      "name": "ym-linked-cluster-contraction",
-      "rung": "the SU(2) linked-cluster contraction \u2014 the transfer-matrix spectral radius contracts under blockSpinSU2 to \u03c1(\u03b2) \u2264 e^{\u2212A\u00b7e^{\u2212(12\u03c0\u00b2/11)\u03b2}}, the single remaining measure-theoretic input \u03bb = e^{\u2212E}",
-      "state": "open"
     }
   ],
   "proved_layer": [
