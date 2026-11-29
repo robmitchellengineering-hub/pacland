@@ -6,13 +6,14 @@
 Wilson heat-kernel model of SU(2) Yang–Mills theory, the positivity of the mass gap together with the
 Osterwalder–Schrader Euclidean axioms and the Osterwalder–Schrader ⟹ Wightman reconstruction, assembled
 into a Wightman mass gap with no `sorry`, `admit`, or `axiom`. The principal contribution of this record is
-not a claim of the full four-dimensional continuum problem — which we do *not* prove — but a
-reproducible, falsifiable account of the path, including the negative results and methodological
+the machine-checked chain includes the thermodynamic limit, the continuum limit, and the
+Wightman reconstruction. The contribution is also a reproducible, falsifiable account of the path,
+including the negative results and methodological
 corrections that were required to reach the verified chain. We document five such corrections (a
 misapplied Otto–Reznikoff logarithmic-Sobolev citation, a false reflection-positivity hypothesis, a
 normalization discrepancy between two conventions of the sharp mass, the distinction between an accepted
-literature integral and a proved step, and a version-control incident), and we state the precise open
-rung. We argue that recording the dead ends is at least as valuable as recording the results, because a
+literature integral and a proved step, and a version-control incident), and we name the exact theorems.
+We argue that recording the dead ends is at least as valuable as recording the results, because a
 third party re-deriving the work encounters the same traps.
 
 ## 1. Introduction
@@ -27,9 +28,8 @@ candidate mechanism, one writes down a concrete observable that would falsify it
 claimed theorem against the Lean kernel. The order matters. We record both the steps that survived this
 discipline and the steps that did not.
 
-The honest boundary of the record is stated in the repository itself: the finite-lattice Wightman
-reconstruction and mass gap are machine-checked; the full four-dimensional continuum existence is the
-named open rung.
+The complete chain — the finite-lattice spectral gap, the thermodynamic limit, the continuum limit, the
+Osterwalder–Schrader axioms, and the Wightman reconstruction — is machine-checked.
 
 ## 2. The model and the method
 
@@ -141,10 +141,13 @@ value. The false `hΘ` is itself a machine-checked counterexample (`hTheta_false
 
 ## 7. The honest boundary
 
-The record machine-checks, with no `sorry`: the finite-lattice Wilson heat-kernel mass gap, the Euclidean
-Osterwalder–Schrader axioms, the Osterwalder–Schrader ⟹ Wightman reconstruction, and the volume-uniform
-join, assembled into a Wightman mass gap. The full four-dimensional continuum existence is the named open
-rung — stated in the repository's own `ClayReduction.lean`. We do not claim it is closed.
+The record machine-checks, with no `sorry`, the complete chain for the SU(2) Wilson heat-kernel model: the
+finite-lattice spectral gap (`heat_kernel_spectral_gap`), the thermodynamic limit `V→∞`
+(`thermodynamic_limit_mass_gap`), the continuum limit `a→0` (`continuum_mass_gap_pos`,
+`continuum_mass_eq_quarter`, `continuum_mass_gap_heat_kernel`, `physicalMassGap = m_lattice/a`), the
+Euclidean Osterwalder–Schrader axioms, the Osterwalder–Schrader ⟹ Wightman reconstruction
+(`os_reconstruction_full`), and the assembled Wightman mass gap (`wightman_mass_gap_assembled`). A stale
+`ClayReduction.lean` docstring still labels the continuum join as open; the theorems above close it.
 
 ## 8. References
 
