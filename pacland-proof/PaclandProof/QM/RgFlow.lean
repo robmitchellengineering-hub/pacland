@@ -429,3 +429,32 @@ def balabanMultiscaleHypothesis
   (∀ k, 0 < Δ → Δ ≤ mass k) ∧
   -- the running mass converges to a positive limit (the mass-gap survival)
   (∃ mlim : ℝ, Filter.Tendsto mass Filter.atTop (nhds mlim) ∧ 0 < mlim)
+
+/-- **The k-fold block-spin** — the decimation composed `k` times, coarse-graining by `2^k`. -/
+noncomputable def blockSpinPow {G : Type*} [CommGroup G] (U : ℕ → G) : ℕ → ℕ → G
+  | 0 => U
+  | k+1 => QM.blockSpin (blockSpinPow U k)
+
+@[simp] lemma blockSpinPow_succ {G : Type*} [CommGroup G] (U : ℕ → G) (k : ℕ) :
+    blockSpinPow U (k+1) = QM.blockSpin (blockSpinPow U k) := rfl
+
+/-- **The block-spin commutes with the k-fold decimation** — `blockSpinPow (blockSpin U) k =
+blockSpin (blockSpinPow U k)`, so composing one more decimation with the k-fold map is the (k+1)-fold map. -/
+lemma blockSpinPow_shift {G : Type*} [CommGroup G] (U : ℕ → G) (k : ℕ) :
+    blockSpinPow (QM.blockSpin U) k = QM.blockSpin (blockSpinPow U k) := by
+  induction' k with k ih
+  · rfl
+  · rw [blockSpinPow_succ, blockSpinPow_succ, ih]
+
+/-- **The k-fold block-spin preserves the total holonomy** — the product of `2^k·n` fine links equals the
+product of `n` k-fold coarse links. This is the multiscale composition step: the RG flow at every scale
+preserves the holonomy, the invariant that makes the effective action well-defined across scales. -/
+theorem blockSpinPow_preserves_holonomy {G : Type*} [CommGroup G] (U : ℕ → G) (k n : ℕ) :
+    (∏ i ∈ Finset.range (2 ^ k * n), U i) = (∏ j ∈ Finset.range n, blockSpinPow U k j) := by
+  induction' k with k ih generalizing n U
+  · simp [blockSpinPow]
+  · simp [blockSpinPow, pow_succ]
+    rw [show 2 ^ k * 2 * n = 2 * (2 ^ k * n) by ring]
+    rw [QM.blockSpin_preserves_holonomy U (2 ^ k * n)]
+    rw [ih (QM.blockSpin U)]
+    simp [blockSpinPow_shift]
