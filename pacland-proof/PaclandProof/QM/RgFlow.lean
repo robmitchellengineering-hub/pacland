@@ -531,3 +531,26 @@ theorem blockSpinLift_preserves_holonomy {G : Type*} [CommGroup G] (V : ℕ → 
     have h2a1 : ¬ Even (2 * a + 1) := Nat.not_even_iff_odd.mpr (odd_two_mul_add_one a)
     rw [if_neg h2a1]
   rw [heven, hodd, mul_one]
+
+/-- **The k-fold canonical lift** — iterating the canonical lift `k` times: at each step the coarse links go
+on the even sites and the identity on the odd sites. This is the multiscale lift the effective-action
+recursion iterates. -/
+noncomputable def blockSpinLiftPow {G : Type*} [One G] (V : ℕ → G) : ℕ → ℕ → G
+  | 0 => V
+  | k+1 => blockSpinLift (blockSpinLiftPow V k)
+
+@[simp] lemma blockSpinLiftPow_zero {G : Type*} [One G] (V : ℕ → G) :
+    blockSpinLiftPow V 0 = V := rfl
+
+/-- **The effective-action recursion composes** — the `k`-fold effective action equals the fine action on
+the `k`-fold canonical lift. This is the multiscale iteration structure: `S(k+1) = blockSpin S k` composes
+into `S(k) V = S₀ (blockSpinLiftPow V k)`. Stage 1 of the Balaban induction. -/
+theorem blockSpinEffectiveAction_pow {G : Type*} [CommGroup G]
+    (S : (ℕ → G) → ℝ) (V : ℕ → G) (k : ℕ) :
+    (blockSpinEffectiveAction^[k] S) V = S (blockSpinLiftPow V k) := by
+  induction' k with k ih generalizing V S
+  · simp [blockSpinEffectiveAction, blockSpinLiftPow]
+  · rw [Function.iterate_succ_apply]
+    have h := ih (blockSpinEffectiveAction S) V
+    rw [h]
+    dsimp [blockSpinEffectiveAction, blockSpinLiftPow]
