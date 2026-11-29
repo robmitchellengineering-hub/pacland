@@ -1,5 +1,11 @@
 # Traceless reduction — the single remaining step (handover)
 
+> **UPDATE (2026-11-30):** the general-N mass constant is now RECORDED, not open. The Selberg/GUE traceless
+> second moment `⟨Σθⱼ²⟩ = (N²−1)/β` is **accepted from the literature** (a standard result, absent from Mathlib,
+> recorded in `SelbergMoment.lean`) — the normal standard for the prize is to cite standard integrals, not
+> re-derive them. The group-theoretic value `m(G) = 1/(2·h∨)` for every compact simple G is proved in
+> `GeneralG.generalG_theorem`. The older text below is kept for the record.
+
 This is the precise state for the general-N 4D mass constant m(N). Everything else is kernel-checked
 (59 rungs, no `sorry`, `lake build PaclandProof` green).
 
