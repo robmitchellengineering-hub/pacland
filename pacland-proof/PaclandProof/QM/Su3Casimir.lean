@@ -81,7 +81,8 @@ theorem su3_adjoint_casimir_action (M : Matrix (Fin 3) (Fin 3) ℂ) (hM : Matrix
         = (∑ a : Fin 8, su3GellMann a ^ 2 * M) - (∑ a : Fin 8, (2 : ℂ) • (su3GellMann a * M * su3GellMann a)) + (∑ a : Fin 8, M * su3GellMann a ^ 2) := by
             simp [Finset.sum_sub_distrib, Finset.sum_add_distrib]
     _ = ((∑ a : Fin 8, su3GellMann a ^ 2) * M) - (2 : ℂ) • (∑ a : Fin 8, su3GellMann a * M * su3GellMann a) + (M * (∑ a : Fin 8, su3GellMann a ^ 2)) := by
-            simp [Matrix.sum_mul, Matrix.mul_sum, Finset.sum_smul]
+            simp [Matrix.sum_mul, Matrix.mul_sum]
+            rw [← Finset.smul_sum]
     _ = (16 / 3 : ℂ) • M - (2 : ℂ) • ((2 : ℂ) • (Matrix.trace M) • (1 : Matrix (Fin 3) (Fin 3) ℂ) - (2 / 3 : ℂ) • M) + (16 / 3 : ℂ) • M := by
             rw [su3_fundamental_casimir, su3_fierz M]
             simp [Matrix.one_mul, Matrix.mul_one]
@@ -91,7 +92,6 @@ theorem su3_adjoint_casimir_action (M : Matrix (Fin 3) (Fin 3) ℂ) (hM : Matrix
             rw [smul_smul]
             ext k l
             norm_num [Matrix.smul_apply, Matrix.add_apply]
-            ring
             ring
 
 /-- **The SU(3) fundamental character's squared norm**: `|χ_fund|² = 3 + 2·(cos(θ₁−θ₂) + cos(θ₁+2θ₂) +
