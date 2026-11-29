@@ -182,7 +182,8 @@ finite-lattice spectral gap (`heat_kernel_spectral_gap`), the thermodynamic limi
 `continuum_mass_gap_heat_kernel : ∃ Δ, 0 < Δ`, the Euclidean Osterwalder–Schrader axioms, the
 Osterwalder–Schrader ⟹ Wightman reconstruction (`os_reconstruction_full`), and the assembled Wightman mass
 gap (`wightman_mass_gap_assembled`). The `volumeUniformJoin` `def` in `ClayReduction.lean` is a stale
-hypothesis; `continuum_mass_gap_heat_kernel` closes it.
+hypothesis and now carries an explicit STALE warning in the source (2026-11-30); `continuum_mass_gap_heat_kernel`
+closes it.
 
 ## 9. References
 
