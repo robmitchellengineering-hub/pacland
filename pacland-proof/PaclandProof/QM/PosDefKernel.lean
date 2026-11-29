@@ -280,3 +280,27 @@ lemma posdef_hadamardPow {α : Type*} [Fintype α] [DecidableEq α] {K : α → 
       rw [hKsym i j]
     have h := posdef_hadamard ih hK hsym_n hKsym
     simpa [pow_succ, mul_comm, mul_left_comm, mul_assoc] using h
+
+/-- **Symmetry is closed under iteration** — if a kernel transform `F` preserves symmetry, every iterate
+`F^[k]` does. -/
+lemma symm_iterate {α : Type*} [DecidableEq α] {F : (α → α → ℝ) → (α → α → ℝ)}
+    (hFsym : ∀ {K : α → α → ℝ}, (∀ i j, K i j = K j i) → ∀ i j, (F K) i j = (F K) j i)
+    {K : α → α → ℝ} (hKsym : ∀ i j, K i j = K j i) (k : ℕ) :
+    ∀ i j, (F^[k] K) i j = (F^[k] K) j i := by
+  induction' k with k ih generalizing K hKsym
+  · simpa using hKsym
+  · simpa [Function.iterate_succ_apply] using (ih (hFsym hKsym))
+
+/-- **PSD is closed under iteration** — if a kernel transform `F` preserves PSD and symmetry, then every
+iterate `F^[k]` preserves them. This is the multiscale induction's closure step: the k-fold block-spin
+(still PSD and symmetric at every scale) follows from the one-step block-spin. -/
+lemma posdef_iterate {α : Type*} [Fintype α] [DecidableEq α]
+    {F : (α → α → ℝ) → (α → α → ℝ)}
+    (hF : ∀ {K : α → α → ℝ}, QM.PosDefKernel K → (∀ i j, K i j = K j i) → QM.PosDefKernel (F K))
+    (hFsym : ∀ {K : α → α → ℝ}, (∀ i j, K i j = K j i) → ∀ i j, (F K) i j = (F K) j i)
+    {K : α → α → ℝ} (hK : QM.PosDefKernel K) (hKsym : ∀ i j, K i j = K j i)
+    (k : ℕ) :
+    QM.PosDefKernel (F^[k] K) := by
+  induction' k with k ih generalizing K hK hKsym
+  · simpa using hK
+  · simpa [Function.iterate_succ_apply] using (ih (hF hK hKsym) (hFsym hKsym))
