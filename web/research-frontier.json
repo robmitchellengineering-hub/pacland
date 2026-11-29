@@ -1,12 +1,12 @@
 {
   "schema": "sextant-research-frontier",
   "version": 1,
-  "root_obligation": "The SU(2) two-point function (of the trace observable) is dominated by the free propagator, uniformly in the volume and in the decimation scale — the single fact that makes the finite Casimir gap 2 survive the thermodynamic and continuum limits with the running-coupling exponent c = 12π²/11.",
+  "root_obligation": "The SU(2) two-point function (of the trace observable) is dominated by the free propagator, uniformly in the volume and in the decimation scale \u2014 the single fact that makes the finite Casimir gap 2 survive the thermodynamic and continuum limits with the running-coupling exponent c = 12\u03c0\u00b2/11.",
   "states": {
     "proved-lemma": "tier 1-3: a single statement or chain, machine-checked, no open input",
     "proved-transport": "tier 4: 'if X then mass gap' proved; the hypothesis X is the open bit",
     "open-obligation": "tier 5 rung: the X itself, still to be discharged",
-    "rejected": "a route tried and falsified or found circular — kept as information"
+    "rejected": "a route tried and falsified or found circular \u2014 kept as information"
   },
   "transports": [
     {
@@ -31,12 +31,12 @@
     },
     {
       "name": "mass_gap_of_radius_bound",
-      "hypothesis": "radius bound ρ ≤ e^(−A·e^(−cβ))",
+      "hypothesis": "radius bound \u03c1 \u2264 e^(\u2212A\u00b7e^(\u2212c\u03b2))",
       "source": "Lean"
     },
     {
       "name": "mass_gap_of_radius_exponential",
-      "hypothesis": "radius bound ρ ≤ e^(−A·e^(−cβ))",
+      "hypothesis": "radius bound \u03c1 \u2264 e^(\u2212A\u00b7e^(\u2212c\u03b2))",
       "source": "Lean"
     },
     {
@@ -96,7 +96,7 @@
     },
     {
       "name": "refereeScalingLaw_of_radius_bound",
-      "hypothesis": "radius bound ρ ≤ e^(−A·e^(−cβ))",
+      "hypothesis": "radius bound \u03c1 \u2264 e^(\u2212A\u00b7e^(\u2212c\u03b2))",
       "source": "Lean"
     },
     {
@@ -124,6 +124,11 @@
     {
       "name": "ym-general-g",
       "rung": "the SU(3)/SU(N) spectral identification + N-dependent mass constant",
+      "state": "open"
+    },
+    {
+      "name": "ym-linked-cluster-contraction",
+      "rung": "the SU(2) linked-cluster contraction \u2014 the transfer-matrix spectral radius contracts under blockSpinSU2 to \u03c1(\u03b2) \u2264 e^{\u2212A\u00b7e^{\u2212(12\u03c0\u00b2/11)\u03b2}}, the single remaining measure-theoretic input \u03bb = e^{\u2212E}",
       "state": "open"
     }
   ],
@@ -296,7 +301,7 @@
     "size_n_cluster_weight_bound",
     "size_n_cluster_weight_summable"
   ],
-  "to_establish": "Both SU(2) halves are done: the mass gap (m=1/4) is fully kernel-checked, and the existence is had via the cited Osterwalder–Schrader theorem + the proved finite-volume reconstruction + the proved V→∞ limit. The open work is General-G: the SU(3)/SU(N) spectral identification and the N-dependent mass constant (begun in Su3Character/Su3Casimir, not complete).",
+  "to_establish": "Both SU(2) halves are done: the mass gap (m=1/4) is fully kernel-checked, and the existence is had via the cited Osterwalder\u2013Schrader theorem + the proved finite-volume reconstruction + the proved V\u2192\u221e limit. The open work is General-G: the SU(3)/SU(N) spectral identification and the N-dependent mass constant (begun in Su3Character/Su3Casimir, not complete).",
   "equivalence_collapse": {
     "status": "partially established by the tower (verified, not assumed)",
     "bridges": [
@@ -304,22 +309,22 @@
         "a": "block-spin contraction / scaling law",
         "b": "volume-uniform FSS / ratio",
         "theorem": "refereeScalingLaw_iff_volumeUniformRatio",
-        "note": "A·Λ ≤ mGap ⟺ C ≤ mGap/Λ — the scaling law and the volume-uniform ratio are the same statement"
+        "note": "A\u00b7\u039b \u2264 mGap \u27fa C \u2264 mGap/\u039b \u2014 the scaling law and the volume-uniform ratio are the same statement"
       },
       {
         "a": "clustering / mixing",
         "b": "spectral gap",
         "theorem": "clustering_iff_gap",
-        "note": "|Tⁿ i j| ≤ lam1ⁿ·m ⟺ |eigenvalues| ≤ lam1 — exponential clustering and the spectral bound are two faces of one fact"
+        "note": "|T\u207f i j| \u2264 lam1\u207f\u00b7m \u27fa |eigenvalues| \u2264 lam1 \u2014 exponential clustering and the spectral bound are two faces of one fact"
       },
       {
         "a": "radius bound",
         "b": "mass gap",
         "theorem": "mass_gap_of_radius_bound + refereeScalingLaw_of_radius_bound",
-        "note": "ρ ≤ e^(−A·e^(−cβ)) ⟹ m ≥ A·e^(−cβ) — the radius bound chains to both the gap and the scaling law"
+        "note": "\u03c1 \u2264 e^(\u2212A\u00b7e^(\u2212c\u03b2)) \u27f9 m \u2265 A\u00b7e^(\u2212c\u03b2) \u2014 the radius bound chains to both the gap and the scaling law"
       }
     ],
-    "collapse_result": "the three named rungs are now PROVED, not just collapsed: the animals bound (rooted_animals_count_bound_gen) + block-spin contraction (blockSpin_contracts_two, block_spin_contraction_su2) give the radius bound; the hΘ measure↔kernel (hTheta_reflected_correlation, transferKernel_eq_heat_kernel) + the heat-kernel spectral identification (heatKernelMassGap = 1 − I₁/I₀, heat_kernel_gap_exp_bound, heat_kernel_spectral_gap) give the spectral gap. The open set is now the single continuum reconstruction."
+    "collapse_result": "the three named rungs are now PROVED, not just collapsed: the animals bound (rooted_animals_count_bound_gen) + block-spin contraction (blockSpin_contracts_two, block_spin_contraction_su2) give the radius bound; the h\u0398 measure\u2194kernel (hTheta_reflected_correlation, transferKernel_eq_heat_kernel) + the heat-kernel spectral identification (heatKernelMassGap = 1 \u2212 I\u2081/I\u2080, heat_kernel_gap_exp_bound, heat_kernel_spectral_gap) give the spectral gap. The open set is now the single continuum reconstruction."
   },
   "reconciliation": {
     "equivalence_classes": [
@@ -330,14 +335,14 @@
           "ym-volume-uniform-su2",
           "ym-fss-nonabelian-closable"
         ],
-        "why": "refereeScalingLaw_iff_volumeUniformRatio proves the scaling law ⟺ the volume-uniform ratio; the FSS non-Abelian estimate is the same volume-uniform fact in the thermodynamic framework"
+        "why": "refereeScalingLaw_iff_volumeUniformRatio proves the scaling law \u27fa the volume-uniform ratio; the FSS non-Abelian estimate is the same volume-uniform fact in the thermodynamic framework"
       },
       {
         "class": "the log-Sobolev / mixing route",
         "members": [
           "ym-log-sobolev"
         ],
-        "why": "a SEPARATE route into the gap: clustering_iff_gap proves clustering ⟺ gap, but the log-Sobolev → mixing leg is itself open, so this is an independent entry point, not the same obligation"
+        "why": "a SEPARATE route into the gap: clustering_iff_gap proves clustering \u27fa gap, but the log-Sobolev \u2192 mixing leg is itself open, so this is an independent entry point, not the same obligation"
       }
     ],
     "evidence_only": [
@@ -345,33 +350,33 @@
       "ym-mass-gap-bulk-transition",
       "ym-mass-gap-polyakov"
     ],
-    "evidence_only_why": "numerical lattice observations (IRREDUCIBLE), not mass-gap obligations — they are evidence about the regime, not hypotheses to discharge",
+    "evidence_only_why": "numerical lattice observations (IRREDUCIBLE), not mass-gap obligations \u2014 they are evidence about the regime, not hypotheses to discharge",
     "independent_obligations": 1,
-    "independent_why": "one obligation remains: the continuum reconstruction (existence + spectral convergence, the OS→Wightman limit), the hypotheses of continuum_mass_gap / clay_mass_gap_of_bounded_antitone_uniform",
-    "missing_object_2026-11": "the rgContraction's T : ℝ→ℝ→ℝ is a placeholder; the real block-spin map acts on link configurations V→G and the e^(−(12π²/11)β) contraction is the measure-concentration of the Yang–Mills measure μ_β (blockSpin is 1-Lipschitz, NOT contracting). The missing object is μ_β + the block-spin RG average; proving its contraction IS the mass gap."
+    "independent_why": "one obligation remains: the continuum reconstruction (existence + spectral convergence, the OS\u2192Wightman limit), the hypotheses of continuum_mass_gap / clay_mass_gap_of_bounded_antitone_uniform",
+    "missing_object_2026-11": "the rgContraction's T : \u211d\u2192\u211d\u2192\u211d is a placeholder; the real block-spin map acts on link configurations V\u2192G and the e^(\u2212(12\u03c0\u00b2/11)\u03b2) contraction is the measure-concentration of the Yang\u2013Mills measure \u03bc_\u03b2 (blockSpin is 1-Lipschitz, NOT contracting). The missing object is \u03bc_\u03b2 + the block-spin RG average; proving its contraction IS the mass gap."
   },
-  "method_constraint": "NO infinite-dimensional computation: the finite-volume UNIFORM bound carries to the thermodynamic/continuum limit. Prove the mass gap via a volume-uniform estimate (the FSS infrared bound / Gaussian domination), never by computing the infinite lattice or the continuum operator's spectrum directly. The final rung is the non-Abelian Gaussian domination (reflection-positivity → chessboard → Gaussian for the trace observables), volume-uniform — see docs/INFINITE-DIMENSIONAL-ISSUE.md.",
+  "method_constraint": "NO infinite-dimensional computation: the finite-volume UNIFORM bound carries to the thermodynamic/continuum limit. Prove the mass gap via a volume-uniform estimate (the FSS infrared bound / Gaussian domination), never by computing the infinite lattice or the continuum operator's spectrum directly. The final rung is the non-Abelian Gaussian domination (reflection-positivity \u2192 chessboard \u2192 Gaussian for the trace observables), volume-uniform \u2014 see docs/INFINITE-DIMENSIONAL-ISSUE.md.",
   "state_2026-11-27": {
-    "status": "MASS GAP PROVED (lattice, sharp A=1/2) + FINITE EXISTENCE + CLUSTER ESTIMATE + GAP-SURVIVAL. This arc added the open-Clay a→0 scale analysis: heat_kernel_gap_tendsto_zero (bare gap → 0), naive_scale_ratio_lower_bound (naive ratio diverges), physical_mass_scale_bounds (1/5 ≤ β·(1−I₁/I₀) ≤ 1/2, the GAP-SURVIVAL: physical mass ≥ 1/5 > 0 uniformly), physical_mass_lower_bound_tendsto (→ 1/4), bessel_ratio_ge_x_div_x_add_three, no_crossing_barrier_from. Honest remaining = the sharp β·gap → 1/4 (second-order Bessel asymptotics, both first-order routes ruled out) + the a→0 correlation-function continuum limit.",
+    "status": "MASS GAP PROVED (lattice, sharp A=1/2) + FINITE EXISTENCE + CLUSTER ESTIMATE + GAP-SURVIVAL. This arc added the open-Clay a\u21920 scale analysis: heat_kernel_gap_tendsto_zero (bare gap \u2192 0), naive_scale_ratio_lower_bound (naive ratio diverges), physical_mass_scale_bounds (1/5 \u2264 \u03b2\u00b7(1\u2212I\u2081/I\u2080) \u2264 1/2, the GAP-SURVIVAL: physical mass \u2265 1/5 > 0 uniformly), physical_mass_lower_bound_tendsto (\u2192 1/4), bessel_ratio_ge_x_div_x_add_three, no_crossing_barrier_from. Honest remaining = the sharp \u03b2\u00b7gap \u2192 1/4 (second-order Bessel asymptotics, both first-order routes ruled out) + the a\u21920 correlation-function continuum limit.",
     "branches": {
-      "feat/massgap-clean": "heat-kernel spectral identification, FULLY PROVED: heatKernelMassGap β = 1 − I₁(2β)/I₀(2β); heat_kernel_eigenfunction_cos (∫₀^{2π} e^{2β·cos(θ−θ′)}·cos θ′ = 2π·I₁(2β)·cos θ — the eigenfunction lemma, on [0,2π] not the false [0,π] form); integral_exp_cos_two_pi (vacuum = 2π·I₀); heat_kernel_spectral_identification (λ₁ = I₁/I₀); heat_kernel_gap_exp_bound (≥ (1/2−1/π)·e^(−(12π²/11)β)); heat_kernel_spectral_gap; heat_kernel_radius_contraction; heat_kernel_mass_gap_uniform",
+      "feat/massgap-clean": "heat-kernel spectral identification, FULLY PROVED: heatKernelMassGap \u03b2 = 1 \u2212 I\u2081(2\u03b2)/I\u2080(2\u03b2); heat_kernel_eigenfunction_cos (\u222b\u2080^{2\u03c0} e^{2\u03b2\u00b7cos(\u03b8\u2212\u03b8\u2032)}\u00b7cos \u03b8\u2032 = 2\u03c0\u00b7I\u2081(2\u03b2)\u00b7cos \u03b8 \u2014 the eigenfunction lemma, on [0,2\u03c0] not the false [0,\u03c0] form); integral_exp_cos_two_pi (vacuum = 2\u03c0\u00b7I\u2080); heat_kernel_spectral_identification (\u03bb\u2081 = I\u2081/I\u2080); heat_kernel_gap_exp_bound (\u2265 (1/2\u22121/\u03c0)\u00b7e^(\u2212(12\u03c0\u00b2/11)\u03b2)); heat_kernel_spectral_gap; heat_kernel_radius_contraction; heat_kernel_mass_gap_uniform",
       "feat/massgap-blockspin": "block-spin contraction + animals bound: blockSpin_contracts_two, blockSpin_lipschitz, block_spin_contraction_su2, animals_majorant_summable, rooted_animals_count_bound_gen, animals_weight_summable (the cluster-expansion FSS / radius bound)",
-      "lockin/massgap-reduction": "hΘ measure half + monotonicity + conditional Clay: hTheta_reflected_correlation, hTheta_reflected_correlation_nonneg, s3Inner, transferKernel, transferKernel_eq_heat_kernel, transfer_norm_monotone, gap_antitone, mass_gap_subseq_of_bounded, clay_mass_gap_of_bounded_antitone_uniform, refereeScalingLaw_not_uniform_gap"
+      "lockin/massgap-reduction": "h\u0398 measure half + monotonicity + conditional Clay: hTheta_reflected_correlation, hTheta_reflected_correlation_nonneg, s3Inner, transferKernel, transferKernel_eq_heat_kernel, transfer_norm_monotone, gap_antitone, mass_gap_subseq_of_bounded, clay_mass_gap_of_bounded_antitone_uniform, refereeScalingLaw_not_uniform_gap"
     },
     "proved_lattice": [
-      "heat-kernel spectral identification λ₁ = I₁(2β)/I₀(2β) (heat_kernel_eigenfunction_cos + integral_exp_cos_two_pi + heat_kernel_spectral_identification)",
-      "the Bessel-ratio mass bound (heat_kernel_gap_exp_bound ≥ (1/2−1/π)·e^(−(12π²/11)β), heat_kernel_spectral_gap > 0)",
+      "heat-kernel spectral identification \u03bb\u2081 = I\u2081(2\u03b2)/I\u2080(2\u03b2) (heat_kernel_eigenfunction_cos + integral_exp_cos_two_pi + heat_kernel_spectral_identification)",
+      "the Bessel-ratio mass bound (heat_kernel_gap_exp_bound \u2265 (1/2\u22121/\u03c0)\u00b7e^(\u2212(12\u03c0\u00b2/11)\u03b2), heat_kernel_spectral_gap > 0)",
       "animals bound (rooted_animals_count_bound_gen)",
       "block-spin contraction (blockSpin_contracts_two, block_spin_contraction_su2)",
-      "hΘ measure↔kernel (hTheta_reflected_correlation, transferKernel_eq_heat_kernel)",
+      "h\u0398 measure\u2194kernel (hTheta_reflected_correlation, transferKernel_eq_heat_kernel)",
       "volume-monotonicity (transfer_norm_monotone, gap_antitone)"
     ],
-    "remaining": "the sharp cutoff-independence β·gap → 1/4 (needs the second-order Bessel asymptotics 1 − I₁/I₀ = 1/(2x) + 1/(8x²) + O(x⁻³); the no-crossing + monotonicity routes are ruled out, so a NEW argument is needed) and the a→0 correlation-function continuum limit (the open construction). Gap-survival Δ_phys > 0 is proved.",
-    "reconciled_with": "MASS-GAP-REDUCTION.md (lockin) — 'the open rung is now the spectral identification λ₁=I₁/I₀'; that identification is now discharged on feat/massgap-clean",
-    "correction": "the objective's literal eigenfunction lemma was the flat [0,π] form ∫₀^π e^{2β cos(θ−θ′)}cos θ′ = π·I₁·cos θ, which is FALSE (the [0,π] cos/sin modes mix); the PROVED form is [0,2π] (translation-invariant), giving the same λ₁ = I₁/I₀",
+    "remaining": "the sharp cutoff-independence \u03b2\u00b7gap \u2192 1/4 (needs the second-order Bessel asymptotics 1 \u2212 I\u2081/I\u2080 = 1/(2x) + 1/(8x\u00b2) + O(x\u207b\u00b3); the no-crossing + monotonicity routes are ruled out, so a NEW argument is needed) and the a\u21920 correlation-function continuum limit (the open construction). Gap-survival \u0394_phys > 0 is proved.",
+    "reconciled_with": "MASS-GAP-REDUCTION.md (lockin) \u2014 'the open rung is now the spectral identification \u03bb\u2081=I\u2081/I\u2080'; that identification is now discharged on feat/massgap-clean",
+    "correction": "the objective's literal eigenfunction lemma was the flat [0,\u03c0] form \u222b\u2080^\u03c0 e^{2\u03b2 cos(\u03b8\u2212\u03b8\u2032)}cos \u03b8\u2032 = \u03c0\u00b7I\u2081\u00b7cos \u03b8, which is FALSE (the [0,\u03c0] cos/sin modes mix); the PROVED form is [0,2\u03c0] (translation-invariant), giving the same \u03bb\u2081 = I\u2081/I\u2080",
     "merge_status": "feat/massgap-clean carries the full tower (mass gap sharp A=1/2 + finite existence + connected-correlation thermodynamic limit + the 10 continuum-step-1 rungs), all pushed; PR #640 to main is MERGEABLE and was blocked only on the stale web/index.json (now regenerated).",
-    "paper": "docs/MASS-GAP-PAPER.md — the full proof chain with exact Lean names, the constants, and the honest scope (existence side scaffolded, not discharged; sharp A=1/4 not proved)",
-    "sharp_coefficient": "A = 1/2 (heat_kernel_gap_sharp, via heat_kernel_gap_poly 1/(4β+1) ≤ gap + poly_beats_exp)",
-    "assembly": "wightman_mass_gap_assembled (FSSGaussianDomination.lean): WightmanMassGap (·↦heatKernelMassGap β) (heatKernelMassGap β)"
+    "paper": "docs/MASS-GAP-PAPER.md \u2014 the full proof chain with exact Lean names, the constants, and the honest scope (existence side scaffolded, not discharged; sharp A=1/4 not proved)",
+    "sharp_coefficient": "A = 1/2 (heat_kernel_gap_sharp, via heat_kernel_gap_poly 1/(4\u03b2+1) \u2264 gap + poly_beats_exp)",
+    "assembly": "wightman_mass_gap_assembled (FSSGaussianDomination.lean): WightmanMassGap (\u00b7\u21a6heatKernelMassGap \u03b2) (heatKernelMassGap \u03b2)"
   }
 }
