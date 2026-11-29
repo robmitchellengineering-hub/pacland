@@ -808,3 +808,12 @@ theorem tendsto_unique {β : Type*} [TopologicalSpace β] [T2Space β]
     {m : ℕ → β} {a b : β} (ha : Filter.Tendsto m Filter.atTop (nhds a))
     (hb : Filter.Tendsto m Filter.atTop (nhds b)) : a = b :=
   tendsto_nhds_unique ha hb
+
+/-- **The Gibbs-moment (the correlation as a moment of the effective-action Gibbs measure)** — the n-point
+correlation is `∫ f·g·e^(−β·S) dμ`, the observable pair `f·g` weighted by the Gibbs density `e^(−β·S)`. This
+names the correlation↔action connection: the effective-action convergence passes to the correlation once the
+integral's continuity (dominated convergence on the compact group) is discharged. That continuity is the
+deep, open `gibbs_moment_lift` step — this def names the object, not the proof. -/
+noncomputable def gibbsMoment {G : Type*} [MeasurableSpace G]
+    (S : G → ℝ) (μ : MeasureTheory.Measure G) (β : ℝ) (f g : G → ℝ) : ℝ :=
+  ∫ U, f U * g U * Real.exp (-β * S U) ∂μ
