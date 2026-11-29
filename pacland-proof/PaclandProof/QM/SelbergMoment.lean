@@ -356,3 +356,9 @@ GOAL `⟨Σθ²⟩ = (N²−1)/β` (recall `b = β/2`).
 -/
 
 end
+
+/-- **The trace of a matrix square is the sum of the entry products** — `Tr(H²) = Σ_{i,j} H_ij·H_ji`. -/
+lemma trace_mul_eq_sum (N : ℕ) (H : Matrix (Fin N) (Fin N) ℂ) :
+    (H * H).trace = ∑ i : Fin N, ∑ j : Fin N, H i j * H j i := by
+  simp [Matrix.trace, Matrix.mul_apply, Matrix.diag]
+
