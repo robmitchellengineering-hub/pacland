@@ -414,6 +414,20 @@ def seed_mass_gap() -> DiscoveryGraph:
                "AnimalsBound strong_induction_on + BesselIntegral tsum_even_add_odd (odd vanishes)")
     g.add_edge("strong_induction_parity", "eventual_collapse_lemma", "directly-applies-to",
                {"mechanism": "induction R_n ≤ C·qⁿ, parity halves each step"})
+    # --- the RG stage-4 rung: effective-action convergence at general fields ----------------------
+    # (2026-11-29) the effective action converges pointwise at GENERAL fields — the convergence passes
+    # through S₀ when S₀ is finite-support/continuous — and this gives stage 4's UNIQUE a→0 limit.
+    g.add_node("effective_action_convergence", "open-obligation",
+               "the effective action converges pointwise at general fields (through S₀ finite-support/continuous)",
+               "feeds stage 4's unique a→0 limit")
+    g.add_node("pointwise_through_S0", "reusable-mechanism",
+               "pointwise convergence passes through S₀ when S₀ is finite-support/continuous",
+               "the bare action S₀ finite-support/continuous ⟹ the pointwise limit is controlled")
+    g.add_edge("pointwise_through_S0", "effective_action_convergence", "directly-applies-to",
+               {"mechanism": "finite-support/continuous S₀ ⟹ pointwise convergence of the effective action"})
+    g.add_edge("effective_action_convergence", "general_G_frontier", "directly-applies-to",
+               {"mechanism": "stage 4's unique a→0 limit"})
+
     g.add_edge("eventual_collapse_lemma", "general_G_frontier", "directly-applies-to",
                {"mechanism": "the collapse feeds the SU(N) spectral identification"})
 
