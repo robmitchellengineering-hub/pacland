@@ -240,3 +240,24 @@ lemma wilsonNontrivialTransfer_sum_zero_eq {m : ℕ} (θ : Fin m → ℝ) (β : 
   rw [Matrix.sub_mulVec]
   rw [show (vacuumProjection.mulVec u) i = 0 by exact vacuumProjection_mulVec_sum_zero u h i]
   simp
+
+/-- **The normalized transfer matrix fixes the constant vector** — `T·(1,…,1) = (1,…,1)` from the unit
+row sums, so the constant (vacuum) mode is an eigenvector with eigenvalue 1. -/
+lemma wilsonNormalizedTransfer_mulVec_const {m : ℕ} (θ : Fin m → ℝ) (β : ℝ) (i : Fin m) :
+    (wilsonNormalizedTransfer θ β).mulVec (fun _ : Fin m => (1 : ℝ)) i = 1 := by
+  dsimp [Matrix.mulVec, Matrix.dotProduct]
+  rw [Finset.sum_congr rfl (fun j _ => by
+    dsimp [wilsonNormalizedTransfer]
+    ring)]
+  exact wilsonNormalizedTransfer_rowSum θ β i
+
+/-- **The non-trivial transfer matrix annihilates the constant vector** — `(T − P₀)·(1,…,1) = 0`, since
+both `T` and `P₀` fix the constant. So the vacuum mode has eigenvalue 0 in the connected-correlation matrix. -/
+lemma wilsonNontrivialTransfer_mulVec_const {m : ℕ} (θ : Fin m → ℝ) (β : ℝ) (i : Fin m) :
+    (wilsonNontrivialTransfer θ β).mulVec (fun _ : Fin m => (1 : ℝ)) i = 0 := by
+  dsimp [wilsonNontrivialTransfer]
+  rw [Matrix.sub_mulVec]
+  rw [wilsonNormalizedTransfer_mulVec_const θ β i]
+  dsimp [vacuumProjection, Matrix.mulVec, Matrix.dotProduct]
+  rw [Finset.sum_const, Finset.card_fin]
+  field_simp
