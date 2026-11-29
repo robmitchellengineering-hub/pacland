@@ -610,6 +610,16 @@ CATALOG: dict[str, dict] = {    "chsh": {
         "why": "the OS reconstruction is proved STRUCTURALLY: the Wilson kernel's PSD (wilson_kernel_posdef) is the OS3 input, wilson_reflection_self_adjoint is the OS2 symmetry, and os_reconstruction_full turns them into the Wightman Hilbert space + the mass gap. The honest Clay boundary (per the clay_assembly_final docstring) is the FULL continuum existence + the non-perturbative spectral gap Δ > 0 in 4D — the finite-lattice Wightman reconstruction is forced, the continuum existence remains open.",
     },
 
+    "ym-os3-under-decimation": {
+        "claim": "reflection positivity (OS3) survives the block-spin decimation at every scale — the coarse kernel K(f i)(f j)*K(g i)(g j) is PSD whenever K is a symmetric PSD kernel, and so is every k-fold iterate and every Hadamard power",
+        "simulate": None,
+        "theorem": "posdef_hadamard (Schur: entrywise product of PSD kernels is PSD) + posdef_submatrix (reindexing/pullback preserves PSD, via Matrix.PosSemidef.submatrix) + posdef_block (block kernel PSD) + posdef_hadamardPow (Hadamard power PSD) + symm_iterate + posdef_iterate (PSD/symmetry closed under iteration) + posdef_blockIterate (k-fold block-spin PSD) + FSSGaussianDomination.wilson_block_posdef (the Wilson kernel's reflection positivity survives block-spin). All 0 sorry.",
+        "falsifier": "a symmetric PSD kernel whose block-spin coarse kernel (or one of its iterates/powers) fails to be PSD",
+        "oracle": ["kernel-checked (Lean)"],
+        "verdict": "FORCED",
+        "tier": "chain",
+        "why": "the OS3-under-decimation step of the cross-scale FSS preservation: the small-field reflection-positivity bound survives one block-spin decimation (and, by closure-under-iteration, every scale). This is the PSD-preservation machinery the Balaban region-decomposition induction needs for its small-field half; the action-level effective-action RG S(k+1) = blockSpin S k remains the open measure-theoretic step.",
+    },
     "ym-existence-openai-external": {
         "claim": "EXTERNAL (OpenAI 2026-10-28, under review): a relativistic QFT satisfying the Wightman axioms constructed as a scaling limit of 4D Wilson lattice gauge theory (any simple compact gauge group) — the continuum EXISTENCE half of the Clay problem, via Balaban's multiscale RG",
         "simulate": None,
