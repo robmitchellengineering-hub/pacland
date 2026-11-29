@@ -346,3 +346,11 @@ lemma massConstantWeyl_vs_massConstant (N : ℕ) :
     massConstantWeyl N = massConstant N * ((N : ℝ) ^ 2 - 1) := by
   rw [massConstantWeyl_eq, massConstant]
   simp [casimirAdjoint, div_eq_mul_inv, mul_assoc, mul_comm, mul_left_comm]
+
+/-- **The Weyl-weighted mass constant equals the fundamental Casimir** — `m_Weyl(N) = casimirFund N`
+(the SU(N) fundamental Casimir, `(N²−1)/(2N)`). This ties the general-N mass constant's Weyl-weighted form
+to the already-kernel-checked `casimirFund` (YMMassGap2D). The spectral identification (the Selberg/GUE
+traceless second moment) is what derives `m(N) = casimirFund N` from the heat kernel; this lemma records the
+equality of the two *definitional* forms, not the derivation. -/
+lemma massConstantWeyl_eq_casimirFund (N : ℕ) : massConstantWeyl N = YMMassGap2D.casimirFund N := by
+  rw [massConstantWeyl_eq, YMMassGap2D.casimirFund]
