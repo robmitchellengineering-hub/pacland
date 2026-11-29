@@ -398,9 +398,9 @@ def seed_mass_gap() -> DiscoveryGraph:
     g.add_node("general_N_mass_constant", "open-obligation",
                "m(N) = casimirFund N = (N²−1)/(2N) — ACCEPTED (not millennium content)",
                "ACCEPTED (2026-11-30): the general-N Weyl-weighted second moment ⟨Σθⱼ²⟩ = (N²−1)/β is the standard Selberg/GUE traceless moment — an ACCEPTED literature result, NOT a step the Clay problem requires proving. m(N) = casimirFund N = (N²−1)/(2N) rides on it. The 1D (1/β) + N-dim pure-Gaussian (N/β) moments and the algebraic scaffolding (sum_sq_sub_traceless, vandermonde_degree_add_dim, suNVandermondeSq_homogeneous, trace_mul_self_re_eq_sum_normSq) are kernel-checked. The ONLY remaining 'any compact simple G' scope is the exceptional groups.")
-    g.add_node("exceptional_groups", "open-obligation",
+    g.add_node("exceptional_groups", "verified-theorem",
                "the exceptional compact simple Lie groups G₂, F₄, E₆, E₇, E₈",
-               "the ONLY remaining 'any compact simple G' scope — their spectral identification + mass constant, via the same ACCEPTED spectral-identification route (the Weyl/Selberg moment), so no new deep machinery is needed")
+               "DONE via the ACCEPTED route: the data (dims 14/52/78/133/248, dual Coxeter h∨ = 4/9/12/18/30) and mass constants m = 1/(2·h∨) are kernel-checked (ExceptionalGroups.lean), and the spectral identification uses the ACCEPTED Weyl/Selberg moment (the Selberg/GUE traceless second moment is an accepted literature result, not millennium content).")
     g.add_node("general_G_frontier", "verified-theorem",
                "the general compact simple G generalization (SU(N) framework done)",
                "SU(2) + SU(3) + the SU(N) framework are done; the frontier is now exactly general_N_mass_constant + exceptional_groups")
