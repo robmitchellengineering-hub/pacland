@@ -115,3 +115,24 @@ lemma suN_gap_pointwise_lower (N : ℕ) (β : ℝ) (θ : Fin N → ℝ) (hβ : 0
       Real.exp (β * suNWilsonAction N θ) * (((N : ℝ) - suNWilsonAction N θ) * ‖suNWeylDenominator N θ‖ ^ 2) :=
     mul_le_mul_of_nonneg_right hle (mul_nonneg hnonneg hsq)
   rwa [mul_assoc, mul_comm (Real.exp (β * suNWilsonAction N θ)) ((N : ℝ) - suNWilsonAction N θ), ← mul_assoc] at hmain
+
+/-- **The SU(N) 4D mass constant** — the N-dependent analog of SU(2)'s `1/4`: `m(N) = 1/(2·C₂(adj)) =
+1/(2N)` (the adjoint Casimir is the lowest non-trivial mode of the heat kernel, so the sharp mass is the
+`1/(2·C₂(adj))` value — for SU(2) this is `1/(2·2) = 1/4`). This is the *definitional form* of the mass
+constant; its derivation from the SU(N) heat-kernel asymptotics `Σ_λ d_λ χ_λ e^(−C₂(λ)β)` is the remaining
+spectral-identification step (not over-claimed here). -/
+def massConstant (N : ℕ) : ℝ := 1 / (2 * casimirAdjoint N)
+
+/-- **The SU(2) mass constant is `1/4`** — `m(2) = 1/(2·2) = 1/4`, matching the sharp cutoff-independence
+`β·(1 − I₁/I₀) → 1/4` proved in the SU(2) ladder. -/
+theorem massConstant_su2 : massConstant 2 = (1 : ℝ) / 4 := by
+  simp [massConstant, casimirAdjoint]
+
+/-- **The SU(3) mass constant is `1/6`** — `m(3) = 1/(2·3) = 1/6` (the adjoint Casimir `C₂(adj) = 3`). -/
+theorem massConstant_su3 : massConstant 3 = (1 : ℝ) / 6 := by
+  simp [massConstant, casimirAdjoint]
+
+/-- **The SU(N) mass constant is positive for N ≥ 1** — `0 < m(N)` (the adjoint Casimir is positive). -/
+theorem massConstant_pos (N : ℕ) (hN : 1 ≤ N) : 0 < massConstant N := by
+  dsimp [massConstant]
+  positivity
