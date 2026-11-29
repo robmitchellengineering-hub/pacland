@@ -28,3 +28,29 @@ theorem transferFactorization_single_plaquette (β : ℝ) :
   simp
 
 end QM
+
+/-- **The general reflection-transported kernel discharges `transferFactorization`.** For any finite
+measure `μ` and reflection `Θ`, the kernel `K(i,j) = μ({x : x = i, Θx = j})` (the measure transported
+across the reflection) satisfies `∫ f·f∘Θ dμ = Σᵢⱼ fᵢfⱼK(i,j)` — the transfer-matrix factorization in its
+purely measure-theoretic form, independent of the specific Gibbs weight. -/
+theorem transferFactorization_of_transported {m : ℕ} [NeZero m] (μ : MeasureTheory.Measure (Fin m))
+    (Θ : Fin m → Fin m) :
+    transferFactorization μ Θ
+      (fun i j => ∑ k : Fin m, (μ {k}).toReal * (if k = i then 1 else 0) * (if Θ k = j then 1 else 0)) := by
+  intro f
+  rw [← MeasureTheory.integral_fintype _ μ]
+  have h : (∫ x, f x * f (Θ x) ∂μ) = ∑ k : Fin m, (μ {k}).toReal * (f k * f (Θ k)) := by
+    rw [MeasureTheory.integral_fintype]
+  rw [h]
+  rw [Finset.sum_congr rfl (fun k _ => by
+    rw [show (f k * f (Θ k)) = ∑ i : Fin m, ∑ j : Fin m, (f i * f j) * (if k = i then 1 else 0) * (if Θ k = j then 1 else 0) by
+      rw [Finset.sum_eq_single k (fun i hi hik => by rw [if_neg hik]; simp) (fun h => by simp at h)]
+      rw [Finset.sum_eq_single (Θ k) (fun j hj hjk => by rw [if_neg hjk]; simp) (fun h => by simp at h)]
+      simp])]
+  rw [Finset.sum_comm]
+  rw [Finset.sum_congr rfl (fun i _ => by
+    rw [Finset.sum_comm]
+    rw [Finset.sum_congr rfl (fun j _ => by ring)])]
+  ring
+
+end QM
