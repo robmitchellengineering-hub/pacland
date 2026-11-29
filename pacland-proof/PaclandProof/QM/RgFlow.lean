@@ -703,3 +703,12 @@ theorem blockSpinLiftPow_ge_self_one {G : Type*} [One G] (V : ℕ → G) :
         · omega
         · rw [show blockSpinLiftPow V (Nat.succ k) = blockSpinLift (blockSpinLiftPow V k) by rw [blockSpinLiftPow]]
           exact blockSpinLift_odd (blockSpinLiftPow V k) ho
+
+/-- **The effective action at the trivial field is constant** — `S(k) (fun _ ↦ 1) = S₀ (fun _ ↦ 1)` for
+every scale `k`. The trivial (confining) vacuum is fixed by the RG, so the effective action is constant at
+that vacuum — the fixed-point convergence holds at the trivial vacuum. -/
+theorem blockSpinEffectiveAction_identity_constant {G : Type*} [CommGroup G]
+    (S : (ℕ → G) → ℝ) (k : ℕ) :
+    (blockSpinEffectiveAction^[k] S) (fun _ => 1) = S (fun _ => 1) := by
+  rw [blockSpinEffectiveAction_pow S (fun _ : ℕ => (1 : G)) k]
+  rw [blockSpinLiftPow_identity k]
