@@ -51,3 +51,33 @@ lemma su2_suNWilsonAction (θ₀ θ₁ : ℝ) : suNWilsonAction 2 (fun i => if i
   simp [suNWilsonAction]
 
 end
+
+/-- **The SU(N) Wilson-action lower bound** — `−N ≤ Re χ_fund` (each `cos θ_j ≥ −1`, N terms). -/
+lemma suN_wilson_action_ge_neg_N (N : ℕ) (θ : Fin N → ℝ) : -(N : ℝ) ≤ suNWilsonAction N θ := by
+  dsimp [suNWilsonAction]
+  calc
+    -(N : ℝ) = ∑ _j : Fin N, (-1 : ℝ) := by simp
+    _ ≤ ∑ j : Fin N, Real.cos (θ j) := by
+      exact Finset.sum_le_sum (fun j _ => Real.neg_one_le_cos (θ j))
+
+/-- **The SU(N) heat-kernel bound** — `e^{β·Re χ_fund} ≤ e^{Nβ}` for `β ≥ 0` (the transfer kernel is bounded
+by the identity value). The N-dimensional analog of the SU(3) `su3_heat_kernel_bound`. -/
+theorem suN_heat_kernel_bound (N : ℕ) (β : ℝ) (θ : Fin N → ℝ) (hβ : 0 ≤ β) :
+    Real.exp (β * suNWilsonAction N θ) ≤ Real.exp (N * β) := by
+  have h1 : β * suNWilsonAction N θ ≤ β * (N : ℝ) :=
+    mul_le_mul_of_nonneg_left (suN_wilson_action_le_N N θ) hβ
+  simpa [mul_comm, mul_left_comm, mul_assoc] using Real.exp_le_exp.mpr h1
+
+/-- **The SU(N) heat-kernel lower bound** — `e^{−Nβ} ≤ e^{β·Re χ_fund}` for `β ≥ 0` (the kernel is at least
+the far-from-identity value). The N-dimensional analog of the SU(3) `su3_heat_kernel_lower_bound`. -/
+theorem suN_heat_kernel_lower_bound (N : ℕ) (β : ℝ) (θ : Fin N → ℝ) (hβ : 0 ≤ β) :
+    Real.exp (-N * β) ≤ Real.exp (β * suNWilsonAction N θ) := by
+  have h1 : (-N : ℝ) * β ≤ β * suNWilsonAction N θ := by
+    calc
+      (-N : ℝ) * β ≤ (-N : ℝ) * β := le_rfl
+      _ ≤ β * suNWilsonAction N θ := by
+        have hm : (-N : ℝ) * β ≤ β * suNWilsonAction N θ := by
+          have hle : (-N : ℝ) ≤ suNWilsonAction N θ := suN_wilson_action_ge_neg_N N θ
+          exact mul_le_mul_of_nonneg_left hle hβ
+        exact hm
+  simpa [mul_comm] using Real.exp_le_exp.mpr h1
