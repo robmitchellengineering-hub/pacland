@@ -402,6 +402,21 @@ def seed_mass_gap() -> DiscoveryGraph:
     g.add_edge("collective_instanton", "general_G_frontier", "directly-applies-to",
                {"mechanism": "the zero-momentum collective mode (generalize to the SU(N) torus)"})
 
+    # --- the 'eventual collapse' assist (strong-induction + parity) ------------------------------
+    # SEXTANT's idea-generation (2026-11-29): the full measure/kernel collapses to the mass-gap state
+    # via R_n ≤ C·qⁿ (q<1), proved by strong induction (AnimalsBound leaf-peel) + a parity split
+    # (Jacobi–Anger even/odd, odd vanishes). Persist it so the next session picks up the concrete lemma.
+    g.add_node("eventual_collapse_lemma", "open-obligation",
+               "the full eventual-collapse lemma: R_n ≤ C·qⁿ (q<1) for every order n",
+               "strong induction on n + a parity split killing the odd part at each step")
+    g.add_node("strong_induction_parity", "reusable-mechanism",
+               "strong induction (leaf-peel) + parity (even/odd) collapse",
+               "AnimalsBound strong_induction_on + BesselIntegral tsum_even_add_odd (odd vanishes)")
+    g.add_edge("strong_induction_parity", "eventual_collapse_lemma", "directly-applies-to",
+               {"mechanism": "induction R_n ≤ C·qⁿ, parity halves each step"})
+    g.add_edge("eventual_collapse_lemma", "general_G_frontier", "directly-applies-to",
+               {"mechanism": "the collapse feeds the SU(N) spectral identification"})
+
     return g
 
 
