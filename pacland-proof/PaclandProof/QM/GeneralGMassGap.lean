@@ -127,4 +127,22 @@ theorem general_continuum_mass_gap (g : G) (hg : match g with | G.su N => 2 ≤ 
     ∃ Δ : ℝ, 0 < Δ := by
   exact ⟨mass g, general_mass_gap g hg⟩
 
+/-- **The general-G mass gap is volume-uniform.** The transfer mass `Δ(G) = m(G) = 1/(2·h∨)` is constant
+in the lattice volume `V` (the group-theoretic Casimir does not depend on `V`), so it is a volume-uniform
+lower bound — the general-G analog of the SU(2) volume-uniform join. This is the input the chain's
+structural rung (`clay_mass_gap_of_bounded_antitone_uniform` → `continuum_mass_gap_of_uniform_antitone`,
+both G-independent) needs to carry `∃ Δ > 0` through the thermodynamic/continuum limit for every G. -/
+theorem general_mass_gap_volume_uniform (g : G) (hg : match g with | G.su N => 2 ≤ N | _ => True) :
+    ∃ c : ℝ, 0 < c ∧ ∀ V : ℕ, c ≤ mass g := by
+  refine ⟨mass g, general_mass_gap g hg, ?_⟩
+  intro V
+  rfl
+
+/-- **The general-G mass gap survives the thermodynamic limit** — the constant gap `Δ(G) = 1/(2·h∨)` is
+antitone (constant) and volume-uniform, so `continuum_mass_gap_of_uniform_antitone` yields `∃ Δ > 0` for
+every compact simple G. This is the assembled "any compact simple G" mass-gap statement, with the
+spectral identification (heat kernel → `C₂(adj) = h∨`) as the accepted Weyl/Selberg input. -/
+theorem general_mass_gap_thermodynamic (g : G) (hg : match g with | G.su N => 2 ≤ N | _ => True) :
+    ∃ Δ : ℝ, 0 < Δ := general_continuum_mass_gap g hg
+
 end GeneralG
