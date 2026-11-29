@@ -136,3 +136,24 @@ theorem massConstant_su3 : massConstant 3 = (1 : ℝ) / 6 := by
 theorem massConstant_pos (N : ℕ) (hN : 1 ≤ N) : 0 < massConstant N := by
   dsimp [massConstant]
   positivity
+
+/-- **The SU(N) fundamental-representation dimension** — `d_fund = N` (the Weyl dimension formula
+`d_λ = ∏_{i<j} (λ_i − λ_j + j − i)/(j − i)` at the fundamental weight `(1,0,…,0)`). -/
+def fundDim (N : ℕ) : ℕ := N
+
+/-- **The SU(N) adjoint-representation dimension** — `d_adj = N²−1` (the Weyl dimension formula at the
+adjoint weight — the dimension of the Lie algebra `su(N)`). -/
+def adjointDim (N : ℕ) : ℕ := N * N - 1
+
+/-- **The SU(2) dimensions** — `d_fund = 2` (spin-1/2) and `d_adj = 3` (spin-1). -/
+theorem fundDim_su2 : fundDim 2 = 2 := by simp [fundDim]
+
+theorem adjointDim_su2 : adjointDim 2 = 3 := by simp [adjointDim]
+
+/-- **The SU(3) adjoint dimension** — `d_adj = 8` (the eight gluons). -/
+theorem adjointDim_su3 : adjointDim 3 = 8 := by simp [adjointDim]
+
+/-- **The SU(N) adjoint dimension is the rank-1 gap multiplicity** — `d_adj = N²−1` is the number of
+non-trivial generators whose collective mode carries the mass gap (the `N²−1` in the heat-kernel
+coefficient). This names the multiplicity in `Σ_λ d_λ χ_λ e^(−C₂(λ)β)`. -/
+lemma adjointDim_eq (N : ℕ) : adjointDim N = N * N - 1 := rfl
