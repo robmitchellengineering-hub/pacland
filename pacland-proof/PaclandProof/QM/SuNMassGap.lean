@@ -129,7 +129,7 @@ lemma suN_gap_pointwise_lower (N : ℕ) (β : ℝ) (θ : Fin N → ℝ) (hβ : 0
 `1/(2·C₂(adj))` value — for SU(2) this is `1/(2·2) = 1/4`). This is the *definitional form* of the mass
 constant; its derivation from the SU(N) heat-kernel asymptotics `Σ_λ d_λ χ_λ e^(−C₂(λ)β)` is the remaining
 spectral-identification step (not over-claimed here). -/
-def massConstant (N : ℕ) : ℝ := 1 / (2 * casimirAdjoint N)
+noncomputable def massConstant (N : ℕ) : ℝ := 1 / (2 * casimirAdjoint N)
 
 /-- **The SU(2) mass constant is `1/4`** — `m(2) = 1/(2·2) = 1/4`, matching the sharp cutoff-independence
 `β·(1 − I₁/I₀) → 1/4` proved in the SU(2) ladder. -/
@@ -173,7 +173,7 @@ theorem suNCharFund_at_identity (N : ℕ) : suNCharFund N (fun _ => 0) = (N : �
 
 /-- **The SU(N) adjoint character** — `χ_adj = |χ_fund|² − 1` (the adjoint is the `N ⊗ N̄` tensor product
 minus the trivial representation, so its character is the fundamental's absolute square minus 1). -/
-def suNCharAdjoint (N : ℕ) (θ : Fin N → ℝ) : ℂ :=
+noncomputable def suNCharAdjoint (N : ℕ) (θ : Fin N → ℝ) : ℂ :=
   ‖suNCharFund N θ‖ ^ 2 - 1
 
 /-- **The SU(N) adjoint character at the identity is N²−1** — `χ_adj(0) = N²−1` (the adjoint dimension,
@@ -254,7 +254,7 @@ lemma card_pairs (N : ℕ) : 2 * (∑ i : Fin N, ∑ j : Fin N, (if i < j then (
     have hcard : (Finset.filter (fun j : Fin N => i < j) Finset.univ).card = N - 1 - (i : ℕ) := by
       rw [show Finset.filter (fun j : Fin N => i < j) Finset.univ = Finset.Ioi i by
         ext j; simp [Finset.mem_Ioi]]
-      simp [Finset.card_Ioi]
+      exact Fin.card_Ioi i
     exact hcard
   have hsum : ∑ i : Fin N, ∑ j : Fin N, (if i < j then (1 : ℕ) else 0) = ∑ i : Fin N, (N - 1 - (i : ℕ)) := by
     exact Finset.sum_congr rfl (fun i _ => hper i)
@@ -262,17 +262,15 @@ lemma card_pairs (N : ℕ) : 2 * (∑ i : Fin N, ∑ j : Fin N, (if i < j then (
   -- ∑_{i : Fin N} (N-1-i) = ∑_{k ∈ range N} k = N(N-1)/2
   have hreindex : ∑ i : Fin N, (N - 1 - (i : ℕ)) = ∑ k ∈ Finset.range N, (N - 1 - k) := by
     rw [Finset.sum_fin_eq_sum_range]
+    apply Finset.sum_congr rfl
+    intro x hx
+    simp [Finset.mem_range.mp hx]
   rw [hreindex]
   have hid : ∑ k ∈ Finset.range N, (N - 1 - k) = ∑ k ∈ Finset.range N, k := by
-    -- the map k ↦ N-1-k is a bijection of range N
-    rw [← Finset.sum_nbij (fun k => N - 1 - k) (fun k hk => by
-      simp at hk ⊢
-      omega) (fun k hk => by simp) (fun a b ha hb h => by
-      exact Nat.sub_right_injective h) (fun k hk => ⟨N - 1 - k, by simp at hk ⊢; omega, by
-      simp; omega⟩)]
-    simp
+    simpa using Finset.sum_range_reflect (fun k => k) N
   rw [hid, Finset.sum_range_id]
-  omega
+  rw [Nat.mul_comm 2]
+  rw [Nat.div_mul_cancel (Nat.even_mul_pred_self N).two_dvd]
 
 /-- **The real squared Vandermonde** — `∏_{i<j} (θ_i − θ_j)²` (the near-identity form of the Weyl
 denominator's absolute square, the measure weight in the Selberg integral). -/
@@ -295,12 +293,21 @@ lemma suNVandermondeSq_homogeneous (N : ℕ) (θ : Fin N → ℝ) (t : ℝ) :
           · simp [h]
     _ = (t ^ 2) ^ (∑ i : Fin N, ∑ j : Fin N, (if i < j then (1 : ℕ) else 0)) * suNVandermondeSq N θ := by
           rw [suNVandermondeSq]
-          simp_rw [Finset.prod_mul_distrib]
-          simp_rw [Finset.prod_const]
-          rw [← Finset.prod_mul_distrib]
-          simp [Finset.prod_mul_distrib]
+          simp [Finset.prod_ite, Finset.prod_const, Finset.prod_mul_distrib, mul_comm, mul_left_comm, mul_assoc]
+          have hpow : (∏ x : Fin N, (t ^ 2) ^ (Finset.card (Finset.filter (fun x_1 => x < x_1) Finset.univ))) =
+              (t ^ 2) ^ (∑ x : Fin N, Finset.card (Finset.filter (fun x_1 => x < x_1) Finset.univ)) := by
+            let g : Multiplicative ℕ →* ℝ :=
+              { toFun := fun n => (t ^ 2) ^ (Multiplicative.toAdd n),
+                map_one' := pow_zero (t ^ 2),
+                map_mul' := fun m n => pow_add (t ^ 2) (Multiplicative.toAdd m) (Multiplicative.toAdd n) }
+            exact (map_prod g (fun x : Fin N => Multiplicative.ofAdd (Finset.card (Finset.filter (fun x_1 => x < x_1) Finset.univ))) Finset.univ).symm
+          rw [hpow]
+          left
+          rfl
     _ = t ^ (N * (N - 1)) * suNVandermondeSq N θ := by
-          rw [pow_mul, card_pairs N]
+          congr 1
+          rw [← pow_mul]
+          rw [card_pairs N]
 
 /-- **The Gaussian second-moment identity** — `∫ (x²−1)·e^(−x²/2) dx = [−x·e^(−x²/2)]` on any interval
 (the fundamental theorem for `f x = −x·e^(−x²/2)`, whose derivative is `(x²−1)·e^(−x²/2)`). This is the
@@ -312,31 +319,29 @@ lemma integral_gaussian_moment (a b : ℝ) :
   have hderiv : ∀ x, HasDerivAt (fun t : ℝ => -t * Real.exp (-(t ^ 2) / 2)) ((x ^ 2 - 1) * Real.exp (-(x ^ 2) / 2)) x := by
     intro x
     have h1 : HasDerivAt (fun t : ℝ => -(t ^ 2) / 2) (-x) x := by
-      have hsq : HasDerivAt (fun t : ℝ => t ^ 2) (2 * x) x := hasDerivAt_pow 2 x
-      convert hsq.const_mul (-(1 : ℝ) / 2) using 1
-      ring
+      have hsq : HasDerivAt (fun t : ℝ => t ^ 2) (2 * x) x := by simpa using hasDerivAt_pow 2 x
+      simpa [div_eq_mul_inv, mul_comm, mul_left_comm, mul_assoc] using hsq.const_mul (-(1 : ℝ) / 2)
     have h2 : HasDerivAt (fun t : ℝ => Real.exp (-(t ^ 2) / 2)) ((-x) * Real.exp (-(x ^ 2) / 2)) x := by
-      simpa using Real.hasDerivAt_exp (-(x ^ 2) / 2) |>.comp x h1
+      simpa [Function.comp_def, div_eq_mul_inv, mul_comm, mul_left_comm, mul_assoc] using
+        Real.hasDerivAt_exp (-(x ^ 2) / 2) |>.comp x h1
     have h3 : HasDerivAt (fun t : ℝ => -t) (-1) x := (hasDerivAt_id x).neg
     have h4 : HasDerivAt (fun t : ℝ => -t * Real.exp (-(t ^ 2) / 2))
-        ((-1) * Real.exp (-(x ^ 2) / 2) + (-x) * (-x) * Real.exp (-(x ^ 2) / 2)) x := h3.mul h2
+        ((-1) * Real.exp (-(x ^ 2) / 2) + (-x) * (-x) * Real.exp (-(x ^ 2) / 2)) x := by
+      convert h3.mul h2 using 1
+      ring
     convert h4 using 1
     ring
-  have hcont : Continuous (fun t : ℝ => -t * Real.exp (-(t ^ 2) / 2)) := by fun_prop
-  have hint : IntervalIntegrable (deriv (fun t : ℝ => -t * Real.exp (-(t ^ 2) / 2))) MeasureTheory.volume a b := by
-    exact hcont.intervalIntegrable
-  have hmain := intervalIntegral.integral_deriv_eq_sub (fun x hx => (hderiv x).differentiableAt) hint
-  have hderiv' : ∀ x, deriv (fun t : ℝ => -t * Real.exp (-(t ^ 2) / 2)) x = (x ^ 2 - 1) * Real.exp (-(x ^ 2) / 2) := by
-    intro x
-    exact (hderiv x).deriv
-  simp [hderiv'] at hmain
+  have hcont' : Continuous (fun t : ℝ => (t ^ 2 - 1) * Real.exp (-(t ^ 2) / 2)) := by fun_prop
+  have hint : IntervalIntegrable (fun t : ℝ => (t ^ 2 - 1) * Real.exp (-(t ^ 2) / 2)) MeasureTheory.volume a b :=
+    hcont'.intervalIntegrable a b
+  have hmain := intervalIntegral.integral_eq_sub_of_hasDerivAt (fun x _ => hderiv x) hint
   simpa using hmain
 
 /-- **The Weyl-weighted mass constant** — `m_Weyl(N) = d_adj/(2N) = (N²−1)/(2N)` = the fundamental Casimir
 (the actual transfer mass, the Weyl-measure normalization). This is the alternative to the unweighted
 `massConstant N = 1/(2N)`; the spectral identification (the Selberg second moment) decides which is the
 correct convention. -/
-def massConstantWeyl (N : ℕ) : ℝ := (adjointDim N : ℝ) / (2 * (N : ℝ))
+noncomputable def massConstantWeyl (N : ℕ) : ℝ := (adjointDim N : ℝ) / (2 * (N : ℝ))
 
 /-- **The Weyl-weighted mass constant equals the fundamental Casimir** — `m_Weyl(N) = (N²−1)/(2N) =
 casimirFund N` (the SU(N) fundamental Casimir's standard value). -/
