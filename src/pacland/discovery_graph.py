@@ -396,8 +396,8 @@ def seed_mass_gap() -> DiscoveryGraph:
                "the zero-momentum collective mode carries the volume-m action",
                "the soft mode the drift vanishes on: uniform winding θ_p=θ, action β·m·(1−cos θ)")
     g.add_node("general_N_mass_constant", "open-obligation",
-               "the general-N 4D mass constant m(N) — the N-dependent analog of SU(2)'s 1/4",
-               "lift the SU(3) ladder (Su3Casimir) to arbitrary N: SU(N) Weyl character formula -> heat kernel Σ_λ d_λ χ_λ e^(−C₂(λ)β) -> spectral identification -> m(N); reduces to 1/4 at N=2 and the SU(3) value at N=3")
+               "the exact N-dependence of m(N) is NOT settled",
+               "definitional massConstant N = 1/(2·C₂(adj)) matches SU(2) (1/4), but the stationary-phase Gaussian with the Weyl weight |Δ|² gives (N−1)/(4N) at the quadratic level; the spectral identification (deriving m(N) from Σ_λ d_λ χ_λ e^(−C₂(λ)β)) is the genuine remaining step and will confirm or correct the definitional form")
     g.add_node("exceptional_groups", "open-obligation",
                "the exceptional compact simple Lie groups G₂, F₄, E₆, E₇, E₈",
                "the remaining compact simple algebras beyond the SU(N) classical series — their spectral identification + mass constant")
