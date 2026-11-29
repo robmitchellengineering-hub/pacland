@@ -1,4 +1,4 @@
-# A machine-checked path to the Yang–Mills mass gap and existence, with its negative results and methodological lessons
+# A machine-checked path to the Yang–Mills mass gap and existence, with its methodological lessons
 
 **Rob Mitchell**
 
