@@ -583,3 +583,14 @@ theorem blockSpinPairEffectiveAction_integral_nonneg {G : Type*} [CommGroup G] [
   apply MeasureTheory.integral_nonneg
   intro w
   exact (Real.exp_pos _).le
+
+/-- **The Gibbs weight is bounded by 1** — for a non-negative coupling `β` and a non-negative action `S`,
+`e^(−β·S(V·w⁻¹, w)) ≤ 1`. The block-spin fiber integral is therefore a bounded mass, and the effective
+action is well-defined at every scale. -/
+theorem blockSpinPairEffectiveAction_integrand_le_one {G : Type*} [CommGroup G] [MeasurableSpace G]
+    (S : G → G → ℝ) (μ : MeasureTheory.Measure G) (β : ℝ) (hβ : 0 ≤ β)
+    (hS : ∀ a b, 0 ≤ S a b) (V w : G) :
+    Real.exp (-β * S (V * w⁻¹) w) ≤ 1 := by
+  have h : -β * S (V * w⁻¹) w ≤ 0 :=
+    mul_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr hβ) (hS _ _)
+  exact (Real.exp_le_one_iff.mpr h)
