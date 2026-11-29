@@ -844,3 +844,11 @@ theorem gibbsMoment_integrand_le_bound {G : Type*} (S : G → ℝ) (β : ℝ) (f
   have hexp_nonneg : 0 ≤ Real.exp (-β * S U) := Real.exp_nonneg _
   rw [Real.norm_of_nonneg hexp_nonneg]
   simpa [mul_assoc] using mul_le_mul_of_nonneg_left hexp_le (mul_nonneg (norm_nonneg (f U)) (norm_nonneg (g U)))
+
+/-- **The Gibbs-moment integrand is measurable** — for measurable `S`, `f`, `g`, the integrand
+`U ↦ f U · g U · e^(−β·S U)` is measurable (the `exp` continuity + the product/composition measurability).
+This is input 1 (the AEStronglyMeasurable) of the DCT discharge for `gibbs_moment_lift`. -/
+theorem gibbsMoment_integrand_measurable {G : Type*} [MeasurableSpace G]
+    (S : G → ℝ) (β : ℝ) (f g : G → ℝ) (hS : Measurable S) (hf : Measurable f) (hg : Measurable g) :
+    Measurable (fun U => f U * g U * Real.exp (-β * S U)) := by
+  exact (hf.mul hg).mul (Real.continuous_exp.measurable.comp (hS.const_mul (-β)))
