@@ -736,3 +736,28 @@ theorem blockSpinLift_origin_localized_fixed {G : Type*} [One G] (g : G) :
       simp [hr0]
     · rw [if_neg he]
       simp [hi]
+
+/-- **Finite-support action** — `S` depends only on the links `i < N`: two fields agreeing on the first `N`
+links give the same action value. -/
+def FiniteSupport {G : Type*} (S : (ℕ → G) → ℝ) (N : ℕ) : Prop :=
+  ∀ U U' : ℕ → G, (∀ i : ℕ, i < N → U i = U' i) → S U = S U'
+
+/-- **The effective action converges at general fields (finite-support)** — for a finite-support action `S₀`
+(depending on the links `i < N`) and a scale `k ≥ N`, the effective action `S(k) V = S₀ (blockSpinLiftPow V k)`
+equals the origin-localized value `S₀ (i ↦ if i = 0 then V 0 else 1)`. The pointwise collapse
+(`blockSpinLiftPow_ge_self_one` + `blockSpinLiftPow_origin`) passes through the finite-support `S₀`. This is
+stage 3 of the Balaban induction. -/
+theorem effective_action_converges {G : Type*} [CommGroup G]
+    (S : (ℕ → G) → ℝ) (V : ℕ → G) (N : ℕ) (hS : FiniteSupport S N) :
+    ∀ k : ℕ, N ≤ k → (blockSpinEffectiveAction^[k] S) V = S (fun i => if i = 0 then V 0 else 1) := by
+  intro k hk
+  rw [blockSpinEffectiveAction_pow S V k]
+  apply hS
+  intro i hiN
+  by_cases hi : i = 0
+  · subst hi
+    rw [blockSpinLiftPow_origin V k]
+    simp
+  · have hi1 : 1 ≤ i := by omega
+    rw [blockSpinLiftPow_ge_self_one V i hi1 k (by omega : i ≤ k)]
+    simp [hi]
