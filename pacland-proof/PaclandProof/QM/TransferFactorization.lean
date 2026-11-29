@@ -255,3 +255,89 @@ theorem wilsonNormalizedTransfer_strict_gap {m : ℕ} (β : ℝ)
   exact MassGapDiamond.strict_gap_of_mixing (wilsonNormalizedTransfer β)
     (wilsonNormalizedTransfer_pos β) (wilsonNormalizedTransfer_rowSum β)
     (wilsonNormalizedTransfer_symm β) hA k hk
+
+/-- **The normalized transfer matrix is PSD** — at the equispaced angles the row sum is the constant `c`,
+so `T = wilsonKernel / c` (a constant normalization), and its quadratic form is `(1/c)·⟨v, wilsonKernel·v⟩ ≥ 0`
+by `wilson_kernel_posdef`. -/
+lemma wilsonNormalizedTransfer_posSemidef {m : ℕ} (β : ℝ) :
+    (wilsonNormalizedTransfer β).PosSemidef := by
+  constructor
+  · -- Hermitian from symmetry
+    rw [Matrix.isHermitian_iff_isSymmetric]
+    exact wilsonNormalizedTransfer_symm β
+  · intro v
+    -- 0 ≤ dotProduct v (T.mulVec v) = Σᵢⱼ vᵢ vⱼ wilsonKernel(i,j) / c
+    let c : ℝ := ∑ k : Fin m, FSSGaussianDomination.wilsonKernel equispacedAngles β 0 k
+    have hcpos : 0 < c := Finset.sum_pos (fun k hk => FSSGaussianDomination.wilsonKernel_pos equispacedAngles β 0 k) (Finset.univ_nonempty)
+    have hdiv : ∀ i j, wilsonNormalizedTransfer β i j = FSSGaussianDomination.wilsonKernel equispacedAngles β i j / c := by
+      intro i j
+      dsimp [wilsonNormalizedTransfer, c]
+      rw [wilsonKernel_rowSum_const_equispaced β i 0]
+    dsimp [Matrix.dotProduct, Matrix.mulVec, wilsonNormalizedTransfer]
+    rw [Finset.sum_congr rfl (fun i _ => by
+      rw [Finset.mul_sum]
+      rw [Finset.sum_congr rfl (fun j _ => by
+        rw [hdiv i j]
+        ring)])]
+    rw [Finset.sum_mul]
+    rw [Finset.sum_congr rfl (fun i _ => Finset.mul_sum)]
+    -- (1/c)·Σᵢⱼ vᵢ vⱼ wilsonKernel(i,j) ≥ 0
+    rw [show ∑ i : Fin m, ∑ j : Fin m, v i * (FSSGaussianDomination.wilsonKernel equispacedAngles β i j * v j) / c
+        = (∑ i : Fin m, ∑ j : Fin m, v i * FSSGaussianDomination.wilsonKernel equispacedAngles β i j * v j) / c by
+      simp [Finset.sum_div, div_eq_mul_inv, Finset.mul_sum, mul_assoc]]
+    exact div_nonneg (FSSGaussianDomination.wilson_kernel_posdef equispacedAngles β v) (le_of_lt hcpos)
+
+/-- **The normalized transfer matrix fixes the constant vector** — `T·(1,…,1) = (1,…,1)` from the unit
+row sums, so the vacuum mode has eigenvalue 1. -/
+lemma wilsonNormalizedTransfer_mulVec_const {m : ℕ} (β : ℝ) (i : Fin m) :
+    (wilsonNormalizedTransfer β).mulVec (fun _ : Fin m => (1 : ℝ)) i = 1 := by
+  dsimp [Matrix.mulVec, Matrix.dotProduct]
+  rw [Finset.sum_congr rfl (fun j _ => by dsimp [wilsonNormalizedTransfer]; ring)]
+  exact wilsonNormalizedTransfer_rowSum β i
+
+/-- **The normalized transfer matrix's eigenvalues are all `≤ 1`** — the vacuum mode is exactly 1
+(`mulVec_const`), and every non-constant mode is `< 1` (`wilsonNormalizedTransfer_strict_gap`). This is the
+row-sum/Perron spectral bound. -/
+lemma wilsonNormalizedTransfer_eigenvalue_le_one {m : ℕ} (β : ℝ)
+    (hA : (wilsonNormalizedTransfer β).IsHermitian) (k : Fin m) :
+    hA.eigenvalues k ≤ 1 := by
+  by_cases hk : ∃ i j : Fin m, (hA.eigenvectorBasis k).ofLp i ≠ (hA.eigenvectorBasis k).ofLp j
+  · exact le_of_lt (wilsonNormalizedTransfer_strict_gap β hA k hk)
+  · have hconst : ∀ i j : Fin m, (hA.eigenvectorBasis k).ofLp i = (hA.eigenvectorBasis k).ofLp j := by
+      intro i j
+      by_contra hne
+      exact hk ⟨i, j, hne⟩
+    have hsum_ne : (∑ j : Fin m, (hA.eigenvectorBasis k).ofLp j) ≠ 0 := by
+      intro hs
+      have hunit : (∑ j : Fin m, ((hA.eigenvectorBasis k).ofLp j)^2) = 1 := by
+        have hcol := MassGapDiamond.unitary_column_norm hA.eigenvectorUnitary k
+        simpa using hcol
+      have hc : ∀ j, (hA.eigenvectorBasis k).ofLp j = (hA.eigenvectorBasis k).ofLp 0 := fun j => hconst j 0
+      have hzero : (hA.eigenvectorBasis k).ofLp 0 = 0 := by
+        have : (m : ℝ) * (hA.eigenvectorBasis k).ofLp 0 = 0 := by
+          calc (m : ℝ) * (hA.eigenvectorBasis k).ofLp 0
+              = ∑ j : Fin m, (hA.eigenvectorBasis k).ofLp j := by
+                rw [Finset.sum_congr rfl (fun j _ => (hc j).symm)]
+                simp
+            _ = 0 := hs
+        exact (mul_eq_zero.mp this).resolve_left (by norm_num [Fintype.card_fin])
+      have hunit0 : (∑ j : Fin m, ((hA.eigenvectorBasis k).ofLp j)^2) = 0 := by
+        rw [Finset.sum_congr rfl (fun j _ => by rw [hc j, hzero]; ring)]
+        simp
+      linarith
+    have heigen : hA.eigenvalues k = 1 := by
+      rw [Matrix.IsHermitian.eigenvalues_eq hA k]
+      have hmul : (wilsonNormalizedTransfer β).mulVec (hA.eigenvectorBasis k).ofLp
+          = (hA.eigenvectorBasis k).ofLp := by
+        funext i
+        dsimp [Matrix.mulVec, Matrix.dotProduct]
+        rw [Finset.sum_congr rfl (fun j _ => by
+          rw [show (hA.eigenvectorBasis k).ofLp j = (hA.eigenvectorBasis k).ofLp i by exact (hconst j i)]
+          dsimp [wilsonNormalizedTransfer]
+          ring)]
+        rw [← Finset.mul_sum]
+        rw [wilsonNormalizedTransfer_rowSum β i]
+        ring
+      simpa [Matrix.dotProduct, Matrix.mulVec_apply, Matrix.row_apply] using
+        (congrArg (fun u : Fin m → ℝ => u ⬝ᵥ (hA.eigenvectorBasis k).ofLp) hmul)
+    exact le_of_eq heigen
