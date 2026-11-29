@@ -879,3 +879,30 @@ theorem gibbs_moment_lift {G : Type*} [MeasurableSpace G]
     exact gibbsMoment_integrand_le_bound (S n) β f g U hβ (hSnonneg n U)
   · filter_upwards [hSlim] with U hU
     exact gibbsMoment_integrand_tendsto S Slim β f g U hU
+
+/-- **The n-point functions have a unique a→0 limit (the specific instantiation)** — the correlation
+`gibbsMoment (blockSpinEffectiveAction^[n] S₀) μ β f g` converges to `gibbsMoment (V ↦ S₀(originLocalize V))
+μ β f g`, composing `effective_action_tendsto` (the effective action converges) with `gibbs_moment_lift`
+(the correlation converges). This is the final glue of stage 4: the full n-point functions' unique a→0 limit.
+No sorry. -/
+theorem npoint_unique_a0_limit {G : Type*} [CommGroup G] [MeasurableSpace (ℕ → G)]
+    (S₀ : (ℕ → G) → ℝ) (μ : MeasureTheory.Measure (ℕ → G)) (β : ℝ) (f g : (ℕ → G) → ℝ)
+    (N : ℕ) (hS₀finite : FiniteSupport S₀ N)
+    (hSmeas : ∀ n, Measurable (blockSpinEffectiveAction^[n] S₀))
+    (hfmeas : Measurable f) (hgmeas : Measurable g)
+    (hbound : MeasureTheory.Integrable (fun V => ‖f V‖ * ‖g V‖) μ)
+    (hβ : 0 ≤ β) (hSnonneg : ∀ V, 0 ≤ S₀ V) :
+    Filter.Tendsto (fun n : ℕ => gibbsMoment (blockSpinEffectiveAction^[n] S₀) μ β f g) Filter.atTop
+      (nhds (gibbsMoment (fun V => S₀ (originLocalize V)) μ β f g)) := by
+  refine gibbs_moment_lift (fun n => blockSpinEffectiveAction^[n] S₀) (fun V => S₀ (originLocalize V)) μ β f g
+    ?_ ?_ ?_ ?_ ?_ ?_ ?_
+  · exact hSmeas
+  · exact hfmeas
+  · exact hgmeas
+  · exact hbound
+  · exact hβ
+  · intro n V
+    rw [blockSpinEffectiveAction_pow S₀ V n]
+    exact hSnonneg (blockSpinLiftPow V n)
+  · filter_upwards with V
+    exact effective_action_tendsto S₀ V N hS₀finite
