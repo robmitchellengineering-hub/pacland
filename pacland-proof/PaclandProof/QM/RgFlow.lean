@@ -667,3 +667,17 @@ theorem blockSpinLift_odd {G : Type*} [One G] (V : ℕ → G) {i : ℕ} (hi : Od
     blockSpinLift V i = 1 := by
   dsimp [blockSpinLift]
   rw [if_neg (Nat.not_even_iff_odd.mpr hi)]
+
+/-- **An even site halves under the lift** — `blockSpinLiftPow V k (2·i) = blockSpinLiftPow V (k−1) i`
+for `k > 0`. The even links carry the coarse field at the halved index, so the k-fold lift recursively
+halves every even site — the second step of the pointwise convergence (odd sites collapse to 1, even sites
+halve until they reach 1). -/
+theorem blockSpinLiftPow_even {G : Type*} [One G] (V : ℕ → G) (k i : ℕ) (hk : 0 < k) :
+    blockSpinLiftPow V k (2 * i) = blockSpinLiftPow V (k - 1) i := by
+  cases k with
+  | zero => exfalso; exact (Nat.not_lt_zero 0) hk
+  | succ k' =>
+    rw [blockSpinLiftPow]
+    dsimp [blockSpinLift]
+    rw [if_pos (even_two_mul i)]
+    rw [Nat.mul_div_right i (by norm_num : 0 < 2)]
