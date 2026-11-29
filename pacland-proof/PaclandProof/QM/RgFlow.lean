@@ -612,3 +612,17 @@ pairs) is the deep extension. -/
 noncomputable def blockSpinFullEffectiveAction_factorizing {G : Type*} [CommGroup G] [MeasurableSpace G]
     (s : G → G → ℝ) (μ : MeasureTheory.Measure G) (β : ℝ) (n : ℕ) : (Fin n → G) → ℝ :=
   fun V => ∑ j : Fin n, blockSpinPairEffectiveAction s μ β (V j)
+
+/-- **The additive block-spin over ℤ** — the integer-indexed decimation for the reflection-witness. -/
+noncomputable def blockSpinAdd (U : ℤ → ℤ) (j : ℤ) : ℤ := U (2 * j) + U (2 * j + 1)
+
+/-- **The reflection does NOT commute with the block-spin (additive witness)** — with `U i = i`,
+`Θ (blockSpin U) 0 = 0 + 1 = 1` while `blockSpin (Θ U) 0 = 0 + (−1) = −1`. The RG decimation and the
+geometric reflection genuinely do not commute; the effective-action RG and reflection positivity must be
+interleaved, not swapped. This is the core multiscale obstruction. -/
+theorem reflect_blockSpin_not_commute_add :
+    ∃ U : ℤ → ℤ, (fun j => blockSpinAdd U (-j)) 0 ≠ blockSpinAdd (fun j => U (-j)) 0 := by
+  let U : ℤ → ℤ := fun i => i
+  refine ⟨U, ?_⟩
+  dsimp [blockSpinAdd]
+  norm_num
