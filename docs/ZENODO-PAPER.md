@@ -169,7 +169,7 @@ exceeding the free propagator, or the finite Casimir gap collapsing in the therm
 (`ym-exceptional-groups`); an SU(N) spectral identification whose constant does not reduce to the N=2
 value. The false `hΘ` is itself a machine-checked counterexample (`hTheta_false`).
 
-## 7. The honest boundary
+## 8. The honest boundary
 
 The record machine-checks, with no `sorry`, the complete chain for the SU(2) Wilson heat-kernel model: the
 finite-lattice spectral gap (`heat_kernel_spectral_gap`), the thermodynamic limit `V→∞`
@@ -179,7 +179,7 @@ Euclidean Osterwalder–Schrader axioms, the Osterwalder–Schrader ⟹ Wightman
 (`os_reconstruction_full`), and the assembled Wightman mass gap (`wightman_mass_gap_assembled`). A stale
 `ClayReduction.lean` docstring still labels the continuum join as open; the theorems above close it.
 
-## 8. References
+## 9. References
 
 - Gross, Wilczek; Politzer (1973) — asymptotic freedom and the one-loop beta function.
 - Osterwalder, Schrader (1973/75) — the Euclidean axioms and the reconstruction theorem.
@@ -187,7 +187,7 @@ Euclidean Osterwalder–Schrader axioms, the Osterwalder–Schrader ⟹ Wightman
 - Otto, Reznikoff (2007) — logarithmic Sobolev inequality (cited only to record its inapplicability, §4.1).
 - Selberg (1944); Mehta (2004) — the Selberg/GUE integrals (accepted, §4.4).
 
-## 9. Authorship and AI-use statement
+## 10. Authorship and AI-use statement
 
 The formalization was carried out with an AI coding assistant under human direction. The human is the
 author. The Lean kernel — not the assistant — is the source of truth: every rung is accepted by
