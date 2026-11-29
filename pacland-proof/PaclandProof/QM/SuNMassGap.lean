@@ -214,3 +214,28 @@ lemma suN_gap_quadratic_upper (N : ℕ) (θ : Fin N → ℝ) :
       exact Finset.sum_le_sum (fun j _ => one_sub_cos_le_sq (θ j))
     _ = (∑ j : Fin N, θ j ^ 2) / 2 := by
       rw [Finset.sum_div]
+
+/-- **The Vandermonde↔Casimir identity** — `Σ_{i,j} (θ_i − θ_j)² = 2N·Σ θ_j² − 2(Σ θ_j)²`. This is the
+algebraic core of the Weyl-measure second moment: the squared Vandermonde (summed) is the SU(N)-invariant
+quadratic form `N·Σθ² − (Σθ)²`, whose traceless (`Σθ=0`) value is `N·Σθ²` — the fundamental Casimir. -/
+lemma sum_sq_sub (N : ℕ) (θ : Fin N → ℝ) :
+    (∑ i : Fin N, ∑ j : Fin N, (θ i - θ j) ^ 2) =
+      2 * (N : ℝ) * (∑ j : Fin N, θ j ^ 2) - 2 * (∑ j : Fin N, θ j) ^ 2 := by
+  calc
+    ∑ i : Fin N, ∑ j : Fin N, (θ i - θ j) ^ 2
+        = ∑ i : Fin N, ∑ j : Fin N, (θ i ^ 2 - 2 * θ i * θ j + θ j ^ 2) := by
+          simp [sub_sq]
+    _ = ∑ i : Fin N, ((Fintype.card (Fin N) : ℝ) * θ i ^ 2 - 2 * θ i * (∑ j : Fin N, θ j) + ∑ j : Fin N, θ j ^ 2) := by
+          simp [Finset.mul_sum, Finset.sum_mul, Finset.sum_sub_distrib, Finset.sum_add_distrib]
+    _ = (N : ℝ) * (∑ i : Fin N, θ i ^ 2) - 2 * (∑ i : Fin N, θ i) * (∑ j : Fin N, θ j) + (N : ℝ) * (∑ j : Fin N, θ j ^ 2) := by
+          simp [Finset.sum_sub_distrib, Finset.sum_add_distrib, Finset.mul_sum, Finset.sum_mul]
+    _ = 2 * (N : ℝ) * (∑ j : Fin N, θ j ^ 2) - 2 * (∑ j : Fin N, θ j) ^ 2 := by
+          ring
+
+/-- **The traceless Vandermonde form is the fundamental Casimir** — when `Σ θ_j = 0`,
+`Σ_{i,j} (θ_i − θ_j)² = 2N·Σ θ_j²` (the squared Vandermonde is `N` times the sum of squares, the
+fundamental Casimir's quadratic form). -/
+lemma sum_sq_sub_traceless (N : ℕ) (θ : Fin N → ℝ) (h : ∑ j : Fin N, θ j = 0) :
+    (∑ i : Fin N, ∑ j : Fin N, (θ i - θ j) ^ 2) = 2 * (N : ℝ) * (∑ j : Fin N, θ j ^ 2) := by
+  rw [sum_sq_sub N θ, h]
+  simp
