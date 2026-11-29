@@ -603,3 +603,12 @@ theorem blockSpinEffectiveAction_nonneg_pow {G : Type*} [CommGroup G]
     0 ≤ (blockSpinEffectiveAction^[k] S) V := by
   rw [blockSpinEffectiveAction_pow S V k]
   exact hS (blockSpinLiftPow V k)
+
+/-- **The full-lattice effective action (factorizing case)** — for a link-sum action
+`S U = ∑ j, s (U(2j)) (U(2j+1))`, the block-spin decimation is LOCAL, so the full effective action is the
+sum of the single-pair effective actions: `S'(V) = ∑ j, blockSpinPairEffectiveAction s μ β (V j)`. This is
+the full-lattice RG step for the simplest (uncoupled) action; the coupled Wilson action (plaquettes linking
+pairs) is the deep extension. -/
+noncomputable def blockSpinFullEffectiveAction_factorizing {G : Type*} [CommGroup G] [MeasurableSpace G]
+    (s : G → G → ℝ) (μ : MeasureTheory.Measure G) (β : ℝ) (n : ℕ) : (Fin n → G) → ℝ :=
+  fun V => ∑ j : Fin n, blockSpinPairEffectiveAction s μ β (V j)
