@@ -258,3 +258,25 @@ lemma posdef_block {α β : Type*} [Fintype α] [Fintype β] [DecidableEq α] [D
     posdef_submatrix hK hKsym g
   exact posdef_hadamard hf hg (by intro i j; exact hKsym (f i) (f j))
     (by intro i j; exact hKsym (g i) (g j))
+
+/-- **The Hadamard power is PSD** — the entrywise `n`-th power `(K i j)^n` of a symmetric PSD kernel is PSD.
+This is the iterated Schur product, the KEY input for the multiscale block-spin: the k-fold coarse kernel
+(whose entries are products of the fine kernel's entries) stays reflection-positive at every scale. -/
+lemma posdef_hadamardPow {α : Type*} [Fintype α] [DecidableEq α] {K : α → α → ℝ}
+    (hK : QM.PosDefKernel K) (hKsym : ∀ i j, K i j = K j i) (n : ℕ) :
+    QM.PosDefKernel (fun i j => (K i j) ^ n) := by
+  induction' n with n ih
+  · intro c
+    simpa [pow_zero, mul_one] using (by
+      have h : ∑ i, ∑ j, c i * c j = (∑ i, c i) * (∑ j, c j) := by
+        rw [Finset.sum_mul]
+        refine Finset.sum_congr rfl (fun i _ => ?_)
+        rw [Finset.mul_sum]
+      rw [h]
+      change 0 ≤ (∑ i, c i) * (∑ i, c i)
+      simpa [pow_two] using sq_nonneg (∑ i, c i))
+  · have hsym_n : ∀ i j, (K i j) ^ n = (K j i) ^ n := by
+      intro i j
+      rw [hKsym i j]
+    have h := posdef_hadamard ih hK hsym_n hKsym
+    simpa [pow_succ, mul_comm, mul_left_comm, mul_assoc] using h
