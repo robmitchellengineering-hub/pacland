@@ -244,3 +244,17 @@ lemma posdef_submatrix {α β : Type*} [Fintype α] [Fintype β] [DecidableEq α
     simp [mul_comm, mul_left_comm, mul_assoc]
   rw [h1] at h'
   exact h'
+
+/-- **The block-spin decimation preserves PSD** — the block kernel
+`K (f i) (f j) * K (g i) (g j)` (the coarse 2-point function pairing each coarse link with its two fine
+links `f i` and `g i`) is PSD when `K` is a symmetric PSD kernel. This is the OS3-under-decimation step:
+reflection positivity survives one block-spin decimation. -/
+lemma posdef_block {α β : Type*} [Fintype α] [Fintype β] [DecidableEq α] [DecidableEq β]
+    {K : α → α → ℝ} (hK : QM.PosDefKernel K) (hKsym : ∀ i j, K i j = K j i) (f g : β → α) :
+    QM.PosDefKernel (fun i j => K (f i) (f j) * K (g i) (g j)) := by
+  have hf : QM.PosDefKernel (fun i j => K (f i) (f j)) :=
+    posdef_submatrix hK hKsym f
+  have hg : QM.PosDefKernel (fun i j => K (g i) (g j)) :=
+    posdef_submatrix hK hKsym g
+  exact posdef_hadamard hf hg (by intro i j; exact hKsym (f i) (f j))
+    (by intro i j; exact hKsym (g i) (g j))
