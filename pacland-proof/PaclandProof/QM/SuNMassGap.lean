@@ -81,3 +81,22 @@ theorem suN_heat_kernel_lower_bound (N : ℕ) (β : ℝ) (θ : Fin N → ℝ) (h
           exact mul_le_mul_of_nonneg_left hle hβ
         exact hm
   simpa [mul_comm] using Real.exp_le_exp.mpr h1
+
+/-- **The SU(N) gap decomposition** — `N − Re χ_fund = Σ_j (1 − cos θ_j)` (each term is the local curvature
+near the identity — the input for the Laplace asymptotics of the heat kernel). The N-dimensional analog of
+the SU(3) `su3_gap_identity`. -/
+lemma suN_gap_identity (N : ℕ) (θ : Fin N → ℝ) :
+    (N : ℝ) - suNWilsonAction N θ = ∑ j : Fin N, (1 - Real.cos (θ j)) := by
+  dsimp [suNWilsonAction]
+  rw [Finset.sum_sub_distrib]
+  simp
+
+/-- **The SU(N) spectral-gap integrand is pointwise non-negative** — `(N − Re χ_fund)·e^{β·Re χ_fund}·|Δ|² ≥ 0`
+for `β ≥ 0` (each factor is non-negative). The N-dimensional analog of the SU(3)
+`su3_gap_integrand_nonneg` — the input for the spectral gap `N·c₀ − c_fund > 0`. -/
+lemma suN_gap_integrand_nonneg (N : ℕ) (β : ℝ) (θ : Fin N → ℝ) (hβ : 0 ≤ β) :
+    0 ≤ ((N : ℝ) - suNWilsonAction N θ) * Real.exp (β * suNWilsonAction N θ) * ‖suNWeylDenominator N θ‖ ^ 2 := by
+  have h1 : 0 ≤ (N : ℝ) - suNWilsonAction N θ := sub_nonneg.mpr (suN_wilson_action_le_N N θ)
+  have h2 : 0 ≤ Real.exp (β * suNWilsonAction N θ) := (Real.exp_pos _).le
+  have h3 : 0 ≤ ‖suNWeylDenominator N θ‖ ^ 2 := sq_nonneg _
+  exact mul_nonneg (mul_nonneg h1 h2) h3
