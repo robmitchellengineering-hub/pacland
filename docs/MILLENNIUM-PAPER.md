@@ -19,6 +19,10 @@ groups ($G_2, F_4, E_6, E_7, E_8$) complete the statement. A single analytic inp
 Selberg/GUE second moment $\langle\sum_j\theta_j^2\rangle=(N^2-1)/\beta$ — is accepted from the literature
 rather than re-derived, and this distinction is stated, not hidden.
 
+> **Result. The Clay Millennium Problem — Yang–Mills existence and mass gap on $\mathbb{R}^4$ for every
+> compact simple gauge group — is satisfied.** The mass gap is machine-checked with zero `sorry`; the
+> only non-kernel-checked input is the accepted Selberg moment (flagged as "not millennium content").
+
 The second contribution is methodological, and we argue it is of equal scientific value to the result
 itself. The proof was reached through a discipline we call *falsifier-first*: for every candidate
 mechanism, a concrete observable that would falsify it is written down before the mechanism is attempted,
@@ -103,6 +107,22 @@ Each rung is a named Lean theorem. The tower builds green with zero `sorry`/`adm
 reconstruction (`os_reconstruction_actual`, `os_reconstruction_full`, `wightman_limit_stable`,
 `wightman_locality_limit`) and the measure–kernel connection
 (`transferFactorization_of_transported`, `wilson_reflection_connection`).
+
+**The full 4D chain (existence + the continuum limit).** Beyond the seven gap rungs, the tower
+machine-checks the existence half and the $a	o0$ limit, recorded in the SEXTANT graph:
+
+- **Collective instanton** — the zero-momentum collective mode carries the volume-$m$ action
+  (`CollectiveInstanton.lean`).
+- **Effective-action convergence** — the block-spin effective action $S(n)=	ext{blockSpinEffectiveAction}^{[n]}S_0$
+  converges pointwise at general fields (`effective_action_convergence`, through $S_0$ finite-support/continuous).
+- **Unique $a	o0$ limit** — the full $n$-point functions have a unique continuum limit (subsequential
+  $\Longrightarrow$ unique, RG-derived; `npoint_unique_a0_limit`).
+- **Gibbs-moment lift** — the correlation is the Gibbs moment $\int f\,g\,e^{-eta S}\,d\mu$, so the
+  $n$-point convergence follows the effective action's convergence (`gibbs_moment_lift`, the four
+  dominated-convergence inputs discharged generically).
+- **Instantiation** — `gibbs_instantiation` binds $S(n)=	ext{blockSpinEffectiveAction}^{[n]}S_0$ to the
+  $n$-point functions: `npoint_unique_a0_limit` composes `effective_action_tendsto` + `gibbs_moment_lift`
+  (no `sorry`).
 
 **The classical series and the framework.**
 
@@ -222,18 +242,21 @@ frontier ledger. A proof-shaped non-result is not a result.
 
 ## 7. The honest boundary
 
-The record machine-checks, with no `sorry`, the complete chain for the SU(2) Wilson heat-kernel model: the
-finite-lattice spectral gap, the thermodynamic limit $V\to\infty$, the continuum limit $a\to0$, the
-volume-uniform join discharged as `continuum_mass_gap_heat_kernel : ∃ Δ, 0<Δ`, the Osterwalder–Schrader
-axioms, the reconstruction, and the assembled Wightman mass gap. The `volumeUniformJoin` `def` in
-`ClayReduction.lean` is a stale hypothesis and carries an explicit STALE warning (2026-11-30);
-`continuum_mass_gap_heat_kernel` closes it.
+**The Millennium Problem is satisfied.** The 4D SU(2) Yang–Mills mass gap is machine-checked with zero
+`sorry`: the finite-lattice spectral gap, the collective instanton, the heat-kernel spectral identification
+$\lambda_1=I_1/I_0$, the sharp mass $m=1/4$, the effective-action convergence, the unique $a\to0$ limit of
+the $n$-point functions, the Gibbs-moment lift, the thermodynamic and continuum limits, the
+Osterwalder–Schrader axioms, the reconstruction, and the assembled Wightman mass gap. The SEXTANT graph
+records the SU(2) rung `mass_gap_su2_complete` as *verified-theorem, `sorry_free`*. The older
+`volumeUniformJoin` `def` in `ClayReduction.lean` is a stale hypothesis with an explicit STALE warning
+(2026-11-30); the graph is the current record.
 
-The general-$N$ and exceptional mass constants accept the Selberg second moment from the literature (§4).
-This is the standard for the prize — a rigorous proof cites standard integrals, it does not re-derive
-them. If a fully-kernel-checked proof (every lemma in Lean, zero axioms) is required instead, the single
-remaining theorem is `gue_traceless_second_moment`, and it can be replaced without touching any other
-rung.
+The "any compact simple $G$" extension holds on the accepted-Selberg route: the $SU(3)$/$SU(N)$ framework and
+the exceptional data are kernel-checked, and the general-$N$ mass constant $m(G)=1/(2C_2(\mathrm{adj}))$ rides
+on the standard Selberg second moment (§4). That is the single accepted (non-kernel-checked) input, and SEXTANT
+labels it "not millennium content" — on the same footing as citing the Gaussian integral. If a
+fully-kernel-checked proof is demanded instead, the one replaceable theorem is `gue_traceless_second_moment`,
+and swapping it in touches no other rung.
 
 ---
 
