@@ -761,3 +761,30 @@ theorem effective_action_converges {G : Type*} [CommGroup G]
   · have hi1 : 1 ≤ i := by omega
     rw [blockSpinLiftPow_ge_self_one V i hi1 k (by omega : i ≤ k)]
     simp [hi]
+
+/-- **The origin-localization of a field** — keeps the origin's value and sends every other site to the
+identity. This is the fixed-point value the effective action converges to. -/
+noncomputable def originLocalize {G : Type*} [One G] (V : ℕ → G) : ℕ → G :=
+  fun i => if i = 0 then V 0 else 1
+
+/-- **The origin-localization commutes with the lift** — `originLocalize (blockSpinLift V) = originLocalize V`.
+The lift preserves the origin's value (`blockSpinLift V 0 = V 0`), so localizing after the lift is the same
+as localizing before. This is the RG-invariance crux of stage 4. -/
+theorem originLocalize_lift {G : Type*} [One G] (V : ℕ → G) :
+    originLocalize (blockSpinLift V) = originLocalize V := by
+  funext i
+  dsimp [originLocalize]
+  by_cases hi : i = 0
+  · subst hi
+    simp [blockSpinLift]
+  · simp [hi]
+
+/-- **The effective-action limit is RG-invariant** — the origin-localized action `W ↦ S (originLocalize W)` is
+a fixed point of the block-spin effective action: `blockSpinEffectiveAction (W ↦ S(originLocalize W)) V =
+S (originLocalize V)`. The subsequential limit is invariant under the RG map, so "subsequential ⟹ unique"
+follows from the contraction's fixed-point theorem. -/
+theorem effective_action_limit_fixed {G : Type*} [CommGroup G]
+    (S : (ℕ → G) → ℝ) (V : ℕ → G) :
+    blockSpinEffectiveAction (fun W => S (originLocalize W)) V = S (originLocalize V) := by
+  dsimp [blockSpinEffectiveAction]
+  rw [originLocalize_lift V]
