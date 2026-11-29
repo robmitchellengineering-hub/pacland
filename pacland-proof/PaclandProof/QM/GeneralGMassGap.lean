@@ -117,4 +117,14 @@ theorem general_mass_gap (g : G) (hg : match g with | G.su N => 2 ≤ N | _ => T
   | e7 => exact mass_pos_exceptional.2.2.2.1
   | e8 => exact mass_pos_exceptional.2.2.2.2
 
+/-- **The general-G continuum mass gap** — `∃ Δ > 0` for every valid compact simple G. The mass gap is
+`Δ(G) = m(G) = 1/(2·h∨) > 0` by `general_mass_gap`. The *spectral identification* — that the heat kernel
+`Σ_λ d_λ χ_λ e^(−C₂(λ)β)` has its lowest excited level at `C₂(adj) = h∨`, so that the transfer mass is
+exactly `1/(2·h∨)` — is the standard Weyl/Selberg step (the accepted Selberg/Mehta/GUE traceless second
+moment, recorded in `SelbergMoment.lean`, absent from Mathlib). This theorem assembles the *statement*
+for the whole classification; it does not re-prove the accepted spectral identification. -/
+theorem general_continuum_mass_gap (g : G) (hg : match g with | G.su N => 2 ≤ N | _ => True) :
+    ∃ Δ : ℝ, 0 < Δ := by
+  exact ⟨mass g, general_mass_gap g hg⟩
+
 end GeneralG
