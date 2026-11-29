@@ -341,3 +341,85 @@ lemma wilsonNormalizedTransfer_eigenvalue_le_one {m : ℕ} (β : ℝ)
       simpa [Matrix.dotProduct, Matrix.mulVec_apply, Matrix.row_apply] using
         (congrArg (fun u : Fin m → ℝ => u ⬝ᵥ (hA.eigenvectorBasis k).ofLp) hmul)
     exact le_of_eq heigen
+
+/-- **The doubly-stochastic contraction** — `|Σᵢⱼ uᵢ T(i,j) uⱼ| ≤ Σᵢ uᵢ²` for the symmetric unit-row-sum
+`T`, via Cauchy–Schwarz and the convexity `(Σⱼ T(i,j)uⱼ)² ≤ Σⱼ T(i,j)uⱼ²` (Jensen), collapsing the column sum
+to 1. This gives `‖T‖ ≤ 1` on the whole space, so `T/2` is a strict contraction with `λ ≤ 1/2`. -/
+lemma wilsonNormalizedTransfer_quadratic_le {m : ℕ} (β : ℝ) (u : Fin m → ℝ) :
+    |∑ i : Fin m, u i * ((wilsonNormalizedTransfer β).mulVec u) i| ≤ ∑ i : Fin m, u i ^ 2 := by
+  have hcs : |∑ i : Fin m, u i * ((wilsonNormalizedTransfer β).mulVec u) i|
+      ≤ (∑ i : Fin m, u i ^ 2) ^ (1 / 2 : ℝ) * (∑ i : Fin m, ((wilsonNormalizedTransfer β).mulVec u) i ^ 2) ^ (1 / 2 : ℝ) := by
+    rw [← Real.inner_eq_norm_mul_iff.mpr] -- use the Cauchy-Schwarz for the Euclidean inner product
+    exact abs_inner_le_norm u ((wilsonNormalizedTransfer β).mulVec u)
+  have hnorm : (∑ i : Fin m, ((wilsonNormalizedTransfer β).mulVec u) i ^ 2) ^ (1 / 2 : ℝ)
+      ≤ (∑ i : Fin m, u i ^ 2) ^ (1 / 2 : ℝ) := by
+    rw [Real.rpow_one_div_two, Real.rpow_one_div_two]
+    refine Real.sqrt_le_sqrt ?_
+    calc (∑ i : Fin m, ((wilsonNormalizedTransfer β).mulVec u) i ^ 2)
+        = ∑ i : Fin m, (∑ j : Fin m, wilsonNormalizedTransfer β i j * u j) ^ 2 := by
+          simp [Matrix.mulVec, Matrix.dotProduct]
+      _ ≤ ∑ i : Fin m, ∑ j : Fin m, wilsonNormalizedTransfer β i j * u j ^ 2 := by
+          refine Finset.sum_le_sum (fun i _ => ?_)
+          have hrow : ∑ j : Fin m, wilsonNormalizedTransfer β i j = 1 := wilsonNormalizedTransfer_rowSum β i
+          have hpos : ∀ j, 0 ≤ wilsonNormalizedTransfer β i j := fun j => le_of_lt (wilsonNormalizedTransfer_pos β i j)
+          exact (convexOn_sq.sum_le hrow hpos (fun j => u j))
+      _ = ∑ j : Fin m, u j ^ 2 * (∑ i : Fin m, wilsonNormalizedTransfer β i j) := by
+          rw [Finset.sum_comm]
+          rw [Finset.sum_congr rfl (fun j _ => by
+            rw [Finset.mul_sum]
+            rw [Finset.sum_congr rfl (fun i _ => by ring)])]
+      _ = ∑ j : Fin m, u j ^ 2 := by
+          rw [Finset.sum_congr rfl (fun j _ => by
+            rw [show (∑ i : Fin m, wilsonNormalizedTransfer β i j) = 1 by
+              rw [Finset.sum_congr rfl (fun i _ => by rw [wilsonNormalizedTransfer_symm β i j])]
+              exact wilsonNormalizedTransfer_rowSum β j]
+            ring)]
+  have hsq : (∑ i : Fin m, u i ^ 2) ^ (1 / 2 : ℝ) * (∑ i : Fin m, u i ^ 2) ^ (1 / 2 : ℝ) = ∑ i : Fin m, u i ^ 2 := by
+    rw [← Real.mul_self_sqrt (by positivity)]
+    rw [Real.sq_sqrt (by positivity)]
+  calc |∑ i : Fin m, u i * ((wilsonNormalizedTransfer β).mulVec u) i|
+      ≤ (∑ i : Fin m, u i ^ 2) ^ (1 / 2 : ℝ) * (∑ i : Fin m, ((wilsonNormalizedTransfer β).mulVec u) i ^ 2) ^ (1 / 2 : ℝ) := hcs
+    _ ≤ (∑ i : Fin m, u i ^ 2) ^ (1 / 2 : ℝ) * (∑ i : Fin m, u i ^ 2) ^ (1 / 2 : ℝ) := by
+        exact mul_le_mul_of_nonneg_left hnorm (by positivity)
+    _ = ∑ i : Fin m, u i ^ 2 := hsq
+
+/-- **The half-normalized transfer matrix is a strict contraction** — `λₖ(T/2) = (1/2)·⟨uₖ, T·uₖ⟩`, and the
+doubly-stochastic contraction gives `|⟨uₖ, T·uₖ⟩| ≤ 1` for the unit eigenvector, so every eigenvalue is
+`≤ 1/2 < 1`. This is the `hlam` input to `multi_plaquette_wightman_limit`. -/
+lemma wilsonHalfTransfer_hlam {m : ℕ} (β : ℝ)
+    (hA : ((1 / 2 : ℝ) • wilsonNormalizedTransfer β).IsHermitian) (k : Fin m) :
+    |hA.eigenvalues k| ≤ 1 / 2 := by
+  rw [Matrix.IsHermitian.eigenvalues_eq hA k]
+  rw [Matrix.smul_mulVec]
+  have hunit : ∑ i : Fin m, ((hA.eigenvectorBasis k).ofLp i)^2 = 1 := by
+    have hcol := MassGapDiamond.unitary_column_norm hA.eigenvectorUnitary k
+    simpa using hcol
+  rw [show (1 / 2 : ℝ) • ((hA.eigenvectorBasis k).ofLp ⬝ᵥ (wilsonNormalizedTransfer β).mulVec (hA.eigenvectorBasis k).ofLp)
+      = (1 / 2 : ℝ) * ((hA.eigenvectorBasis k).ofLp ⬝ᵥ (wilsonNormalizedTransfer β).mulVec (hA.eigenvectorBasis k).ofLp) by rfl]
+  rw [abs_mul]
+  rw [abs_of_nonneg (by norm_num : 0 ≤ (1 / 2 : ℝ))]
+  have hle : |(hA.eigenvectorBasis k).ofLp ⬝ᵥ (wilsonNormalizedTransfer β).mulVec (hA.eigenvectorBasis k).ofLp| ≤ 1 := by
+    simpa [Matrix.dotProduct, Matrix.mulVec_apply, Matrix.row_apply] using
+      (wilsonNormalizedTransfer_quadratic_le β (hA.eigenvectorBasis k).ofLp)
+  calc |(1 / 2 : ℝ) * ((hA.eigenvectorBasis k).ofLp ⬝ᵥ (wilsonNormalizedTransfer β).mulVec (hA.eigenvectorBasis k).ofLp)|
+      ≤ (1 / 2 : ℝ) * 1 := mul_le_mul_of_nonneg_left hle (by norm_num)
+    _ = 1 / 2 := by ring
+
+/-- **The multi-plaquette Wightman limit at the equispaced angles** — instantiate
+`multi_plaquette_wightman_limit` with the half-normalized transfer matrix `T/2`, whose PSD is the scalar
+multiple of the normalized PSD, whose symmetry is inherited, and whose eigenvalues are `≤ 1/2` (the strict
+contraction). This discharges `hinner`/`hS`/`hK` for the equispaced Wilson-kernel model. -/
+theorem wilson_multi_plaquette_wightman_limit {m : ℕ} (β : ℝ) (θ : Fin m → ℝ) :
+    QM.WightmanHilbert (fun (f g : Fin m → ℝ) => ∑ i, ∑ j, f i * g j * (∑' d : ℕ, (((1 / 2 : ℝ) • wilsonNormalizedTransfer β) ^ d) i j)) ∧
+    QM.WightmanCovariance (fun x y => Real.exp (2 * β * Real.cos (x - y))) ∧
+    QM.WightmanLocality (fun i j => Real.exp (2 * β * Real.cos (θ i - θ j))) ∧
+    QM.WightmanVacuum (fun i j => Real.exp (2 * β * Real.cos (θ i - θ j))) := by
+  refine multi_plaquette_wightman_limit ((1 / 2 : ℝ) • wilsonNormalizedTransfer β) θ β ?_ ?_ (1 / 2 : ℝ) ?_ ?_ ?_
+  · exact Matrix.PosSemidef.smul (wilsonNormalizedTransfer_posSemidef β) (by norm_num : 0 ≤ (1 / 2 : ℝ))
+  · intro i j
+    rw [Matrix.smul_apply, Matrix.smul_apply]
+    rw [wilsonNormalizedTransfer_symm β i j]
+  · intro k
+    exact wilsonHalfTransfer_hlam β (Matrix.PosSemidef.smul (wilsonNormalizedTransfer_posSemidef β) (by norm_num : 0 ≤ (1 / 2 : ℝ))).1 k
+  · norm_num
+  · norm_num
