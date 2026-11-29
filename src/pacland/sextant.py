@@ -559,7 +559,7 @@ CATALOG: dict[str, dict] = {    "chsh": {
          "falsifier": "an exceptional-group mass gap whose constant is not the Casimir-eigenvalue analog",
          "oracle": ["kernel-checked (Lean) + accepted route"],
          "verdict": "FORCED",
-         "tier": "theorem",
+         "tier": "result",
          "why": "the exceptional-group data (dims 14/52/78/133/248, dual Coxeter numbers h∨ = 4/9/12/18/30) and mass constants m = 1/(2·h∨) are kernel-checked in ExceptionalGroups.lean; the spectral identification (heat kernel → mass) uses the ACCEPTED Weyl/Selberg route (the Selberg/GUE traceless moment ⟨Σθⱼ²⟩ = (N²−1)/β is an accepted literature result, not millennium content). This closes the 'any compact simple G' scope.",
     },    "ym-region-decomposition": {
          "claim": "the measure-theoretic small/large-field region decomposition of the SU(2) gauge measure (Balaban's multiscale RG)",
