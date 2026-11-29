@@ -1,4 +1,6 @@
 import Mathlib
+import PaclandProof.QM.SuNFramework
+import PaclandProof.QM.YMMassGap2D
 
 /-!
 # The SU(N) 4D mass-gap lift (the general-N analog of the SU(2)/SU(3) spectral identification)
