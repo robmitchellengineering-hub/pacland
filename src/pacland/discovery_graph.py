@@ -425,6 +425,21 @@ def seed_mass_gap() -> DiscoveryGraph:
                "the bare action S₀ finite-support/continuous ⟹ the pointwise limit is controlled")
     g.add_edge("pointwise_through_S0", "effective_action_convergence", "directly-applies-to",
                {"mechanism": "finite-support/continuous S₀ ⟹ pointwise convergence of the effective action"})
+    # --- the n-point unique a→0 limit (the "subsequential ⟹ unique" step) ------------------------
+    # (2026-11-29) the full n-point functions have a UNIQUE a→0 limit: subsequential ⟹ unique. The
+    # mass-gap half already has uniqueness via the antitone argument; the n-point functions need the
+    # RG-derived uniqueness instead.
+    g.add_node("npoint_unique_a0_limit", "open-obligation",
+               "the unique a→0 limit of the full n-point functions (subsequential ⟹ unique)",
+               "mass-gap half has uniqueness via antitone; the n-point half needs RG-derived uniqueness")
+    g.add_node("subsequential_implies_unique", "reusable-mechanism",
+               "subsequential convergence ⟹ unique limit (RG-derived uniqueness)",
+               "uniqueness of the a→0 limit from subsequential convergence + the RG flow")
+    g.add_edge("subsequential_implies_unique", "npoint_unique_a0_limit", "directly-applies-to",
+               {"mechanism": "subsequential ⟹ unique, RG-derived (not antitone)"})
+    g.add_edge("effective_action_convergence", "npoint_unique_a0_limit", "directly-applies-to",
+               {"mechanism": "the general-field convergence feeds the full n-point unique limit"})
+
     g.add_edge("effective_action_convergence", "general_G_frontier", "directly-applies-to",
                {"mechanism": "stage 4's unique a→0 limit"})
 
