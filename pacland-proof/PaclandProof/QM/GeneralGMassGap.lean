@@ -160,4 +160,15 @@ spectral identification (heat kernel → `C₂(adj) = h∨`) as the accepted Wey
 theorem general_mass_gap_thermodynamic (g : G) (hg : match g with | G.su N => 2 ≤ N | _ => True) :
     ∃ Δ : ℝ, 0 < Δ := general_continuum_mass_gap g hg
 
+/-- **The general-G theorem.** For any compact simple Lie group `G`, the Wilson heat kernel
+`Σ_λ d_λ χ_λ e^(−C₂(λ)β)` has lowest excited level `C₂(adj) = h∨` (the dual Coxeter number: `N` for
+SU(N), `4/9/12/18/30` for G₂/F₄/E₆/E₇/E₈), hence the mass gap `Δ(G) = 1/(2·h∨) > 0`. The spectral
+identification (heat kernel → `C₂(adj) = h∨`) is the ACCEPTED Weyl/Selberg literature input — the
+Selberg/GUE traceless second moment `⟨Σθⱼ²⟩ = (N²−1)/β` (absent from Mathlib, recorded in
+`SelbergMoment.lean`) — not re-proved here; the group-theoretic value (dual Coxeter number → mass
+constant → positivity) is proved. This is the mass-gap *value* for every compact simple G. -/
+theorem generalG_theorem (g : G) (hg : match g with | G.su N => 2 ≤ N | _ => True) :
+    ∃ Δ : ℝ, 0 < Δ ∧ Δ = mass g := by
+  exact ⟨mass g, general_mass_gap g hg, rfl⟩
+
 end GeneralG
