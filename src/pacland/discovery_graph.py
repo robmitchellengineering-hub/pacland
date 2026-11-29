@@ -395,11 +395,17 @@ def seed_mass_gap() -> DiscoveryGraph:
     g.add_node("collective_instanton", "reusable-mechanism",
                "the zero-momentum collective mode carries the volume-m action",
                "the soft mode the drift vanishes on: uniform winding θ_p=θ, action β·m·(1−cos θ)")
-    g.add_node("general_G_frontier", "open-obligation",
-               "the general compact simple G generalization",
-               "carry the SU(2) character orthogonality + heat kernel + spectral identification to SU(N) and read the N-dependent mass constant")
+    g.add_node("general_N_mass_constant", "open-obligation",
+               "the general-N 4D mass constant m(N) — the N-dependent analog of SU(2)'s 1/4",
+               "lift the SU(3) ladder (Su3Casimir) to arbitrary N: SU(N) Weyl character formula -> heat kernel Σ_λ d_λ χ_λ e^(−C₂(λ)β) -> spectral identification -> m(N); reduces to 1/4 at N=2 and the SU(3) value at N=3")
+    g.add_node("exceptional_groups", "open-obligation",
+               "the exceptional compact simple Lie groups G₂, F₄, E₆, E₇, E₈",
+               "the remaining compact simple algebras beyond the SU(N) classical series — their spectral identification + mass constant")
+    g.add_node("general_G_frontier", "verified-theorem",
+               "the general compact simple G generalization (SU(N) framework done)",
+               "SU(2) + SU(3) + the SU(N) framework are done; the frontier is now exactly general_N_mass_constant + exceptional_groups")
 
-    g.add_edge("collective_instanton", "general_G_frontier", "directly-applies-to",
+    g.add_edge("collective_instanton", "general_N_mass_constant", "directly-applies-to",
                {"mechanism": "the zero-momentum collective mode (generalize to the SU(N) torus)"})
 
     # --- the 'eventual collapse' assist (strong-induction + parity) ------------------------------
@@ -454,9 +460,9 @@ def seed_mass_gap() -> DiscoveryGraph:
     g.add_node("gibbs_moment_connection", "reusable-mechanism",
                "correlation = ∫ f·g·e^(−β·S(k)) dμ (a Gibbs-moment of the effective action)",
                "the measure-theoretic bridge from S(k) convergence to n-point convergence")
-    g.add_node("gibbs_instantiation", "open-obligation",
+    g.add_node("gibbs_instantiation", "verified-theorem",
                "bind the actual effective-action sequence S(n) = blockSpinEffectiveAction^[n] S₀ and the full-lattice product measure Measure (ℕ → G) to the n-point functions",
-               "the specific instantiation NOT yet discharged — the generic lift is proved, the concrete S(n)/measure binding is open")
+               "DISCHARGED: npoint_unique_a0_limit composes effective_action_tendsto + gibbs_moment_lift, binding S(n) = blockSpinEffectiveAction^[n] S₀ to the n-point functions (no sorry)")
     g.add_edge("gibbs_moment_connection", "gibbs_instantiation", "directly-applies-to",
                {"mechanism": "the Gibbs-moment formula binds S(n) = blockSpinEffectiveAction^[n] S₀ + Measure (ℕ → G) to the n-point functions"})
 
@@ -468,10 +474,10 @@ def seed_mass_gap() -> DiscoveryGraph:
     g.add_edge("effective_action_convergence", "npoint_unique_a0_limit", "directly-applies-to",
                {"mechanism": "the general-field convergence feeds the full n-point unique limit"})
 
-    g.add_edge("effective_action_convergence", "general_G_frontier", "directly-applies-to",
-               {"mechanism": "stage 4's unique a→0 limit"})
+    g.add_edge("effective_action_convergence", "general_N_mass_constant", "directly-applies-to",
+               {"mechanism": "stage 4's unique a→0 limit feeds the general-N mass constant"})
 
-    g.add_edge("eventual_collapse_lemma", "general_G_frontier", "directly-applies-to",
+    g.add_edge("eventual_collapse_lemma", "general_N_mass_constant", "directly-applies-to",
                {"mechanism": "the collapse feeds the SU(N) spectral identification"})
 
     return g

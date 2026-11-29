@@ -73,8 +73,8 @@ class TestDiscoveryGraph(unittest.TestCase):
 
     def test_seed_graph_is_wired(self):
         g = seed_mass_gap()
-        self.assertEqual(len(g.nodes), 31)
-        self.assertEqual(len(g.edges), 21)
+        self.assertEqual(len(g.nodes), 33)
+        self.assertEqual(len(g.edges), 20)
         # the transfer hypotheses are pending — no destination has been verified yet
         self.assertEqual(len(g.pending_hypotheses()), 4)
 
