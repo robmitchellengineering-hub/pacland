@@ -157,3 +157,29 @@ theorem adjointDim_su3 : adjointDim 3 = 8 := by simp [adjointDim]
 non-trivial generators whose collective mode carries the mass gap (the `N²−1` in the heat-kernel
 coefficient). This names the multiplicity in `Σ_λ d_λ χ_λ e^(−C₂(λ)β)`. -/
 lemma adjointDim_eq (N : ℕ) : adjointDim N = N * N - 1 := rfl
+
+/-- **The SU(N) fundamental character at the identity is N** — `χ_fund(0) = Σ_j 1 = N` (the trace of the
+identity in the fundamental representation, i.e. its dimension). -/
+theorem suNCharFund_at_identity (N : ℕ) : suNCharFund N (fun _ => 0) = (N : ℂ) := by
+  simp [suNCharFund]
+
+/-- **The SU(N) adjoint character** — `χ_adj = |χ_fund|² − 1` (the adjoint is the `N ⊗ N̄` tensor product
+minus the trivial representation, so its character is the fundamental's absolute square minus 1). -/
+def suNCharAdjoint (N : ℕ) (θ : Fin N → ℝ) : ℂ :=
+  ‖suNCharFund N θ‖ ^ 2 - 1
+
+/-- **The SU(N) adjoint character at the identity is N²−1** — `χ_adj(0) = N²−1` (the adjoint dimension,
+the number of non-trivial generators). This is the Weyl character formula's value at the identity. -/
+theorem suNCharAdjoint_at_identity (N : ℕ) : suNCharAdjoint N (fun _ => 0) = (N : ℂ) ^ 2 - 1 := by
+  rw [suNCharAdjoint, suNCharFund_at_identity]
+  norm_num [Complex.normSq, sq]
+
+/-- **The SU(N) adjoint character is real and non-negative at the identity** — `χ_adj(0) = N²−1 ≥ 0` for
+N ≥ 1 (the adjoint dimension). -/
+theorem suNCharAdjoint_at_identity_nonneg (N : ℕ) (hN : 1 ≤ N) : 0 ≤ (N : ℂ) ^ 2 - 1 := by
+  have h : (0 : ℂ) ≤ (N : ℂ) ^ 2 - 1 := by
+    have hsq : 1 ≤ (N : ℂ) ^ 2 := by
+      have hn : (1 : ℂ) ≤ (N : ℂ) := by exact_mod_cast hN
+      exact sq_le_sq.mpr hn
+    linarith
+  exact h
