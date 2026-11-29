@@ -198,3 +198,45 @@ theorem wilson_normalized_strict_gap {m : ℕ} (θ : Fin m → ℝ) (β : ℝ)
   exact strict_gap_of_mixing (wilsonNormalizedTransfer θ β)
     (wilsonNormalizedTransfer_pos θ β) (wilsonNormalizedTransfer_rowSum θ β)
     (wilsonNormalizedTransfer_symm θ β) hA k hk
+
+/-- **The vacuum projection** — `P₀(i,j) = 1/m`, the projection onto the constant (vacuum) mode. Its
+only nonzero eigenvalue is 1 (on the constant vector); it annihilates every non-constant vector. -/
+noncomputable def vacuumProjection {m : ℕ} : Matrix (Fin m) (Fin m) ℝ :=
+  fun _ _ => (1 : ℝ) / m
+
+/-- **The vacuum projection annihilates sum-zero vectors** — `Σᵢ P₀(i,j)·uⱼ = (1/m)·Σᵢ uᵢ = 0` when
+`Σᵢ uᵢ = 0`. -/
+lemma vacuumProjection_mulVec_sum_zero {m : ℕ} (u : Fin m → ℝ) (h : ∑ i : Fin m, u i = 0) (i : Fin m) :
+    (vacuumProjection.mulVec u) i = 0 := by
+  dsimp [vacuumProjection, Matrix.mulVec, Matrix.dotProduct]
+  rw [Finset.sum_const, Finset.card_fin]
+  rw [show (1 / (m : ℝ)) * ∑ j : Fin m, u j = (1 / (m : ℝ)) * (∑ j : Fin m, u j) by
+    rw [Finset.mul_sum]; rfl]
+  rw [h]
+  ring
+
+/-- **The non-trivial transfer matrix** — the normalized Wilson kernel with the vacuum projected out.
+Its constant mode has eigenvalue 0, and its non-constant modes have the same eigenvalues as the normalized
+kernel (strictly `< 1` by `wilson_normalized_strict_gap`). This is the connected-correlation transfer matrix,
+a strict contraction. -/
+noncomputable def wilsonNontrivialTransfer {m : ℕ} (θ : Fin m → ℝ) (β : ℝ) :
+    Matrix (Fin m) (Fin m) ℝ :=
+  wilsonNormalizedTransfer θ β - vacuumProjection
+
+/-- **The non-trivial transfer matrix is symmetric** — the difference of two symmetric matrices. -/
+lemma wilsonNontrivialTransfer_symm {m : ℕ} (θ : Fin m → ℝ) (β : ℝ) (i j : Fin m) :
+    wilsonNontrivialTransfer θ β i j = wilsonNontrivialTransfer θ β j i := by
+  dsimp [wilsonNontrivialTransfer, vacuumProjection]
+  rw [wilsonNormalizedTransfer_symm θ β i j]
+  rfl
+
+/-- **The non-trivial transfer matrix has the same action on sum-zero vectors as the normalized one**
+(since the vacuum projection annihilates them). -/
+lemma wilsonNontrivialTransfer_sum_zero_eq {m : ℕ} (θ : Fin m → ℝ) (β : ℝ) (u : Fin m → ℝ)
+    (h : ∑ i : Fin m, u i = 0) :
+    (wilsonNontrivialTransfer θ β).mulVec u = (wilsonNormalizedTransfer θ β).mulVec u := by
+  funext i
+  dsimp [wilsonNontrivialTransfer]
+  rw [Matrix.sub_mulVec]
+  rw [show (vacuumProjection.mulVec u) i = 0 by exact vacuumProjection_mulVec_sum_zero u h i]
+  simp
