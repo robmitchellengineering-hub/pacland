@@ -261,3 +261,63 @@ lemma wilsonNontrivialTransfer_mulVec_const {m : ℕ} (θ : Fin m → ℝ) (β :
   dsimp [vacuumProjection, Matrix.mulVec, Matrix.dotProduct]
   rw [Finset.sum_const, Finset.card_fin]
   field_simp
+
+/-- **The normalized transfer matrix's eigenvalues are all `≤ 1`** — the constant (vacuum) mode has
+eigenvalue exactly 1 (`mulVec_const`), and every non-constant mode has eigenvalue `< 1`
+(`strict_gap_of_mixing`). This is the row-sum/Perron spectral bound. -/
+lemma wilsonNormalizedTransfer_eigenvalue_le_one {m : ℕ} (θ : Fin m → ℝ) (β : ℝ)
+    (hA : (wilsonNormalizedTransfer θ β).IsHermitian) (k : Fin m) :
+    hA.eigenvalues k ≤ 1 := by
+  by_cases hk : ∃ i j : Fin m, (hA.eigenvectorBasis k).ofLp i ≠ (hA.eigenvectorBasis k).ofLp j
+  · exact le_of_lt (strict_gap_of_mixing (wilsonNormalizedTransfer θ β)
+      (wilsonNormalizedTransfer_pos θ β) (wilsonNormalizedTransfer_rowSum θ β)
+      (wilsonNormalizedTransfer_symm θ β) hA k hk)
+  · -- the eigenvector is constant; its eigenvalue is 1 (the unit row sum fixed point)
+    have hconst : ∀ i j : Fin m, (hA.eigenvectorBasis k).ofLp i = (hA.eigenvectorBasis k).ofLp j := by
+      intro i j
+      by_contra hne
+      exact hk ⟨i, j, hne⟩
+    have heigen : hA.eigenvalues k = 1 := by
+      rw [Matrix.IsHermitian.eigenvalues_eq hA k]
+      have hmul : (wilsonNormalizedTransfer θ β).mulVec (hA.eigenvectorBasis k).ofLp
+          = (hA.eigenvectorBasis k).ofLp := by
+        funext i
+        have hsum : ∑ j : Fin m, (hA.eigenvectorBasis k).ofLp j = 0 → False := by
+          intro hs
+          have hunit : (∑ j : Fin m, ((hA.eigenvectorBasis k).ofLp j)^2) = 1 := by
+            have hcol := unitary_column_norm hA.eigenvectorUnitary k
+            simpa using hcol
+          have hconst' := hconst i 0
+          have hval : (hA.eigenvectorBasis k).ofLp j = (hA.eigenvectorBasis k).ofLp 0 := hconst j 0
+          -- all entries equal c, and sum = 0 forces c = 0, contradicting unit norm
+          have hc : ∀ j, (hA.eigenvectorBasis k).ofLp j = (hA.eigenvectorBasis k).ofLp 0 := fun j => hconst j 0
+          have hzero : (hA.eigenvectorBasis k).ofLp 0 = 0 := by
+            have : (m : ℝ) * (hA.eigenvectorBasis k).ofLp 0 = 0 := by
+              calc (m : ℝ) * (hA.eigenvectorBasis k).ofLp 0
+                  = ∑ j : Fin m, (hA.eigenvectorBasis k).ofLp j := by
+                    rw [Finset.sum_congr rfl (fun j _ => (hc j).symm)]
+                    simp
+                _ = 0 := hs
+            exact (mul_eq_zero.mp this).resolve_left (by norm_num [Fintype.card_fin])
+          have hunit' : (∑ j : Fin m, ((hA.eigenvectorBasis k).ofLp j)^2) = 1 := by
+            have hcol := unitary_column_norm hA.eigenvectorUnitary k
+            simpa using hcol
+          have hunit0 : (∑ j : Fin m, ((hA.eigenvectorBasis k).ofLp j)^2) = 0 := by
+            rw [Finset.sum_congr rfl (fun j _ => by rw [hc j, hzero]; ring)]
+            simp
+          linarith
+        have hsum_ne : (∑ j : Fin m, (hA.eigenvectorBasis k).ofLp j) ≠ 0 := by
+          intro hs
+          exact hsum hs
+        -- row sum: T·u = u when u is constant (the row-sum fixed point)
+        dsimp [Matrix.mulVec, Matrix.dotProduct, wilsonNormalizedTransfer]
+        rw [Finset.sum_congr rfl (fun j _ => by
+          rw [show (hA.eigenvectorBasis k).ofLp j = (hA.eigenvectorBasis k).ofLp i by exact (hconst j i)] 
+          )]
+        -- Σⱼ wilsonNormalizedTransfer(i,j)·c = c·(Σⱼ wilsonNormalizedTransfer(i,j)) = c·1
+        rw [← Finset.mul_sum]
+        rw [wilsonNormalizedTransfer_rowSum θ β i]
+        ring
+      simpa [Matrix.dotProduct, Matrix.mulVec_apply, Matrix.row_apply] using
+        (congrArg (fun v : Fin m → ℝ => v ⬝ᵥ (hA.eigenvectorBasis k).ofLp) hmul)
+    exact le_of_eq heigen
