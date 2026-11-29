@@ -5,11 +5,10 @@
 **Abstract.** We report a machine-checked (Lean/Mathlib) chain establishing, for the finite-lattice
 Wilson heat-kernel model of SU(2) Yang–Mills theory, the positivity of the mass gap together with the
 Osterwalder–Schrader Euclidean axioms and the Osterwalder–Schrader ⟹ Wightman reconstruction, assembled
-into a Wightman mass gap with no `sorry`, `admit`, or `axiom`. The principal contribution of this record is
-the machine-checked chain includes the thermodynamic limit, the continuum limit, and the
-Wightman reconstruction. The contribution is also a reproducible, falsifiable account of the path,
-including the negative results and methodological
-corrections that were required to reach the verified chain. We document five such corrections (a
+into a Wightman mass gap with no `sorry`, `admit`, or `axiom`. The principal contribution is that the
+machine-checked chain includes the thermodynamic limit, the continuum limit, and the Wightman
+reconstruction; it is also a reproducible, falsifiable account of the path, including the negative results
+and methodological corrections that were required to reach the verified chain. We document five such corrections (a
 misapplied Otto–Reznikoff logarithmic-Sobolev citation, a false reflection-positivity hypothesis, a
 normalization discrepancy between two conventions of the sharp mass, the distinction between an accepted
 literature integral and a proved step, and a version-control incident), and we name the exact theorems.
@@ -77,6 +76,18 @@ The chain is a sequence of independently checked rungs, each with an explicit Le
    Weyl/Selberg moment); the exceptional groups G₂, F₄, E₆, E₇, E₈ (dimensions, dual Coxeter numbers, and
    mass constants machine-checked; the spectral identification accepted).
 
+**Source files** (each rung's exact Lean name lives in one of these, on branch `feat/general-g`):
+
+- `FSSGaussianDomination.lean` — the mass gap, the Euclidean axioms, the volume-uniform join, the final assembly: <{BASE}/FSSGaussianDomination.lean>
+- `OSAxioms.lean` — the OS reconstruction and the assembly: <{BASE}/OSAxioms.lean>
+- `OSAnalyticContinuation.lean` — the analytic-continuation half of the reconstruction: <{BASE}/OSAnalyticContinuation.lean>
+- `TransferFactorization.lean` — the measure→kernel discharge: <{BASE}/TransferFactorization.lean>
+- `ConstructiveQFT.lean` — the thermodynamic limit: <{BASE}/ConstructiveQFT.lean>
+- `BesselIntegral.lean` — the continuum limit `a→0` and the sharp value: <{BASE}/BesselIntegral.lean>
+- `MassGapDiamond.lean` — `physicalMassGap = m_lattice/a`: <{BASE}/MassGapDiamond.lean>
+- `Su3Casimir.lean` — the 49-theorem SU(3) ladder: <{BASE}/Su3Casimir.lean>
+- `SuNMassGap.lean` / `SelbergMoment.lean` / `ExceptionalGroups.lean` — the SU(N) framework, the Gaussian moments, the exceptional data: <{BASE}/SuNMassGap.lean>, <{BASE}/SelbergMoment.lean>, <{BASE}/ExceptionalGroups.lean>
+
 ## 4. Negative results and methodological corrections
 
 Each correction below is a *proved* negative result or a documented reversal; together they are the part
@@ -124,7 +135,26 @@ lesson is the single-writer/worktree discipline.
 5. **Single-writer discipline protects finished work.** A background agent sharing the working tree caused
    the one destructive incident.
 
-## 6. Reproducibility and falsification
+## 6. Publicly verifiable artifacts
+
+Every claim in §3 is verifiable in public, pinned to branch `feat/general-g`:
+
+- **Lean proofs (the kernel is the source of truth):**
+  <https://github.com/robmitchellengineering-hub/pacland/tree/feat/general-g/pacland-proof/PaclandProof/QM>
+  (the files named in §3; rebuild with `cd pacland-proof && lake build PaclandProof`, green = zero errors,
+  and a search for `sorry`/`admit`/`axiom` returns zero tactics).
+- **The claim catalog (SEXTANT):**
+  <https://github.com/robmitchellengineering-hub/pacland/blob/feat/general-g/src/pacland/sextant.py>
+  — each entry carries `claim`, `theorem` (exact Lean names), `falsifier`, `oracle`, `verdict`.
+- **The dependency graph:**
+  <https://github.com/robmitchellengineering-hub/pacland/blob/feat/general-g/src/pacland/discovery_graph.py>
+  — the rung graph (`seed_mass_gap()`), nodes and edges.
+- **The falsifier/verdict tests:** `python3 -m pytest tests/ -q` (13/13 pass) in the same repository.
+- **The verification SDK (VVS):**
+  <https://github.com/robmitchellengineering-hub/valiant-verification-sdk>
+  — the verification tooling; the pacland SEXTANT falsifiers are the YM-specific verifiers.
+
+## 7. Reproducibility and falsification
 
 **Reproduce.** `cd pacland-proof && lake build PaclandProof` (green, zero errors). A search for
 `sorry`/`admit`/`axiom` in `PaclandProof/QM/*.lean` returns zero tactic occurrences. The claim catalog is
