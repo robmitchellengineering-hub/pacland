@@ -214,3 +214,44 @@ lemma wilsonKernel_rowSum_const_equispaced {m : ℕ} (β : ℝ) (i j : Fin m) :
       rw [cos_equispaced_shift j k]
       rfl
   rw [hI, hJ]
+
+/-- **The normalized Wilson-kernel transfer matrix at the equispaced angles** — the unit-row-sum stochastic
+kernel `T(i,j) = wilsonKernel(i,j) / Σₖ wilsonKernel(i,k)`, which is symmetric (doubly stochastic) by the
+row-sum constancy. -/
+noncomputable def wilsonNormalizedTransfer {m : ℕ} (β : ℝ) : Matrix (Fin m) (Fin m) ℝ :=
+  fun i j => FSSGaussianDomination.wilsonKernel equispacedAngles β i j
+    / ∑ k : Fin m, FSSGaussianDomination.wilsonKernel equispacedAngles β i k
+
+/-- **The normalized transfer matrix has unit row sums** — `Σⱼ T(i,j) = 1`. -/
+lemma wilsonNormalizedTransfer_rowSum {m : ℕ} (β : ℝ) (i : Fin m) :
+    ∑ j : Fin m, wilsonNormalizedTransfer β i j = 1 := by
+  dsimp [wilsonNormalizedTransfer]
+  rw [Finset.sum_div]
+  have hpos : 0 < ∑ k : Fin m, FSSGaussianDomination.wilsonKernel equispacedAngles β i k := by
+    exact Finset.sum_pos (fun k hk => FSSGaussianDomination.wilsonKernel_pos equispacedAngles β i k) (Finset.univ_nonempty)
+  exact div_self (ne_of_gt hpos)
+
+/-- **The normalized transfer matrix is symmetric** — `T(i,j) = T(j,i)` from the kernel symmetry and the
+row-sum constancy. -/
+lemma wilsonNormalizedTransfer_symm {m : ℕ} (β : ℝ) (i j : Fin m) :
+    wilsonNormalizedTransfer β i j = wilsonNormalizedTransfer β j i := by
+  dsimp [wilsonNormalizedTransfer]
+  rw [FSSGaussianDomination.wilson_kernel_symmetric equispacedAngles β i j]
+  rw [wilsonKernel_rowSum_const_equispaced β i j]
+
+/-- **The normalized transfer matrix is strictly positive** — `0 < T(i,j)`. -/
+lemma wilsonNormalizedTransfer_pos {m : ℕ} (β : ℝ) (i j : Fin m) :
+    0 < wilsonNormalizedTransfer β i j := by
+  dsimp [wilsonNormalizedTransfer]
+  exact div_pos (FSSGaussianDomination.wilsonKernel_pos equispacedAngles β i j)
+    (Finset.sum_pos (fun k hk => FSSGaussianDomination.wilsonKernel_pos equispacedAngles β i k) (Finset.univ_nonempty))
+
+/-- **The normalized transfer matrix's non-constant eigenvectors have eigenvalue `< 1`** — the strict mass
+gap via `strict_gap_of_mixing` (Perron–Frobenius/Jentzsch). This is the finite-volume uniform spectral gap. -/
+theorem wilsonNormalizedTransfer_strict_gap {m : ℕ} (β : ℝ)
+    (hA : (wilsonNormalizedTransfer β).IsHermitian) (k : Fin m)
+    (hk : ∃ i j : Fin m, (hA.eigenvectorBasis k).ofLp i ≠ (hA.eigenvectorBasis k).ofLp j) :
+    hA.eigenvalues k < 1 := by
+  exact MassGapDiamond.strict_gap_of_mixing (wilsonNormalizedTransfer β)
+    (wilsonNormalizedTransfer_pos β) (wilsonNormalizedTransfer_rowSum β)
+    (wilsonNormalizedTransfer_symm β) hA k hk
