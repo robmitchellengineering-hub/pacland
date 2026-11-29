@@ -304,3 +304,17 @@ lemma posdef_iterate {α : Type*} [Fintype α] [DecidableEq α]
   induction' k with k ih generalizing K hK hKsym
   · simpa using hK
   · simpa [Function.iterate_succ_apply] using (ih (hF hK hKsym) (hFsym hKsym))
+
+/-- **The k-fold block-spin preserves PSD** — iterating the block-spin transform (the block kernel
+`K (f i) (f j) * K (g i) (g j)`) any number of times stays PSD and symmetric. This is the multiscale
+induction instantiated: reflection positivity survives every block-spin decimation step. -/
+lemma posdef_blockIterate {α : Type*} [Fintype α] [DecidableEq α] {K : α → α → ℝ}
+    (hK : QM.PosDefKernel K) (hKsym : ∀ i j, K i j = K j i) (f g : α → α) (k : ℕ) :
+    QM.PosDefKernel ((fun K : α → α → ℝ => fun i j => K (f i) (f j) * K (g i) (g j))^[k] K) := by
+  apply posdef_iterate
+  · intro K hK' hKsym'
+    exact posdef_block hK' hKsym' f g
+  · intro K hKsym' i j
+    rw [hKsym' (f i) (f j), hKsym' (g i) (g j)]
+  · exact hK
+  · exact hKsym
