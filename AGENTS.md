@@ -321,3 +321,14 @@ a wall just to produce output.** The deliverable is the actual answer (the numbe
 measurement), not a wall-classification or a note that it is hard. A wall may be reported only after
 the *same* blocker has persisted across three real attempts AND the concrete blocker is named —
 never as a substitute for doing the work.
+
+## Extrapolate from equivalent existing work (Lean theorem-building)
+
+When a new Lean rung is needed, do NOT prove from scratch. Find the closest existing Mathlib theorem
+(same mechanism) and compose/adapt it. Proven wins:
+- Cauchy -> unique limit: `cauchySeq_tendsto_of_complete`
+- exponential decay -> 0: `tendsto_const_mul_atBot_of_neg` (.mpr) + `Real.tendsto_exp_atBot`
+- metric Cauchy criterion: `Metric.cauchySeq_iff`
+- ε-N extraction from a Tendsto: `mem_atTop_sets.mp (hdec.eventually (Metric.ball_mem_nhds 0 hε))`
+- antitone subsequential -> full limit: `unique_limit_of_antitone_subseq` / `tendsto_iff_tendsto_subseq_of_antitone`
+The pattern: `Tendsto f atTop (nhds a)` -> `eventually` -> `mem_atTop_sets.mp` -> the ε-N witness.
