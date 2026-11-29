@@ -626,3 +626,10 @@ theorem reflect_blockSpin_not_commute_add :
   refine ⟨U, ?_⟩
   dsimp [blockSpinAdd]
   norm_num
+
+/-- **The constant action is a fixed point of the effective-action RG** — `blockSpinEffectiveAction
+(fun _ ↦ c) V = c`. The trivial (constant) action is invariant under the block-spin decimation, so the RG
+has a fixed point — the starting rung of the fixed-point convergence (stage 3). -/
+theorem blockSpinEffectiveAction_constant_fixed {G : Type*} [CommGroup G] (c : ℝ) (V : ℕ → G) :
+    blockSpinEffectiveAction (fun _ => c) V = c := by
+  dsimp [blockSpinEffectiveAction]
