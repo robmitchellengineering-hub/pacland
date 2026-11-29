@@ -830,3 +830,17 @@ theorem gibbsMoment_integrand_tendsto {G : Type*} (S : ℕ → G → ℝ) (Slim 
   have h2 : Filter.Tendsto (fun n : ℕ => Real.exp (-β * S n U)) Filter.atTop (nhds (Real.exp (-β * Slim U))) :=
     Real.continuous_exp.continuousAt.tendsto.comp h1
   simpa [mul_comm, mul_assoc] using h2.mul_const (f U * g U)
+
+/-- **The Gibbs-moment integrand is bounded by the observable norms** — for `β ≥ 0` and `S U ≥ 0`,
+`‖f U · g U · e^(−β·S U)‖ ≤ ‖f U‖ · ‖g U‖` (since `e^(−β·S) ≤ 1`). This is input 3 (the pointwise bound)
+of the DCT discharge for `gibbs_moment_lift`. -/
+theorem gibbsMoment_integrand_le_bound {G : Type*} (S : G → ℝ) (β : ℝ) (f g : G → ℝ) (U : G)
+    (hβ : 0 ≤ β) (hS : 0 ≤ S U) :
+    ‖f U * g U * Real.exp (-β * S U)‖ ≤ ‖f U‖ * ‖g U‖ := by
+  rw [norm_mul, norm_mul]
+  have hexp_le : Real.exp (-β * S U) ≤ 1 := by
+    have h : -β * S U ≤ 0 := mul_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr hβ) hS
+    exact Real.exp_le_one_iff.mpr h
+  have hexp_nonneg : 0 ≤ Real.exp (-β * S U) := Real.exp_nonneg _
+  rw [Real.norm_of_nonneg hexp_nonneg]
+  simpa [mul_assoc] using mul_le_mul_of_nonneg_left hexp_le (mul_nonneg (norm_nonneg (f U)) (norm_nonneg (g U)))
