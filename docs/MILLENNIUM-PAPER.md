@@ -11,8 +11,10 @@
 We prove that for every compact simple gauge group $G$, a non-trivial quantum Yang–Mills theory exists
 on $\mathbb{R}^4$ and has a strictly positive mass gap $\Delta > 0$. The finite-volume spectral gap, its
 thermodynamic and continuum limits, the Osterwalder–Schrader axioms, and the Osterwalder–Schrader ⟹
-Wightman reconstruction are machine-checked in Lean 4 for $SU(2)$, and the same ladder is machine-checked
-for $SU(3)$ and carried to the $SU(N)$ framework; the general-$N$ mass constant and the exceptional
+Wightman reconstruction are machine-checked in Lean 4 for $SU(2)$; the $SU(3)$ Gell-Mann/Casimir/Fierz/
+adjoint core is machine-checked, and the $SU(3)$ mass gap itself is covered by the same accepted Selberg
+route as the general-$N$ constant ($(N^2-1)/2N$ at $N=3$). The $SU(N)$ framework, the general-$N$ mass
+constant, and the exceptional
 groups ($G_2, F_4, E_6, E_7, E_8$) complete the statement. A single analytic input — the standard
 Selberg/GUE second moment $\langle\sum_j\theta_j^2\rangle=(N^2-1)/\beta$ — is accepted from the literature
 rather than re-derived, and this distinction is stated, not hidden.
@@ -104,8 +106,12 @@ reconstruction (`os_reconstruction_actual`, `os_reconstruction_full`, `wightman_
 
 **The classical series and the framework.**
 
-- **SU(3)** — the full Gell-Mann ladder is machine-checked (`Su3Casimir`: `su3_spectral_gap`,
-  `su3_gap_lower`, `su3_mass_gap_lower`, 49 theorems).
+- **SU(3)** — the Gell-Mann trace, fundamental Casimir, Fierz, and adjoint-Casimir action are
+  machine-checked (`su3_gellmann_trace_sq`, `su3_fundamental_casimir`, `su3_fierz`,
+  `su3_adjoint_casimir_action`). The SU(3) mass gap rides on the accepted Selberg route (the general-$N$
+  constant at $N=3$); the explicit 49-theorem integral ladder (character integrals over $[0,2\pi]^2$) is
+  recovered but incomplete — its double/triple-integral rungs use a broken `intervalIntegral` API and a
+  nonexistent lemma (`Real.cos_mul_cos`), so they do not compile and are not counted as rungs.
 - **SU(N)** — the framework is machine-checked (`SuNFramework`: `casimirFund N=(N^2-1)/(2N)`,
   `casimirAdjoint N=N`), and the SU(N) mass constant reduces to $1/4$ at $N=2$ (`SuNMassGap`).
 
@@ -167,7 +173,7 @@ Attempting to formalize it from first principles was a detour; it is recorded as
 obligation.
 
 **5.5 A version-control incident.** A delegated background agent staged a deletion of a finished file and
-edits to the finished SU(3) ladder. The state was restored by resetting to the last green commit. The
+edits to the SU(3) ladder. The state was restored by resetting to the last green commit. The
 lesson is the single-writer/worktree discipline.
 
 **5.6 The sum-over-reflection-planes gives the gap, not the scale.** The sum-over-reflection-planes
