@@ -510,3 +510,24 @@ SYMBOLIC object. -/
 noncomputable def blockSpinEffectiveAction {G : Type*} [CommGroup G]
     (S : (ℕ → G) → ℝ) : (ℕ → G) → ℝ :=
   fun V => S (blockSpinLift V)
+
+/-- **The canonical lift preserves the total holonomy** — the product of the `2n` lifted fine links equals
+the product of the `n` coarse links (the odd links contribute the identity, the even links carry the coarse
+field). So the effective action's holonomy content is the coarse field's holonomy: the lift is a
+holonomy-preserving section of the block-spin. -/
+theorem blockSpinLift_preserves_holonomy {G : Type*} [CommGroup G] (V : ℕ → G) (n : ℕ) :
+    (∏ i ∈ Finset.range (2 * n), blockSpinLift V i) = (∏ j ∈ Finset.range n, V j) := by
+  rw [prod_range_even_odd (blockSpinLift V) n]
+  have heven : (∏ a ∈ Finset.range n, blockSpinLift V (2 * a)) = ∏ a ∈ Finset.range n, V a := by
+    refine Finset.prod_congr rfl (fun a ha => ?_)
+    dsimp [blockSpinLift]
+    have h2a : Even (2 * a) := even_two_mul a
+    rw [if_pos h2a]
+    have hdiv : (2 * a) / 2 = a := Nat.mul_div_right a (by norm_num : 0 < 2)
+    rw [hdiv]
+  have hodd : (∏ a ∈ Finset.range n, blockSpinLift V (2 * a + 1)) = 1 := by
+    refine Finset.prod_eq_one (fun a ha => ?_)
+    dsimp [blockSpinLift]
+    have h2a1 : ¬ Even (2 * a + 1) := Nat.not_even_iff_odd.mpr (odd_two_mul_add_one a)
+    rw [if_neg h2a1]
+  rw [heven, hodd, mul_one]
