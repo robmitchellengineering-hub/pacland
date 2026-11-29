@@ -788,3 +788,15 @@ theorem effective_action_limit_fixed {G : Type*} [CommGroup G]
     blockSpinEffectiveAction (fun W => S (originLocalize W)) V = S (originLocalize V) := by
   dsimp [blockSpinEffectiveAction]
   rw [originLocalize_lift V]
+
+/-- **The effective action converges to the origin-localized limit** — for a finite-support action `S₀`, the
+sequence `k ↦ S(k) V` is eventually constant (equal to `S₀ (originLocalize V)`), so it converges to that
+unique limit. This is the effective-action convergence with uniqueness (stage 4's "subsequential ⟹ unique"
+at the effective-action level). -/
+theorem effective_action_tendsto {G : Type*} [CommGroup G]
+    (S : (ℕ → G) → ℝ) (V : ℕ → G) (N : ℕ) (hS : FiniteSupport S N) :
+    Filter.Tendsto (fun k : ℕ => (blockSpinEffectiveAction^[k] S) V) Filter.atTop
+      (nhds (S (originLocalize V))) := by
+  refine tendsto_const_nhds.congr' ?_
+  filter_upwards [Filter.eventually_ge_atTop N] with k hk
+  exact (effective_action_converges S V N hS k hk).symm
