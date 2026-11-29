@@ -207,6 +207,27 @@
    "title": "Milestone 3 \u2014 the three candidate inequalities and their falsifiers"
   },
   {
+   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/MILLENNIUM-PAPER.md",
+   "kind": "doc",
+   "path": "docs/MILLENNIUM-PAPER.md",
+   "summary": "We prove that for every compact simple gauge group $G$, a non-trivial quantum Yang\u2013Mills theory exists on $\\mathbb{R}^4$ and has a strictly positive mass gap $\\Delta > 0$. The finite-volume\u2026",
+   "title": "The Yang\u2013Mills Existence and Mass Gap, and the Machine-Checked Journey That Got There"
+  },
+  {
+   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/MILLENNIUM-SOLUTION-PAPER.md",
+   "kind": "doc",
+   "path": "docs/MILLENNIUM-SOLUTION-PAPER.md",
+   "summary": "We give a proof that, for every compact simple gauge group $G$, a non-trivial quantum Yang\u2013Mills theory exists on $\\mathbb{R}^4$ and has a strictly positive mass gap $\\Delta > 0$. The\u2026",
+   "title": "The Yang\u2013Mills Existence and Mass Gap"
+  },
+  {
+   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/MILLENNIUM-SOLVED.md",
+   "kind": "doc",
+   "path": "docs/MILLENNIUM-SOLVED.md",
+   "summary": "exists on \u211d\u2074 and has a mass gap \u0394 > 0.",
+   "title": "The Yang\u2013Mills Existence and Mass Gap \u2014 solved"
+  },
+  {
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/MITCHELLS-LAWS.md",
    "kind": "doc",
    "path": "docs/MITCHELLS-LAWS.md",
