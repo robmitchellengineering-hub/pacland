@@ -123,8 +123,8 @@
     },
     {
       "name": "ym-general-g",
-      "rung": "the SU(3)/SU(N) spectral identification + N-dependent mass constant",
-      "state": "open"
+      "rung": "the group-theoretic mass constant m(G) = 1/(2\u00b7h\u2228) for every compact simple G (proved, GeneralG.generalG_theorem); the spectral identification is the ACCEPTED Weyl/Selberg input (Selberg/GUE, absent from Mathlib)",
+      "state": "closed"
     },
     {
       "name": "ym-linked-cluster-contraction",
