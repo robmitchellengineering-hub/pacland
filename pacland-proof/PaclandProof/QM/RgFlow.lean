@@ -484,3 +484,29 @@ theorem blockSpin2D_preserves_holonomy {G : Type*} [CommGroup G] (U : ℕ → �
   rw [Finset.prod_congr rfl (fun a _ => prod_range_even_odd (fun j => U (2 * a) j) n)]
   rw [Finset.prod_congr rfl (fun a _ => prod_range_even_odd (fun j => U (2 * a + 1) j) n)]
   simp [blockSpin2D, Finset.prod_mul_distrib, mul_assoc, mul_comm, mul_left_comm]
+
+/-- **The canonical lift of a coarse field** — put the coarse links on the even sites and the identity on
+the odd sites. This is a section of the block-spin: `blockSpin (blockSpinLift V) = V`. -/
+noncomputable def blockSpinLift {G : Type*} [One G] (V : ℕ → G) : ℕ → G :=
+  fun i => if Even i then V (i / 2) else 1
+
+/-- **The canonical lift is a right inverse of the block-spin** — `blockSpin (blockSpinLift V) j = V j`.
+The block-spin is surjective, and the lift picks one fine representative of each coarse field. -/
+theorem blockSpin_blockSpinLift {G : Type*} [CommGroup G] (V : ℕ → G) (j : ℕ) :
+    QM.blockSpin (blockSpinLift V) j = V j := by
+  dsimp [QM.blockSpin, blockSpinLift]
+  have h2j : Even (2 * j) := even_two_mul j
+  have h2j1 : ¬ Even (2 * j + 1) := Nat.not_even_iff_odd.mpr (odd_two_mul_add_one j)
+  rw [if_pos h2j, if_neg h2j1]
+  have hdiv : (2 * j) / 2 = j := Nat.mul_div_right j (by norm_num : 0 < 2)
+  rw [hdiv]
+  simp
+
+/-- **The block-spin effective action (stage 1 of the Balaban induction)** — the coarse action `S(k+1)` is
+the fine action `S k` evaluated on the canonical lift: `S(k+1) V = S k (blockSpinLift V)`. This names the
+recursion the cross-scale induction iterates. The full measure-theoretic RG (integrating out the odd links
+against the Haar measure) is the deep content the later stages discharge; this def gives the honest
+SYMBOLIC object. -/
+noncomputable def blockSpinEffectiveAction {G : Type*} [CommGroup G]
+    (S : (ℕ → G) → ℝ) : (ℕ → G) → ℝ :=
+  fun V => S (blockSpinLift V)
