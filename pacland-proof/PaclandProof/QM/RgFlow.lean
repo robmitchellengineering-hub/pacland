@@ -712,3 +712,27 @@ theorem blockSpinEffectiveAction_identity_constant {G : Type*} [CommGroup G]
     (blockSpinEffectiveAction^[k] S) (fun _ => 1) = S (fun _ => 1) := by
   rw [blockSpinEffectiveAction_pow S (fun _ : ℕ => (1 : G)) k]
   rw [blockSpinLiftPow_identity k]
+
+/-- **The origin-localized field is a fixed point of the lift** — `blockSpinLift (i ↦ if i = 0 then g else 1)
+= (i ↦ if i = 0 then g else 1)`. The field with value `g` at the origin and the identity elsewhere is
+invariant, so the effective action at the origin-localized field is constant across scales. -/
+theorem blockSpinLift_origin_localized_fixed {G : Type*} [One G] (g : G) :
+    blockSpinLift (fun i : ℕ => if i = 0 then g else 1) = fun i : ℕ => if i = 0 then g else 1 := by
+  funext i
+  dsimp [blockSpinLift]
+  by_cases hi : i = 0
+  · subst hi
+    simp
+  · by_cases he : Even i
+    · rcases he with ⟨r, hr⟩
+      subst hr
+      have hr0 : r ≠ 0 := by
+        intro h
+        subst h
+        exact hi rfl
+      rw [← two_mul r]
+      rw [if_pos (even_two_mul r)]
+      rw [Nat.mul_div_right r (by norm_num : 0 < 2)]
+      simp [hr0]
+    · rw [if_neg he]
+      simp [hi]
