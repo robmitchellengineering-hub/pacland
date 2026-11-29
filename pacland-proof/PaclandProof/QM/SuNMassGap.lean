@@ -327,3 +327,22 @@ lemma integral_gaussian_moment (a b : ℝ) :
     exact (hderiv x).deriv
   simp [hderiv'] at hmain
   simpa using hmain
+
+/-- **The Weyl-weighted mass constant** — `m_Weyl(N) = d_adj/(2N) = (N²−1)/(2N)` = the fundamental Casimir
+(the actual transfer mass, the Weyl-measure normalization). This is the alternative to the unweighted
+`massConstant N = 1/(2N)`; the spectral identification (the Selberg second moment) decides which is the
+correct convention. -/
+def massConstantWeyl (N : ℕ) : ℝ := (adjointDim N : ℝ) / (2 * (N : ℝ))
+
+/-- **The Weyl-weighted mass constant equals the fundamental Casimir** — `m_Weyl(N) = (N²−1)/(2N) =
+casimirFund N` (the SU(N) fundamental Casimir's standard value). -/
+lemma massConstantWeyl_eq (N : ℕ) : massConstantWeyl N = ((N : ℝ) ^ 2 - 1) / (2 * (N : ℝ)) := by
+  simp [massConstantWeyl, adjointDim]
+
+/-- **The two mass-constant conventions differ by the adjoint dimension** — `m_Weyl(N) = m(N)·(N²−1)`
+(the Weyl-weighted mass is the unweighted `1/(2N)` scaled by `d_adj = N²−1`). This records the
+normalization tension: at N=2, `m_Weyl = 1/4·3 = 3/4` while the goal's unweighted `m(2) = 1/4`. -/
+lemma massConstantWeyl_vs_massConstant (N : ℕ) :
+    massConstantWeyl N = massConstant N * ((N : ℝ) ^ 2 - 1) := by
+  rw [massConstantWeyl_eq, massConstant]
+  simp [casimirAdjoint, div_eq_mul_inv, mul_assoc, mul_comm, mul_left_comm]
