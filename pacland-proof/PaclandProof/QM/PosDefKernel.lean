@@ -148,3 +148,60 @@ theorem volume_uniform_psd {α : Type*} [Fintype α] (K : ℕ → α → α → 
     PosDefKernel Klim := posdef_of_tendsto K Klim hlim hK
 
 end QM
+
+/-- **The Schur product theorem** — the entrywise product of two symmetric PSD kernels is PSD. -/
+lemma posdef_hadamard {α : Type*} [Fintype α] [DecidableEq α] {K L : α → α → ℝ}
+    (hK : QM.PosDefKernel K) (hL : QM.PosDefKernel L)
+    (hKsym : ∀ i j, K i j = K j i) (hLsym : ∀ i j, L i j = L j i) :
+    QM.PosDefKernel (fun i j => K i j * L i j) := by
+  intro c
+  let A : Matrix α α ℝ := fun i j => K i j
+  let B : Matrix α α ℝ := fun i j => L i j
+  have hA : A.PosSemidef := by
+    constructor
+    · rw [Matrix.IsHermitian]
+      ext i j
+      rw [Matrix.conjTranspose_apply A j i]
+      dsimp [A]
+      exact hKsym j i
+    · intro x
+      dsimp [A]
+      change 0 ≤ x.sum (fun i xi => x.sum (fun j xj => xi * K i j * xj))
+      have h1 : x.sum (fun i xi => x.sum (fun j xj => xi * K i j * xj))
+          = ∑ i, ∑ j, (x i) * K i j * (x j) := by
+        rw [Finsupp.sum_fintype x (fun i xi => x.sum (fun j xj => xi * K i j * xj)) (by intro i; simp [Finsupp.sum])]
+        refine Finset.sum_congr rfl (fun i _ => ?_)
+        rw [Finsupp.sum_fintype x (fun j xj => (x i) * K i j * xj) (by intro j; simp [Finsupp.sum])]
+      rw [h1]
+      simpa [mul_comm, mul_left_comm, mul_assoc] using (hK (fun i => x i))
+  have hB : B.PosSemidef := by
+    constructor
+    · rw [Matrix.IsHermitian]
+      ext i j
+      rw [Matrix.conjTranspose_apply B j i]
+      dsimp [B]
+      exact hLsym j i
+    · intro x
+      dsimp [B]
+      change 0 ≤ x.sum (fun i xi => x.sum (fun j xj => xi * L i j * xj))
+      have h1 : x.sum (fun i xi => x.sum (fun j xj => xi * L i j * xj))
+          = ∑ i, ∑ j, (x i) * L i j * (x j) := by
+        rw [Finsupp.sum_fintype x (fun i xi => x.sum (fun j xj => xi * L i j * xj)) (by intro i; simp [Finsupp.sum])]
+        refine Finset.sum_congr rfl (fun i _ => ?_)
+        rw [Finsupp.sum_fintype x (fun j xj => (x i) * L i j * xj) (by intro j; simp [Finsupp.sum])]
+      rw [h1]
+      simpa [mul_comm, mul_left_comm, mul_assoc] using (hL (fun i => x i))
+  have hhad : (A.hadamard B).PosSemidef := Matrix.PosSemidef.hadamard hA hB
+  have hquad : 0 ≤ ∑ i, ∑ j, c i * c j * (K i j * L i j) := by
+    have h' := hhad.2 (Finsupp.equivFunOnFinite.symm c)
+    dsimp [A, B] at h'
+    change 0 ≤ (Finsupp.equivFunOnFinite.symm c).sum (fun i xi => (Finsupp.equivFunOnFinite.symm c).sum (fun j xj => xi * (K i j * L i j) * xj)) at h'
+    have h1 : (Finsupp.equivFunOnFinite.symm c).sum (fun i xi => (Finsupp.equivFunOnFinite.symm c).sum (fun j xj => xi * (K i j * L i j) * xj))
+        = ∑ i, ∑ j, c i * c j * (K i j * L i j) := by
+      rw [Finsupp.sum_fintype (Finsupp.equivFunOnFinite.symm c) (fun i xi => (Finsupp.equivFunOnFinite.symm c).sum (fun j xj => xi * (K i j * L i j) * xj)) (by intro i; simp [Finsupp.sum])]
+      refine Finset.sum_congr rfl (fun i _ => ?_)
+      rw [Finsupp.sum_fintype (Finsupp.equivFunOnFinite.symm c) (fun j xj => (Finsupp.equivFunOnFinite.symm c) i * (K i j * L i j) * xj) (by intro j; simp [Finsupp.sum])]
+      simp [mul_comm, mul_left_comm, mul_assoc]
+    rw [h1] at h'
+    exact h'
+  exact hquad
