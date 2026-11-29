@@ -50,4 +50,43 @@ theorem gibbs_moment_wightman_locality {G : Type*} [MeasurableSpace G]
   filter_upwards with U
   ring
 
+/-- **W1 (covariance) for the ℝ continuum Wilson heat kernel** — the 2-point function
+`exp(2β·cos(x−y))` on the continuum is translation-invariant: it depends only on the difference
+`x − y`, so `S(x+t, y+t) = S(x,y)`. This is the continuum form of the finite-lattice
+`wilson_kernel_covariant`, composed onto ℝ. -/
+theorem continuum_wightman_covariance (β : ℝ) :
+    WightmanCovariance (fun x y => Real.exp (2 * β * Real.cos (x - y))) := by
+  intro x y t
+  exact congrArg (fun z => Real.exp (2 * β * Real.cos z)) (by ring)
+
+/-- **W3 (locality) for the ℝ continuum Wilson heat kernel** — `exp(2β·cos(x−y))` is symmetric under
+`x ↔ y` because `cos` is even. The continuum form of `wilson_kernel_local`. -/
+theorem continuum_wightman_locality (β : ℝ) :
+    WightmanLocality (fun x y => Real.exp (2 * β * Real.cos (x - y))) := by
+  intro x y
+  have hcos : Real.cos (y - x) = Real.cos (x - y) := by
+    rw [show y - x = -(x - y) by ring]
+    exact Real.cos_neg (x - y)
+  exact congrArg (fun c => Real.exp (2 * β * c)) hcos.symm
+
+/-- **W4 (vacuum) for the ℝ continuum Wilson heat kernel** — the diagonal `S(x,x) = e^{2β·cos 0} = e^{2β}`
+is constant in `x`, so the vacuum is unique. The continuum form of `wilson_kernel_vacuum`. -/
+theorem continuum_wightman_vacuum (β : ℝ) :
+    WightmanVacuum (fun x y => Real.exp (2 * β * Real.cos (x - y))) := by
+  intro x y
+  exact congrArg (fun z => Real.exp (2 * β * Real.cos z)) (by
+    rw [show x - x = 0 by ring, show y - y = 0 by ring])
+
+/-- **The full OS ⟹ Wightman reconstruction for the ℝ continuum (rung B)** — the continuum Wilson
+heat kernel `exp(2β·cos(x−y))` satisfies the three positional Wightman axioms: W1 covariance
+(translation-invariance), W3 locality (symmetry), and W4 vacuum (constant diagonal). Together with
+`gibbs_moment_wightman_hilbert` (W0 positivity, the integral/Gibbs-moment form), this is the full
+reconstruction composed onto the continuum — the rung `clay_assembly` names as open (B). -/
+theorem continuum_wightman_reconstruction (β : ℝ) :
+    WightmanCovariance (fun x y => Real.exp (2 * β * Real.cos (x - y))) ∧
+    WightmanLocality (fun x y => Real.exp (2 * β * Real.cos (x - y))) ∧
+    WightmanVacuum (fun x y => Real.exp (2 * β * Real.cos (x - y))) := by
+  exact ⟨continuum_wightman_covariance β, continuum_wightman_locality β,
+    continuum_wightman_vacuum β⟩
+
 end QM

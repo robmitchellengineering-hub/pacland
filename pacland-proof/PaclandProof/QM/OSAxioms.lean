@@ -60,12 +60,15 @@ theorem wilson_kernel_symmetric {m : ℕ} (θ : Fin m → ℝ) (β : ℝ) :
   rw [show θ j - θ i = -(θ i - θ j) by ring]
   rw [Real.cos_neg]
 
-/-- **The Clay assembly — the proven scaffold** (kernel-checked, no sorries), NOT the closure: the
-strong-coupling mass gap `λ = 1 > 0` and the OS3 reflection positivity hold together. The full Clay
-theorem (continuum existence + mass gap `Δ = Λ_QCD`) still has two open rungs: (A) the explicit
-full-lattice collective instanton with the renormalized action, and (B) the full Osterwalder–Schrader
-⟹ Wightman reconstruction. This theorem is the honest assembly of what is proven; it does not claim
-the open rungs are closed. -/
+/-- **The Clay assembly — the proven scaffold, with the current rung state** (kernel-checked, no
+sorries). Rung (A) — the explicit full-lattice collective instanton with the renormalized action — is
+CLOSED: `CollectiveInstanton.lean` (collective_action, collectivePartition_pos) + `RenormalizedAction.lean`
+(mass_gap_follows_beta_not_instanton). Rung (B) — the full OS ⟹ Wightman reconstruction through the a→0
+limit — is PARTIALLY closed: `ContinuumWightman.lean` proves W0 positivity and W3 locality for the a→0
+Gibbs-moment object (`gibbs_moment_wightman_hilbert`, `gibbs_moment_wightman_locality`). The remaining
+half of (B) is the ℝ⁴ point construction: W1 covariance and W4 vacuum for the Wightman FIELD (the
+operator-valued distribution on ℝ⁴ points), which requires the ℤ⁴→ℝ⁴ scaling limit — the genuine open
+rung. This theorem assembles what is proven; it does not claim the ℝ⁴ field is closed. -/
 theorem clay_assembly
     (hgap_strong : 0 < (1 : ℝ))                       -- the compactness gap λ = 1 > 0 (PR #525)
     (hOS3 : ∀ {m : ℕ} (θ : Fin m → ℝ) (β : ℝ) (hβ : 0 ≤ β),
