@@ -633,3 +633,20 @@ has a fixed point — the starting rung of the fixed-point convergence (stage 3)
 theorem blockSpinEffectiveAction_constant_fixed {G : Type*} [CommGroup G] (c : ℝ) (V : ℕ → G) :
     blockSpinEffectiveAction (fun _ => c) V = c := by
   dsimp [blockSpinEffectiveAction]
+
+/-- **The identity field is a fixed point of the lift** — `blockSpinLift (fun _ ↦ 1) = fun _ ↦ 1`. -/
+theorem blockSpinLift_identity {G : Type*} [One G] :
+    blockSpinLift (fun _ : ℕ => (1 : G)) = fun _ : ℕ => (1 : G) := by
+  funext i
+  dsimp [blockSpinLift]
+  by_cases h : Even i <;> simp [h]
+
+/-- **The identity field is a fixed point of the k-fold lift** — `blockSpinLiftPow (fun _ ↦ 1) k = fun _ ↦ 1`.
+The trivial gauge field is invariant at every scale, so the effective action at the trivial field is constant
+— the RG fixes the trivial (confining) vacuum. -/
+theorem blockSpinLiftPow_identity {G : Type*} [One G] (k : ℕ) :
+    blockSpinLiftPow (fun _ : ℕ => (1 : G)) k = fun _ : ℕ => (1 : G) := by
+  induction' k with k ih
+  · rfl
+  · rw [blockSpinLiftPow]
+    rw [ih, blockSpinLift_identity]
