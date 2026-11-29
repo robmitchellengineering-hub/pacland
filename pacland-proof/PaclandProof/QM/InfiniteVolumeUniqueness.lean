@@ -41,11 +41,40 @@ theorem unique_limit_of_cauchy (m : ℕ → ℝ) (hcauchy : CauchySeq m) :
     ∃ Δ : ℝ, Tendsto m atTop (nhds Δ) :=
   cauchySeq_tendsto_of_complete hcauchy
 
-/-- **Uniqueness is preserved under extraction.** If the full sequence has a limit, every subsequence
-converges to the same limit — the uniqueness statement in the "all subsequential limits agree" form. -/
-theorem unique_limit_subseq_agree (m : ℕ → ℝ) {Δ : ℝ} (hlim : Tendsto m atTop (nhds Δ))
-    (φ : ℕ → ℕ) (hφ : Tendsto φ atTop atTop) :
-    Tendsto (fun n => m (φ n)) atTop (nhds Δ) :=
-  hlim.comp hφ
+/-- **Clustering ⟹ Cauchy.** If the finite-volume correlators satisfy exponential clustering
+`|m V₁ − m V₂| ≤ C·e^(−c·min(V₁,V₂))` (the boundary effects decay exponentially — the mass gap), then
+they form a Cauchy sequence, so their V→∞ limit is unique. This is the input that, with
+`unique_limit_of_cauchy`, closes the external repo's subsequential ambiguity: clustering forces the
+full (not merely subsequential) convergence. -/
+theorem clustering_implies_cauchy (m : ℕ → ℝ) (C c : ℝ) (hC : 0 ≤ C) (hc : 0 < c)
+    (hclust : ∀ V₁ V₂ : ℕ, |m V₁ - m V₂| ≤ C * Real.exp (-c * (min V₁ V₂ : ℝ))) :
+    CauchySeq m := by
+  rw [Metric.cauchySeq_iff]
+  intro ε hε
+  have hdec : Tendsto (fun N : ℕ => C * Real.exp (-c * (N : ℝ))) atTop (nhds 0) := by
+    have htoBot : Tendsto (fun N : ℕ => (-c * (N : ℝ))) atTop atBot := by
+      exact (tendsto_const_mul_atBot_of_neg (by linarith : (-c : ℝ) < 0)).mpr tendsto_natCast_atTop_atTop
+    have hexp : Tendsto (fun N : ℕ => Real.exp (-c * (N : ℝ))) atTop (nhds 0) :=
+      Real.tendsto_exp_atBot.comp htoBot
+    simpa using (hexp.const_mul C)
+  have hball : {x : ℝ | dist x 0 < ε} ∈ nhds (0 : ℝ) := Metric.ball_mem_nhds (0 : ℝ) hε
+  rcases (mem_atTop_sets.mp (hdec.eventually hball)) with ⟨N, hN⟩
+  refine ⟨N, ?_⟩
+  intro V₁ hV₁ V₂ hV₂
+  have hmin : N ≤ min V₁ V₂ := le_min hV₁ hV₂
+  have hle : C * Real.exp (-c * (min V₁ V₂ : ℝ)) ≤ C * Real.exp (-c * (N : ℝ)) := by
+    have hmono : (-c * (min V₁ V₂ : ℝ)) ≤ (-c * (N : ℝ)) := by
+      exact mul_le_mul_of_nonpos_left (by exact_mod_cast hmin) (by linarith : (-c : ℝ) ≤ 0)
+    exact mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr hmono) hC
+  have hεN : C * Real.exp (-c * (N : ℝ)) < ε := by
+    have hnonneg : 0 ≤ C * Real.exp (-c * (N : ℝ)) :=
+      mul_nonneg hC (le_of_lt (Real.exp_pos _))
+    have hdist : dist (C * Real.exp (-c * (N : ℝ))) 0 < ε := hN N (le_refl N)
+    rw [Real.dist_eq, sub_zero, abs_of_nonneg hnonneg] at hdist
+    exact hdist
+  calc
+    |m V₁ - m V₂| ≤ C * Real.exp (-c * (min V₁ V₂ : ℝ)) := hclust V₁ V₂
+    _ ≤ C * Real.exp (-c * (N : ℝ)) := hle
+    _ < ε := hεN
 
 end QM
