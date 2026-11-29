@@ -43,3 +43,11 @@ bridge: `PosDefKernel` (QM/PosDefKernel.lean:25, `∀ c, 0 ≤ Σ cᵢcⱼK(i,j)
 `Matrix.PosSemidef` (Mathlib, `M.IsHermitian ∧ ∀ x : α →₀ ℝ, 0 ≤ x.sum (fun i xi => x.sum (fun j xj => xi * M i j * xj))`,
 Finsupp). Both `Matrix.PosSemidef.hadamard` (Schur product) and `Finsupp.sum_fintype` are in Mathlib; the
 bridge needs a two-level `Finsupp.sum_fintype` rewrite + the `IsHermitian` proof (`Aᴴ = A` for symmetric).
+
+## OS3-under-decimation — LANDED (round 90)
+The reflection positivity survives one block-spin decimation, at both the abstract and Wilson-kernel level:
+- `posdef_hadamard` (PosDefKernel.lean:153) — Schur product: entrywise product of symmetric PSD kernels is PSD.
+- `posdef_submatrix` (:213) — reindexing/pullback under any map f preserves PSD (Matrix.PosSemidef.submatrix).
+- `posdef_block` (:252) — block kernel K(f i)(f j)*K(g i)(g j) is PSD (block-spin decimation).
+- `wilson_block_posdef` (FSSGaussianDomination.lean:400) — the Wilson kernel's reflection positivity survives block-spin.
+The remaining deep step is the cross-scale induction (block-spin preserves FSS/cluster bounds, iterated to a unique a→0 limit).
