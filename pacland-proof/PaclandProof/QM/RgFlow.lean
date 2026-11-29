@@ -659,3 +659,11 @@ theorem blockSpinLiftPow_origin {G : Type*} [One G] (V : ℕ → G) (k : ℕ) :
   induction' k with k ih
   · rfl
   · simp [blockSpinLiftPow, blockSpinLift, even_two_mul, ih]
+
+/-- **An odd site is sent to the identity** — `blockSpinLift V i = 1` when `i` is odd. The odd links carry
+the identity, so the k-fold lift collapses every odd site (and, by recursion, every non-zero site) to the
+identity — the first step of the pointwise convergence to the origin-localized fixed point. -/
+theorem blockSpinLift_odd {G : Type*} [One G] (V : ℕ → G) {i : ℕ} (hi : Odd i) :
+    blockSpinLift V i = 1 := by
+  dsimp [blockSpinLift]
+  rw [if_neg (Nat.not_even_iff_odd.mpr hi)]
