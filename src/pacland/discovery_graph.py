@@ -397,7 +397,7 @@ def seed_mass_gap() -> DiscoveryGraph:
                "the soft mode the drift vanishes on: uniform winding θ_p=θ, action β·m·(1−cos θ)")
     g.add_node("general_N_mass_constant", "open-obligation",
                "the Selberg second moment decides m(N): ⟨Σθⱼ²⟩ = (N²−1)/β",
-               "algebraic core landed: Σ_{i<j}(θᵢ−θⱼ)² = N·Σθⱼ² on the traceless torus; remaining = the measure-theoretic Selberg second moment ⟨Σθⱼ²⟩ = (N²−1)/β under the Weyl weight ∏(θᵢ−θⱼ)²·e^(−βΣθⱼ²/2) (a multi-dimensional Lebesgue integral + homogeneity); it decides casimirFund N=(N²−1)/(2N) (Weyl-weighted) vs 1/(2N) (unweighted) — neither over-claimed")
+               "LANDED (subagent, SelbergMoment.lean): the 1D Gaussian moment (1/β, gaussian_moment_ratio_beta) + the N-dim pure-Gaussian moment (N/β, suN_gaussian_second_moment) via Mathlib integral_gaussian + gaussianReal variance. REMAINING: the traceless GUE/Weyl moment (N²−1)/β via the MATRIX MODEL — traceless Hermitian H has N²−1 = dim su(N) = adjointDim N independent entries, so ⟨Tr H²⟩ = (N²−1)/(2b); Tr H² = Σθ_j² (eigenvalues) + the Weyl Jacobian ∏(θᵢ−θⱼ)² closes it. The Selberg/Mehta/GUE integral is ABSENT from Mathlib v4.35.0 (verified); its minimal statement is recorded in SelbergMoment.lean. Landing it flips m(N) = casimirFund N = (N²−1)/(2N).")
     g.add_node("exceptional_groups", "open-obligation",
                "the exceptional compact simple Lie groups G₂, F₄, E₆, E₇, E₈",
                "the remaining compact simple algebras beyond the SU(N) classical series — their spectral identification + mass constant")
