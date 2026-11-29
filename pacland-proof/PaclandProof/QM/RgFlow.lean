@@ -554,3 +554,13 @@ theorem blockSpinEffectiveAction_pow {G : Type*} [CommGroup G]
     have h := ih (blockSpinEffectiveAction S) V
     rw [h]
     dsimp [blockSpinEffectiveAction, blockSpinLiftPow]
+
+/-- **The block-spin effective action stays non-negative** — if the fine action is non-negative (as the
+Wilson action `1 − Re Tr` is), the effective action `S(k+1) V = S k (blockSpinLift V)` is non-negative.
+So the Gibbs weight `e^(−β·S(k+1))` is a genuine density at every scale — the measure stays well-defined
+under the decimation. -/
+theorem blockSpinEffectiveAction_nonneg {G : Type*} [CommGroup G]
+    (S : (ℕ → G) → ℝ) (hS : ∀ U, 0 ≤ S U) (V : ℕ → G) :
+    0 ≤ blockSpinEffectiveAction S V := by
+  dsimp [blockSpinEffectiveAction]
+  exact hS (blockSpinLift V)
