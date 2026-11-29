@@ -817,3 +817,16 @@ deep, open `gibbs_moment_lift` step — this def names the object, not the proof
 noncomputable def gibbsMoment {G : Type*} [MeasurableSpace G]
     (S : G → ℝ) (μ : MeasureTheory.Measure G) (β : ℝ) (f g : G → ℝ) : ℝ :=
   ∫ U, f U * g U * Real.exp (-β * S U) ∂μ
+
+/-- **The Gibbs-moment integrand converges pointwise** — if the actions `S n U` converge to `Slim U`, then
+`f U · g U · e^(−β·S n U)` converges to `f U · g U · e^(−β·Slim U)` (the `exp` continuity + constant
+multiplication). This is the pointwise-convergence input (`h_lim`) of the DCT discharge for `gibbs_moment_lift`. -/
+theorem gibbsMoment_integrand_tendsto {G : Type*} (S : ℕ → G → ℝ) (Slim : G → ℝ) (β : ℝ) (f g : G → ℝ) (U : G)
+    (hS : Filter.Tendsto (fun n : ℕ => S n U) Filter.atTop (nhds (Slim U))) :
+    Filter.Tendsto (fun n : ℕ => f U * g U * Real.exp (-β * S n U)) Filter.atTop
+      (nhds (f U * g U * Real.exp (-β * Slim U))) := by
+  have h1 : Filter.Tendsto (fun n : ℕ => -β * S n U) Filter.atTop (nhds (-β * Slim U)) :=
+    hS.const_mul (-β)
+  have h2 : Filter.Tendsto (fun n : ℕ => Real.exp (-β * S n U)) Filter.atTop (nhds (Real.exp (-β * Slim U))) :=
+    Real.continuous_exp.continuousAt.tendsto.comp h1
+  simpa [mul_comm, mul_assoc] using h2.mul_const (f U * g U)
