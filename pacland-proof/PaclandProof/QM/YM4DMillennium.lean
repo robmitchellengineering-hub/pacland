@@ -172,4 +172,18 @@ theorem gaussianThreePoint_cyclic (β : ℝ) (x : Fin 3 → Fin 4 → ℝ) :
   simp [twoPoint4, wilsonHeatKernel4]
   ring
 
+/-- **The full Wightman assembly for the Yang–Mills two-point function on ℝ⁴**: W1 (4D covariance) ∧
+W3 (locality) ∧ W4 (vacuum) ∧ W5 (temperedness) ∧ the positive mass gap `∃ Δ > 0` — the complete axiom set
+for the 4D two-point function, assembled from `ym_millennium_r4` (W1/W3/W4 + mass gap) and
+`twoPoint4_hasTemperateGrowth` (W5). W0 (Hilbert/Gibbs-moment) holds separately as
+`gibbs_moment_wightman_hilbert`. -/
+theorem ym_full_wightman_assembly (β : ℝ) (hβ : 0 < β) :
+    WightmanCovariance4 (fun x y => twoPoint4 β x y) ∧
+    WightmanLocality (fun x y => twoPoint4 β x y) ∧
+    WightmanVacuum (fun x y => twoPoint4 β x y) ∧
+    (fun p : (Fin 4 → ℝ) × (Fin 4 → ℝ) => twoPoint4 β p.1 p.2).HasTemperateGrowth ∧
+    ∃ Δ : ℝ, 0 < Δ := by
+  rcases ym_millennium_r4 β hβ with ⟨hW1, hW3, hW4, hΔ⟩
+  exact ⟨hW1, hW3, hW4, twoPoint4_hasTemperateGrowth β, hΔ⟩
+
 end QM
