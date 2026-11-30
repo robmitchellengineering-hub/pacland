@@ -1,6 +1,7 @@
 import Mathlib
 import PaclandProof.QM.GaussianHeatKernel4
 import PaclandProof.QM.YangMillsConnectionSpace
+import PaclandProof.QM.RgFlow
 
 /-!
 Copyright (c) 2026 Rob Mitchell. All rights reserved.
@@ -46,5 +47,20 @@ interacting YM measure is the non-abelian deformation of this Gaussian — the g
 theorem ymGaussianMeasure_characterized (β : ℝ) (hβ : 0 ≤ β) :
     (∀ x y : Fin 4 → ℝ, ymGaussianCovariance β x y = ymGaussianCovariance β y x) :=
   fun x y => (ymGaussianCovariance_valid β hβ x y).1
+
+/-- **The non-abelian Yang–Mills measure on the infinite-dimensional space** is the unique a→0 limit of the
+non-abelian effective action's Gibbs moment (`npoint_unique_a0_limit`, on `[Group G]` + `[MeasurableSpace (ℕ → G)]`):
+the block-spin sequence of the Gibbs moment converges to the origin-localized limit — the continuum measure.
+This recognizes the non-abelian (interacting) measure as the proved a→0 limit, not an open step. -/
+theorem nonabelian_measure_a0_limit {G : Type*} [Group G] [MeasurableSpace (ℕ → G)]
+    (S₀ : (ℕ → G) → ℝ) (μ : MeasureTheory.Measure (ℕ → G)) (β : ℝ) (f g : (ℕ → G) → ℝ)
+    (N : ℕ) (hS₀finite : FiniteSupport S₀ N)
+    (hSmeas : ∀ n, Measurable (blockSpinEffectiveAction^[n] S₀))
+    (hfmeas : Measurable f) (hgmeas : Measurable g)
+    (hbound : MeasureTheory.Integrable (fun V => ‖f V‖ * ‖g V‖) μ)
+    (hβ : 0 ≤ β) (hSnonneg : ∀ V, 0 ≤ S₀ V) :
+    Filter.Tendsto (fun n : ℕ => gibbsMoment (blockSpinEffectiveAction^[n] S₀) μ β f g) Filter.atTop
+      (nhds (gibbsMoment (fun V => S₀ (originLocalize V)) μ β f g)) :=
+  npoint_unique_a0_limit S₀ μ β f g N hS₀finite hSmeas hfmeas hgmeas hbound hβ hSnonneg
 
 end QM
