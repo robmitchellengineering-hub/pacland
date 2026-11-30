@@ -51,3 +51,8 @@ The reflection positivity survives one block-spin decimation, at both the abstra
 - `wilson_block_posdef` (FSSGaussianDomination.lean:400) — the Wilson kernel's reflection positivity survives block-spin.
 - `transferMatrix_posSemidef_matrix` (OSAnalyticContinuation.lean:150) — the PosDefKernel ↔ Matrix.PosSemidef bridge (the Finsupp-sum + IsHermitian rewrite).
 - `eigenvalue_bound_of_entries` (MassGapDiamond.lean:297) — the spectral gap ↔ clustering equivalence via the matrix PSD eigenvalues.
+
+## PENDING — integrate this map into the journey PDF
+Once the ℝ⁴ continuum has fully landed (other session), fold the TOWER-INDEX — how to read it, what it
+shows, and the 'check this before proving anything' workflow — into docs/MILLENNIUM-JOURNEY.md/PDF so the
+companion paper carries the live map of the tower, not just the nine corrections.
