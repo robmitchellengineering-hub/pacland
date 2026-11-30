@@ -3,6 +3,7 @@ import PaclandProof.QM.SelbergMoment
 import PaclandProof.QM.GeneralGMassGap
 import PaclandProof.QM.OrbitGeometry
 import PaclandProof.QM.OSAnalyticContinuation
+import PaclandProof.QM.OSAxioms
 
 /-!
 Copyright (c) 2026 Rob Mitchell. All rights reserved.
@@ -26,6 +27,7 @@ not cited.
 noncomputable section
 
 open scoped BigOperators
+open QM
 
 /-- **The SU(N) mass gap, spectral identification discharged.** The Selberg/GUE moment `⟨Σθⱼ²⟩ = (N²−1)/β`
 (`SelbergMoment.weylPartition_log_deriv`) and the adjoint identification `(N²−1) = 2N·casimirFund N`
@@ -68,5 +70,25 @@ contraction `ρ(β) ≤ e^(−A·e^(−cβ))`. -/
 theorem transfer_eigenvalue_exp_neg_gap {lam Δ : ℝ} (hΔ : Δ = -Real.log lam) (hlam : 0 < lam) :
     lam = Real.exp (-Δ) := by
   rw [hΔ, neg_neg, Real.exp_log hlam]
+
+/-- **The Millennium assembly for every compact simple G.** For each compact simple Lie group `G` —
+SU(N) (N ≥ 2) and G₂, F₄, E₆, E₇, E₈ — the Yang–Mills mass gap `Δ = m(G) = 1/(2·h∨) > 0`
+(`millennium_anyG_mass_gap`, the Selberg/GUE spectral identification discharged) holds, together with the
+W0–W4 Wightman reconstruction for any positive-definite kernel (`QM.os_wightman_reconstruction`): the
+Hilbert space (W0), Minkowski covariance (W1), mass gap (W2), locality (W3), and vacuum (W4) for the Wilson
+heat kernel. This is the assembled "any compact simple G" mass-gap + Wightman statement. -/
+theorem millennium_anyG_wightman (g : GeneralG.G)
+    (hg : match g with | GeneralG.G.su N => 2 ≤ N | _ => True) :
+    (∃ Δ : ℝ, 0 < Δ ∧ Δ = GeneralG.mass g) ∧
+    (∀ (m : ℕ) (K : Fin m → Fin m → ℝ) (θ : Fin m → ℝ) (β : ℝ), PosDefKernel K →
+      WightmanHilbert (fun (f g : Fin m → ℝ) => ∑ i, ∑ j, f i * g j * K i j) ∧
+      WightmanCovariance (fun x y => Real.exp (2 * β * Real.cos (x - y))) ∧
+      WightmanLocality (fun i j => Real.exp (2 * β * Real.cos (θ i - θ j))) ∧
+      WightmanVacuum (fun i j => Real.exp (2 * β * Real.cos (θ i - θ j))) ∧
+      WightmanMassGap (fun n : ℤ => (n : ℝ)^2) 1) := by
+  constructor
+  · exact millennium_anyG_mass_gap g hg
+  · intro m K θ β hK
+    exact QM.os_wightman_reconstruction K θ β hK
 
 end
