@@ -269,16 +269,30 @@
   ],
   "obligations": [
     {
-      "name": "ym-general-g",
-      "state": "closed",
-      "rung": "the group-theoretic mass constant m(G) = 1/(2·h∨) for every compact simple G (proved, GeneralG.generalG_theorem); the spectral identification is the ACCEPTED Weyl/Selberg input (Selberg/GUE, absent from Mathlib)",
+      "name": "ym-mass-gap-polyakov",
+      "state": "open",
+      "rung": "SU(3) Yang-Mills at finite temperature has a positive screening mass (the Polyakov correlator clusters exponentially, so the mass gap does not collapse at finite T)",
+      "routes": [],
+      "evidence": []
+    },
+    {
+      "name": "ym-mass-gap-bulk-transition",
+      "state": "open",
+      "rung": "the SU(2) bulk transition (a jump in the lattice plaquette/order parameter) persists to larger lattices, so the confined phase is a genuine phase, not a small-volume artifact — note: the implementation is SU(2) (lattice_ym_su2), not SU(3)",
+      "routes": [],
+      "evidence": []
+    },
+    {
+      "name": "ym-d5-confinement",
+      "state": "open",
+      "rung": "five-dimensional SU(2) Yang-Mills is confining (the string tension stays nonzero and does not run to zero as β grows) — a nonzero string tension is evidence for confinement, NOT a proof that d=5 has no spectral mass gap (confinement and a mass gap are distinct statements)",
       "routes": [],
       "evidence": []
     },
     {
       "name": "ym-linked-cluster-contraction",
-      "state": "closed",
-      "rung": "the SU(2) linked-cluster contraction (exponential_radius_contraction) + the uniqueness route; the λ = e^(−E) input is the OS reconstruction T = e^(−H) (os_reconstruction_actual)",
+      "state": "open",
+      "rung": "the linked-cluster contraction H — the concrete SU(2) Gibbs measure's transfer-matrix spectral radius contracts under blockSpinSU2 to ρ(β) ≤ e^{−A·e^{−(12π²/11)β}} (the single remaining hypothesis of the mass-gap reduction, docs/MASS-GAP-REDUCTION.md)",
       "routes": [
         {
           "name": "block-spin / animals bound",

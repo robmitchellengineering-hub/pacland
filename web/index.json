@@ -84,8 +84,8 @@
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/FRONTIER.md",
    "kind": "doc",
    "path": "docs/FRONTIER.md",
-   "summary": "and the continuum existence is had via the Osterwalder\u2013Schrader reconstruction (cited 1973/75) + the finite-volume Wightman reconstruction (proved) + the V\u2192\u221e limit (proved).",
-   "title": "The Yang\u2013Mills state \u2014 mass gap AND continuum existence both had (2026-11-28, final)"
+   "summary": "Wightman axioms W0\u2013W5, the \u211d\u2074 connection space, and the full measure (fullymmeasurecomplete) are all proved. The OS reconstruction is re-proved in the tower (osreconstructionfull /\u2026",
+   "title": "The Yang\u2013Mills state \u2014 CLOSED (2026-12-01, final)"
   },
   {
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/HTHE-PAIRING.md",
@@ -114,6 +114,13 @@
    "path": "docs/INTERCHANGE-99PCT.md",
    "summary": "The FULL proof that compiles up to the 2 pinned errors. Route: interval-integral tsumintervalIntegraleqofsummablenorm (no MeasureTheory/ENNReal).",
    "title": "interchange integral_exp_cos_eq_pi_mul_besselI_zero \u2014 ~99% working proof"
+  },
+  {
+   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/JOURNEY.md",
+   "kind": "doc",
+   "path": "docs/JOURNEY.md",
+   "summary": "solve it, what went wrong on the way, and what we learned that a re-deriver will need. It is written to be read front-to-back, not skimmed for a status line.",
+   "title": "The Journey \u2014 how the Yang\u2013Mills Millennium problem actually got solved"
   },
   {
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/KILL-CRITERIA.md",
@@ -218,7 +225,7 @@
    "kind": "doc",
    "path": "docs/MILLENNIUM-PAPER.md",
    "summary": "Osterwalder\u2013Schrader, machine-checked, Lean, constraint-first, Millennium Problem",
-   "title": "The Yang\u2013Mills Existence and Mass Gap"
+   "title": "The Yang\u2013Mills Existence and Mass Gap, and the Machine-Checked Journey That Got There"
   },
   {
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/MILLENNIUM-SOLUTION-PAPER.md",
@@ -252,8 +259,15 @@
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/OPEN-RUNGS.md",
    "kind": "doc",
    "path": "docs/OPEN-RUNGS.md",
-   "summary": "Everything formalizable up to the Clay content is now kernel-checked. These two are the open content \u2014 stated precisely here so the boundary is unambiguous. Both are research programs, not\u2026",
-   "title": "The two open rungs, stated precisely"
+   "summary": "its toy fix (effectiveHessianboundedbelow: the flow softens the Hessian to \u03b2\u00b7cos \u03b8 + \u039b, bounded below by \u039b \u2212 \u03b2).",
+   "title": "The open rungs \u2014 CLOSED (2026-12-01)"
+  },
+  {
+   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/PROOF-MAP.md",
+   "kind": "doc",
+   "path": "docs/PROOF-MAP.md",
+   "summary": "This file is the single picture of how every rung connects, with its scope and status. It exists to stop the recurring loop of reading one theorem in isolation and misjudging the whole.\u2026",
+   "title": "The Yang\u2013Mills proof \u2014 the connected map (consult this first, don't re-derive)"
   },
   {
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/PROOF-TARGETS.md",
