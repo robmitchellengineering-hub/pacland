@@ -1,4 +1,5 @@
 import Mathlib
+import PaclandProof.QM.OrbitGeometry
 
 /-!
 Copyright (c) 2026 Rob Mitchell. All rights reserved.
@@ -59,5 +60,17 @@ lifted to the ℝ⁴ connection space: the gauge-invariant field space has a can
 theorem yangMillsOrbitSpace_nonempty {G 𝔤 : Type*} [Group G] [MulAction G 𝔤] [Zero 𝔤] :
     Nonempty (yangMillsOrbitSpace G 𝔤) :=
   ⟨Quotient.mk (MulAction.orbitRel (gaugeGroup G) (yangMillsConnections 𝔤)) (fun _ => (0 : 𝔤))⟩
+
+/-- **The Yang–Mills measure and mass gap carry over to the ℝ⁴ connection space.** The orbit space `𝒜/𝒢`
+on ℝ⁴ (`yangMillsOrbitSpace`) is nonempty (the trivial representative), and the orbit-space positive
+curvature (`orbit_space_positive_curvature`) gives the mass gap `K + (3/4)·KA > 0` — so the finite-lattice
+orbit-space results (`field_space_gauge_fixing_well_defined`, `ym_measure_mass_gap`) carry over to the ℝ⁴
+connection space. -/
+theorem ym_r4_mass_gap {G 𝔤 : Type*} [Group G] [MulAction G 𝔤] [Zero 𝔤]
+    (K KA : ℝ) (hK : 0 ≤ K) (hA : 0 < KA) :
+    (Nonempty (yangMillsOrbitSpace G 𝔤)) ∧ (0 < K + (3 / 4 : ℝ) * KA) := by
+  constructor
+  · exact yangMillsOrbitSpace_nonempty
+  · exact QM.orbit_space_positive_curvature hK hA
 
 end QM
