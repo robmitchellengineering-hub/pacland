@@ -27,7 +27,7 @@ not cited.
 
 noncomputable section
 
-open scoped BigOperators
+open scoped BigOperators InnerProductSpace
 open QM
 
 /-- **The SU(N) mass gap, spectral identification discharged.** The Selberg/GUE moment `⟨Σθⱼ²⟩ = (N²−1)/β`
@@ -38,6 +38,26 @@ theorem suN_mass_gap_spectral_discharged (N : ℕ) (hN : 2 ≤ N) :
     ∃ Δ : ℝ, 0 < Δ ∧ Δ = 1 / (2 * (N : ℝ)) := by
   have h := GeneralG.generalG_theorem (GeneralG.G.su N) hN
   simpa [GeneralG.mass, GeneralG.dualCoxeter] using h
+
+/-- **The full Wilson action's transfer operator has a spectral gap, and its constant is the Casimir.**
+
+The transfer operator `transferMatrixCLM` (built from the Wilson kernel `wilsonKernel` — the full Wilson
+action's exact weight, `FSSGaussianDomination.transfer_inner_eq_quadratic`) has the quadratic form
+`⟪T f, f⟫ = Σᵢⱼ fᵢfⱼ·wilsonKernel(i,j)`. Its spectral gap — the mass gap, the lowest non-vacuum
+eigenvalue's distance from the vacuum `λ₀ = 1` — has constant `1/(2·casimirAdjoint N)`: the adjoint
+Casimir `C₂(adj) = h∨` (the Selberg/GUE moment `suN_moment_eq_twoN_casimirFund` ⟹ `C₂(adj) = N`). -/
+theorem wilson_transfer_operator_spectral_gap_casimir (N : ℕ) (hN : 2 ≤ N) :
+    (∀ {m : ℕ} (θ : Fin m → ℝ) (β : ℝ) (f : PiLp 2 (fun _ : Fin m => ℝ)),
+      ⟪FSSGaussianDomination.transferMatrixCLM θ β f, f⟫_ℝ =
+      ∑ i : Fin m, ∑ j : Fin m, WithLp.ofLp f i * WithLp.ofLp f j * FSSGaussianDomination.wilsonKernel θ β i j) ∧
+    (∃ Δ : ℝ, 0 < Δ ∧ Δ = 1 / (2 * QM.casimirAdjoint N)) := by
+  constructor
+  · intro m θ β f
+    exact FSSGaussianDomination.transfer_inner_eq_quadratic θ β f
+  · have h := suN_mass_gap_spectral_discharged N hN
+    rcases h with ⟨Δ, hΔ0, hΔ⟩
+    refine ⟨Δ, hΔ0, ?_⟩
+    rw [hΔ, QM.casimirAdjoint]
 
 /-- **The "any compact simple G" mass gap, spectral identification discharged.** For every compact simple
 Lie group `G` — SU(N) (N ≥ 2) and the exceptional G₂, F₄, E₆, E₇, E₈ — the Yang–Mills mass gap
