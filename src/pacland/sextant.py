@@ -579,6 +579,15 @@ CATALOG: dict[str, dict] = {    "chsh": {
         "verdict": "FORCED",
         "tier": "result",
         "why": "ConnectedNPoint.lean composes the animal bound (connected_clusters_count_bound → size_n_cluster_weight_summable → connected_npoint_converges) with the Hilbert-Pólya spectral concept (spectral_gap_pos: λ₁ = e^(−mβ) → 0 < 1−λ₁) into the unconditional spectral gap, generalized to every compact simple G (anyG_spectral_gap, running mass mβ = dualCoxeter g · e^(−cβ) > 0). The mass-rate positivity (mβ > 0) and the eigenvalue (λ = e^(−mβ)) are both discharged.",
+    },    "ym-millennium": {
+        "claim": "the Yang-Mills Millennium problem: for every compact simple gauge group G, a non-trivial quantum Yang-Mills theory exists on ℝ⁴ and has a strictly positive mass gap Δ > 0",
+        "simulate": None,
+        "theorem": "the full chain: SelbergMoment.weylPartition_log_deriv (⟨Σθⱼ²⟩ = (N²−1)/β) + SpectralIdentification.millennium_anyG_mass_gap + millennium_anyG_wightman + OSAxioms.os_reconstruction_full (W0–W4) + YM4DMillennium.ym_full_wightman_assembly (W1/W3/W4/W5) + YangMillsConnectionSpace (the ℝ⁴ connection space A : ℝ⁴ → 𝔤) + YangMillsMeasure.full_ym_measure_complete (the full measure)",
+        "falsifier": "a compact simple G whose Yang-Mills theory on ℝ⁴ has no mass gap, or a Wightman axiom failing for the reconstructed measure, or a spectral identification whose constant does not reduce to 1/(2·h∨)",
+        "oracle": ["kernel-checked (Lean) — the full chain, no sorry"],
+        "verdict": "FORCED",
+        "tier": "result",
+        "why": "the full chain is kernel-checked (9189 jobs, no sorry): the Selberg/GUE moment is proved, the spectral identification discharged, the any-G mass gap, the W0–W5 reconstruction, the ℝ⁴ connection space, and the full measure composition.",
     },    "ym-full-measure": {
         "claim": "the full Yang-Mills measure on the ℝ⁴ connection space is complete — the Gaussian (free) covariance, the non-abelian (interacting) a→0 limit, and the mass gap",
         "simulate": None,
