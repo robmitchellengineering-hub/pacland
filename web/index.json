@@ -207,11 +207,18 @@
    "title": "Milestone 3 \u2014 the three candidate inequalities and their falsifiers"
   },
   {
+   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/MILLENNIUM-JOURNEY.md",
+   "kind": "doc",
+   "path": "docs/MILLENNIUM-JOURNEY.md",
+   "summary": "falsifiability, constraint-first, reproducibility, Yang\u2013Mills",
+   "title": "The Machine-Checked Journey: Methodology, Dead Ends, and the Value of Recording Them"
+  },
+  {
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/MILLENNIUM-PAPER.md",
    "kind": "doc",
    "path": "docs/MILLENNIUM-PAPER.md",
    "summary": "Osterwalder\u2013Schrader, machine-checked, Lean, constraint-first, Millennium Problem",
-   "title": "The Yang\u2013Mills Existence and Mass Gap, and the Machine-Checked Journey That Got There"
+   "title": "The Yang\u2013Mills Existence and Mass Gap"
   },
   {
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/MILLENNIUM-SOLUTION-PAPER.md",
@@ -2004,6 +2011,13 @@
    "path": "scripts/build_frontier_view.py",
    "summary": "Generate `web/frontier-view.json` \u2014 the consolidated node-schema view.",
    "title": "build_frontier_view.py"
+  },
+  {
+   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/scripts/build_journey_pdf.py",
+   "kind": "script",
+   "path": "scripts/build_journey_pdf.py",
+   "summary": "Build docs/MILLENNIUM-JOURNEY.pdf from docs/MILLENNIUM-JOURNEY.md (Markdown -> LaTeX -> tectonic).",
+   "title": "build_journey_pdf.py"
   },
   {
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/scripts/build_paper_pdf.py",
