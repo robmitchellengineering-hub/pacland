@@ -274,11 +274,21 @@ The explicit proof path for each of the four junctions a reviewer must check:
    `full_ym_measure_complete` proves only the two ℝ⁴ pieces (covariance + gap); its docstring and its
    certificate row are reconciled to say exactly that.
 
-2. **Two-point bridge (now a named hypothesis, not a silent `def`).** `twoPoint4` is DEFINED as the
+2. **Two-point bridge — OPEN INTERFACE (a `Prop`, NOT discharged).** `twoPoint4` is DEFINED as the
    Wilson heat kernel; `ym_full_wightman_assembly` proves W1/W3/W4/W5 + the mass gap **for that defined
-   object**. The connection to the interacting measure's two-point function `S` is the named hypothesis
-   `ymTwoPointBridge` (`S = twoPoint4`), and `ym_full_wightman_conditional_on_bridge` transfers the full
-   axiom set to any `S` satisfying it. So the bridge is explicit and checkable, not hidden.
+   object only**. `ymTwoPointBridge` is a `Prop` (`S = twoPoint4`), **not a theorem** — no result supplies
+   it from the interacting measure's Gibbs moment, so the Wightman axioms do not yet provably reach the
+   *interacting* measure's two-point function. `ym_full_wightman_conditional_on_bridge` transfers the
+   axioms **conditionally** on that hypothesis. This is the single most clearly identified missing
+   connection in the Wightman chain; the map must not describe it as discharged until a theorem supplies it.
+
+3. **Orbit-space quantity vs the physical mass — OPEN INTERFACE.** `ym_r4_mass_gap` /
+   `orbit_space_mass_gap` prove positivity of `K + (3/4)·KA` (the orbit curvature), and
+   `orbit_spectral_gap_derived` gives a positive Bakry–Émery coefficient `κ > 0`. But no theorem
+   **identifies** that `κ` with the physical spectral gap `1 − λ₁` (the transfer operator's gap,
+   `heatKernelMassGap` / `mass_gap_from_hypotheses`) of the reconstructed interacting theory. The
+   orbit-space positivity is a legitimate result; its identification with the physical mass gap is the
+   open bridge.
 
 3. **OS reconstruction input.** The reconstruction input is a PSD kernel (`os_reconstruction_full`,
    proved). The Osterwalder–Schrader reconstruction *theorem* is ACCEPTED (cited); its `λ = e^(−E)`
