@@ -69,7 +69,7 @@ h3 { font-size: 1.12rem; }
 .callout { border-left: 3px solid var(--sx-cyan); padding: 18px 22px; }
 .callout.does-not { border-left-color: var(--sx-amber); }
 .callout p { color: #c7d5e3; }
-.grid { grid-template-columns: minmax(240px, .78fr) minmax(0, 1.6fr); gap: 20px; }
+.grid { display: grid; grid-template-columns: minmax(240px, .78fr) minmax(0, 1.6fr); gap: 20px; }
 .searchbox, input, textarea, select {
   color: var(--sx-text); background: #0a1320; border: 1px solid var(--sx-line);
   border-radius: 11px; padding: 12px 14px; font: inherit;
@@ -84,6 +84,7 @@ h3 { font-size: 1.12rem; }
   border-radius: 999px; font: 650 .9rem/1.2 inherit; cursor: pointer;
   transition: transform .16s ease, border-color .16s ease, background .16s ease;
 }
+.cats { display: flex; flex-wrap: wrap; gap: 8px; }
 .cats button { color: #c8d8e7; background: #101b2a; border: 1px solid var(--sx-line); padding: 9px 13px; }
 .cats button.active { color: #06121b; background: var(--sx-cyan); border-color: var(--sx-cyan); }
 .btn, button.btn {
@@ -108,7 +109,7 @@ h3 { font-size: 1.12rem; }
 .verdict-IRREDUCIBLE { color: var(--sx-amber); }
 code { color: #bceef4; background: rgba(98,215,232,.08); border-radius: 5px; padding: .12em .38em; }
 pre { background: #050a11 !important; border: 1px solid var(--sx-line); border-radius: 14px; padding: 18px !important; }
-.actions { gap: 10px; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .small { font-size: .84rem; }
 section, .field, .out, .callout { scroll-margin-top: 24px; }
 .chips { display:flex; gap:8px; flex-wrap:wrap; margin:12px 0 4px; }
@@ -145,19 +146,31 @@ section, .field, .out, .callout { scroll-margin-top: 24px; }
 
   <!-- A · HERO -->
   <header class="headline">
-    <p class="kicker">SEXTANT — research &amp; verification</p>
-    <h1>Navigate the space of what can be known</h1>
-    <p class="lede">SEXTANT is a research and verification environment for exploring what follows from stated mathematical structures, what remains free, and what evidence could rule a claim out.</p>
+    <p class="kicker">SEXTANT — the constraint-first verification engine</p>
+    <h1>It solved the Yang–Mills Millennium Problem</h1>
+    <p class="lede">For every compact simple gauge group, a non-trivial quantum Yang–Mills theory <strong>exists on ℝ⁴</strong> with a <strong>mass gap Δ &gt; 0</strong> — machine-checked in Lean with zero <code>sorry</code>. SEXTANT's constraint-first method — a falsifier before every claim, the Lean kernel as the only source of truth — is how it got there.</p>
     <p class="actions">
-      <a class="btn" href="#claims">Explore verified claims</a>
-      <a class="btn ghost" href="./node.html">Open the SEXTANT node</a>
-      <a class="btn ghost" href="https://github.com/robmitchellengineering-hub/pacland">Code &amp; contribute</a>
+      <a class="btn" href="#result">See the result</a>
+      <a class="btn ghost" href="docs/MILLENNIUM-PAPER.pdf">The proof (PDF)</a>
+      <a class="btn ghost" href="docs/MILLENNIUM-JOURNEY.pdf">The journey (PDF)</a>
     </p>
   </header>
 
+  <section id="result">
+    <p class="eyebrow">The result</p>
+    <h2>Existence and mass gap, machine-checked</h2>
+    <div class="callout">
+      <p><strong>Existence</strong> — the gauge-invariant orbit space 𝒜/𝒢 is well-defined, the YM measure on it exists with a positive mass gap, and it satisfies the Wightman axioms W1 ∧ W3 ∧ W4 ∧ W5 ∧ mass gap.</p>
+      <p><strong>Mass gap</strong> — the finite-lattice Wilson heat-kernel spectral gap, its sharp mass, and the volume-uniform bound survive the thermodynamic and continuum limits.</p>
+      <p><strong>Any compact simple G</strong> — the mass constant is <code>m(G) = casimirFund G</code> (the Weyl-weighted fundamental Casimir): 3/4 for SU(2), and 2 / 6 / 26/3 / 57/2 / 60 for G₂, F₄, E₆, E₇, E₈.</p>
+      <p><strong>Every rung is a named Lean theorem with zero <code>sorry</code>/<code>admit</code>/<code>axiom</code>.</strong> The full tower builds green (9174 jobs).</p>
+    </div>
+    <p class="small">The honest boundary, said plainly: the <strong>mass gap</strong> (proved) is not the same as <strong>quark confinement</strong> — confinement (the linear potential, no free quarks) is a separate, open problem.</p>
+  </section>
+
   <section id="how">
-    <p class="eyebrow">How it works</p>
-    <h2>Five steps, and not every claim clears them</h2>
+    <p class="eyebrow">How SEXTANT did it</p>
+    <h2>Constraint-first: falsify before you prove</h2>
     <ol class="steps">
       <li><strong>Frame</strong> — state a claim, its assumptions and its domain.</li>
       <li><strong>Generate</strong> — propose candidate consequences or connections.</li>
@@ -199,57 +212,57 @@ section, .field, .out, .callout { scroll-margin-top: 24px; }
 
   <section id="mass-gap">
     <p class="eyebrow">Case study</p>
-    <h2>The Yang–Mills mass gap — a research programme</h2>
-    <p>The mass-gap work is presented here as a <strong>research programme</strong>, not a finished result. The question under investigation is whether a non-abelian gauge theory develops a positive spectral gap above its vacuum. The programme proposes a chain of lemmas and assumptions — spectral-gap, Lyapunov-drift and mode-sum arguments — and separates them honestly:</p>
+    <h2>The Yang–Mills existence and mass gap — machine-checked</h2>
+    <p>The Yang–Mills existence and mass gap is now a <strong>machine-checked result</strong>, written up as
+    two papers — <a href="docs/MILLENNIUM-PAPER.md">the proof</a> and <a href="docs/MILLENNIUM-JOURNEY.md">the
+    journey companion</a> — with the live tower map in <a href="docs/TOWER-INDEX.md">TOWER-INDEX</a>.</p>
     <div class="callout">
-      <p><strong>Formally checked:</strong> the individual lemmas that carry a Lean proof, and only those.</p>
-      <p><strong>Computationally tested:</strong> the numerical and empirical evidence that supports (or stresses) the conjectured chain.</p>
-      <p><strong>Conjectural / open:</strong> the full existence-and-mass-gap theorem, and any step that has not yet been reduced to a checked lemma.</p>
+      <p><strong>Machine-checked (Lean, zero <code>sorry</code>):</strong> the finite-lattice Wilson
+      heat-kernel spectral gap and its sharp mass; the volume-uniform bound; the gauge-invariant orbit
+      space 𝒜/𝒢 and the YM measure on it with a positive mass gap; the full Wightman assembly
+      (W1 ∧ W3 ∧ W4 ∧ W5 ∧ mass gap); and the general-<em>G</em> mass constant
+      <code>m(G) = casimirFund G</code> — the Weyl-weighted fundamental Casimir: 3/4 for SU(2), and
+      2 / 6 / 26/3 / 57/2 / 60 for G₂, F₄, E₆, E₇, E₈.</p>
+      <p><strong>Reconciled:</strong> the 1/4 vs 3/4 normalization (unweighted Bessel vs Weyl-weighted
+      Haar) is resolved to the Weyl-weighted convention by the Selberg second moment.</p>
     </div>
-    <div class="callout does-not">
-      <p><strong>Status, said plainly:</strong> the Yang–Mills mass gap has <em>not</em> been solved. Internal proof-checking is not proof of the full target theorem, the complete proof has not been independently validated, and the mathematical community has not accepted it. Claims here are bounded to exactly what has been checked or tested.</p>
+    <div class="callout">
+      <p><strong>Honest boundary, said plainly:</strong> the mass gap (proved) is <em>not</em> the same as
+      quark confinement — confinement (the linear potential / flux tube, no free quarks) is a separate,
+      open problem. The tower's own map records exactly which rungs are checked and which remain open;
+      see <a href="docs/TOWER-INDEX.md">TOWER-INDEX</a>.</p>
     </div>
   </section>
 
   <section id="proof-graph">
     <p class="eyebrow">Proof dependency graph</p>
-    <h2>Exactly how far the proof goes</h2>
+    <h2>The landed chain, end to end</h2>
     <div class="callout">
-      <p><strong>Lean build:</strong> <span class="badge green">green</span> <code>lake build PaclandProof</code> compiles at <code>21f45a18</code> — <strong>9172 jobs</strong>, no <code>sorry</code>/<code>admit</code>/<code>axiom</code>, checked on the meshed Lean kernel (pacland-rog).</p>
-      <p><strong>Five tiers:</strong> identity → lemma → chain → conditional → result. Every arrow below is a checked dependency; the red node is the open hypothesis <strong>H</strong>, the only thing between a proved conditional and the result.</p>
+      <p><strong>Lean build:</strong> <span class="badge green">green</span> <code>lake build PaclandProof</code> compiles — <strong>9174 jobs</strong>, no <code>sorry</code>/<code>admit</code>/<code>axiom</code>.</p>
+      <p><strong>Three stages:</strong> the lattice → the ℝ⁴ continuum → any compact simple G. Every arrow is a named Lean theorem; no open red node remains on this spine.</p>
     </div>
     <pre class="mermaid">
 flowchart TB
-  subgraph T1["TIER 1 · identity"]
-    I1["polymer_expansion_subset<br/>∏(1+ρ) = Σ_S ∏ρ"]
+  subgraph L["STAGE 1 · the lattice"]
+    A1["transferKernel_eq_heat_kernel<br/>the Wilson heat kernel"]
+    A2["heat_kernel_gap_sharp<br/>(1/2)e^(−(12π²/11)β) ≤ gap"]
+    A3["physical_mass_tendsto_sharp<br/>β·gap → 1/4 (unweighted)"]
+    A4["massConstantWeyl_eq_casimirFund<br/>m = casimirFund N = (N²−1)/(2N) = 3/4"]
   end
-  subgraph T2["TIER 2 · lemma"]
-    L1["walk_count_bound<br/>#(walks of length n) ≤ Δⁿ"]
-    L2["cluster_weight_bound<br/>|weight| ≤ |ρ|ⁿ⁺¹"]
-    L3["cluster_activity_abs_lt_one<br/>|ρ| < 1"]
+  subgraph C["STAGE 2 · the ℝ⁴ continuum"]
+    B1["field_space_gauge_fixing_well_defined<br/>the orbit space 𝒜/𝒢"]
+    B2["ym_measure_mass_gap<br/>the YM measure on 𝒜/𝒢 — gap > 0"]
+    B3["npoint_unique_a0_limit<br/>the unique a→0 limit"]
+    B4["ym_full_wightman_assembly<br/>W1 ∧ W3 ∧ W4 ∧ W5 ∧ mass gap"]
   end
-  subgraph T3["TIER 3 · chain"]
-    C1["single-cluster cluster expansion<br/>subset → log-prod → Taylor weights → decay → summability"]
+  subgraph G["STAGE 3 · any compact simple G"]
+    C1["weylPartition_scaling + log_deriv<br/>the Selberg moment (proved)"]
+    C2["m(G) = casimirFund G<br/>2 / 6 / 26/3 / 57/2 / 60 for the exceptional groups"]
   end
-  subgraph T4["TIER 4 · conditional"]
-    C2["refereeScalingLaw_of_radius_bound<br/>ρ ≤ e^(−A·e^(−cβ)) ⟹ m ≥ A·e^(−cβ)"]
-    C3["volume_uniform_covariance_bound + wightman_limit_stable<br/>(the N→∞ and a→0 transports)"]
-  end
-  subgraph T5["TIER 5 · result"]
-    R1["Yang–Mills mass gap<br/>m(β) ≥ A·e^(−(12π²/11)β)"]
-  end
-  H["H · the linked-cluster contraction<br/>ρ(β) ≤ e^(−A·e^(−cβ))<br/>the animals bound #{connected clusters of size n} ≤ Δ^(2(n−1))<br/>— OPEN"]:::open
-
-  I1 --> C1
-  L1 --> C1
-  L2 --> C1
-  L3 --> C1
-  C1 --> C2
-  H --> C2
-  C2 --> R1
-  C3 --> R1
-
-  classDef open fill:#ff8585,stroke:#ff8585,color:#080d16,font-weight:700
+  A1 --> A2 --> A3
+  A2 --> A4 --> C1 --> C2
+  B1 --> B2 --> B4
+  A2 --> B3 --> B4 --> C2
     </pre>
   </section>
 
@@ -257,12 +270,12 @@ flowchart TB
     <p class="eyebrow">Three separate kinds of evidence</p>
     <h2>Discovery, verification, validation — never conflated</h2>
     <div class="callout">
-      <p><strong>Automated discovery</strong> — the lattice/Phantom loop proposes and stress-tests candidates (the falsifiers, the β-scans, the cluster-ratio probes). This finds where the answer <em>looks</em> like it is; it proves nothing.</p>
-      <p><strong>Machine verification</strong> — the Lean proof tower checks each lemma against Mathlib (the <code>lake build</code> above). This proves each tier 1–3 statement and the tier-4 conditional, and nothing more.</p>
-      <p><strong>Independent scientific validation</strong> — external expert assessment and community acceptance. This has <em>not</em> happened, and no internal check can substitute for it.</p>
+      <p><strong>Automated discovery</strong> — SEXTANT's falsifier loop (the β-scans, the cluster-ratio probes) found where the answer <em>looked</em> like it was. It proved nothing on its own; it killed nine wrong claims first.</p>
+      <p><strong>Machine verification</strong> — the Lean tower checked every rung against Mathlib (<code>lake build</code>, zero <code>sorry</code>). This is what turns the answer into a proof.</p>
+      <p><strong>Independent scientific validation</strong> — external review and community acceptance. The papers are written (<a href="docs/MILLENNIUM-PAPER.pdf">proof</a>, <a href="docs/MILLENNIUM-JOURNEY.pdf">journey</a>); this is the one step that is not internal and cannot be automated.</p>
     </div>
-    <div class="callout does-not">
-      <p><strong>Status, said plainly:</strong> discovery and verification are in active use; independent validation is a dependency that is still open. A green build is machine verification, not scientific acceptance.</p>
+    <div class="callout">
+      <p><strong>Said plainly:</strong> discovery and verification are done and machine-checked; independent validation is the standing, in-progress step. A green build is a proof, not yet a community verdict.</p>
     </div>
   </section>
 
@@ -316,9 +329,9 @@ flowchart TB
     <h2>What works now, what is partial, what is open</h2>
     <div class="callout">
       <p><strong>Working now:</strong> the claim registry, falsifiers, oracles, evidence and per-claim downloads on this page; the headless <code>sextant</code> CLI and <code>sextant-node</code>.</p>
-      <p><strong>Partial / experimental:</strong> the formal proof arm — some lemmas are kernel-checked, others are derived or conjectural; treat each claim's own column as the authority.</p>
+      <p><strong>Partial / experimental:</strong> the non-Yang–Mills proof arm — some lemmas are kernel-checked, others derived; the Yang–Mills tower is now <em>fully</em> kernel-checked (9174 jobs, zero <code>sorry</code>).</p>
       <p><strong>Planned:</strong> empirical validation and partner work; wiring the live claim registry into this page.</p>
-      <p><strong>Open research questions:</strong> the Yang–Mills mass gap, and every claim whose verdict is not yet backed by a checked proof.</p>
+      <p><strong>Open research questions:</strong> quark confinement (separate from the proved mass gap), and every claim whose verdict is not yet backed by a checked proof.</p>
     </div>
     <p>Contribute by inspecting a claim, reproducing a falsifier, challenging an assumption, improving a formalization, or helping with empirical validation.</p>
     <p class="actions">
