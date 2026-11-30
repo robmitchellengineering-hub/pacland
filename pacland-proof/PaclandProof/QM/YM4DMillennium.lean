@@ -42,4 +42,31 @@ theorem ym_millennium_r4 (β : ℝ) (hβ : 0 < β) :
   exact ⟨continuum_wightman_covariance4 β, continuum_wightman_locality4 β,
     continuum_wightman_vacuum4 β, FSSGaussianDomination.continuum_mass_gap_heat_kernel β hβ⟩
 
+/-- **The two-point function is bounded** — the W5 (temperedness) regularity condition: a bounded,
+continuous function is a tempered distribution (a continuous linear functional on the Schwartz space).
+`|twoPoint4 β x y| ≤ exp(8|β|)`, since the sum of four cosines lies in `[−4, 4]`. -/
+theorem twoPoint4_bounded (β : ℝ) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ x y : Fin 4 → ℝ, |twoPoint4 β x y| ≤ C := by
+  refine ⟨Real.exp (8 * |β|), Real.exp_nonneg _, ?_⟩
+  intro x y
+  dsimp [twoPoint4, wilsonHeatKernel4]
+  have hsum : |∑ i : Fin 4, Real.cos (x i - y i)| ≤ 4 := by
+    calc
+      |∑ i : Fin 4, Real.cos (x i - y i)| ≤ ∑ i : Fin 4, |Real.cos (x i - y i)| := by
+        exact (Finset.abs_sum_le_sum_abs (s := Finset.univ) (f := fun i : Fin 4 => Real.cos (x i - y i)))
+      _ ≤ ∑ i : Fin 4, (1 : ℝ) := by
+        exact Finset.sum_le_sum (fun i _ => by
+          have hsq : Real.cos (x i - y i) ^ 2 ≤ 1 := Real.cos_sq_le_one (x i - y i)
+          exact (abs_le_one_iff_mul_self_le_one).mpr (by simpa [sq] using hsq))
+      _ = 4 := by norm_num
+  have h2 : 2 * β * (∑ i : Fin 4, Real.cos (x i - y i)) ≤ 8 * |β| := by
+    calc
+      2 * β * (∑ i : Fin 4, Real.cos (x i - y i)) ≤ |2 * β * (∑ i : Fin 4, Real.cos (x i - y i))| := le_abs_self _
+      _ = 2 * |β| * |∑ i : Fin 4, Real.cos (x i - y i)| := by
+        rw [abs_mul, abs_mul, abs_of_pos (by norm_num : (0 : ℝ) < 2)]
+      _ ≤ 2 * |β| * 4 := mul_le_mul_of_nonneg_left hsum (by positivity)
+      _ = 8 * |β| := by ring
+  have hpos : 0 ≤ Real.exp (2 * β * (∑ i : Fin 4, Real.cos (x i - y i))) := Real.exp_nonneg _
+  simpa [abs_of_nonneg hpos] using Real.exp_le_exp.mpr h2
+
 end QM
