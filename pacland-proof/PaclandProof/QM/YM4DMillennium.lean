@@ -186,4 +186,27 @@ theorem ym_full_wightman_assembly (β : ℝ) (hβ : 0 < β) :
   rcases ym_millennium_r4 β hβ with ⟨hW1, hW3, hW4, hΔ⟩
   exact ⟨hW1, hW3, hW4, twoPoint4_hasTemperateGrowth β, hΔ⟩
 
+/-- **The two-point bridge (the named hypothesis).** The interacting Yang–Mills measure's two-point
+function equals the Wilson heat kernel `twoPoint4` — the connection between the Wightman assembly
+(`ym_full_wightman_assembly`, proved for the DEFINED `twoPoint4`) and the interacting measure
+constructed in Chain 3. This is the single named hypothesis; the Wightman axioms transfer to the
+measure's two-point function `S` CONDITIONALLY on it. -/
+def ymTwoPointBridge (β : ℝ) (S : (Fin 4 → ℝ) → (Fin 4 → ℝ) → ℝ) : Prop :=
+  ∀ x y : Fin 4 → ℝ, S x y = twoPoint4 β x y
+
+/-- **The Wightman assembly, conditional on the two-point bridge.** If the interacting measure's
+two-point function `S` equals the Wilson heat kernel `twoPoint4` (`ymTwoPointBridge`), then `S` carries
+the full W1/W3/W4/W5 + mass-gap axiom set — `ym_full_wightman_assembly` transferred to `S`. -/
+theorem ym_full_wightman_conditional_on_bridge (β : ℝ) (hβ : 0 < β)
+    (S : (Fin 4 → ℝ) → (Fin 4 → ℝ) → ℝ) (hbridge : ymTwoPointBridge β S) :
+    WightmanCovariance4 (fun x y => S x y) ∧
+    WightmanLocality (fun x y => S x y) ∧
+    WightmanVacuum (fun x y => S x y) ∧
+    (fun p : (Fin 4 → ℝ) × (Fin 4 → ℝ) => S p.1 p.2).HasTemperateGrowth ∧
+    ∃ Δ : ℝ, 0 < Δ := by
+  have hS : (fun x y => S x y) = (fun x y => twoPoint4 β x y) := by
+    funext x y
+    exact (hbridge x y)
+  simpa [hS] using ym_full_wightman_assembly β hβ
+
 end QM

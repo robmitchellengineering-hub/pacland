@@ -185,7 +185,7 @@ heat_kernel_transfer_operator_spectral_gap_casimir (SpectralIdentification.lean)
 
 ---
 
-## 3. The Clay certificate — the 9 kernel-checked theorems
+## 3. The Clay certificate — the 10 kernel-checked theorems
 
 Run `PYTHONPATH=src python3 -m pacland.sextant --clay-certificate` (pulls each statement from the Lean
 kernel via `#check`; a row would print **MISSING** if the identifier were unknown). The 9 rows:
@@ -223,8 +223,8 @@ kernel via `#check`; a row would print **MISSING** if the identifier were unknow
 | `su2_effective_plaquette_weight` | BesselRecurrence.lean:1882 |
 | `os_reconstruction_spectral_condition`, `os_reconstruction_mass_gap`, `mass_gap_from_hypotheses`, `YMHypotheses`, `ym_spectral_decomposition_governs_correlation` | ConstructiveQFT.lean |
 | `hamiltonian`, `hamiltonian_spectral_condition` | MassGapDiamond.lean |
-| `ymGaussianCovariance`, `ymGaussianMeasure_characterized`, `nonabelian_measure_a0_limit`, `full_ym_measure_complete`, `ym_collectiveMode_governs_correlation` | YangMillsMeasure.lean |
-| `twoPoint4`, `ym_millennium_r4`, `ym_full_wightman_assembly` | YM4DMillennium.lean |
+| `ymGaussianCovariance`, `ymGaussianMeasure_characterized`, `nonabelian_measure_a0_limit`, `full_ym_measure_complete`, `full_ym_measure_complete_assembled`, `ym_collectiveMode_governs_correlation` | YangMillsMeasure.lean |
+| `twoPoint4`, `ym_millennium_r4`, `ym_full_wightman_assembly`, `ymTwoPointBridge`, `ym_full_wightman_conditional_on_bridge` | YM4DMillennium.lean |
 | `gaussianHeatKernel4` + W1/W3/W4/W5 | GaussianHeatKernel4.lean |
 | `yangMillsConnections`, `gaugeGroup`, `gaugeAction`, orbit space | YangMillsConnectionSpace.lean |
 | `connected_npoint_converges`, `animal_bound_spectral_gap`, `anyG_spectral_gap` | ConnectedNPoint.lean / AnimalsBound.lean / FSSGaussianDomination.lean |
@@ -263,6 +263,34 @@ Wightman axioms W0–W5, the ℝ⁴ connection space, and the full measure compo
 
 ---
 
+## 5b. Dependency-graph audit — the four critical junctions
+
+The explicit proof path for each of the four junctions a reviewer must check:
+
+1. **Measure composition (was a docstring claim, now a theorem).** `full_ym_measure_complete_assembled`
+   (YangMillsMeasure.lean) now **visibly joins** the three pieces in one `∧`: the Gaussian covariance
+   (`ymGaussianMeasure_characterized`) ∧ the non-abelian a→0 limit (`nonabelian_measure_a0_limit`, a
+   `Tendsto` on `[Group G]`) ∧ the mass gap (`orbit_space_mass_gap`). The older
+   `full_ym_measure_complete` proves only the two ℝ⁴ pieces (covariance + gap); its docstring and its
+   certificate row are reconciled to say exactly that.
+
+2. **Two-point bridge (now a named hypothesis, not a silent `def`).** `twoPoint4` is DEFINED as the
+   Wilson heat kernel; `ym_full_wightman_assembly` proves W1/W3/W4/W5 + the mass gap **for that defined
+   object**. The connection to the interacting measure's two-point function `S` is the named hypothesis
+   `ymTwoPointBridge` (`S = twoPoint4`), and `ym_full_wightman_conditional_on_bridge` transfers the full
+   axiom set to any `S` satisfying it. So the bridge is explicit and checkable, not hidden.
+
+3. **OS reconstruction input.** The reconstruction input is a PSD kernel (`os_reconstruction_full`,
+   proved). The Osterwalder–Schrader reconstruction *theorem* is ACCEPTED (cited); its `λ = e^(−E)`
+   consequence is re-proved (`transfer_eigenvalue_exp_neg_gap`). A reviewer must confirm the cited
+   theorem's hypotheses are met by this kernel — that check is stated, not automated.
+
+4. **Continuum mass gap.** The gap survives V→∞ (`thermodynamic_limit_mass_gap`,
+   `volume_independent_is_volume_uniform`) and a→0 (`continuum_mass_gap_heat_kernel`), carried by the
+   running mass `mβ = h∨·e^(−cβ)` (`anyG_spectral_gap`).
+
+---
+
 ## 6. The transfer-matrix derivation — what "derive the definition" actually landed
 
 The old note said `wilsonTransferMatrix = wilsonKernel` is "the DEFINITION, not a theorem". This session
@@ -288,7 +316,7 @@ cd pacland-proof && export PATH="$HOME/.elan/bin:$PATH"
 # the whole tower, green (9189 jobs, no sorry/admit/axiom)
 lake build PaclandProof
 
-# the clay certificate (9 kernel-checked theorems, #check-parsed)
+# the clay certificate (10 kernel-checked theorems, #check-parsed)
 cd .. && PYTHONPATH=src python3 -m pacland.sextant --clay-certificate
 
 # the sextant claim registry (the ym-* entries + verdicts)

@@ -298,6 +298,13 @@
    "title": "Retrodiction test \u2014 does the jump-seeking loop beat a baseline?"
   },
   {
+   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/REVIEW-MAP.md",
+   "kind": "doc",
+   "path": "docs/REVIEW-MAP.md",
+   "summary": "This is the single entry point for an independent (human or AI) review. It gives the big picture, the honest bottom line, the proof chains, the theorem \u2192 file:line index, the Clay\u2026",
+   "title": "YANG\u2013MILLS PROOF TOWER \u2014 the review map (read this ONE file first)"
+  },
+  {
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/RG-DISCOVERY-PLAN.md",
    "kind": "doc",
    "path": "docs/RG-DISCOVERY-PLAN.md",
