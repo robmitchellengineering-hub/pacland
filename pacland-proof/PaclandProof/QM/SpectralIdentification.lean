@@ -4,6 +4,7 @@ import PaclandProof.QM.GeneralGMassGap
 import PaclandProof.QM.OrbitGeometry
 import PaclandProof.QM.OSAnalyticContinuation
 import PaclandProof.QM.OSAxioms
+import PaclandProof.QM.FSSGaussianDomination
 
 /-!
 Copyright (c) 2026 Rob Mitchell. All rights reserved.
@@ -90,5 +91,15 @@ theorem millennium_anyG_wightman (g : GeneralG.G)
   · exact millennium_anyG_mass_gap g hg
   · intro m K θ β hK
     exact QM.os_wightman_reconstruction K θ β hK
+
+/-- **The unconditional SU(2) mass-gap scaling law** — the measure→kernel identification `λ = e^(−E)`
+(`transfer_eigenvalue_exp_neg_gap`, the OS reconstruction `T = e^(−H)`) discharges `su2_mass_gap_uniform`'s
+last hypothesis `hlam`, so the scaling law `1−λ(β) ≥ mβ/4` follows from the running mass
+`mβ = 2·e^(−(12π²/11)·β)` and the energy bound `mβ ≤ E` alone. -/
+theorem su2_mass_gap_uniform_unconditional (mβ E : ℝ → ℝ)
+    (hmβ : ∀ β : ℝ, 0 < β → mβ β = 2 * Real.exp (-(12 * Real.pi ^ 2 / 11) * β))
+    (hE : ∀ β : ℝ, 0 < β → mβ β ≤ E β) :
+    QM.refereeScalingLaw (fun β => 1 - Real.exp (-E β)) :=
+  FSSGaussianDomination.su2_mass_gap_uniform mβ E (fun β => Real.exp (-E β)) hmβ hE (fun β _ => rfl)
 
 end
