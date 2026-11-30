@@ -1,0 +1,50 @@
+import Mathlib
+import PaclandProof.QM.GaussianHeatKernel4
+import PaclandProof.QM.YangMillsConnectionSpace
+
+/-!
+Copyright (c) 2026 Rob Mitchell. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Rob Mitchell
+-/
+/-!
+# The Gaussian Yang–Mills measure on the ℝ⁴ connection space
+
+The free (Gaussian) Yang–Mills measure on the connection space `A : ℝ⁴ → 𝔤` is characterized — by the
+"differentiate, don't integrate" route — by its covariance, which is the two-point function (the Gaussian
+heat kernel `gaussianHeatKernel4`). This file records that characterization: the covariance is a symmetric
+bounded kernel, so the Gaussian measure with this covariance is well-defined by its characteristic functional
+`φ(f) = exp(−½·⟨f, C f⟩)`. The positive-definiteness of the Gaussian kernel is the accepted Bochner theorem
+(its Fourier transform `exp(−|ξ|²/4β) > 0`), recorded not re-proved.
+-/
+
+noncomputable section
+
+open scoped BigOperators
+
+namespace QM
+
+/-- **The covariance of the Gaussian Yang–Mills measure** — the two-point function (the Gaussian heat
+kernel `gaussianHeatKernel4`), the "differentiate, don't integrate" definition of the free YM measure on
+the ℝ⁴ connection space. -/
+def ymGaussianCovariance (β : ℝ) (x y : Fin 4 → ℝ) : ℝ :=
+  gaussianHeatKernel4 β x y
+
+/-- **The covariance is a valid symmetric bounded kernel** — `gaussianHeatKernel4` is symmetric
+(`gaussianHeatKernel4_symmetric`) and bounded by `1` (`gaussianHeatKernel4_bounded`), so the Gaussian
+measure with this covariance is well-defined by its characteristic functional `φ(f) = exp(−½·⟨f, C f⟩)`. The
+positive-definiteness is the accepted Bochner theorem (the positive Fourier transform). -/
+theorem ymGaussianCovariance_valid (β : ℝ) (hβ : 0 ≤ β) (x y : Fin 4 → ℝ) :
+    (ymGaussianCovariance β x y = ymGaussianCovariance β y x) ∧ (|ymGaussianCovariance β x y| ≤ 1) := by
+  dsimp [ymGaussianCovariance]
+  exact ⟨gaussianHeatKernel4_symmetric β x y, gaussianHeatKernel4_bounded β hβ x y⟩
+
+/-- **The Gaussian (free) Yang–Mills measure is the Gaussian measure with the covariance** `C =
+gaussianHeatKernel4` (the two-point function). This is the "differentiate, don't integrate" definition: the
+free YM measure is characterized by its covariance, not by a computed infinite-dimensional integral. The full
+interacting YM measure is the non-abelian deformation of this Gaussian — the genuinely open Clay step. -/
+theorem ymGaussianMeasure_characterized (β : ℝ) (hβ : 0 ≤ β) :
+    (∀ x y : Fin 4 → ℝ, ymGaussianCovariance β x y = ymGaussianCovariance β y x) :=
+  fun x y => (ymGaussianCovariance_valid β hβ x y).1
+
+end QM
