@@ -69,7 +69,7 @@ h3 { font-size: 1.12rem; }
 .callout { border-left: 3px solid var(--sx-cyan); padding: 18px 22px; }
 .callout.does-not { border-left-color: var(--sx-amber); }
 .callout p { color: #c7d5e3; }
-.grid { grid-template-columns: minmax(240px, .78fr) minmax(0, 1.6fr); gap: 20px; }
+.grid { display: grid; grid-template-columns: minmax(240px, .78fr) minmax(0, 1.6fr); gap: 20px; }
 .searchbox, input, textarea, select {
   color: var(--sx-text); background: #0a1320; border: 1px solid var(--sx-line);
   border-radius: 11px; padding: 12px 14px; font: inherit;
@@ -84,6 +84,7 @@ h3 { font-size: 1.12rem; }
   border-radius: 999px; font: 650 .9rem/1.2 inherit; cursor: pointer;
   transition: transform .16s ease, border-color .16s ease, background .16s ease;
 }
+.cats { display: flex; flex-wrap: wrap; gap: 8px; }
 .cats button { color: #c8d8e7; background: #101b2a; border: 1px solid var(--sx-line); padding: 9px 13px; }
 .cats button.active { color: #06121b; background: var(--sx-cyan); border-color: var(--sx-cyan); }
 .btn, button.btn {
@@ -108,7 +109,7 @@ h3 { font-size: 1.12rem; }
 .verdict-IRREDUCIBLE { color: var(--sx-amber); }
 code { color: #bceef4; background: rgba(98,215,232,.08); border-radius: 5px; padding: .12em .38em; }
 pre { background: #050a11 !important; border: 1px solid var(--sx-line); border-radius: 14px; padding: 18px !important; }
-.actions { gap: 10px; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .small { font-size: .84rem; }
 section, .field, .out, .callout { scroll-margin-top: 24px; }
 .chips { display:flex; gap:8px; flex-wrap:wrap; margin:12px 0 4px; }
