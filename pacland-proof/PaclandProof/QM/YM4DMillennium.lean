@@ -77,4 +77,20 @@ theorem twoPoint4_contDiff (β : ℝ) :
   dsimp [twoPoint4, wilsonHeatKernel4]
   fun_prop
 
+/-- **The cosine-sum `2β·Σcos(xᵢ−yᵢ)` has temperate growth** (a bounded smooth function). This is the
+inner function of `twoPoint4 = exp(2β·Σcos)`, used by `HasTemperateGrowth.comp'` to bound the exponential. -/
+theorem cosSum_hasTemperateGrowth (β : ℝ) :
+    (fun p : (Fin 4 → ℝ) × (Fin 4 → ℝ) => 2 * β * (∑ i : Fin 4, Real.cos (p.1 i - p.2 i))).HasTemperateGrowth := by
+  refine (Function.HasTemperateGrowth.const (2 * β)).mul ?_
+  refine Function.HasTemperateGrowth.sum (s := Finset.univ) ?_
+  intro i hi
+  refine Real.hasTemperateGrowth_cos.comp ?_
+  let lin : ((Fin 4 → ℝ) × (Fin 4 → ℝ)) →L[ℝ] ℝ :=
+    { toFun := fun p => p.1 i - p.2 i
+      map_add' := by intro a b; simp [add_sub_add_comm]
+      map_smul' := by intro c a; simp [mul_sub]
+      cont := by fun_prop }
+  change (fun p => lin p).HasTemperateGrowth
+  exact lin.hasTemperateGrowth
+
 end QM
