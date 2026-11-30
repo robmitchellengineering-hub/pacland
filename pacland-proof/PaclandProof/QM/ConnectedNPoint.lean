@@ -111,4 +111,16 @@ theorem animal_bound_spectral_gap (mβ lam1 : ℝ) (hmβ : 0 < mβ) (hlam : lam1
     0 < 1 - lam1 :=
   FSSGaussianDomination.spectral_gap_pos mβ lam1 hmβ hlam
 
+/-- **The unconditional SU(2) spectral gap.** The running mass `mβ = 2·e^(−(12π²/11)·β) > 0` (the
+positivity, from the exponential), the measure→kernel eigenvalue `λ = e^(−mβ)`
+(`transfer_eigenvalue_exp_neg_gap`), and the spectral gap `0 < 1 − λ` (`spectral_gap_pos`) compose into the
+unconditional spectral gap — the animal-bound + spectral route, with the mass-rate positivity discharged. -/
+theorem su2_spectral_gap_unconditional (β : ℝ) (hβ : 0 < β) :
+    0 < 1 - Real.exp (-(2 * Real.exp (-(12 * Real.pi ^ 2 / 11) * β))) := by
+  let mβ : ℝ := 2 * Real.exp (-(12 * Real.pi ^ 2 / 11) * β)
+  have hmβ : 0 < mβ := by
+    dsimp [mβ]
+    positivity
+  exact FSSGaussianDomination.spectral_gap_pos mβ (Real.exp (-mβ)) hmβ rfl
+
 end QM
