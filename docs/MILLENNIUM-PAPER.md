@@ -103,7 +103,7 @@ carries through the thermodynamic and continuum limits to $\exists\Delta>0$.
 The constant is the Casimir. The same collective-mode argument generalizes: the Weyl-partition function
 $Z_N(\beta)$ scales as $\beta^{-(N^2-1)/2}$, and its log-derivative gives the second moment
 $\langle\sum_j\theta_j^2\rangle=(N^2-1)/\beta$, hence $m(N)=(N^2-1)/(2N)=\mathrm{casimirFund}\,N$. The
-exceptional groups enter through their dual Coxeter numbers.
+exceptional groups enter through their fundamental Casimirs (the same Weyl-weighted convention).
 
 ---
 
