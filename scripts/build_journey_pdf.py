@@ -49,6 +49,7 @@ for u, lx in [("→", r"$\to$"), ("⟹", r"$\Longrightarrow$"), ("−", r"$-$"),
               ("₂", r"$_2$"), ("₁", r"$_1$"), ("₀", r"$_0$")]:
     out.append(r"\newunicodechar{%s}{%s}" % (u, lx))
 out.append(r"\usepackage{hyperref}")
+out.append(r"\usepackage{graphicx}")
 out.append(r"\hypersetup{colorlinks=true,urlcolor=blue}")
 out.append(r"\title{The Machine-Checked Journey: Methodology, Dead Ends, and the Value of Recording Them}")
 out.append(r"\author{Rob Mitchell}")
@@ -95,6 +96,9 @@ for ln in lines:
         out.append('\\item ' + inline(re.sub(r'^\s*\d+\.\s', '', ln))); continue
     if ln.strip().startswith('>'):
         out.append('\\begin{quote}' + inline(ln.strip()[1:].strip()) + '\\end{quote}'); continue
+    m = re.match(r'^!\[([^\]]*)\]\(([^)]+)\)$', ln.strip())
+    if m:
+        out.append('\\begin{center}\\includegraphics[width=\\linewidth]{' + m.group(2) + '}\\end{center}'); continue
     out.append(inline(ln))
 if in_item:
     out.append({'itemize': '\\end{itemize}', 'enumerate': '\\end{enumerate}'}[in_item])
@@ -102,6 +106,7 @@ out.append(r"\end{document}")
 
 tex = pathlib.Path('/tmp/millennium_paper.tex')
 tex.write_text('\n'.join(out))
+subprocess.run(['cp', 'docs/landed-chain.pdf', '/tmp/landed-chain.pdf'], check=True)
 subprocess.run(['tectonic', 'millennium_paper.tex'], cwd='/tmp', check=True)
 pathlib.Path('docs/MILLENNIUM-JOURNEY.pdf').write_bytes(pathlib.Path('/tmp/millennium_paper.pdf').read_bytes())
 print("built docs/MILLENNIUM-JOURNEY.pdf")

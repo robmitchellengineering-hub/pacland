@@ -244,6 +244,8 @@ the map is the index that lets a re-deriver walk the chain without re-proving an
 
 ### The landed chain, drawn
 
+![The three-stage landed chain](landed-chain.pdf)
+
 The mass gap is a three-stage flow, not a single step:
 
 1. **Stage 1 — the lattice.** `transferKernel_eq_heat_kernel` → `heat_kernel_gap_sharp` (the
