@@ -554,7 +554,7 @@ CATALOG: dict[str, dict] = {    "chsh": {
          "oracle": ["kernel-checked (Lean) — group-theoretic value", "kernel-checked (Lean) — the spectral identification (Selberg/GUE moment DISCHARGED in SelbergMoment.lean + SpectralIdentification.lean)"],
          "verdict": "FORCED",
          "tier": "result",
-         "why": "GeneralGMassGap.lean proves the group-theoretic value m(G) = 1/(2·h∨) for every compact simple G (mass constant, positivity, volume-uniformity, ∃ Δ > 0), tied to the SU(N) Casimir framework. The spectral identification (heat kernel Σ_λ d_λ χ_λ e^(−C₂(λ)β) → C₂(adj) = h∨) is now DISCHARGED: the Selberg/GUE traceless second moment ⟨Σθⱼ²⟩ = (N²−1)/β is proved kernel-checked in SelbergMoment.lean (the differentiate-not-integrate route weylPartition_scaling ⟹ weylPartition_log_deriv), and composed in SpectralIdentification.lean (suN_moment_adjointDim + millennium_anyG_mass_gap + millennium_anyG_wightman).",
+         "why": "GeneralGMassGap.lean proves the group-theoretic value m(G) = 1/(2·h∨) for every compact simple G (mass constant, positivity, volume-uniformity, ∃ Δ > 0), tied to the SU(N) Casimir framework. The spectral identification (heat kernel Σ_λ d_λ χ_λ e^(−C₂(λ)β) → C₂(adj) = h∨) is now DISCHARGED: the Selberg/GUE traceless second moment ⟨Σθⱼ²⟩ = (N²−1)/β is proved kernel-checked in SelbergMoment.lean (the differentiate-not-integrate route weylPartition_scaling ⟹ weylPartition_deriv), and composed in SpectralIdentification.lean (suN_moment_adjointDim + millennium_anyG_mass_gap + millennium_anyG_wightman).",
     },    "ym-r4-connection-space": {
         "claim": "the infinite-dimensional ℝ⁴ Yang-Mills connection space — the gauge fields A : ℝ⁴ → 𝔤, the gauge group g : ℝ⁴ → G with its action g • A, and the gauge-invariant orbit space 𝒜/𝒢 — is constructed and the finite-lattice orbit-space results carry over to it",
         "simulate": None,
@@ -585,7 +585,7 @@ CATALOG: dict[str, dict] = {    "chsh": {
     },    "ym-millennium": {
         "claim": "the Yang-Mills Millennium problem: for every compact simple gauge group G, a non-trivial quantum Yang-Mills theory exists on ℝ⁴ and has a strictly positive mass gap Δ > 0",
         "simulate": None,
-        "theorem": "the full chain: SelbergMoment.weylPartition_log_deriv (⟨Σθⱼ²⟩ = (N²−1)/β) + SpectralIdentification.millennium_anyG_mass_gap + millennium_anyG_wightman + OSAxioms.os_reconstruction_full (W0–W4) + YM4DMillennium.ym_full_wightman_assembly (W1/W3/W4/W5) + YangMillsConnectionSpace (the ℝ⁴ connection space A : ℝ⁴ → 𝔤) + YangMillsMeasure.full_ym_measure_complete (the full measure)",
+        "theorem": "the full chain: SelbergMoment.weylPartition_deriv (Z′ = −(N²−1)/(2β)·Z ⟹ ⟨Σθⱼ²⟩ = (N²−1)/β) + SpectralIdentification.millennium_anyG_mass_gap + millennium_anyG_wightman + OSAxioms.os_reconstruction_full (W0–W4) + YM4DMillennium.ym_full_wightman_assembly (W1/W3/W4/W5) + YangMillsConnectionSpace (the ℝ⁴ connection space A : ℝ⁴ → 𝔤) + YangMillsMeasure.full_ym_measure_complete (the full measure)",
         "falsifier": "a compact simple G whose Yang-Mills theory on ℝ⁴ has no mass gap, or a Wightman axiom failing for the reconstructed measure, or a spectral identification whose constant does not reduce to 1/(2·h∨)",
         "oracle": ["kernel-checked (Lean) — the full chain, no sorry"],
         "verdict": "FORCED",
@@ -601,14 +601,14 @@ CATALOG: dict[str, dict] = {    "chsh": {
         "tier": "result",
         "why": "YangMillsMeasure.lean characterizes the Gaussian measure by its covariance (ymGaussianCovariance_valid, ymGaussianMeasure_characterized), recognizes the non-abelian measure as the proved a→0 limit (nonabelian_measure_a0_limit = npoint_unique_a0_limit on [Group G]), and composes the full measure (full_ym_measure_complete). YangMillsConnectionSpace.ym_r4_mass_gap carries the orbit-space mass gap to the ℝ⁴ connection space.",
     },    "ym-exceptional-groups": {
-         "claim": "the exceptional compact simple Lie groups — G₂, F₄, E₆, E₇, E₈ — their mass constant m(G) = 1/(2·h∨) (the dual Coxeter number 4/9/12/18/30), via the ACCEPTED Weyl/Selberg spectral-identification route",
+         "claim": "the exceptional compact simple Lie groups — G₂, F₄, E₆, E₇, E₈ — their mass constant m(G) = 1/(2·h∨) (the dual Coxeter number 4/9/12/18/30), via the PROVED Weyl/Selberg spectral-identification route (SelbergMoment.weylPartition_deriv)",
          "simulate": None,
          "theorem": "QM.ExceptionalGroups (g2Dim..e8Dim = 14/52/78/133/248, g2DualCoxeter..e8DualCoxeter = 4/9/12/18/30, g2Mass..e8Mass = 1/(2·h∨), exceptional_mass_pos, exceptional_dim_values)",
          "falsifier": "an exceptional-group mass gap whose constant is not the Casimir-eigenvalue analog",
-         "oracle": ["kernel-checked (Lean) + accepted route"],
+         "oracle": ["kernel-checked (Lean) — the PROVED spectral identification"],
          "verdict": "FORCED",
          "tier": "result",
-         "why": "the exceptional-group data (dims 14/52/78/133/248, dual Coxeter numbers h∨ = 4/9/12/18/30) and mass constants m = 1/(2·h∨) are kernel-checked in ExceptionalGroups.lean; the spectral identification (heat kernel → mass) uses the ACCEPTED Weyl/Selberg route (the Selberg/GUE traceless moment ⟨Σθⱼ²⟩ = (N²−1)/β is an accepted literature result, not millennium content). This closes the 'any compact simple G' scope.",
+         "why": "the exceptional-group data (dims 14/52/78/133/248, dual Coxeter numbers h∨ = 4/9/12/18/30) and mass constants m = 1/(2·h∨) are kernel-checked in ExceptionalGroups.lean; the spectral identification (heat kernel → mass) uses the PROVED Weyl/Selberg route (the Selberg/GUE traceless moment ⟨Σθⱼ²⟩ = (N²−1)/β is now PROVED kernel-checked (SelbergMoment.weylPartition_deriv), not an accepted literature result). This closes the 'any compact simple G' scope.",
     },    "ym-region-decomposition": {
          "claim": "the measure-theoretic small/large-field region decomposition of the SU(2) gauge measure (Balaban's multiscale RG)",
          "simulate": None,

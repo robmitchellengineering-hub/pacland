@@ -156,7 +156,7 @@ e^{-\beta\sum_j\theta_j^2/2}\,d\theta}
 \ =\ \frac{N^2-1}{\beta},$$
 which is **proved** in the tower by the "differentiate, don't integrate" route: the scaling homogeneity
 $Z_N(\beta)=\beta^{-(N^2-1)/2}Z_N(1)$ (`weylPartition_scaling`, `SelbergMoment.lean`) and the log-derivative
-(`weylPartition_log_deriv`) give $\langle\sum\theta_j^2\rangle = (N^2-1)/\beta$; the adjoint identification
+(`weylPartition_deriv`) give $\langle\sum\theta_j^2\rangle = (N^2-1)/\beta$; the adjoint identification
 $N^2-1 = 2N\cdot\mathrm{casimirFund}\,N$ (`suN_moment_eq_twoN_casimirFund`) closes it. The mass
 $m(N)=(N^2-1)/(2N)$ matches the machine-checked definition (`massConstantWeyl_eq_casimirFund`), and the whole
 algebraic scaffolding (`sum_sq_sub_traceless`, `vandermonde_degree_add_dim`, `adjointDim_eq_twoN_casimirFund`)
@@ -198,7 +198,7 @@ expectation gap. The two are now named separately (`massConstant` versus `massCo
 **5.4 An accepted integral mistaken for an open step — now proved.** The general-$N$ traceless second
 moment $\langle\sum_j\theta_j^2\rangle=(N^2-1)/\beta$ is the standard Selberg/Mehta/GUE integral, which was
 initially recorded as *accepted literature* (absent from Mathlib). It is now **proved** in the tower by the
-"differentiate, don't integrate" route (§4: `weylPartition_scaling` ⟹ `weylPartition_log_deriv`), so it is no
+"differentiate, don't integrate" route (§4: `weylPartition_scaling` ⟹ `weylPartition_deriv`), so it is no
 longer an accepted obligation — it is a kernel-checked theorem.
 
 **5.5 A version-control incident.** A delegated background agent staged a deletion of a finished file and
@@ -255,7 +255,7 @@ frontier ledger. A proof-shaped non-result is not a result.
 zero `sorry`/`admit`/`axiom` (build green, 9189 jobs):
 
 - **The Selberg/GUE traceless second moment** `⟨Σθⱼ²⟩ = (N²−1)/β` — proved by the "differentiate, don't
-  integrate" route (`weylPartition_scaling` ⟹ `weylPartition_log_deriv` in `SelbergMoment.lean`). The
+  integrate" route (`weylPartition_scaling` ⟹ `weylPartition_deriv` in `SelbergMoment.lean`). The
   general-N spectral identification (heat kernel → `C₂(adj) = h∨`) is now **discharged, not cited**
   (`SpectralIdentification.lean`).
 - **The "any compact simple G" mass gap** `Δ = m(G) = 1/(2·h∨) > 0` (`millennium_anyG_mass_gap`,

@@ -7,7 +7,7 @@
 > **Proved, kernel-checked, `lake build PaclandProof` green (9188 jobs), no `sorry`/`admit`/`axiom`:**
 > - SU(2) mass gap — `continuum_mass_gap_heat_kernel (β)(hβ) : ∃ Δ, 0 < Δ` (unconditional).
 > - Wightman existence — `os_reconstruction_full` + `wightman_mass_gap_assembled` (the finite-lattice reconstruction with the physical Δ), + W5 temperedness (`twoPoint4_hasTemperateGrowth`).
-> - **Selberg/GUE traceless second moment — `⟨Σθⱼ²⟩ = (N²−1)/β`, PROVED** (the "differentiate, don't integrate" route: `weylPartition_scaling` ⟹ `weylPartition_log_deriv` in `SelbergMoment.lean`).
+> - **Selberg/GUE traceless second moment — `⟨Σθⱼ²⟩ = (N²−1)/β`, PROVED** (the "differentiate, don't integrate" route: `weylPartition_scaling` ⟹ `weylPartition_deriv` in `SelbergMoment.lean`).
 > - **General-G spectral identification — DISCHARGED, not cited** (`SpectralIdentification.lean`: `suN_moment_adjointDim`, `suN_moment_eq_twoN_casimirFund`, `millennium_anyG_mass_gap`, `millennium_anyG_wightman`).
 > - **Non-Abelian Balaban lift** — the effective-action chain on `[One G]`/`[Group G]` (`NonAbelianBlockSpin.lean` + `RgFlow.lean`).
 > - **The measure→kernel identification `λ = e^(−Δ)`** (`transfer_eigenvalue_exp_neg_gap`) — the linked-cluster contraction's last input discharged.
