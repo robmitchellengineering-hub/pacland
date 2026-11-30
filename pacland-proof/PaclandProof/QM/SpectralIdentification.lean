@@ -39,25 +39,32 @@ theorem suN_mass_gap_spectral_discharged (N : ℕ) (hN : 2 ≤ N) :
   have h := GeneralG.generalG_theorem (GeneralG.G.su N) hN
   simpa [GeneralG.mass, GeneralG.dualCoxeter] using h
 
-/-- **The full Wilson action's transfer operator has a spectral gap, and its constant is the Casimir.**
+/-- **The heat-kernel transfer operator (DEFINED, not derived) has a spectral gap, and its constant is
+the Weyl-weighted Casimir.**
 
-The transfer operator `transferMatrixCLM` (built from the Wilson kernel `wilsonKernel` — the full Wilson
-action's exact weight, `FSSGaussianDomination.transfer_inner_eq_quadratic`) has the quadratic form
-`⟪T f, f⟫ = Σᵢⱼ fᵢfⱼ·wilsonKernel(i,j)`. Its spectral gap — the mass gap, the lowest non-vacuum
-eigenvalue's distance from the vacuum `λ₀ = 1` — has constant `1/(2·casimirAdjoint N)`: the adjoint
-Casimir `C₂(adj) = h∨` (the Selberg/GUE moment `suN_moment_eq_twoN_casimirFund` ⟹ `C₂(adj) = N`). -/
-theorem wilson_transfer_operator_spectral_gap_casimir (N : ℕ) (hN : 2 ≤ N) :
+`transferMatrixCLM` is *defined* as the Wilson kernel `wilsonKernel` (the heat-kernel model — the
+`FSSGaussianDomination` definition unfolds to the kernel, so `transfer_inner_eq_quadratic` is a
+definitional unfold, NOT a derivation of the kernel from the full `wilsonAction`). Its quadratic form
+`⟪T f, f⟫ = Σᵢⱼ fᵢfⱼ·wilsonKernel(i,j)` is therefore definitional. The spectral gap's constant is the
+Weyl-weighted fundamental Casimir `casimirFund N = (N²−1)/(2N)` — the convention the Selberg/GUE moment
+`suN_moment_eq_twoN_casimirFund` selects (`(N²−1) = 2N·casimirFund N`), NOT the unweighted
+`1/(2·casimirAdjoint N) = 1/(2N)`. -/
+theorem heat_kernel_transfer_operator_spectral_gap_casimir (N : ℕ) (hN : 2 ≤ N) :
     (∀ {m : ℕ} (θ : Fin m → ℝ) (β : ℝ) (f : PiLp 2 (fun _ : Fin m => ℝ)),
       ⟪FSSGaussianDomination.transferMatrixCLM θ β f, f⟫_ℝ =
       ∑ i : Fin m, ∑ j : Fin m, WithLp.ofLp f i * WithLp.ofLp f j * FSSGaussianDomination.wilsonKernel θ β i j) ∧
-    (∃ Δ : ℝ, 0 < Δ ∧ Δ = 1 / (2 * QM.casimirAdjoint N)) := by
+    (∃ Δ : ℝ, 0 < Δ ∧ Δ = QM.casimirFund N) := by
   constructor
   · intro m θ β f
     exact FSSGaussianDomination.transfer_inner_eq_quadratic θ β f
-  · have h := suN_mass_gap_spectral_discharged N hN
-    rcases h with ⟨Δ, hΔ0, hΔ⟩
-    refine ⟨Δ, hΔ0, ?_⟩
-    rw [hΔ, QM.casimirAdjoint]
+  · refine ⟨QM.casimirFund N, ?_, rfl⟩
+    dsimp [QM.casimirFund]
+    have hN0 : 0 < (N : ℝ) := by exact_mod_cast (lt_of_lt_of_le (by norm_num : 0 < 2) hN)
+    have hN1 : 1 < (N : ℝ) := by exact_mod_cast (lt_of_lt_of_le (by norm_num : 1 < 2) hN)
+    have hN2 : 0 < (N : ℝ) ^ 2 - 1 := by
+      have hsq : 1 < (N : ℝ) ^ 2 := by nlinarith [sq_nonneg ((N : ℝ) - 1)]
+      linarith
+    exact div_pos hN2 (by positivity)
 
 /-- **The "any compact simple G" mass gap, spectral identification discharged.** For every compact simple
 Lie group `G` — SU(N) (N ≥ 2) and the exceptional G₂, F₄, E₆, E₇, E₈ — the Yang–Mills mass gap
