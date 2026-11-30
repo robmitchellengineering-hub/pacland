@@ -184,8 +184,8 @@ theorem integral_cos_full_period_shift {k : ℕ} (hk : k ≠ 0) (c : ℝ) :
 /-- The 2-torus volume: `∫₀^{2π}∫₀^{2π} 1 = (2π)²`. -/
 lemma double_integral_one :
     ∫ θ₁ in (0 : ℝ)..(2 * Real.pi), ∫ θ₂ in (0 : ℝ)..(2 * Real.pi), (1 : ℝ) = 4 * Real.pi ^ 2 := by
-  rw [intervalIntegral.integral_const]
-  simp [two_mul]
+  simp [intervalIntegral.integral_const]
+  ring
   rw [intervalIntegral.integral_const]
   ring
 
