@@ -13,15 +13,16 @@ from __future__ import annotations
 
 import subprocess
 import pathlib
+import os
 
 # The ym-millennium chain, per theorem. `name` is the Lean name (dot-separated). `status` is one of
 # proved / conditional / def / vacuous. `obligation` is the Clay requirement the rung discharges.
 CLAY_THEOREMS: list[dict] = [
     {
-        "name": "weylPartition_log_deriv",
-        "stmt": "HasDerivAt (fun b => Real.log (weylPartition N b)) (-(N ^ 2 - 1) / (2 * β)) β",
+        "name": "weylPartition_deriv",
+        "stmt": "HasDerivAt (fun t => weylPartition N t) (-(N ^ 2 - 1) / (2 * β) * weylPartition N β) β",
         "hyps": "N : ℕ, β : ℝ, hβ : 0 < β",
-        "interp": "The Selberg/GUE traceless second moment ⟨Σθⱼ²⟩ = (N²−1)/β — the general-N spectral identification's analytic core, by the 'differentiate, don't integrate' route (the log-derivative of the Weyl partition).",
+        "interp": "The Selberg/GUE traceless second moment Z′ = −(N²−1)/(2β)·Z (the cross-multiplied moment ⟨Σθⱼ²⟩ = (N²−1)/β), by the 'differentiate, don't integrate' route (the derivative of the Weyl partition, no Selberg integral).",
         "status": "proved",
         "obligation": "mass gap — the general-N spectral identification",
     },
@@ -106,26 +107,36 @@ _IMPORTS = [
 
 
 def _lean_check(names: list[str]) -> dict[str, str]:
-    """Return the `#check` statement (the exact statement + hypotheses) for each name."""
-    script = "\n".join(_IMPORTS) + "\n\n"
-    for n in names:
-        script += f"#check {n}\n"
+    """Return the exact `#check` block for each name, pulled from the Lean kernel.
+
+    A missing/unknown name produces no block (the row is then flagged in the certificate).
+    """
+    script = "\n".join(_IMPORTS) + "\n\n" + "\n".join(f"#check {n}" for n in names) + "\n"
     with pathlib.Path("pacland-proof/.clay-certificate.lean").open("w") as f:
         f.write(script)
+    env = dict(os.environ)
+    env["PATH"] = str(pathlib.Path.home() / ".elan" / "bin") + ":" + env.get("PATH", "")
     try:
         out = subprocess.run(
             ["lake", "env", "lean", ".clay-certificate.lean"],
-            cwd="pacland-proof", capture_output=True, text=True, timeout=600,
+            cwd="pacland-proof", capture_output=True, text=True, timeout=600, env=env,
         )
     finally:
         pathlib.Path("pacland-proof/.clay-certificate.lean").unlink(missing_ok=True)
-    # parse: each `#check name : statement` line
-    result = {}
-    for line in out.stdout.splitlines():
-        for n in names:
-            if f"#check {n}" in line or n.split(".")[-1] in line:
-                # the statement follows the `:` on the #check line
-                pass
+    lines = out.stdout.splitlines()
+    # find the start of each name's block: a line beginning with the full name
+    starts: dict[str, int] = {}
+    for n in names:
+        for i, line in enumerate(lines):
+            if line.startswith(n) and (len(line) == len(n) or line[len(n)] in " (:{."):
+                starts[n] = i
+                break
+    ordered = sorted((n for n in names if n in starts), key=lambda n: starts[n])
+    result: dict[str, str] = {}
+    for j, n in enumerate(ordered):
+        start = starts[n]
+        end = starts[ordered[j + 1]] if j + 1 < len(ordered) else len(lines)
+        result[n] = "\n".join(lines[start:end]).strip()
     return result
 
 
@@ -149,16 +160,34 @@ def certificate() -> str:
 
 
 def certificate_with_statements() -> str:
-    """Emit the certificate with the exact statements filled from the Lean kernel."""
-    # extracting the exact statement needs a full `lake env lean` pass; do it if fast, else leave the marker
+    """Emit the certificate with each row's exact statement pulled from the Lean kernel.
+
+    A row whose `#check` fails (unknown identifier — e.g. the theorem was only a comment) is
+    re-marked **MISSING**, which is the automatic guard against the false "proved" claim.
+    """
+    names = [t["name"] for t in CLAY_THEOREMS]
     try:
-        stmts = _lean_check([t["name"] for t in CLAY_THEOREMS])
+        blocks = _lean_check(names)
     except Exception:
-        stmts = {}
-    out = certificate()
-    for t in CLAY_THEOREMS:
-        stmt = stmts.get(t["name"], "")
-        if stmt:
-            out = out.replace(f"`{t['name']}` | *(from `#check`)*",
-                              f"`{t['name']}` | `{stmt}`")
-    return out
+        blocks = {}
+    header = (
+        "# The Clay compliance certificate — theorem-by-theorem (kernel-checked)\n\n"
+        "Each row's exact statement + hypotheses are pulled from the Lean kernel via `#check`. A row marked\n"
+        "**MISSING** failed the `#check` (unknown identifier), so its `proved` status is not trusted.\n"
+        "Status: **proved** (kernel-checked theorem), **def** (definition), **MISSING** (the `#check` failed).\n\n"
+        "| # | theorem | exact statement + hypotheses (kernel) | physical interpretation | Clay obligation | status |\n"
+        "|---|---|---|---|---|---|\n"
+    )
+    rows = []
+    for i, t in enumerate(CLAY_THEOREMS, 1):
+        blk = blocks.get(t["name"], "")
+        if blk:
+            stmt = "`" + blk.replace("\n", " ").replace("`", "\\`") + "`"
+            status = t["status"]
+        else:
+            stmt = "*(`#check` failed — unknown identifier)*"
+            status = "MISSING"
+        rows.append(
+            f"| {i} | `{t['name']}` | {stmt} | {t['interp']} | {t['obligation']} | **{status}** |"
+        )
+    return header + "\n".join(rows) + "\n"

@@ -780,8 +780,8 @@ def main(argv: list[str] | None = None) -> int:
         print(verify_all())
         return 0
     if argv[0] == "--clay-certificate":
-        from .clay_certificate import certificate
-        print(certificate())
+        from .clay_certificate import certificate_with_statements
+        print(certificate_with_statements())
         return 0
     if argv[0] == "verify":
         if len(argv) < 2:
