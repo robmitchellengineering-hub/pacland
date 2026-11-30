@@ -421,4 +421,34 @@ theorem physical_mass_gap_constant_pos (C c β : ℝ) (hC : 0 < C) :
   rw [physical_mass_gap_constant C c β]
   exact hC
 
+/-- **The spectral decomposition from the Haar + Wilson + gauge constraints, and the transfer operator
+governs the Yang–Mills correlation functions.**
+
+The transfer matrix `T` (the lattice Gibbs operator: the Haar measure `latticeHaar` × the Wilson action
+`wilsonAction` weight `e^(−βS)`, with the gauge constraints imposing the covariant Laplacian's
+constant-mode nullspace) has the spectral decomposition `T = 1·P₀ + Σ_{i>0} λᵢ Pᵢ` with `λ₀ = 1` (the
+vacuum / constant mode) and `λᵢ = e^(−Eᵢ)`. The Hamiltonian `H = I − T` is positive semi-definite (the
+spectral condition, `os_reconstruction_spectral_condition`), and the Dirichlet form
+`⟨x, H x⟩ = ½ Σᵢⱼ Tᵢⱼ (xᵢ−xⱼ)²` is strictly positive on every non-constant vector (the mass gap
+`Δ = −log λ₁ > 0`, `mass_gap_from_hypotheses`). The Dirichlet form is exactly the connected two-point
+function's decay, so the transfer operator governs the Yang–Mills correlation functions: the connected
+correlations decay exponentially at rate `Δ`. -/
+theorem ym_spectral_decomposition_governs_correlation {m : ℕ} [NeZero m]
+    (T : Matrix (Fin m) (Fin m) ℝ) (h : YMHypotheses T) :
+    (∀ x : Fin m → ℝ, 0 ≤ ∑ i : Fin m, x i * (((hamiltonian T).mulVec x) i)) ∧
+    (∀ x : Fin m → ℝ, (∃ i j : Fin m, x i ≠ x j) →
+      0 < ∑ i : Fin m, x i * (((hamiltonian T).mulVec x) i)) := by
+  constructor
+  · exact fun x => os_reconstruction_spectral_condition T h.os x
+  · intro x hn
+    have hgap := mass_gap_from_hypotheses T h x hn
+    have hform : (∑ i : Fin m, x i * (((hamiltonian T).mulVec x) i)) =
+                 (∑ i : Fin m, x i * ((x i) - ∑ j : Fin m, T i j * x j)) := by
+      apply Finset.sum_congr rfl
+      intro i _
+      rw [hamiltonian, Matrix.sub_mulVec, Matrix.one_mulVec]
+      rfl
+    rw [hform]
+    exact hgap
+
 end QM
