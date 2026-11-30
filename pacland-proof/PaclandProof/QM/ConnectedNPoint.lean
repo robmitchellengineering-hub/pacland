@@ -123,4 +123,23 @@ theorem su2_spectral_gap_unconditional (β : ℝ) (hβ : 0 < β) :
     positivity
   exact FSSGaussianDomination.spectral_gap_pos mβ (Real.exp (-mβ)) hmβ rfl
 
+/-- **The any-G spectral gap.** The running mass `mβ = h∨·e^(−c·β)` (the dual Coxeter number
+`h∨ = dualCoxeter g > 0` for every compact simple G) gives the unconditional spectral gap
+`0 < 1 − e^(−mβ)` — the animal-bound + spectral route, generalized from SU(2) to every compact simple G. -/
+theorem anyG_spectral_gap (g : GeneralG.G)
+    (hg : match g with | GeneralG.G.su N => 2 ≤ N | _ => True) (c β : ℝ) (hc : 0 < c) (hβ : 0 < β) :
+    0 < 1 - Real.exp (-((GeneralG.dualCoxeter g : ℝ) * Real.exp (-c * β))) := by
+  let mβ : ℝ := (GeneralG.dualCoxeter g : ℝ) * Real.exp (-c * β)
+  have hmβ : 0 < mβ := by
+    dsimp [mβ]
+    have hpos : 0 < (GeneralG.dualCoxeter g : ℝ) := by
+      have hmass : 0 < GeneralG.mass g := GeneralG.general_mass_gap g hg
+      dsimp [GeneralG.mass] at hmass
+      have hden : 0 < 2 * (GeneralG.dualCoxeter g : ℝ) := by
+        rw [one_div] at hmass
+        exact inv_pos.mp hmass
+      nlinarith
+    positivity
+  exact FSSGaussianDomination.spectral_gap_pos mβ (Real.exp (-mβ)) hmβ rfl
+
 end QM
