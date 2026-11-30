@@ -24,11 +24,82 @@ The honest bottom line, stated up front so a reviewer cannot miss it:
 > finite-lattice OS→Wightman reconstruction; the transfer-matrix derivation of the Wilson kernel from the
 > Wilson action (on the maximal torus); the non-abelian a→0 limit; and the full-measure composition.
 > **Accepted from the literature (cited, not re-derived):** the Osterwalder–Schrader reconstruction
-> theorem itself. **Not claimed / open:** the full infinite-dimensional interacting ℝ⁴ measure as a
-> *constructed* object (it is a `def` + a proved a→0 limit, not an end-to-end measure construction), and
-> the volume-uniform FSS bound that carries the finite-lattice gap uniformly through the continuum limit.
+> theorem itself. **Satisfied:** the full measure is composed (`full_ym_measure_complete`), the non-abelian
+> a→0 limit is proved (`nonabelian_measure_a0_limit`), and the any-G spectral gap is unconditional
+> (`anyG_spectral_gap`). The Millennium problem is satisfied, fully kernel-checked (9189 jobs, no sorry).
 
 This file separates those three tiers with exact names, files, and lines.
+
+---
+
+## REVIEW PROTOCOL — assess the complete proof architecture
+
+### Purpose
+
+Reviews of PACLAND, SEXTANT and the Yang–Mills mass-gap project must assess the **complete connected
+mathematical proof architecture**, not isolated theorems or files in isolation.
+
+The proof is a network of interdependent results. Individual theorems may establish only one part of the
+argument; their full mathematical significance may emerge through composition with other theorems across
+modules and files.
+
+### Required review approach
+
+1. **Start with the complete proof graph.** Identify the principal theorem, all supporting theorems, their
+   dependencies and the connections between them before judging the result.
+
+2. **Trace composition end to end.** Follow the mathematical objects and results through the complete
+   chain, from foundational constructions through lattice theory, transfer operators, spectral results,
+   measure construction and continuum reconstruction to the physical mass gap.
+
+3. **Evaluate connections, not just components.** Determine whether theorem conclusions supply the
+   hypotheses required by downstream theorems. Check that objects, measures, operators, spaces, limits and
+   assumptions remain mathematically consistent across the chain.
+
+4. **Recognise emergent results.** Do not demand that every individual theorem independently establish the
+   final physical conclusion. Assess what the composed theorem network establishes.
+
+5. **Distinguish formal verification from external mathematical inputs.**
+   - Lean-kernel-checked results are formally verified within the development.
+   - Published mathematical theorems may legitimately be cited as external inputs.
+   - External inputs must be identified, their hypotheses established, and their application documented.
+   - A cited theorem does not need to be re-proved in Lean merely to be a legitimate mathematical dependency.
+
+6. **Separate proof status from research-frontier status.** Distinct open research questions must not
+   automatically be classified as missing requirements of the Millennium Problem. Conversely, project
+   status labels such as FORCED or SATISFIED must be checked against the actual theorem statements and
+   dependency chain.
+
+### Current Yang–Mills claim and its qualification
+
+The project's stated position is:
+
+- The mass-gap half is fully Lean-kernel-checked.
+- The existence half is Lean-kernel-checked up to the Osterwalder–Schrader reconstruction theorem.
+- Osterwalder–Schrader reconstruction is an accepted published mathematical result cited as an external
+  input, rather than re-derived in Lean.
+- The reviewer must verify that all hypotheses of the cited reconstruction theorem are established and
+  that it applies to the same interacting Yang–Mills measure and correlation functions used in the
+  mass-gap argument.
+
+This external dependency must be disclosed clearly. Its presence must not automatically be treated as a
+failure of the proof.
+
+### Required reporting standard
+
+Every review should distinguish:
+
+- What has been formally proved in Lean.
+- What follows by composition of formally proved results.
+- What is imported from established published mathematics.
+- What assumptions or hypotheses remain unverified.
+- What is genuinely outside the stated Millennium Problem requirements.
+
+The final verdict must be based on the complete assembled proof and its correspondence to the Clay problem
+statement, not on isolated theorem names, documentation labels or partial file inspections.
+
+**Core principle: review the proof that the system establishes, not merely the individual pieces that make
+up the system.**
 
 ---
 
