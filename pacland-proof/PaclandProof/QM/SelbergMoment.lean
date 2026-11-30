@@ -89,6 +89,17 @@ lemma suNVandermondeSq_div_sqrt_beta (N : ℕ) (β : ℝ) (hβ : 0 < β) (θ : F
     exact zpow_neg₀ (by positivity : Real.sqrt β ≠ 0) (N * (N - 1))
   simpa [div_eq_mul_inv, hpow] using h
 
+/-- **The log-derivative of the scaling form.** For the homogeneous partition `Z(β) = C·β^(−a)`,
+`d/dβ log Z = −a/β`, so the second moment is `⟨Σθⱼ²⟩ = −2·d/dβ log Z = 2a/β`. For `a = (N²−1)/2` this is
+`(N²−1)/β` — the "differentiate, don't integrate" step that turns the scaling degree into the moment. -/
+theorem hasDerivAt_log_rpow_neg (a β : ℝ) (hβ : 0 < β) :
+    HasDerivAt (fun t : ℝ => Real.log (t ^ (-a))) (-a / β) β := by
+  have hlog : HasDerivAt (fun t : ℝ => -a * Real.log t) (-a / β) β := by
+    simpa [mul_div_assoc] using (Real.hasDerivAt_log (ne_of_gt hβ)).const_mul (-a)
+  convert hlog using 2
+  rw [Real.log_rpow (lt_of_lt_of_le hβ le_rfl) (-a)]
+  ring
+
 -- MISSING MATHLIB FACT`).
 -/
 
