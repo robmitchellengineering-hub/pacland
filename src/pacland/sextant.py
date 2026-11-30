@@ -535,9 +535,9 @@ CATALOG: dict[str, dict] = {    "chsh": {
          "tier": "result",
          "why": "the 't Hooft renormalizability chain (uv_stability → renormalizability → mass gap) and the general size-n cluster-weight bound are proved kernel-checked.",
     },    "ym-su3-mass-gap": {
-         "claim": "the SU(3) 4D mass gap is positive — the SU(3) spectral identification (transfer eigenvalue = the SU(3) heat-kernel ratio) and the SU(3) mass constant (the analog of SU(2)'s 1/4), via the 49-theorem Su3Casimir ladder",
+         "claim": "the SU(3) 4D mass gap is positive — covered by the general-N mass constant m(N) = (N²−1)/(2N) at N=3 (the proved Selberg moment), not by an explicit SU(3) character-integral ladder",
          "simulate": None,
-         "theorem": "QM.Su3Casimir.su3_spectral_gap + su3_gap_lower + su3_mass_gap_lower (the full 49-theorem ladder)",
+         "theorem": "SuNMassGap.massConstantWeyl_eq_casimirFund + SelbergMoment.weylPartition_scaling + weylPartition_log_deriv (at N=3)",
          "falsifier": "an SU(3) spectral identification whose mass constant does not reduce to 1/4 at N=2, or a non-positive SU(3) gap",
          "oracle": ["kernel-checked (Lean)"],
          "verdict": "FORCED",

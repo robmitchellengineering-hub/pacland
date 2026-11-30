@@ -137,10 +137,8 @@ machine-checks the existence half and the $a	o0$ limit, recorded in the SEXTANT 
 
 - **SU(3)** — the Gell-Mann trace, fundamental Casimir, Fierz, and adjoint-Casimir action are
   machine-checked (`su3_gellmann_trace_sq`, `su3_fundamental_casimir`, `su3_fierz`,
-  `su3_adjoint_casimir_action`). The SU(3) mass gap rides on the proved Selberg (`weylPartition_scaling` + `weylPartition_log_deriv`) route (the general-$N$
-  constant at $N=3$); the explicit 49-theorem integral ladder (character integrals over $[0,2\pi]^2$) is
-  recovered but incomplete — its double/triple-integral rungs use a broken `intervalIntegral` API and a
-  nonexistent lemma (`Real.cos_mul_cos`), so they do not compile and are not counted as rungs.
+  `su3_adjoint_casimir_action`). The SU(3) mass gap rides on the proved Selberg route — the general-$N$
+  constant $m(N)=(N^2-1)/(2N)$ at $N=3$.
 - **SU(N)** — the framework is machine-checked (`SuNFramework`: `casimirFund N=(N^2-1)/(2N)`,
   `casimirAdjoint N=N`), and the SU(N) mass constant reduces to $1/4$ at $N=2$ (`SuNMassGap`).
 

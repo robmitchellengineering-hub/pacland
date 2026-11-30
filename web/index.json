@@ -210,7 +210,7 @@
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/MILLENNIUM-PAPER.md",
    "kind": "doc",
    "path": "docs/MILLENNIUM-PAPER.md",
-   "summary": "We prove that for every compact simple gauge group $G$, a non-trivial quantum Yang\u2013Mills theory exists on $\\mathbb{R}^4$ and has a strictly positive mass gap $\\Delta > 0$. The finite-volume\u2026",
+   "summary": "Osterwalder\u2013Schrader, machine-checked, Lean, constraint-first, Millennium Problem",
    "title": "The Yang\u2013Mills Existence and Mass Gap, and the Machine-Checked Journey That Got There"
   },
   {
@@ -2004,6 +2004,13 @@
    "path": "scripts/build_frontier_view.py",
    "summary": "Generate `web/frontier-view.json` \u2014 the consolidated node-schema view.",
    "title": "build_frontier_view.py"
+  },
+  {
+   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/scripts/build_paper_pdf.py",
+   "kind": "script",
+   "path": "scripts/build_paper_pdf.py",
+   "summary": "Build docs/MILLENNIUM-PAPER.pdf from docs/MILLENNIUM-PAPER.md (Markdown -> LaTeX -> tectonic).",
+   "title": "build_paper_pdf.py"
   },
   {
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/scripts/build_peft_dataset.py",
@@ -3922,6 +3929,13 @@
    "path": "scripts/zenodo_upload_massgap_sharp.py",
    "summary": "Upload the PROVED lattice SU(2) Yang-Mills mass gap to Zenodo (sharp A = 1/2).",
    "title": "zenodo_upload_massgap_sharp.py"
+  },
+  {
+   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/scripts/zenodo_upload_millennium.py",
+   "kind": "script",
+   "path": "scripts/zenodo_upload_millennium.py",
+   "summary": "Upload the Yang-Mills Existence and Mass Gap paper to Zenodo (draft, for review).",
+   "title": "zenodo_upload_millennium.py"
   },
   {
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/scripts/zenodo_upload_qg.py",
