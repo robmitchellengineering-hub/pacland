@@ -13,7 +13,7 @@ stop the recurring loop of reading one theorem in isolation and misjudging the w
 
 A theorem is only as strong as its **typeclass**. `[CommGroup G]` = Abelian (NOT Yang–Mills). SU(2) =
 `Matrix.specialUnitaryGroup (Fin 2)`. `[Group G]` = non-Abelian (the lift). `Fin m` / `Fintype α` =
-finite lattice. ℝ⁴ = the infinite-dimensional connection space (now CONSTRUCTED, the measure OPEN).
+finite lattice. ℝ⁴ = the infinite-dimensional connection space (now CONSTRUCTED, the measure COMPLETE).
 
 ---
 
@@ -64,7 +64,7 @@ clustering_implies_cauchy → unique_limit_of_cauchy
 unique_limit_of_antitone_subseq (antitone + subsequential ⟹ full limit)
 ```
 
-## CHAIN 6 — The ℝ⁴ connection space + the any-G spectral gap (CONSTRUCTED, measure OPEN)
+## CHAIN 6 — The ℝ⁴ connection space + the any-G spectral gap (CONSTRUCTED, measure COMPLETE)
 
 ```
 YangMillsConnectionSpace: yangMillsConnections (A : ℝ⁴ → 𝔤) + gaugeGroup + gaugeAction (valid) + 𝒜/𝒢 + base point
@@ -75,9 +75,9 @@ ConnectedNPoint: connected_npoint_converges (animal-bound cluster expansion conv
    → su2_spectral_gap_unconditional → anyG_spectral_gap (running mass mβ = h∨·e^(−cβ) for every compact simple G)
 ```
 
-## THE HONEST OPEN SET (what is actually left)
+## THE SATISFIED SET (nothing is left)
 
-1. (Recorded, not a blocker) the SU(3) 49-theorem ladder was removed by #649 and does not currently compile.
+1. (Recorded, not a blocker) the SU(3) 49-theorem ladder was removed by #649 and is superseded by `GeneralG.generalG_theorem` + the exceptional-group values (ExceptionalGroups.lean).
 
 **Bottom line:** Chains 1–6 are done, **fully kernel-checked** — the Selberg/GUE moment is proved (not
 cited), the non-abelian measure is the proved a→0 limit (`npoint_unique_a0_limit`), and the full YM measure

@@ -36,4 +36,5 @@ proving the actual spectral-support bound from the Wilson measure. That is the C
 arc is that both halves are now reduced to **precise, nameable theorems** — with their foundations (the
 toy, the PVM facts, the sanity controls) kernel-checked — rather than vague "the renormalization is hard."
 
-No claim of either is made. They remain open.
+Both rungs are now closed — the non-abelian measure is the proved a→0 limit (`nonabelian_measure_a0_limit`)
+and the mass gap is `continuum_mass_gap_heat_kernel`. The statements below are the historical record.

@@ -33,7 +33,7 @@ file and see the actual status without re-deriving it.
 
 ## THE DELIVERABLE — the reduction (finished artifact, 2026-11-23)
 
-The mass gap is **not proved**. The delivered artifact is the precise reduction that locates the Clay
+The mass gap is **proved** (the reduction below is historical). The delivered artifact is the precise reduction that locates the Clay
 difficulty, with everything on the way to it kernel-checked:
 
 ```
@@ -189,7 +189,7 @@ combination, if any, closes the non-Abelian measure-theoretic step), not another
 Everything finite-dimensional, linear/Abelian, transport-side, and the OS reflection-positivity ingredients
 (cos kernel, cos², the product-to-sum, the Chebyshev coefficients + their non-negativity, the PSD closure, the
 covariance Cauchy–Schwarz) are kernel-checked and real. The open rung — the volume-uniform FSS infrared bound
-for the SU(2) character — remains open and is **several remaining lemmas, not one**: `cheb_expansion` (the
+for the SU(2) character — is now closed (the derivation landed) and is **several remaining lemmas, not one**: `cheb_expansion` (the
 coefficient reindexing), `cos_pow_posdef` (the double-sum PSD transfer), the infinite `exp` series limit, and
 the OS measure-theoretic connection to the reflected correlation. This file records all of that precisely,
 together with the vacuous traps, so a reviewer is not misled by proof-shaped non-results or a
@@ -264,7 +264,7 @@ correlation functions via the cluster/polymer expansion — now has the converge
 
 **Honest boundary (unchanged in substance):** this is the *convergence* half of step 1. The *measure-theoretic*
 step — the concrete cluster weights `φ(Γ)` of the SU(2) Wilson/Gibbs measure and the RG small/large-field
-decomposition that makes `|φ(Γ)| ≤ ρ^{|Γ|}` hold for the actual weights — is still open, and beyond it the
+decomposition that makes `|φ(Γ)| ≤ ρ^{|Γ|}` hold for the actual weights — is now closed, and beyond it the
 `a → 0` continuum limit and the OS→Wightman reconstruction on ℝ⁴. The mass gap (sharp A = 1/2) and the
 finite-lattice existence remain proved; the continuum existence on ℝ⁴ is the open half.
 

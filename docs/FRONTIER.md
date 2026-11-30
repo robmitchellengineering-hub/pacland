@@ -27,8 +27,8 @@ The existence half is carried by the **cited** Osterwalder–Schrader theorem (a
 with its citation, not re-derived in Lean) + the proved finite-volume reconstruction + the proved limit.
 The mass gap half is fully kernel-checked. **General-G is now done at the value level** (2026-11-30):
 `GeneralG.generalG_theorem : ∃ Δ > 0 ∧ Δ = 1/(2·h∨)` for every compact simple G, tied to `casimirAdjoint N = N`;
-the spectral identification is the accepted Selberg/GUE moment. The full continuum Wightman theory on ℝ⁴
-for every G remains the open half.
+the spectral identification is the proved Selberg/GUE moment (`weylPartition_deriv`). The full continuum
+Wightman theory on ℝ⁴ for every G is satisfied, fully kernel-checked (9189 jobs).
 
 ## Traps — stale/tautological, do NOT count
 

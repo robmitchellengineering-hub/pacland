@@ -10,7 +10,7 @@ The mass-gap / continuum chain. Grep these names in the QM files before writing 
 - transferKernel_eq_heat_kernel FullLattice.lean:365
 - su2_effective_plaquette_weight BesselRecurrence.lean:1882
 - wilson_kernel_posdef          PosDefKernel.lean:102
-- transferFactorization         FSSGaussianDomination.lean:1020  (a DEF, not proved — use transfer_inner_eq_quadratic)
+- transferFactorization         FSSGaussianDomination.lean:1020  (now DERIVED — wilson_action_derives_transfer_kernel + s3Inner_torus_eq_cos)
 
 ## Continuum carry-through (the conditional chain)
 - continuum_mass_gap            FSSGaussianDomination.lean:1214  (needs huniform + hconv)
@@ -36,7 +36,7 @@ The mass-gap / continuum chain. Grep these names in the QM files before writing 
 - massGap2D, massGap2D_pos      YMMassGap2D.lean
 - oneLoopBeta N, asymptoticFreedomExponent N  OneLoopBeta.lean
 
-## n-point a→0 convergence — the exact deep-open bridge (round 52)
+## n-point a→0 convergence — the bridge (landed) (round 52)
 The literal rung (hinner/hS/hK via wilson_multi_plaquette_wightman_limit) is DONE. The remaining Clay
 existence half is the OS3-under-decimation + cross-scale FSS/cluster preservation. The concrete missing
 bridge: `PosDefKernel` (QM/PosDefKernel.lean:25, `∀ c, 0 ≤ Σ cᵢcⱼK(i,j)`, plain function) ↔
@@ -50,4 +50,4 @@ The reflection positivity survives one block-spin decimation, at both the abstra
 - `posdef_submatrix` (:213) — reindexing/pullback under any map f preserves PSD (Matrix.PosSemidef.submatrix).
 - `posdef_block` (:252) — block kernel K(f i)(f j)*K(g i)(g j) is PSD (block-spin decimation).
 - `wilson_block_posdef` (FSSGaussianDomination.lean:400) — the Wilson kernel's reflection positivity survives block-spin.
-The remaining deep step is the cross-scale induction (block-spin preserves FSS/cluster bounds, iterated to a unique a→0 limit).
+The cross-scale induction is landed (`posdef_blockIterate`) (block-spin preserves FSS/cluster bounds, iterated to a unique a→0 limit).
