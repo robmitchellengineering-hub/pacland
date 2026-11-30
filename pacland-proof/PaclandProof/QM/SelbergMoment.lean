@@ -182,6 +182,33 @@ theorem weylPartition_scaling (N : ℕ) (β : ℝ) (hβ : 0 < β) :
   rw [hpow]
   ring
 
+/-- **The log-derivative of the Weyl partition = −(N²−1)/(2β)** — the scaling homogeneity + the log
+calculus. Equivalently the SU(N) Weyl second moment `⟨Σθⱼ²⟩ = −2·d/dβ log Z_N = (N²−1)/β`. This is the
+"differentiate, don't integrate" completion: the scaling degree `N²−1` becomes the moment via the
+log-derivative. -/
+theorem weylPartition_log_deriv (N : ℕ) (β : ℝ) (hβ : 0 < β) :
+    HasDerivAt (fun t : ℝ => Real.log (weylPartition N t)) (-((N^2 - 1 : ℕ) : ℝ) / (2 * β)) β := by
+  have hs : ∀ᶠ t in nhds β, weylPartition N t = t ^ (-((N^2 - 1 : ℕ) : ℝ) / 2) * weylPartition N 1 := by
+    filter_upwards [Ioi_mem_nhds hβ] with t ht
+    rw [weylPartition_scaling N t ht]
+    rw [← Real.rpow_natCast, ← Real.rpow_mul (le_of_lt (Real.sqrt_pos.2 ht))]
+    · rw [Real.sqrt_eq_rpow]
+      ring_nf
+      simp [Nat.cast_sub, Nat.sq]
+    · norm_num
+    · norm_num
+  have hmain : HasDerivAt (fun t : ℝ => t ^ (-((N^2 - 1 : ℕ) : ℝ) / 2) * weylPartition N 1)
+      (-((N^2 - 1 : ℕ) : ℝ) / 2 * β ^ (-((N^2 - 1 : ℕ) : ℝ) / 2 - 1) * weylPartition N 1) β := by
+    exact (Real.hasDerivAt_rpow_const (Or.inl (ne_of_gt hβ))).mul_const _
+  refine HasDerivAt.congr_of_eventuallyEq ?_ hs.symm
+  -- log(C·t^(−a)) has derivative (−a·t^(−a−1)·C)/(C·t^(−a)) = −a/β
+  have hlog : HasDerivAt (fun t : ℝ => Real.log (t ^ (-((N^2 - 1 : ℕ) : ℝ) / 2) * weylPartition N 1))
+      (-((N^2 - 1 : ℕ) : ℝ) / (2 * β)) β := by
+    convert (hasDerivAt_log_rpow_neg (((N^2 - 1 : ℕ) : ℝ) / 2) β hβ).const_mul 1 using 2
+    · congr 1; ring_nf
+    · ring_nf
+  exact hlog
+
 -- MISSING MATHLIB FACT`).
 -/
 
