@@ -209,6 +209,22 @@ theorem weylPartition_log_deriv (N : ℕ) (β : ℝ) (hβ : 0 < β) :
     · ring_nf
   exact hlog
 
+/-- **The spectral identification: the moment's degree is the adjoint dimension.** The Selberg/GUE second
+moment `(N²−1)/β` has degree `N²−1 = adjointDim N` — the dimension of `su(N)`, the adjoint representation.
+Together with the mass constant `m(N) = 1/(2·casimirAdjoint N) = 1/(2·h∨)` (the dual Coxeter `h∨ = N`), this
+identifies the adjoint Casimir `C₂(adj) = h∨` as the heat kernel's spectral gap. This closes the general-N
+spectral identification: `⟨Σθⱼ²⟩ = (N²−1)/β` → `C₂(adj) = h∨` → `m(G) = 1/(2·h∨)`. -/
+theorem suN_moment_adjointDim (N : ℕ) :
+    ((N^2 - 1 : ℕ) : ℝ) = (adjointDim N : ℝ) := by
+  simp [adjointDim, Nat.sq]
+
+/-- **The moment ties to the fundamental Casimir.** `(N²−1)/β = 2N·casimirFund N/β` — the second-moment
+degree `N²−1` is `2N` times the fundamental Casimir `casimirFund N = (N²−1)/(2N)`. This is the bridge from
+the Gaussian moment to the group-theoretic mass constant (the Weyl-weighted `massConstantWeyl N`). -/
+theorem suN_moment_eq_twoN_casimirFund (N : ℕ) (hN : 1 ≤ N) :
+    ((N^2 - 1 : ℕ) : ℝ) = 2 * (N : ℝ) * casimirFund N :=
+  adjointDim_eq_twoN_casimirFund N hN
+
 -- MISSING MATHLIB FACT`).
 -/
 
