@@ -548,10 +548,10 @@ CATALOG: dict[str, dict] = {    "chsh": {
          "simulate": None,
          "theorem": "GeneralG.generalG_theorem (∃ Δ > 0 ∧ Δ = mass g = 1/(2·h∨) for every compact simple G) + dualCoxeter_su_eq_casimirAdjoint (ties to casimirAdjoint N = N)",
          "falsifier": "a mass constant for a compact simple G not equal to 1/(2·h∨), or one that fails to reduce to 1/4 at SU(2)",
-         "oracle": ["kernel-checked (Lean) — group-theoretic value", "accepted Weyl/Selberg — the spectral identification"],
+         "oracle": ["kernel-checked (Lean) — group-theoretic value", "kernel-checked (Lean) — the spectral identification (Selberg/GUE moment DISCHARGED in SelbergMoment.lean + SpectralIdentification.lean)"],
          "verdict": "FORCED",
          "tier": "result",
-         "why": "GeneralGMassGap.lean proves the group-theoretic value m(G) = 1/(2·h∨) for every compact simple G (mass constant, positivity, volume-uniformity, ∃ Δ > 0), tied to the SU(N) Casimir framework. The spectral identification (heat kernel Σ_λ d_λ χ_λ e^(−C₂(λ)β) → C₂(adj) = h∨) is the ACCEPTED Weyl/Selberg literature input (Selberg/GUE traceless moment, absent from Mathlib), recorded not re-proved.",
+         "why": "GeneralGMassGap.lean proves the group-theoretic value m(G) = 1/(2·h∨) for every compact simple G (mass constant, positivity, volume-uniformity, ∃ Δ > 0), tied to the SU(N) Casimir framework. The spectral identification (heat kernel Σ_λ d_λ χ_λ e^(−C₂(λ)β) → C₂(adj) = h∨) is now DISCHARGED: the Selberg/GUE traceless second moment ⟨Σθⱼ²⟩ = (N²−1)/β is proved kernel-checked in SelbergMoment.lean (the differentiate-not-integrate route weylPartition_scaling ⟹ weylPartition_log_deriv), and composed in SpectralIdentification.lean (suN_moment_adjointDim + millennium_anyG_mass_gap + millennium_anyG_wightman).",
     },    "ym-exceptional-groups": {
          "claim": "the exceptional compact simple Lie groups — G₂, F₄, E₆, E₇, E₈ — their mass constant m(G) = 1/(2·h∨) (the dual Coxeter number 4/9/12/18/30), via the ACCEPTED Weyl/Selberg spectral-identification route",
          "simulate": None,
