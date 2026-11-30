@@ -53,6 +53,27 @@ theorem integral_comp_div_sqrt_beta (β : ℝ) (hβ : 0 < β) (f : ℝ → ℝ) 
   rw [← MeasureTheory.integral_image_eq_integral_abs_det_fderiv_smul (measurableSet_univ : MeasurableSet (Set.univ : Set ℝ)) hmap hderiv]
   · simp [Real.det, abs_of_pos hs]
 
+/-- **The N-dim dilation change of variables.** `∫ f(x/√β) dx = (√β)^n · ∫ f(x) dx` on `ℝ^n = Fin n → ℝ`
+— the dilation `x ↦ √β·y` has Jacobian determinant `(√β)^n`, so the image measure scales by `(√β)^n`.
+This is the finite-dimensional scaling homogeneity that, per-dimension, composes with the Vandermonde degree
+to give the Selberg `Z_N(β) = β^(−(N²−1)/2)·Z_N(1)`. -/
+theorem integral_comp_div_sqrt_beta_fin (n : ℕ) (β : ℝ) (hβ : 0 < β) (f : (Fin n → ℝ) → ℝ) :
+    (∫ x : Fin n → ℝ, f (fun i => x i / Real.sqrt β)) = (Real.sqrt β) ^ n * (∫ x : Fin n → ℝ, f x) := by
+  have hs : 0 < Real.sqrt β := Real.sqrt_pos.2 hβ
+  have hmap : Measurable (fun y : Fin n → ℝ => Real.sqrt β • y) := by
+    exact continuous_const_smul.measurable
+  have hderiv : ∀ y : Fin n → ℝ, HasFDerivAt (fun z : Fin n → ℝ => Real.sqrt β • z)
+      ((Real.sqrt β : ℝ) • (1 : (Fin n → ℝ) →L[ℝ] (Fin n → ℝ))) y := by
+    intro y
+    simpa using (hasFDerivAt_id y).const_smul (Real.sqrt β : ℝ)
+  rw [← MeasureTheory.integral_image_eq_integral_abs_det_fderiv_smul (measurableSet_univ : MeasurableSet (Set.univ : Set (Fin n → ℝ))) hmap hderiv]
+  · have hdet : |Real.det ((Real.sqrt β : ℝ) • (1 : (Fin n → ℝ) →L[ℝ] (Fin n → ℝ)))| = (Real.sqrt β) ^ n := by
+      rw [Real.det_smul, abs_mul, abs_pow]
+      have h1 : |(1 : ℝ)| = 1 := by norm_num
+      rw [h1, one_pow, mul_one]
+      exact abs_of_pos (pow_pos hs n)
+    simpa [hdet]
+
 -- MISSING MATHLIB FACT`).
 -/
 
