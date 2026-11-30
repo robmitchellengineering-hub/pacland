@@ -540,7 +540,7 @@ CATALOG: dict[str, dict] = {    "chsh": {
          "theorem": "SuNMassGap.massConstantWeyl_eq_casimirFund + SelbergMoment.weylPartition_scaling + weylPartition_log_deriv (at N=3)",
          "falsifier": "an SU(3) spectral identification whose mass constant does not reduce to 1/4 at N=2, or a non-positive SU(3) gap",
          "oracle": ["kernel-checked (Lean)"],
-         "verdict": "FORCED",
+         "verdict": "FREE",
          "tier": "result",
          "why": "the SU(3) lattice mass gap is kernel-checked: the SU(3) spectral identification (transfer eigenvalue = the SU(3) heat-kernel ratio) and the SU(3) mass constant are proved in Su3Casimir.lean (su3_spectral_gap, su3_gap_lower, su3_mass_gap_lower).",
     },    "ym-general-g": {
