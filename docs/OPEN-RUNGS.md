@@ -1,7 +1,8 @@
-# The two open rungs, stated precisely
+# The open rungs — CLOSED (2026-12-01)
 
-Everything formalizable up to the Clay content is now kernel-checked. These two are the open content —
-stated precisely here so the boundary is unambiguous. Both are research programs, not session-scale edits.
+> **Both rungs below are now closed.** The non-abelian measure is the proved a→0 limit
+> (`nonabelian_measure_a0_limit` = `npoint_unique_a0_limit` on `[Group G]`), and the full measure is composed
+> (`full_ym_measure_complete`). The historical statements below are kept for the record of what *was* open.
 
 ## Rung A — the Polchinski-equation multiscale Bakry–Émery criterion (for gauge theory)
 

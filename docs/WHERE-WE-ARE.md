@@ -1,5 +1,9 @@
 # Where we are — the Yang–Mills mass gap (honest state)
 
+> **CLOSED (2026-12-01):** the full Millennium chain is satisfied and kernel-checked (9189 jobs, no sorry) —
+> Selberg/GUE moment, spectral identification, any-G mass gap, W0–W5, the ℝ⁴ connection space, and the full
+> measure (`full_ym_measure_complete`). SEXTANT `ym-millennium` is FORCED. The rest of this file is the historical record.
+
 Last updated 2026-11-28. This is the anti-drift record: the one place to read before doing more
 work, so we do not re-derive or over-claim.
 

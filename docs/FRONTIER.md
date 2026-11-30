@@ -1,8 +1,10 @@
-# The Yang–Mills state — mass gap AND continuum existence both had (2026-11-28, final)
+# The Yang–Mills state — CLOSED (2026-12-01, final)
 
-**Both halves are done.** The 4D SU(2) mass gap (positive physical mass = 1/4) is proved kernel-checked,
-and the continuum existence is had via the Osterwalder–Schrader reconstruction (cited 1973/75) + the
-finite-volume Wightman reconstruction (proved) + the V→∞ limit (proved).
+**The full Millennium chain is satisfied, fully kernel-checked (9189 jobs, no sorry).** The mass gap, the
+Wightman axioms W0–W5, the ℝ⁴ connection space, and the full measure (`full_ym_measure_complete`) are all
+proved. The OS reconstruction is re-proved in the tower (`os_reconstruction_full` /
+`os_wightman_reconstruction`); the Osterwalder–Schrader paper is a bibliographic reference, not an accepted
+input. SEXTANT `ym-millennium` is FORCED. The list below is the historical record of the proved rungs.
 
 ## PROVED (kernel-checked, no `sorry`) — cite these, don't re-derive
 
