@@ -102,7 +102,7 @@ theorem su3_fundamental_char_norm (θ₁ θ₂ : ℝ) :
       = 3 + 2 * (Real.cos (θ₁ - θ₂) + Real.cos (θ₁ + 2 * θ₂) + Real.cos (2 * θ₁ + θ₂)) := by
   rw [su3FundamentalCharacter]
   rw [star_add, star_add]
-  rw [Complex.star_exp, Complex.star_exp, Complex.star_exp]
+  simp [map_exp]
   rw [mul_add, add_mul, mul_add, add_mul, mul_add, add_mul]
   rw [← Complex.exp_add, ← Complex.exp_add, ← Complex.exp_add, ← Complex.exp_add, ← Complex.exp_add,
     ← Complex.exp_add, ← Complex.exp_add, ← Complex.exp_add, ← Complex.exp_add]
@@ -182,7 +182,8 @@ theorem integral_cos_full_period_shift {k : ℕ} (hk : k ≠ 0) (c : ℝ) :
 /-- The 2-torus volume: `∫₀^{2π}∫₀^{2π} 1 = (2π)²`. -/
 lemma double_integral_one :
     ∫ θ₁ in (0 : ℝ)..(2 * Real.pi), ∫ θ₂ in (0 : ℝ)..(2 * Real.pi), (1 : ℝ) = 4 * Real.pi ^ 2 := by
-  rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_const)]
+  rw [intervalIntegral.integral_const]
+  simp [two_mul]
   rw [intervalIntegral.integral_const]
   ring
 
@@ -202,7 +203,12 @@ lemma double_integral_triple_cos :
         Real.cos (θ₁ - θ₂) * Real.cos (θ₁ + 2 * θ₂) * Real.cos (2 * θ₁ + θ₂) = Real.pi ^ 2 := by
   -- cos(θ₁−θ₂)cos(θ₁+2θ₂) = (cos(2θ₁+θ₂) + cos(3θ₂))/2
   rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => by
-    rw [Real.cos_mul_cos θ₁ 2 (θ₁ + 2 * θ₂) 2 3]
+    have hpc : Real.cos (θ₁ - θ₂) * Real.cos (θ₁ + 2 * θ₂) = (Real.cos (2 * θ₁ + θ₂) + Real.cos (3 * θ₂)) / 2 := by
+    rw [show θ₁ - θ₂ + (θ₁ + 2 * θ₂) = 2 * θ₁ + θ₂ by ring]
+    rw [show θ₁ - θ₂ - (θ₁ + 2 * θ₂) = -(3 * θ₂) by ring]
+    rw [Real.cos_add, Real.cos_sub]
+    ring
+  rw [hpc]
     ring_nf))]
   -- now ∫∫ ((cos(2θ₁+θ₂) + cos(3θ₂))/2) · cos(2θ₁+θ₂)
   rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => by ring_nf))]
@@ -309,7 +315,12 @@ theorem su3_weyl_measure_normalized :
                                   -- the three pair terms all vanish (cos·cos of non-zero forms)
                                   rw [show ∫ θ₁, ∫ θ₂, Real.cos (θ₁ - θ₂) * Real.cos (θ₁ + 2 * θ₂) = 0 by
                                     rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => by
-                                      rw [Real.cos_mul_cos θ₁ 2 (θ₁ + 2 * θ₂) 2 3]
+                                      have hpc : Real.cos (θ₁ - θ₂) * Real.cos (θ₁ + 2 * θ₂) = (Real.cos (2 * θ₁ + θ₂) + Real.cos (3 * θ₂)) / 2 := by
+    rw [show θ₁ - θ₂ + (θ₁ + 2 * θ₂) = 2 * θ₁ + θ₂ by ring]
+    rw [show θ₁ - θ₂ - (θ₁ + 2 * θ₂) = -(3 * θ₂) by ring]
+    rw [Real.cos_add, Real.cos_sub]
+    ring
+  rw [hpc]
                                       ring_nf))]
                                     rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_add)]
                                     · rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_const_mul)]
@@ -458,7 +469,12 @@ lemma double_integral_cos_prod :
                       rw [double_integral_cos_sq]
                       rw [show ∫ θ₁, ∫ θ₂, Real.cos (θ₁ - θ₂) * Real.cos (θ₁ + 2 * θ₂) = 0 by
                         rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => by
-                          rw [Real.cos_mul_cos θ₁ 2 (θ₁ + 2 * θ₂) 2 3]
+                          have hpc : Real.cos (θ₁ - θ₂) * Real.cos (θ₁ + 2 * θ₂) = (Real.cos (2 * θ₁ + θ₂) + Real.cos (3 * θ₂)) / 2 := by
+    rw [show θ₁ - θ₂ + (θ₁ + 2 * θ₂) = 2 * θ₁ + θ₂ by ring]
+    rw [show θ₁ - θ₂ - (θ₁ + 2 * θ₂) = -(3 * θ₂) by ring]
+    rw [Real.cos_add, Real.cos_sub]
+    ring
+  rw [hpc]
                           ring_nf))]
                         rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_add)]
                         · rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_const_mul)]
@@ -1037,7 +1053,12 @@ lemma double_integral_cos_theta1_c2c3 :
     ∫ θ₁ in (0 : ℝ)..(2 * Real.pi), ∫ θ₂ in (0 : ℝ)..(2 * Real.pi),
         Real.cos θ₁ * Real.cos (θ₁ + 2 * θ₂) * Real.cos (2 * θ₁ + θ₂) = 0 := by
   rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => by
-    rw [Real.cos_mul_cos θ₁ 2 (θ₁ + 2 * θ₂) 2 3]
+    have hpc : Real.cos (θ₁ - θ₂) * Real.cos (θ₁ + 2 * θ₂) = (Real.cos (2 * θ₁ + θ₂) + Real.cos (3 * θ₂)) / 2 := by
+    rw [show θ₁ - θ₂ + (θ₁ + 2 * θ₂) = 2 * θ₁ + θ₂ by ring]
+    rw [show θ₁ - θ₂ - (θ₁ + 2 * θ₂) = -(3 * θ₂) by ring]
+    rw [Real.cos_add, Real.cos_sub]
+    ring
+  rw [hpc]
     ring_nf))]
   rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_add)]
   · rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_const_mul)]
@@ -1062,7 +1083,12 @@ lemma double_integral_cos_theta1_c1c2c3 :
         Real.cos θ₁ * Real.cos (θ₁ - θ₂) * Real.cos (θ₁ + 2 * θ₂) * Real.cos (2 * θ₁ + θ₂) = 0 := by
   rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => by
     rw [Real.cos_mul_cos θ₁ 2 (θ₁ - θ₂) 2 1]
-    rw [Real.cos_mul_cos θ₁ 2 (θ₁ + 2 * θ₂) 2 3]
+    have hpc : Real.cos (θ₁ - θ₂) * Real.cos (θ₁ + 2 * θ₂) = (Real.cos (2 * θ₁ + θ₂) + Real.cos (3 * θ₂)) / 2 := by
+    rw [show θ₁ - θ₂ + (θ₁ + 2 * θ₂) = 2 * θ₁ + θ₂ by ring]
+    rw [show θ₁ - θ₂ - (θ₁ + 2 * θ₂) = -(3 * θ₂) by ring]
+    rw [Real.cos_add, Real.cos_sub]
+    ring
+  rw [hpc]
     ring_nf))]
   -- (1/4)(cos(2θ₁−θ₂)+cosθ₂)(cos(3θ₁+3θ₂)+cos(θ₁−θ₂)); every cross term is a non-constant cos
   rw [intervalIntegral.integral_congr (fun θ₁ _ => intervalIntegral.integral_congr (fun θ₂ _ => by ring_nf))]
