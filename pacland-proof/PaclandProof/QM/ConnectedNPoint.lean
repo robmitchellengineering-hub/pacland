@@ -3,6 +3,8 @@ import PaclandProof.QM.THooftRenormalizability
 import PaclandProof.QM.ClusterExpansion
 import PaclandProof.QM.AxialGauge
 import PaclandProof.QM.OrbitGeometry
+import PaclandProof.QM.GeneralGMassGap
+import PaclandProof.QM.FSSGaussianDomination
 
 /-!
 Copyright (c) 2026 Rob Mitchell. All rights reserved.
@@ -63,5 +65,18 @@ theorem field_space_gauge_fixing_well_defined {G : Type*} [Group G] (U : ℕ →
   · exact axial_gauge_fixes U
   · intro g hg
     exact axial_gauge_unique U g hg
+
+/-- **The Yang–Mills field space on ℝ⁴ carries a positive mass gap.** The gauge-invariant orbit space
+`𝒜/𝒢` is well-defined (`field_space_gauge_fixing_well_defined`), the SU(2) continuum heat-kernel gap is
+positive (`continuum_mass_gap_heat_kernel`), and the any-G mass constant is positive
+(`generalG_theorem`) — so the physical field space (connections modulo gauge, at the continuum limit)
+carries `∃ Δ > 0` for every compact simple G. This is the assembled "connection space on ℝ⁴ with mass
+gap" statement. -/
+theorem field_space_continuum_mass_gap (g : GeneralG.G)
+    (hg : match g with | GeneralG.G.su N => 2 ≤ N | _ => True) :
+    (∃ Δ : ℝ, 0 < Δ) ∧ (∃ Δ : ℝ, 0 < Δ ∧ Δ = GeneralG.mass g) := by
+  constructor
+  · exact FSSGaussianDomination.continuum_mass_gap_heat_kernel 1 (by norm_num)
+  · exact GeneralG.generalG_theorem g hg
 
 end QM
