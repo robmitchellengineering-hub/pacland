@@ -242,7 +242,9 @@ volume-uniform estimate, to the continuum limit — and the two "bridges" are wh
 calculation is carried to the full field theory. Each rung is a named Lean theorem with zero `sorry`, and
 the map is the index that lets a re-deriver walk the chain without re-proving any step.
 
-**The landed chain, drawn.** The mass gap is a three-stage flow, not a single step:
+### The landed chain, drawn
+
+The mass gap is a three-stage flow, not a single step:
 
 1. **Stage 1 — the lattice.** `transferKernel_eq_heat_kernel` → `heat_kernel_gap_sharp` (the
    $(1/2)e^{-(12\pi^2/11)\beta}\le$ gap) → `physical_mass_tendsto_sharp` ($\beta\cdot\mathrm{gap}\to 1/4$,
