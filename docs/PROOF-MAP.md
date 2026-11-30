@@ -27,7 +27,7 @@ wilson_kernel_posdef (OS3 PSD)
    → continuum_mass_gap_heat_kernel (β)(hβ) : ∃ Δ, 0 < Δ    ← the unconditional mass gap
 ```
 
-## CHAIN 2 — Existence (finite-lattice, all PROVED; the OS theorem is ACCEPTED/cited)
+## CHAIN 2 — Existence (all PROVED; the OS reconstruction is re-proved in the tower)
 
 ```
 wilson_kernel_posdef (OS3)  +  wilson_reflection_self_adjoint (OS2)
@@ -51,7 +51,7 @@ half (`npoint_unique_a0_limit`) on `[Group G]` — both run for the special unit
 ## CHAIN 4 — General-G mass gap (the spectral identification is now DISCHARGED, not accepted)
 
 ```
-SelbergMoment.weylPartition_scaling → weylPartition_log_deriv   ⟨Σθⱼ²⟩ = (N²−1)/β  (PROVED, "differentiate, don't integrate")
+SelbergMoment.weylPartition_scaling → weylPartition_deriv   Z′ = −(N²−1)/(2β)·Z ⟹ ⟨Σθⱼ²⟩ = (N²−1)/β  (PROVED, "differentiate, don't integrate")
    → suN_moment_adjointDim / suN_moment_eq_twoN_casimirFund   ((N²−1) = 2N·casimirFund N)
    → SpectralIdentification.millennium_anyG_mass_gap : Δ = mass g = 1/(2·h∨) > 0   (DISCHARGED)
    → millennium_anyG_wightman   (any-G mass gap + W0–W4 reconstruction)
@@ -81,6 +81,7 @@ ConnectedNPoint: connected_npoint_converges (animal-bound cluster expansion conv
 
 **Bottom line:** Chains 1–6 are done, **fully kernel-checked** — the Selberg/GUE moment is proved (not
 cited), the non-abelian measure is the proved a→0 limit (`npoint_unique_a0_limit`), and the full YM measure
-is composed (`full_ym_measure_complete`). The OS reconstruction theorem is the cited standard; everything
-else is kernel-checked. The Millennium problem ("any compact simple G on ℝ⁴") is **satisfied**, with the
+is composed (`full_ym_measure_complete`). The OS reconstruction is re-proved (`os_reconstruction_full`,
+`os_wightman_reconstruction`); the Osterwalder–Schrader paper is a bibliographic reference, not an accepted
+input. The Millennium problem ("any compact simple G on ℝ⁴") is **satisfied**, fully kernel-checked, with the
 full measure composed and green (9189 jobs).

@@ -18,7 +18,7 @@ The single analytic step that was previously recorded as "accepted Weyl/Selberg 
 is now a kernel-checked theorem: the Selberg/GUE traceless second moment
   `⟨Σθⱼ²⟩ = (N²−1)/β` under `∏_{i<j}(θᵢ−θⱼ)² · e^(−β·Σθⱼ²/2)` on the traceless torus
 is proved in `SelbergMoment.lean` by the "differentiate, don't integrate" route
-(`weylPartition_scaling` ⟹ `weylPartition_log_deriv`). Its degree `N²−1` is the adjoint dimension, and
+(`weylPartition_scaling` ⟹ `weylPartition_deriv`). Its degree `N²−1` is the adjoint dimension, and
 `(N²−1) = 2N·casimirFund N` (`suN_moment_eq_twoN_casimirFund`) identifies the adjoint Casimir
 `C₂(adj) = h∨` as the heat kernel's spectral gap. This file lifts that proved moment into the general-G
 mass-gap statement, closing the "any compact simple G" mass gap with the spectral identification discharged,
@@ -31,7 +31,7 @@ open scoped BigOperators
 open QM
 
 /-- **The SU(N) mass gap, spectral identification discharged.** The Selberg/GUE moment `⟨Σθⱼ²⟩ = (N²−1)/β`
-(`SelbergMoment.weylPartition_log_deriv`) and the adjoint identification `(N²−1) = 2N·casimirFund N`
+(`SelbergMoment.weylPartition_deriv`) and the adjoint identification `(N²−1) = 2N·casimirFund N`
 (`SelbergMoment.suN_moment_eq_twoN_casimirFund`) identify `C₂(adj) = N = h∨`; the mass constant
 `m = 1/(2N)` (`GeneralG.mass_suN`) then gives the SU(N) mass gap `Δ = 1/(2N) > 0`. -/
 theorem suN_mass_gap_spectral_discharged (N : ℕ) (hN : 2 ≤ N) :
