@@ -6,6 +6,9 @@ IMPOSSIBLE (a no-go), or IRREDUCIBLE (computable — the lattice keeps forcing i
 closed-form certificate). This is the theorem registry + classifier — the first rung. The quantum
 facts come from Phantom (Stim/Quimb) and the certificates from the Lean proof tower (pacland-proof/).
 
+PUBLISHED — the Yang-Mills Millennium paper + the journey doc:
+    https://zenodo.org/record/24672326  (DOI 10.5281/zenodo.24672326)
+
 Every claim also carries a `tier` — how far the proof actually goes, the distinction SEXTANT's
 identity is built on (docs/SEXTANT-PROOF-TIERS.md):
     identity    — a mathematical identity (true by algebra/combinatorics, no hypothesis)
