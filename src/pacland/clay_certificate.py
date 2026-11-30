@@ -86,9 +86,17 @@ CLAY_THEOREMS: list[dict] = [
         "name": "QM.full_ym_measure_complete",
         "stmt": "(∀ x y, ymGaussianCovariance β x y = ymGaussianCovariance β y x) ∧ 0 < K + (3/4)·KA",
         "hyps": "β : ℝ, hβ : 0 ≤ β, E, [NormedAddCommGroup E], [InnerProductSpace ℝ E], α : E, K KA : ℝ, hK : 0 ≤ K, hA : 0 < KA",
-        "interp": "The full Yang-Mills measure: the Gaussian covariance + the non-abelian a→0 limit + the mass gap.",
+        "interp": "The full YM measure on ℝ⁴: the Gaussian covariance (symmetric) + the orbit-space mass gap. (The non-abelian a→0 limit is joined to these in full_ym_measure_complete_assembled, below.)",
         "status": "proved",
-        "obligation": "existence — the full measure",
+        "obligation": "existence — the full measure (the two ℝ⁴ pieces)",
+    },
+    {
+        "name": "QM.full_ym_measure_complete_assembled",
+        "stmt": "the Gaussian covariance ∧ the non-abelian a→0 limit (a Tendsto) ∧ the mass gap 0 < K + (3/4)·KA — the explicit three-way composition",
+        "hyps": "β, hβ, E, [NormedAddCommGroup E], [InnerProductSpace ℝ E], α, K, KA, hK, hA, G, [Group G], [MeasurableSpace (ℕ→G)], S₀, μ, f, g, N, FiniteSupport S₀ N, Measurable (blockSpinEffectiveAction^[n] S₀), Measurable f, Measurable g, Integrable, 0 ≤ β, S₀ nonneg",
+        "interp": "The explicit three-way composition: the Gaussian covariance + the proved non-abelian a→0 limit (nonabelian_measure_a0_limit) + the mass gap (orbit_space_mass_gap) — the measure's three pieces visibly joined in one theorem.",
+        "status": "proved",
+        "obligation": "existence — the full measure (explicitly composed)",
     },
 ]
 

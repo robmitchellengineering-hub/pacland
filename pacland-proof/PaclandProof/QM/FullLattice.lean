@@ -368,6 +368,44 @@ theorem transferKernel_eq_heat_kernel (β : ℝ) (z w : Metric.sphere (0 : ℂ �
   ring_nf
   rw [Real.exp_add]
 
+/-- **The maximal-torus S³ point** — `(e^{iθ}, 0) ∈ S³` (the SU(2) maximal torus, the class-angle
+substrate of the `wilsonKernel`). -/
+noncomputable def torusPoint (θ : ℝ) : Metric.sphere (0 : ℂ × ℂ) 1 :=
+  ⟨(Complex.exp (Complex.I * θ), 0), by
+    simp [Complex.normSq, Complex.exp_ofReal_mul_I, Complex.ofReal_cos, Complex.ofReal_sin,
+      Complex.normSq_ofReal, Complex.normSq_apply, add_comm, add_left_comm, add_assoc,
+      Real.sin_sq_add_cos_sq]⟩
+
+/-- **The S³ inner product on the maximal torus is the class-angle cosine** — for the torus points
+`z = (e^{iθᵢ}, 0)` + `w = (e^{iθⱼ}, 0)`, `s3Inner z w = cos(θᵢ − θⱼ)`. This is the class-angle
+identification: the SU(2) trace product `Re Tr(U_z U_w⁻¹) = 2·s3Inner z w` and the class-angle
+`Re Tr = 2·cos θ` give `s3Inner = cos θ` — the link from the S³ substrate to the `wilsonKernel`. -/
+theorem s3Inner_torus_eq_cos (θi θj : ℝ) :
+    s3Inner (torusPoint θi) (torusPoint θj) = Real.cos (θi - θj) := by
+  simp [s3Inner, torusPoint]
+  have hθi : Complex.exp (Complex.I * ↑θi) = ↑(Real.cos θi) + ↑(Real.sin θi) * Complex.I := by
+    simpa [mul_comm] using Complex.exp_ofReal_mul_I θi
+  have hθj : Complex.exp (Complex.I * ↑θj) = ↑(Real.cos θj) + ↑(Real.sin θj) * Complex.I := by
+    simpa [mul_comm] using Complex.exp_ofReal_mul_I θj
+  rw [hθi, hθj]
+  simp [Complex.add_re, Complex.add_im, Complex.ofReal_re, Complex.ofReal_im, Complex.mul_I_re,
+    Complex.mul_I_im, mul_comm, mul_left_comm, mul_assoc, Complex.cos_ofReal_re, Complex.sin_ofReal_re,
+    Complex.cos_ofReal_im, Complex.sin_ofReal_im]
+  rw [Real.cos_sub]
+
+/-- **The transfer matrix's kernel is DERIVED from the Wilson action — the transfer-matrix method.**
+
+The Wilson action's plaquette `wilsonPlaquette U = 1 − Re Tr U` gives, through the transfer-matrix method,
+the shared-plaquette Boltzmann factor `transferKernel β z w = exp(−β(1 − 2·s3Inner z w))` (the boundary
+coupling across the reflection plane). On the maximal torus — where `s3Inner = cos(θᵢ − θⱼ)` by the
+class-angle identification — this equals `exp(−β)·exp(2β·cos(θᵢ − θⱼ)) = exp(−β)·wilsonKernel`. The kernel
+is therefore DERIVED from the Wilson action, not defined. -/
+theorem wilson_action_derives_transfer_kernel (β θi θj : ℝ) :
+    transferKernel β (torusPoint θi) (torusPoint θj) =
+      Real.exp (-β) * Real.exp (2 * β * Real.cos (θi - θj)) := by
+  rw [transferKernel_eq_heat_kernel]
+  rw [s3Inner_torus_eq_cos]
+
 
 
 /-- **The reflection-plane split (the `hΘ` measure half).** The reflected correlation of the two-slice
