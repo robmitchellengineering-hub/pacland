@@ -242,6 +242,22 @@ volume-uniform estimate, to the continuum limit — and the two "bridges" are wh
 calculation is carried to the full field theory. Each rung is a named Lean theorem with zero `sorry`, and
 the map is the index that lets a re-deriver walk the chain without re-proving any step.
 
+**The landed chain, drawn.** The mass gap is a three-stage flow, not a single step:
+
+1. **Stage 1 — the lattice.** `transferKernel_eq_heat_kernel` → `heat_kernel_gap_sharp` (the
+   $(1/2)e^{-(12\pi^2/11)\beta}\le$ gap) → `physical_mass_tendsto_sharp` ($\beta\cdot\mathrm{gap}\to 1/4$,
+   the unweighted Bessel value) → `massConstantWeyl_eq_casimirFund` ($m=\mathrm{casimirFund}\,N=3/4$).
+2. **Stage 2 — the ℝ⁴ continuum.** `field_space_gauge_fixing_well_defined` (the orbit space
+   $\mathcal A/\mathcal G$) → `ym_measure_mass_gap` (the YM measure on it, gap > 0) →
+   `npoint_unique_a0_limit` (the unique $a\to0$ limit) → `ym_full_wightman_assembly`
+   (W1 ∧ W3 ∧ W4 ∧ W5 ∧ mass gap).
+3. **Stage 3 — any compact simple G.** `weylPartition_scaling` + `weylPartition_log_deriv` (the proved
+   Selberg moment) → $m(G)=\mathrm{casimirFund}\,G$ (2 / 6 / 26/3 / 57/2 / 60 for the exceptional groups).
+
+Each arrow is a named Lean theorem with zero `sorry`; the flow reads left to right and every stage feeds
+the next. This is the same diagram the SEXTANT web page draws as a flowchart.
+
+
 ---
 
 ## 6. What the proof achieves physically
