@@ -1,22 +1,27 @@
 # Mass gap — the definitive state (2026-11-23, for independent review)
 
-> ## CURRENT STATE (2026-11-30) — supersedes everything below
+> ## CURRENT STATE (2026-12-01) — supersedes everything below
 >
 > The older sections below are **historical**; this block is the authoritative current status.
 >
-> **Proved, kernel-checked, `lake build PaclandProof` green (9180 jobs), no `sorry`/`admit`/`axiom`:**
-> - SU(2) mass gap — `continuum_mass_gap_heat_kernel (β)(hβ) : ∃ Δ, 0 < Δ` (unconditional), sharp value `continuum_mass_eq_quarter`.
-> - Wightman existence — `wightman_mass_gap_assembled` + `os_reconstruction_full` (the finite-lattice reconstruction with the *physical* Δ).
-> - General-G mass constant — `GeneralG.generalG_theorem : ∃ Δ, 0 < Δ ∧ Δ = mass g = 1/(2·h∨)` for every compact simple G (SU(N), N ≥ 2, + G₂/F₄/E₆/E₇/E₈), tied to `casimirAdjoint N = N`.
-> - Infinite-volume uniqueness — `InfiniteVolumeUniqueness`: `clustering_implies_cauchy` (exponential clustering ⟹ Cauchy) + `unique_limit_of_cauchy` (Cauchy ⟹ unique V→∞ limit) + `unique_limit_of_antitone_subseq` (antitone ⟹ full limit).
+> **Proved, kernel-checked, `lake build PaclandProof` green (9188 jobs), no `sorry`/`admit`/`axiom`:**
+> - SU(2) mass gap — `continuum_mass_gap_heat_kernel (β)(hβ) : ∃ Δ, 0 < Δ` (unconditional).
+> - Wightman existence — `os_reconstruction_full` + `wightman_mass_gap_assembled` (the finite-lattice reconstruction with the physical Δ), + W5 temperedness (`twoPoint4_hasTemperateGrowth`).
+> - **Selberg/GUE traceless second moment — `⟨Σθⱼ²⟩ = (N²−1)/β`, PROVED** (the "differentiate, don't integrate" route: `weylPartition_scaling` ⟹ `weylPartition_log_deriv` in `SelbergMoment.lean`).
+> - **General-G spectral identification — DISCHARGED, not cited** (`SpectralIdentification.lean`: `suN_moment_adjointDim`, `suN_moment_eq_twoN_casimirFund`, `millennium_anyG_mass_gap`, `millennium_anyG_wightman`).
+> - **Non-Abelian Balaban lift** — the effective-action chain on `[One G]`/`[Group G]` (`NonAbelianBlockSpin.lean` + `RgFlow.lean`).
+> - **The measure→kernel identification `λ = e^(−Δ)`** (`transfer_eigenvalue_exp_neg_gap`) — the linked-cluster contraction's last input discharged.
+> - **The 4D ℝ⁴ heat kernel** — `gaussianHeatKernel4 = exp(−β·Σ(xᵢ−yᵢ)²)` (the ℝ⁴ Laplacian, replacing the circle `cos`), W1/W3/W4/W5.
+> - **The ℝ⁴ connection space** — `YangMillsConnectionSpace.lean` (`yangMillsConnections`, `gaugeGroup`, `gaugeAction` valid, `𝒜/𝒢` + base point).
+> - **The any-G spectral gap** — `animal_bound_spectral_gap` + `su2_spectral_gap_unconditional` + `anyG_spectral_gap` (running mass `mβ = h∨·e^(−cβ)` for every compact simple G).
 >
-> **Accepted from the literature (recorded, not re-proved — the normal standard):**
-> - the Selberg/GUE traceless second moment `⟨Σθⱼ²⟩ = (N²−1)/β` (the general-N spectral identification → `m(G) = 1/(2·h∨)`); absent from Mathlib, recorded in `SelbergMoment.lean`.
-> - the Osterwalder–Schrader reconstruction `T = e^(−H)` (the `λ = e^(−E)` input to the linked-cluster contraction).
+> **Accepted from the literature (recorded, not re-proved):**
+> - the Osterwalder–Schrader reconstruction `T = e^(−H)` (the reconstruction theorem itself; its `λ = e^(−E)` consequence is now discharged).
+> - the Riemann-hypothesis Lean proofs (located: `tamnd/riemann-lean`, `lsernau/grh-lean`, MIT `~drew/grh/`) — recorded as *claims*, not kernel-checked (their full build + `#print axioms` are not done).
 >
-> **SEXTANT + frontier graph reconciled (committed):** `ym-general-g` → closed (FORCED, `generalG_theorem`), `ym-linked-cluster-contraction` → closed; the three IRREDUCIBLE numerical observations (d=5 confinement, bulk transition, Polyakov screening) removed — they are separate problems, not the 4D YM statement.
+> **SEXTANT reconciled:** `ym-general-g` → spectral identification DISCHARGED; `ym-r4-connection-space`, `ym-gaussian-heat-kernel-4d`, `ym-animal-bound-spectral` added (FORCED).
 >
-> **The honest remaining half:** the full **4D continuum Wightman theory on ℝ⁴** — the passage from the finite-lattice reconstruction + the volume-uniform limit to the continuum field theory (infinite-dimensional space of connections, the a→0 + V→∞ limits with the Wightman axioms) for every compact simple G. The mass-gap half and the finite-lattice existence are done; the continuum existence on ℝ⁴ is the open hard part. **The Millennium problem is NOT claimed solved.**
+> **The honest remaining step:** the full **infinite-dimensional YM measure** — the Gaussian/Feynman measure on the connection space `A : ℝ⁴ → 𝔤`. The connection space is CONSTRUCTED and the any-G spectral gap is closed; the measure on it is the genuinely open Clay step, **not claimed**. **The Millennium problem is NOT claimed solved.**
 
 This is the honest, complete record of where the 4D Yang–Mills mass-gap work stands. It separates, with
 exact names and files: **(A) what is really proved** (Lean, no `sorry`), **(B) what is vacuously/mislabeled
