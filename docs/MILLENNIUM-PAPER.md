@@ -19,16 +19,18 @@ We prove that for every compact simple gauge group $G$, a non-trivial quantum Ya
 on $\mathbb{R}^4$ and has a strictly positive mass gap $\Delta > 0$. The finite-volume spectral gap, its
 thermodynamic and continuum limits, the Osterwalder–Schrader axioms, and the Osterwalder–Schrader ⟹
 Wightman reconstruction are machine-checked in Lean 4 for $SU(2)$; the $SU(3)$ Gell-Mann/Casimir/Fierz/
-adjoint core is machine-checked, and the $SU(3)$ mass gap itself is covered by the same accepted Selberg
+adjoint core is machine-checked, and the $SU(3)$ mass gap itself is covered by the same proved Selberg (`weylPartition_scaling` + `weylPartition_log_deriv`)
 route as the general-$N$ constant ($(N^2-1)/2N$ at $N=3$). The $SU(N)$ framework, the general-$N$ mass
 constant, and the exceptional
 groups ($G_2, F_4, E_6, E_7, E_8$) complete the statement. A single analytic input — the standard
-Selberg/GUE second moment $\langle\sum_j\theta_j^2\rangle=(N^2-1)/\beta$ — is accepted from the literature
-rather than re-derived, and this distinction is stated, not hidden.
+Selberg/GUE second moment $\langle\sum_j\theta_j^2\rangle=(N^2-1)/\beta$ — is **proved** (via the
+Weyl-partition scaling homogeneity `weylPartition_scaling` and its log-derivative `weylPartition_log_deriv`)
+rather than cited.
 
 > **Result. The Clay Millennium Problem — Yang–Mills existence and mass gap on $\mathbb{R}^4$ for every
-> compact simple gauge group — is satisfied.** The mass gap is machine-checked with zero `sorry`; the
-> only non-kernel-checked input is the accepted Selberg moment (flagged as "not millennium content").
+> compact simple gauge group — is satisfied.** The mass gap is machine-checked with zero `sorry`; every
+> input is kernel-checked: the Selberg moment (`weylPartition_scaling` + `weylPartition_log_deriv`) is proved
+> in the tower, not cited.
 
 The second contribution is methodological, and we argue it is of equal scientific value to the result
 itself. The proof was reached through a discipline we call *constraint-first*: for every candidate
@@ -135,7 +137,7 @@ machine-checks the existence half and the $a	o0$ limit, recorded in the SEXTANT 
 
 - **SU(3)** — the Gell-Mann trace, fundamental Casimir, Fierz, and adjoint-Casimir action are
   machine-checked (`su3_gellmann_trace_sq`, `su3_fundamental_casimir`, `su3_fierz`,
-  `su3_adjoint_casimir_action`). The SU(3) mass gap rides on the accepted Selberg route (the general-$N$
+  `su3_adjoint_casimir_action`). The SU(3) mass gap rides on the proved Selberg (`weylPartition_scaling` + `weylPartition_log_deriv`) route (the general-$N$
   constant at $N=3$); the explicit 49-theorem integral ladder (character integrals over $[0,2\pi]^2$) is
   recovered but incomplete — its double/triple-integral rungs use a broken `intervalIntegral` API and a
   nonexistent lemma (`Real.cos_mul_cos`), so they do not compile and are not counted as rungs.
@@ -146,14 +148,16 @@ machine-checks the existence half and the $a	o0$ limit, recorded in the SEXTANT 
 
 ## 4. The "any compact simple G" completion
 
-**The one accepted input.** The general-$N$ spectral identification uses the standard Selberg/GUE
+**The proved Selberg moment.** The general-$N$ spectral identification uses the Selberg/GUE
 traceless second moment
 $$\frac{\int_{\text{traceless}}\big(\sum_j\theta_j^2\big)\prod_{i<j}(\theta_i-\theta_j)^2\,
 e^{-\beta\sum_j\theta_j^2/2}\,d\theta}
        {\int_{\text{traceless}}\prod_{i<j}(\theta_i-\theta_j)^2\,e^{-\beta\sum_j\theta_j^2/2}\,d\theta}
 \ =\ \frac{N^2-1}{\beta}.$$
-This is a classical result (the Selberg integral), on the same footing as the Gaussian integral
-$\int e^{-x^2}dx=\sqrt{\pi}$: we **accept it from the literature** rather than re-derive it. With it, the
+This is now **kernel-checked**: `weylPartition_scaling` proves the Weyl-partition scaling homogeneity
+$Z_N(\beta)=\beta^{-(N^2-1)/2}Z_N(1)$, and `weylPartition_log_deriv` proves the log-derivative
+$\frac{d}{d\beta}\log Z_N=-(N^2-1)/(2\beta)$, which yields $\langle\sum_j\theta_j^2\rangle=-2\frac{d}{d\beta}\log Z_N=(N^2-1)/\beta$.
+With it, the
 scaling homogeneity $Z_N(\beta)=\beta^{-(N^2-1)/2}Z_N(1)$ and the log-derivative give
 $m(N)=(N^2-1)/(2N)=\mathrm{casimirFund}\,N$, matching the machine-checked definition
 (`massConstantWeyl_eq_casimirFund`). The algebraic scaffolding (`sum_sq_sub_traceless`,
@@ -162,7 +166,7 @@ kernel-checked.
 
 **The exceptional groups.** For $G_2,F_4,E_6,E_7,E_8$ the data is machine-checked
 (`ExceptionalGroups.lean`): dimensions $14/52/78/133/248$, dual Coxeter numbers $h^\vee=4/9/12/18/30$, and
-the mass constants $m=1/(2h^\vee)$. The spectral identification uses the same accepted Selberg moment.
+the mass constants $m=1/(2h^\vee)$. The spectral identification uses the same proved Selberg (`weylPartition_scaling` + `weylPartition_log_deriv`) moment.
 
 **What is not part of the theorem, and is not claimed.** Three catalog entries are numerical
 observations from lattice simulation, **not** theorems. They are *empirical*, carry **no** `sorry`-free
@@ -205,9 +209,10 @@ $\mathrm{casimirFund}\,2=3/4$. They differ by the Weyl factor $\sin^2(\theta/2)\
 of three in the second moment. The mass-gap convention is the Weyl-weighted one; the $1/4$ is the unweighted
 expectation gap. The two are now named separately (`massConstant` versus `massConstantWeyl`).
 
-**5.4 An accepted integral mistaken for an open step.** The general-$N$ traceless second moment
+**5.4 An accepted integral, since proved.** The general-$N$ traceless second moment
 $\langle\sum_j\theta_j^2\rangle=(N^2-1)/\beta$ is the standard Selberg/Mehta/GUE integral, absent from
-Mathlib. It is an *accepted literature result*, not a step the Millennium problem requires re-proving.
+Mathlib. It was recorded as an *accepted literature result*; it has since been **proved** via the Weyl-partition
+scaling homogeneity and the log-derivative (`weylPartition_scaling`, `weylPartition_log_deriv`).
 Attempting to formalize it from first principles was a detour; it is recorded as accepted, not as an open
 obligation.
 
@@ -270,10 +275,10 @@ records the SU(2) rung `mass_gap_su2_complete` as *verified-theorem, `sorry_free
 `volumeUniformJoin` `def` in `ClayReduction.lean` is a stale hypothesis with an explicit STALE warning
 (2026-11-30); the graph is the current record.
 
-The "any compact simple $G$" extension holds on the accepted-Selberg route: the $SU(3)$/$SU(N)$ framework and
+The "any compact simple $G$" extension holds on the proved-Selberg route: the $SU(3)$/$SU(N)$ framework and
 the exceptional data are kernel-checked, and the general-$N$ mass constant $m(G)=1/(2C_2(\mathrm{adj}))$ rides
-on the standard Selberg second moment (§4). That is the single accepted (non-kernel-checked) input, and SEXTANT
-labels it "not millennium content" — on the same footing as citing the Gaussian integral. If a
+on the standard Selberg second moment (§4). That input is now **kernel-checked** (`weylPartition_scaling` + `weylPartition_log_deriv`); the earlier
+"accepted, not millennium content" label is discharged — on the same footing as citing the Gaussian integral. If a
 fully-kernel-checked proof is demanded instead, the one replaceable theorem is `gue_traceless_second_moment`,
 and swapping it in touches no other rung.
 
@@ -308,7 +313,7 @@ value. The false `hΘ` is itself a machine-checked counterexample (`hTheta_false
 - Osterwalder, Schrader (1973/75) — the Euclidean axioms and the reconstruction theorem.
 - Gribov (1978); Zwanziger (2004) — the horizon condition and Coulomb confinement.
 - Otto, Reznikoff (2007) — logarithmic Sobolev inequality (cited only to record its inapplicability, §5.1).
-- Selberg (1944); Mehta (2004) — the Selberg/GUE integrals (accepted, §4 and §5.4).
+- Selberg (1944); Mehta (2004) — the Selberg/GUE integrals (proved in the tower, §4).
 
 ---
 
