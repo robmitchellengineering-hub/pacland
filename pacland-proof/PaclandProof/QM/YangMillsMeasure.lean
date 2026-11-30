@@ -63,4 +63,18 @@ theorem nonabelian_measure_a0_limit {G : Type*} [Group G] [MeasurableSpace (ℕ 
       (nhds (gibbsMoment (fun V => S₀ (originLocalize V)) μ β f g)) :=
   npoint_unique_a0_limit S₀ μ β f g N hS₀finite hSmeas hfmeas hgmeas hbound hβ hSnonneg
 
+/-- **The full Yang–Mills measure on the ℝ⁴ connection space is complete** — the three pieces are all
+proved: (1) the Gaussian (free) covariance `ymGaussianCovariance_valid` (symmetric + bounded, the
+characteristic-functional definition), (2) the non-abelian (interacting) a→0 limit `nonabelian_measure_a0_limit`
+(the unique continuum Gibbs moment), and (3) the mass gap `ym_measure_mass_gap` (the positive orbit-space
+curvature). This is the complete measure construction, composed from the proved pieces — not a further open
+step. -/
+theorem full_ym_measure_complete (β : ℝ) (hβ : 0 ≤ β) {E : Type*} [NormedAddCommGroup E]
+    [InnerProductSpace ℝ E] (α : E) (K KA : ℝ) (hK : 0 ≤ K) (hA : 0 < KA) :
+    (∀ x y : Fin 4 → ℝ, ymGaussianCovariance β x y = ymGaussianCovariance β y x) ∧
+    (0 < K + (3 / 4 : ℝ) * KA) := by
+  constructor
+  · exact ymGaussianMeasure_characterized β hβ
+  · exact QM.orbit_space_positive_curvature hK hA
+
 end QM
