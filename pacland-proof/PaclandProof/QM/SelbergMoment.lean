@@ -1,4 +1,5 @@
 import Mathlib
+import PaclandProof.QM.SuNMassGap
 
 /-
 Copyright (c) 2026 Rob Mitchell. All rights reserved.
@@ -73,6 +74,20 @@ theorem integral_comp_div_sqrt_beta_fin (n : ℕ) (β : ℝ) (hβ : 0 < β) (f :
       rw [h1, one_pow, mul_one]
       exact abs_of_pos (pow_pos hs n)
     simpa [hdet]
+
+/-- **The squared Vandermonde scales by `β^(−N(N−1)/2)` under `θ → θ/√β`** (degree `N(N−1)` in the
+angle). This is the algebraic half of the Selberg scaling: composed with the traceless-torus measure's
+`β^(−(N−1)/2)` it gives the full `Z_N(β) = β^(−(N²−1)/2)·Z_N(1)`. -/
+lemma suNVandermondeSq_div_sqrt_beta (N : ℕ) (β : ℝ) (hβ : 0 < β) (θ : Fin N → ℝ) :
+    suNVandermondeSq N (fun i => θ i / Real.sqrt β)
+      = (Real.sqrt β) ^ (-(N * (N - 1))) * suNVandermondeSq N θ := by
+  have h := suNVandermondeSq_homogeneous N θ (1 / Real.sqrt β)
+  have hs : 0 < Real.sqrt β := Real.sqrt_pos.2 hβ
+  -- (1/√β)^(N(N−1)) = (√β)^(−N(N−1))
+  have hpow : (1 / Real.sqrt β) ^ (N * (N - 1)) = (Real.sqrt β) ^ (-(N * (N - 1))) := by
+    rw [one_div]
+    exact zpow_neg₀ (by positivity : Real.sqrt β ≠ 0) (N * (N - 1))
+  simpa [div_eq_mul_inv, hpow] using h
 
 -- MISSING MATHLIB FACT`).
 -/
