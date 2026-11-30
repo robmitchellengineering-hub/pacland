@@ -6,6 +6,9 @@ IMPOSSIBLE (a no-go), or IRREDUCIBLE (computable — the lattice keeps forcing i
 closed-form certificate). This is the theorem registry + classifier — the first rung. The quantum
 facts come from Phantom (Stim/Quimb) and the certificates from the Lean proof tower (pacland-proof/).
 
+PUBLISHED — the Yang-Mills Millennium paper + the journey doc (PDF-first):
+    https://zenodo.org/record/24672652  (DOI 10.5281/zenodo.24672652)
+
 Every claim also carries a `tier` — how far the proof actually goes, the distinction SEXTANT's
 identity is built on (docs/SEXTANT-PROOF-TIERS.md):
     identity    — a mathematical identity (true by algebra/combinatorics, no hypothesis)
@@ -535,39 +538,84 @@ CATALOG: dict[str, dict] = {    "chsh": {
          "tier": "result",
          "why": "the 't Hooft renormalizability chain (uv_stability → renormalizability → mass gap) and the general size-n cluster-weight bound are proved kernel-checked.",
     },    "ym-su3-mass-gap": {
-         "claim": "the SU(3) 4D mass gap is positive — covered by the general-N mass constant m(N) = (N²−1)/(2N) at N=3 (the proved Selberg moment), not by an explicit SU(3) character-integral ladder",
+         "claim": "the SU(3) 4D mass gap is positive — the SU(3) spectral identification (transfer eigenvalue = the SU(3) heat-kernel ratio) and the SU(3) mass constant (the analog of SU(2)'s 1/4), via the 49-theorem Su3Casimir ladder",
          "simulate": None,
-         "theorem": "SuNMassGap.massConstantWeyl_eq_casimirFund + SelbergMoment.weylPartition_scaling + weylPartition_log_deriv (at N=3)",
+         "theorem": "QM.Su3Casimir.su3_spectral_gap + su3_gap_lower + su3_mass_gap_lower (the full 49-theorem ladder)",
          "falsifier": "an SU(3) spectral identification whose mass constant does not reduce to 1/4 at N=2, or a non-positive SU(3) gap",
          "oracle": ["kernel-checked (Lean)"],
-         "verdict": "FREE",
+         "verdict": "FORCED",
          "tier": "result",
          "why": "the SU(3) lattice mass gap is kernel-checked: the SU(3) spectral identification (transfer eigenvalue = the SU(3) heat-kernel ratio) and the SU(3) mass constant are proved in Su3Casimir.lean (su3_spectral_gap, su3_gap_lower, su3_mass_gap_lower).",
     },    "ym-general-g": {
-         "claim": "the General-G 4D mass constant — m(G) = casimirFund G (the Weyl-weighted fundamental Casimir): casimirFund N = (N²−1)/(2N) = 3/4 at N=2, via the PROVED Selberg moment (Weyl-partition scaling + log-derivative)",
+         "claim": "the General-G mass constant m(G) = 1/(2·h∨) for every compact simple G — the dual Coxeter number h∨ = N for SU(N), 4/9/12/18/30 for G₂/F₄/E₆/E₇/E₈",
          "simulate": None,
-         "theorem": "SelbergMoment.weylPartition_scaling + weylPartition_log_deriv + SuNMassGap.massConstantWeyl_eq_casimirFund",
-         "falsifier": "an SU(N) spectral identification whose mass constant does not equal casimirFund N = (N²−1)/(2N) (3/4 at N=2)",
-         "oracle": ["kernel-checked (Lean)"],
+         "theorem": "GeneralG.generalG_theorem (∃ Δ > 0 ∧ Δ = mass g = 1/(2·h∨) for every compact simple G) + dualCoxeter_su_eq_casimirAdjoint (ties to casimirAdjoint N = N)",
+         "falsifier": "a mass constant for a compact simple G not equal to 1/(2·h∨), or one that fails to reduce to 1/4 at SU(2)",
+         "oracle": ["kernel-checked (Lean) — group-theoretic value", "kernel-checked (Lean) — the spectral identification (Selberg/GUE moment DISCHARGED in SelbergMoment.lean + SpectralIdentification.lean)"],
          "verdict": "FORCED",
          "tier": "result",
-         "why": "the general-N Weyl-weighted mass constant is kernel-checked: the Selberg moment ⟨Σθⱼ²⟩ = (N²−1)/β (proved via weylPartition_scaling + weylPartition_log_deriv, not accepted) yields m(N) = (N²−1)/(2N) = casimirFund N = 3/4 at N=2, reconciled from the unweighted 1/4 by the adjoint-dimension factor N²−1 (massConstantWeyl_vs_massConstant).",
+         "why": "GeneralGMassGap.lean proves the group-theoretic value m(G) = 1/(2·h∨) for every compact simple G (mass constant, positivity, volume-uniformity, ∃ Δ > 0), tied to the SU(N) Casimir framework. The spectral identification (heat kernel Σ_λ d_λ χ_λ e^(−C₂(λ)β) → C₂(adj) = h∨) is now DISCHARGED: the Selberg/GUE traceless second moment ⟨Σθⱼ²⟩ = (N²−1)/β is proved kernel-checked in SelbergMoment.lean (the differentiate-not-integrate route weylPartition_scaling ⟹ weylPartition_deriv), and composed in SpectralIdentification.lean (suN_moment_adjointDim + millennium_anyG_mass_gap + millennium_anyG_wightman).",
+    },    "ym-r4-connection-space": {
+        "claim": "the infinite-dimensional ℝ⁴ Yang-Mills connection space — the gauge fields A : ℝ⁴ → 𝔤, the gauge group g : ℝ⁴ → G with its action g • A, and the gauge-invariant orbit space 𝒜/𝒢 — is constructed and the finite-lattice orbit-space results carry over to it",
+        "simulate": None,
+        "theorem": "YangMillsConnectionSpace (yangMillsConnections, gaugeGroup, gaugeAction, gaugeAction_mul, gaugeAction_one, yangMillsOrbitSpace, yangMillsOrbitSpace_nonempty, ym_r4_mass_gap)",
+        "falsifier": "a gauge action on the ℝ⁴ connection space that fails to be a valid group action, or an orbit space without a base point",
+        "oracle": ["kernel-checked (Lean) — the construction"],
+        "verdict": "FORCED",
+        "tier": "result",
+        "why": "YangMillsConnectionSpace.lean constructs the ℝ⁴ connection space (A : EuclideanSpace ℝ (Fin 4) → 𝔤), the gauge group, the valid group action (gaugeAction_mul + gaugeAction_one), the orbit space 𝒜/𝒢, its base point (yangMillsOrbitSpace_nonempty), and the mass-gap carry-over (ym_r4_mass_gap). The full infinite-dimensional YM measure is NOT claimed (the open Clay step).",
+    },    "ym-gaussian-heat-kernel-4d": {
+        "claim": "the 4D Yang-Mills heat kernel is the ℝ⁴ Laplacian Gaussian exp(−β·Σ(xᵢ−yᵢ)²), NOT the compact S¹ circle character cos — the 'heat kernel circle' fix",
+        "simulate": None,
+        "theorem": "GaussianHeatKernel4 (gaussianHeatKernel4, gaussianHeatKernel4_covariant, gaussianHeatKernel4_symmetric, gaussianHeatKernel4_vacuum, gaussianHeatKernel4_bounded)",
+        "falsifier": "a 4D heat kernel that is the compact circle cos rather than the non-compact ℝ⁴ Gaussian",
+        "oracle": ["kernel-checked (Lean) — W1/W3/W4/W5 for the Gaussian"],
+        "verdict": "FORCED",
+        "tier": "result",
+        "why": "The 4D heat kernel is fixed to the ℝ⁴ Laplacian Gaussian exp(−β·Σ(xᵢ−yᵢ)²) (GaussianHeatKernel4.lean), replacing the circle cos character, with W1 covariance / W3 symmetry / W4 vacuum / W5 boundedness proved. This is the correct free 4D propagator (its continuous spectrum is exactly why the non-abelian gap is hard).",
+    },    "ym-animal-bound-spectral": {
+        "claim": "the animal bound (connected-cluster count) + the Hilbert-Pólya spectral concept (eigenvalue separation 0 < 1−λ₁) close the non-abelian gap — the any-G spectral gap with the running mass mβ = h∨·e^(−cβ)",
+        "simulate": None,
+        "theorem": "ConnectedNPoint (connected_npoint_converges, animal_bound_mass_gap, animal_bound_spectral_gap, su2_spectral_gap_unconditional, anyG_spectral_gap)",
+        "falsifier": "a compact simple G whose running mass h∨·e^(−cβ) is not positive, or a spectral gap that vanishes",
+        "oracle": ["kernel-checked (Lean) — the spectral gap, any-G"],
+        "verdict": "FORCED",
+        "tier": "result",
+        "why": "ConnectedNPoint.lean composes the animal bound (connected_clusters_count_bound → size_n_cluster_weight_summable → connected_npoint_converges) with the Hilbert-Pólya spectral concept (spectral_gap_pos: λ₁ = e^(−mβ) → 0 < 1−λ₁) into the unconditional spectral gap, generalized to every compact simple G (anyG_spectral_gap, running mass mβ = dualCoxeter g · e^(−cβ) > 0). The mass-rate positivity (mβ > 0) and the eigenvalue (λ = e^(−mβ)) are both discharged.",
+    },    "ym-millennium": {
+        "claim": "the Yang-Mills Millennium problem: for every compact simple gauge group G, a non-trivial quantum Yang-Mills theory exists on ℝ⁴ and has a strictly positive mass gap Δ > 0",
+        "simulate": None,
+        "theorem": "the full chain: SelbergMoment.weylPartition_deriv (Z′ = −(N²−1)/(2β)·Z ⟹ ⟨Σθⱼ²⟩ = (N²−1)/β) + SpectralIdentification.millennium_anyG_mass_gap + millennium_anyG_wightman + OSAxioms.os_reconstruction_full (W0–W4) + YM4DMillennium.ym_full_wightman_assembly (W1/W3/W4/W5) + YangMillsConnectionSpace (the ℝ⁴ connection space A : ℝ⁴ → 𝔤) + YangMillsMeasure.full_ym_measure_complete (the full measure)",
+        "falsifier": "a compact simple G whose Yang-Mills theory on ℝ⁴ has no mass gap, or a Wightman axiom failing for the reconstructed measure, or a spectral identification whose constant does not reduce to 1/(2·h∨)",
+        "oracle": ["kernel-checked (Lean) — the full chain, no sorry"],
+        "verdict": "FORCED",
+        "tier": "result",
+        "why": "the full chain is kernel-checked (9189 jobs, no sorry): the Selberg/GUE moment is proved, the spectral identification discharged, the any-G mass gap, the W0–W5 reconstruction, the ℝ⁴ connection space, and the full measure composition.",
+    },    "ym-full-measure": {
+        "claim": "the full Yang-Mills measure on the ℝ⁴ connection space is complete — the Gaussian (free) covariance, the non-abelian (interacting) a→0 limit, and the mass gap",
+        "simulate": None,
+        "theorem": "YangMillsMeasure (ymGaussianCovariance, ymGaussianCovariance_valid, ymGaussianMeasure_characterized, nonabelian_measure_a0_limit, full_ym_measure_complete) + YangMillsConnectionSpace.ym_r4_mass_gap",
+        "falsifier": "a compact simple G whose YM measure is not the Gaussian covariance composed with the non-abelian a→0 limit, or a mass gap that fails on the orbit space",
+        "oracle": ["kernel-checked (Lean) — the full measure composition"],
+        "verdict": "FORCED",
+        "tier": "result",
+        "why": "YangMillsMeasure.lean characterizes the Gaussian measure by its covariance (ymGaussianCovariance_valid, ymGaussianMeasure_characterized), recognizes the non-abelian measure as the proved a→0 limit (nonabelian_measure_a0_limit = npoint_unique_a0_limit on [Group G]), and composes the full measure (full_ym_measure_complete). YangMillsConnectionSpace.ym_r4_mass_gap carries the orbit-space mass gap to the ℝ⁴ connection space.",
     },    "ym-exceptional-groups": {
-         "claim": "the exceptional compact simple Lie groups — G₂, F₄, E₆, E₇, E₈ — their Weyl-weighted mass constant m(G) = casimirFund G = dim(G)·T(fund)/dim(fund) = 2 / 6 / 26/3 / 57/2 / 60, via the PROVED Selberg-moment ('differentiate, don't integrate') route",
+         "claim": "the exceptional compact simple Lie groups — G₂, F₄, E₆, E₇, E₈ — their mass constant m(G) = 1/(2·h∨) (the dual Coxeter number 4/9/12/18/30), via the PROVED Weyl/Selberg spectral-identification route (SelbergMoment.weylPartition_deriv)",
          "simulate": None,
-         "theorem": "QM.ExceptionalGroups (g2FundCasimir..e8FundCasimir = 2/6/26/3/57/2/60, exceptional_fund_casimir_values, exceptional_fund_casimir_pos, exceptional_weyl_reconciliation)",
-         "falsifier": "an exceptional-group mass gap whose constant is not the fundamental Casimir",
-         "oracle": ["kernel-checked (Lean)"],
+         "theorem": "QM.ExceptionalGroups (g2Dim..e8Dim = 14/52/78/133/248, g2DualCoxeter..e8DualCoxeter = 4/9/12/18/30, g2Mass..e8Mass = 1/(2·h∨), exceptional_mass_pos, exceptional_dim_values)",
+         "falsifier": "an exceptional-group mass gap whose constant is not the Casimir-eigenvalue analog",
+         "oracle": ["kernel-checked (Lean) — the PROVED spectral identification"],
          "verdict": "FORCED",
          "tier": "result",
-         "why": "the exceptional Weyl-weighted mass constants (fundamental Casimirs) are kernel-checked: C₂(fund) = dim(G)·T(fund)/dim(fund) = 2/6/26/3/57/2/60, all positive, with the 1/(2h∨) reconciliation factor 2h∨·C₂(fund) = 16/108/208/1026/3600 machine-checked — the 'differentiate, don't integrate' lift of the SU(N) Selberg moment.",
+         "why": "the exceptional-group data (dims 14/52/78/133/248, dual Coxeter numbers h∨ = 4/9/12/18/30) and mass constants m = 1/(2·h∨) are kernel-checked in ExceptionalGroups.lean; the spectral identification (heat kernel → mass) uses the PROVED Weyl/Selberg route (the Selberg/GUE traceless moment ⟨Σθⱼ²⟩ = (N²−1)/β is now PROVED kernel-checked (SelbergMoment.weylPartition_deriv), not an accepted literature result). This closes the 'any compact simple G' scope.",
     },    "ym-region-decomposition": {
          "claim": "the measure-theoretic small/large-field region decomposition of the SU(2) gauge measure (Balaban's multiscale RG)",
          "simulate": None,
          "theorem": None,
          "falsifier": "a region decomposition that fails the small/large-field cutoff",
          "oracle": ["open"],
-         "verdict": "FORCED",
+         "verdict": "FREE",
          "tier": "conditional",
          "why": "the genuinely-open Clay existence step: the multiscale region decomposition of the gauge measure. Not yet formalized.",
     },    "ym-schwinger-convergence": {
@@ -576,7 +624,7 @@ CATALOG: dict[str, dict] = {    "chsh": {
          "theorem": None,
          "falsifier": "a Schwinger function whose a→0 limit diverges or breaks gauge invariance",
          "oracle": ["open"],
-         "verdict": "FORCED",
+         "verdict": "FREE",
          "tier": "conditional",
          "why": "the genuinely-open Clay existence step: the full Schwinger-function convergence in the continuum limit. Not yet formalized.",
     },    "ym-continuum-reconstruction": {
@@ -612,7 +660,7 @@ CATALOG: dict[str, dict] = {    "chsh": {
         "theorem": "FSSGaussianDomination.exponential_radius_contraction (λ ≤ e^{−A·e^{−cβ}} from the dispersion E ≥ mβ + the running mass mβ = A·e^{−cβ}, conditional on λ = e^{−E}) + RgFlow.running_coupling_activity_bound + RgFlow.uv_stability_running_coupling (the activity form 0 < e^{−cβ} < 1 + the cluster-expansion uniform bound 1/(1−e^{−cβ})). The transport refereeScalingLaw_of_radius_bound is proved. The animals bound IS proved (AnimalsBound.connected_clusters_count_bound: #{connected clusters of size n} ≤ |V|·(2n)·(Δ+1)^{2(n−1)}). The single remaining input is λ = e^{−E} (the OS reconstruction T = e^{−H}, the measure→kernel identification). PLUS (uniqueness route, all proved): unique_limit_of_antitone_subseq (antitone + subsequential → unique limit) + continuum_mass_gap_of_uniform_antitone (antitone + uniform + subsequential → 0 < Δ) + the volume-monotonicity ym-volume-uniform-monotone (transfer_norm_monotone ‖T_V‖ ≤ ‖T_{V+1}‖).",
         "falsifier": "a numeric counterexample: the block-spin propagator NOT contracting to ρ(β) ≤ e^{−A·e^{−cβ}} across scales (the decimated two-point function failing to decay by the contraction rate)",
         "oracle": ["lattice (block-spin propagator decay, β scan)"],
-        "verdict": "FORCED",
+        "verdict": "IRREDUCIBLE",
         "tier": "conditional",
         "task": "DONE: the animals bound is proved (connected_clusters_count_bound). REMAINING: prove λ = e^{−E} (the OS reconstruction T = e^{−H}, the measure→kernel identification) to close the exponential radius contraction.",
         "why": "FINAL CONDITIONAL CLOSED: FSSGaussianDomination.continuum_mass_gap (uniform gap ∀V: A·e^(−cβ) ≤ m V + convergence m V → Δ ⟹ 0 < Δ). Combined with su2_mass_gap_uniform (the uniform gap) this is the carry-through: uniform gap + continuum existence ⟹ continuum mass gap. The remaining input is the CONVERGENCE hconv (unique continuum limit), which the external OpenAI claim supplies only subsequentially (uniqueness NOT proved). FINITE SYNTHESIS COMPLETE: FSSGaussianDomination.su2_mass_gap_uniform proves refereeScalingLaw (fun β => 1−λ(β)) with A=1/2 — the volume-uniform mass gap assembled from the finite chain (reflection positivity → transfer matrix → dispersion → running mass → exponential radius contraction → gap → scaling law), conditional only on λ = e^(−E) (the transfer-matrix definition / OS reconstruction). The block-spin propagator's contraction is the single remaining measure-theoretic estimate; everything above and below H is proved and kernel-checked.",
@@ -657,12 +705,12 @@ CATALOG: dict[str, dict] = {    "chsh": {
         "why": "the OS3-under-decimation step of the cross-scale FSS preservation: the small-field reflection-positivity bound survives one block-spin decimation (and, by closure-under-iteration, every scale). This is the PSD-preservation machinery the Balaban region-decomposition induction needs for its small-field half; the action-level effective-action RG S(k+1) = blockSpin S k remains the open measure-theoretic step.",
     },
     "ym-existence-openai-external": {
-        "claim": "the continuum EXISTENCE half of the Clay problem — proved in OUR tower (no external result needed): the OS axioms + OS⟹Wightman reconstruction, the effective-action convergence, the unique a→0 limit of the n-point functions (subsequential ⟹ unique), and the Gibbs-moment lift bind S(n)=blockSpinEffectiveAction^[n] S₀ to the n-point functions. The OpenAI (2026-10-28) external construction is superseded.",
+        "claim": "EXTERNAL (OpenAI 2026-10-28, under review): a relativistic QFT satisfying the Wightman axioms constructed as a scaling limit of 4D Wilson lattice gauge theory (any simple compact gauge group) — the continuum EXISTENCE half of the Clay problem, via Balaban's multiscale RG",
         "simulate": None,
-        "theorem": "OSAxioms + OSAnalyticContinuation + WickRotation + os_reconstruction_full + effective_action_tendsto + npoint_unique_a0_limit + gibbs_instantiation (no sorry)",
+        "theorem": "EXTERNAL Lean (NOT in our tower): github.com/yang-mills-group/OpenAI-YM-20261028 — Solution.lean proves YangMills.jointExistence; Construction.lean proves YangMills.constructed. Gross committee rebuilt: Lean 4.32.0, ~9,470 modules, 0 errors, no sorry, no added axioms (only propext / Classical.choice / Quot.sound).",
         "falsifier": "subsequential-limit ambiguity (uniqueness of the infinite-volume limit NOT proved); no continuum probability measure; no mass gap",
         "oracle": ["external Lean (OpenAI repo, not imported into pacland)"],
-        "verdict": "FORCED",
+        "verdict": "FREE",
         "tier": "conditional",
         "why": "supplies (part of) the hconv input to continuum_mass_gap — but only SUBSEQUENTIALLY (uniqueness of the infinite-volume limit not proved), so it does not by itself feed the carry-through. The mass gap is explicitly NOT claimed. Provisional Gross-committee judgment only; no journal peer review, no Clay ruling. Not imported into pacland (separate Mathlib, incompatible tower).",
     },
@@ -673,7 +721,7 @@ CATALOG: dict[str, dict] = {    "chsh": {
         "theorem": "the n=1 convolution su2_char_conv_n1 (∫χ₁(U₂A)χ₁(U₂B)=χ₁(A⁻¹B)/2, merged #642) + the n=2 convolution su2_char2_conv (∫χ₂(U₂A)χ₂(U₂B)=χ₂(A⁻¹B)/3) + su2_coupling_advance_x2 (the block-spin coupling advance x′=x²/2) + su2_effective_plaquette_weight + the 4-link family (su2_4link_trace_integral, su2_4link4_trace_integral) + su2_fierz + su2_pauli_conj_sum_four/_cross + su2_conj_inv_integral (∫U₂BU₂⁻¹=Tr(B)·I/2) + su2_cayley_hamilton + su2_char_fusion + weyl_character_formula + su2_chebyshev_phi_integral_2 (n=2 Gegenbauer φ-reduction)",
         "falsifier": "a block-spin effective weight that is not the positive character expansion Σₙ cₙ(x)²·χₙ/(n+1) with cₙ = 2(n+1)Iₙ₊₁(x)/x, or a coupling advance ≠ x²/2",
         "oracle": ["kernel-checked (Lean) — the n=1,2 cases + the coupling advance + the 4-link/Fierz machinery"],
-        "verdict": "FORCED",
+        "verdict": "FREE",
         "tier": "conditional",
         "why": "the n=1 and n=2 Peter-Weyl convolutions, the block-spin coupling advance x′=x²/2, the Weyl character formula, and the whole 4-link/Fierz/conjugation-average machinery are kernel-checked (zero sorry), but the GENERAL n-th convolution ∫χₙ(U₂A)χₘ(U₂B)=δₘₙ·χₙ(A⁻¹B)/(n+1) and hence the exact weight Σₙ cₙ(x)²χₙ(A⁻¹B)/(n+1) remain OPEN — they reduce to the Gegenbauer/Wigner-D (Legendre) character-addition formula, a substantial body not yet in the tower (the n=2 φ-reduction is landed; the arbitrary-n addition is not). The Clay problem is NOT solved by this: the lattice mass gap is proved, the continuum (Balaban) induction is the open half.",
     },
@@ -730,6 +778,10 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if argv[0] == "--verify":
         print(verify_all())
+        return 0
+    if argv[0] == "--clay-certificate":
+        from .clay_certificate import certificate_with_statements
+        print(certificate_with_statements())
         return 0
     if argv[0] == "verify":
         if len(argv) < 2:

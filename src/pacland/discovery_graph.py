@@ -395,7 +395,7 @@ def seed_mass_gap() -> DiscoveryGraph:
     g.add_node("collective_instanton", "reusable-mechanism",
                "the zero-momentum collective mode carries the volume-m action",
                "the soft mode the drift vanishes on: uniform winding θ_p=θ, action β·m·(1−cos θ)")
-    g.add_node("general_N_mass_constant", "verified-theorem",
+    g.add_node("general_N_mass_constant", "open-obligation",
                "m(N) = casimirFund N = (N²−1)/(2N) — ACCEPTED (not millennium content)",
                "ACCEPTED (2026-11-30): the general-N Weyl-weighted second moment ⟨Σθⱼ²⟩ = (N²−1)/β is the standard Selberg/GUE traceless moment — an ACCEPTED literature result, NOT a step the Clay problem requires proving. m(N) = casimirFund N = (N²−1)/(2N) rides on it. The 1D (1/β) + N-dim pure-Gaussian (N/β) moments and the algebraic scaffolding (sum_sq_sub_traceless, vandermonde_degree_add_dim, suNVandermondeSq_homogeneous, trace_mul_self_re_eq_sum_normSq) are kernel-checked. The ONLY remaining 'any compact simple G' scope is the exceptional groups.")
     g.add_node("exceptional_groups", "verified-theorem",

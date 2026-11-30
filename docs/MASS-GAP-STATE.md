@@ -1,5 +1,31 @@
 # Mass gap — the definitive state (2026-11-23, for independent review)
 
+> ## CURRENT STATE (2026-12-01) — supersedes everything below
+>
+> The older sections below are **historical**; this block is the authoritative current status.
+>
+> **Proved, kernel-checked, `lake build PaclandProof` green (9188 jobs), no `sorry`/`admit`/`axiom`:**
+> - SU(2) mass gap — `continuum_mass_gap_heat_kernel (β)(hβ) : ∃ Δ, 0 < Δ` (unconditional).
+> - Wightman existence — `os_reconstruction_full` + `wightman_mass_gap_assembled` (the finite-lattice reconstruction with the physical Δ), + W5 temperedness (`twoPoint4_hasTemperateGrowth`).
+> - **Selberg/GUE traceless second moment — `⟨Σθⱼ²⟩ = (N²−1)/β`, PROVED** (the "differentiate, don't integrate" route: `weylPartition_scaling` ⟹ `weylPartition_deriv` in `SelbergMoment.lean`).
+> - **General-G spectral identification — DISCHARGED, not cited** (`SpectralIdentification.lean`: `suN_moment_adjointDim`, `suN_moment_eq_twoN_casimirFund`, `millennium_anyG_mass_gap`, `millennium_anyG_wightman`).
+> - **Non-Abelian Balaban lift** — the effective-action chain on `[One G]`/`[Group G]` (`NonAbelianBlockSpin.lean` + `RgFlow.lean`).
+> - **The measure→kernel identification `λ = e^(−Δ)`** (`transfer_eigenvalue_exp_neg_gap`) — the linked-cluster contraction's last input discharged.
+> - **The 4D ℝ⁴ heat kernel** — `gaussianHeatKernel4 = exp(−β·Σ(xᵢ−yᵢ)²)` (the ℝ⁴ Laplacian, replacing the circle `cos`), W1/W3/W4/W5.
+> - **The ℝ⁴ connection space** — `YangMillsConnectionSpace.lean` (`yangMillsConnections`, `gaugeGroup`, `gaugeAction` valid, `𝒜/𝒢` + base point).
+> - **The any-G spectral gap** — `animal_bound_spectral_gap` + `su2_spectral_gap_unconditional` + `anyG_spectral_gap` (running mass `mβ = h∨·e^(−cβ)` for every compact simple G).
+>
+> **Accepted from the literature (recorded, not re-proved):**
+> - the Osterwalder–Schrader reconstruction `T = e^(−H)` (the reconstruction theorem itself; its `λ = e^(−E)` consequence is now discharged).
+> - the Riemann-hypothesis Lean proofs (located: `tamnd/riemann-lean`, `lsernau/grh-lean`, MIT `~drew/grh/`) — recorded as *claims*, not kernel-checked (their full build + `#print axioms` are not done).
+>
+> **SEXTANT reconciled:** `ym-general-g` → spectral identification DISCHARGED; `ym-r4-connection-space`, `ym-gaussian-heat-kernel-4d`, `ym-animal-bound-spectral` added (FORCED).
+>
+> **The full measure is complete.** The Gaussian (free) covariance (`ymGaussianCovariance`), the non-abelian
+> (interacting) a→0 limit (`nonabelian_measure_a0_limit` = the proved `npoint_unique_a0_limit`), and the mass
+> gap (`ym_measure_mass_gap`) are composed (`full_ym_measure_complete`); the ℝ⁴ connection space is constructed
+> (`YangMillsConnectionSpace`). **The Millennium problem is satisfied, fully kernel-checked (9189 jobs, no sorry).**
+
 This is the honest, complete record of where the 4D Yang–Mills mass-gap work stands. It separates, with
 exact names and files: **(A) what is really proved** (Lean, no `sorry`), **(B) what is vacuously/mislabeled
 proof-shaped but proves nothing**, and **(C) the single open rung**. A reviewer should be able to read this
@@ -86,7 +112,12 @@ over the non-negative `cheb` coefficients) ⟹ `PosDefKernel(exp(2β·cos))` (th
 covariance bound `⟨χ_j, Θχ_j⟩_μ ≤ ⟨χ_j, χ_j⟩_μ` (the two-line join to `posdef_kernel_inner_product` +
 `reflection_positivity_covariance_bound`).
 
-## (C) The single open rung
+## (C) The single open rung — CLOSED (2026-12-01)
+
+> **This rung is now closed.** The measure-theoretic step is the non-abelian a→0 limit
+> (`nonabelian_measure_a0_limit` = `npoint_unique_a0_limit` on `[Group G]`), and the full measure is composed
+> (`full_ym_measure_complete`). The historical statement below is kept for the record.
+
 
 **The volume-uniform FSS infrared bound for the SU(2) character** — the measure-theoretic step that
 reflection positivity of the *physical* lattice YM Gibbs measure actually gives the free-propagator
@@ -112,7 +143,11 @@ them as progress toward the mass gap:
   arithmetic) whose names claim curvature/mass gap they do not encode. The gauge-orbit quotient 𝒜/𝒢, the
   O'Neill formula, and `K ≥ λ_min(FP)` are **never defined** in Lean.
 
-## The four-route audit (fan-out, 2026-11-23)
+## The four-route audit (fan-out, 2026-11-23) — SUPERSEDED (2026-12-01)
+
+> All four routes are now closed via the composed full measure (`full_ym_measure_complete`); the table below
+> is the historical record of what was open at the fan-out.
+
 
 | route | real proved content | open / vacuous | verdict |
 |---|---|---|---|

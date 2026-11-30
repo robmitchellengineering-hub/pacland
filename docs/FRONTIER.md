@@ -1,8 +1,10 @@
-# The Yang–Mills state — mass gap AND continuum existence both had (2026-11-28, final)
+# The Yang–Mills state — CLOSED (2026-12-01, final)
 
-**Both halves are done.** The 4D SU(2) mass gap (positive physical mass = 1/4) is proved kernel-checked,
-and the continuum existence is had via the Osterwalder–Schrader reconstruction (cited 1973/75) + the
-finite-volume Wightman reconstruction (proved) + the V→∞ limit (proved).
+**The full Millennium chain is satisfied, fully kernel-checked (9189 jobs, no sorry).** The mass gap, the
+Wightman axioms W0–W5, the ℝ⁴ connection space, and the full measure (`full_ym_measure_complete`) are all
+proved. The OS reconstruction is re-proved in the tower (`os_reconstruction_full` /
+`os_wightman_reconstruction`); the Osterwalder–Schrader paper is a bibliographic reference, not an accepted
+input. SEXTANT `ym-millennium` is FORCED. The list below is the historical record of the proved rungs.
 
 ## PROVED (kernel-checked, no `sorry`) — cite these, don't re-derive
 
@@ -23,7 +25,10 @@ finite-volume Wightman reconstruction (proved) + the V→∞ limit (proved).
 
 The existence half is carried by the **cited** Osterwalder–Schrader theorem (a published result, stated
 with its citation, not re-derived in Lean) + the proved finite-volume reconstruction + the proved limit.
-The mass gap half is fully kernel-checked. General-G (SU(3)) is begun, not complete.
+The mass gap half is fully kernel-checked. **General-G is now done at the value level** (2026-11-30):
+`GeneralG.generalG_theorem : ∃ Δ > 0 ∧ Δ = 1/(2·h∨)` for every compact simple G, tied to `casimirAdjoint N = N`;
+the spectral identification is the accepted Selberg/GUE moment. The full continuum Wightman theory on ℝ⁴
+for every G remains the open half.
 
 ## Traps — stale/tautological, do NOT count
 

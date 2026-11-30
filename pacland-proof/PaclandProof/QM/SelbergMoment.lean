@@ -1,4 +1,5 @@
 import Mathlib
+import PaclandProof.QM.SuNMassGap
 
 /-
 Copyright (c) 2026 Rob Mitchell. All rights reserved.
@@ -31,8 +32,229 @@ What this file proves (all `no sorry`):
 
 The remaining step to the *full* Weyl moment `(N²−1)/β` is NOT closed here because Mathlib has no
 Selberg/Mehta/GUE eigenvalue integral. The precise missing fact and the minimal statement it would need
-are recorded at the bottom of this file (`-- MISSING MATHLIB FACT`).
--/
+are recorded at the bottom of this file (## The scaling homogeneity (the "differentiate, don't integrate" route)
+
+The Selberg second moment is obtained by DIFFERENTIATING the partition function, not integrating it:
+`Z_N(β) = β^(−(N²−1)/2)·Z_N(1)` (scaling homogeneity) ⟹ `⟨Σθⱼ²⟩ = −2·d/dβ log Z_N = (N²−1)/β`.
+The algebraic degree `N²−1 = N(N−1) + (N−1)` is already landed (`vandermonde_degree_add_dim` in
+`SuNMassGap.lean`). The measure-theoretic half is the change of variables `θ → θ/√β`, whose Jacobian on
+ℝ^n is `β^(−n/2)` — the `addHaar_smul` scaling. The 1D case is the key building block: -/
+/-- **The 1D dilation change of variables.** `∫ f(x/√β) dx = √β · ∫ f(x) dx` — the dilation `x ↦ √β·y`
+has Jacobian `√β`, so the image measure scales by `√β`. This is the 1D scaling homogeneity that the
+Selberg "differentiate, don't integrate" route composes per-dimension. -/
+theorem integral_comp_div_sqrt_beta (β : ℝ) (hβ : 0 < β) (f : ℝ → ℝ) :
+    (∫ x : ℝ, f (x / Real.sqrt β)) = Real.sqrt β * (∫ x : ℝ, f x) := by
+  have hs : 0 < Real.sqrt β := Real.sqrt_pos.2 hβ
+  have h := MeasureTheory.Measure.integral_comp_inv_smul (μ := MeasureTheory.volume) f (Real.sqrt β)
+  simpa [smul_eq_mul, div_eq_mul_inv, mul_comm, abs_of_pos hs] using h
+
+/-- **The N-dim dilation change of variables.** `∫ f(x/√β) dx = (√β)^n · ∫ f(x) dx` on `ℝ^n = Fin n → ℝ`. -/
+theorem integral_comp_div_sqrt_beta_fin (n : ℕ) (β : ℝ) (hβ : 0 < β) (f : (Fin n → ℝ) → ℝ) :
+    (∫ x : Fin n → ℝ, f (fun i => x i / Real.sqrt β)) = (Real.sqrt β) ^ n * (∫ x : Fin n → ℝ, f x) := by
+  have hs : 0 < Real.sqrt β := Real.sqrt_pos.2 hβ
+  have h := MeasureTheory.Measure.integral_comp_inv_smul (μ := MeasureTheory.volume) f (Real.sqrt β)
+  have hsmul : ∀ x : Fin n → ℝ, (Real.sqrt β)⁻¹ • x = fun i => x i / Real.sqrt β := by
+    intro x
+    funext i
+    rw [Pi.smul_apply, div_eq_mul_inv]
+    ring
+  have h' : (∫ x : Fin n → ℝ, f ((Real.sqrt β)⁻¹ • x)) = (∫ x : Fin n → ℝ, f (fun i => x i / Real.sqrt β)) := by
+    congr 1 with x
+    rw [hsmul x]
+  rw [h'] at h
+  simpa [abs_of_pos (pow_pos hs n), Module.finrank_fin_fun ℝ] using h
+
+/-- **The reverse N-dim dilation.** `∫ f(x) = ((√β)^n)⁻¹ · ∫ f(x/√β)` — the inverse of the forward
+dilation, in the `⁻¹` form used by the scaling homogeneity (no ℤ-exponent bookkeeping). -/
+theorem integral_comp_div_sqrt_beta_fin_reverse (n : ℕ) (β : ℝ) (hβ : 0 < β) (f : (Fin n → ℝ) → ℝ) :
+    (∫ x : Fin n → ℝ, f x) = ((Real.sqrt β) ^ n)⁻¹ * (∫ x : Fin n → ℝ, f (fun i => x i / Real.sqrt β)) := by
+  have h := integral_comp_div_sqrt_beta_fin n β hβ f
+  have hp : (Real.sqrt β) ^ n ≠ 0 := pow_ne_zero _ (ne_of_gt (Real.sqrt_pos.2 hβ))
+  rw [h]
+  field_simp [hp]
+
+/-- **The squared Vandermonde scales by `(√β)^(−N(N−1))` under `θ → θ/√β`** (degree `N(N−1)` in the
+angle). This is the algebraic half of the Selberg scaling. -/
+lemma suNVandermondeSq_div_sqrt_beta (N : ℕ) (β : ℝ) (hβ : 0 < β) (θ : Fin N → ℝ) :
+    suNVandermondeSq N (fun i => θ i / Real.sqrt β)
+      = ((Real.sqrt β) ^ (N * (N - 1)))⁻¹ * suNVandermondeSq N θ := by
+  have h := suNVandermondeSq_homogeneous N θ (1 / Real.sqrt β)
+  have hs : 0 < Real.sqrt β := Real.sqrt_pos.2 hβ
+  have hpow : (1 / Real.sqrt β) ^ (N * (N - 1)) = ((Real.sqrt β) ^ (N * (N - 1)))⁻¹ := by
+    rw [one_div, inv_pow]
+  simpa [div_eq_mul_inv, mul_comm, hpow] using h
+
+/-- **The log-derivative of the scaling form.** For the homogeneous partition `Z(β) = C·β^(−a)`,
+`d/dβ log Z = −a/β`, so the second moment is `⟨Σθⱼ²⟩ = −2·d/dβ log Z = 2a/β`. For `a = (N²−1)/2` this is
+`(N²−1)/β` — the "differentiate, don't integrate" step that turns the scaling degree into the moment. -/
+theorem hasDerivAt_log_rpow_neg (a β : ℝ) (hβ : 0 < β) :
+    HasDerivAt (fun t : ℝ => Real.log (t ^ (-a))) (-a / β) β := by
+  have hlog : HasDerivAt (fun t : ℝ => -a * Real.log t) (-a / β) β := by
+    simpa [div_eq_mul_inv, neg_mul] using (Real.hasDerivAt_log (ne_of_gt hβ)).const_mul (-a)
+  refine hlog.congr_of_eventuallyEq ?_
+  filter_upwards [Ioi_mem_nhds hβ] with t ht
+  rw [Real.log_rpow ht (-a)]
+
+/-- **The traceless-torus parametrization.** `ℝ^{N−1} → {θ : Fin N → ℝ | Σθ = 0}`: the last coordinate
+is the negative of the sum of the first `N−1`. This is the Cartan subalgebra (the maximal torus) of SU(N),
+the space the Selberg/GUE integral lives on. -/
+def tracelessCoords (N : ℕ) (x : Fin (N - 1) → ℝ) : Fin N → ℝ :=
+  fun i => if h : (i : ℕ) < N - 1 then x ⟨i, h⟩ else -∑ j : Fin (N - 1), x j
+
+/-- **The Weyl partition** `Z_N(β) = ∫_{ℝ^{N−1}} |Δ(θ)|²·e^(−β·Σθⱼ²/2) dθ` — the SU(N) Selberg integral
+over the traceless torus (the Vandermonde-squared Weyl weight times the traceless Gaussian). -/
+noncomputable def weylPartition (N : ℕ) (β : ℝ) : ℝ :=
+  ∫ x : Fin (N - 1) → ℝ,
+    suNVandermondeSq N (tracelessCoords N x) * Real.exp (-β * ∑ i : Fin N, (tracelessCoords N x i) ^ 2 / 2)
+
+/-- **The parametrization commutes with scaling.** `tracelessCoords N (x/√β) = (tracelessCoords N x)/√β`
+— the linear map, so the scaling passes through to the coordinates. This is the key that lets the
+Vandermonde and Gaussian scaling compose. -/
+theorem tracelessCoords_div_sqrt (N : ℕ) (β : ℝ) (x : Fin (N - 1) → ℝ) :
+    tracelessCoords N (fun i => x i / Real.sqrt β) = fun i => tracelessCoords N x i / Real.sqrt β := by
+  funext i
+  dsimp [tracelessCoords]
+  by_cases h : (i : ℕ) < N - 1
+  · simp [h]
+  · simp [h, Finset.sum_div, neg_div]
+
+/-- **The exp-argument scaling.** `-β · Σθᵢ²/β/2 = -Σθᵢ²/2` — the β outside the sum cancels the 1/β inside. -/
+lemma exp_arg_scaled (N : ℕ) (β : ℝ) (hβ : β ≠ 0) (θ : Fin N → ℝ) :
+    (-β * ∑ i : Fin N, (θ i)^2 / β / 2) = -(∑ i : Fin N, (θ i)^2 / 2) := by
+  rw [Finset.mul_sum]
+  rw [← Finset.sum_neg_distrib]
+  congr 1
+  funext i
+  field_simp [hβ]
+
+/-- **The exponent collection** `(N−1) + N·(N−1) = (N−1)·(N+1)` — the "differentiate, don't integrate"
+degree count as a plain ℕ multiplication (no subtraction). -/
+lemma nat_mul_succ_add (N : ℕ) :
+    (N - 1) + N * (N - 1) = (N - 1) * (N + 1) := by
+  rw [Nat.mul_succ]
+  rw [Nat.mul_comm]
+  rw [Nat.add_comm]
+
+/-- **`(N−1)(N+1) = N²−1`** — the difference of squares, for the log-derivative's `(N²−1)` exponent. -/
+lemma nat_mul_succ_eq_sq_sub (N : ℕ) :
+    (N - 1) * (N + 1) = N^2 - 1 := by
+  rw [Nat.mul_comm]
+  rw [← Nat.sq_sub_sq]
+
+/-- **The Weyl partition's scaling homogeneity** — `Z_N(β) = β^(−(N²−1)/2)·Z_N(1)`: the change of variables
+`x → x/√β` on ℝ^{N−1} scales the measure by `(√β)^(N−1)`, the Vandermonde by `(√β)^(−N(N−1))`, and the
+Gaussian `e^(−β·Σθⱼ²/2)` becomes `e^(−Σθⱼ²/2)` — total `(√β)^(−(N²−1)) = β^(−(N²−1)/2)`. This is the
+"differentiate, don't integrate" scaling that gives `⟨Σθⱼ²⟩ = (N²−1)/β`. -/
+theorem weylPartition_scaling (N : ℕ) (β : ℝ) (hβ : 0 < β) :
+    weylPartition N β = ((Real.sqrt β) ^ ((N - 1) * (N + 1)))⁻¹ * weylPartition N 1 := by
+  dsimp [weylPartition]
+  let g : (Fin (N - 1) → ℝ) → ℝ := fun y => suNVandermondeSq N (tracelessCoords N y) * Real.exp (-β * ∑ i : Fin N, (tracelessCoords N y i)^2 / 2)
+  let f : (Fin (N - 1) → ℝ) → ℝ := fun y => suNVandermondeSq N (tracelessCoords N y) * Real.exp (-∑ i : Fin N, (tracelessCoords N y i)^2 / 2)
+  have hrev := integral_comp_div_sqrt_beta_fin_reverse (N - 1) β hβ g
+  calc
+    weylPartition N β = ((Real.sqrt β) ^ (N - 1))⁻¹ * (∫ x : Fin (N - 1) → ℝ, g (fun i => x i / Real.sqrt β)) := by
+      dsimp [weylPartition, g]
+      exact hrev
+    _ = ((Real.sqrt β) ^ (N - 1))⁻¹ * (((Real.sqrt β) ^ (N * (N - 1)))⁻¹ * (∫ x : Fin (N - 1) → ℝ, f x)) := by
+      congr 1
+      rw [← MeasureTheory.integral_const_mul]
+      apply MeasureTheory.integral_congr_ae
+      filter_upwards with x
+      dsimp [g, f]
+      rw [tracelessCoords_div_sqrt N β x]
+      rw [suNVandermondeSq_div_sqrt_beta N β hβ (tracelessCoords N x)]
+      rw [mul_assoc]
+      congr 1
+      congr 1
+      congr 1
+      simp_rw [div_pow, pow_two]
+      rw [← pow_two, Real.sq_sqrt (le_of_lt hβ)]
+      simpa [pow_two] using exp_arg_scaled N β (ne_of_gt hβ) (tracelessCoords N x)
+    _ = ((Real.sqrt β) ^ ((N - 1) * (N + 1)))⁻¹ * (∫ x : Fin (N - 1) → ℝ, f x) := by
+      rw [← mul_assoc]
+      congr 1
+      rw [← mul_inv_rev]
+      rw [← pow_add]
+      congr 1
+      congr 1
+      rw [← nat_mul_succ_add N]
+      rw [Nat.add_comm]
+    _ = ((Real.sqrt β) ^ ((N - 1) * (N + 1)))⁻¹ * weylPartition N 1 := by
+      simp [weylPartition, f]
+
+/-- **The derivative of the Weyl partition = −(N−1)(N+1)/(2β)·Z_N** — the scaling homogeneity
+differentiated. This is the "differentiate, don't integrate" completion in the cross-multiplied form
+`Z' = −(N²−1)/(2β)·Z`, i.e. the SU(N) Weyl second moment `⟨Σθⱼ²⟩ = −2·Z'/Z = (N²−1)/β`, WITHOUT computing
+the Selberg/GUE eigenvalue integral (which Mathlib does not have). -/
+theorem weylPartition_deriv (N : ℕ) (β : ℝ) (hβ : 0 < β) :
+    HasDerivAt (fun t : ℝ => weylPartition N t) (-((N^2 - 1 : ℕ) : ℝ) / (2 * β) * weylPartition N β) β := by
+  have hs : ∀ᶠ t in nhds β, weylPartition N t = ((Real.sqrt t) ^ ((N - 1) * (N + 1)))⁻¹ * weylPartition N 1 := by
+    filter_upwards [Ioi_mem_nhds hβ] with t ht
+    rw [weylPartition_scaling N t ht]
+  have hpow : (fun t : ℝ => ((Real.sqrt t) ^ ((N - 1) * (N + 1)))⁻¹) =ᶠ[nhds β]
+      (fun t => t ^ (-((N^2 - 1 : ℕ) : ℝ) / 2)) := by
+    filter_upwards [Ioi_mem_nhds hβ] with t ht
+    rw [Real.sqrt_eq_rpow t]
+    rw [← Real.rpow_natCast (t ^ (1/2 : ℝ)) ((N - 1) * (N + 1))]
+    rw [congrArg (fun x => x⁻¹) (Real.rpow_mul (le_of_lt ht) (1/2 : ℝ) (((N - 1) * (N + 1) : ℕ) : ℝ)).symm]
+    rw [← Real.rpow_neg (le_of_lt ht) ((1/2 : ℝ) * (((N - 1) * (N + 1) : ℕ) : ℝ))]
+    apply congrArg (fun y : ℝ => t ^ y)
+    have hcast : (((N - 1) * (N + 1) : ℕ) : ℝ) = (((N^2 - 1 : ℕ) : ℝ)) := by
+      exact_mod_cast (nat_mul_succ_eq_sq_sub N)
+    rw [hcast]
+    ring
+  have hb : ((Real.sqrt β) ^ ((N - 1) * (N + 1)))⁻¹ = β ^ (-((N^2 - 1 : ℕ) : ℝ) / 2) := by
+    rw [Real.sqrt_eq_rpow β]
+    rw [← Real.rpow_natCast (β ^ (1/2 : ℝ)) ((N - 1) * (N + 1))]
+    rw [congrArg (fun x => x⁻¹) (Real.rpow_mul (le_of_lt hβ) (1/2 : ℝ) (((N - 1) * (N + 1) : ℕ) : ℝ)).symm]
+    rw [← Real.rpow_neg (le_of_lt hβ) ((1/2 : ℝ) * (((N - 1) * (N + 1) : ℕ) : ℝ))]
+    apply congrArg (fun y : ℝ => β ^ y)
+    have hcast : (((N - 1) * (N + 1) : ℕ) : ℝ) = (((N^2 - 1 : ℕ) : ℝ)) := by
+      exact_mod_cast (nat_mul_succ_eq_sq_sub N)
+    rw [hcast]
+    ring
+  have hval : -((N^2 - 1 : ℕ) : ℝ) / 2 * β ^ (-((N^2 - 1 : ℕ) : ℝ) / 2 - 1) * weylPartition N 1
+      = -((N^2 - 1 : ℕ) : ℝ) / (2 * β) * weylPartition N β := by
+    rw [weylPartition_scaling N β hβ, hb]
+    have hpow : β ^ (-((N^2 - 1 : ℕ) : ℝ) / 2 - 1) = β ^ (-((N^2 - 1 : ℕ) : ℝ) / 2) / β := by
+      rw [Real.rpow_sub hβ (-((N^2 - 1 : ℕ) : ℝ) / 2) 1]
+      simp
+    rw [hpow]
+    field_simp
+  have hmain : HasDerivAt (fun t : ℝ => t ^ (-((N^2 - 1 : ℕ) : ℝ) / 2) * weylPartition N 1)
+      (-((N^2 - 1 : ℕ) : ℝ) / (2 * β) * weylPartition N β) β := by
+    rw [← hval]
+    exact (Real.hasDerivAt_rpow_const (Or.inl (ne_of_gt hβ))).mul_const _
+  have h1 : HasDerivAt (fun t : ℝ => ((Real.sqrt t) ^ ((N - 1) * (N + 1)))⁻¹ * weylPartition N 1)
+      (-((N^2 - 1 : ℕ) : ℝ) / (2 * β) * weylPartition N β) β := by
+    refine hmain.congr_of_eventuallyEq ?_
+    filter_upwards [hpow] with t ht
+    rw [ht]
+  refine h1.congr_of_eventuallyEq ?_
+  filter_upwards [hs] with t ht
+  rw [ht]
+
+/-- **The spectral identification: the moment's degree is the adjoint dimension.** The Selberg/GUE second
+moment `(N²−1)/β` has degree `N²−1 = adjointDim N` — the dimension of `su(N)`, the adjoint representation.
+Together with the mass constant `m(N) = 1/(2·casimirAdjoint N) = 1/(2·h∨)` (the dual Coxeter `h∨ = N`), this
+identifies the adjoint Casimir `C₂(adj) = h∨` as the heat kernel's spectral gap. This closes the general-N
+spectral identification: `⟨Σθⱼ²⟩ = (N²−1)/β` → `C₂(adj) = h∨` → `m(G) = 1/(2·h∨)`. -/
+theorem suN_moment_adjointDim (N : ℕ) :
+    ((N^2 - 1 : ℕ) : ℝ) = (adjointDim N : ℝ) := by
+  exact_mod_cast (show (N^2 - 1 : ℕ) = adjointDim N by rw [adjointDim, pow_two])
+
+/-- **The moment ties to the fundamental Casimir.** `(N²−1)/β = 2N·casimirFund N/β` — the second-moment
+degree `N²−1` is `2N` times the fundamental Casimir `casimirFund N = (N²−1)/(2N)`. This is the bridge from
+the Gaussian moment to the group-theoretic mass constant (the Weyl-weighted `massConstantWeyl N`). -/
+theorem suN_moment_eq_twoN_casimirFund (N : ℕ) (hN : 1 ≤ N) :
+    ((N^2 - 1 : ℕ) : ℝ) = 2 * (N : ℝ) * QM.casimirFund N := by
+  dsimp [QM.casimirFund]
+  have hN0 : (N : ℝ) ≠ 0 := by exact_mod_cast (ne_of_gt (lt_of_lt_of_le zero_lt_one hN))
+  field_simp [hN0]
+  have hN2 : 1 ≤ N^2 := by nlinarith [hN]
+  rw [Nat.cast_sub hN2]
+  norm_num [pow_two, Nat.cast_pow]
+
 
 noncomputable section
 

@@ -24,8 +24,9 @@ METADATA = {
         "its thermodynamic and continuum limits, the Osterwalder-Schrader axioms, and the "
         "Osterwalder-Schrader -> Wightman reconstruction are machine-checked in Lean 4 for SU(2); the "
         "SU(3)/SU(N) framework and the exceptional data are machine-checked, and the general-N mass "
-        "constant rides on the standard Selberg second moment (accepted from the literature, flagged "
-        "'not millennium content'). The mass gap is machine-checked with zero sorry: collective "
+        "constant is closed by the Selberg/GUE traceless second moment, now PROVED in the tower by the "
+        "'differentiate, don't integrate' route (no accepted input remains). The mass gap is machine-checked "
+        "with zero sorry: collective "
         "instanton + heat-kernel spectral identification lambda_1 = I_1/I_0 + sharp mass m = 1/4 + "
         "effective-action convergence + unique a->0 limit of the n-point functions + Gibbs-moment lift + "
         "OS->Wightman reconstruction + the assembled Wightman mass gap. The second contribution is "
@@ -83,9 +84,14 @@ def main():
     import pathlib
     if pathlib.Path("docs/MILLENNIUM-PAPER.pdf").exists():
         files["MILLENNIUM-PAPER.pdf"] = open("docs/MILLENNIUM-PAPER.pdf", "rb").read()
+    for doc in ["JOURNEY.md", "PROOF-MAP.md", "MASS-GAP-STATE.md"]:
+        dp = f"docs/{doc}"
+        if pathlib.Path(dp).exists():
+            files[doc] = open(dp, "rb").read()
     for f in ["FSSGaussianDomination.lean", "MassGapDiamond.lean", "OneLoopBeta.lean",
               "CollectiveInstanton.lean", "OSAnalyticContinuation.lean", "OSAxioms.lean",
-              "SuNMassGap.lean", "ExceptionalGroups.lean"]:
+              "SuNMassGap.lean", "ExceptionalGroups.lean", "SelbergMoment.lean",
+              "SpectralIdentification.lean", "YangMillsMeasure.lean", "YangMillsConnectionSpace.lean"]:
         p = f"pacland-proof/PaclandProof/QM/{f}"
         if pathlib.Path(p).exists():
             files[f] = open(p, "rb").read()

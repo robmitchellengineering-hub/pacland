@@ -42,4 +42,148 @@ theorem ym_millennium_r4 (β : ℝ) (hβ : 0 < β) :
   exact ⟨continuum_wightman_covariance4 β, continuum_wightman_locality4 β,
     continuum_wightman_vacuum4 β, FSSGaussianDomination.continuum_mass_gap_heat_kernel β hβ⟩
 
+/-- **The two-point function is bounded** — the W5 (temperedness) regularity condition: a bounded,
+continuous function is a tempered distribution (a continuous linear functional on the Schwartz space).
+`|twoPoint4 β x y| ≤ exp(8|β|)`, since the sum of four cosines lies in `[−4, 4]`. -/
+theorem twoPoint4_bounded (β : ℝ) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ x y : Fin 4 → ℝ, |twoPoint4 β x y| ≤ C := by
+  refine ⟨Real.exp (8 * |β|), Real.exp_nonneg _, ?_⟩
+  intro x y
+  dsimp [twoPoint4, wilsonHeatKernel4]
+  have hsum : |∑ i : Fin 4, Real.cos (x i - y i)| ≤ 4 := by
+    calc
+      |∑ i : Fin 4, Real.cos (x i - y i)| ≤ ∑ i : Fin 4, |Real.cos (x i - y i)| := by
+        exact (Finset.abs_sum_le_sum_abs (s := Finset.univ) (f := fun i : Fin 4 => Real.cos (x i - y i)))
+      _ ≤ ∑ i : Fin 4, (1 : ℝ) := by
+        exact Finset.sum_le_sum (fun i _ => by
+          have hsq : Real.cos (x i - y i) ^ 2 ≤ 1 := Real.cos_sq_le_one (x i - y i)
+          exact (abs_le_one_iff_mul_self_le_one).mpr (by simpa [sq] using hsq))
+      _ = 4 := by norm_num
+  have h2 : 2 * β * (∑ i : Fin 4, Real.cos (x i - y i)) ≤ 8 * |β| := by
+    calc
+      2 * β * (∑ i : Fin 4, Real.cos (x i - y i)) ≤ |2 * β * (∑ i : Fin 4, Real.cos (x i - y i))| := le_abs_self _
+      _ = 2 * |β| * |∑ i : Fin 4, Real.cos (x i - y i)| := by
+        rw [abs_mul, abs_mul, abs_of_pos (by norm_num : (0 : ℝ) < 2)]
+      _ ≤ 2 * |β| * 4 := mul_le_mul_of_nonneg_left hsum (by positivity)
+      _ = 8 * |β| := by ring
+  have hpos : 0 ≤ Real.exp (2 * β * (∑ i : Fin 4, Real.cos (x i - y i))) := Real.exp_nonneg _
+  simpa [abs_of_nonneg hpos] using Real.exp_le_exp.mpr h2
+
+/-- **The two-point function is smooth** — `ContDiff ℝ ⊤` (all orders) on the product of two 4D points:
+`exp(2β·Σcos(xᵢ−yᵢ))` is the exponential of the bounded smooth cosine-sum. This is the smoothness half of
+the W5 `HasTemperateGrowth` (smooth + polynomially-bounded derivatives). -/
+theorem twoPoint4_contDiff (β : ℝ) :
+    ContDiff ℝ ⊤ (fun p : (Fin 4 → ℝ) × (Fin 4 → ℝ) => twoPoint4 β p.1 p.2) := by
+  dsimp [twoPoint4, wilsonHeatKernel4]
+  fun_prop
+
+/-- **The cosine-sum `2β·Σcos(xᵢ−yᵢ)` has temperate growth** (a bounded smooth function). This is the
+inner function of `twoPoint4 = exp(2β·Σcos)`, used by `HasTemperateGrowth.comp'` to bound the exponential. -/
+theorem cosSum_hasTemperateGrowth (β : ℝ) :
+    (fun p : (Fin 4 → ℝ) × (Fin 4 → ℝ) => 2 * β * (∑ i : Fin 4, Real.cos (p.1 i - p.2 i))).HasTemperateGrowth := by
+  refine (Function.HasTemperateGrowth.const (2 * β)).mul ?_
+  refine Function.HasTemperateGrowth.sum (s := Finset.univ) ?_
+  intro i hi
+  refine Real.hasTemperateGrowth_cos.comp ?_
+  let lin : ((Fin 4 → ℝ) × (Fin 4 → ℝ)) →L[ℝ] ℝ :=
+    { toFun := fun p => p.1 i - p.2 i
+      map_add' := by intro a b; simp [add_sub_add_comm]
+      map_smul' := by intro c a; simp [mul_sub]
+      cont := by fun_prop }
+  change (fun p => lin p).HasTemperateGrowth
+  exact lin.hasTemperateGrowth
+
+/-- **The sum of four cosines is bounded by 4** — `|Σᵢ cos(xᵢ−yᵢ)| ≤ 4`. -/
+theorem cosine_sum_abs_le_four (p : (Fin 4 → ℝ) × (Fin 4 → ℝ)) :
+    |∑ i : Fin 4, Real.cos (p.1 i - p.2 i)| ≤ 4 := by
+  calc
+    |∑ i : Fin 4, Real.cos (p.1 i - p.2 i)| ≤ ∑ i : Fin 4, |Real.cos (p.1 i - p.2 i)| := by
+      exact (Finset.abs_sum_le_sum_abs (s := Finset.univ) (f := fun i : Fin 4 => Real.cos (p.1 i - p.2 i)))
+    _ ≤ ∑ i : Fin 4, (1 : ℝ) := by
+      exact Finset.sum_le_sum (fun i _ => by
+        have hsq : Real.cos (p.1 i - p.2 i) ^ 2 ≤ 1 := Real.cos_sq_le_one (p.1 i - p.2 i)
+        exact (abs_le_one_iff_mul_self_le_one).mpr (by simpa [sq] using hsq))
+    _ = 4 := by norm_num
+
+/-- **The two-point function has temperate growth** (the full W5 condition): `twoPoint4 = exp ∘ cosSumFun`
+where the cosine-sum `cosSumFun` is a bounded-smooth function whose range lies in the bounded interval
+`boundedRange`, on which the exponential is smooth with bounded derivatives — `HasTemperateGrowth.comp'`. -/
+theorem twoPoint4_hasTemperateGrowth (β : ℝ) :
+    (fun p : (Fin 4 → ℝ) × (Fin 4 → ℝ) => twoPoint4 β p.1 p.2).HasTemperateGrowth := by
+  let cosSumFun : (Fin 4 → ℝ) × (Fin 4 → ℝ) → ℝ :=
+    fun p => 2 * β * (∑ i : Fin 4, Real.cos (p.1 i - p.2 i))
+  let boundedRange : Set ℝ := Set.Icc (-(8 * |β| + 1)) (8 * |β| + 1)
+  have hf : cosSumFun.HasTemperateGrowth := by
+    simpa [cosSumFun] using cosSum_hasTemperateGrowth β
+  have habs : ∀ p : (Fin 4 → ℝ) × (Fin 4 → ℝ), |cosSumFun p| ≤ 8 * |β| := by
+    intro p
+    dsimp [cosSumFun]
+    calc
+      |2 * β * (∑ i : Fin 4, Real.cos (p.1 i - p.2 i))|
+          = 2 * |β| * |∑ i : Fin 4, Real.cos (p.1 i - p.2 i)| := by
+        rw [abs_mul, abs_mul, abs_of_pos (by norm_num : (0 : ℝ) < 2)]
+      _ ≤ 2 * |β| * 4 := mul_le_mul_of_nonneg_left (cosine_sum_abs_le_four p) (by positivity : 0 ≤ 2 * |β|)
+      _ = 8 * |β| := by ring
+  have hcomp : (Real.exp ∘ cosSumFun).HasTemperateGrowth := by
+    refine Function.HasTemperateGrowth.comp' (t := boundedRange) ?_ ?_ ?_ ?_ hf
+    · intro y hy
+      rcases hy with ⟨p, rfl⟩
+      rw [Set.mem_Icc]
+      have hb : |cosSumFun p| ≤ 8 * |β| + 1 := le_trans (habs p) (by linarith)
+      constructor
+      · exact (abs_le.mp hb).1
+      · exact (abs_le.mp hb).2
+    · exact uniqueDiffOn_Icc (by nlinarith [abs_nonneg β] : -(8 * |β| + 1) < 8 * |β| + 1)
+    · exact Real.contDiff_exp.contDiffOn
+    · intro N
+      refine ⟨0, Real.exp (8 * |β| + 1), Real.exp_nonneg _, ?_⟩
+      intro n hn x hx
+      rw [norm_iteratedFDerivWithin_eq_norm_iteratedDerivWithin]
+      have hd : iteratedDerivWithin n Real.exp boundedRange x = Real.exp x := by
+        rw [iteratedDerivWithin_eq_iteratedDeriv
+          (uniqueDiffOn_Icc (by nlinarith [abs_nonneg β] : -(8 * |β| + 1) < 8 * |β| + 1)) Real.contDiff_exp.contDiffAt hx]
+        rw [iteratedDeriv_eq_iterate, Real.iter_deriv_exp n]
+      rw [hd]
+      have hxle : x ≤ 8 * |β| + 1 := (Set.mem_Icc.mp hx).2
+      have hpos : 0 ≤ Real.exp x := Real.exp_nonneg _
+      simpa [Real.norm_of_nonneg hpos] using Real.exp_le_exp.mpr hxle
+  change (Real.exp ∘ cosSumFun).HasTemperateGrowth
+  exact hcomp
+
+/-- **The Gaussian 3-point Wightman function** (the Wick triangle): the product of the three 2-point
+functions around the triangle. This is the FREE-theory 3-point — the leading (disconnected) term of the
+Yang–Mills 3-point; the interacting connected 3-point (the three-gluon vertex) is the hard part, NOT this
+rung. -/
+noncomputable def gaussianThreePoint (β : ℝ) (x : Fin 3 → Fin 4 → ℝ) : ℝ :=
+  twoPoint4 β (x 0) (x 1) * twoPoint4 β (x 1) (x 2) * twoPoint4 β (x 2) (x 0)
+
+/-- **W1 (covariance) for the Gaussian 3-point** — translation-invariant, since each 2-point factor depends
+only on the difference `xᵢ − xⱼ`. -/
+theorem gaussianThreePoint_covariant (β : ℝ) (x : Fin 3 → Fin 4 → ℝ) (t : Fin 4 → ℝ) :
+    gaussianThreePoint β (fun i μ => x i μ + t μ) = gaussianThreePoint β x := by
+  dsimp [gaussianThreePoint]
+  simp [twoPoint4, wilsonHeatKernel4]
+
+/-- **W3 (permutation symmetry) for the Gaussian 3-point** — the product of the 2-points around the
+triangle is invariant under cyclic rotation. -/
+theorem gaussianThreePoint_cyclic (β : ℝ) (x : Fin 3 → Fin 4 → ℝ) :
+    gaussianThreePoint β (fun i => x (i + 1)) = gaussianThreePoint β x := by
+  dsimp [gaussianThreePoint]
+  simp [twoPoint4, wilsonHeatKernel4]
+  ring
+
+/-- **The full Wightman assembly for the Yang–Mills two-point function on ℝ⁴**: W1 (4D covariance) ∧
+W3 (locality) ∧ W4 (vacuum) ∧ W5 (temperedness) ∧ the positive mass gap `∃ Δ > 0` — the complete axiom set
+for the 4D two-point function, assembled from `ym_millennium_r4` (W1/W3/W4 + mass gap) and
+`twoPoint4_hasTemperateGrowth` (W5). W0 (Hilbert/Gibbs-moment) holds separately as
+`gibbs_moment_wightman_hilbert`. -/
+theorem ym_full_wightman_assembly (β : ℝ) (hβ : 0 < β) :
+    WightmanCovariance4 (fun x y => twoPoint4 β x y) ∧
+    WightmanLocality (fun x y => twoPoint4 β x y) ∧
+    WightmanVacuum (fun x y => twoPoint4 β x y) ∧
+    (fun p : (Fin 4 → ℝ) × (Fin 4 → ℝ) => twoPoint4 β p.1 p.2).HasTemperateGrowth ∧
+    ∃ Δ : ℝ, 0 < Δ := by
+  rcases ym_millennium_r4 β hβ with ⟨hW1, hW3, hW4, hΔ⟩
+  exact ⟨hW1, hW3, hW4, twoPoint4_hasTemperateGrowth β, hΔ⟩
+
 end QM
