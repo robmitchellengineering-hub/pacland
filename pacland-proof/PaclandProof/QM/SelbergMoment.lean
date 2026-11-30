@@ -31,7 +31,29 @@ What this file proves (all `no sorry`):
 
 The remaining step to the *full* Weyl moment `(N²−1)/β` is NOT closed here because Mathlib has no
 Selberg/Mehta/GUE eigenvalue integral. The precise missing fact and the minimal statement it would need
-are recorded at the bottom of this file (`-- MISSING MATHLIB FACT`).
+are recorded at the bottom of this file (`/-! ## The scaling homogeneity (the "differentiate, don't integrate" route)
+
+The Selberg second moment is obtained by DIFFERENTIATING the partition function, not integrating it:
+`Z_N(β) = β^(−(N²−1)/2)·Z_N(1)` (scaling homogeneity) ⟹ `⟨Σθⱼ²⟩ = −2·d/dβ log Z_N = (N²−1)/β`.
+The algebraic degree `N²−1 = N(N−1) + (N−1)` is already landed (`vandermonde_degree_add_dim` in
+`SuNMassGap.lean`). The measure-theoretic half is the change of variables `θ → θ/√β`, whose Jacobian on
+ℝ^n is `β^(−n/2)` — the `addHaar_smul` scaling. The 1D case is the key building block: -/
+/-- **The 1D dilation change of variables.** `∫ f(x/√β) dx = √β · ∫ f(x) dx` — the dilation `x ↦ √β·y`
+has Jacobian `√β`, so the image measure scales by `√β`. This is the 1D scaling homogeneity that the
+Selberg "differentiate, don't integrate" route composes per-dimension. -/
+theorem integral_comp_div_sqrt_beta (β : ℝ) (hβ : 0 < β) (f : ℝ → ℝ) :
+    (∫ x : ℝ, f (x / Real.sqrt β)) = Real.sqrt β * (∫ x : ℝ, f x) := by
+  have hs : 0 < Real.sqrt β := Real.sqrt_pos.2 hβ
+  have hmap : Measurable (fun y : ℝ => Real.sqrt β * y) := measurable_const_mul _
+  have hderiv : ∀ y : ℝ, HasFDerivAt (fun z : ℝ => Real.sqrt β * z)
+      ((Real.sqrt β : ℝ) • (1 : ℝ →L[ℝ] ℝ)) y := by
+    intro y
+    simpa using (hasFDerivAt_id y).const_mul (Real.sqrt β : ℝ)
+  -- ∫ f(x/√β) dx = ∫ f∘(y ↦ √β·y) |√β| dy = √β · ∫ f
+  rw [← MeasureTheory.integral_image_eq_integral_abs_det_fderiv_smul (measurableSet_univ : MeasurableSet (Set.univ : Set ℝ)) hmap hderiv]
+  · simp [Real.det, abs_of_pos hs]
+
+-- MISSING MATHLIB FACT`).
 -/
 
 noncomputable section
