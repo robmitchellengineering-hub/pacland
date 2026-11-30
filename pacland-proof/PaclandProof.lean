@@ -114,3 +114,4 @@ import PaclandProof.QM.YM4DMillennium
 import PaclandProof.QM.SpectralIdentification
 import PaclandProof.QM.ConnectedNPoint
 import PaclandProof.QM.YangMillsConnectionSpace
+import PaclandProof.QM.GaussianHeatKernel4
