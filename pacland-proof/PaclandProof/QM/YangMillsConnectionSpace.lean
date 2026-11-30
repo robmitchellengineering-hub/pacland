@@ -53,4 +53,11 @@ theorem gaugeAction_one {G 𝔤 : Type*} [Group G] [MulAction G 𝔤] (A : yangM
 def yangMillsOrbitSpace (G 𝔤 : Type*) [Group G] [MulAction G 𝔤] : Type _ :=
   Quotient (MulAction.orbitRel (gaugeGroup G) (yangMillsConnections 𝔤))
 
+/-- **The orbit space `𝒜/𝒢` on ℝ⁴ is nonempty** — the trivial connection `A = 0` is a gauge field, so its
+gauge orbit is a point of the orbit space. This is the "trivial representative" (the axial-gauge section)
+lifted to the ℝ⁴ connection space: the gauge-invariant field space has a canonical base point. -/
+theorem yangMillsOrbitSpace_nonempty {G 𝔤 : Type*} [Group G] [MulAction G 𝔤] [Zero 𝔤] :
+    Nonempty (yangMillsOrbitSpace G 𝔤) :=
+  ⟨Quotient.mk (MulAction.orbitRel (gaugeGroup G) (yangMillsConnections 𝔤)) (fun _ => (0 : 𝔤))⟩
+
 end QM
