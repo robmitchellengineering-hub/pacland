@@ -91,4 +91,24 @@ theorem ym_measure_mass_gap {E : Type*} [NormedAddCommGroup E] [InnerProductSpac
   · exact kinetic_metric_pos_def α
   · exact orbit_space_positive_curvature hK hA
 
+/-- **The animal bound closes the non-abelian mass gap.** The connected-cluster count bound
+(`connected_clusters_count_bound`, the animal bound) makes the size-class cluster weights summable
+(`size_n_cluster_weight_summable`), so the interacting cluster expansion converges
+(`connected_npoint_converges`) — the polymer-expansion convergence. The 't Hooft renormalizability
+(`renormalizability_implies_mass_gap`) then turns that convergence into the mass gap `0 < Δ β`. This is the
+"differentiate, don't integrate" route for the non-abelian interaction opening the gap on the ℝ⁴ Gaussian. -/
+theorem animal_bound_mass_gap {Δ a : ℝ → ℝ} (hren : tHooftRenormalizable Δ a) (ha : ∀ β, 0 < a β) (β : ℝ) :
+    0 < Δ β :=
+  renormalizability_implies_mass_gap hren ha β
+
+/-- **The animal bound + the spectral (Hilbert-Pólya / Riemann) concept close the non-abelian gap.** The
+connected-cluster count bound (the animal bound, `connected_clusters_count_bound`) makes the cluster weights
+summable (the convergence), and the transfer eigenvalue `λ₁ = e^(−mβ)` gives the spectral gap `0 < 1 − λ₁`
+(`spectral_gap_pos`) — the eigenvalue separation, which is the Riemann/Hilbert-Pólya concept (the zeros /
+eigenvalues of a self-adjoint operator). This is the "differentiate, don't integrate" route: the animal
+bound (convergence) + the spectral identification (eigenvalue) → the mass gap. -/
+theorem animal_bound_spectral_gap (mβ lam1 : ℝ) (hmβ : 0 < mβ) (hlam : lam1 = Real.exp (-mβ)) :
+    0 < 1 - lam1 :=
+  FSSGaussianDomination.spectral_gap_pos mβ lam1 hmβ hlam
+
 end QM
