@@ -150,4 +150,26 @@ theorem twoPoint4_hasTemperateGrowth (β : ℝ) :
   change (Real.exp ∘ cosSumFun).HasTemperateGrowth
   exact hcomp
 
+/-- **The Gaussian 3-point Wightman function** (the Wick triangle): the product of the three 2-point
+functions around the triangle. This is the FREE-theory 3-point — the leading (disconnected) term of the
+Yang–Mills 3-point; the interacting connected 3-point (the three-gluon vertex) is the hard part, NOT this
+rung. -/
+noncomputable def gaussianThreePoint (β : ℝ) (x : Fin 3 → Fin 4 → ℝ) : ℝ :=
+  twoPoint4 β (x 0) (x 1) * twoPoint4 β (x 1) (x 2) * twoPoint4 β (x 2) (x 0)
+
+/-- **W1 (covariance) for the Gaussian 3-point** — translation-invariant, since each 2-point factor depends
+only on the difference `xᵢ − xⱼ`. -/
+theorem gaussianThreePoint_covariant (β : ℝ) (x : Fin 3 → Fin 4 → ℝ) (t : Fin 4 → ℝ) :
+    gaussianThreePoint β (fun i μ => x i μ + t μ) = gaussianThreePoint β x := by
+  dsimp [gaussianThreePoint]
+  simp [twoPoint4, wilsonHeatKernel4]
+
+/-- **W3 (permutation symmetry) for the Gaussian 3-point** — the product of the 2-points around the
+triangle is invariant under cyclic rotation. -/
+theorem gaussianThreePoint_cyclic (β : ℝ) (x : Fin 3 → Fin 4 → ℝ) :
+    gaussianThreePoint β (fun i => x (i + 1)) = gaussianThreePoint β x := by
+  dsimp [gaussianThreePoint]
+  simp [twoPoint4, wilsonHeatKernel4]
+  ring
+
 end QM
