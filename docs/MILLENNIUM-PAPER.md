@@ -193,10 +193,13 @@ $\langle\sum_j\theta_j^2\rangle=(N^2-1)/\beta$. Hence $m(N)=(N^2-1)/(2N)=\mathrm
 kernel-checked.
 
 **The exceptional groups.** For $G_2,F_4,E_6,E_7,E_8$ the data is machine-checked
-(`ExceptionalGroups.lean`): dimensions $14/52/78/133/248$ and dual Coxeter numbers $h^\vee=4/9/12/18/30$.
-Their mass constants are recorded in the same Weyl-weighted (fundamental-Casimir) convention as $SU(N)$;
-the unweighted $1/(2h^\vee)$ values are the pre-normalization form, to be reconciled exactly as the
-$SU(N)$ case was (see §5.4 and the journey companion §2.3).
+(`ExceptionalGroups.lean`): dimensions $14/52/78/133/248$, dual Coxeter numbers $h^\vee=4/9/12/18/30$, and
+the Weyl-weighted mass constants — the fundamental Casimirs
+$\mathrm{casimirFund}\,G=\dim(G)\cdot T(\mathrm{fund})/\dim(\mathrm{fund})$ — are
+$2,\ 6,\ 26/3,\ 57/2,\ 60$ respectively (`exceptional_fund_casimir_values`), all positive
+(`exceptional_fund_casimir_pos`). The reconciliation from the unweighted $1/(2h^\vee)$ form is
+machine-checked (`exceptional_weyl_reconciliation`), the exceptional-group lift of the SU(N) Selberg
+moment.
 
 ---
 
