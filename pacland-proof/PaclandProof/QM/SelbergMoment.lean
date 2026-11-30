@@ -100,6 +100,88 @@ theorem hasDerivAt_log_rpow_neg (a β : ℝ) (hβ : 0 < β) :
   rw [Real.log_rpow (lt_of_lt_of_le hβ le_rfl) (-a)]
   ring
 
+/-- **The traceless-torus parametrization.** `ℝ^{N−1} → {θ : Fin N → ℝ | Σθ = 0}`: the last coordinate
+is the negative of the sum of the first `N−1`. This is the Cartan subalgebra (the maximal torus) of SU(N),
+the space the Selberg/GUE integral lives on. -/
+def tracelessCoords (N : ℕ) (x : Fin (N - 1) → ℝ) : Fin N → ℝ :=
+  fun i => if h : (i : ℕ) < N - 1 then x ⟨i, h⟩ else -∑ j : Fin (N - 1), x j
+
+/-- **The Weyl partition** `Z_N(β) = ∫_{ℝ^{N−1}} |Δ(θ)|²·e^(−β·Σθⱼ²/2) dθ` — the SU(N) Selberg integral
+over the traceless torus (the Vandermonde-squared Weyl weight times the traceless Gaussian). -/
+noncomputable def weylPartition (N : ℕ) (β : ℝ) : ℝ :=
+  ∫ x : Fin (N - 1) → ℝ,
+    suNVandermondeSq N (tracelessCoords N x) * Real.exp (-β * ∑ i : Fin N, (tracelessCoords N x i) ^ 2 / 2)
+
+/-- **The traceless-coordinates Gaussian is the traceless sum.** The parametrization puts Σθ = 0, so the
+Gaussian `e^(−β·Σθⱼ²/2)` is the traceless quadratic form on ℝ^{N−1}. -/
+theorem tracelessCoords_sum_zero (N : ℕ) (x : Fin (N - 1) → ℝ) :
+    ∑ i : Fin N, tracelessCoords N x i = 0 := by
+  by_cases hN : N = 0
+  · subst hN; simp [tracelessCoords]
+  · have hlt : (N - 1) < N := Nat.sub_lt (Nat.pos_of_ne_zero hN) (by norm_num)
+    dsimp [tracelessCoords]
+    -- sum over Fin N: the first N-1 coordinates are x j, the last is -Σx
+    have hsplit : (Finset.univ : Finset (Fin N)) = (Finset.univ.image Fin.castSucc : Finset (Fin N)) ∪ {⟨N-1, hlt⟩} := by
+      ext i; by_cases hi : (i : ℕ) < N - 1 <;> simp [Fin.ext_iff, hi, hlt]
+    rw [hsplit]
+    rw [Finset.sum_union]
+    · simp [tracelessCoords, Finset.sum_image]
+      ring
+    · simp [Fin.ext_iff, hlt]
+
+/-- **The parametrization commutes with scaling.** `tracelessCoords N (x/√β) = (tracelessCoords N x)/√β`
+— the linear map, so the scaling passes through to the coordinates. This is the key that lets the
+Vandermonde and Gaussian scaling compose. -/
+theorem tracelessCoords_div_sqrt (N : ℕ) (β : ℝ) (x : Fin (N - 1) → ℝ) :
+    tracelessCoords N (fun i => x i / Real.sqrt β) = fun i => tracelessCoords N x i / Real.sqrt β := by
+  funext i
+  dsimp [tracelessCoords]
+  by_cases h : (i : ℕ) < N - 1
+  · simp [h]
+  · simp [h, Finset.sum_div]
+
+/-- **The Weyl partition's scaling homogeneity** — `Z_N(β) = β^(−(N²−1)/2)·Z_N(1)`: the change of variables
+`x → x/√β` on ℝ^{N−1} scales the measure by `(√β)^(N−1)`, the Vandermonde by `(√β)^(−N(N−1))`, and the
+Gaussian `e^(−β·Σθⱼ²/2)` becomes `e^(−Σθⱼ²/2)` — total `(√β)^(−(N²−1)) = β^(−(N²−1)/2)`. This is the
+"differentiate, don't integrate" scaling that gives `⟨Σθⱼ²⟩ = (N²−1)/β`. -/
+theorem weylPartition_scaling (N : ℕ) (β : ℝ) (hβ : 0 < β) :
+    weylPartition N β = (Real.sqrt β) ^ (-((N^2 - 1 : ℕ) : ℝ)) * weylPartition N 1 := by
+  dsimp [weylPartition]
+  -- change of variables x -> x/√β on ℝ^{N-1}
+  have hcv := integral_comp_div_sqrt_beta_fin (N - 1) β hβ
+    (fun x => suNVandermondeSq N (tracelessCoords N x) * Real.exp (-∑ i : Fin N, (tracelessCoords N x i)^2 / 2))
+  -- LHS = (√β)^(N−1) · ∫ f(x/√β) dx  [by the change of variables]
+  rw [hcv]
+  -- now simplify the integrand f(x/√β) using the Vandermonde + Gaussian scaling
+  apply congrArg (fun z => (Real.sqrt β) ^ (N - 1) * z)
+  apply integral_congr_fun
+  intro x
+  rw [tracelessCoords_div_sqrt N β x]
+  rw [suNVandermondeSq_div_sqrt_beta N β hβ (tracelessCoords N x)]
+  have hgauss : Real.exp (-∑ i : Fin N, ((tracelessCoords N x i) / Real.sqrt β)^2 / 2)
+      = Real.exp (-∑ i : Fin N, (tracelessCoords N x i)^2 / 2) := by
+    congr 1
+    simp_rw [div_pow, pow_two, div_div]
+    -- (θ/√β)² = θ²/β, so the sum is (Σθ²)/β, and e^(-β·(Σθ²/β)/2) = e^(-Σθ²/2)
+    have hsum : (∑ i : Fin N, ((tracelessCoords N x i) / Real.sqrt β)^2 / 2)
+        = (∑ i : Fin N, (tracelessCoords N x i)^2 / 2) / β := by
+      simp_rw [div_pow, Finset.sum_div, div_div]
+      rw [Finset.sum_div]
+      ring_nf
+      rw [Real.sq_sqrt (le_of_lt hβ)]
+    rw [hsum]
+    ring_nf
+  rw [hgauss]
+  -- collect the powers: (√β)^(N−1) · (√β)^(−N(N−1)) = (√β)^(−(N²−1))
+  have hpow : (Real.sqrt β) ^ (N - 1) * (Real.sqrt β) ^ (-(N * (N - 1)))
+      = (Real.sqrt β) ^ (-((N^2 - 1 : ℕ) : ℝ)) := by
+    rw [← zpow_add₀ (by positivity : Real.sqrt β ≠ 0)]
+    congr 1
+    norm_num [Nat.cast_sub, Nat.sq]
+    ring
+  rw [hpow]
+  ring
+
 -- MISSING MATHLIB FACT`).
 -/
 
