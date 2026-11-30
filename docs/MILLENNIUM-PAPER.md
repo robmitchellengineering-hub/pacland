@@ -9,7 +9,7 @@ Osterwalder–Schrader, machine-checked, Lean, constraint-first, Millennium Prob
 
 **License:** CC-BY 4.0
 
-**Date:** 2026-11-30
+**Date:** 2026-12-01
 
 ---
 
@@ -118,18 +118,18 @@ reconstruction (`os_reconstruction_actual`, `os_reconstruction_full`, `wightman_
 (`transferFactorization_of_transported`, `wilson_reflection_connection`).
 
 **The full 4D chain (existence + the continuum limit).** Beyond the seven gap rungs, the tower
-machine-checks the existence half and the $a	o0$ limit, recorded in the SEXTANT graph:
+machine-checks the existence half and the $a\to 0$ limit, recorded in the SEXTANT graph:
 
 - **Collective instanton** — the zero-momentum collective mode carries the volume-$m$ action
   (`CollectiveInstanton.lean`).
-- **Effective-action convergence** — the block-spin effective action $S(n)=	ext{blockSpinEffectiveAction}^{[n]}S_0$
+- **Effective-action convergence** — the block-spin effective action $S(n)=\text{blockSpinEffectiveAction}^{[n]}S_0$
   converges pointwise at general fields (`effective_action_convergence`, through $S_0$ finite-support/continuous).
-- **Unique $a	o0$ limit** — the full $n$-point functions have a unique continuum limit (subsequential
+- **Unique $a\to 0$ limit** — the full $n$-point functions have a unique continuum limit (subsequential
   $\Longrightarrow$ unique, RG-derived; `npoint_unique_a0_limit`).
-- **Gibbs-moment lift** — the correlation is the Gibbs moment $\int f\,g\,e^{-beta S}\,d\mu$, so the
+- **Gibbs-moment lift** — the correlation is the Gibbs moment $\int f\,g\,e^{-\beta S}\,d\mu$, so the
   $n$-point convergence follows the effective action's convergence (`gibbs_moment_lift`, the four
   dominated-convergence inputs discharged generically).
-- **Instantiation** — `gibbs_instantiation` binds $S(n)=	ext{blockSpinEffectiveAction}^{[n]}S_0$ to the
+- **Instantiation** — `gibbs_instantiation` binds $S(n)=\text{blockSpinEffectiveAction}^{[n]}S_0$ to the
   $n$-point functions: `npoint_unique_a0_limit` composes `effective_action_tendsto` + `gibbs_moment_lift`
   (no `sorry`).
 
@@ -195,11 +195,11 @@ $\mathrm{casimirFund}\,2=3/4$. They differ by the Weyl factor $\sin^2(\theta/2)\
 of three in the second moment. The mass-gap convention is the Weyl-weighted one; the $1/4$ is the unweighted
 expectation gap. The two are now named separately (`massConstant` versus `massConstantWeyl`).
 
-**5.4 An accepted integral mistaken for an open step.** The general-$N$ traceless second moment
-$\langle\sum_j\theta_j^2\rangle=(N^2-1)/\beta$ is the standard Selberg/Mehta/GUE integral, absent from
-Mathlib. It is an *accepted literature result*, not a step the Millennium problem requires re-proving.
-Attempting to formalize it from first principles was a detour; it is recorded as accepted, not as an open
-obligation.
+**5.4 An accepted integral mistaken for an open step — now proved.** The general-$N$ traceless second
+moment $\langle\sum_j\theta_j^2\rangle=(N^2-1)/\beta$ is the standard Selberg/Mehta/GUE integral, which was
+initially recorded as *accepted literature* (absent from Mathlib). It is now **proved** in the tower by the
+"differentiate, don't integrate" route (§4: `weylPartition_scaling` ⟹ `weylPartition_log_deriv`), so it is no
+longer an accepted obligation — it is a kernel-checked theorem.
 
 **5.5 A version-control incident.** A delegated background agent staged a deletion of a finished file and
 edits to the SU(3) ladder. The state was restored by resetting to the last green commit. The
@@ -302,7 +302,7 @@ value. The false `hΘ` is itself a machine-checked counterexample (`hTheta_false
 - Osterwalder, Schrader (1973/75) — the Euclidean axioms and the reconstruction theorem.
 - Gribov (1978); Zwanziger (2004) — the horizon condition and Coulomb confinement.
 - Otto, Reznikoff (2007) — logarithmic Sobolev inequality (cited only to record its inapplicability, §5.1).
-- Selberg (1944); Mehta (2004) — the Selberg/GUE integrals (accepted, §4 and §5.4).
+- Selberg (1944); Mehta (2004) — the Selberg/GUE integrals (proved in the tower, §4 and §5.4).
 
 ---
 
