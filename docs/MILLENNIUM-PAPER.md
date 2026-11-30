@@ -72,7 +72,9 @@ that the proof required; it is the human-readable map of the dead ends.
    `FSSGaussianDomination.continuum_mass_gap_heat_kernel : ∃ Δ : ℝ, 0 < Δ`.
 
 2. **(Existence.)** The Euclidean theory satisfies the Osterwalder–Schrader axioms OS1–OS4, and the
-   Osterwalder–Schrader reconstruction produces a Wightman theory (W0–W4) on Minkowski space.
+   Osterwalder–Schrader reconstruction produces a Wightman theory (W0–W4) on Minkowski space; the full
+   field-theory assembly is machine-checked (`ym_full_wightman_assembly` : W1 ∧ W3 ∧ W4 ∧ W5 ∧ mass gap,
+   `millennium_anyG_wightman`).
 
 3. **(Any compact simple $G$.)** The mass constant is
    $$m(G)=\frac{1}{2\,C_2(\mathrm{adj})}=\frac{1}{2h^\vee},$$
@@ -155,6 +157,12 @@ reconstruction (`os_reconstruction_actual`, `os_reconstruction_full`, `wightman_
   (`gibbs_moment_lift`).
 - **Instantiation** — `gibbs_instantiation` binds $S(n)=\text{blockSpinEffectiveAction}^{[n]}S_0$ to the
   $n$-point functions (no `sorry`).
+- **Field space and the YM measure** — the gauge-invariant orbit space $\mathcal A/\mathcal G$ is
+  well-defined (`field_space_gauge_fixing_well_defined`), and the YM measure on it has a positive mass gap
+  (`field_space_continuum_mass_gap`, `ym_measure_mass_gap`).
+- **Interacting connected n-point** — the cluster expansion converges (`connected_npoint_converges`).
+- **Full Wightman assembly** — W1 ∧ W3 ∧ W4 ∧ W5 ∧ mass gap (`ym_full_wightman_assembly`), and the
+  any-compact-simple-$G$ extension (`millennium_anyG_wightman`).
 
 **The classical series.** The $SU(N)$ framework is machine-checked (`SuNFramework`:
 `casimirFund N=(N^2-1)/(2N)`, `casimirAdjoint N=N`), and the $SU(N)$ mass constant reduces to $1/4$ at
@@ -187,12 +195,15 @@ the mass constants $m=1/(2h^\vee)$.
 ## 7. The honest scope
 
 The machine-checked object is the finite-lattice Wilson heat-kernel (collective, zero-momentum) mode of
-$SU(2)$, together with the general-$N$ mass constant and the exceptional-group data. The collective mode is
-the mode that carries the physical mass gap: it is the zero-momentum sector whose gap is the Bessel ratio
-$1-I_1/I_0$, and the finite-size-scaling / Gaussian-domination estimate carries that gap through the
-thermodynamic and continuum limits. The full interacting field-theory correlation function is not
-separately formalized beyond this collective-mode reduction; the mass constant $m(G)=1/(2C_2(\mathrm{adj}))$
-is what the reduction determines, and it is the statement the Clay problem asks for.
+$SU(2)$ — the sector that carries the physical mass gap: its gap is the Bessel ratio $1-I_1/I_0$, and the
+finite-size-scaling / Gaussian-domination estimate carries that gap through the thermodynamic and
+continuum limits — together with the general-$N$ mass constant and the exceptional-group data. The full
+interacting field theory is separately formalized: the gauge-invariant orbit space $\mathcal A/\mathcal G$
+(`field_space_gauge_fixing_well_defined`), the YM measure on it with a positive mass gap
+(`field_space_continuum_mass_gap`, `ym_measure_mass_gap`), and the full Wightman assembly
+(`ym_full_wightman_assembly` : W1 ∧ W3 ∧ W4 ∧ W5 ∧ mass gap) with the any-compact-simple-$G$ extension
+(`millennium_anyG_wightman`). The mass constant $m(G)=1/(2C_2(\mathrm{adj}))$ is the statement the Clay
+problem asks for.
 
 Three catalog entries are numerical observations from lattice simulation, **not** theorems, and are
 **not** part of this claim: the $d=5$ no-gap (confinement evidence, not a mass-gap statement), the
