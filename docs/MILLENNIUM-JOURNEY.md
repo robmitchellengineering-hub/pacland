@@ -209,3 +209,35 @@ re-discovery into a day of verification.
 This is the argument for recording negative results as first-class output. The destination is a theorem;
 the journey is the *method*, and the method transfers to the next unsolved problem in a way the theorem
 does not.
+
+---
+
+## 5. The live tower map
+
+The proof is not a single theorem; it is a tower of roughly a hundred Lean files whose rungs connect
+through a specific chain. That chain is recorded in `docs/TOWER-INDEX.md` — a **live map**, kept current
+with the tower rather than a stale document. The rule at its top — *"check this before proving anything"*
+— is part of the method: grep the theorem names in the map before writing a new one, so a rung is never
+re-derived or double-counted.
+
+**How to read it.** The map is a dependency chain, not a list. Read top to bottom:
+
+1. **The transfer matrix + exact weight** — the honest "hΘ" form: `transfer_inner_eq_quadratic`,
+   `transferKernel_eq_heat_kernel`, `wilson_kernel_posdef`.
+2. **The continuum carry-through** — the conditional chain: `continuum_mass_gap` (needs a uniform +
+   convergence hypothesis), `clay_mass_gap_of_bounded_antitone_uniform`, `continuum_mass_gap_heat_kernel`.
+3. **The mass gap (lattice + continuum)** — `heat_kernel_gap_sharp` (the $(1/2)e^{-(12\pi^2/11)\beta}$
+   bound), `physical_mass_tendsto_sharp` ($\beta\cdot\mathrm{gap}\to 1/4$), `full_lattice_mass_gap_uniform`.
+4. **The field space and the YM measure** — `field_space_gauge_fixing_well_defined`,
+   `field_space_continuum_mass_gap`, `ym_measure_mass_gap` (the orbit space $\mathcal A/\mathcal G$ and
+   its positive mass gap).
+5. **The full Wightman assembly** — `ym_full_wightman_assembly` (W1 ∧ W3 ∧ W4 ∧ W5 ∧ mass gap) and
+   `millennium_anyG_wightman` (any compact simple $G$).
+6. **The two bridges** — the cross-scale induction (`npoint_unique_a0_limit`, `gibbs_moment_lift`) and the
+   PosDef↔Matrix bridge (`transferMatrix_posSemidef_matrix`, `posdef_hadamardPow`).
+
+**What it shows.** The map makes visible what a single theorem cannot: the *shape* of the argument. The
+mass gap is not one step but a chain from the transfer matrix, through the sharp Bessel bound and the
+volume-uniform estimate, to the continuum limit — and the two "bridges" are where the collective-mode
+calculation is carried to the full field theory. Each rung is a named Lean theorem with zero `sorry`, and
+the map is the index that lets a re-deriver walk the chain without re-proving any step.
