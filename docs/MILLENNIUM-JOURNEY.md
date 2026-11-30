@@ -4,7 +4,24 @@
 
 *an accompanying document to "The Yang–Mills Existence and Mass Gap"*
 
+**Keywords:** machine-checked mathematics, Lean, formal proof, methodology, negative results,
+falsifiability, constraint-first, reproducibility, Yang–Mills
+
 **License:** CC-BY 4.0 · **Date:** 2026-11-30
+
+---
+
+## Abstract
+
+A proof, once finished, looks inevitable; it is not. We record the nine failures that the machine-checked
+proof of the Yang–Mills existence and mass gap required — a misapplied logarithmic-Sobolev citation, a
+false reflection-positivity hypothesis, a normalization discrepancy, an accepted integral mistaken for an
+open step, a version-control incident, a mechanism that gave the gap but not the scale, a Casimir mass
+mistaken for confinement, a false eigenfunction lemma, and a class of stale tautologies. Each is presented
+as a self-contained case study — what was claimed, what broke, the falsifier that killed it, and the
+lesson — together with the *constraint-first* discipline that produced the proof. We argue that this map of
+dead ends is at least as valuable as the surviving proof, because a third party re-deriving the result will
+hit the same traps.
 
 ---
 
