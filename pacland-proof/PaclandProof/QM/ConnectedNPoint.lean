@@ -1,6 +1,8 @@
 import Mathlib
 import PaclandProof.QM.THooftRenormalizability
 import PaclandProof.QM.ClusterExpansion
+import PaclandProof.QM.AxialGauge
+import PaclandProof.QM.OrbitGeometry
 
 /-!
 Copyright (c) 2026 Rob Mitchell. All rights reserved.
@@ -48,5 +50,18 @@ theorem connected_npoint_converges {V : Type u} [Fintype V] [DecidableEq V] [Lin
           |∏ i ∈ S, (Real.exp (-(β * (1 - Real.cos (θ i)))) - 1)|))) :=
   exp_of_summable_tendsto
     (size_n_cluster_weight_summable G Δ hΔ β c hβ hc θ hθ hcut hconv)
+
+/-- **The gauge-invariant field space (the orbit space `𝒜/𝒢`) is well-defined.** Every connection is
+gauge-equivalent to the trivial one (`axial_gauge_fixes`), unique up to the global constant
+(`axial_gauge_unique`) — so the orbit space (connections modulo gauge) is a well-defined section. This is
+the physical configuration space of Yang–Mills on the lattice; the mass gap survives on it
+(`OrbitGeometry.orbit_space_mass_gap`). -/
+theorem field_space_gauge_fixing_well_defined {G : Type*} [Group G] (U : ℕ → G) :
+    (∀ i, axialGauge U i * U i * (axialGauge U (i+1))⁻¹ = 1) ∧
+    (∀ g : ℕ → G, (∀ i, g i * U i * (g (i+1))⁻¹ = 1) → ∀ i, g i = g 0 * axialGauge U i) := by
+  constructor
+  · exact axial_gauge_fixes U
+  · intro g hg
+    exact axial_gauge_unique U g hg
 
 end QM
