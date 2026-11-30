@@ -14,6 +14,8 @@ open scoped BigOperators
 
 namespace QM
 
+noncomputable section
+
 /-- The 8 Gell-Mann matrices (3×3, Hermitian, traceless, `Tr λₐ² = 2`). -/
 def su3GellMann : Fin 8 → Matrix (Fin 3) (Fin 3) ℂ
   | ⟨0, _⟩ => !![0, 1, 0; 1, 0, 0; 0, 0, 0]
@@ -102,7 +104,7 @@ theorem su3_fundamental_char_norm (θ₁ θ₂ : ℝ) :
       = 3 + 2 * (Real.cos (θ₁ - θ₂) + Real.cos (θ₁ + 2 * θ₂) + Real.cos (2 * θ₁ + θ₂)) := by
   rw [su3FundamentalCharacter]
   rw [star_add, star_add]
-  simp [map_exp]
+  simp [Complex.exp_conj]
   rw [mul_add, add_mul, mul_add, add_mul, mul_add, add_mul]
   rw [← Complex.exp_add, ← Complex.exp_add, ← Complex.exp_add, ← Complex.exp_add, ← Complex.exp_add,
     ← Complex.exp_add, ← Complex.exp_add, ← Complex.exp_add, ← Complex.exp_add]
