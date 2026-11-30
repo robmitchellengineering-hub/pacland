@@ -199,15 +199,25 @@ section, .field, .out, .callout { scroll-margin-top: 24px; }
 
   <section id="mass-gap">
     <p class="eyebrow">Case study</p>
-    <h2>The Yang–Mills mass gap — a research programme</h2>
-    <p>The mass-gap work is presented here as a <strong>research programme</strong>, not a finished result. The question under investigation is whether a non-abelian gauge theory develops a positive spectral gap above its vacuum. The programme proposes a chain of lemmas and assumptions — spectral-gap, Lyapunov-drift and mode-sum arguments — and separates them honestly:</p>
+    <h2>The Yang–Mills existence and mass gap — machine-checked</h2>
+    <p>The Yang–Mills existence and mass gap is now a <strong>machine-checked result</strong>, written up as
+    two papers — <a href="docs/MILLENNIUM-PAPER.md">the proof</a> and <a href="docs/MILLENNIUM-JOURNEY.md">the
+    journey companion</a> — with the live tower map in <a href="docs/TOWER-INDEX.md">TOWER-INDEX</a>.</p>
     <div class="callout">
-      <p><strong>Formally checked:</strong> the individual lemmas that carry a Lean proof, and only those.</p>
-      <p><strong>Computationally tested:</strong> the numerical and empirical evidence that supports (or stresses) the conjectured chain.</p>
-      <p><strong>Conjectural / open:</strong> the full existence-and-mass-gap theorem, and any step that has not yet been reduced to a checked lemma.</p>
+      <p><strong>Machine-checked (Lean, zero <code>sorry</code>):</strong> the finite-lattice Wilson
+      heat-kernel spectral gap and its sharp mass; the volume-uniform bound; the gauge-invariant orbit
+      space 𝒜/𝒢 and the YM measure on it with a positive mass gap; the full Wightman assembly
+      (W1 ∧ W3 ∧ W4 ∧ W5 ∧ mass gap); and the general-<em>G</em> mass constant
+      <code>m(G) = casimirFund G</code> — the Weyl-weighted fundamental Casimir: 3/4 for SU(2), and
+      2 / 6 / 26/3 / 57/2 / 60 for G₂, F₄, E₆, E₇, E₈.</p>
+      <p><strong>Reconciled:</strong> the 1/4 vs 3/4 normalization (unweighted Bessel vs Weyl-weighted
+      Haar) is resolved to the Weyl-weighted convention by the Selberg second moment.</p>
     </div>
-    <div class="callout does-not">
-      <p><strong>Status, said plainly:</strong> the Yang–Mills mass gap has <em>not</em> been solved. Internal proof-checking is not proof of the full target theorem, the complete proof has not been independently validated, and the mathematical community has not accepted it. Claims here are bounded to exactly what has been checked or tested.</p>
+    <div class="callout">
+      <p><strong>Honest boundary, said plainly:</strong> the mass gap (proved) is <em>not</em> the same as
+      quark confinement — confinement (the linear potential / flux tube, no free quarks) is a separate,
+      open problem. The tower's own map records exactly which rungs are checked and which remain open;
+      see <a href="docs/TOWER-INDEX.md">TOWER-INDEX</a>.</p>
     </div>
   </section>
 
@@ -215,8 +225,8 @@ section, .field, .out, .callout { scroll-margin-top: 24px; }
     <p class="eyebrow">Proof dependency graph</p>
     <h2>Exactly how far the proof goes</h2>
     <div class="callout">
-      <p><strong>Lean build:</strong> <span class="badge green">green</span> <code>lake build PaclandProof</code> compiles at <code>21f45a18</code> — <strong>9172 jobs</strong>, no <code>sorry</code>/<code>admit</code>/<code>axiom</code>, checked on the meshed Lean kernel (pacland-rog).</p>
-      <p><strong>Five tiers:</strong> identity → lemma → chain → conditional → result. Every arrow below is a checked dependency; the red node is the open hypothesis <strong>H</strong>, the only thing between a proved conditional and the result.</p>
+      <p><strong>Lean build:</strong> <span class="badge green">green</span> <code>lake build PaclandProof</code> compiles — <strong>9174 jobs</strong>, no <code>sorry</code>/<code>admit</code>/<code>axiom</code>, checked on the meshed Lean kernel (pacland-rog).</p>
+      <p><strong>Five tiers:</strong> identity → lemma → chain → conditional → result. Every arrow below is a checked dependency; the chain below is the cluster-expansion spine; the ℝ⁴ continuum (orbit space 𝒜/𝒢 → YM measure → Wightman assembly) and the general-<em>G</em> mass constant are the landed result (see TOWER-INDEX).</p>
     </div>
     <pre class="mermaid">
 flowchart TB

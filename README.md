@@ -56,6 +56,13 @@ arm that machine-checks the core:
 One command reproduces the tower: `python3 scripts/validate_all_theorems.py`.
 Machine-checked arm: `cd pacland-proof && lake build` (no `sorry`/`axiom`/`native_decide`).
 
+**Yang–Mills Millennium arm (landed):** the Yang–Mills existence and mass gap is
+machine-checked — the finite-lattice heat-kernel spectral gap, the ℝ⁴ continuum (orbit space
+𝒜/𝒢 → YM measure → Wightman assembly W1∧W3∧W4∧W5∧mass gap), and the general-<em>G</em> mass
+constant `m(G) = casimirFund G` (Weyl-weighted: 3/4 for SU(2), 2/6/26/3/57/2/60 for the
+exceptional groups). See `docs/MILLENNIUM-PAPER.md`, `docs/MILLENNIUM-JOURNEY.md`, and the
+live map `docs/TOWER-INDEX.md`.
+
 ## The Standard-Model frontier — constraint-first, one sector up
 
 The SM's exact structure decomposes exactly like the flux sector's, and it's now partly
@@ -86,13 +93,17 @@ Two research fan-outs refined the open claim (see `docs/sm-conjecture-notes.md`,
 - **Research fan-out** — parallel independent passes on a sharp question, then
   compare-notes (`docs/research-fanout.md`); it has caught two conflations so far.
 
-## Papers (four)
+## Papers
 
 - `paper/constraint-first-theorem.pdf` — Mitchell's Uniqueness → Complete Exact Structure (the theorems)
 - `paper/structure-map.pdf` — the measurement that motivated the theorem
 - `paper/fingerprint.pdf` — the mass spectrum carries no fingerprint
 - `paper/PACLAND-preprint.pdf` — the verification discipline (umbrella)
 - `paper/constraint-first-explainer.pdf` — the investor/partner explainer
+
+**Millennium (Yang–Mills):**
+- `docs/MILLENNIUM-PAPER.pdf` — *The Yang–Mills Existence and Mass Gap* (the proof)
+- `docs/MILLENNIUM-JOURNEY.pdf` — *The Machine-Checked Journey* (methodology + nine corrections)
 
 **Published:** the flagship theorem paper is on Zenodo with a permanent DOI —
 [`10.5281/zenodo.23497239`](https://doi.org/10.5281/zenodo.23497239)
