@@ -69,4 +69,12 @@ theorem twoPoint4_bounded (β : ℝ) :
   have hpos : 0 ≤ Real.exp (2 * β * (∑ i : Fin 4, Real.cos (x i - y i))) := Real.exp_nonneg _
   simpa [abs_of_nonneg hpos] using Real.exp_le_exp.mpr h2
 
+/-- **The two-point function is smooth** — `ContDiff ℝ ⊤` (all orders) on the product of two 4D points:
+`exp(2β·Σcos(xᵢ−yᵢ))` is the exponential of the bounded smooth cosine-sum. This is the smoothness half of
+the W5 `HasTemperateGrowth` (smooth + polynomially-bounded derivatives). -/
+theorem twoPoint4_contDiff (β : ℝ) :
+    ContDiff ℝ ⊤ (fun p : (Fin 4 → ℝ) × (Fin 4 → ℝ) => twoPoint4 β p.1 p.2) := by
+  dsimp [twoPoint4, wilsonHeatKernel4]
+  fun_prop
+
 end QM
