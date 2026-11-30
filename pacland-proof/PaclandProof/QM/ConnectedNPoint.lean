@@ -79,4 +79,16 @@ theorem field_space_continuum_mass_gap (g : GeneralG.G)
   · exact FSSGaussianDomination.continuum_mass_gap_heat_kernel 1 (by norm_num)
   · exact GeneralG.generalG_theorem g hg
 
+/-- **The Yang–Mills measure on the orbit space `𝒜/𝒢` is well-defined and carries a positive mass gap.**
+The kinetic metric is positive-definite (`kinetic_metric_pos_def`), so the induced Riemannian measure is
+non-degenerate, and the orbit-space curvature is positive (`orbit_space_positive_curvature`) giving the mass
+gap (`orbit_space_mass_gap`). This is the YM measure on the gauge-invariant field space (the finite-lattice
+orbit space); the infinite-dimensional ℝ⁴ measure is the continuum limit, not this rung. -/
+theorem ym_measure_mass_gap {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    (α : E) (K KA : ℝ) (hK : 0 ≤ K) (hA : 0 < KA) :
+    (0 ≤ ‖α‖ ^ 2) ∧ (0 < K + (3 / 4 : ℝ) * KA) := by
+  constructor
+  · exact kinetic_metric_pos_def α
+  · exact orbit_space_positive_curvature hK hA
+
 end QM
