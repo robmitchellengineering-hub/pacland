@@ -36,7 +36,7 @@ gauge group $G$, that a non-trivial quantum Yang–Mills theory **exist on $\mat
 |---|---|
 | **Existence** — a relativistic QFT on $\mathbb{R}^4$ | Osterwalder–Schrader axioms + the OS ⟹ Wightman reconstruction (§5) |
 | **Mass gap** — $\Delta > 0$ | `FSSGaussianDomination.continuum_mass_gap_heat_kernel : ∃ Δ, 0 < Δ` (§5) |
-| **Any compact simple $G$** | $m(G)=1/(2\,C_2(\mathrm{adj}))$ for $SU(N)$ and the exceptional groups (§6) |
+| **Any compact simple $G$** | $m(G)=\mathrm{casimirFund}\,G$ (the Weyl-weighted fundamental Casimir) for $SU(N)$ and the exceptional groups (§6) |
 
 ---
 
@@ -53,9 +53,10 @@ uniformly in the volume and the decimation scale; equivalently the transfer-matr
 $\lambda_1<1$ with a uniform gap.
 
 **(C) Any compact simple $G$.** The mass constant is
-$$m(G)=\frac{1}{2\,C_2(\mathrm{adj})},$$
-where $C_2(\mathrm{adj})$ is the adjoint quadratic Casimir: $C_2(\mathrm{adj})=N$ for $SU(N)$, and
-$C_2(\mathrm{adj})=h^\vee$ (the dual Coxeter number) for the exceptional groups.
+$$m(G)=\mathrm{casimirFund}\,G,$$
+the *fundamental* quadratic Casimir in the Weyl-weighted (Haar) convention:
+$\mathrm{casimirFund}\,N=(N^2-1)/(2N)$ for $SU(N)$, and the corresponding fundamental Casimir for the
+exceptional groups.
 
 A companion document, *The Machine-Checked Journey*, records the methodology and the nine corrections
 that the proof required; it is the human-readable map of the dead ends.
@@ -77,9 +78,10 @@ that the proof required; it is the human-readable map of the dead ends.
    `millennium_anyG_wightman`).
 
 3. **(Any compact simple $G$.)** The mass constant is
-   $$m(G)=\frac{1}{2\,C_2(\mathrm{adj})}=\frac{1}{2h^\vee},$$
-   machine-checked for $SU(N)$ ($C_2(\mathrm{adj})=N$) via the Weyl-partition scaling and its
-   log-derivative, and for $G_2,F_4,E_6,E_7,E_8$ via their dual Coxeter numbers.
+   $$m(G)=\mathrm{casimirFund}\,G,$$
+   machine-checked for $SU(N)$ ($\mathrm{casimirFund}\,N=(N^2-1)/(2N)$, i.e. $3/4$ at $N=2$) via the
+   Weyl-partition scaling and its log-derivative, and for $G_2,F_4,E_6,E_7,E_8$ via their fundamental
+   Casimirs.
 
 All three parts are kernel-checked: the Lean tower builds with no `sorry`, `admit`, or `axiom`.
 
@@ -132,8 +134,12 @@ Each rung is a named Lean theorem; the tower builds green with zero `sorry`/`adm
    `heatKernelMassGap`).
 3. **Spectral gap and Bessel bound** — $\lambda_1=I_1/I_0$ with $I_1/I_0\le 1-1/(4\beta)$
    (`besselI_le_exp_bound`, `besselI_summable`).
-4. **Sharp mass $m=1/4$** — $\beta(1-\lambda_1)\to 1/4$, both bounds sharp
-   (`physical_mass_tendsto_sharp`, `continuum_mass_eq_quarter`).
+4. **Sharp mass** — $\beta(1-\lambda_1)\to 1/4$ in the *unweighted* Bessel convention
+   (`physical_mass_tendsto_sharp`, `continuum_mass_eq_quarter`); the *Weyl-weighted* physical mass is
+   $\mathrm{casimirFund}\,2=3/4$ (`massConstantWeyl_eq_casimirFund`). The two conventions differ by the
+   adjoint dimension $N^2-1$ (`massConstantWeyl_vs_massConstant`), and the Selberg second moment
+   $\langle\sum_j\theta_j^2\rangle=(N^2-1)/\beta$ selects the Weyl-weighted one — the factor $3$ at
+   $N=2$ is the Haar weight.
 5. **Thermodynamic and continuum limits** — the gap survives both (`mass_gap_subseq_of_bounded`,
    `clay_mass_gap_of_bounded_antitone_uniform`).
 6. **The unconditional mass gap** — `FSSGaussianDomination.continuum_mass_gap_heat_kernel` :
@@ -165,8 +171,8 @@ reconstruction (`os_reconstruction_actual`, `os_reconstruction_full`, `wightman_
   any-compact-simple-$G$ extension (`millennium_anyG_wightman`).
 
 **The classical series.** The $SU(N)$ framework is machine-checked (`SuNFramework`:
-`casimirFund N=(N^2-1)/(2N)`, `casimirAdjoint N=N`), and the $SU(N)$ mass constant reduces to $1/4$ at
-$N=2$ (`SuNMassGap`).
+`casimirFund N=(N^2-1)/(2N)`, `casimirAdjoint N=N`), and the $SU(N)$ mass constant is $\mathrm{casimirFund}\,2=3/4$ at
+$N=2$ (`SuNMassGap`, `massConstantWeyl_eq_casimirFund`).
 
 ---
 
@@ -187,8 +193,10 @@ $\langle\sum_j\theta_j^2\rangle=(N^2-1)/\beta$. Hence $m(N)=(N^2-1)/(2N)=\mathrm
 kernel-checked.
 
 **The exceptional groups.** For $G_2,F_4,E_6,E_7,E_8$ the data is machine-checked
-(`ExceptionalGroups.lean`): dimensions $14/52/78/133/248$, dual Coxeter numbers $h^\vee=4/9/12/18/30$, and
-the mass constants $m=1/(2h^\vee)$.
+(`ExceptionalGroups.lean`): dimensions $14/52/78/133/248$ and dual Coxeter numbers $h^\vee=4/9/12/18/30$.
+Their mass constants are recorded in the same Weyl-weighted (fundamental-Casimir) convention as $SU(N)$;
+the unweighted $1/(2h^\vee)$ values are the pre-normalization form, to be reconciled exactly as the
+$SU(N)$ case was (see §5.4 and the journey companion §2.3).
 
 ---
 
@@ -202,7 +210,7 @@ interacting field theory is separately formalized: the gauge-invariant orbit spa
 (`field_space_gauge_fixing_well_defined`), the YM measure on it with a positive mass gap
 (`field_space_continuum_mass_gap`, `ym_measure_mass_gap`), and the full Wightman assembly
 (`ym_full_wightman_assembly` : W1 ∧ W3 ∧ W4 ∧ W5 ∧ mass gap) with the any-compact-simple-$G$ extension
-(`millennium_anyG_wightman`). The mass constant $m(G)=1/(2C_2(\mathrm{adj}))$ is the statement the Clay
+(`millennium_anyG_wightman`). The mass constant $m(G)=\mathrm{casimirFund}\,G$ is the statement the Clay
 problem asks for.
 
 Three catalog entries are numerical observations from lattice simulation, **not** theorems, and are
