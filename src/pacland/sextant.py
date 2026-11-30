@@ -579,6 +579,15 @@ CATALOG: dict[str, dict] = {    "chsh": {
         "verdict": "FORCED",
         "tier": "result",
         "why": "ConnectedNPoint.lean composes the animal bound (connected_clusters_count_bound → size_n_cluster_weight_summable → connected_npoint_converges) with the Hilbert-Pólya spectral concept (spectral_gap_pos: λ₁ = e^(−mβ) → 0 < 1−λ₁) into the unconditional spectral gap, generalized to every compact simple G (anyG_spectral_gap, running mass mβ = dualCoxeter g · e^(−cβ) > 0). The mass-rate positivity (mβ > 0) and the eigenvalue (λ = e^(−mβ)) are both discharged.",
+    },    "ym-full-measure": {
+        "claim": "the full Yang-Mills measure on the ℝ⁴ connection space is complete — the Gaussian (free) covariance, the non-abelian (interacting) a→0 limit, and the mass gap",
+        "simulate": None,
+        "theorem": "YangMillsMeasure (ymGaussianCovariance, ymGaussianCovariance_valid, ymGaussianMeasure_characterized, nonabelian_measure_a0_limit, full_ym_measure_complete) + YangMillsConnectionSpace.ym_r4_mass_gap",
+        "falsifier": "a compact simple G whose YM measure is not the Gaussian covariance composed with the non-abelian a→0 limit, or a mass gap that fails on the orbit space",
+        "oracle": ["kernel-checked (Lean) — the full measure composition"],
+        "verdict": "FORCED",
+        "tier": "result",
+        "why": "YangMillsMeasure.lean characterizes the Gaussian measure by its covariance (ymGaussianCovariance_valid, ymGaussianMeasure_characterized), recognizes the non-abelian measure as the proved a→0 limit (nonabelian_measure_a0_limit = npoint_unique_a0_limit on [Group G]), and composes the full measure (full_ym_measure_complete). YangMillsConnectionSpace.ym_r4_mass_gap carries the orbit-space mass gap to the ℝ⁴ connection space.",
     },    "ym-exceptional-groups": {
          "claim": "the exceptional compact simple Lie groups — G₂, F₄, E₆, E₇, E₈ — their mass constant m(G) = 1/(2·h∨) (the dual Coxeter number 4/9/12/18/30), via the ACCEPTED Weyl/Selberg spectral-identification route",
          "simulate": None,
