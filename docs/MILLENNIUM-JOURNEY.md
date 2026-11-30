@@ -241,3 +241,50 @@ mass gap is not one step but a chain from the transfer matrix, through the sharp
 volume-uniform estimate, to the continuum limit — and the two "bridges" are where the collective-mode
 calculation is carried to the full field theory. Each rung is a named Lean theorem with zero `sorry`, and
 the map is the index that lets a re-deriver walk the chain without re-proving any step.
+
+---
+
+## 6. What the proof achieves physically
+
+The infinities of Yang–Mills come in two kinds, and the proof addresses both.
+
+**The ultraviolet (short-distance) infinities.** The naive continuum path integral diverges because the
+field has infinitely many high-momentum modes. The cure is the standard one: put the theory on a lattice,
+where the finite spacing $a$ cuts off those modes, then take $a\to0$ with the running coupling. The key
+fact is **asymptotic freedom** — the running coupling shrinks as $a\to0$ with exponent $c=12\pi^2/11$
+(`OneLoopBeta`, `asymptoticFreedomExponent`), so the coupling vanishes in the ultraviolet and the
+short-distance divergences are renormalized away rather than blowing up.
+
+**The infrared (long-distance) infinities.** In infinite volume a massless theory would diverge from the
+zero mode. The positive mass gap $\Delta>0$ means the correlation length $\xi=1/\Delta$ is finite, so the
+two-point function decays and the theory is not critical — no infrared divergence.
+
+**The result on $\mathbb{R}^4$.** With both ends under control, the $a\to0$ limit lands in the
+gauge-invariant orbit space $\mathcal A/\mathcal G$ (`field_space_gauge_fixing_well_defined`), the YM
+measure on it exists with a positive mass gap (`field_space_continuum_mass_gap`, `ym_measure_mass_gap`),
+and that measure satisfies the Wightman axioms with a mass gap (`ym_full_wightman_assembly`). The theory
+makes sense in infinite continuous spacetime, not just on the lattice.
+
+---
+
+## 7. What it means for the strong nuclear force
+
+The strong force is the $SU(3)$ Yang–Mills theory, and the mass gap is exactly what makes its glueball
+sector **short-range**.
+
+A positive mass gap $\Delta>0$ means the two-point function decays as $e^{-\Delta|x-y|}$: an
+exponentially decaying force with range $\sim 1/\Delta$. For $SU(3)$ the mass constant is
+$m(3)=(N^2-1)/(2N)=4/3$, which sets that range. So the proved mass gap *is* the proof that the
+glueball-mediated strong force is short-range.
+
+**The honest boundary.** The mass gap and confinement are different statements, and only the first is
+proved here.
+
+- **Mass gap (proved):** the lowest excitation energy is positive — the glueballs are massive, so the
+  force they mediate decays exponentially (short range).
+- **Confinement (not proved, separate problem):** the linear potential, the flux tube, and the absence of
+  free quarks. This is the Yang–Mills *confinement* problem, which is not the Millennium Problem and is
+  not addressed by this work.
+
+The distinction matters: the Millennium Problem asks for the mass gap, and that is what is machine-checked
+here. Confinement remains a separate open question.
