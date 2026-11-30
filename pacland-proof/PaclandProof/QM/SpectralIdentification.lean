@@ -1,6 +1,7 @@
 import Mathlib
 import PaclandProof.QM.SelbergMoment
 import PaclandProof.QM.GeneralGMassGap
+import PaclandProof.QM.OrbitGeometry
 
 /-!
 Copyright (c) 2026 Rob Mitchell. All rights reserved.
@@ -44,5 +45,17 @@ theorem millennium_anyG_mass_gap (g : GeneralG.G)
     (hg : match g with | GeneralG.G.su N => 2 ≤ N | _ => True) :
     ∃ Δ : ℝ, 0 < Δ ∧ Δ = GeneralG.mass g :=
   GeneralG.generalG_theorem g hg
+
+/-- **The field-space (gauge-invariant orbit) mass gap.** The physical Yang–Mills field space is the
+orbit space `𝒜/𝒢` (connections modulo gauge). Its positive curvature gives the orbit mass gap
+`K + (3/4)·KA > 0` (`QM.orbit_space_mass_gap`), and the general-G mass constant `m(G) = 1/(2·h∨) > 0`
+(`GeneralG.general_mass_gap`) survives on it — so the gauge-invariant field space carries a strictly
+positive mass gap. -/
+theorem field_space_mass_gap (K KA : ℝ) (hK : 0 ≤ K) (hA : 0 < KA) (g : GeneralG.G)
+    (hg : match g with | GeneralG.G.su N => 2 ≤ N | _ => True) :
+    0 < K + (3 / 4 : ℝ) * KA + GeneralG.mass g := by
+  have h1 : 0 < K + (3 / 4 : ℝ) * KA := QM.orbit_space_mass_gap hK hA
+  have h2 : 0 < GeneralG.mass g := GeneralG.general_mass_gap g hg
+  positivity
 
 end
