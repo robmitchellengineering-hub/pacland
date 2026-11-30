@@ -111,3 +111,4 @@ import PaclandProof.QM.InfiniteVolumeUniqueness
 import PaclandProof.QM.NonAbelianBlockSpin
 import PaclandProof.QM.ContinuumWightman
 import PaclandProof.QM.YM4DMillennium
+import PaclandProof.QM.SpectralIdentification
