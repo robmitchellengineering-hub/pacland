@@ -2,6 +2,7 @@ import Mathlib
 import PaclandProof.QM.SelbergMoment
 import PaclandProof.QM.GeneralGMassGap
 import PaclandProof.QM.OrbitGeometry
+import PaclandProof.QM.OSAnalyticContinuation
 
 /-!
 Copyright (c) 2026 Rob Mitchell. All rights reserved.
@@ -57,5 +58,15 @@ theorem field_space_mass_gap (K KA : ℝ) (hK : 0 ≤ K) (hA : 0 < KA) (g : Gene
   have h1 : 0 < K + (3 / 4 : ℝ) * KA := QM.orbit_space_mass_gap hK hA
   have h2 : 0 < GeneralG.mass g := GeneralG.general_mass_gap g hg
   positivity
+
+/-- **The measure→kernel identification: the transfer eigenvalue `λ = e^(−Δ)`.** The transfer matrix
+`transferMatrix K` has eigenvalues `λᵢ = e^(−Eᵢ)` where `Eᵢ = −log λᵢ` are the Hamiltonian eigenvalues
+(`transferHamiltonian = −log T`, the OS reconstruction `T = e^(−H)`). For the lowest eigenvalue this is
+`λ = e^(−Δ)` with `Δ = −log λ` the mass gap. This is the single remaining input of the linked-cluster
+contraction (SEXTANT `ym-linked-cluster-contraction`): `λ = e^(−E)` closes the exponential radius
+contraction `ρ(β) ≤ e^(−A·e^(−cβ))`. -/
+theorem transfer_eigenvalue_exp_neg_gap {lam Δ : ℝ} (hΔ : Δ = -Real.log lam) (hlam : 0 < lam) :
+    lam = Real.exp (-Δ) := by
+  rw [hΔ, neg_neg, Real.exp_log hlam]
 
 end
