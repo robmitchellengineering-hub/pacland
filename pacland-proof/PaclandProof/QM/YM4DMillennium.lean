@@ -93,4 +93,61 @@ theorem cosSum_hasTemperateGrowth (β : ℝ) :
   change (fun p => lin p).HasTemperateGrowth
   exact lin.hasTemperateGrowth
 
+/-- **The sum of four cosines is bounded by 4** — `|Σᵢ cos(xᵢ−yᵢ)| ≤ 4`. -/
+theorem cosine_sum_abs_le_four (p : (Fin 4 → ℝ) × (Fin 4 → ℝ)) :
+    |∑ i : Fin 4, Real.cos (p.1 i - p.2 i)| ≤ 4 := by
+  calc
+    |∑ i : Fin 4, Real.cos (p.1 i - p.2 i)| ≤ ∑ i : Fin 4, |Real.cos (p.1 i - p.2 i)| := by
+      exact (Finset.abs_sum_le_sum_abs (s := Finset.univ) (f := fun i : Fin 4 => Real.cos (p.1 i - p.2 i)))
+    _ ≤ ∑ i : Fin 4, (1 : ℝ) := by
+      exact Finset.sum_le_sum (fun i _ => by
+        have hsq : Real.cos (p.1 i - p.2 i) ^ 2 ≤ 1 := Real.cos_sq_le_one (p.1 i - p.2 i)
+        exact (abs_le_one_iff_mul_self_le_one).mpr (by simpa [sq] using hsq))
+    _ = 4 := by norm_num
+
+/-- **The two-point function has temperate growth** (the full W5 condition): `twoPoint4 = exp ∘ cosSumFun`
+where the cosine-sum `cosSumFun` is a bounded-smooth function whose range lies in the bounded interval
+`boundedRange`, on which the exponential is smooth with bounded derivatives — `HasTemperateGrowth.comp'`. -/
+theorem twoPoint4_hasTemperateGrowth (β : ℝ) :
+    (fun p : (Fin 4 → ℝ) × (Fin 4 → ℝ) => twoPoint4 β p.1 p.2).HasTemperateGrowth := by
+  let cosSumFun : (Fin 4 → ℝ) × (Fin 4 → ℝ) → ℝ :=
+    fun p => 2 * β * (∑ i : Fin 4, Real.cos (p.1 i - p.2 i))
+  let boundedRange : Set ℝ := Set.Icc (-(8 * |β| + 1)) (8 * |β| + 1)
+  have hf : cosSumFun.HasTemperateGrowth := by
+    simpa [cosSumFun] using cosSum_hasTemperateGrowth β
+  have habs : ∀ p : (Fin 4 → ℝ) × (Fin 4 → ℝ), |cosSumFun p| ≤ 8 * |β| := by
+    intro p
+    dsimp [cosSumFun]
+    calc
+      |2 * β * (∑ i : Fin 4, Real.cos (p.1 i - p.2 i))|
+          = 2 * |β| * |∑ i : Fin 4, Real.cos (p.1 i - p.2 i)| := by
+        rw [abs_mul, abs_mul, abs_of_pos (by norm_num : (0 : ℝ) < 2)]
+      _ ≤ 2 * |β| * 4 := mul_le_mul_of_nonneg_left (cosine_sum_abs_le_four p) (by positivity : 0 ≤ 2 * |β|)
+      _ = 8 * |β| := by ring
+  have hcomp : (Real.exp ∘ cosSumFun).HasTemperateGrowth := by
+    refine Function.HasTemperateGrowth.comp' (t := boundedRange) ?_ ?_ ?_ ?_ hf
+    · intro y hy
+      rcases hy with ⟨p, rfl⟩
+      rw [Set.mem_Icc]
+      have hb : |cosSumFun p| ≤ 8 * |β| + 1 := le_trans (habs p) (by linarith)
+      constructor
+      · exact (abs_le.mp hb).1
+      · exact (abs_le.mp hb).2
+    · exact uniqueDiffOn_Icc (by nlinarith [abs_nonneg β] : -(8 * |β| + 1) < 8 * |β| + 1)
+    · exact Real.contDiff_exp.contDiffOn
+    · intro N
+      refine ⟨0, Real.exp (8 * |β| + 1), Real.exp_nonneg _, ?_⟩
+      intro n hn x hx
+      rw [norm_iteratedFDerivWithin_eq_norm_iteratedDerivWithin]
+      have hd : iteratedDerivWithin n Real.exp boundedRange x = Real.exp x := by
+        rw [iteratedDerivWithin_eq_iteratedDeriv
+          (uniqueDiffOn_Icc (by nlinarith [abs_nonneg β] : -(8 * |β| + 1) < 8 * |β| + 1)) Real.contDiff_exp.contDiffAt hx]
+        rw [iteratedDeriv_eq_iterate, Real.iter_deriv_exp n]
+      rw [hd]
+      have hxle : x ≤ 8 * |β| + 1 := (Set.mem_Icc.mp hx).2
+      have hpos : 0 ≤ Real.exp x := Real.exp_nonneg _
+      simpa [Real.norm_of_nonneg hpos] using Real.exp_le_exp.mpr hxle
+  change (Real.exp ∘ cosSumFun).HasTemperateGrowth
+  exact hcomp
+
 end QM
