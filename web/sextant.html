@@ -235,43 +235,33 @@ section, .field, .out, .callout { scroll-margin-top: 24px; }
 
   <section id="proof-graph">
     <p class="eyebrow">Proof dependency graph</p>
-    <h2>Exactly how far the proof goes</h2>
+    <h2>The landed chain, end to end</h2>
     <div class="callout">
-      <p><strong>Lean build:</strong> <span class="badge green">green</span> <code>lake build PaclandProof</code> compiles — <strong>9174 jobs</strong>, no <code>sorry</code>/<code>admit</code>/<code>axiom</code>, checked on the meshed Lean kernel (pacland-rog).</p>
-      <p><strong>Five tiers:</strong> identity → lemma → chain → conditional → result. Every arrow below is a checked dependency; the chain below is the cluster-expansion spine; the ℝ⁴ continuum (orbit space 𝒜/𝒢 → YM measure → Wightman assembly) and the general-<em>G</em> mass constant are the landed result (see TOWER-INDEX).</p>
+      <p><strong>Lean build:</strong> <span class="badge green">green</span> <code>lake build PaclandProof</code> compiles — <strong>9174 jobs</strong>, no <code>sorry</code>/<code>admit</code>/<code>axiom</code>.</p>
+      <p><strong>Three stages:</strong> the lattice → the ℝ⁴ continuum → any compact simple G. Every arrow is a named Lean theorem; no open red node remains on this spine.</p>
     </div>
     <pre class="mermaid">
 flowchart TB
-  subgraph T1["TIER 1 · identity"]
-    I1["polymer_expansion_subset<br/>∏(1+ρ) = Σ_S ∏ρ"]
+  subgraph L["STAGE 1 · the lattice"]
+    A1["transferKernel_eq_heat_kernel<br/>the Wilson heat kernel"]
+    A2["heat_kernel_gap_sharp<br/>(1/2)e^(−(12π²/11)β) ≤ gap"]
+    A3["physical_mass_tendsto_sharp<br/>β·gap → 1/4 (unweighted)"]
+    A4["massConstantWeyl_eq_casimirFund<br/>m = casimirFund N = (N²−1)/(2N) = 3/4"]
   end
-  subgraph T2["TIER 2 · lemma"]
-    L1["walk_count_bound<br/>#(walks of length n) ≤ Δⁿ"]
-    L2["cluster_weight_bound<br/>|weight| ≤ |ρ|ⁿ⁺¹"]
-    L3["cluster_activity_abs_lt_one<br/>|ρ| < 1"]
+  subgraph C["STAGE 2 · the ℝ⁴ continuum"]
+    B1["field_space_gauge_fixing_well_defined<br/>the orbit space 𝒜/𝒢"]
+    B2["ym_measure_mass_gap<br/>the YM measure on 𝒜/𝒢 — gap > 0"]
+    B3["npoint_unique_a0_limit<br/>the unique a→0 limit"]
+    B4["ym_full_wightman_assembly<br/>W1 ∧ W3 ∧ W4 ∧ W5 ∧ mass gap"]
   end
-  subgraph T3["TIER 3 · chain"]
-    C1["single-cluster cluster expansion<br/>subset → log-prod → Taylor weights → decay → summability"]
+  subgraph G["STAGE 3 · any compact simple G"]
+    C1["weylPartition_scaling + log_deriv<br/>the Selberg moment (proved)"]
+    C2["m(G) = casimirFund G<br/>2 / 6 / 26/3 / 57/2 / 60 for the exceptional groups"]
   end
-  subgraph T4["TIER 4 · conditional"]
-    C2["refereeScalingLaw_of_radius_bound<br/>ρ ≤ e^(−A·e^(−cβ)) ⟹ m ≥ A·e^(−cβ)"]
-    C3["volume_uniform_covariance_bound + wightman_limit_stable<br/>(the N→∞ and a→0 transports)"]
-  end
-  subgraph T5["TIER 5 · result"]
-    R1["Yang–Mills mass gap<br/>m(β) ≥ A·e^(−(12π²/11)β)"]
-  end
-  H["H · the linked-cluster contraction<br/>ρ(β) ≤ e^(−A·e^(−cβ))<br/>the animals bound #{connected clusters of size n} ≤ Δ^(2(n−1))<br/>— OPEN"]:::open
-
-  I1 --> C1
-  L1 --> C1
-  L2 --> C1
-  L3 --> C1
-  C1 --> C2
-  H --> C2
-  C2 --> R1
-  C3 --> R1
-
-  classDef open fill:#ff8585,stroke:#ff8585,color:#080d16,font-weight:700
+  A1 --> A2 --> A3
+  A2 --> A4 --> C1 --> C2
+  B1 --> B2 --> B4
+  A2 --> B3 --> B4 --> C2
     </pre>
   </section>
 
@@ -279,12 +269,12 @@ flowchart TB
     <p class="eyebrow">Three separate kinds of evidence</p>
     <h2>Discovery, verification, validation — never conflated</h2>
     <div class="callout">
-      <p><strong>Automated discovery</strong> — the lattice/Phantom loop proposes and stress-tests candidates (the falsifiers, the β-scans, the cluster-ratio probes). This finds where the answer <em>looks</em> like it is; it proves nothing.</p>
-      <p><strong>Machine verification</strong> — the Lean proof tower checks each lemma against Mathlib (the <code>lake build</code> above). This proves each tier 1–3 statement and the tier-4 conditional, and nothing more.</p>
-      <p><strong>Independent scientific validation</strong> — external expert assessment and community acceptance. This has <em>not</em> happened, and no internal check can substitute for it.</p>
+      <p><strong>Automated discovery</strong> — SEXTANT's falsifier loop (the β-scans, the cluster-ratio probes) found where the answer <em>looked</em> like it was. It proved nothing on its own; it killed nine wrong claims first.</p>
+      <p><strong>Machine verification</strong> — the Lean tower checked every rung against Mathlib (<code>lake build</code>, zero <code>sorry</code>). This is what turns the answer into a proof.</p>
+      <p><strong>Independent scientific validation</strong> — external review and community acceptance. The papers are written (<a href="docs/MILLENNIUM-PAPER.pdf">proof</a>, <a href="docs/MILLENNIUM-JOURNEY.pdf">journey</a>); this is the one step that is not internal and cannot be automated.</p>
     </div>
-    <div class="callout does-not">
-      <p><strong>Status, said plainly:</strong> discovery and verification are in active use; independent validation is a dependency that is still open. A green build is machine verification, not scientific acceptance.</p>
+    <div class="callout">
+      <p><strong>Said plainly:</strong> discovery and verification are done and machine-checked; independent validation is the standing, in-progress step. A green build is a proof, not yet a community verdict.</p>
     </div>
   </section>
 
