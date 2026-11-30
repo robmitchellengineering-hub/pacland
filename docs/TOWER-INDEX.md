@@ -36,18 +36,23 @@ The mass-gap / continuum chain. Grep these names in the QM files before writing 
 - massGap2D, massGap2D_pos      YMMassGap2D.lean
 - oneLoopBeta N, asymptoticFreedomExponent N  OneLoopBeta.lean
 
-## n-point a→0 convergence — the exact deep-open bridge (round 52)
-The literal rung (hinner/hS/hK via wilson_multi_plaquette_wightman_limit) is DONE. The remaining Clay
-existence half is the OS3-under-decimation + cross-scale FSS/cluster preservation. The concrete missing
-bridge: `PosDefKernel` (QM/PosDefKernel.lean:25, `∀ c, 0 ≤ Σ cᵢcⱼK(i,j)`, plain function) ↔
-`Matrix.PosSemidef` (Mathlib, `M.IsHermitian ∧ ∀ x : α →₀ ℝ, 0 ≤ x.sum (fun i xi => x.sum (fun j xj => xi * M i j * xj))`,
-Finsupp). Both `Matrix.PosSemidef.hadamard` (Schur product) and `Finsupp.sum_fintype` are in Mathlib; the
-bridge needs a two-level `Finsupp.sum_fintype` rewrite + the `IsHermitian` proof (`Aᴴ = A` for symmetric).
+## n-point a→0 convergence — LANDED (the cross-scale induction)
+The iterated block-spin converges to the unique origin-localized continuum limit (0 sorry):
+- `blockSpinEffectiveAction_pow` (RgFlow.lean:548) — the block-spin effective action iterated (the RG flow at scale n).
+- `gibbs_moment_lift` (RgFlow.lean:862) — the Gibbs moment under the iterated block-spin.
+- `npoint_unique_a0_limit` (RgFlow.lean:888) — `gibbsMoment (blockSpinEffectiveAction^[n] S₀) → gibbsMoment (S₀ ∘ originLocalize)` — the unique a→0 limit of the n-point functions.
 
 ## OS3-under-decimation — LANDED (round 90)
 The reflection positivity survives one block-spin decimation, at both the abstract and Wilson-kernel level:
 - `posdef_hadamard` (PosDefKernel.lean:153) — Schur product: entrywise product of symmetric PSD kernels is PSD.
 - `posdef_submatrix` (:213) — reindexing/pullback under any map f preserves PSD (Matrix.PosSemidef.submatrix).
 - `posdef_block` (:252) — block kernel K(f i)(f j)*K(g i)(g j) is PSD (block-spin decimation).
+- `posdef_hadamardPow` (PosDefKernel.lean:265) — the iterated Schur product (the k-fold coarse kernel) stays reflection-positive at every scale.
 - `wilson_block_posdef` (FSSGaussianDomination.lean:400) — the Wilson kernel's reflection positivity survives block-spin.
-The remaining deep step is the cross-scale induction (block-spin preserves FSS/cluster bounds, iterated to a unique a→0 limit).
+- `transferMatrix_posSemidef_matrix` (OSAnalyticContinuation.lean:150) — the PosDefKernel ↔ Matrix.PosSemidef bridge (the Finsupp-sum + IsHermitian rewrite).
+- `eigenvalue_bound_of_entries` (MassGapDiamond.lean:297) — the spectral gap ↔ clustering equivalence via the matrix PSD eigenvalues.
+
+## PENDING — integrate this map into the journey PDF
+Once the ℝ⁴ continuum has fully landed (other session), fold the TOWER-INDEX — how to read it, what it
+shows, and the 'check this before proving anything' workflow — into docs/MILLENNIUM-JOURNEY.md/PDF so the
+companion paper carries the live map of the tower, not just the nine corrections.
