@@ -274,7 +274,10 @@ The explicit proof path for each of the four junctions a reviewer must check:
    `full_ym_measure_complete` proves only the two ℝ⁴ pieces (covariance + gap); its docstring and its
    certificate row are reconciled to say exactly that.
 
-2. **Two-point bridge — OPEN INTERFACE (a `Prop`, NOT discharged).** `twoPoint4` is DEFINED as the
+2. **Two-point bridge — OPEN INTERFACE (a `Prop`, NOT discharged).** The lattice half is discharged
+   (`wilson_action_derives_transfer_kernel`: `transferKernel = exp(−β)·exp(2β·cos(θᵢ−θⱼ))`); the missing
+   computation is the S³-lattice → ℝ⁴ identification of that kernel with `twoPoint4`'s 4D collective-mode
+   form. `twoPoint4` is DEFINED as the
    Wilson heat kernel; `ym_full_wightman_assembly` proves W1/W3/W4/W5 + the mass gap **for that defined
    object only**. `ymTwoPointBridge` is a `Prop` (`S = twoPoint4`), **not a theorem** — no result supplies
    it from the interacting measure's Gibbs moment, so the Wightman axioms do not yet provably reach the
