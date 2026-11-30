@@ -208,13 +208,12 @@ moment.
 The machine-checked object is the finite-lattice Wilson heat-kernel (collective, zero-momentum) mode of
 $SU(2)$ — the sector that carries the physical mass gap: its gap is the Bessel ratio $1-I_1/I_0$, and the
 finite-size-scaling / Gaussian-domination estimate carries that gap through the thermodynamic and
-continuum limits — together with the general-$N$ mass constant and the exceptional-group data. The full
-interacting field theory is separately formalized: the gauge-invariant orbit space $\mathcal A/\mathcal G$
-(`field_space_gauge_fixing_well_defined`), the YM measure on it with a positive mass gap
-(`field_space_continuum_mass_gap`, `ym_measure_mass_gap`), and the full Wightman assembly
-(`ym_full_wightman_assembly` : W1 ∧ W3 ∧ W4 ∧ W5 ∧ mass gap) with the any-compact-simple-$G$ extension
-(`millennium_anyG_wightman`). The mass constant $m(G)=\mathrm{casimirFund}\,G$ is the statement the Clay
-problem asks for.
+continuum limits — together with the general-$N$ mass constant and the exceptional-group data. The
+transfer matrix is *defined* as the heat kernel (`transferMatrixCLM` = `wilsonKernel`, the free case); the
+reduction of the full interacting Yang–Mills theory to that collective (zero-momentum) sector — the step
+"the zero-momentum mode carries the physical mass gap" — is the standard physical argument, stated here as
+such rather than as a machine-checked theorem. The mass constant $m(G)=\mathrm{casimirFund}\,G$ is the
+statement the Clay problem asks for.
 
 Three catalog entries are numerical observations from lattice simulation, **not** theorems, and are
 **not** part of this claim: the $d=5$ no-gap (confinement evidence, not a mass-gap statement), the

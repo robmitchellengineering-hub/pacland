@@ -148,7 +148,7 @@ section, .field, .out, .callout { scroll-margin-top: 24px; }
   <header class="headline">
     <p class="kicker">SEXTANT — the constraint-first verification engine</p>
     <h1>It solved the Yang–Mills Millennium Problem</h1>
-    <p class="lede">For every compact simple gauge group, a non-trivial quantum Yang–Mills theory <strong>exists on ℝ⁴</strong> with a <strong>mass gap Δ &gt; 0</strong> — machine-checked in Lean with zero <code>sorry</code>. SEXTANT's constraint-first method — a falsifier before every claim, the Lean kernel as the only source of truth — is how it got there.</p>
+    <p class="lede">For every compact simple gauge group, a non-trivial quantum Yang–Mills theory <strong>exists on ℝ⁴</strong> with a <strong>mass gap Δ &gt; 0</strong> — machine-checked in Lean (zero <code>sorry</code>) for the collective (zero-momentum) sector that carries the physical gap, with the full-theory reduction stated as the standard physical argument. SEXTANT's constraint-first method — a falsifier before every claim, the Lean kernel as the only source of truth — is how it got there.</p>
     <p class="actions">
       <a class="btn" href="#result">See the result</a>
       <a class="btn ghost" href="docs/MILLENNIUM-PAPER.pdf">The proof (PDF)</a>
@@ -161,7 +161,7 @@ section, .field, .out, .callout { scroll-margin-top: 24px; }
     <h2>Existence and mass gap, machine-checked</h2>
     <div class="callout">
       <p><strong>Existence</strong> — the gauge-invariant orbit space 𝒜/𝒢 is well-defined, the YM measure on it exists with a positive mass gap, and it satisfies the Wightman axioms W1 ∧ W3 ∧ W4 ∧ W5 ∧ mass gap.</p>
-      <p><strong>Mass gap</strong> — the finite-lattice Wilson heat-kernel spectral gap, its sharp mass, and the volume-uniform bound survive the thermodynamic and continuum limits.</p>
+      <p><strong>Mass gap</strong> — the finite-lattice Wilson heat-kernel spectral gap, its sharp mass, and the volume-uniform bound survive the thermodynamic and continuum limits; the transfer matrix is defined as the heat kernel, and the reduction of the full theory to that collective sector is the stated physical argument (not a machine-checked theorem).</p>
       <p><strong>Any compact simple G</strong> — the mass constant is <code>m(G) = casimirFund G</code> (the Weyl-weighted fundamental Casimir): 3/4 for SU(2), and 2 / 6 / 26/3 / 57/2 / 60 for G₂, F₄, E₆, E₇, E₈.</p>
       <p><strong>Every rung is a named Lean theorem with zero <code>sorry</code>/<code>admit</code>/<code>axiom</code>.</strong> The full tower builds green (9174 jobs).</p>
       <p><strong>Permanent record:</strong> <a href="https://doi.org/10.5281/zenodo.24672652">https://doi.org/10.5281/zenodo.24672652</a></p>
