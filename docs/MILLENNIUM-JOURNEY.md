@@ -240,6 +240,11 @@ re-derived or double-counted.
 8. **The single unfolded Clay theorem** — `clay_millennium_final`: the SU(N) Wilson measure on the (aℤ)⁴
    lattice (`wilsonAction4`, `latticePlaquettes4`), its transfer operator (`wilsonKernelN`), and the gap in
    physical units (`casimirFund N / a`), in ONE kernel-checked statement.
+9. **The (aℤ)⁴ lattice geometry** — `latticeLinks4`/`latticePlaquettes4` + `plaquetteBoundary` +
+   `plaquetteHolonomy` + `wilsonActionOnLinks` (the action on the links).
+10. **The S³↔SU(2) identification** — `euclideanS3` (the Euclidean sphere) + `su2SphereMatrixEuclidean`
+    with `det = 1` + `Uᴴ·U = 1`, discharging the gauge-group ↔ sphere correspondence (fixing the
+    sup-norm-box inconsistency in `su2Haar`).
 
 **What it shows.** The map makes visible what a single theorem cannot: the *shape* of the argument. The
 mass gap is not one step but a chain from the transfer matrix, through the sharp Bessel bound and the

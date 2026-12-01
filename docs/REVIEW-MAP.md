@@ -216,7 +216,7 @@ kernel via `#check`; a row would print **MISSING** if the identifier were unknow
 | `casimirAdjoint` | SuNFramework.lean:31 |
 | `massConstantWeyl`, `massConstantWeyl_eq_casimirFund` | SuNMassGap.lean |
 | `suN_mass_gap_spectral_discharged`, `millennium_anyG_mass_gap`, `heat_kernel_transfer_operator_spectral_gap_casimir` | SpectralIdentification.lean |
-| `wilsonPlaquette`, `wilsonAction`, `s3Inner`, `transferKernel`, `transferKernel_eq_heat_kernel`, `torusPoint`, `s3Inner_torus_eq_cos`, `wilson_action_derives_transfer_kernel`, `wilsonAction_gibbs_factorizes`, `wilsonAction_gibbs_classified`, `gibbs_expectation_eq_heat_kernel_quadratic`, `su2_quaternion_trace_re`, `su2_quaternion_wilsonPlaquette_action` | FullLattice.lean |
+| `wilsonPlaquette`, `wilsonAction`, `s3Inner`, `transferKernel`, `transferKernel_eq_heat_kernel`, `torusPoint`, `s3Inner_torus_eq_cos`, `wilson_action_derives_transfer_kernel`, `wilsonAction_gibbs_factorizes`, `wilsonAction_gibbs_classified`, `gibbs_expectation_eq_heat_kernel_quadratic`, `su2_quaternion_trace_re`, `su2_quaternion_wilsonPlaquette_action`, `latticeLinks4`, `latticePlaquettes4`, `plaquetteBoundary`, `plaquetteHolonomy`, `wilsonActionOnLinks`, `wilsonActionOnLinks_classified`, `wilsonKernelN`, `latticeHaar4`, `euclideanS3`, `su2SphereMatrixEuclidean`, `su2SphereMatrixEuclidean_det`, `su2SphereMatrixEuclidean_unitary` | FullLattice.lean |
 | `heat_kernel_diagonal_expansion`, `orthogonality_integral_evaluates_to_mass_gap` | Bessel.lean |
 | `wilsonKernel`, `transferMatrixCLM`, `transfer_inner_eq_quadratic`, `transfer_norm_monotone`, `continuum_mass_gap_heat_kernel` | FSSGaussianDomination.lean |
 | `heat_kernel_gap_sharp`, `physical_mass_tendsto_sharp`, `continuum_mass_gap_pos` | BesselIntegral.lean |

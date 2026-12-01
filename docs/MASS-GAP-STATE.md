@@ -18,6 +18,8 @@
 > - **The full-S³ off-torus identification** — `su2_quaternion_trace_re` (Re Tr V = 2·x₀) + `su2_quaternion_wilsonPlaquette_action` (1 − Re Tr V = 1 − 2·x₀ = transferKernel's action).
 > - **The two-point bridge discharged** — `twoPoint4_from_transferKernel_eq` + `ymTwoPointBridge_discharged` + `ym_full_wightman_interacting_unconditional` (W1/W3/W4/W5 + gap for the interacting two-point, no hypothesis).
 > - **The clean I₁/I₀ ratio** — `heat_kernel_diagonal_expansion` (exp(2β) = I₀ + 2·Σₙ Iₙ₊₁) + `orthogonality_integral_evaluates_to_mass_gap` (heatKernelMassGap β = 1 − (2π·I₁)/(2π·I₀)).
+> - **The (aℤ)⁴ lattice geometry** — `latticeLinks4`/`latticePlaquettes4` (4·L⁴ links / 6·L⁴ plaquettes), `plaquetteBoundary`, `plaquetteHolonomy` (the ordered product U·U·U⁻¹·U⁻¹), `wilsonActionOnLinks` (the SU(N) action on the links + the shared-vs-kinetic split).
+> - **The S³↔SU(2) identification** — `euclideanS3` (the Euclidean sphere `‖a‖²+‖b‖²=1`, replacing the sup-norm box), `su2SphereMatrixEuclidean` (`[[a,−conj b],[b,conj a]]`), `su2SphereMatrixEuclidean_det` (det = 1) + `su2SphereMatrixEuclidean_unitary` (Uᴴ·U = 1).
 >
 > **The Clay reverse audit** — `sextant --reverse-audit` (`src/pacland/clay_reverse_audit.py` + `docs/CLAY-REVERSE-AUDIT.md`): all four Clay requirements (gauge group, existence, Wightman axioms, mass gap) mapped to their Lean theorems, `#check` + `#print axioms` clean (standard axioms only), with `GeneralG.G`/`yangMillsConnections` flagged as modeling inputs and the OS reconstruction theorem flagged as accepted-external.
 >

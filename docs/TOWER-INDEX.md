@@ -24,6 +24,17 @@ The mass-gap / continuum chain. Grep these names in the QM files before writing 
 - heat_kernel_diagonal_expansion   Bessel.lean         exp(2β) = I₀(2β) + 2·Σₙ Iₙ₊₁(2β) (the Σ Iₙ·cₙ² series)
 - orthogonality_integral_evaluates_to_mass_gap  Bessel.lean  heatKernelMassGap β = 1 − (2π·I₁)/(2π·I₀)
 
+## The (aℤ)⁴ lattice geometry + the S³↔SU(2) identification (the Euclidean-S³ fix)
+- latticeLinks4 / latticePlaquettes4  FullLattice.lean  the directed edges / unit squares of the (aℤ)⁴ torus
+- latticeLinks4_card / latticePlaquettes4_card  FullLattice.lean  4·L⁴ links / 6·L⁴ plaquettes
+- shiftSite / planeDirections / boundaryLinks  FullLattice.lean  the periodic +1 shift / the 6 plane pairs / the 4 boundary links
+- plaquetteBoundary / plaquetteHolonomy  FullLattice.lean  the boundary map / the ordered product U·U·U⁻¹·U⁻¹
+- wilsonActionOnLinks / wilsonActionOnLinks_classified  FullLattice.lean  the SU(N) action on the links / the shared-vs-kinetic split
+- wilsonKernelN                    FullLattice.lean   exp(2β·Re Tr U) — the SU(N) Wilson kernel
+- latticeHaar4                     FullLattice.lean   the product SU(2) Haar on the concrete links
+- euclideanS3 / su2SphereMatrixEuclidean  FullLattice.lean  the Euclidean S³ ‖a‖²+‖b‖²=1 / the S³→SU(2) map [[a,−conj b],[b,conj a]]
+- su2SphereMatrixEuclidean_det / _unitary  FullLattice.lean  det = 1 / Uᴴ·U = 1 (the S³↔SU(2) identification)
+
 ## Reverse audit (the Clay target vs the tower)
 - `sextant --reverse-audit` (src/pacland/clay_reverse_audit.py) — maps each Clay requirement to its Lean
   theorem, pulls `#check` + `#print axioms`, flags modeling inputs + accepted external theorems.

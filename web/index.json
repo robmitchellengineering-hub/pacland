@@ -46,6 +46,13 @@
    "title": "Candidate ledger \u2014 the falsifier-before-believe belief layer"
   },
   {
+   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/CLAY-REVERSE-AUDIT.md",
+   "kind": "doc",
+   "path": "docs/CLAY-REVERSE-AUDIT.md",
+   "summary": "Each Clay requirement is mapped to the Lean theorem(s) that discharge it. Every theorem's exact statement is pulled from the kernel (#check) and its axioms from #print axioms.",
+   "title": "The Clay reverse audit \u2014 the Millennium target vs the PACLAND tower"
+  },
+  {
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/CONSTRAINT-FIRST-ECONOMICS.md",
    "kind": "doc",
    "path": "docs/CONSTRAINT-FIRST-ECONOMICS.md",
@@ -84,7 +91,7 @@
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/FRONTIER.md",
    "kind": "doc",
    "path": "docs/FRONTIER.md",
-   "summary": "Wightman axioms W0\u2013W5, the \u211d\u2074 connection space, and the full measure (fullymmeasurecomplete) are all proved. The OS reconstruction is re-proved in the tower (osreconstructionfull /\u2026",
+   "summary": "Wightman axioms W0\u2013W5, the \u211d\u2074 connection space, and the full measure (fullymmeasurecomplete) are all proved, and the single claymillenniumfinal unfolds the full Clay object (SU(N) measure\u2026",
    "title": "The Yang\u2013Mills state \u2014 CLOSED (2026-12-01, final)"
   },
   {

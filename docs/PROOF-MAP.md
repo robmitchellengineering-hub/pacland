@@ -81,10 +81,11 @@ ConnectedNPoint: connected_npoint_converges (animal-bound cluster expansion conv
 
 **CHAIN 7 — the single Clay theorem (the concrete SU(N) on (aℤ)⁴).** The measure→kernel chain
 (`wilsonAction_gibbs_factorizes`/`_classified`, `gibbs_expectation_eq_heat_kernel_quadratic`,
-`su2_quaternion_trace_re`), the (aℤ)⁴ lattice (`latticePlaquettes4`), the SU(N) Wilson action
-(`wilsonAction4`), the SU(N) transfer kernel (`wilsonKernelN`), and the physical-units gap
-(`suN_physical_mass_gap`) culminate in `clay_millennium_final`: existence ∧ transfer gap `casimirFund N`
-∧ physical mass gap `casimirFund N / a` ∧ SU(N) spectral gap.
+`su2_quaternion_trace_re`), the (aℤ)⁴ lattice (`latticePlaquettes4`, `latticeLinks4`, `plaquetteBoundary`,
+`plaquetteHolonomy`, `wilsonActionOnLinks`), the SU(N) transfer kernel (`wilsonKernelN`), and the
+physical-units gap (`suN_physical_mass_gap`) culminate in `clay_millennium_final`: existence ∧ transfer gap
+`casimirFund N` ∧ physical mass gap `casimirFund N / a` ∧ SU(N) spectral gap. The S³↔SU(2) identification
+(`euclideanS3`, `su2SphereMatrixEuclidean_det`/`_unitary`) ties the gauge group to the sphere.
 
 **Bottom line:** Chains 1–7 are done, **fully kernel-checked** — the Selberg/GUE moment is proved (not
 cited), the non-abelian measure is the proved a→0 limit (`npoint_unique_a0_limit`), the full YM measure

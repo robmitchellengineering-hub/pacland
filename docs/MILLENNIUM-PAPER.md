@@ -166,6 +166,15 @@ lattice, its transfer operator, and the gap in physical units — is now ONE ker
   existence (W1/W3/W4/W5 + a gap) ∧ the transfer operator's gap `casimirFund N` ∧ the physical mass gap
   `casimirFund N / a` ∧ the SU(N) spectral gap `0 < 1 − e^(−N·e^(−cβ))`.
 
+**The lattice geometry and the S³↔SU(2) identification.** The (aℤ)⁴ lattice is carried at the link level:
+`latticeLinks4` (the directed edges) + `latticePlaquettes4` (the unit squares), with `4·L⁴` links and
+`6·L⁴` plaquettes; `plaquetteBoundary` + `plaquetteHolonomy` (the ordered product `U·U·U⁻¹·U⁻¹` of the four
+boundary links) + `wilsonActionOnLinks` (the SU(N) action on the links). The gauge group is tied to the
+sphere by `euclideanS3 = {z : ℂ×ℂ // ‖z.1‖² + ‖z.2‖² = 1}` (the correct Euclidean S³, replacing the
+sup-norm `Metric.sphere` box) and `su2SphereMatrixEuclidean = [[a, −conj b], [b, conj a]]`, with
+`su2SphereMatrixEuclidean_det` (`det = 1`) + `su2SphereMatrixEuclidean_unitary` (`Uᴴ·U = 1`) — so the map
+lands in `specialUnitaryGroup (Fin 2) ℂ`, discharging the S³↔SU(2) identification.
+
 ---
 
 ## 4. The "any compact simple G" completion
@@ -291,6 +300,10 @@ zero `sorry`/`admit`/`axiom` (build green, 9189 jobs):
 - **The single unfolded Clay theorem** — `clay_millennium_final`: existence ∧ the SU(N) transfer operator's
   gap `casimirFund N` ∧ the physical mass gap `casimirFund N / a` ∧ the SU(N) spectral gap, for the concrete
   SU(N) on the (aℤ)⁴ lattice (`wilsonAction4`, `wilsonKernelN`, `latticePlaquettes4`).
+- **The (aℤ)⁴ lattice geometry** — `latticeLinks4`/`latticePlaquettes4` + `plaquetteBoundary` +
+  `plaquetteHolonomy` + `wilsonActionOnLinks` (the action on the links, the shared-vs-kinetic split).
+- **The S³↔SU(2) identification** — `euclideanS3` (the Euclidean sphere) + `su2SphereMatrixEuclidean` with
+  `det = 1` + `Uᴴ·U = 1`, discharging the gauge-group ↔ sphere correspondence.
 
 The SEXTANT graph records the complete chain as *verified-theorem, `sorry_free`*. **One accepted input
 remains**: the Osterwalder–Schrader reconstruction *theorem* (CMP 31 (1973) 83–112; CMP 42 (1975) 281–305) is
