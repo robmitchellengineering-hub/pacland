@@ -46,7 +46,9 @@ for u, lx in [("→", r"$\to$"), ("⟹", r"$\Longrightarrow$"), ("−", r"$-$"),
               ("∈", r"$\in$"), ("⁴", r"$^4$"), ("×", r"$\times$"), ("·", r"$\cdot$"),
               ("≈", r"$\approx$"), ("∘", r"$\circ$"), ("∞", r"$\infty$"), ("∑", r"$\sum$"),
               ("∏", r"$\prod$"), ("⊢", r"$\vdash$"), ("φ", r"$\varphi$"),
-              ("₂", r"$_2$"), ("₁", r"$_1$"), ("₀", r"$_0$")]:
+              ("₂", r"$_2$"), ("₁", r"$_1$"), ("₀", r"$_0$"),
+              ("ℤ", r"$\mathbb{Z}$"), ("∧", r"$\wedge$"), ("∃", r"$\exists$"), ("∀", r"$\forall$"),
+              ("𝒜", r"$\mathcal{A}$"), ("𝒢", r"$\mathcal{G}$")]:
     out.append(r"\newunicodechar{%s}{%s}" % (u, lx))
 out.append(r"\usepackage{hyperref}")
 out.append(r"\hypersetup{colorlinks=true,urlcolor=blue}")
