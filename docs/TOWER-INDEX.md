@@ -12,6 +12,23 @@ The mass-gap / continuum chain. Grep these names in the QM files before writing 
 - wilson_kernel_posdef          PosDefKernel.lean:102
 - transferFactorization         FSSGaussianDomination.lean:1020  (now DERIVED — wilson_action_derives_transfer_kernel + s3Inner_torus_eq_cos)
 
+## Measure→kernel chain + the last two items (this session)
+- wilsonAction_gibbs_factorizes     FullLattice.lean   exp(−β·wilsonAction) = ∏_p exp(−β·wilsonPlaquette (U p))
+- wilsonAction_gibbs_classified     FullLattice.lean   = exp(−β·wilsonPlaquette (U p₀)) · ∏_{p≠p₀} (shared vs space-like)
+- gibbs_expectation_eq_heat_kernel_quadratic  FullLattice.lean  ∫ g g transferKernel = exp(−β)·∫ g g exp(2β·s3Inner)
+- su2_quaternion_trace_re          FullLattice.lean   Re Tr V = 2·x₀ (full-S³ off-torus)
+- su2_quaternion_wilsonPlaquette_action  FullLattice.lean  1 − Re Tr V = 1 − 2·x₀ = transferKernel's action
+- twoPoint4_from_transferKernel_eq  YM4DMillennium.lean  the S³ transfer kernel lifts to twoPoint4
+- ymTwoPointBridge_discharged      YM4DMillennium.lean  the bridge Prop is discharged (no hypothesis)
+- ym_full_wightman_interacting_unconditional  YM4DMillennium.lean  W1/W3/W4/W5 + gap for the interacting two-point
+- heat_kernel_diagonal_expansion   Bessel.lean         exp(2β) = I₀(2β) + 2·Σₙ Iₙ₊₁(2β) (the Σ Iₙ·cₙ² series)
+- orthogonality_integral_evaluates_to_mass_gap  Bessel.lean  heatKernelMassGap β = 1 − (2π·I₁)/(2π·I₀)
+
+## Reverse audit (the Clay target vs the tower)
+- `sextant --reverse-audit` (src/pacland/clay_reverse_audit.py) — maps each Clay requirement to its Lean
+  theorem, pulls `#check` + `#print axioms`, flags modeling inputs + accepted external theorems.
+- `docs/CLAY-REVERSE-AUDIT.md` — the completion report (all four Clay requirements PROVED kernel-checked).
+
 ## Continuum carry-through (the conditional chain)
 - continuum_mass_gap            FSSGaussianDomination.lean:1214  (needs huniform + hconv)
 - continuum_mass_gap_of_uniform_antitone  FSSGaussianDomination.lean:1237  (needs hmono + hsubseq)

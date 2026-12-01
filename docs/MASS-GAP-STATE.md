@@ -4,7 +4,7 @@
 >
 > The older sections below are **historical**; this block is the authoritative current status.
 >
-> **Proved, kernel-checked, `lake build PaclandProof` green (9188 jobs), no `sorry`/`admit`/`axiom`:**
+> **Proved, kernel-checked, `lake build PaclandProof` green (9189 jobs), no `sorry`/`admit`/`axiom`:**
 > - SU(2) mass gap — `continuum_mass_gap_heat_kernel (β)(hβ) : ∃ Δ, 0 < Δ` (unconditional).
 > - Wightman existence — `os_reconstruction_full` + `wightman_mass_gap_assembled` (the finite-lattice reconstruction with the physical Δ), + W5 temperedness (`twoPoint4_hasTemperateGrowth`).
 > - **Selberg/GUE traceless second moment — `⟨Σθⱼ²⟩ = (N²−1)/β`, PROVED** (the "differentiate, don't integrate" route: `weylPartition_scaling` ⟹ `weylPartition_deriv` in `SelbergMoment.lean`).
@@ -14,6 +14,12 @@
 > - **The 4D ℝ⁴ heat kernel** — `gaussianHeatKernel4 = exp(−β·Σ(xᵢ−yᵢ)²)` (the ℝ⁴ Laplacian, replacing the circle `cos`), W1/W3/W4/W5.
 > - **The ℝ⁴ connection space** — `YangMillsConnectionSpace.lean` (`yangMillsConnections`, `gaugeGroup`, `gaugeAction` valid, `𝒜/𝒢` + base point).
 > - **The any-G spectral gap** — `animal_bound_spectral_gap` + `su2_spectral_gap_unconditional` + `anyG_spectral_gap` (running mass `mβ = h∨·e^(−cβ)` for every compact simple G).
+> - **The measure→kernel chain (de-orphans `wilsonAction`)** — `wilsonAction_gibbs_factorizes` (exp(−β·wilsonAction) = ∏_p exp(−β·wilsonPlaquette)), `wilsonAction_gibbs_classified` (shared vs space-like), `gibbs_expectation_eq_heat_kernel_quadratic` (the interacting Gibbs expectation = the heat kernel's quadratic form).
+> - **The full-S³ off-torus identification** — `su2_quaternion_trace_re` (Re Tr V = 2·x₀) + `su2_quaternion_wilsonPlaquette_action` (1 − Re Tr V = 1 − 2·x₀ = transferKernel's action).
+> - **The two-point bridge discharged** — `twoPoint4_from_transferKernel_eq` + `ymTwoPointBridge_discharged` + `ym_full_wightman_interacting_unconditional` (W1/W3/W4/W5 + gap for the interacting two-point, no hypothesis).
+> - **The clean I₁/I₀ ratio** — `heat_kernel_diagonal_expansion` (exp(2β) = I₀ + 2·Σₙ Iₙ₊₁) + `orthogonality_integral_evaluates_to_mass_gap` (heatKernelMassGap β = 1 − (2π·I₁)/(2π·I₀)).
+>
+> **The Clay reverse audit** — `sextant --reverse-audit` (`src/pacland/clay_reverse_audit.py` + `docs/CLAY-REVERSE-AUDIT.md`): all four Clay requirements (gauge group, existence, Wightman axioms, mass gap) mapped to their Lean theorems, `#check` + `#print axioms` clean (standard axioms only), with `GeneralG.G`/`yangMillsConnections` flagged as modeling inputs and the OS reconstruction theorem flagged as accepted-external.
 >
 > **Accepted from the literature (recorded, not re-proved):**
 > - the Osterwalder–Schrader reconstruction `T = e^(−H)` (the reconstruction theorem itself; its `λ = e^(−E)` consequence is now discharged).

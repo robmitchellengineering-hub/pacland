@@ -216,7 +216,8 @@ kernel via `#check`; a row would print **MISSING** if the identifier were unknow
 | `casimirAdjoint` | SuNFramework.lean:31 |
 | `massConstantWeyl`, `massConstantWeyl_eq_casimirFund` | SuNMassGap.lean |
 | `suN_mass_gap_spectral_discharged`, `millennium_anyG_mass_gap`, `heat_kernel_transfer_operator_spectral_gap_casimir` | SpectralIdentification.lean |
-| `wilsonPlaquette`, `wilsonAction`, `s3Inner`, `transferKernel`, `transferKernel_eq_heat_kernel`, `torusPoint`, `s3Inner_torus_eq_cos`, `wilson_action_derives_transfer_kernel` | FullLattice.lean |
+| `wilsonPlaquette`, `wilsonAction`, `s3Inner`, `transferKernel`, `transferKernel_eq_heat_kernel`, `torusPoint`, `s3Inner_torus_eq_cos`, `wilson_action_derives_transfer_kernel`, `wilsonAction_gibbs_factorizes`, `wilsonAction_gibbs_classified`, `gibbs_expectation_eq_heat_kernel_quadratic`, `su2_quaternion_trace_re`, `su2_quaternion_wilsonPlaquette_action` | FullLattice.lean |
+| `heat_kernel_diagonal_expansion`, `orthogonality_integral_evaluates_to_mass_gap` | Bessel.lean |
 | `wilsonKernel`, `transferMatrixCLM`, `transfer_inner_eq_quadratic`, `transfer_norm_monotone`, `continuum_mass_gap_heat_kernel` | FSSGaussianDomination.lean |
 | `heat_kernel_gap_sharp`, `physical_mass_tendsto_sharp`, `continuum_mass_gap_pos` | BesselIntegral.lean |
 | `heatKernelMassGap`, `wilson_heat_kernel_chebyshev`, `wilson_heat_kernel_rank_one`, `hTheta_character_*` | Bessel.lean |
@@ -333,6 +334,9 @@ lake build PaclandProof
 # the clay certificate (10 kernel-checked theorems, #check-parsed)
 cd .. && PYTHONPATH=src python3 -m pacland.sextant --clay-certificate
 
+# the clay reverse audit (the Millennium target vs the tower, #check + #print axioms)
+PYTHONPATH=src python3 -m pacland.sextant --reverse-audit
+
 # the sextant claim registry (the ym-* entries + verdicts)
 PYTHONPATH=src python3 -m pacland.sextant --list
 PYTHONPATH=src python3 -m pacland.sextant verify ym-millennium
@@ -352,6 +356,7 @@ python3 -m pytest tests/test_research_frontier.py tests/test_site_index.py -q
 | the theorem index (file:line) | `docs/TOWER-INDEX.md` |
 | the SEXTANT claim registry | `src/pacland/sextant.py` |
 | the Clay certificate | `src/pacland/clay_certificate.py` + `--clay-certificate` |
+| the Clay reverse audit | `src/pacland/clay_reverse_audit.py` + `--reverse-audit` + `docs/CLAY-REVERSE-AUDIT.md` |
 | the paper | `docs/MILLENNIUM-PAPER.md` (+ `.pdf`) |
 | the historical state | `docs/MASS-GAP-STATE.md` (top block is current; lower is 2026-11-23) |
 | the open rungs (historical) | `docs/OPEN-RUNGS.md`, `docs/FRONTIER.md` |
