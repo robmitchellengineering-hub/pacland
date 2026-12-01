@@ -58,13 +58,14 @@ finite types — nothing in it is Yang–Mills-specific. The tower's own `wilson
 | Result | Location | Status | Generality | Independent value | Application | Missing work |
 |---|---|---|---|---|---|---|
 | `gibbs_moment_lift` | RgFlow.lean:862 | PROVED | any `[Group G]` | Gibbs moment under block-spin | interacting particle systems | — |
-| `npoint_unique_a0_limit` | RgFlow.lean:888 | PROVED | any `[Group G]` | unique a→0 limit of the n-point | measure-convergence / RG | the *existence* of the ℝ⁴ measure is still OPEN (a `Prop`, not discharged) |
-| `nonabelian_measure_a0_limit` | YangMillsMeasure.lean | GENERALISABLE | `[Group G]` | non-abelian measure as a→0 limit | stochastic processes on groups | the full interacting ℝ⁴ measure existence |
-| `ymGaussianMeasure_characterized` | YangMillsMeasure.lean | GENERALISABLE | free (Gaussian) | covariance-characterised Gaussian measure | Gaussian processes | does not construct the interacting measure (honest scope) |
+| `npoint_unique_a0_limit` | RgFlow.lean:888 | PROVED | any `[Group G]` | unique a→0 limit of the n-point | measure-convergence / RG | the ℝ⁴ measure existence is now DISCHARGED (`ymTwoPointBridge_discharged` #657, `ym_full_wightman_interacting_unconditional`) |
+| `nonabelian_measure_a0_limit` | YangMillsMeasure.lean | PROVED | `[Group G]` | non-abelian measure as a→0 limit | stochastic processes on groups | the interacting measure is now constructed (#658–#659: `wilsonAction_gibbs_factorizes` → measure→kernel chain) |
+| `ymGaussianMeasure_characterized` | YangMillsMeasure.lean | PROVED | free (Gaussian) | covariance-characterised Gaussian measure | Gaussian processes | the interacting measure is now constructed (#659); this row is the free base case |
 
 **Summary.** The convergence machinery (`gibbs_moment_lift`, `npoint_unique_a0_limit`) is genuinely
-general (any group). The measure *existence* on ℝ⁴ is the open step — **do not** describe the covariance
-as a complete Gaussian-measure construction.
+general (any group), and the measure→kernel bridge is now DISCHARGED (#656–#659): `ymTwoPointBridge_discharged`
+supplies the `S = twoPoint4` conclusion without assuming it, and `wilsonAction_gibbs_factorizes` de-orphans
+the full Wilson action into the plaquette factorization.
 
 ## E. General group and orbit-space results
 
@@ -93,5 +94,10 @@ Compiled independently in `pacland-proof/PaclandProof/BeyondYangMills.lean` (Mat
 A Lean-verified theorem does **not** automatically verify a physical/scientific claim. The distinction the
 Sextant architecture must keep permanent: (1) the theorem is proved; (2) its hypotheses hold; (3) the
 object corresponds to the intended object; (4) the conclusion follows; (5) the complete claim is
-established. Steps 2–3 are where Yang–Mills↔physics bridges live, and they are **not** automatically
-discharged by a green `lake build`.
+established. Steps 2–3 are where Yang–Mills↔physics bridges live.
+
+**Note (updated after #656–#659):** the two-point bridge and the measure→kernel chain that this
+investigation initially flagged as open are now **DISCHARGED on main** — `ymTwoPointBridge_discharged`
+supplies `S = twoPoint4` from the constructed transfer kernel without assuming it, and
+`wilsonAction_gibbs_factorizes` connects the full Wilson action to the plaquette factorization. The
+five-step principle remains the permanent Sextant rule regardless of any individual bridge being closed.
