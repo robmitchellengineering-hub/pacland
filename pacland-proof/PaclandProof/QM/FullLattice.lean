@@ -129,6 +129,23 @@ def plaquetteBoundary {L : ℕ} [NeZero L] (p : latticePlaquettes4 L) : Fin 4 �
   let (μ, ν) := planeDirections p.2
   boundaryLinks p.1 μ ν
 
+/-- **The plaquette holonomy — the ordered product of the four boundary links.** For a gauge field
+`U : latticeLinks4 L → specialUnitaryGroup (Fin N) ℂ`, the holonomy around a plaquette is
+`U(link₀)·U(link₁)·U(link₂)⁻¹·U(link₃)⁻¹` (the ordered product of the four boundary links, the last two
+inverted for the return edges). This is the object whose trace gives the Wilson plaquette on the links. -/
+noncomputable def plaquetteHolonomy {N L : ℕ} [NeZero L] (U : latticeLinks4 L → Matrix.specialUnitaryGroup (Fin N) ℂ)
+    (p : latticePlaquettes4 L) : Matrix.specialUnitaryGroup (Fin N) ℂ :=
+  let b := plaquetteBoundary p
+  U (b 0) * U (b 1) * (U (b 2))⁻¹ * (U (b 3))⁻¹
+
+/-- **The SU(N) Wilson action on the links** — the sum over the plaquettes of `wilsonPlaquetteN` applied to
+the plaquette holonomy (the ordered product of the four boundary links). This expresses the action on the
+LINK configuration space (`latticeLinks4 L → specialUnitaryGroup (Fin N) ℂ`), the same object the Haar
+measure lives on — so `gibbsMoment` can take it. -/
+noncomputable def wilsonActionOnLinks {N L : ℕ} [NeZero L]
+    (U : latticeLinks4 L → Matrix.specialUnitaryGroup (Fin N) ℂ) : ℝ :=
+  ∑ p : latticePlaquettes4 L, wilsonPlaquetteN (plaquetteHolonomy U p)
+
 /-- **The SU(N) Wilson action on the (aℤ)⁴ lattice** — the sum over the plaquettes of the polymorphic
 `wilsonPlaquetteN`, for the concrete SU(N) gauge field `U : latticePlaquettes4 L → specialUnitaryGroup (Fin N) ℂ`. -/
 noncomputable def wilsonAction4 {N L : ℕ} (U : latticePlaquettes4 L → Matrix.specialUnitaryGroup (Fin N) ℂ) : ℝ :=
