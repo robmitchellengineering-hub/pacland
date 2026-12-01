@@ -76,6 +76,18 @@ The full boundary map (each of the 6 planes → its four directed boundary links
 (latticeHaar)` typeable. -/
 abbrev latticeLinks4 (L : ℕ) : Type := (Fin L × Fin L × Fin L × Fin L) × Fin 4
 
+/-- **The (aℤ)⁴ lattice geometry: 4 links and 6 plaquettes per site.** The links `latticeLinks4 L` and the
+plaquettes `latticePlaquettes4 L` are both finite, with `4·L⁴` directed edges and `6·L⁴` unit squares — the
+4 coordinate directions and the 6 coordinate planes at each of the `L⁴` sites. This is the lattice geometry
+that the Haar measure (on the links) and the Wilson action (on the plaquettes) share. -/
+theorem latticeLinks4_card (L : ℕ) : Fintype.card (latticeLinks4 L) = 4 * L ^ 4 := by
+  simp [latticeLinks4, Fintype.card_prod, Fintype.card_fin]
+  ring
+
+theorem latticePlaquettes4_card (L : ℕ) : Fintype.card (latticePlaquettes4 L) = 6 * L ^ 4 := by
+  simp [latticePlaquettes4, Fintype.card_prod, Fintype.card_fin]
+  ring
+
 /-- **The SU(N) Wilson action on the (aℤ)⁴ lattice** — the sum over the plaquettes of the polymorphic
 `wilsonPlaquetteN`, for the concrete SU(N) gauge field `U : latticePlaquettes4 L → specialUnitaryGroup (Fin N) ℂ`. -/
 noncomputable def wilsonAction4 {N L : ℕ} (U : latticePlaquettes4 L → Matrix.specialUnitaryGroup (Fin N) ℂ) : ℝ :=
