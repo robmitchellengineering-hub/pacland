@@ -783,6 +783,10 @@ def main(argv: list[str] | None = None) -> int:
         from .clay_certificate import certificate_with_statements
         print(certificate_with_statements())
         return 0
+    if argv[0] == "--reverse-audit":
+        from .clay_reverse_audit import reverse_audit
+        print(reverse_audit())
+        return 0
     if argv[0] == "verify":
         if len(argv) < 2:
             print("usage: sextant verify <claim>   (or --verify for all)", file=sys.stderr)
