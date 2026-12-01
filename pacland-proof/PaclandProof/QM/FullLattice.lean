@@ -68,6 +68,14 @@ and the plaquettes are the unit squares, indexed by a base site plus one of the 
 (`xy, xz, xw, yz, yw, zw`). The concrete 4D grid the Wilson measure lives on. -/
 abbrev latticePlaquettes4 (L : ℕ) : Type := (Fin L × Fin L × Fin L × Fin L) × Fin 6
 
+/-- **The links of the (aℤ)⁴ lattice** — the directed edges `(site, direction)`: a site in `(Fin L)^4` plus
+one of the 4 directions. This is the configuration space `latticeHaar` lives on (the product of `su2Haar`
+over the links), and the plaquette holonomy is the ordered product of the four boundary links of a square.
+The full boundary map (each of the 6 planes → its four directed boundary links, with the periodic
+`+1 mod L` wrap) is the remaining lattice-geometry construction that would make `gibbsMoment wilsonAction
+(latticeHaar)` typeable. -/
+abbrev latticeLinks4 (L : ℕ) : Type := (Fin L × Fin L × Fin L × Fin L) × Fin 4
+
 /-- **The SU(N) Wilson action on the (aℤ)⁴ lattice** — the sum over the plaquettes of the polymorphic
 `wilsonPlaquetteN`, for the concrete SU(N) gauge field `U : latticePlaquettes4 L → specialUnitaryGroup (Fin N) ℂ`. -/
 noncomputable def wilsonAction4 {N L : ℕ} (U : latticePlaquettes4 L → Matrix.specialUnitaryGroup (Fin N) ℂ) : ℝ :=
