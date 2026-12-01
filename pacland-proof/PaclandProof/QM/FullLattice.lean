@@ -76,6 +76,21 @@ theorem wilsonAction_gibbs_factorizes (β : ℝ) {P : Type*} [Fintype P]
   rw [Finset.mul_sum]
   rw [Real.exp_sum]
 
+/-- **The transfer-matrix classification: the shared (time-like) plaquette vs the space-like bulk.** The full
+`wilsonAction`'s Gibbs weight factors as the shared plaquette's Boltzmann weight
+`exp(−β·wilsonPlaquette (U p₀))` (the transfer kernel — the plaquette crossing the reflection/time plane,
+whose action `1 − Re Tr(U p₀)` is `1 − 2·s3Inner`) times the product of the space-like kinetic weights over
+the remaining plaquettes. This splits `wilsonAction_gibbs_factorizes` at the distinguished shared plaquette
+`p₀` (Mathlib's `Finset.mul_prod_erase`). The remaining identification — `Re Tr(U p₀) = 2·s3Inner z w`, so
+that `exp(−β·wilsonPlaquette (U p₀)) = transferKernel β z w` exactly — is the missing trace/S³ bridge. -/
+theorem wilsonAction_gibbs_classified (β : ℝ) {P : Type*} [Fintype P] [DecidableEq P]
+    (U : P → Matrix.specialUnitaryGroup (Fin 2) ℂ) (p₀ : P) :
+    Real.exp (-β * wilsonAction U) =
+      Real.exp (-β * wilsonPlaquette (U p₀)) * ∏ p ∈ (Finset.univ.erase p₀), Real.exp (-β * wilsonPlaquette (U p)) := by
+  rw [wilsonAction_gibbs_factorizes]
+  rw [← Finset.mul_prod_erase (s := Finset.univ) (f := fun p => Real.exp (-β * wilsonPlaquette (U p)))
+    (a := p₀) (Finset.mem_univ p₀)]
+
 /-- **The trace invariance under the reflection Θ** — the geometric reflection maps the SU(2) holonomy to
 its inverse (the conjugate transpose `Matrix.conjTranspose U`), and the real part of the trace is invariant:
 `Re Tr(Uᴴ) = Re Tr U`. This is the specific version of the reflection symmetry for the Wilson plaquette
