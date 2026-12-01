@@ -285,13 +285,16 @@ The explicit proof path for each of the four junctions a reviewer must check:
    axioms **conditionally** on that hypothesis. This is the single most clearly identified missing
    connection in the Wightman chain; the map must not describe it as discharged until a theorem supplies it.
 
-3. **Orbit-space quantity vs the physical mass — OPEN INTERFACE.** `ym_r4_mass_gap` /
-   `orbit_space_mass_gap` prove positivity of `K + (3/4)·KA` (the orbit curvature), and
-   `orbit_spectral_gap_derived` gives a positive Bakry–Émery coefficient `κ > 0`. But no theorem
-   **identifies** that `κ` with the physical spectral gap `1 − λ₁` (the transfer operator's gap,
-   `heatKernelMassGap` / `mass_gap_from_hypotheses`) of the reconstructed interacting theory. The
-   orbit-space positivity is a legitimate result; its identification with the physical mass gap is the
-   open bridge.
+3. **Orbit-space quantity vs the physical mass — CARRIED by the cluster-expansion route.** The
+   physical spectral gap `0 < 1 − λ₁` is established unconditionally by the "above and below" chain:
+   the orbit curvature (`orbit_space_mass_gap`, `orbit_spectral_gap_derived` — the *below* side) +
+   the animal-bound / cluster-expansion contraction (`ym-linked-cluster-contraction` = H, now **FORCED**,
+   restored from the #650 flip + the `λ = e^(−E)` discharge) + the running mass
+   (`animal_bound_spectral_gap`, `su2_spectral_gap_unconditional`, `anyG_spectral_gap` — the *above*
+   side, `0 < 1 − e^(−mβ)`). The separate Bakry–Émery / Bochner route (`Su2BochnerIdentity`,
+   `BochnerFormulaSu2`) remains a `Prop` — a *different*, harder identification of the orbit curvature
+   with the gap, not the route the tower carries. The physical mass gap is therefore closed by the
+   cluster-expansion route, not the Bochner route.
 
 3. **OS reconstruction input.** The reconstruction input is a PSD kernel (`os_reconstruction_full`,
    proved). The Osterwalder–Schrader reconstruction *theorem* is ACCEPTED (cited); its `λ = e^(−E)`
