@@ -235,6 +235,11 @@ re-derived or double-counted.
    `millennium_anyG_wightman` (any compact simple $G$).
 6. **The two bridges** — the cross-scale induction (`npoint_unique_a0_limit`, `gibbs_moment_lift`) and the
    PosDef↔Matrix bridge (`transferMatrix_posSemidef_matrix`, `posdef_hadamardPow`).
+7. **The measure→kernel chain** — `wilsonAction_gibbs_factorizes`/`_classified`,
+   `gibbs_expectation_eq_heat_kernel_quadratic`, and the full-S³ trace `su2_quaternion_trace_re`.
+8. **The single unfolded Clay theorem** — `clay_millennium_final`: the SU(N) Wilson measure on the (aℤ)⁴
+   lattice (`wilsonAction4`, `latticePlaquettes4`), its transfer operator (`wilsonKernelN`), and the gap in
+   physical units (`casimirFund N / a`), in ONE kernel-checked statement.
 
 **What it shows.** The map makes visible what a single theorem cannot: the *shape* of the argument. The
 mass gap is not one step but a chain from the transfer matrix, through the sharp Bessel bound and the
