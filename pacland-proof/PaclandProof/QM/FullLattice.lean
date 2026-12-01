@@ -734,6 +734,20 @@ so it lands in `specialUnitaryGroup (Fin 2) ℂ`. -/
 noncomputable def su2SphereMatrixEuclidean (z : euclideanS3) : Matrix (Fin 2) (Fin 2) ℂ :=
   !![z.1.1, -star z.1.2; z.1.2, star z.1.1]
 
+/-- **The Euclidean S³ → SU(2) map has determinant 1.** `det [[a, −conj b], [b, conj a]] = a·conj a +
+conj b·b = ‖a‖² + ‖b‖² = 1` — the Euclidean sphere condition. This is the S³↔SU(2) identification. -/
+theorem su2SphereMatrixEuclidean_det (z : euclideanS3) :
+    (su2SphereMatrixEuclidean z).det = 1 := by
+  simp [su2SphereMatrixEuclidean, Matrix.det_fin_two]
+  have h := z.2
+  apply Complex.ext
+  · simp [Complex.add_re, Complex.mul_re, Complex.mul_im, Complex.conj_re, Complex.conj_im]
+    rw [← Complex.normSq_eq_norm_sq, ← Complex.normSq_eq_norm_sq] at h
+    rw [Complex.normSq_apply, Complex.normSq_apply] at h
+    nlinarith [h]
+  · simp [Complex.add_im, Complex.mul_re, Complex.mul_im, Complex.conj_re, Complex.conj_im]
+    ring
+
 /-- **The transfer-matrix factorization on the links: the shared plaquette vs the kinetic bulk.** The
 SU(N) Wilson action on the links splits at a distinguished shared plaquette `p₀` (the one crossing the
 reflection/time plane) into its Boltzmann term `wilsonPlaquetteN (holonomy p₀)` plus the space-like kinetic
