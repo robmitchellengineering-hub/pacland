@@ -76,6 +76,21 @@ theorem wilsonAction_gibbs_factorizes (β : ℝ) {P : Type*} [Fintype P]
   rw [Finset.mul_sum]
   rw [Real.exp_sum]
 
+/-- **The transfer-matrix classification: the shared (time-like) plaquette vs the space-like bulk.** The full
+`wilsonAction`'s Gibbs weight factors as the shared plaquette's Boltzmann weight
+`exp(−β·wilsonPlaquette (U p₀))` (the transfer kernel — the plaquette crossing the reflection/time plane,
+whose action `1 − Re Tr(U p₀)` is `1 − 2·s3Inner`) times the product of the space-like kinetic weights over
+the remaining plaquettes. This splits `wilsonAction_gibbs_factorizes` at the distinguished shared plaquette
+`p₀` (Mathlib's `Finset.mul_prod_erase`). The remaining identification — `Re Tr(U p₀) = 2·s3Inner z w`, so
+that `exp(−β·wilsonPlaquette (U p₀)) = transferKernel β z w` exactly — is the missing trace/S³ bridge. -/
+theorem wilsonAction_gibbs_classified (β : ℝ) {P : Type*} [Fintype P] [DecidableEq P]
+    (U : P → Matrix.specialUnitaryGroup (Fin 2) ℂ) (p₀ : P) :
+    Real.exp (-β * wilsonAction U) =
+      Real.exp (-β * wilsonPlaquette (U p₀)) * ∏ p ∈ (Finset.univ.erase p₀), Real.exp (-β * wilsonPlaquette (U p)) := by
+  rw [wilsonAction_gibbs_factorizes]
+  rw [← Finset.mul_prod_erase (s := Finset.univ) (f := fun p => Real.exp (-β * wilsonPlaquette (U p)))
+    (a := p₀) (Finset.mem_univ p₀)]
+
 /-- **The trace invariance under the reflection Θ** — the geometric reflection maps the SU(2) holonomy to
 its inverse (the conjugate transpose `Matrix.conjTranspose U`), and the real part of the trace is invariant:
 `Re Tr(Uᴴ) = Re Tr U`. This is the specific version of the reflection symmetry for the Wilson plaquette
@@ -435,6 +450,27 @@ theorem hTheta_reflected_correlation (β : ℝ) (g : Metric.sphere (0 : ℂ × �
       = ∫ z₀ : Metric.sphere (0 : ℂ × ℂ) 1, ∫ z₁ : Metric.sphere (0 : ℂ × ℂ) 1,
         g z₀ * g z₁ * transferKernel β z₀ z₁ ∂su2Haar ∂su2Haar := by
   rw [MeasureTheory.integral_prod (fun p => g p.1 * g p.2 * transferKernel β p.1 p.2) hg]
+
+/-- **The actual Gibbs expectation is the heat kernel's quadratic form.** The two-slice Haar integral
+(the `hTheta_reflected_correlation` measure half — the interacting Gibbs expectation of the observable `g`)
+equals `exp(−β)` times the integral of `g ⊗ g` against the heat kernel `exp(2β·s3Inner)`, by
+`transferKernel_eq_heat_kernel`. This is the measure→kernel connection's concrete step: the interacting
+measure's reflected correlation is visibly the heat kernel's quadratic form, not a `def`-only product. -/
+theorem gibbs_expectation_eq_heat_kernel_quadratic (β : ℝ) (g : Metric.sphere (0 : ℂ × ℂ) 1 → ℝ)
+    [MeasureTheory.SFinite su2Haar]
+    (hg : MeasureTheory.Integrable (fun p : (Metric.sphere (0 : ℂ × ℂ) 1) × (Metric.sphere (0 : ℂ × ℂ) 1) =>
+      g p.1 * g p.2 * transferKernel β p.1 p.2) (su2Haar.prod su2Haar)) :
+    (∫ p : (Metric.sphere (0 : ℂ × ℂ) 1) × (Metric.sphere (0 : ℂ × ℂ) 1),
+        g p.1 * g p.2 * transferKernel β p.1 p.2 ∂(su2Haar.prod su2Haar))
+      = Real.exp (-β) * ∫ p : (Metric.sphere (0 : ℂ × ℂ) 1) × (Metric.sphere (0 : ℂ × ℂ) 1),
+        g p.1 * g p.2 * Real.exp (2 * β * s3Inner p.1 p.2) ∂(su2Haar.prod su2Haar) := by
+  rw [show (fun p : (Metric.sphere (0 : ℂ × ℂ) 1) × (Metric.sphere (0 : ℂ × ℂ) 1) =>
+      g p.1 * g p.2 * transferKernel β p.1 p.2) =
+      (fun p => Real.exp (-β) * (g p.1 * g p.2 * Real.exp (2 * β * s3Inner p.1 p.2))) by
+    funext p
+    rw [transferKernel_eq_heat_kernel]
+    ring]
+  rw [MeasureTheory.integral_const_mul]
 
 /-- **The reflected correlation is non-negative** — the measure-theoretic reflection positivity: the
 transfer-matrix kernel `transferKernel` is positive (the heat kernel), so the reflected correlation of a

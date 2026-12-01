@@ -460,6 +460,15 @@ theorem wilson_heat_kernel_rank_one (β θi θj : ℝ) :
   rw [show (n + 1 : ℝ) * (θi - θj) = (n + 1 : ℝ) * θi - (n + 1 : ℝ) * θj by ring]
   rw [Real.cos_sub]
 
+/-- **The diagonal character-expansion evaluation.** At `θᵢ = θⱼ = 0` the heat kernel's rank-one
+decomposition (`wilson_heat_kernel_rank_one`) evaluates to the partition-function identity
+`exp(2β) = I₀(2β) + 2·Σₙ Iₙ₊₁(2β)` (each rank-one mode contributes `cos² + sin² = 1`). This is the
+`Σ Iₙ·cₙ²` series evaluated at the diagonal — the trace of the transfer kernel. -/
+theorem heat_kernel_diagonal_expansion (β : ℝ) :
+    Real.exp (2 * β) = besselI 0 (2 * β) + 2 * ∑' n : ℕ, besselI (n + 1) (2 * β) := by
+  have h := wilson_heat_kernel_rank_one β 0 0
+  simpa [Real.cos_zero, Real.sin_zero, Real.cos_sub] using h
+
 /-- **The Fourier ingredient `∫₀^π cos(kθ) dθ = 0`** for `k ≠ 0` — via Mathlib's Chebyshev orthogonality
 (the `integral_measureT_eq_integral_cos` change of variables plus `Tₖ(cos θ) = cos(kθ)`). -/
 theorem integral_cos_of_ne_zero {k : ℕ} (hk : k ≠ 0) :
