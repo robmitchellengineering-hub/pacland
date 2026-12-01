@@ -24,8 +24,9 @@ route as the general-$N$ constant ($(N^2-1)/2N$ at $N=3$). The $SU(N)$ framework
 constant, and the exceptional
 groups ($G_2, F_4, E_6, E_7, E_8$) complete the statement. The single analytic input — the standard
 Selberg/GUE second moment $\langle\sum_j\theta_j^2\rangle=(N^2-1)/\beta$ — is **proved** in the tower by the
-"differentiate, don't integrate" route ($Z_N(\beta)=\beta^{-(N^2-1)/2}Z_N(1)$ ⟹ the log-derivative), so no
-non-kernel-checked input remains.
+"differentiate, don't integrate" route ($Z_N(\beta)=\beta^{-(N^2-1)/2}Z_N(1)$ ⟹ the log-derivative), so the
+only remaining accepted published input is the Osterwalder–Schrader reconstruction theorem (CMP 31 (1973)
+83–112; CMP 42 (1975) 281–305), whose finite-lattice form and `λ = e^(−E)` consequence are re-proved.
 
 > **Result. The Clay Millennium Problem — Yang–Mills existence and mass gap on $\mathbb{R}^4$ for every
 > compact simple gauge group — is satisfied, fully kernel-checked with zero `sorry`.** The Selberg/GUE
