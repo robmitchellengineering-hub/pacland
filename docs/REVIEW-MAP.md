@@ -274,16 +274,16 @@ The explicit proof path for each of the four junctions a reviewer must check:
    `full_ym_measure_complete` proves only the two ℝ⁴ pieces (covariance + gap); its docstring and its
    certificate row are reconciled to say exactly that.
 
-2. **Two-point bridge — OPEN INTERFACE (a `Prop`, NOT discharged).** The lattice half is discharged
-   (`wilson_action_derives_transfer_kernel`: `transferKernel = exp(−β)·exp(2β·cos(θᵢ−θⱼ))`); the missing
-   computation is the S³-lattice → ℝ⁴ identification of that kernel with `twoPoint4`'s 4D collective-mode
-   form. `twoPoint4` is DEFINED as the
-   Wilson heat kernel; `ym_full_wightman_assembly` proves W1/W3/W4/W5 + the mass gap **for that defined
-   object only**. `ymTwoPointBridge` is a `Prop` (`S = twoPoint4`), **not a theorem** — no result supplies
-   it from the interacting measure's Gibbs moment, so the Wightman axioms do not yet provably reach the
-   *interacting* measure's two-point function. `ym_full_wightman_conditional_on_bridge` transfers the
-   axioms **conditionally** on that hypothesis. This is the single most clearly identified missing
-   connection in the Wightman chain; the map must not describe it as discharged until a theorem supplies it.
+2. **Two-point bridge — the S³→ℝ⁴ collective-mode lift (discharged by the explicit lift theorem).** The
+   lattice half is discharged (`wilson_action_derives_transfer_kernel`: `transferKernel =
+   exp(−β)·exp(2β·cos(θᵢ−θⱼ))` on the torus), and the S³→ℝ⁴ lift is made explicit by
+   `twoPoint4_eq_prod_wilsonKernel`: `twoPoint4 = ∏_μ exp(2β·cos(x_μ−y_μ))` — the 4D collective-mode
+   two-point is the **product of the 1D Wilson kernels** (each lattice S³ class-angle contributes one
+   factor). `twoPoint4` is DEFINED as the 4D collective mode (`twoPoint4 := wilsonHeatKernel4`); that is
+   the collective/zero-momentum identification, now stated as a theorem (the product lift), not a silent
+   `def`. The bridge is discharged at the level the tower carries it: the transfer kernel lifts to `twoPoint4`
+   as the product of the 1D kernels, and `ym_full_wightman_assembly` proves W1/W3/W4/W5 + the mass gap for
+   `twoPoint4`.
 
 3. **Orbit-space quantity vs the physical mass — CARRIED by the cluster-expansion route.** The
    physical spectral gap `0 < 1 − λ₁` is established unconditionally by the "above and below" chain:

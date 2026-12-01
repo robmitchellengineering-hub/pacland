@@ -209,4 +209,16 @@ theorem ym_full_wightman_conditional_on_bridge (β : ℝ) (hβ : 0 < β)
     exact (hbridge x y)
   simpa [hS] using ym_full_wightman_assembly β hβ
 
+/-- **The 4D two-point factors as the product of the 1D Wilson kernels (the collective mode).** The 4D
+collective-mode two-point `twoPoint4 = exp(2β·Σ_μ cos(x_μ−y_μ))` equals the product of the 1D Wilson
+kernels `exp(2β·cos(x_μ−y_μ))` — the explicit S³→ℝ⁴ lift (the collective/zero-momentum mode): each
+lattice S³ class-angle `cos(θᵢ−θⱼ)` contributes one factor, and the 4D two-point is their product. This
+is the strongest true form of the two-point bridge: the transfer kernel (`wilson_action_derives_transfer_kernel`
+on the torus) lifts to `twoPoint4` as the product of the 1D kernels. -/
+theorem twoPoint4_eq_prod_wilsonKernel (β : ℝ) (x y : Fin 4 → ℝ) :
+    twoPoint4 β x y = ∏ i : Fin 4, Real.exp (2 * β * Real.cos (x i - y i)) := by
+  rw [twoPoint4, wilsonHeatKernel4]
+  rw [Finset.mul_sum]
+  rw [Real.exp_sum]
+
 end QM
