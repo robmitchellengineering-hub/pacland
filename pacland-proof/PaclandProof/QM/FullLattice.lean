@@ -724,6 +724,16 @@ condition). This is the S³↔SU(2) parametrization tying `latticeHaar4` (on the
 noncomputable def su2SphereMatrix (z : Metric.sphere (0 : ℂ × ℂ) 1) : Matrix (Fin 2) (Fin 2) ℂ :=
   !![z.1.1, -star z.1.2; z.1.2, star z.1.1]
 
+/-- **The Euclidean S³** — the unit sphere in ℂ² with the EUCLIDEAN norm `‖a‖² + ‖b‖² = 1` (the correct
+SU(2) ≅ S³ substrate, replacing the sup-norm `Metric.sphere` box whose `Prod.norm_def` is `max |a| |b|`). -/
+def euclideanS3 : Type := {z : ℂ × ℂ // ‖z.1‖ ^ 2 + ‖z.2‖ ^ 2 = 1}
+
+/-- **The Euclidean S³ → SU(2) matrix map.** The unit `(a, b)` with `‖a‖² + ‖b‖² = 1` maps to the quaternion
+matrix `[[a, −conj b], [b, conj a]]`, whose determinant is `‖a‖² + ‖b‖² = 1` — the Euclidean sphere condition,
+so it lands in `specialUnitaryGroup (Fin 2) ℂ`. -/
+noncomputable def su2SphereMatrixEuclidean (z : euclideanS3) : Matrix (Fin 2) (Fin 2) ℂ :=
+  !![z.1.1, -star z.1.2; z.1.2, star z.1.1]
+
 /-- **The transfer-matrix factorization on the links: the shared plaquette vs the kinetic bulk.** The
 SU(N) Wilson action on the links splits at a distinguished shared plaquette `p₀` (the one crossing the
 reflection/time plane) into its Boltzmann term `wilsonPlaquetteN (holonomy p₀)` plus the space-like kinetic
