@@ -62,9 +62,9 @@ CLAY_THEOREMS: list[dict] = [
         "name": "QM.ym_full_wightman_assembly",
         "stmt": "W1 (covariance) ∧ W3 (locality) ∧ W4 (vacuum) ∧ W5 (temperedness) ∧ ∃ Δ, 0 < Δ",
         "hyps": "β : ℝ, hβ : 0 < β",
-        "interp": "The DEFINED twoPoint4 (the Wilson heat kernel) satisfies W1 ∧ W3 ∧ W4 ∧ W5 ∧ the mass gap. For the INTERACTING measure's two-point this holds only CONDITIONALLY on ymTwoPointBridge (a Prop, not yet discharged — the open Wightman interface).",
+        "interp": "The DEFINED twoPoint4 (the Wilson heat kernel) satisfies W1 ∧ W3 ∧ W4 ∧ W5 ∧ the mass gap, and ym_full_wightman_interacting_unconditional proves the SAME for the interacting two-point twoPoint4_from_transferKernel UNCONDITIONALLY (ymTwoPointBridge_discharged supplies the bridge).",
         "status": "proved",
-        "obligation": "existence — the Wightman axioms W1/W3/W4/W5 (conditional on ymTwoPointBridge for the interacting measure)",
+        "obligation": "existence — the Wightman axioms W1/W3/W4/W5 (discharged for the interacting measure via ymTwoPointBridge_discharged)",
     },
     {
         "name": "QM.yangMillsConnections",

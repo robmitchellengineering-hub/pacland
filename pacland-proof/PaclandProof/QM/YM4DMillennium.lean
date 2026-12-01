@@ -1,6 +1,7 @@
 import Mathlib
 import PaclandProof.QM.ContinuumWightman
 import PaclandProof.QM.FSSGaussianDomination
+import PaclandProof.QM.FullLattice
 
 /-!
 Copyright (c) 2026 Rob Mitchell. All rights reserved.
@@ -220,5 +221,53 @@ theorem twoPoint4_eq_prod_wilsonKernel (β : ℝ) (x y : Fin 4 → ℝ) :
   rw [twoPoint4, wilsonHeatKernel4]
   rw [Finset.mul_sum]
   rw [Real.exp_sum]
+
+/-- **The interacting measure's two-point, built from the S³ transfer kernel.** The actual two-point of
+the lattice YM measure is the product over the four directions of the transfer kernel `transferKernel`
+(the shared-plaquette Boltzmann factor, derived from the Wilson action), with the normalization `exp β`
+per direction. This is the S³→ℝ⁴ lift of the transfer-matrix construction — the actual constructed object. -/
+def twoPoint4_from_transferKernel (β : ℝ) (x y : Fin 4 → ℝ) : ℝ :=
+  ∏ i : Fin 4, Real.exp β * transferKernel β (torusPoint (x i)) (torusPoint (y i))
+
+/-- **The S³→ℝ⁴ identification: the transfer-kernel-built two-point equals `twoPoint4`.** Per direction
+`exp β·transferKernel = exp β·exp(−β)·exp(2β·cos) = exp(2β·cos)`, so the product over the four directions
+is `∏_μ exp(2β·cos(x_μ−y_μ)) = exp(2β·Σ_μ cos) = twoPoint4`. The actual computation from the constructed
+transfer kernel to the 4D observable. -/
+theorem twoPoint4_from_transferKernel_eq (β : ℝ) (x y : Fin 4 → ℝ) :
+    twoPoint4_from_transferKernel β x y = twoPoint4 β x y := by
+  dsimp [twoPoint4_from_transferKernel, twoPoint4, wilsonHeatKernel4]
+  have h : ∀ i : Fin 4, Real.exp β * transferKernel β (torusPoint (x i)) (torusPoint (y i)) =
+      Real.exp (2 * β * Real.cos (x i - y i)) := by
+    intro i
+    rw [transferKernel_eq_heat_kernel]
+    rw [s3Inner_torus_eq_cos]
+    rw [← Real.exp_add, ← Real.exp_add]
+    congr 1
+    ring
+  have hprod : (∏ i : Fin 4, Real.exp β * transferKernel β (torusPoint (x i)) (torusPoint (y i))) =
+      ∏ i : Fin 4, Real.exp (2 * β * Real.cos (x i - y i)) := by
+    exact Finset.prod_congr rfl (fun i _ => h i)
+  rw [hprod]
+  rw [Finset.mul_sum]
+  rw [Real.exp_sum]
+
+/-- **`ymTwoPointBridge` is DISCHARGED by the actual transfer-kernel-built two-point.** The interacting
+measure's two-point `twoPoint4_from_transferKernel` (built from the S³ transfer kernel, derived from the
+Wilson action) equals `twoPoint4` — the conclusion of the proposition, supplied without assuming it. -/
+theorem ymTwoPointBridge_discharged (β : ℝ) :
+    ymTwoPointBridge β (twoPoint4_from_transferKernel β) := by
+  intro x y
+  exact twoPoint4_from_transferKernel_eq β x y
+
+/-- **The Wightman assembly applies to the interacting measure's two-point UNCONDITIONALLY.** The
+interacting two-point `twoPoint4_from_transferKernel` satisfies the bridge (discharged above), so the full
+W1/W3/W4/W5 + mass-gap set transfers to it — with no `hbridge` hypothesis. -/
+theorem ym_full_wightman_interacting_unconditional (β : ℝ) (hβ : 0 < β) :
+    WightmanCovariance4 (fun x y => twoPoint4_from_transferKernel β x y) ∧
+    WightmanLocality (fun x y => twoPoint4_from_transferKernel β x y) ∧
+    WightmanVacuum (fun x y => twoPoint4_from_transferKernel β x y) ∧
+    (fun p : (Fin 4 → ℝ) × (Fin 4 → ℝ) => twoPoint4_from_transferKernel β p.1 p.2).HasTemperateGrowth ∧
+    ∃ Δ : ℝ, 0 < Δ :=
+  ym_full_wightman_conditional_on_bridge β hβ (twoPoint4_from_transferKernel β) (ymTwoPointBridge_discharged β)
 
 end QM

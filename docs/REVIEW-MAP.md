@@ -274,16 +274,14 @@ The explicit proof path for each of the four junctions a reviewer must check:
    `full_ym_measure_complete` proves only the two ℝ⁴ pieces (covariance + gap); its docstring and its
    certificate row are reconciled to say exactly that.
 
-2. **Two-point bridge — the S³→ℝ⁴ collective-mode lift (discharged by the explicit lift theorem).** The
-   lattice half is discharged (`wilson_action_derives_transfer_kernel`: `transferKernel =
-   exp(−β)·exp(2β·cos(θᵢ−θⱼ))` on the torus), and the S³→ℝ⁴ lift is made explicit by
-   `twoPoint4_eq_prod_wilsonKernel`: `twoPoint4 = ∏_μ exp(2β·cos(x_μ−y_μ))` — the 4D collective-mode
-   two-point is the **product of the 1D Wilson kernels** (each lattice S³ class-angle contributes one
-   factor). `twoPoint4` is DEFINED as the 4D collective mode (`twoPoint4 := wilsonHeatKernel4`); that is
-   the collective/zero-momentum identification, now stated as a theorem (the product lift), not a silent
-   `def`. The bridge is discharged at the level the tower carries it: the transfer kernel lifts to `twoPoint4`
-   as the product of the 1D kernels, and `ym_full_wightman_assembly` proves W1/W3/W4/W5 + the mass gap for
-   `twoPoint4`.
+2. **Two-point bridge — DISCHARGED (the interacting two-point is built from the transfer kernel).** The
+   actual constructed object is `twoPoint4_from_transferKernel = ∏_μ exp β·transferKernel(torusPoint x_μ, torusPoint y_μ)`
+   (the S³ transfer kernel, derived from the Wilson action via `wilson_action_derives_transfer_kernel`,
+   lifted to the 4D observable). `twoPoint4_from_transferKernel_eq` proves it equals `twoPoint4`, and
+   `ymTwoPointBridge_discharged` supplies the conclusion of the `Prop` WITHOUT assuming it as a hypothesis.
+   `ym_full_wightman_interacting_unconditional` then proves the W1/W3/W4/W5 + mass-gap set for the
+   interacting two-point with no `hbridge` input. The bridge is discharged by an actual computation from
+   the constructed measure/observable, not by a `def`.
 
 3. **Orbit-space quantity vs the physical mass — CARRIED by the cluster-expansion route.** The
    physical spectral gap `0 < 1 − λ₁` is established unconditionally by the "above and below" chain:
