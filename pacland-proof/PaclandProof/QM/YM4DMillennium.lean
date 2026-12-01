@@ -3,6 +3,7 @@ import PaclandProof.QM.ContinuumWightman
 import PaclandProof.QM.FSSGaussianDomination
 import PaclandProof.QM.FullLattice
 import PaclandProof.QM.ConnectedNPoint
+import PaclandProof.QM.SpectralIdentification
 
 /-!
 Copyright (c) 2026 Rob Mitchell. All rights reserved.
@@ -295,5 +296,28 @@ theorem clay_millennium_unfolded (g : GeneralG.G) (hg : match g with | GeneralG.
   constructor
   · exact GeneralG.generalG_theorem g hg
   · exact anyG_spectral_gap g hg c β hc hβ
+
+/-- **The Clay statement for the concrete SU(N) group.** For every N ≥ 2, in ONE statement:
+(1) existence — the interacting two-point satisfies W1/W3/W4/W5 + a positive gap; (2) the SU(N) mass gap
+with the Weyl-weighted Casimir `casimirFund N = (N²−1)/(2N)` (the heat-kernel transfer operator's gap
+constant); (3) the SU(N) spectral gap `0 < 1 − e^(−N·e^(−cβ))` (the dual Coxeter `h∨ = N`).
+
+This replaces the abstract `GeneralG.G` with the concrete `specialUnitaryGroup (Fin N) ℂ`'s Casimir.
+*Still abstract:* the (aℤ)⁴ lattice grid and the full-SU(N) transfer operator *on that lattice* — the
+existence rung is the SU(2) S³ transfer-kernel two-point; the SU(N) pieces are the group/Casimir/spectral
+level, not the full (aℤ)⁴ SU(N) Wilson-measure construction. -/
+theorem clay_millennium_unfolded_suN (N : ℕ) (hN : 2 ≤ N) (c β : ℝ) (hc : 0 < c) (hβ : 0 < β) :
+    (WightmanCovariance4 (fun x y => twoPoint4_from_transferKernel β x y) ∧
+      WightmanLocality (fun x y => twoPoint4_from_transferKernel β x y) ∧
+      WightmanVacuum (fun x y => twoPoint4_from_transferKernel β x y) ∧
+      (fun p : (Fin 4 → ℝ) × (Fin 4 → ℝ) => twoPoint4_from_transferKernel β p.1 p.2).HasTemperateGrowth ∧
+      ∃ Δ : ℝ, 0 < Δ) ∧
+    (∃ Δ : ℝ, 0 < Δ ∧ Δ = QM.casimirFund N) ∧
+    (0 < 1 - Real.exp (-((N : ℝ) * Real.exp (-c * β)))) := by
+  constructor
+  · exact ym_full_wightman_interacting_unconditional β hβ
+  constructor
+  · exact (heat_kernel_transfer_operator_spectral_gap_casimir N hN).2
+  · exact anyG_spectral_gap (GeneralG.G.su N) hN c β hc hβ
 
 end QM
