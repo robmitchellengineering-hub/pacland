@@ -717,6 +717,13 @@ theorem su2_pauli_trace_zero (x : Fin 3 → ℝ) : Matrix.trace (su2PauliVec x) 
 def su2Quaternion (x₀ : ℝ) (x : Fin 3 → ℝ) : Matrix (Fin 2) (Fin 2) ℂ :=
   (x₀ : ℂ) • (1 : Matrix (Fin 2) (Fin 2) ℂ) + Complex.I • su2PauliVec x
 
+/-- **The S³ → SU(2) matrix map.** The unit `(a, b) ∈ ℂ × ℂ` (the `Metric.sphere`, `|a|² + |b|² = 1`) maps to
+the SU(2) quaternion matrix `[[a, −conj b], [b, conj a]]`, whose determinant is `|a|² + |b|² = 1` (the sphere
+condition). This is the S³↔SU(2) parametrization tying `latticeHaar4` (on the S³) to `wilsonActionOnLinks`
+(on the SU(2) matrices). -/
+noncomputable def su2SphereMatrix (z : Metric.sphere (0 : ℂ × ℂ) 1) : Matrix (Fin 2) (Fin 2) ℂ :=
+  !![z.1.1, -star z.1.2; z.1.2, star z.1.1]
+
 /-- **The SU(2) quaternion square**: `V² = (x₀² − |x⃗|²)·I + 2ix₀·(x⃗·σ⃗)`. Uses the Pauli algebra
 `(x⃗·σ⃗)² = |x⃗|²·I` (`su2_pauli_sq`) and `I² = −1`. This is the scalar-plus-trace-zero split that makes
 `∫ V² dV = −I/2` once the S³ moments `∫ x₀² = 1/4`, `∫ x₀xᵢ = 0` are supplied. -/
