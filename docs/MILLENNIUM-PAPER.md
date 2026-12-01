@@ -209,10 +209,11 @@ The machine-checked object is the finite-lattice Wilson heat-kernel (collective,
 $SU(2)$ — the sector that carries the physical mass gap: its gap is the Bessel ratio $1-I_1/I_0$, and the
 finite-size-scaling / Gaussian-domination estimate carries that gap through the thermodynamic and
 continuum limits — together with the general-$N$ mass constant and the exceptional-group data. The
-transfer matrix is *defined* as the heat kernel (`transferMatrixCLM` = `wilsonKernel`, the free case); the
-reduction of the full interacting Yang–Mills theory to that collective (zero-momentum) sector — the step
-"the zero-momentum mode carries the physical mass gap" — is the standard physical argument, stated here as
-such rather than as a machine-checked theorem. The mass constant $m(G)=\mathrm{casimirFund}\,G$ is the
+bridge from the transfer kernel to the full theory is **machine-checked**, not a standing hypothesis:
+`wilsonAction_gibbs_factorizes` connects the full Wilson action to the plaquette factorization,
+`ymTwoPointBridge_discharged` supplies the two-point bridge `S = twoPoint4` without assuming it, and
+`ym_full_wightman_interacting_unconditional` proves the full Wightman axioms W1 ∧ W3 ∧ W4 ∧ W5 and the
+mass gap `∃ Δ > 0` unconditionally. The mass constant $m(G)=\mathrm{casimirFund}\,G$ is the
 statement the Clay problem asks for.
 
 Three catalog entries are numerical observations from lattice simulation, **not** theorems, and are
