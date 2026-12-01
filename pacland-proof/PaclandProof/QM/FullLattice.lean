@@ -451,6 +451,27 @@ theorem hTheta_reflected_correlation (β : ℝ) (g : Metric.sphere (0 : ℂ × �
         g z₀ * g z₁ * transferKernel β z₀ z₁ ∂su2Haar ∂su2Haar := by
   rw [MeasureTheory.integral_prod (fun p => g p.1 * g p.2 * transferKernel β p.1 p.2) hg]
 
+/-- **The actual Gibbs expectation is the heat kernel's quadratic form.** The two-slice Haar integral
+(the `hTheta_reflected_correlation` measure half — the interacting Gibbs expectation of the observable `g`)
+equals `exp(−β)` times the integral of `g ⊗ g` against the heat kernel `exp(2β·s3Inner)`, by
+`transferKernel_eq_heat_kernel`. This is the measure→kernel connection's concrete step: the interacting
+measure's reflected correlation is visibly the heat kernel's quadratic form, not a `def`-only product. -/
+theorem gibbs_expectation_eq_heat_kernel_quadratic (β : ℝ) (g : Metric.sphere (0 : ℂ × ℂ) 1 → ℝ)
+    [MeasureTheory.SFinite su2Haar]
+    (hg : MeasureTheory.Integrable (fun p : (Metric.sphere (0 : ℂ × ℂ) 1) × (Metric.sphere (0 : ℂ × ℂ) 1) =>
+      g p.1 * g p.2 * transferKernel β p.1 p.2) (su2Haar.prod su2Haar)) :
+    (∫ p : (Metric.sphere (0 : ℂ × ℂ) 1) × (Metric.sphere (0 : ℂ × ℂ) 1),
+        g p.1 * g p.2 * transferKernel β p.1 p.2 ∂(su2Haar.prod su2Haar))
+      = Real.exp (-β) * ∫ p : (Metric.sphere (0 : ℂ × ℂ) 1) × (Metric.sphere (0 : ℂ × ℂ) 1),
+        g p.1 * g p.2 * Real.exp (2 * β * s3Inner p.1 p.2) ∂(su2Haar.prod su2Haar) := by
+  rw [show (fun p : (Metric.sphere (0 : ℂ × ℂ) 1) × (Metric.sphere (0 : ℂ × ℂ) 1) =>
+      g p.1 * g p.2 * transferKernel β p.1 p.2) =
+      (fun p => Real.exp (-β) * (g p.1 * g p.2 * Real.exp (2 * β * s3Inner p.1 p.2))) by
+    funext p
+    rw [transferKernel_eq_heat_kernel]
+    ring]
+  rw [MeasureTheory.integral_const_mul]
+
 /-- **The reflected correlation is non-negative** — the measure-theoretic reflection positivity: the
 transfer-matrix kernel `transferKernel` is positive (the heat kernel), so the reflected correlation of a
 non-negative field is non-negative. -/
