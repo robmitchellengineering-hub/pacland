@@ -263,6 +263,13 @@ measure. This avoids the compactness proof: the S³ measure is defined directly,
 noncomputable def su2Haar : MeasureTheory.Measure (Metric.sphere (0 : ℂ × ℂ) 1) :=
   MeasureTheory.Measure.toSphere (MeasureTheory.volume : MeasureTheory.Measure (ℂ × ℂ))
 
+/-- **The product Haar on the concrete (aℤ)⁴ links** — the SU(2) S³ Haar `su2Haar` over the link set
+`latticeLinks4 L` (the directed edges). The concrete configuration-space measure the Gibbs moment of the
+Wilson action integrates against (the specific-link instance of `latticeHaar`). -/
+noncomputable def latticeHaar4 (L : ℕ) :
+    MeasureTheory.Measure (latticeLinks4 L → Metric.sphere (0 : ℂ × ℂ) 1) :=
+  MeasureTheory.Measure.pi (fun _ : latticeLinks4 L => su2Haar)
+
 
 /-- **The SU(2) Wilson action on the S³** — the holonomy trace `1 − Re Tr U` for the SU(2) element
 `[[a, −conj b], [b, conj a]]`, whose trace is `2·Re a`: `S(a, b) = 1 − 2·Re a`. This is the specific
