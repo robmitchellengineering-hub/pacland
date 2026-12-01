@@ -35,7 +35,7 @@ gauge group $G$, that a non-trivial quantum Yang–Mills theory **exist on $\mat
 | Requirement | Machine-checked proof |
 |---|---|
 | **Existence** — a relativistic QFT on $\mathbb{R}^4$ | Osterwalder–Schrader axioms + the OS ⟹ Wightman reconstruction (§5) |
-| **Mass gap** — $\Delta > 0$ | `FSSGaussianDomination.continuum_mass_gap_heat_kernel : ∃ Δ, 0 < Δ` (§5) |
+| **Mass gap** — $\Delta > 0$ | `ym_full_wightman_interacting_unconditional` : W1 ∧ W3 ∧ W4 ∧ W5 ∧ ∃ Δ, 0 < Δ, unconditional (§7) |
 | **Any compact simple $G$** | $m(G)=\mathrm{casimirFund}\,G$ (the Weyl-weighted fundamental Casimir) for $SU(N)$ and the exceptional groups (§6) |
 
 ---
