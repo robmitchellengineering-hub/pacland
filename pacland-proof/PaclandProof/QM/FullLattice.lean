@@ -61,6 +61,21 @@ specific lattice configuration space's action). -/
 noncomputable def wilsonAction {P : Type*} [Fintype P] (U : P → Matrix.specialUnitaryGroup (Fin 2) ℂ) : ℝ :=
   ∑ p : P, wilsonPlaquette (U p)
 
+/-- **The full Wilson action's Gibbs weight factorizes into the product of the plaquette weights.** This is
+the transfer-matrix factorization's first, exact step: `exp(−β·wilsonAction) = exp(−β·Σ_p wilsonPlaquette) =
+∏_p exp(−β·wilsonPlaquette (U p))` (the `Real.exp` of the sum is the product of the `Real.exp`). It visibly
+connects the FULL action `wilsonAction` (previously used only for its reflection symmetry) to the
+single-plaquette Boltzmann weights — of which the shared (time-like) plaquette across the reflection plane is
+`transferKernel` (`exp(−β(1−2·s3Inner))`). The remaining input is the lattice time-slice structure: the
+classification of the plaquettes into the shared (time-like) ones whose weight is `transferKernel` and the
+space-like kinetic ones, so the product factors as `transferKernel · (the kinetic product)`. -/
+theorem wilsonAction_gibbs_factorizes (β : ℝ) {P : Type*} [Fintype P]
+    (U : P → Matrix.specialUnitaryGroup (Fin 2) ℂ) :
+    Real.exp (-β * wilsonAction U) = ∏ p : P, Real.exp (-β * wilsonPlaquette (U p)) := by
+  rw [wilsonAction]
+  rw [Finset.mul_sum]
+  rw [Real.exp_sum]
+
 /-- **The trace invariance under the reflection Θ** — the geometric reflection maps the SU(2) holonomy to
 its inverse (the conjugate transpose `Matrix.conjTranspose U`), and the real part of the trace is invariant:
 `Re Tr(Uᴴ) = Re Tr U`. This is the specific version of the reflection symmetry for the Wilson plaquette
