@@ -97,20 +97,37 @@ def shiftSite {L : ℕ} [NeZero L] (s : Fin L × Fin L × Fin L × Fin L) (d : F
   | 3 => (s.1, s.2.1, s.2.2.1, s.2.2.2 + 1)
   | _ => s
 
-/-- **The plaquette↔link boundary map (the `xy` plane, plane 0).** A plaquette `(site, 0)` in the (aℤ)⁴
-lattice is bounded by four directed links — the `x`-link at the site, the `y`-link at `site + x̂`, the
-`x`-link at `site + ŷ`, and the `y`-link at the site (with the periodic `+1 mod L`). The plaquette holonomy
-is the ordered product of these four links. The remaining five planes (`xz, xw, yz, yw, zw`) are the same
-construction with the corresponding direction pairs. -/
+/-- **The two coordinate directions of a plane.** The 6 planes of the (aℤ)⁴ lattice, mapped to their
+direction pair: `xy, xz, xw, yz, yw, zw` → `(0,1), (0,2), (0,3), (1,2), (1,3), (2,3)`. -/
+def planeDirections (plane : Fin 6) : Fin 4 × Fin 4 :=
+  match plane.1 with
+  | 0 => (0, 1)
+  | 1 => (0, 2)
+  | 2 => (0, 3)
+  | 3 => (1, 2)
+  | 4 => (1, 3)
+  | _ => (2, 3)
+
+/-- **The four directed boundary links of a square in the (μ,ν)-plane.** Given the site and the two
+directions `(μ, ν)`, the unit square is bounded by: the `μ`-link at the site, the `ν`-link at `site+μ`,
+the `μ`-link at `site+ν`, and the `ν`-link at the site — with the periodic `+1 mod L`. The plaquette
+holonomy is the ordered product of these four links (with the last two inverted). -/
+def boundaryLinks {L : ℕ} [NeZero L] (s : Fin L × Fin L × Fin L × Fin L) (μ ν : Fin 4) :
+    Fin 4 → latticeLinks4 L :=
+  fun i => match i.1 with
+    | 0 => (s, μ)
+    | 1 => (shiftSite s μ, ν)
+    | 2 => (shiftSite s ν, μ)
+    | _ => (s, ν)
+
+/-- **The plaquette↔link boundary map (all 6 planes).** A plaquette `(site, plane)` in the (aℤ)⁴ lattice is
+bounded by four directed links — the four edges of the unit square in that plane (`boundaryLinks` with the
+plane's direction pair). This is the lattice geometry that makes the plaquette holonomy the ordered product
+of its four boundary links, so the Wilson action (on the plaquettes) and the Haar measure (on the links)
+sit on the same object. -/
 def plaquetteBoundary {L : ℕ} [NeZero L] (p : latticePlaquettes4 L) : Fin 4 → latticeLinks4 L :=
-  let s : Fin L × Fin L × Fin L × Fin L := p.1
-  fun i => match p.2.1 with
-    | 0 => match i.1 with
-      | 0 => (s, 0)
-      | 1 => (shiftSite s 0, 1)
-      | 2 => (shiftSite s 1, 0)
-      | _ => (s, 1)
-    | _ => (s, 0)
+  let (μ, ν) := planeDirections p.2
+  boundaryLinks p.1 μ ν
 
 /-- **The SU(N) Wilson action on the (aℤ)⁴ lattice** — the sum over the plaquettes of the polymorphic
 `wilsonPlaquetteN`, for the concrete SU(N) gauge field `U : latticePlaquettes4 L → specialUnitaryGroup (Fin N) ℂ`. -/
