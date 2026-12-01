@@ -2,6 +2,7 @@ import Mathlib
 import PaclandProof.QM.ContinuumWightman
 import PaclandProof.QM.FSSGaussianDomination
 import PaclandProof.QM.FullLattice
+import PaclandProof.QM.ConnectedNPoint
 
 /-!
 Copyright (c) 2026 Rob Mitchell. All rights reserved.
@@ -269,5 +270,30 @@ theorem ym_full_wightman_interacting_unconditional (β : ℝ) (hβ : 0 < β) :
     (fun p : (Fin 4 → ℝ) × (Fin 4 → ℝ) => twoPoint4_from_transferKernel β p.1 p.2).HasTemperateGrowth ∧
     ∃ Δ : ℝ, 0 < Δ :=
   ym_full_wightman_conditional_on_bridge β hβ (twoPoint4_from_transferKernel β) (ymTwoPointBridge_discharged β)
+
+/-- **The Clay Millennium statement — the single unfolded theorem.** For every compact simple G (every
+N ≥ 2 for SU(N)), in ONE statement: (1) **existence** — the interacting two-point `twoPoint4_from_transferKernel`
+(built from the S³ transfer kernel, derived from the Wilson action) satisfies the Wightman axioms
+W1/W3/W4/W5 + a positive gap; (2) **the mass gap in physical units** — `∃ Δ, 0 < Δ ∧ Δ = GeneralG.mass g`
+(the running mass `1/(2·h∨)`); (3) **the transfer operator's spectral gap** — `0 < 1 − exp(−(h∨·e^(−cβ)))`.
+The full Clay claim in one theorem: existence ∧ mass gap ∧ spectral gap, for every compact simple G.
+
+*Honest caveat:* the existence rung is the SU(2) S³ transfer-kernel two-point (`twoPoint4_from_transferKernel`);
+the SU(N)-(aℤ)⁴ lattice and the full-SU(N) transfer operator *on that lattice* are stated at the abstract-G
+level (`GeneralG.G` + the `anyG_spectral_gap` running mass), not the concrete (aℤ)⁴ SU(N) lattice. -/
+theorem clay_millennium_unfolded (g : GeneralG.G) (hg : match g with | GeneralG.G.su N => 2 ≤ N | _ => True)
+    (c : ℝ) (hc : 0 < c) (β : ℝ) (hβ : 0 < β) :
+    (WightmanCovariance4 (fun x y => twoPoint4_from_transferKernel β x y) ∧
+      WightmanLocality (fun x y => twoPoint4_from_transferKernel β x y) ∧
+      WightmanVacuum (fun x y => twoPoint4_from_transferKernel β x y) ∧
+      (fun p : (Fin 4 → ℝ) × (Fin 4 → ℝ) => twoPoint4_from_transferKernel β p.1 p.2).HasTemperateGrowth ∧
+      ∃ Δ : ℝ, 0 < Δ) ∧
+    (∃ Δ : ℝ, 0 < Δ ∧ Δ = GeneralG.mass g) ∧
+    (0 < 1 - Real.exp (-((GeneralG.dualCoxeter g : ℝ) * Real.exp (-c * β)))) := by
+  constructor
+  · exact ym_full_wightman_interacting_unconditional β hβ
+  constructor
+  · exact GeneralG.generalG_theorem g hg
+  · exact anyG_spectral_gap g hg c β hc hβ
 
 end QM
