@@ -883,6 +883,22 @@ theorem su2_sphere_trace (θ₁ θ₂ φ : ℝ) : Matrix.trace (su2SphereQuatern
   unfold su2SphereQuaternion
   rw [su2_quaternion_trace]
 
+/-- **The full-S³ trace/S³ identification (off the torus): `Re Tr V = 2·x₀`.** The real part of the
+quaternion trace is `2·x₀` (the scalar part) — from `su2_quaternion_trace`. On S³ `x₀` is the S³ inner
+product with the identity `(1,0)`, so this is the full-S³ form of `Re Tr U = 2·s3Inner U (1,0)` that the
+torus `cos θ` specializes. -/
+theorem su2_quaternion_trace_re (x₀ : ℝ) (x : Fin 3 → ℝ) :
+    (Matrix.trace (su2Quaternion x₀ x)).re = 2 * x₀ := by
+  rw [su2_quaternion_trace x₀ x]
+  norm_num
+
+/-- **The Wilson plaquette action of the quaternion = `1 − 2·x₀`** — the transfer kernel's action
+`1 − 2·s3Inner` (off the torus): `1 − Re Tr V = 1 − 2·x₀`, so the shared plaquette's Boltzmann weight
+`exp(−β(1 − Re Tr))` equals `transferKernel`. -/
+theorem su2_quaternion_wilsonPlaquette_action (x₀ : ℝ) (x : Fin 3 → ℝ) :
+    1 - (Matrix.trace (su2Quaternion x₀ x)).re = 1 - 2 * x₀ := by
+  rw [su2_quaternion_trace_re x₀ x]
+
 /-- **The generic conjugate expansion**: `(c·1 + i·X)·B·(c·1 − i·X) = c²·B + i·c·(X·B − B·X) + X·B·X` (the
 conjugate-quaternion version of `su2_conj_generic`). Behind the conjugation average `∫ U₂BU₂⁻¹ = Tr(B)·I/2`. -/
 theorem su2_conj_inv_generic (c : ℂ) (X B : Matrix (Fin 2) (Fin 2) ℂ) :

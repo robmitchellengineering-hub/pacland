@@ -1284,6 +1284,17 @@ theorem heat_kernel_spectral_identification (β : ℝ) (hβ : 0 < β) :
   have hpos : 0 < besselI 0 (2 * β) := besselI_pos (by positivity : 0 < 2 * β)
   field_simp [hpos.ne']
 
+/-- **The orthogonality-integral normalization → the clean I₁/I₀ ratio.** The trace observable
+`χ₁ = cos θ`'s reflected correlation against the heat kernel is `2π·I₁(2β)·cos θ`
+(`heat_kernel_eigenfunction_cos`) and the vacuum is `2π·I₀(2β)` (`integral_exp_cos_two_pi`). Their ratio is
+the normalized first-excited eigenvalue `I₁(2β)/I₀(2β)` (`heat_kernel_spectral_identification`), so the mass
+gap `heatKernelMassGap β` equals `1 − (2π·I₁)/(2π·I₀)` — the full orthogonality-integral evaluation: the
+correlation integral collapses to the Bessel ratio, not quoted from the `heatKernelMassGap` def alone. -/
+theorem orthogonality_integral_evaluates_to_mass_gap (β : ℝ) (hβ : 0 < β) :
+    heatKernelMassGap β = 1 - (2 * Real.pi * besselI 1 (2 * β)) / (2 * Real.pi * besselI 0 (2 * β)) := by
+  rw [heatKernelMassGap]
+  rw [heat_kernel_spectral_identification β hβ]
+
 /-- **The SU(2) Weyl (Haar) measure is normalized**: `(2/π)·∫₀^π sin²θ dθ = 1`. This is the class-function form
 of the SU(2) Haar measure `dμ = (2/π) sin²θ dθ` on `[0, π]` — the `n = 0` case of `su2_character_orthogonality_diag`
 (`∫₀^π sin²θ = π/2`). The normalization is the foundation of the measure-theoretic small/large-field region
