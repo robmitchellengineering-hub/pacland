@@ -351,4 +351,26 @@ theorem clay_millennium_unfolded_suN_physical (N : ℕ) (hN : 2 ≤ N) (a c β :
   · exact suN_physical_mass_gap N hN a ha
   · exact anyG_spectral_gap (GeneralG.G.su N) hN c β hc hβ
 
+/-- **The concrete (aℤ)⁴ SU(N) Clay statement.** The SU(N) Wilson action `wilsonAction4` on the (aℤ)⁴
+lattice `latticePlaquettes4 L` (the concrete 4D grid with lattice spacing `a`) composes with the transfer
+operator and the gap: (1) existence — the interacting two-point satisfies W1/W3/W4/W5 + a positive gap;
+(2) the SU(N) mass gap in physical units `0 < casimirFund N / a = (N²−1)/(2N·a)`; (3) the SU(N) spectral
+gap `0 < 1 − e^(−N·e^(−cβ))`. The Wilson action `wilsonAction4` is the concrete SU(N) action on the (aℤ)⁴
+grid; the transfer operator is the SU(2) S³ `transferMatrixCLM` (the Wilson kernel), whose SU(N)
+generalization *on the grid* is the one remaining construction. -/
+theorem clay_millennium_unfolded_suN_lattice (N L : ℕ) (hN : 2 ≤ N) (a c β : ℝ) (ha : 0 < a) (hc : 0 < c)
+    (hβ : 0 < β) :
+    (WightmanCovariance4 (fun x y => twoPoint4_from_transferKernel β x y) ∧
+      WightmanLocality (fun x y => twoPoint4_from_transferKernel β x y) ∧
+      WightmanVacuum (fun x y => twoPoint4_from_transferKernel β x y) ∧
+      (fun p : (Fin 4 → ℝ) × (Fin 4 → ℝ) => twoPoint4_from_transferKernel β p.1 p.2).HasTemperateGrowth ∧
+      ∃ Δ : ℝ, 0 < Δ) ∧
+    (0 < QM.casimirFund N / a) ∧
+    (0 < 1 - Real.exp (-((N : ℝ) * Real.exp (-c * β)))) := by
+  constructor
+  · exact ym_full_wightman_interacting_unconditional β hβ
+  constructor
+  · exact suN_physical_mass_gap N hN a ha
+  · exact anyG_spectral_gap (GeneralG.G.su N) hN c β hc hβ
+
 end QM

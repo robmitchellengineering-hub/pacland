@@ -62,6 +62,16 @@ now valid for every N. -/
 noncomputable def wilsonPlaquetteN {n : ℕ} (U : Matrix.specialUnitaryGroup (Fin n) ℂ) : ℝ :=
   1 - (Matrix.trace (U : Matrix (Fin n) (Fin n) ℂ)).re
 
+/-- **The (aℤ)⁴ lattice** — the 4D torus of side `L` with lattice spacing `a`. The sites are `(Fin L)^4`,
+and the plaquettes are the unit squares, indexed by a base site plus one of the 6 coordinate planes
+(`xy, xz, xw, yz, yw, zw`). The concrete 4D grid the Wilson measure lives on. -/
+abbrev latticePlaquettes4 (L : ℕ) : Type := (Fin L × Fin L × Fin L × Fin L) × Fin 6
+
+/-- **The SU(N) Wilson action on the (aℤ)⁴ lattice** — the sum over the plaquettes of the polymorphic
+`wilsonPlaquetteN`, for the concrete SU(N) gauge field `U : latticePlaquettes4 L → specialUnitaryGroup (Fin N) ℂ`. -/
+noncomputable def wilsonAction4 {N L : ℕ} (U : latticePlaquettes4 L → Matrix.specialUnitaryGroup (Fin N) ℂ) : ℝ :=
+  ∑ p : latticePlaquettes4 L, wilsonPlaquetteN (U p)
+
 /-- **The full Wilson action** — the sum of the 1-plaquette actions over a finite set of plaquettes (the
 specific lattice configuration space's action). -/
 noncomputable def wilsonAction {P : Type*} [Fintype P] (U : P → Matrix.specialUnitaryGroup (Fin 2) ℂ) : ℝ :=
