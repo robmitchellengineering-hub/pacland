@@ -748,6 +748,34 @@ theorem su2SphereMatrixEuclidean_det (z : euclideanS3) :
   · simp [Complex.add_im, Complex.mul_re, Complex.mul_im, Complex.conj_re, Complex.conj_im]
     ring
 
+/-- **The Euclidean S³ → SU(2) map is unitary.** `Uᴴ·U = 1` — the quaternion matrix `[[a, −conj b], [b, conj a]]`
+is unitary, via the sphere condition `|a|² + |b|² = 1` on the diagonal and the cross-term cancellation off
+the diagonal. Combined with `su2SphereMatrixEuclidean_det` (det = 1), the map lands in
+`specialUnitaryGroup (Fin 2) ℂ`. -/
+theorem su2SphereMatrixEuclidean_unitary (z : euclideanS3) :
+    Matrix.conjTranspose (su2SphereMatrixEuclidean z) * su2SphereMatrixEuclidean z = 1 := by
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [su2SphereMatrixEuclidean, Matrix.conjTranspose_apply,
+    Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply_eq]
+  · have h := z.2
+    apply Complex.ext
+    · simp [Complex.add_re, Complex.mul_re, Complex.mul_im, Complex.conj_re, Complex.conj_im]
+      rw [← Complex.normSq_eq_norm_sq, ← Complex.normSq_eq_norm_sq] at h
+      rw [Complex.normSq_apply, Complex.normSq_apply] at h
+      nlinarith [h]
+    · simp [Complex.add_im, Complex.mul_re, Complex.mul_im, Complex.conj_re, Complex.conj_im]
+      ring
+  · ring
+  · ring
+  · have h := z.2
+    apply Complex.ext
+    · simp [Complex.add_re, Complex.mul_re, Complex.mul_im, Complex.conj_re, Complex.conj_im]
+      rw [← Complex.normSq_eq_norm_sq, ← Complex.normSq_eq_norm_sq] at h
+      rw [Complex.normSq_apply, Complex.normSq_apply] at h
+      nlinarith [h]
+    · simp [Complex.add_im, Complex.mul_re, Complex.mul_im, Complex.conj_re, Complex.conj_im]
+      ring
+
 /-- **The transfer-matrix factorization on the links: the shared plaquette vs the kinetic bulk.** The
 SU(N) Wilson action on the links splits at a distinguished shared plaquette `p₀` (the one crossing the
 reflection/time plane) into its Boltzmann term `wilsonPlaquetteN (holonomy p₀)` plus the space-like kinetic
