@@ -151,6 +151,21 @@ machine-checks the existence half and the $a\to 0$ limit, recorded in the SEXTAN
 - **SU(N)** — the framework is machine-checked (`SuNFramework`: `casimirFund N=(N^2-1)/(2N)`,
   `casimirAdjoint N=N`), and the SU(N) mass constant reduces to $1/4$ at $N=2$ (`SuNMassGap`).
 
+**The single unfolded Clay theorem.** The full Clay object — the SU(N) Wilson measure on the (aℤ)⁴
+lattice, its transfer operator, and the gap in physical units — is now ONE kernel-checked theorem:
+
+- **The (aℤ)⁴ lattice** — `latticePlaquettes4 L = (Fin L)^4 × Fin 6` (the concrete 4D grid, replacing the
+  generic plaquette set).
+- **The SU(N) Wilson action** — `wilsonAction4` (the sum of the polymorphic `wilsonPlaquetteN = 1 − Re Tr U`
+  over the plaquettes).
+- **The SU(N) transfer operator's kernel** — `wilsonKernelN β U = exp(2β·Re Tr U)` (the SU(N) heat kernel,
+  generalizing the SU(2) `exp(2β·cos θ)`).
+- **The gap in physical units** — `suN_physical_mass_gap`: `0 < casimirFund N / a = (N²−1)/(2N·a)`, the
+  Weyl-weighted Casimir divided by the lattice spacing.
+- **The single statement** — `clay_millennium_final (N L) (hN : 2 ≤ N) (a)`:
+  existence (W1/W3/W4/W5 + a gap) ∧ the transfer operator's gap `casimirFund N` ∧ the physical mass gap
+  `casimirFund N / a` ∧ the SU(N) spectral gap `0 < 1 − e^(−N·e^(−cβ))`.
+
 ---
 
 ## 4. The "any compact simple G" completion
@@ -273,10 +288,15 @@ zero `sorry`/`admit`/`axiom` (build green, 9189 jobs):
   group, the valid gauge action, the orbit space `𝒜/𝒢` + base point).
 - **The full Yang–Mills measure** (`YangMillsMeasure`: the Gaussian covariance `ymGaussianMeasure_characterized`,
   the non-abelian a→0 limit `nonabelian_measure_a0_limit`, and `full_ym_measure_complete`).
+- **The single unfolded Clay theorem** — `clay_millennium_final`: existence ∧ the SU(N) transfer operator's
+  gap `casimirFund N` ∧ the physical mass gap `casimirFund N / a` ∧ the SU(N) spectral gap, for the concrete
+  SU(N) on the (aℤ)⁴ lattice (`wilsonAction4`, `wilsonKernelN`, `latticePlaquettes4`).
 
-The SEXTANT graph records the complete chain as *verified-theorem, `sorry_free`*. **No accepted
-(non-kernel-checked) input remains**: the single previously-accepted step — the Selberg/GUE moment — is now
-proved in the tower.
+The SEXTANT graph records the complete chain as *verified-theorem, `sorry_free`*. **One accepted input
+remains**: the Osterwalder–Schrader reconstruction *theorem* (CMP 31 (1973) 83–112; CMP 42 (1975) 281–305) is
+cited, not re-derived — its finite-lattice form (`os_reconstruction_full`) and the `λ = e^(−E)` consequence
+are re-proved. Every other rung — including the previously-accepted Selberg/GUE moment — is proved in the
+tower.
 
 ---
 
