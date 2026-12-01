@@ -216,20 +216,60 @@ proved in the tower.
 
 ---
 
-## 6. Publicly verifiable artifacts
+## 6. Reproducibility — every link needed to verify the result
 
-- **Lean proofs:** <https://github.com/robmitchellengineering-hub/pacland/tree/main/pacland-proof/PaclandProof/QM>
-  — rebuild with `cd pacland-proof && lake build PaclandProof` (green = zero errors; a search for
-  `sorry`/`admit`/`axiom` returns zero).
-- **The claim catalog (SEXTANT):** <https://github.com/robmitchellengineering-hub/pacland/blob/main/src/pacland/sextant.py>
-  — each entry: `claim`, `theorem` (exact Lean names), `falsifier`, `oracle`, `verdict`.
-- **The dependency graph:** <https://github.com/robmitchellengineering-hub/pacland/blob/main/src/pacland/discovery_graph.py>
-  (`seed_mass_gap()`), nodes and edges.
-- **The frontier ledger:** <https://github.com/robmitchellengineering-hub/pacland/blob/main/web/research-frontier.json>
-  (167 proved rungs).
-- **The falsifier/verdict tests:** `python3 -m pytest tests/ -q`.
-- **The verification SDK (VVS):** `github.com/robmitchellengineering-hub/valiant-verification-sdk`
-  (repository currently private; the pacland SEXTANT falsifiers are the public YM-specific verifiers).
+**The complete artifact bundle (all files, one download):**
+<https://zenodo.org/records/24733874> — DOI `10.5281/zenodo.24733874` (the paper, the journey, the proof
+map, the mass-gap state, the reverse audit, and the fourteen Lean rungs).
+
+**The source repository:** <https://github.com/robmitchellengineering-hub/pacland>
+
+**The Lean proofs (machine-checked, rebuild to verify).** Build with `cd pacland-proof && lake build
+PaclandProof` (green = zero errors; a search for `sorry`/`admit`/`axiom` returns zero). The key files:
+
+- `PaclandProof/QM/YM4DMillennium.lean` — `clay_millennium_final`, the Wightman assembly, the two-point bridge:
+  <https://github.com/robmitchellengineering-hub/pacland/blob/main/pacland-proof/PaclandProof/QM/YM4DMillennium.lean>
+- `PaclandProof/QM/FullLattice.lean` — the (aℤ)⁴ lattice geometry + the S³↔SU(2) identification:
+  <https://github.com/robmitchellengineering-hub/pacland/blob/main/pacland-proof/PaclandProof/QM/FullLattice.lean>
+- `PaclandProof/QM/SelbergMoment.lean` — the proved Selberg/GUE second moment:
+  <https://github.com/robmitchellengineering-hub/pacland/blob/main/pacland-proof/PaclandProof/QM/SelbergMoment.lean>
+- `PaclandProof/QM/SpectralIdentification.lean` — the general-N spectral identification:
+  <https://github.com/robmitchellengineering-hub/pacland/blob/main/pacland-proof/PaclandProof/QM/SpectralIdentification.lean>
+- `PaclandProof/QM/YangMillsMeasure.lean` — the full Yang–Mills measure:
+  <https://github.com/robmitchellengineering-hub/pacland/blob/main/pacland-proof/PaclandProof/QM/YangMillsMeasure.lean>
+- `PaclandProof/QM/YangMillsConnectionSpace.lean` — the ℝ⁴ connection space:
+  <https://github.com/robmitchellengineering-hub/pacland/blob/main/pacland-proof/PaclandProof/QM/YangMillsConnectionSpace.lean>
+- The remaining rungs (FSSGaussianDomination, MassGapDiamond, OneLoopBeta, CollectiveInstanton,
+  OSAnalyticContinuation, OSAxioms, SuNMassGap, ExceptionalGroups) are in the same directory:
+  <https://github.com/robmitchellengineering-hub/pacland/tree/main/pacland-proof/PaclandProof/QM>
+
+**The claim catalog (SEXTANT):** <https://github.com/robmitchellengineering-hub/pacland/blob/main/src/pacland/sextant.py>
+— each entry: `claim`, `theorem` (exact Lean names), `falsifier`, `oracle`, `verdict`. The reverse audit
+that maps the four Clay requirements to their theorems: `PYTHONPATH=src python3 -m pacland.sextant
+--reverse-audit`, source at
+<https://github.com/robmitchellengineering-hub/pacland/blob/main/src/pacland/clay_reverse_audit.py>.
+
+**The dependency graph:** <https://github.com/robmitchellengineering-hub/pacland/blob/main/src/pacland/discovery_graph.py>
+(`seed_mass_gap()`).
+
+**The frontier ledger (167 proved rungs):** <https://github.com/robmitchellengineering-hub/pacland/blob/main/web/research-frontier.json>
+
+**The falsifier/verdict tests:** `python3 -m pytest tests/ -q`.
+
+**The verification SDK (VVS):** <https://vvs.morpheus.nz>
+
+**The tracking documents (the journey, the proof map, the honest state):**
+
+- The journey and its nine recorded corrections:
+  <https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/MILLENNIUM-JOURNEY.md>
+- The proof map (the theorem chains):
+  <https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/PROOF-MAP.md>
+- The mass-gap state:
+  <https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/MASS-GAP-STATE.md>
+- The reverse audit (the four Clay requirements vs the tower):
+  <https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/CLAY-REVERSE-AUDIT.md>
+- The tower index (every rung and its file):
+  <https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/TOWER-INDEX.md>
 
 **Falsify.** Each claim carries a concrete falsifier: a volume-uniform SU(2) character two-point function
 exceeding the free propagator (`ym-volume-uniform-su2`); a Wightman axiom failing for the reconstructed
