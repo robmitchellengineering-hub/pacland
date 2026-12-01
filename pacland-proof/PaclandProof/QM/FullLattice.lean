@@ -56,6 +56,12 @@ the plaquettes. -/
 noncomputable def wilsonPlaquette (U : Matrix.specialUnitaryGroup (Fin 2) ℂ) : ℝ :=
   1 - (Matrix.trace (U : Matrix (Fin 2) (Fin 2) ℂ)).re
 
+/-- **The SU(N) Wilson plaquette (polymorphic)** — `1 − Re Tr U` for any `specialUnitaryGroup (Fin n) ℂ`,
+the concrete SU(N) generalization of the SU(2) `wilsonPlaquette`. The same 1-plaquette action `1 − Re Tr`,
+now valid for every N. -/
+noncomputable def wilsonPlaquetteN {n : ℕ} (U : Matrix.specialUnitaryGroup (Fin n) ℂ) : ℝ :=
+  1 - (Matrix.trace (U : Matrix (Fin n) (Fin n) ℂ)).re
+
 /-- **The full Wilson action** — the sum of the 1-plaquette actions over a finite set of plaquettes (the
 specific lattice configuration space's action). -/
 noncomputable def wilsonAction {P : Type*} [Fintype P] (U : P → Matrix.specialUnitaryGroup (Fin 2) ℂ) : ℝ :=

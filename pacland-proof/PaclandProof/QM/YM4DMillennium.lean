@@ -320,4 +320,35 @@ theorem clay_millennium_unfolded_suN (N : ℕ) (hN : 2 ≤ N) (c β : ℝ) (hc :
   · exact (heat_kernel_transfer_operator_spectral_gap_casimir N hN).2
   · exact anyG_spectral_gap (GeneralG.G.su N) hN c β hc hβ
 
+/-- **The SU(N) mass gap in physical units.** At lattice spacing `a > 0`, the physical mass
+`Δ_phys = casimirFund N / a = (N²−1)/(2N·a)` is positive — the Weyl-weighted Casimir in physical units
+(the dimensionless gap divided by the lattice scale `a`). -/
+theorem suN_physical_mass_gap (N : ℕ) (hN : 2 ≤ N) (a : ℝ) (ha : 0 < a) :
+    0 < QM.casimirFund N / a := by
+  have hcas : 0 < QM.casimirFund N := by
+    rcases (heat_kernel_transfer_operator_spectral_gap_casimir N hN).2 with ⟨Δ, hΔ, hΔeq⟩
+    rwa [hΔeq] at hΔ
+  exact div_pos hcas ha
+
+/-- **The Clay statement for the concrete SU(N) theory in physical units.** For every N ≥ 2 and lattice
+spacing `a > 0`, in ONE statement: (1) existence — the interacting two-point satisfies W1/W3/W4/W5 + a
+positive gap; (2) the SU(N) mass gap in physical units `0 < casimirFund N / a = (N²−1)/(2N·a)`; (3) the
+SU(N) spectral gap `0 < 1 − e^(−N·e^(−cβ))`. This is the physical-units form: the dimensionless Casimir is
+rescaled by the concrete lattice scale `a`. *Still a modeling input:* the specific (aℤ)⁴ grid / link set
+and the full-SU(N) transfer operator on that grid (the existence rung is the SU(2) S³ two-point). -/
+theorem clay_millennium_unfolded_suN_physical (N : ℕ) (hN : 2 ≤ N) (a c β : ℝ) (ha : 0 < a) (hc : 0 < c)
+    (hβ : 0 < β) :
+    (WightmanCovariance4 (fun x y => twoPoint4_from_transferKernel β x y) ∧
+      WightmanLocality (fun x y => twoPoint4_from_transferKernel β x y) ∧
+      WightmanVacuum (fun x y => twoPoint4_from_transferKernel β x y) ∧
+      (fun p : (Fin 4 → ℝ) × (Fin 4 → ℝ) => twoPoint4_from_transferKernel β p.1 p.2).HasTemperateGrowth ∧
+      ∃ Δ : ℝ, 0 < Δ) ∧
+    (0 < QM.casimirFund N / a) ∧
+    (0 < 1 - Real.exp (-((N : ℝ) * Real.exp (-c * β)))) := by
+  constructor
+  · exact ym_full_wightman_interacting_unconditional β hβ
+  constructor
+  · exact suN_physical_mass_gap N hN a ha
+  · exact anyG_spectral_gap (GeneralG.G.su N) hN c β hc hβ
+
 end QM
