@@ -724,6 +724,16 @@ condition). This is the S³↔SU(2) parametrization tying `latticeHaar4` (on the
 noncomputable def su2SphereMatrix (z : Metric.sphere (0 : ℂ × ℂ) 1) : Matrix (Fin 2) (Fin 2) ℂ :=
   !![z.1.1, -star z.1.2; z.1.2, star z.1.1]
 
+/-- **The transfer-matrix factorization on the links: the shared plaquette vs the kinetic bulk.** The
+SU(N) Wilson action on the links splits at a distinguished shared plaquette `p₀` (the one crossing the
+reflection/time plane) into its Boltzmann term `wilsonPlaquetteN (holonomy p₀)` plus the space-like kinetic
+sum over the remaining plaquettes. This is the on-links instance of `wilsonAction_gibbs_classified`. -/
+theorem wilsonActionOnLinks_classified {N L : ℕ} [NeZero L]
+    (U : latticeLinks4 L → Matrix.specialUnitaryGroup (Fin N) ℂ) (p₀ : latticePlaquettes4 L) :
+    wilsonActionOnLinks U = wilsonPlaquetteN (plaquetteHolonomy U p₀) +
+      ∑ p ∈ (Finset.univ.erase p₀), wilsonPlaquetteN (plaquetteHolonomy U p) := by
+  simp [wilsonActionOnLinks, Finset.sum_erase_add]
+
 /-- **The SU(2) quaternion square**: `V² = (x₀² − |x⃗|²)·I + 2ix₀·(x⃗·σ⃗)`. Uses the Pauli algebra
 `(x⃗·σ⃗)² = |x⃗|²·I` (`su2_pauli_sq`) and `I² = −1`. This is the scalar-plus-trace-zero split that makes
 `∫ V² dV = −I/2` once the S³ moments `∫ x₀² = 1/4`, `∫ x₀xᵢ = 0` are supplied. -/
