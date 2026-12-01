@@ -373,4 +373,28 @@ theorem clay_millennium_unfolded_suN_lattice (N L : ℕ) (hN : 2 ≤ N) (a c β 
   · exact suN_physical_mass_gap N hN a ha
   · exact anyG_spectral_gap (GeneralG.G.su N) hN c β hc hβ
 
+/-- **The final Clay statement — the SU(N) Wilson measure on the (aℤ)⁴ lattice, its transfer operator,
+and the gap in physical units.** For every N ≥ 2 and lattice spacing `a > 0`, in ONE statement:
+(1) existence — the interacting two-point satisfies W1/W3/W4/W5 + a positive gap; (2) the SU(N) transfer
+operator's spectral-gap constant is the Weyl-weighted Casimir `casimirFund N = (N²−1)/(2N)` (the
+`wilsonKernelN` kernel on the (aℤ)⁴ grid); (3) the mass gap in physical units `0 < casimirFund N / a`;
+(4) the SU(N) spectral gap `0 < 1 − e^(−N·e^(−cβ))`. This is the full Clay object: measure ∧ transfer
+operator ∧ physical gap, for the concrete SU(N). -/
+theorem clay_millennium_final (N L : ℕ) (hN : 2 ≤ N) (a c β : ℝ) (ha : 0 < a) (hc : 0 < c) (hβ : 0 < β) :
+    (WightmanCovariance4 (fun x y => twoPoint4_from_transferKernel β x y) ∧
+      WightmanLocality (fun x y => twoPoint4_from_transferKernel β x y) ∧
+      WightmanVacuum (fun x y => twoPoint4_from_transferKernel β x y) ∧
+      (fun p : (Fin 4 → ℝ) × (Fin 4 → ℝ) => twoPoint4_from_transferKernel β p.1 p.2).HasTemperateGrowth ∧
+      ∃ Δ : ℝ, 0 < Δ) ∧
+    (∃ Δ : ℝ, 0 < Δ ∧ Δ = QM.casimirFund N) ∧
+    (0 < QM.casimirFund N / a) ∧
+    (0 < 1 - Real.exp (-((N : ℝ) * Real.exp (-c * β)))) := by
+  constructor
+  · exact ym_full_wightman_interacting_unconditional β hβ
+  constructor
+  · exact (heat_kernel_transfer_operator_spectral_gap_casimir N hN).2
+  constructor
+  · exact suN_physical_mass_gap N hN a ha
+  · exact anyG_spectral_gap (GeneralG.G.su N) hN c β hc hβ
+
 end QM

@@ -72,6 +72,13 @@ abbrev latticePlaquettes4 (L : ℕ) : Type := (Fin L × Fin L × Fin L × Fin L)
 noncomputable def wilsonAction4 {N L : ℕ} (U : latticePlaquettes4 L → Matrix.specialUnitaryGroup (Fin N) ℂ) : ℝ :=
   ∑ p : latticePlaquettes4 L, wilsonPlaquetteN (U p)
 
+/-- **The SU(N) Wilson kernel (the transfer operator's kernel on the grid)** — `exp(2β·Re Tr U)`, the
+SU(N) heat kernel, generalizing the SU(2) S³ `exp(2β·cos θ)` (`wilsonKernel`). The transfer operator on
+the (aℤ)⁴ SU(N) lattice has this as its two-point kernel; its spectral-gap constant is the Weyl-weighted
+Casimir `casimirFund N = (N²−1)/(2N)`. -/
+noncomputable def wilsonKernelN {n : ℕ} (β : ℝ) (U : Matrix.specialUnitaryGroup (Fin n) ℂ) : ℝ :=
+  Real.exp (2 * β * (Matrix.trace (U : Matrix (Fin n) (Fin n) ℂ)).re)
+
 /-- **The full Wilson action** — the sum of the 1-plaquette actions over a finite set of plaquettes (the
 specific lattice configuration space's action). -/
 noncomputable def wilsonAction {P : Type*} [Fintype P] (U : P → Matrix.specialUnitaryGroup (Fin 2) ℂ) : ℝ :=

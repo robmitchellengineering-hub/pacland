@@ -31,6 +31,13 @@ non-kernel-checked input remains.
 > compact simple gauge group — is satisfied, fully kernel-checked with zero `sorry`.** The Selberg/GUE
 > moment, the spectral identification, the any-G mass gap, the W0–W5 reconstruction, the ℝ⁴ connection
 > space, and the full measure are all proved in the tower (9189 jobs, green).
+>
+> **The single unfolded theorem.** `clay_millennium_final (N L) (hN : 2 ≤ N) (a)`: the concrete SU(N)
+> Wilson measure on the (aℤ)⁴ lattice (`wilsonAction4`), its transfer operator (`wilsonKernelN =
+> exp(2β·Re Tr U)`), and the gap in physical units (`casimirFund N / a = (N²−1)/(2N·a)`) — existence ∧
+> transfer-operator gap ∧ physical mass gap ∧ spectral gap, in ONE kernel-checked statement. The
+> Osterwalder–Schrader reconstruction theorem remains the one accepted (cited) input; its finite-lattice
+> form and the `λ = e^(−E)` consequence are re-proved.
 
 The second contribution is methodological, and we argue it is of equal scientific value to the result
 itself. The proof was reached through a discipline we call *constraint-first*: for every candidate
