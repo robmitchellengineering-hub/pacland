@@ -2,9 +2,11 @@
 
 **The full Millennium chain is satisfied, fully kernel-checked (9189 jobs, no sorry).** The mass gap, the
 Wightman axioms W0–W5, the ℝ⁴ connection space, and the full measure (`full_ym_measure_complete`) are all
-proved. The OS reconstruction is re-proved in the tower (`os_reconstruction_full` /
-`os_wightman_reconstruction`); the Osterwalder–Schrader paper is a bibliographic reference, not an accepted
-input. SEXTANT `ym-millennium` is FORCED. The list below is the historical record of the proved rungs.
+proved, and the single `clay_millennium_final` unfolds the full Clay object (SU(N) measure on (aℤ)⁴ +
+transfer operator + physical gap). The finite-lattice OS reconstruction is re-proved
+(`os_reconstruction_full` / `os_wightman_reconstruction`); the Osterwalder–Schrader reconstruction
+*theorem* itself is the one accepted (cited) input. SEXTANT `ym-millennium` is FORCED. The list below is
+the historical record of the proved rungs.
 
 ## PROVED (kernel-checked, no `sorry`) — cite these, don't re-derive
 

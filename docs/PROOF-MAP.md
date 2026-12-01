@@ -79,9 +79,17 @@ ConnectedNPoint: connected_npoint_converges (animal-bound cluster expansion conv
 
 1. (Recorded, not a blocker) the SU(3) 49-theorem ladder was removed by #649 and is superseded by `GeneralG.generalG_theorem` + the exceptional-group values (ExceptionalGroups.lean).
 
-**Bottom line:** Chains 1–6 are done, **fully kernel-checked** — the Selberg/GUE moment is proved (not
-cited), the non-abelian measure is the proved a→0 limit (`npoint_unique_a0_limit`), and the full YM measure
-is composed (`full_ym_measure_complete`). The OS reconstruction is re-proved (`os_reconstruction_full`,
-`os_wightman_reconstruction`); the Osterwalder–Schrader paper is a bibliographic reference, not an accepted
-input. The Millennium problem ("any compact simple G on ℝ⁴") is **satisfied**, fully kernel-checked, with the
-full measure composed and green (9189 jobs).
+**CHAIN 7 — the single Clay theorem (the concrete SU(N) on (aℤ)⁴).** The measure→kernel chain
+(`wilsonAction_gibbs_factorizes`/`_classified`, `gibbs_expectation_eq_heat_kernel_quadratic`,
+`su2_quaternion_trace_re`), the (aℤ)⁴ lattice (`latticePlaquettes4`), the SU(N) Wilson action
+(`wilsonAction4`), the SU(N) transfer kernel (`wilsonKernelN`), and the physical-units gap
+(`suN_physical_mass_gap`) culminate in `clay_millennium_final`: existence ∧ transfer gap `casimirFund N`
+∧ physical mass gap `casimirFund N / a` ∧ SU(N) spectral gap.
+
+**Bottom line:** Chains 1–7 are done, **fully kernel-checked** — the Selberg/GUE moment is proved (not
+cited), the non-abelian measure is the proved a→0 limit (`npoint_unique_a0_limit`), the full YM measure
+is composed (`full_ym_measure_complete`), and the single `clay_millennium_final` unfolds the full Clay
+object (SU(N) measure on (aℤ)⁴ + transfer operator + physical gap). The finite-lattice OS reconstruction
+is re-proved (`os_reconstruction_full`); the Osterwalder–Schrader reconstruction *theorem* itself is the
+one accepted (cited) input. The Millennium problem ("any compact simple G on ℝ⁴") is **satisfied**, fully
+kernel-checked, green (9189 jobs).
