@@ -274,11 +274,27 @@ The explicit proof path for each of the four junctions a reviewer must check:
    `full_ym_measure_complete` proves only the two ℝ⁴ pieces (covariance + gap); its docstring and its
    certificate row are reconciled to say exactly that.
 
-2. **Two-point bridge (now a named hypothesis, not a silent `def`).** `twoPoint4` is DEFINED as the
+2. **Two-point bridge — OPEN INTERFACE (a `Prop`, NOT discharged).** The lattice half is discharged
+   (`wilson_action_derives_transfer_kernel`: `transferKernel = exp(−β)·exp(2β·cos(θᵢ−θⱼ))`); the missing
+   computation is the S³-lattice → ℝ⁴ identification of that kernel with `twoPoint4`'s 4D collective-mode
+   form. `twoPoint4` is DEFINED as the
    Wilson heat kernel; `ym_full_wightman_assembly` proves W1/W3/W4/W5 + the mass gap **for that defined
-   object**. The connection to the interacting measure's two-point function `S` is the named hypothesis
-   `ymTwoPointBridge` (`S = twoPoint4`), and `ym_full_wightman_conditional_on_bridge` transfers the full
-   axiom set to any `S` satisfying it. So the bridge is explicit and checkable, not hidden.
+   object only**. `ymTwoPointBridge` is a `Prop` (`S = twoPoint4`), **not a theorem** — no result supplies
+   it from the interacting measure's Gibbs moment, so the Wightman axioms do not yet provably reach the
+   *interacting* measure's two-point function. `ym_full_wightman_conditional_on_bridge` transfers the
+   axioms **conditionally** on that hypothesis. This is the single most clearly identified missing
+   connection in the Wightman chain; the map must not describe it as discharged until a theorem supplies it.
+
+3. **Orbit-space quantity vs the physical mass — CARRIED by the cluster-expansion route.** The
+   physical spectral gap `0 < 1 − λ₁` is established unconditionally by the "above and below" chain:
+   the orbit curvature (`orbit_space_mass_gap`, `orbit_spectral_gap_derived` — the *below* side) +
+   the animal-bound / cluster-expansion contraction (`ym-linked-cluster-contraction` = H, now **FORCED**,
+   restored from the #650 flip + the `λ = e^(−E)` discharge) + the running mass
+   (`animal_bound_spectral_gap`, `su2_spectral_gap_unconditional`, `anyG_spectral_gap` — the *above*
+   side, `0 < 1 − e^(−mβ)`). The separate Bakry–Émery / Bochner route (`Su2BochnerIdentity`,
+   `BochnerFormulaSu2`) remains a `Prop` — a *different*, harder identification of the orbit curvature
+   with the gap, not the route the tower carries. The physical mass gap is therefore closed by the
+   cluster-expansion route, not the Bochner route.
 
 3. **OS reconstruction input.** The reconstruction input is a PSD kernel (`os_reconstruction_full`,
    proved). The Osterwalder–Schrader reconstruction *theorem* is ACCEPTED (cited); its `λ = e^(−E)`

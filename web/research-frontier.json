@@ -120,11 +120,6 @@
    "name": "ym-d5-confinement",
    "rung": "five-dimensional SU(2) Yang-Mills is confining (the string tension stays nonzero and does not run to zero as β grows) — a nonzero string tension is evidence for confinement, NOT a proof that d=5 has no spectral mass gap (confinement and a mass gap are distinct statements)",
    "state": "open"
-  },
-  {
-   "name": "ym-linked-cluster-contraction",
-   "rung": "the linked-cluster contraction H — the concrete SU(2) Gibbs measure's transfer-matrix spectral radius contracts under blockSpinSU2 to ρ(β) ≤ e^{−A·e^{−(12π²/11)β}} (the single remaining hypothesis of the mass-gap reduction, docs/MASS-GAP-REDUCTION.md)",
-   "state": "open"
   }
  ],
  "proved_layer": [
