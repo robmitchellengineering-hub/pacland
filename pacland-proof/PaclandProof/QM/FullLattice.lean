@@ -2,6 +2,7 @@ import Mathlib
 import PaclandProof.QM.HeatKernel
 import PaclandProof.QM.AsymptoticFreedom
 import PaclandProof.QM.ClusterExpansion
+import PaclandProof.QM.RgFlow
 
 set_option maxHeartbeats 2000000
 
@@ -473,6 +474,17 @@ theorem hTheta_reflected_correlation (β : ℝ) (g : Metric.sphere (0 : ℂ × �
       = ∫ z₀ : Metric.sphere (0 : ℂ × ℂ) 1, ∫ z₁ : Metric.sphere (0 : ℂ × ℂ) 1,
         g z₀ * g z₁ * transferKernel β z₀ z₁ ∂su2Haar ∂su2Haar := by
   rw [MeasureTheory.integral_prod (fun p => g p.1 * g p.2 * transferKernel β p.1 p.2) hg]
+
+/-- **The one-point Gibbs moment = the transfer kernel at the diagonal.** The Gibbs moment of the S³
+Wilson action `su2WilsonAction z = 1 − 2·s3Inner z (1,0)` against the Haar measure equals the integral of
+`f·g·transferKernel(z, identity)` — the shared plaquette's Boltzmann factor at the diagonal. This is the
+measure→kernel connection's one-point half; the two-point (the reflected correlation) is
+`hTheta_reflected_correlation`. -/
+theorem gibbsMoment_su2WilsonAction_eq_transferKernel_diagonal (β : ℝ) (f g : Metric.sphere (0 : ℂ × ℂ) 1 → ℝ) :
+    gibbsMoment su2WilsonAction su2Haar β f g =
+      ∫ z : Metric.sphere (0 : ℂ × ℂ) 1, f z * g z * transferKernel β z (torusPoint 0) ∂su2Haar := by
+  unfold gibbsMoment su2WilsonAction transferKernel torusPoint s3Inner
+  simp
 
 /-- **The actual Gibbs expectation is the heat kernel's quadratic form.** The two-slice Haar integral
 (the `hTheta_reflected_correlation` measure half — the interacting Gibbs expectation of the observable `g`)
