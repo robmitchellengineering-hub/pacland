@@ -88,6 +88,30 @@ theorem latticePlaquettes4_card (L : ℕ) : Fintype.card (latticePlaquettes4 L) 
   simp [latticePlaquettes4, Fintype.card_prod, Fintype.card_fin]
   ring
 
+/-- **Shift a site by +1 in a direction (the periodic `+1 mod L`, via `Fin` addition).** -/
+def shiftSite {L : ℕ} [NeZero L] (s : Fin L × Fin L × Fin L × Fin L) (d : Fin 4) : Fin L × Fin L × Fin L × Fin L :=
+  match d.1 with
+  | 0 => (s.1 + 1, s.2.1, s.2.2.1, s.2.2.2)
+  | 1 => (s.1, s.2.1 + 1, s.2.2.1, s.2.2.2)
+  | 2 => (s.1, s.2.1, s.2.2.1 + 1, s.2.2.2)
+  | 3 => (s.1, s.2.1, s.2.2.1, s.2.2.2 + 1)
+  | _ => s
+
+/-- **The plaquette↔link boundary map (the `xy` plane, plane 0).** A plaquette `(site, 0)` in the (aℤ)⁴
+lattice is bounded by four directed links — the `x`-link at the site, the `y`-link at `site + x̂`, the
+`x`-link at `site + ŷ`, and the `y`-link at the site (with the periodic `+1 mod L`). The plaquette holonomy
+is the ordered product of these four links. The remaining five planes (`xz, xw, yz, yw, zw`) are the same
+construction with the corresponding direction pairs. -/
+def plaquetteBoundary {L : ℕ} [NeZero L] (p : latticePlaquettes4 L) : Fin 4 → latticeLinks4 L :=
+  let s : Fin L × Fin L × Fin L × Fin L := p.1
+  fun i => match p.2.1 with
+    | 0 => match i.1 with
+      | 0 => (s, 0)
+      | 1 => (shiftSite s 0, 1)
+      | 2 => (shiftSite s 1, 0)
+      | _ => (s, 1)
+    | _ => (s, 0)
+
 /-- **The SU(N) Wilson action on the (aℤ)⁴ lattice** — the sum over the plaquettes of the polymorphic
 `wilsonPlaquetteN`, for the concrete SU(N) gauge field `U : latticePlaquettes4 L → specialUnitaryGroup (Fin N) ℂ`. -/
 noncomputable def wilsonAction4 {N L : ℕ} (U : latticePlaquettes4 L → Matrix.specialUnitaryGroup (Fin N) ℂ) : ℝ :=
