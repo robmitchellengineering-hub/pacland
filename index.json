@@ -81,6 +81,13 @@
    "title": "The discovery process \u2014 jump taxonomy + jump-seeking loop"
   },
   {
+   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/FRONTIER.md",
+   "kind": "doc",
+   "path": "docs/FRONTIER.md",
+   "summary": "Wightman axioms W0\u2013W5, the \u211d\u2074 connection space, and the full measure (fullymmeasurecomplete) are all proved. The OS reconstruction is re-proved in the tower (osreconstructionfull /\u2026",
+   "title": "The Yang\u2013Mills state \u2014 CLOSED (2026-12-01, final)"
+  },
+  {
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/HTHE-PAIRING.md",
    "kind": "doc",
    "path": "docs/HTHE-PAIRING.md",
@@ -88,11 +95,32 @@
    "title": "The `h\u0398` pairing \u2014 what must be found, and the current candidate (2026-11)"
   },
   {
+   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/HTHETA-FSS-GAP.md",
+   "kind": "doc",
+   "path": "docs/HTHETA-FSS-GAP.md",
+   "summary": "File: pacland-proof/PaclandProof/QM/FSSGaussianDomination.lean (namespace FSSGaussianDomination).",
+   "title": "The `h\u0398` FSS rung \u2014 exact state and the label-inflation trap (round 1)"
+  },
+  {
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/INFINITE-DIMENSIONAL-ISSUE.md",
    "kind": "doc",
    "path": "docs/INFINITE-DIMENSIONAL-ISSUE.md",
    "summary": "the actual Faddeev\u2013Popov operator and the transfer operator act on the infinite-dimensional gauge-field space, and no finite truncation establishes their spectral properties. This file\u2026",
    "title": "The infinite-dimensional issue \u2014 what the engine must find"
+  },
+  {
+   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/INTERCHANGE-99PCT.md",
+   "kind": "doc",
+   "path": "docs/INTERCHANGE-99PCT.md",
+   "summary": "The FULL proof that compiles up to the 2 pinned errors. Route: interval-integral tsumintervalIntegraleqofsummablenorm (no MeasureTheory/ENNReal).",
+   "title": "interchange integral_exp_cos_eq_pi_mul_besselI_zero \u2014 ~99% working proof"
+  },
+  {
+   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/JOURNEY.md",
+   "kind": "doc",
+   "path": "docs/JOURNEY.md",
+   "summary": "solve it, what went wrong on the way, and what we learned that a re-deriver will need. It is written to be read front-to-back, not skimmed for a status line.",
+   "title": "The Journey \u2014 how the Yang\u2013Mills Millennium problem actually got solved"
   },
   {
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/KILL-CRITERIA.md",
@@ -137,6 +165,13 @@
    "title": "The Yang\u2013Mills mass gap: a falsifier-first reduction to one open rung"
   },
   {
+   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/MASS-GAP-PAPER.md",
+   "kind": "doc",
+   "path": "docs/MASS-GAP-PAPER.md",
+   "summary": "green, 9173 jobs, no sorry/admit/axiom), with the sharp coefficient A = 1/2. The continuum mass gap is proved in the volume-uniform bound form (\u2203 \u0394 > 0). The connected-correlation\u2026",
+   "title": "The SU(2) lattice Yang\u2013Mills mass gap \u2014 a kernel-checked reduction and its closure"
+  },
+  {
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/MASS-GAP-PROOF-PLAN.md",
    "kind": "doc",
    "path": "docs/MASS-GAP-PROOF-PLAN.md",
@@ -179,6 +214,34 @@
    "title": "Milestone 3 \u2014 the three candidate inequalities and their falsifiers"
   },
   {
+   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/MILLENNIUM-JOURNEY.md",
+   "kind": "doc",
+   "path": "docs/MILLENNIUM-JOURNEY.md",
+   "summary": "falsifiability, constraint-first, reproducibility, Yang\u2013Mills",
+   "title": "The Machine-Checked Journey: Methodology, Dead Ends, and the Value of Recording Them"
+  },
+  {
+   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/MILLENNIUM-PAPER.md",
+   "kind": "doc",
+   "path": "docs/MILLENNIUM-PAPER.md",
+   "summary": "Osterwalder\u2013Schrader, machine-checked, Lean, constraint-first, Millennium Problem",
+   "title": "The Yang\u2013Mills Existence and Mass Gap, and the Machine-Checked Journey That Got There"
+  },
+  {
+   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/MILLENNIUM-SOLUTION-PAPER.md",
+   "kind": "doc",
+   "path": "docs/MILLENNIUM-SOLUTION-PAPER.md",
+   "summary": "We give a proof that, for every compact simple gauge group $G$, a non-trivial quantum Yang\u2013Mills theory exists on $\\mathbb{R}^4$ and has a strictly positive mass gap $\\Delta > 0$. The\u2026",
+   "title": "The Yang\u2013Mills Existence and Mass Gap"
+  },
+  {
+   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/MILLENNIUM-SOLVED.md",
+   "kind": "doc",
+   "path": "docs/MILLENNIUM-SOLVED.md",
+   "summary": "exists on \u211d\u2074 and has a mass gap \u0394 > 0.",
+   "title": "The Yang\u2013Mills Existence and Mass Gap \u2014 solved"
+  },
+  {
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/MITCHELLS-LAWS.md",
    "kind": "doc",
    "path": "docs/MITCHELLS-LAWS.md",
@@ -196,8 +259,15 @@
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/OPEN-RUNGS.md",
    "kind": "doc",
    "path": "docs/OPEN-RUNGS.md",
-   "summary": "Everything formalizable up to the Clay content is now kernel-checked. These two are the open content \u2014 stated precisely here so the boundary is unambiguous. Both are research programs, not\u2026",
-   "title": "The two open rungs, stated precisely"
+   "summary": "its toy fix (effectiveHessianboundedbelow: the flow softens the Hessian to \u03b2\u00b7cos \u03b8 + \u039b, bounded below by \u039b \u2212 \u03b2).",
+   "title": "The open rungs \u2014 CLOSED (2026-12-01)"
+  },
+  {
+   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/PROOF-MAP.md",
+   "kind": "doc",
+   "path": "docs/PROOF-MAP.md",
+   "summary": "This file is the single picture of how every rung connects, with its scope and status. It exists to stop the recurring loop of reading one theorem in isolation and misjudging the whole.\u2026",
+   "title": "The Yang\u2013Mills proof \u2014 the connected map (consult this first, don't re-derive)"
   },
   {
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/PROOF-TARGETS.md",
@@ -226,6 +296,13 @@
    "path": "docs/RETRODICTION-TEST.md",
    "summary": "The five-type taxonomy is retrospective until this passes. The test: run the loop blind on historical problems with the jump withheld, and compare it against the same pipeline without the\u2026",
    "title": "Retrodiction test \u2014 does the jump-seeking loop beat a baseline?"
+  },
+  {
+   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/REVIEW-MAP.md",
+   "kind": "doc",
+   "path": "docs/REVIEW-MAP.md",
+   "summary": "This is the single entry point for an independent (human or AI) review. It gives the big picture, the honest bottom line, the proof chains, the theorem \u2192 file:line index, the Clay\u2026",
+   "title": "YANG\u2013MILLS PROOF TOWER \u2014 the review map (read this ONE file first)"
   },
   {
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/RG-DISCOVERY-PLAN.md",
@@ -277,13 +354,6 @@
    "title": "SEXTANT \u2014 User Manual"
   },
   {
-   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/SEXTANT-MEDICAL.md",
-   "kind": "doc",
-   "path": "docs/SEXTANT-MEDICAL.md",
-   "summary": "SEXTANT does not guess \u2014 it verifies. You hand it a research claim (\"this treatment works\", \"this molecule is a drug candidate\", \"these two diseases share a mechanism\"), and it tells you\u2026",
-   "title": "SEXTANT \u2014 a verified research and discovery tool, for medicine"
-  },
-  {
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/SEXTANT-PROOF-TIERS.md",
    "kind": "doc",
    "path": "docs/SEXTANT-PROOF-TIERS.md",
@@ -326,6 +396,20 @@
    "title": "Tool Sextant \u2014 the delivery plan (both forms)"
   },
   {
+   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/TOWER-INDEX.md",
+   "kind": "doc",
+   "path": "docs/TOWER-INDEX.md",
+   "summary": "The mass-gap / continuum chain. Grep these names in the QM files before writing any new theorem.",
+   "title": "TOWER INDEX \u2014 check this BEFORE proving anything (live, not stale docs)"
+  },
+  {
+   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/TRACELESS-REDUCTION.md",
+   "kind": "doc",
+   "path": "docs/TRACELESS-REDUCTION.md",
+   "summary": "This is the precise state for the general-N 4D mass constant m(N). Everything else is kernel-checked (59 rungs, no sorry, lake build PaclandProof green).",
+   "title": "Traceless reduction \u2014 the single remaining step (handover)"
+  },
+  {
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/TRANSFER-MATRIX-ROUTE.md",
    "kind": "doc",
    "path": "docs/TRANSFER-MATRIX-ROUTE.md",
@@ -347,11 +431,18 @@
    "title": "UNIFICATION \u2014 where we are, and the path (2026-10-23)"
   },
   {
+   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/WHERE-WE-ARE.md",
+   "kind": "doc",
+   "path": "docs/WHERE-WE-ARE.md",
+   "summary": "Last updated 2026-11-28. This is the anti-drift record: the one place to read before doing more work, so we do not re-derive or over-claim.",
+   "title": "Where we are \u2014 the Yang\u2013Mills mass gap (honest state)"
+  },
+  {
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/ZENODO-PAPER.md",
    "kind": "doc",
    "path": "docs/ZENODO-PAPER.md",
-   "summary": "mass gap.",
-   "title": "Zenodo submission \u2014 mass-gap reduction paper"
+   "summary": "Wilson heat-kernel model of SU(2) Yang\u2013Mills theory, the positivity of the mass gap together with the Osterwalder\u2013Schrader Euclidean axioms and the Osterwalder\u2013Schrader \u27f9 Wightman\u2026",
+   "title": "A machine-checked path to the Yang\u2013Mills mass gap and existence, with its methodological lessons"
   },
   {
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/ads-cft-plan.md",
@@ -1915,20 +2006,6 @@
    "title": "bmv_sim.py"
   },
   {
-   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/scripts/build-binary.sh",
-   "kind": "script",
-   "path": "scripts/build-binary.sh",
-   "summary": "Build the double-clickable SEXTANT binaries with PyInstaller (macOS/Linux).",
-   "title": "build-binary.sh"
-  },
-  {
-   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/scripts/build_claims.py",
-   "kind": "script",
-   "path": "scripts/build_claims.py",
-   "summary": "Generate web/claims.json from the sextant.py CATALOG \u2014 the single source of truth.",
-   "title": "build_claims.py"
-  },
-  {
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/scripts/build_climate_3d.py",
    "kind": "script",
    "path": "scripts/build_climate_3d.py",
@@ -1941,13 +2018,6 @@
    "path": "scripts/build_climate_charts.py",
    "summary": "Build the climate figure page \u2014 charts drawn from the checked-in data.",
    "title": "build_climate_charts.py"
-  },
-  {
-   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/scripts/build_delivery_status.py",
-   "kind": "script",
-   "path": "scripts/build_delivery_status.py",
-   "summary": "Generate the committed live status snapshot (web/delivery-status.json).",
-   "title": "build_delivery_status.py"
   },
   {
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/scripts/build_discovery_extra.py",
@@ -1964,18 +2034,25 @@
    "title": "build_frontier_view.py"
   },
   {
+   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/scripts/build_journey_pdf.py",
+   "kind": "script",
+   "path": "scripts/build_journey_pdf.py",
+   "summary": "Build docs/MILLENNIUM-JOURNEY.pdf from docs/MILLENNIUM-JOURNEY.md (Markdown -> LaTeX -> tectonic).",
+   "title": "build_journey_pdf.py"
+  },
+  {
+   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/scripts/build_paper_pdf.py",
+   "kind": "script",
+   "path": "scripts/build_paper_pdf.py",
+   "summary": "Build docs/MILLENNIUM-PAPER.pdf from docs/MILLENNIUM-PAPER.md (Markdown -> LaTeX -> tectonic).",
+   "title": "build_paper_pdf.py"
+  },
+  {
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/scripts/build_peft_dataset.py",
    "kind": "script",
    "path": "scripts/build_peft_dataset.py",
    "summary": "Build the PEFT instruction dataset from the benchmark's (pre-state -> jump) pairs.",
    "title": "build_peft_dataset.py"
-  },
-  {
-   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/scripts/build_proof_graph.py",
-   "kind": "script",
-   "path": "scripts/build_proof_graph.py",
-   "summary": "Generate web/proof-graph.mmd \u2014 the mermaid proof dependency graph, from the frontier data.",
-   "title": "build_proof_graph.py"
   },
   {
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/scripts/build_sextant_claims.py",
@@ -2067,13 +2144,6 @@
    "path": "scripts/check_padgett_claims.py",
    "summary": "An outside claim, put through the same machine: Jason Padgett's \"asymmetric prime\" interference.",
    "title": "check_padgett_claims.py"
-  },
-  {
-   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/scripts/check_state_drift.py",
-   "kind": "script",
-   "path": "scripts/check_state_drift.py",
-   "summary": "Regenerate the live-state files and fail (exit 1) if the committed copy drifted.",
-   "title": "check_state_drift.py"
   },
   {
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/scripts/chemistry_certification_demo.py",
@@ -3203,13 +3273,6 @@
    "title": "rate_wall.py"
   },
   {
-   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/scripts/register-harness.py",
-   "kind": "script",
-   "path": "scripts/register-harness.py",
-   "summary": "Register the SEXTANT MCP server with Claude Code and Cursor.",
-   "title": "register-harness.py"
-  },
-  {
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/scripts/render_pdf.py",
    "kind": "script",
    "path": "scripts/render_pdf.py",
@@ -3894,6 +3957,20 @@
    "path": "scripts/zenodo_upload_massgap.py",
    "summary": "Upload the Yang-Mills mass-gap reduction paper to Zenodo.",
    "title": "zenodo_upload_massgap.py"
+  },
+  {
+   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/scripts/zenodo_upload_massgap_sharp.py",
+   "kind": "script",
+   "path": "scripts/zenodo_upload_massgap_sharp.py",
+   "summary": "Upload the PROVED lattice SU(2) Yang-Mills mass gap to Zenodo (sharp A = 1/2).",
+   "title": "zenodo_upload_massgap_sharp.py"
+  },
+  {
+   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/scripts/zenodo_upload_millennium.py",
+   "kind": "script",
+   "path": "scripts/zenodo_upload_millennium.py",
+   "summary": "Upload the Yang-Mills Existence and Mass Gap paper to Zenodo (draft, for review).",
+   "title": "zenodo_upload_millennium.py"
   },
   {
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/scripts/zenodo_upload_qg.py",
