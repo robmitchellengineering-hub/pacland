@@ -189,6 +189,26 @@ def verify_mera():
     return survived, s
 
 
+def verify_rank_lower():
+    """The rank-lower falsifier: does the hub-inequality certificate over-claim?
+
+    Builds the flat-case triangle (K3) tensor, certifies a lower bound on its rank across a
+    partition via the VP≠VNP "rank → distance" machinery (complexity.certified_rank), and
+    compares against the actual rank (the product of the crossing-wire dimensions). The claim
+    survives iff the certificate never exceeds the true rank.
+    """
+    from . import complexity
+
+    points, sizes, wires, I1, I2 = complexity.triangle_demo()
+    cert = complexity.certified_rank(points, sizes, wires, I1, I2)
+    actual = complexity.actual_rank_crossing(wires, I1, I2)
+    survived = cert <= actual
+    return survived, (
+        f"triangle K3: certified rank ≥ {cert}, actual rank {actual} — "
+        f"{'certificate does not over-claim' if survived else 'OVER-CLAIM'}"
+    )
+
+
 def verify_hyperbolic():
     import itertools
 
@@ -304,6 +324,7 @@ FALSIFIERS = {
     "mermin": verify_mermin,
     "bell-classical": verify_bell,
     "entanglement-area": verify_mera,
+    "rank-lower": verify_rank_lower,
     "mera-hyperbolic": verify_hyperbolic,
     "black-hole-entropy": verify_black_hole_entropy,
     "black-hole-unitarity": verify_black_hole_unitarity,

@@ -90,6 +90,14 @@ CATALOG: dict[str, dict] = {    "chsh": {
         "verdict": "FORCED",
         "why": "a sum of r = D^m simple tensors has simple rank ≤ r (the area law, the algebraic "
                "core of Ryu–Takayanagi / MERA 'entanglement = geometry').",
+    },    "rank-lower": {
+        "claim": "a tensor that is a product of wires requires rank ≥ r across a partition whenever its certified length beats every rank-(r−1) hub bound",
+        "theorem": "Paper.lem_hubs (the hub inequality: rank r across a split ⟹ log φ(t) ≤ wire costs + hub distance · log r) + Paper.def_spectral — the VP≠VNP 'rank → distance' machinery",
+        "falsifier": "a rank-(r−1) decomposition across the partition (the certificate would over-claim)",
+        "oracle": ["quantum-simulated (complexity.py: scipy hub minimization)"],
+        "verdict": "FORCED",
+        "tier": "lemma",
+        "why": "a product of wires has exactly-known length; the hub inequality bounds any rank-≤(r−1) representation; so a length above that bound certifies rank ≥ r — the hard direction the area law doesn't give.",
     },    "mera-hyperbolic": {
         "claim": "the MERA causal cone is a discrete hyperbolic space (Gromov 0-hyperbolic)",
         "theorem": "QM.Hyperbolic.treeDist_four_point + QM.MERA.causalConeDoubles + QM.MERA.ballVolumeExponential + QM.MERA.logDepthForced + QM.MERA.meraEmergence + QM.Hyperbolic.treeToH2",
