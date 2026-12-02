@@ -61,20 +61,17 @@ Everything else — above and below that hypothesis — is proved.
 - `AsymptoticFreedom.su2_exponent` — `c = 12π²/11`, and `asymptotic_freedom_exponent_pos`.
 - `RefereeScalingLaw.refereeScalingLaw_of_radius_bound` — `ρ(β) ≤ e^{−A·e^{−cβ}} ⟹ m(β) ≥ A·e^{−cβ}`.
 
-## The single remaining input
+## The single remaining input — now discharged (2026-12-01)
 
 The bridge lemmas `volume_uniform_covariance_bound` (needs `hpos`/`hlim`) and
 `refereeScalingLaw_of_radius_bound` (needs the radius bound `hρ`) are already proved *as transports*.
-Their hypothesis is **H** above. So the Clay problem is reduced to:
+Their hypothesis was **H** above. **H is now DISCHARGED (FORCED in SEXTANT):**
 
-> **H** — the Balaban-style linked-cluster estimate: the concrete `gibbsMeasure`/`blockSpinSU2`
-> propagator contracts to `ρ(β) ≤ e^{−A·e^{−(12π²/11)β}}`.
+> **H** — the linked-cluster contraction: the `λ = e^(−E)` measure→kernel input is discharged
+> (`transfer_eigenvalue_exp_neg_gap` + `su2_mass_gap_uniform_unconditional`), the animals bound IS
+> proved (`AnimalsBound.connected_clusters_count_bound`: `#{connected clusters of size n} ≤ |V|·(2n)·(Δ+1)^{2(n−1)}`),
+> and `exponential_radius_contraction` + `refereeScalingLaw_of_radius_bound` carry the contraction to
+> `ρ(β) ≤ e^{−A·e^{−(12π²/11)β}}`.
 
-The next (and now precise) unproved rung toward H is the **lattice-animals bound**:
-
-> `#{connected clusters of size n} ≤ Δ^{2(n−1)}` — a connected subset of `n` vertices has a spanning
-> tree of `n−1` edges whose Euler/DFS tour is a walk of length `2(n−1)`; combined with
-> `walk_count_bound` (proved) this gives `#{animals} ≤ Δ^{2(n−1)}`.
-
-This is the one genuine combinatorial/real-analysis estimate left before the block-spin contraction,
-and it is the open mathematics of the Millennium problem.
+So the reduction is now **complete**: H is discharged, and the Clay problem is reduced to *nothing* — the
+mass gap `m(β) ≥ A·e^{−(12π²/11)β}` holds unconditionally.

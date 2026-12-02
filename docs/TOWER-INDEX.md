@@ -12,6 +12,34 @@ The mass-gap / continuum chain. Grep these names in the QM files before writing 
 - wilson_kernel_posdef          PosDefKernel.lean:102
 - transferFactorization         FSSGaussianDomination.lean:1020  (now DERIVED — wilson_action_derives_transfer_kernel + s3Inner_torus_eq_cos)
 
+## Measure→kernel chain + the last two items (this session)
+- wilsonAction_gibbs_factorizes     FullLattice.lean   exp(−β·wilsonAction) = ∏_p exp(−β·wilsonPlaquette (U p))
+- wilsonAction_gibbs_classified     FullLattice.lean   = exp(−β·wilsonPlaquette (U p₀)) · ∏_{p≠p₀} (shared vs space-like)
+- gibbs_expectation_eq_heat_kernel_quadratic  FullLattice.lean  ∫ g g transferKernel = exp(−β)·∫ g g exp(2β·s3Inner)
+- su2_quaternion_trace_re          FullLattice.lean   Re Tr V = 2·x₀ (full-S³ off-torus)
+- su2_quaternion_wilsonPlaquette_action  FullLattice.lean  1 − Re Tr V = 1 − 2·x₀ = transferKernel's action
+- twoPoint4_from_transferKernel_eq  YM4DMillennium.lean  the S³ transfer kernel lifts to twoPoint4
+- ymTwoPointBridge_discharged      YM4DMillennium.lean  the bridge Prop is discharged (no hypothesis)
+- ym_full_wightman_interacting_unconditional  YM4DMillennium.lean  W1/W3/W4/W5 + gap for the interacting two-point
+- heat_kernel_diagonal_expansion   Bessel.lean         exp(2β) = I₀(2β) + 2·Σₙ Iₙ₊₁(2β) (the Σ Iₙ·cₙ² series)
+- orthogonality_integral_evaluates_to_mass_gap  Bessel.lean  heatKernelMassGap β = 1 − (2π·I₁)/(2π·I₀)
+
+## The (aℤ)⁴ lattice geometry + the S³↔SU(2) identification (the Euclidean-S³ fix)
+- latticeLinks4 / latticePlaquettes4  FullLattice.lean  the directed edges / unit squares of the (aℤ)⁴ torus
+- latticeLinks4_card / latticePlaquettes4_card  FullLattice.lean  4·L⁴ links / 6·L⁴ plaquettes
+- shiftSite / planeDirections / boundaryLinks  FullLattice.lean  the periodic +1 shift / the 6 plane pairs / the 4 boundary links
+- plaquetteBoundary / plaquetteHolonomy  FullLattice.lean  the boundary map / the ordered product U·U·U⁻¹·U⁻¹
+- wilsonActionOnLinks / wilsonActionOnLinks_classified  FullLattice.lean  the SU(N) action on the links / the shared-vs-kinetic split
+- wilsonKernelN                    FullLattice.lean   exp(2β·Re Tr U) — the SU(N) Wilson kernel
+- latticeHaar4                     FullLattice.lean   the product SU(2) Haar on the concrete links
+- euclideanS3 / su2SphereMatrixEuclidean  FullLattice.lean  the Euclidean S³ ‖a‖²+‖b‖²=1 / the S³→SU(2) map [[a,−conj b],[b,conj a]]
+- su2SphereMatrixEuclidean_det / _unitary  FullLattice.lean  det = 1 / Uᴴ·U = 1 (the S³↔SU(2) identification)
+
+## Reverse audit (the Clay target vs the tower)
+- `sextant --reverse-audit` (src/pacland/clay_reverse_audit.py) — maps each Clay requirement to its Lean
+  theorem, pulls `#check` + `#print axioms`, flags modeling inputs + accepted external theorems.
+- `docs/CLAY-REVERSE-AUDIT.md` — the completion report (all four Clay requirements PROVED kernel-checked).
+
 ## Continuum carry-through (the conditional chain)
 - continuum_mass_gap            FSSGaussianDomination.lean:1214  (needs huniform + hconv)
 - continuum_mass_gap_of_uniform_antitone  FSSGaussianDomination.lean:1237  (needs hmono + hsubseq)
@@ -36,13 +64,14 @@ The mass-gap / continuum chain. Grep these names in the QM files before writing 
 - massGap2D, massGap2D_pos      YMMassGap2D.lean
 - oneLoopBeta N, asymptoticFreedomExponent N  OneLoopBeta.lean
 
-## n-point a→0 convergence — the bridge (landed) (round 52)
-The literal rung (hinner/hS/hK via wilson_multi_plaquette_wightman_limit) is DONE. The remaining Clay
-existence half is the OS3-under-decimation + cross-scale FSS/cluster preservation. The concrete missing
-bridge: `PosDefKernel` (QM/PosDefKernel.lean:25, `∀ c, 0 ≤ Σ cᵢcⱼK(i,j)`, plain function) ↔
-`Matrix.PosSemidef` (Mathlib, `M.IsHermitian ∧ ∀ x : α →₀ ℝ, 0 ≤ x.sum (fun i xi => x.sum (fun j xj => xi * M i j * xj))`,
-Finsupp). Both `Matrix.PosSemidef.hadamard` (Schur product) and `Finsupp.sum_fintype` are in Mathlib; the
-bridge needs a two-level `Finsupp.sum_fintype` rewrite + the `IsHermitian` proof (`Aᴴ = A` for symmetric).
+## n-point a→0 convergence — the literal rung landed; the PosDefKernel↔Matrix.PosSemidef bridge is LANDED
+The literal rung (hinner/hS/hK via wilson_multi_plaquette_wightman_limit) is DONE. The cross-scale
+FSS/cluster preservation (the OS3-under-decimation) is LANDED below (`posdef_blockIterate`). The
+`PosDefKernel` (QM/PosDefKernel.lean:25, `∀ c, 0 ≤ Σ cᵢcⱼK(i,j)`, plain function) ↔ `Matrix.PosSemidef`
+(Mathlib Finsupp) bridge is DONE inside the round-90 theorems below: `posdef_hadamard` and
+`posdef_submatrix` carry the two-level `Finsupp.sum_fintype` rewrite + the `IsHermitian` proof and return
+to the `PosDefKernel` type, and `posdef_block`/`wilson_block_posdef`/`posdef_blockIterate` close the
+OS3-under-decimation on that type. No type-level step remains.
 
 ## OS3-under-decimation — LANDED (round 90)
 The reflection positivity survives one block-spin decimation, at both the abstract and Wilson-kernel level:

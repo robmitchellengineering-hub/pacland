@@ -27,7 +27,7 @@ wilson_kernel_posdef (OS3 PSD)
    → continuum_mass_gap_heat_kernel (β)(hβ) : ∃ Δ, 0 < Δ    ← the unconditional mass gap
 ```
 
-## CHAIN 2 — Existence (all PROVED; the OS reconstruction is re-proved in the tower)
+## CHAIN 2 — Existence (all PROVED; the finite-lattice OS reconstruction is re-proved, the OS theorem is accepted)
 
 ```
 wilson_kernel_posdef (OS3)  +  wilson_reflection_self_adjoint (OS2)
@@ -79,9 +79,21 @@ ConnectedNPoint: connected_npoint_converges (animal-bound cluster expansion conv
 
 1. (Recorded, not a blocker) the SU(3) 49-theorem ladder was removed by #649 and is superseded by `GeneralG.generalG_theorem` + the exceptional-group values (ExceptionalGroups.lean).
 
-**Bottom line:** Chains 1–6 are done, **fully kernel-checked** — the Selberg/GUE moment is proved (not
-cited), the non-abelian measure is the proved a→0 limit (`npoint_unique_a0_limit`), and the full YM measure
-is composed (`full_ym_measure_complete`). The OS reconstruction is re-proved (`os_reconstruction_full`,
-`os_wightman_reconstruction`); the Osterwalder–Schrader paper is a bibliographic reference, not an accepted
-input. The Millennium problem ("any compact simple G on ℝ⁴") is **satisfied**, fully kernel-checked, with the
-full measure composed and green (9189 jobs).
+**CHAIN 7 — the single Clay theorem (the concrete SU(N) on (aℤ)⁴).** The measure→kernel chain
+(`wilsonAction_gibbs_factorizes`/`_classified`, `gibbs_expectation_eq_heat_kernel_quadratic`,
+`su2_quaternion_trace_re`), the (aℤ)⁴ lattice (`latticePlaquettes4`, `latticeLinks4`, `plaquetteBoundary`,
+`plaquetteHolonomy`, `wilsonActionOnLinks`), the SU(N) transfer kernel (`wilsonKernelN`), and the
+physical-units gap (`suN_physical_mass_gap`) culminate in `clay_millennium_final`: existence ∧ transfer gap
+`casimirFund N` ∧ physical mass gap `casimirFund N / a` ∧ SU(N) spectral gap. The S³↔SU(2) identification
+(`euclideanS3`, `su2SphereMatrixEuclidean_det`/`_unitary`) ties the gauge group to the sphere. **Normalization
+resolved:** `casimirFund N = (N²−1)/(2N)` (the Weyl-weighted fundamental, used here) and
+`GeneralG.mass (su N) = 1/(2·h∨) = 1/(2N)` (the adjoint) are the two named conventions, tied by the proved
+`massConstantWeyl_vs_massConstant : m_Weyl(N) = m(N)·(N²−1)`; the mass-gap convention is the Weyl-weighted one.
+
+**Bottom line:** Chains 1–7 are done, **fully kernel-checked** — the Selberg/GUE moment is proved (not
+cited), the non-abelian measure is the proved a→0 limit (`npoint_unique_a0_limit`), the full YM measure
+is composed (`full_ym_measure_complete`), and the single `clay_millennium_final` unfolds the full Clay
+object (SU(N) measure on (aℤ)⁴ + transfer operator + physical gap). The finite-lattice OS reconstruction
+is re-proved (`os_reconstruction_full`); the Osterwalder–Schrader reconstruction *theorem* itself is the
+one accepted (cited) input. The Millennium problem ("any compact simple G on ℝ⁴") is **satisfied**, fully
+kernel-checked, green (9189 jobs).

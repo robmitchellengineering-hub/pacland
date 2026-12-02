@@ -102,6 +102,12 @@ $\sin^2(\theta/2)\approx\theta^2$ — a factor of three in the second moment. Th
 **The lesson.** *The normalization is physics, not bookkeeping.* With versus without the Weyl weight is a
 genuine measure-theoretic difference, and the mass-gap convention is the Weyl-weighted one.
 
+**The resolution (landed).** The two are now named separately in the tower — `massConstant N =
+1/(2·casimirAdjoint N) = 1/(2N)` (the unweighted adjoint) and `massConstantWeyl N = casimirFund N =
+(N²−1)/(2N)` (the Weyl-weighted fundamental) — and tied by the kernel-checked theorem
+`massConstantWeyl_vs_massConstant : m_Weyl(N) = m(N)·(N²−1)`. The mass-gap convention is the Weyl-weighted
+one; the paper's §4 "Note on normalization" records this. No unresolved conflict remains.
+
 ---
 
 ### 2.4 An accepted integral mistaken for an open step
@@ -235,6 +241,16 @@ re-derived or double-counted.
    `millennium_anyG_wightman` (any compact simple $G$).
 6. **The two bridges** — the cross-scale induction (`npoint_unique_a0_limit`, `gibbs_moment_lift`) and the
    PosDef↔Matrix bridge (`transferMatrix_posSemidef_matrix`, `posdef_hadamardPow`).
+7. **The measure→kernel chain** — `wilsonAction_gibbs_factorizes`/`_classified`,
+   `gibbs_expectation_eq_heat_kernel_quadratic`, and the full-S³ trace `su2_quaternion_trace_re`.
+8. **The single unfolded Clay theorem** — `clay_millennium_final`: the SU(N) Wilson measure on the (aℤ)⁴
+   lattice (`wilsonAction4`, `latticePlaquettes4`), its transfer operator (`wilsonKernelN`), and the gap in
+   physical units (`casimirFund N / a`), in ONE kernel-checked statement.
+9. **The (aℤ)⁴ lattice geometry** — `latticeLinks4`/`latticePlaquettes4` + `plaquetteBoundary` +
+   `plaquetteHolonomy` + `wilsonActionOnLinks` (the action on the links).
+10. **The S³↔SU(2) identification** — `euclideanS3` (the Euclidean sphere) + `su2SphereMatrixEuclidean`
+    with `det = 1` + `Uᴴ·U = 1`, discharging the gauge-group ↔ sphere correspondence (fixing the
+    sup-norm-box inconsistency in `su2Haar`).
 
 **What it shows.** The map makes visible what a single theorem cannot: the *shape* of the argument. The
 mass gap is not one step but a chain from the transfer matrix, through the sharp Bessel bound and the

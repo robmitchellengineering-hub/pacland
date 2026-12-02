@@ -38,3 +38,7 @@ toy, the PVM facts, the sanity controls) kernel-checked — rather than vague "t
 
 Both rungs are now closed — the non-abelian measure is the proved a→0 limit (`nonabelian_measure_a0_limit`)
 and the mass gap is `continuum_mass_gap_heat_kernel`. The statements below are the historical record.
+
+The full reverse audit is `sextant --reverse-audit` + `docs/CLAY-REVERSE-AUDIT.md` (all four Clay
+requirements PROVED kernel-checked; `GeneralG.G`/`yangMillsConnections` are modeling inputs, the OS
+reconstruction theorem is accepted-external).

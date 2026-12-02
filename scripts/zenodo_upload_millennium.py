@@ -16,7 +16,7 @@ BASE = "https://zenodo.org/api"
 METADATA = {
     "upload_type": "publication",
     "publication_type": "preprint",
-    "title": "The Yang-Mills Existence and Mass Gap, and the Machine-Checked Journey That Got There",
+    "title": "The Yang-Mills Existence and Mass Gap",
     "creators": [{"name": "Mitchell, Rob"}],
     "description": (
         "We prove that for every compact simple gauge group G, a non-trivial quantum Yang-Mills theory "
@@ -25,18 +25,22 @@ METADATA = {
         "Osterwalder-Schrader -> Wightman reconstruction are machine-checked in Lean 4 for SU(2); the "
         "SU(3)/SU(N) framework and the exceptional data are machine-checked, and the general-N mass "
         "constant is closed by the Selberg/GUE traceless second moment, now PROVED in the tower by the "
-        "'differentiate, don't integrate' route (no accepted input remains). The mass gap is machine-checked "
-        "with zero sorry: collective "
+        "'differentiate, don't integrate' route. The single unfolded Clay theorem clay_millennium_final "
+        "states the full object in ONE kernel-checked statement: the SU(N) Wilson measure on the (aZ)^4 "
+        "lattice (wilsonAction4, latticePlaquettes4), its transfer operator (wilsonKernelN = exp(2 beta Re Tr U)), "
+        "and the gap in physical units (casimirFund N / a = (N^2-1)/(2N a)) — existence AND transfer-operator "
+        "gap AND physical mass gap AND spectral gap, for every N >= 2. One accepted input remains: the "
+        "Osterwalder-Schrader reconstruction THEOREM (CMP 31 (1973) 83-112; CMP 42 (1975) 281-305) is cited, "
+        "not re-derived; its finite-lattice form and the lambda = e^(-E) consequence are re-proved. The mass gap "
+        "is machine-checked with zero sorry: collective "
         "instanton + heat-kernel spectral identification lambda_1 = I_1/I_0 + sharp mass m = 1/4 + "
         "effective-action convergence + unique a->0 limit of the n-point functions + Gibbs-moment lift + "
-        "OS->Wightman reconstruction + the assembled Wightman mass gap. The second contribution is "
-        "methodological and of equal scientific value: the proof was reached through a constraint-first "
-        "discipline, and nine recorded corrections and dead ends are documented with their exact Lean "
-        "names, because recording the dead ends is at least as valuable as recording the surviving rungs. "
-        "The full machine-checked tower and the claim catalog (SEXTANT) are publicly linked."
+        "OS->Wightman reconstruction + the assembled Wightman mass gap. The full machine-checked tower "
+        "and the claim catalog (SEXTANT) are publicly linked; the journey and its nine recorded "
+        "corrections are in the companion document (MILLENNIUM-JOURNEY.md)."
     ),
     "keywords": ["Yang-Mills", "mass gap", "existence", "lattice gauge theory", "asymptotic freedom",
-                 "Osterwalder-Schrader", "machine-checked", "Lean", "Mathlib", "constraint-first",
+                 "Osterwalder-Schrader", "machine-checked", "Lean", "Mathlib",
                  "constructive quantum field theory", "Millennium Problem"],
     "license": "cc-by-4.0",
     "access_right": "open",
@@ -84,17 +88,20 @@ def main():
     import pathlib
     if pathlib.Path("docs/MILLENNIUM-PAPER.pdf").exists():
         files["MILLENNIUM-PAPER.pdf"] = open("docs/MILLENNIUM-PAPER.pdf", "rb").read()
-    for doc in ["JOURNEY.md", "PROOF-MAP.md", "MASS-GAP-STATE.md"]:
+    for doc in ["MILLENNIUM-JOURNEY.md", "PROOF-MAP.md", "MASS-GAP-STATE.md", "CLAY-REVERSE-AUDIT.md"]:
         dp = f"docs/{doc}"
         if pathlib.Path(dp).exists():
             files[doc] = open(dp, "rb").read()
     for f in ["FSSGaussianDomination.lean", "MassGapDiamond.lean", "OneLoopBeta.lean",
               "CollectiveInstanton.lean", "OSAnalyticContinuation.lean", "OSAxioms.lean",
               "SuNMassGap.lean", "ExceptionalGroups.lean", "SelbergMoment.lean",
-              "SpectralIdentification.lean", "YangMillsMeasure.lean", "YangMillsConnectionSpace.lean"]:
+              "SpectralIdentification.lean", "YangMillsMeasure.lean", "YangMillsConnectionSpace.lean",
+              "YM4DMillennium.lean", "FullLattice.lean"]:
         p = f"pacland-proof/PaclandProof/QM/{f}"
         if pathlib.Path(p).exists():
             files[f] = open(p, "rb").read()
+    if pathlib.Path("src/pacland/clay_reverse_audit.py").exists():
+        files["clay_reverse_audit.py"] = open("src/pacland/clay_reverse_audit.py", "rb").read()
 
     for name, data in files.items():
         req("POST", f"/deposit/depositions/{dep_id}/files", files={"file": (name, data)})

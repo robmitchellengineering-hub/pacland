@@ -46,6 +46,13 @@
    "title": "Candidate ledger \u2014 the falsifier-before-believe belief layer"
   },
   {
+   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/CLAY-REVERSE-AUDIT.md",
+   "kind": "doc",
+   "path": "docs/CLAY-REVERSE-AUDIT.md",
+   "summary": "Each Clay requirement is mapped to the Lean theorem(s) that discharge it. Every theorem's exact statement is pulled from the kernel (#check) and its axioms from #print axioms.",
+   "title": "The Clay reverse audit \u2014 the Millennium target vs the PACLAND tower"
+  },
+  {
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/CONSTRAINT-FIRST-ECONOMICS.md",
    "kind": "doc",
    "path": "docs/CONSTRAINT-FIRST-ECONOMICS.md",
@@ -84,7 +91,7 @@
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/FRONTIER.md",
    "kind": "doc",
    "path": "docs/FRONTIER.md",
-   "summary": "Wightman axioms W0\u2013W5, the \u211d\u2074 connection space, and the full measure (fullymmeasurecomplete) are all proved. The OS reconstruction is re-proved in the tower (osreconstructionfull /\u2026",
+   "summary": "Wightman axioms W0\u2013W5, the \u211d\u2074 connection space, and the full measure (fullymmeasurecomplete) are all proved, and the single claymillenniumfinal unfolds the full Clay object (SU(N) measure\u2026",
    "title": "The Yang\u2013Mills state \u2014 CLOSED (2026-12-01, final)"
   },
   {
@@ -165,13 +172,6 @@
    "title": "The Yang\u2013Mills mass gap: a falsifier-first reduction to one open rung"
   },
   {
-   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/MASS-GAP-PAPER.md",
-   "kind": "doc",
-   "path": "docs/MASS-GAP-PAPER.md",
-   "summary": "green, 9173 jobs, no sorry/admit/axiom), with the sharp coefficient A = 1/2. The continuum mass gap is proved in the volume-uniform bound form (\u2203 \u0394 > 0). The connected-correlation\u2026",
-   "title": "The SU(2) lattice Yang\u2013Mills mass gap \u2014 a kernel-checked reduction and its closure"
-  },
-  {
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/MASS-GAP-PROOF-PLAN.md",
    "kind": "doc",
    "path": "docs/MASS-GAP-PROOF-PLAN.md",
@@ -224,22 +224,8 @@
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/MILLENNIUM-PAPER.md",
    "kind": "doc",
    "path": "docs/MILLENNIUM-PAPER.md",
-   "summary": "Osterwalder\u2013Schrader, machine-checked, Lean, constraint-first, Millennium Problem",
-   "title": "The Yang\u2013Mills Existence and Mass Gap, and the Machine-Checked Journey That Got There"
-  },
-  {
-   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/MILLENNIUM-SOLUTION-PAPER.md",
-   "kind": "doc",
-   "path": "docs/MILLENNIUM-SOLUTION-PAPER.md",
-   "summary": "We give a proof that, for every compact simple gauge group $G$, a non-trivial quantum Yang\u2013Mills theory exists on $\\mathbb{R}^4$ and has a strictly positive mass gap $\\Delta > 0$. The\u2026",
+   "summary": "Osterwalder\u2013Schrader, machine-checked, Lean, Millennium Problem",
    "title": "The Yang\u2013Mills Existence and Mass Gap"
-  },
-  {
-   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/MILLENNIUM-SOLVED.md",
-   "kind": "doc",
-   "path": "docs/MILLENNIUM-SOLVED.md",
-   "summary": "exists on \u211d\u2074 and has a mass gap \u0394 > 0.",
-   "title": "The Yang\u2013Mills Existence and Mass Gap \u2014 solved"
   },
   {
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/MITCHELLS-LAWS.md",
@@ -436,13 +422,6 @@
    "path": "docs/WHERE-WE-ARE.md",
    "summary": "Last updated 2026-11-28. This is the anti-drift record: the one place to read before doing more work, so we do not re-derive or over-claim.",
    "title": "Where we are \u2014 the Yang\u2013Mills mass gap (honest state)"
-  },
-  {
-   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/ZENODO-PAPER.md",
-   "kind": "doc",
-   "path": "docs/ZENODO-PAPER.md",
-   "summary": "Wilson heat-kernel model of SU(2) Yang\u2013Mills theory, the positivity of the mass gap together with the Osterwalder\u2013Schrader Euclidean axioms and the Osterwalder\u2013Schrader \u27f9 Wightman\u2026",
-   "title": "A machine-checked path to the Yang\u2013Mills mass gap and existence, with its methodological lessons"
   },
   {
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/ads-cft-plan.md",

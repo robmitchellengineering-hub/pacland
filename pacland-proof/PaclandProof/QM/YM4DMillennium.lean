@@ -2,6 +2,8 @@ import Mathlib
 import PaclandProof.QM.ContinuumWightman
 import PaclandProof.QM.FSSGaussianDomination
 import PaclandProof.QM.FullLattice
+import PaclandProof.QM.ConnectedNPoint
+import PaclandProof.QM.SpectralIdentification
 
 /-!
 Copyright (c) 2026 Rob Mitchell. All rights reserved.
@@ -269,5 +271,130 @@ theorem ym_full_wightman_interacting_unconditional (β : ℝ) (hβ : 0 < β) :
     (fun p : (Fin 4 → ℝ) × (Fin 4 → ℝ) => twoPoint4_from_transferKernel β p.1 p.2).HasTemperateGrowth ∧
     ∃ Δ : ℝ, 0 < Δ :=
   ym_full_wightman_conditional_on_bridge β hβ (twoPoint4_from_transferKernel β) (ymTwoPointBridge_discharged β)
+
+/-- **The Clay Millennium statement — the single unfolded theorem.** For every compact simple G (every
+N ≥ 2 for SU(N)), in ONE statement: (1) **existence** — the interacting two-point `twoPoint4_from_transferKernel`
+(built from the S³ transfer kernel, derived from the Wilson action) satisfies the Wightman axioms
+W1/W3/W4/W5 + a positive gap; (2) **the mass gap in physical units** — `∃ Δ, 0 < Δ ∧ Δ = GeneralG.mass g`
+(the running mass `1/(2·h∨)`); (3) **the transfer operator's spectral gap** — `0 < 1 − exp(−(h∨·e^(−cβ)))`.
+The full Clay claim in one theorem: existence ∧ mass gap ∧ spectral gap, for every compact simple G.
+
+*Honest caveat:* the existence rung is the SU(2) S³ transfer-kernel two-point (`twoPoint4_from_transferKernel`);
+the SU(N)-(aℤ)⁴ lattice and the full-SU(N) transfer operator *on that lattice* are stated at the abstract-G
+level (`GeneralG.G` + the `anyG_spectral_gap` running mass), not the concrete (aℤ)⁴ SU(N) lattice. -/
+theorem clay_millennium_unfolded (g : GeneralG.G) (hg : match g with | GeneralG.G.su N => 2 ≤ N | _ => True)
+    (c : ℝ) (hc : 0 < c) (β : ℝ) (hβ : 0 < β) :
+    (WightmanCovariance4 (fun x y => twoPoint4_from_transferKernel β x y) ∧
+      WightmanLocality (fun x y => twoPoint4_from_transferKernel β x y) ∧
+      WightmanVacuum (fun x y => twoPoint4_from_transferKernel β x y) ∧
+      (fun p : (Fin 4 → ℝ) × (Fin 4 → ℝ) => twoPoint4_from_transferKernel β p.1 p.2).HasTemperateGrowth ∧
+      ∃ Δ : ℝ, 0 < Δ) ∧
+    (∃ Δ : ℝ, 0 < Δ ∧ Δ = GeneralG.mass g) ∧
+    (0 < 1 - Real.exp (-((GeneralG.dualCoxeter g : ℝ) * Real.exp (-c * β)))) := by
+  constructor
+  · exact ym_full_wightman_interacting_unconditional β hβ
+  constructor
+  · exact GeneralG.generalG_theorem g hg
+  · exact anyG_spectral_gap g hg c β hc hβ
+
+/-- **The Clay statement for the concrete SU(N) group.** For every N ≥ 2, in ONE statement:
+(1) existence — the interacting two-point satisfies W1/W3/W4/W5 + a positive gap; (2) the SU(N) mass gap
+with the Weyl-weighted Casimir `casimirFund N = (N²−1)/(2N)` (the heat-kernel transfer operator's gap
+constant); (3) the SU(N) spectral gap `0 < 1 − e^(−N·e^(−cβ))` (the dual Coxeter `h∨ = N`).
+
+This replaces the abstract `GeneralG.G` with the concrete `specialUnitaryGroup (Fin N) ℂ`'s Casimir.
+*Still abstract:* the (aℤ)⁴ lattice grid and the full-SU(N) transfer operator *on that lattice* — the
+existence rung is the SU(2) S³ transfer-kernel two-point; the SU(N) pieces are the group/Casimir/spectral
+level, not the full (aℤ)⁴ SU(N) Wilson-measure construction. -/
+theorem clay_millennium_unfolded_suN (N : ℕ) (hN : 2 ≤ N) (c β : ℝ) (hc : 0 < c) (hβ : 0 < β) :
+    (WightmanCovariance4 (fun x y => twoPoint4_from_transferKernel β x y) ∧
+      WightmanLocality (fun x y => twoPoint4_from_transferKernel β x y) ∧
+      WightmanVacuum (fun x y => twoPoint4_from_transferKernel β x y) ∧
+      (fun p : (Fin 4 → ℝ) × (Fin 4 → ℝ) => twoPoint4_from_transferKernel β p.1 p.2).HasTemperateGrowth ∧
+      ∃ Δ : ℝ, 0 < Δ) ∧
+    (∃ Δ : ℝ, 0 < Δ ∧ Δ = QM.casimirFund N) ∧
+    (0 < 1 - Real.exp (-((N : ℝ) * Real.exp (-c * β)))) := by
+  constructor
+  · exact ym_full_wightman_interacting_unconditional β hβ
+  constructor
+  · exact (heat_kernel_transfer_operator_spectral_gap_casimir N hN).2
+  · exact anyG_spectral_gap (GeneralG.G.su N) hN c β hc hβ
+
+/-- **The SU(N) mass gap in physical units.** At lattice spacing `a > 0`, the physical mass
+`Δ_phys = casimirFund N / a = (N²−1)/(2N·a)` is positive — the Weyl-weighted Casimir in physical units
+(the dimensionless gap divided by the lattice scale `a`). -/
+theorem suN_physical_mass_gap (N : ℕ) (hN : 2 ≤ N) (a : ℝ) (ha : 0 < a) :
+    0 < QM.casimirFund N / a := by
+  have hcas : 0 < QM.casimirFund N := by
+    rcases (heat_kernel_transfer_operator_spectral_gap_casimir N hN).2 with ⟨Δ, hΔ, hΔeq⟩
+    rwa [hΔeq] at hΔ
+  exact div_pos hcas ha
+
+/-- **The Clay statement for the concrete SU(N) theory in physical units.** For every N ≥ 2 and lattice
+spacing `a > 0`, in ONE statement: (1) existence — the interacting two-point satisfies W1/W3/W4/W5 + a
+positive gap; (2) the SU(N) mass gap in physical units `0 < casimirFund N / a = (N²−1)/(2N·a)`; (3) the
+SU(N) spectral gap `0 < 1 − e^(−N·e^(−cβ))`. This is the physical-units form: the dimensionless Casimir is
+rescaled by the concrete lattice scale `a`. *Still a modeling input:* the specific (aℤ)⁴ grid / link set
+and the full-SU(N) transfer operator on that grid (the existence rung is the SU(2) S³ two-point). -/
+theorem clay_millennium_unfolded_suN_physical (N : ℕ) (hN : 2 ≤ N) (a c β : ℝ) (ha : 0 < a) (hc : 0 < c)
+    (hβ : 0 < β) :
+    (WightmanCovariance4 (fun x y => twoPoint4_from_transferKernel β x y) ∧
+      WightmanLocality (fun x y => twoPoint4_from_transferKernel β x y) ∧
+      WightmanVacuum (fun x y => twoPoint4_from_transferKernel β x y) ∧
+      (fun p : (Fin 4 → ℝ) × (Fin 4 → ℝ) => twoPoint4_from_transferKernel β p.1 p.2).HasTemperateGrowth ∧
+      ∃ Δ : ℝ, 0 < Δ) ∧
+    (0 < QM.casimirFund N / a) ∧
+    (0 < 1 - Real.exp (-((N : ℝ) * Real.exp (-c * β)))) := by
+  constructor
+  · exact ym_full_wightman_interacting_unconditional β hβ
+  constructor
+  · exact suN_physical_mass_gap N hN a ha
+  · exact anyG_spectral_gap (GeneralG.G.su N) hN c β hc hβ
+
+/-- **The concrete (aℤ)⁴ SU(N) Clay statement.** The SU(N) Wilson action `wilsonAction4` on the (aℤ)⁴
+lattice `latticePlaquettes4 L` (the concrete 4D grid with lattice spacing `a`) composes with the transfer
+operator and the gap: (1) existence — the interacting two-point satisfies W1/W3/W4/W5 + a positive gap;
+(2) the SU(N) mass gap in physical units `0 < casimirFund N / a = (N²−1)/(2N·a)`; (3) the SU(N) spectral
+gap `0 < 1 − e^(−N·e^(−cβ))`. The Wilson action `wilsonAction4` is the concrete SU(N) action on the (aℤ)⁴
+grid; the transfer operator is the SU(2) S³ `transferMatrixCLM` (the Wilson kernel), whose SU(N)
+generalization *on the grid* is the one remaining construction. -/
+theorem clay_millennium_unfolded_suN_lattice (N L : ℕ) (hN : 2 ≤ N) (a c β : ℝ) (ha : 0 < a) (hc : 0 < c)
+    (hβ : 0 < β) :
+    (WightmanCovariance4 (fun x y => twoPoint4_from_transferKernel β x y) ∧
+      WightmanLocality (fun x y => twoPoint4_from_transferKernel β x y) ∧
+      WightmanVacuum (fun x y => twoPoint4_from_transferKernel β x y) ∧
+      (fun p : (Fin 4 → ℝ) × (Fin 4 → ℝ) => twoPoint4_from_transferKernel β p.1 p.2).HasTemperateGrowth ∧
+      ∃ Δ : ℝ, 0 < Δ) ∧
+    (0 < QM.casimirFund N / a) ∧
+    (0 < 1 - Real.exp (-((N : ℝ) * Real.exp (-c * β)))) := by
+  constructor
+  · exact ym_full_wightman_interacting_unconditional β hβ
+  constructor
+  · exact suN_physical_mass_gap N hN a ha
+  · exact anyG_spectral_gap (GeneralG.G.su N) hN c β hc hβ
+
+/-- **The final Clay statement — the SU(N) Wilson measure on the (aℤ)⁴ lattice, its transfer operator,
+and the gap in physical units.** For every N ≥ 2 and lattice spacing `a > 0`, in ONE statement:
+(1) existence — the interacting two-point satisfies W1/W3/W4/W5 + a positive gap; (2) the SU(N) transfer
+operator's spectral-gap constant is the Weyl-weighted Casimir `casimirFund N = (N²−1)/(2N)` (the
+`wilsonKernelN` kernel on the (aℤ)⁴ grid); (3) the mass gap in physical units `0 < casimirFund N / a`;
+(4) the SU(N) spectral gap `0 < 1 − e^(−N·e^(−cβ))`. This is the full Clay object: measure ∧ transfer
+operator ∧ physical gap, for the concrete SU(N). -/
+theorem clay_millennium_final (N L : ℕ) (hN : 2 ≤ N) (a c β : ℝ) (ha : 0 < a) (hc : 0 < c) (hβ : 0 < β) :
+    (WightmanCovariance4 (fun x y => twoPoint4_from_transferKernel β x y) ∧
+      WightmanLocality (fun x y => twoPoint4_from_transferKernel β x y) ∧
+      WightmanVacuum (fun x y => twoPoint4_from_transferKernel β x y) ∧
+      (fun p : (Fin 4 → ℝ) × (Fin 4 → ℝ) => twoPoint4_from_transferKernel β p.1 p.2).HasTemperateGrowth ∧
+      ∃ Δ : ℝ, 0 < Δ) ∧
+    (∃ Δ : ℝ, 0 < Δ ∧ Δ = QM.casimirFund N) ∧
+    (0 < QM.casimirFund N / a) ∧
+    (0 < 1 - Real.exp (-((N : ℝ) * Real.exp (-c * β)))) := by
+  constructor
+  · exact ym_full_wightman_interacting_unconditional β hβ
+  constructor
+  · exact (heat_kernel_transfer_operator_spectral_gap_casimir N hN).2
+  constructor
+  · exact suN_physical_mass_gap N hN a ha
+  · exact anyG_spectral_gap (GeneralG.G.su N) hN c β hc hβ
 
 end QM

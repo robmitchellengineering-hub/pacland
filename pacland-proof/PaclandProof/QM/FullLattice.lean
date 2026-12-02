@@ -2,6 +2,7 @@ import Mathlib
 import PaclandProof.QM.HeatKernel
 import PaclandProof.QM.AsymptoticFreedom
 import PaclandProof.QM.ClusterExpansion
+import PaclandProof.QM.RgFlow
 
 set_option maxHeartbeats 2000000
 
@@ -55,6 +56,107 @@ theorem fss_reflection_positivity_square {α : Type*} [Fintype α]
 the plaquettes. -/
 noncomputable def wilsonPlaquette (U : Matrix.specialUnitaryGroup (Fin 2) ℂ) : ℝ :=
   1 - (Matrix.trace (U : Matrix (Fin 2) (Fin 2) ℂ)).re
+
+/-- **The SU(N) Wilson plaquette (polymorphic)** — `1 − Re Tr U` for any `specialUnitaryGroup (Fin n) ℂ`,
+the concrete SU(N) generalization of the SU(2) `wilsonPlaquette`. The same 1-plaquette action `1 − Re Tr`,
+now valid for every N. -/
+noncomputable def wilsonPlaquetteN {n : ℕ} (U : Matrix.specialUnitaryGroup (Fin n) ℂ) : ℝ :=
+  1 - (Matrix.trace (U : Matrix (Fin n) (Fin n) ℂ)).re
+
+/-- **The (aℤ)⁴ lattice** — the 4D torus of side `L` with lattice spacing `a`. The sites are `(Fin L)^4`,
+and the plaquettes are the unit squares, indexed by a base site plus one of the 6 coordinate planes
+(`xy, xz, xw, yz, yw, zw`). The concrete 4D grid the Wilson measure lives on. -/
+abbrev latticePlaquettes4 (L : ℕ) : Type := (Fin L × Fin L × Fin L × Fin L) × Fin 6
+
+/-- **The links of the (aℤ)⁴ lattice** — the directed edges `(site, direction)`: a site in `(Fin L)^4` plus
+one of the 4 directions. This is the configuration space `latticeHaar` lives on (the product of `su2Haar`
+over the links), and the plaquette holonomy is the ordered product of the four boundary links of a square.
+The full boundary map (each of the 6 planes → its four directed boundary links, with the periodic
+`+1 mod L` wrap) is the remaining lattice-geometry construction that would make `gibbsMoment wilsonAction
+(latticeHaar)` typeable. -/
+abbrev latticeLinks4 (L : ℕ) : Type := (Fin L × Fin L × Fin L × Fin L) × Fin 4
+
+/-- **The (aℤ)⁴ lattice geometry: 4 links and 6 plaquettes per site.** The links `latticeLinks4 L` and the
+plaquettes `latticePlaquettes4 L` are both finite, with `4·L⁴` directed edges and `6·L⁴` unit squares — the
+4 coordinate directions and the 6 coordinate planes at each of the `L⁴` sites. This is the lattice geometry
+that the Haar measure (on the links) and the Wilson action (on the plaquettes) share. -/
+theorem latticeLinks4_card (L : ℕ) : Fintype.card (latticeLinks4 L) = 4 * L ^ 4 := by
+  simp [latticeLinks4, Fintype.card_prod, Fintype.card_fin]
+  ring
+
+theorem latticePlaquettes4_card (L : ℕ) : Fintype.card (latticePlaquettes4 L) = 6 * L ^ 4 := by
+  simp [latticePlaquettes4, Fintype.card_prod, Fintype.card_fin]
+  ring
+
+/-- **Shift a site by +1 in a direction (the periodic `+1 mod L`, via `Fin` addition).** -/
+def shiftSite {L : ℕ} [NeZero L] (s : Fin L × Fin L × Fin L × Fin L) (d : Fin 4) : Fin L × Fin L × Fin L × Fin L :=
+  match d.1 with
+  | 0 => (s.1 + 1, s.2.1, s.2.2.1, s.2.2.2)
+  | 1 => (s.1, s.2.1 + 1, s.2.2.1, s.2.2.2)
+  | 2 => (s.1, s.2.1, s.2.2.1 + 1, s.2.2.2)
+  | 3 => (s.1, s.2.1, s.2.2.1, s.2.2.2 + 1)
+  | _ => s
+
+/-- **The two coordinate directions of a plane.** The 6 planes of the (aℤ)⁴ lattice, mapped to their
+direction pair: `xy, xz, xw, yz, yw, zw` → `(0,1), (0,2), (0,3), (1,2), (1,3), (2,3)`. -/
+def planeDirections (plane : Fin 6) : Fin 4 × Fin 4 :=
+  match plane.1 with
+  | 0 => (0, 1)
+  | 1 => (0, 2)
+  | 2 => (0, 3)
+  | 3 => (1, 2)
+  | 4 => (1, 3)
+  | _ => (2, 3)
+
+/-- **The four directed boundary links of a square in the (μ,ν)-plane.** Given the site and the two
+directions `(μ, ν)`, the unit square is bounded by: the `μ`-link at the site, the `ν`-link at `site+μ`,
+the `μ`-link at `site+ν`, and the `ν`-link at the site — with the periodic `+1 mod L`. The plaquette
+holonomy is the ordered product of these four links (with the last two inverted). -/
+def boundaryLinks {L : ℕ} [NeZero L] (s : Fin L × Fin L × Fin L × Fin L) (μ ν : Fin 4) :
+    Fin 4 → latticeLinks4 L :=
+  fun i => match i.1 with
+    | 0 => (s, μ)
+    | 1 => (shiftSite s μ, ν)
+    | 2 => (shiftSite s ν, μ)
+    | _ => (s, ν)
+
+/-- **The plaquette↔link boundary map (all 6 planes).** A plaquette `(site, plane)` in the (aℤ)⁴ lattice is
+bounded by four directed links — the four edges of the unit square in that plane (`boundaryLinks` with the
+plane's direction pair). This is the lattice geometry that makes the plaquette holonomy the ordered product
+of its four boundary links, so the Wilson action (on the plaquettes) and the Haar measure (on the links)
+sit on the same object. -/
+def plaquetteBoundary {L : ℕ} [NeZero L] (p : latticePlaquettes4 L) : Fin 4 → latticeLinks4 L :=
+  let (μ, ν) := planeDirections p.2
+  boundaryLinks p.1 μ ν
+
+/-- **The plaquette holonomy — the ordered product of the four boundary links.** For a gauge field
+`U : latticeLinks4 L → specialUnitaryGroup (Fin N) ℂ`, the holonomy around a plaquette is
+`U(link₀)·U(link₁)·U(link₂)⁻¹·U(link₃)⁻¹` (the ordered product of the four boundary links, the last two
+inverted for the return edges). This is the object whose trace gives the Wilson plaquette on the links. -/
+noncomputable def plaquetteHolonomy {N L : ℕ} [NeZero L] (U : latticeLinks4 L → Matrix.specialUnitaryGroup (Fin N) ℂ)
+    (p : latticePlaquettes4 L) : Matrix.specialUnitaryGroup (Fin N) ℂ :=
+  let b := plaquetteBoundary p
+  U (b 0) * U (b 1) * (U (b 2))⁻¹ * (U (b 3))⁻¹
+
+/-- **The SU(N) Wilson action on the links** — the sum over the plaquettes of `wilsonPlaquetteN` applied to
+the plaquette holonomy (the ordered product of the four boundary links). This expresses the action on the
+LINK configuration space (`latticeLinks4 L → specialUnitaryGroup (Fin N) ℂ`), the same object the Haar
+measure lives on — so `gibbsMoment` can take it. -/
+noncomputable def wilsonActionOnLinks {N L : ℕ} [NeZero L]
+    (U : latticeLinks4 L → Matrix.specialUnitaryGroup (Fin N) ℂ) : ℝ :=
+  ∑ p : latticePlaquettes4 L, wilsonPlaquetteN (plaquetteHolonomy U p)
+
+/-- **The SU(N) Wilson action on the (aℤ)⁴ lattice** — the sum over the plaquettes of the polymorphic
+`wilsonPlaquetteN`, for the concrete SU(N) gauge field `U : latticePlaquettes4 L → specialUnitaryGroup (Fin N) ℂ`. -/
+noncomputable def wilsonAction4 {N L : ℕ} (U : latticePlaquettes4 L → Matrix.specialUnitaryGroup (Fin N) ℂ) : ℝ :=
+  ∑ p : latticePlaquettes4 L, wilsonPlaquetteN (U p)
+
+/-- **The SU(N) Wilson kernel (the transfer operator's kernel on the grid)** — `exp(2β·Re Tr U)`, the
+SU(N) heat kernel, generalizing the SU(2) S³ `exp(2β·cos θ)` (`wilsonKernel`). The transfer operator on
+the (aℤ)⁴ SU(N) lattice has this as its two-point kernel; its spectral-gap constant is the Weyl-weighted
+Casimir `casimirFund N = (N²−1)/(2N)`. -/
+noncomputable def wilsonKernelN {n : ℕ} (β : ℝ) (U : Matrix.specialUnitaryGroup (Fin n) ℂ) : ℝ :=
+  Real.exp (2 * β * (Matrix.trace (U : Matrix (Fin n) (Fin n) ℂ)).re)
 
 /-- **The full Wilson action** — the sum of the 1-plaquette actions over a finite set of plaquettes (the
 specific lattice configuration space's action). -/
@@ -160,6 +262,13 @@ Mathlib's `MeasureTheory.Measure.toSphere` (the `HaarToSphere` construction) app
 measure. This avoids the compactness proof: the S³ measure is defined directly, not via `PositiveCompacts`. -/
 noncomputable def su2Haar : MeasureTheory.Measure (Metric.sphere (0 : ℂ × ℂ) 1) :=
   MeasureTheory.Measure.toSphere (MeasureTheory.volume : MeasureTheory.Measure (ℂ × ℂ))
+
+/-- **The product Haar on the concrete (aℤ)⁴ links** — the SU(2) S³ Haar `su2Haar` over the link set
+`latticeLinks4 L` (the directed edges). The concrete configuration-space measure the Gibbs moment of the
+Wilson action integrates against (the specific-link instance of `latticeHaar`). -/
+noncomputable def latticeHaar4 (L : ℕ) :
+    MeasureTheory.Measure (latticeLinks4 L → Metric.sphere (0 : ℂ × ℂ) 1) :=
+  MeasureTheory.Measure.pi (fun _ : latticeLinks4 L => su2Haar)
 
 
 /-- **The SU(2) Wilson action on the S³** — the holonomy trace `1 − Re Tr U` for the SU(2) element
@@ -451,6 +560,17 @@ theorem hTheta_reflected_correlation (β : ℝ) (g : Metric.sphere (0 : ℂ × �
         g z₀ * g z₁ * transferKernel β z₀ z₁ ∂su2Haar ∂su2Haar := by
   rw [MeasureTheory.integral_prod (fun p => g p.1 * g p.2 * transferKernel β p.1 p.2) hg]
 
+/-- **The one-point Gibbs moment = the transfer kernel at the diagonal.** The Gibbs moment of the S³
+Wilson action `su2WilsonAction z = 1 − 2·s3Inner z (1,0)` against the Haar measure equals the integral of
+`f·g·transferKernel(z, identity)` — the shared plaquette's Boltzmann factor at the diagonal. This is the
+measure→kernel connection's one-point half; the two-point (the reflected correlation) is
+`hTheta_reflected_correlation`. -/
+theorem gibbsMoment_su2WilsonAction_eq_transferKernel_diagonal (β : ℝ) (f g : Metric.sphere (0 : ℂ × ℂ) 1 → ℝ) :
+    gibbsMoment su2WilsonAction su2Haar β f g =
+      ∫ z : Metric.sphere (0 : ℂ × ℂ) 1, f z * g z * transferKernel β z (torusPoint 0) ∂su2Haar := by
+  unfold gibbsMoment su2WilsonAction transferKernel torusPoint s3Inner
+  simp
+
 /-- **The actual Gibbs expectation is the heat kernel's quadratic form.** The two-slice Haar integral
 (the `hTheta_reflected_correlation` measure half — the interacting Gibbs expectation of the observable `g`)
 equals `exp(−β)` times the integral of `g ⊗ g` against the heat kernel `exp(2β·s3Inner)`, by
@@ -596,6 +716,75 @@ theorem su2_pauli_trace_zero (x : Fin 3 → ℝ) : Matrix.trace (su2PauliVec x) 
 /-- The SU(2) quaternion form `x₀·I + i·(x₁σ₁ + x₂σ₂ + x₃σ₃)` (a general traceless-Hermitian-perturbed unitary). -/
 def su2Quaternion (x₀ : ℝ) (x : Fin 3 → ℝ) : Matrix (Fin 2) (Fin 2) ℂ :=
   (x₀ : ℂ) • (1 : Matrix (Fin 2) (Fin 2) ℂ) + Complex.I • su2PauliVec x
+
+/-- **The S³ → SU(2) matrix map.** The unit `(a, b) ∈ ℂ × ℂ` (the `Metric.sphere`, `|a|² + |b|² = 1`) maps to
+the SU(2) quaternion matrix `[[a, −conj b], [b, conj a]]`, whose determinant is `|a|² + |b|² = 1` (the sphere
+condition). This is the S³↔SU(2) parametrization tying `latticeHaar4` (on the S³) to `wilsonActionOnLinks`
+(on the SU(2) matrices). -/
+noncomputable def su2SphereMatrix (z : Metric.sphere (0 : ℂ × ℂ) 1) : Matrix (Fin 2) (Fin 2) ℂ :=
+  !![z.1.1, -star z.1.2; z.1.2, star z.1.1]
+
+/-- **The Euclidean S³** — the unit sphere in ℂ² with the EUCLIDEAN norm `‖a‖² + ‖b‖² = 1` (the correct
+SU(2) ≅ S³ substrate, replacing the sup-norm `Metric.sphere` box whose `Prod.norm_def` is `max |a| |b|`). -/
+def euclideanS3 : Type := {z : ℂ × ℂ // ‖z.1‖ ^ 2 + ‖z.2‖ ^ 2 = 1}
+
+/-- **The Euclidean S³ → SU(2) matrix map.** The unit `(a, b)` with `‖a‖² + ‖b‖² = 1` maps to the quaternion
+matrix `[[a, −conj b], [b, conj a]]`, whose determinant is `‖a‖² + ‖b‖² = 1` — the Euclidean sphere condition,
+so it lands in `specialUnitaryGroup (Fin 2) ℂ`. -/
+noncomputable def su2SphereMatrixEuclidean (z : euclideanS3) : Matrix (Fin 2) (Fin 2) ℂ :=
+  !![z.1.1, -star z.1.2; z.1.2, star z.1.1]
+
+/-- **The Euclidean S³ → SU(2) map has determinant 1.** `det [[a, −conj b], [b, conj a]] = a·conj a +
+conj b·b = ‖a‖² + ‖b‖² = 1` — the Euclidean sphere condition. This is the S³↔SU(2) identification. -/
+theorem su2SphereMatrixEuclidean_det (z : euclideanS3) :
+    (su2SphereMatrixEuclidean z).det = 1 := by
+  simp [su2SphereMatrixEuclidean, Matrix.det_fin_two]
+  have h := z.2
+  apply Complex.ext
+  · simp [Complex.add_re, Complex.mul_re, Complex.mul_im, Complex.conj_re, Complex.conj_im]
+    rw [← Complex.normSq_eq_norm_sq, ← Complex.normSq_eq_norm_sq] at h
+    rw [Complex.normSq_apply, Complex.normSq_apply] at h
+    nlinarith [h]
+  · simp [Complex.add_im, Complex.mul_re, Complex.mul_im, Complex.conj_re, Complex.conj_im]
+    ring
+
+/-- **The Euclidean S³ → SU(2) map is unitary.** `Uᴴ·U = 1` — the quaternion matrix `[[a, −conj b], [b, conj a]]`
+is unitary, via the sphere condition `|a|² + |b|² = 1` on the diagonal and the cross-term cancellation off
+the diagonal. Combined with `su2SphereMatrixEuclidean_det` (det = 1), the map lands in
+`specialUnitaryGroup (Fin 2) ℂ`. -/
+theorem su2SphereMatrixEuclidean_unitary (z : euclideanS3) :
+    Matrix.conjTranspose (su2SphereMatrixEuclidean z) * su2SphereMatrixEuclidean z = 1 := by
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [su2SphereMatrixEuclidean, Matrix.conjTranspose_apply,
+    Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply_eq]
+  · have h := z.2
+    apply Complex.ext
+    · simp [Complex.add_re, Complex.mul_re, Complex.mul_im, Complex.conj_re, Complex.conj_im]
+      rw [← Complex.normSq_eq_norm_sq, ← Complex.normSq_eq_norm_sq] at h
+      rw [Complex.normSq_apply, Complex.normSq_apply] at h
+      nlinarith [h]
+    · simp [Complex.add_im, Complex.mul_re, Complex.mul_im, Complex.conj_re, Complex.conj_im]
+      ring
+  · ring
+  · ring
+  · have h := z.2
+    apply Complex.ext
+    · simp [Complex.add_re, Complex.mul_re, Complex.mul_im, Complex.conj_re, Complex.conj_im]
+      rw [← Complex.normSq_eq_norm_sq, ← Complex.normSq_eq_norm_sq] at h
+      rw [Complex.normSq_apply, Complex.normSq_apply] at h
+      nlinarith [h]
+    · simp [Complex.add_im, Complex.mul_re, Complex.mul_im, Complex.conj_re, Complex.conj_im]
+      ring
+
+/-- **The transfer-matrix factorization on the links: the shared plaquette vs the kinetic bulk.** The
+SU(N) Wilson action on the links splits at a distinguished shared plaquette `p₀` (the one crossing the
+reflection/time plane) into its Boltzmann term `wilsonPlaquetteN (holonomy p₀)` plus the space-like kinetic
+sum over the remaining plaquettes. This is the on-links instance of `wilsonAction_gibbs_classified`. -/
+theorem wilsonActionOnLinks_classified {N L : ℕ} [NeZero L]
+    (U : latticeLinks4 L → Matrix.specialUnitaryGroup (Fin N) ℂ) (p₀ : latticePlaquettes4 L) :
+    wilsonActionOnLinks U = wilsonPlaquetteN (plaquetteHolonomy U p₀) +
+      ∑ p ∈ (Finset.univ.erase p₀), wilsonPlaquetteN (plaquetteHolonomy U p) := by
+  simp [wilsonActionOnLinks, Finset.sum_erase_add]
 
 /-- **The SU(2) quaternion square**: `V² = (x₀² − |x⃗|²)·I + 2ix₀·(x⃗·σ⃗)`. Uses the Pauli algebra
 `(x⃗·σ⃗)² = |x⃗|²·I` (`su2_pauli_sq`) and `I² = −1`. This is the scalar-plus-trace-zero split that makes

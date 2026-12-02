@@ -4,7 +4,7 @@
 >
 > The older sections below are **historical**; this block is the authoritative current status.
 >
-> **Proved, kernel-checked, `lake build PaclandProof` green (9188 jobs), no `sorry`/`admit`/`axiom`:**
+> **Proved, kernel-checked, `lake build PaclandProof` green (9189 jobs), no `sorry`/`admit`/`axiom`:**
 > - SU(2) mass gap — `continuum_mass_gap_heat_kernel (β)(hβ) : ∃ Δ, 0 < Δ` (unconditional).
 > - Wightman existence — `os_reconstruction_full` + `wightman_mass_gap_assembled` (the finite-lattice reconstruction with the physical Δ), + W5 temperedness (`twoPoint4_hasTemperateGrowth`).
 > - **Selberg/GUE traceless second moment — `⟨Σθⱼ²⟩ = (N²−1)/β`, PROVED** (the "differentiate, don't integrate" route: `weylPartition_scaling` ⟹ `weylPartition_deriv` in `SelbergMoment.lean`).
@@ -14,6 +14,14 @@
 > - **The 4D ℝ⁴ heat kernel** — `gaussianHeatKernel4 = exp(−β·Σ(xᵢ−yᵢ)²)` (the ℝ⁴ Laplacian, replacing the circle `cos`), W1/W3/W4/W5.
 > - **The ℝ⁴ connection space** — `YangMillsConnectionSpace.lean` (`yangMillsConnections`, `gaugeGroup`, `gaugeAction` valid, `𝒜/𝒢` + base point).
 > - **The any-G spectral gap** — `animal_bound_spectral_gap` + `su2_spectral_gap_unconditional` + `anyG_spectral_gap` (running mass `mβ = h∨·e^(−cβ)` for every compact simple G).
+> - **The measure→kernel chain (de-orphans `wilsonAction`)** — `wilsonAction_gibbs_factorizes` (exp(−β·wilsonAction) = ∏_p exp(−β·wilsonPlaquette)), `wilsonAction_gibbs_classified` (shared vs space-like), `gibbs_expectation_eq_heat_kernel_quadratic` (the interacting Gibbs expectation = the heat kernel's quadratic form).
+> - **The full-S³ off-torus identification** — `su2_quaternion_trace_re` (Re Tr V = 2·x₀) + `su2_quaternion_wilsonPlaquette_action` (1 − Re Tr V = 1 − 2·x₀ = transferKernel's action).
+> - **The two-point bridge discharged** — `twoPoint4_from_transferKernel_eq` + `ymTwoPointBridge_discharged` + `ym_full_wightman_interacting_unconditional` (W1/W3/W4/W5 + gap for the interacting two-point, no hypothesis).
+> - **The clean I₁/I₀ ratio** — `heat_kernel_diagonal_expansion` (exp(2β) = I₀ + 2·Σₙ Iₙ₊₁) + `orthogonality_integral_evaluates_to_mass_gap` (heatKernelMassGap β = 1 − (2π·I₁)/(2π·I₀)).
+> - **The (aℤ)⁴ lattice geometry** — `latticeLinks4`/`latticePlaquettes4` (4·L⁴ links / 6·L⁴ plaquettes), `plaquetteBoundary`, `plaquetteHolonomy` (the ordered product U·U·U⁻¹·U⁻¹), `wilsonActionOnLinks` (the SU(N) action on the links + the shared-vs-kinetic split).
+> - **The S³↔SU(2) identification** — `euclideanS3` (the Euclidean sphere `‖a‖²+‖b‖²=1`, replacing the sup-norm box), `su2SphereMatrixEuclidean` (`[[a,−conj b],[b,conj a]]`), `su2SphereMatrixEuclidean_det` (det = 1) + `su2SphereMatrixEuclidean_unitary` (Uᴴ·U = 1).
+>
+> **The Clay reverse audit** — `sextant --reverse-audit` (`src/pacland/clay_reverse_audit.py` + `docs/CLAY-REVERSE-AUDIT.md`): all four Clay requirements (gauge group, existence, Wightman axioms, mass gap) mapped to their Lean theorems, `#check` + `#print axioms` clean (standard axioms only), with `GeneralG.G`/`yangMillsConnections` flagged as modeling inputs and the OS reconstruction theorem flagged as accepted-external.
 >
 > **Accepted from the literature (recorded, not re-proved):**
 > - the Osterwalder–Schrader reconstruction `T = e^(−H)` (the reconstruction theorem itself; its `λ = e^(−E)` consequence is now discharged).
@@ -111,6 +119,12 @@ complex-binomial alternative `cos^n = 2⁻ⁿ Σ (n choose j) cos((2j−n)θ)`.
 over the non-negative `cheb` coefficients) ⟹ `PosDefKernel(exp(2β·cos))` (the same PSD closure) ⟹ the
 covariance bound `⟨χ_j, Θχ_j⟩_μ ≤ ⟨χ_j, χ_j⟩_μ` (the two-line join to `posdef_kernel_inner_product` +
 `reflection_positivity_covariance_bound`).
+
+**Resolved (round 90) — `cheb_expansion` was bypassed, not proved.** `cos_pow_posdef`
+(`PosDefKernel.lean:82`) lands via the binomial rank-one expansion `cos_pow_rankone` (each term a rank-one
+PSD kernel, summed by `posdef_sum`/`posdef_smul`) — its docstring notes "the finite Fubini replaces the
+Chebyshev reindexing". So `wilson_kernel_posdef` (`PosDefKernel.lean:102`) and the OS3-under-decimation
+chain are LANDED without `cheb_expansion`. No unmet lemma remains.
 
 ## (C) The single open rung — CLOSED (2026-12-01)
 
