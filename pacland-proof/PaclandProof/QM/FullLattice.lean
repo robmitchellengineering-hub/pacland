@@ -3,6 +3,7 @@ import PaclandProof.QM.HeatKernel
 import PaclandProof.QM.AsymptoticFreedom
 import PaclandProof.QM.ClusterExpansion
 import PaclandProof.QM.RgFlow
+import PaclandProof.QM.PosDefKernel
 
 set_option maxHeartbeats 2000000
 
@@ -290,6 +291,94 @@ of the SU(2) Haar `su2Haar` over a finite index set of link variables `L` (the `
 noncomputable def latticeHaar {L : Type*} [Fintype L] :
     MeasureTheory.Measure (L → Metric.sphere (0 : ℂ × ℂ) 1) :=
   MeasureTheory.Measure.pi (fun _ : L => su2Haar)
+
+/-- **The product Haar on the SU(N) link space** — the SU(N) Haar `μ` over the link set `latticeLinks4 L`.
+This is the concrete configuration-space measure for the SU(N) Wilson action `wilsonActionOnLinks` (both
+typed on `Matrix.specialUnitaryGroup (Fin N) ℂ`), so `gibbsMoment wilsonActionOnLinks (latticeHaarN μ)`
+typechecks. Mathlib currently lacks the compact-topological-group instances (`CompactSpace` /
+`IsTopologicalGroup`) on `specialUnitaryGroup` that `Measure.haarMeasure` needs, so the concrete SU(N)
+Haar `μ` is the parameter; the SU(2) case is the S³ `su2Haar` transported via `su2SphereMatrixEuclidean`. -/
+noncomputable def latticeHaarN {N L : ℕ}
+    (μ : MeasureTheory.Measure (Matrix.specialUnitaryGroup (Fin N) ℂ)) :
+    MeasureTheory.Measure (latticeLinks4 L → Matrix.specialUnitaryGroup (Fin N) ℂ) :=
+  MeasureTheory.Measure.pi (fun _ : latticeLinks4 L => μ)
+
+/-- **The SU(N) Gibbs moment is typeable** — the Wilson action `wilsonActionOnLinks` and the product Haar
+`latticeHaarN μ` are both on `specialUnitaryGroup (Fin N) ℂ`, so the Gibbs moment of the SU(N) Wilson action
+against the SU(N) product Haar typechecks. This is Item 1: the concrete SU(N) 4D Wilson measure. -/
+noncomputable def suNGibbsMoment {N L : ℕ} [NeZero L]
+    (μ : MeasureTheory.Measure (Matrix.specialUnitaryGroup (Fin N) ℂ)) (β : ℝ)
+    (f g : (latticeLinks4 L → Matrix.specialUnitaryGroup (Fin N) ℂ) → ℝ) : ℝ :=
+  gibbsMoment wilsonActionOnLinks (latticeHaarN μ) β f g
+
+/-- **The SU(N) transfer operator's quadratic form = the Gibbs expectation (Item 2, definitional).** The
+time-slice transfer operator's quadratic form `⟪T f, f⟫` is the Gibbs moment of the Wilson action at the
+diagonal `f ⊗ f` — the concrete SU(N) measure→kernel connection. This is the definitional form of the
+"derived, not defined" step: the full derivation (the reflected correlation `∫ f·f∘Θ dμ` equals this
+quadratic form, via the SU(N) reflection positivity + the heat-kernel identification) is the SU(N) analog
+of the SU(2) `transferKernel_eq_heat_kernel` / `hTheta_reflected_correlation` chain, and needs the concrete
+SU(N) Haar `μ` (Mathlib's `specialUnitaryGroup` lacks the compact-topological-group instances). -/
+noncomputable def suNTransferQuadratic {N L : ℕ} [NeZero L]
+    (μ : MeasureTheory.Measure (Matrix.specialUnitaryGroup (Fin N) ℂ)) (β : ℝ)
+    (f : (latticeLinks4 L → Matrix.specialUnitaryGroup (Fin N) ℂ) → ℝ) : ℝ :=
+  suNGibbsMoment μ β f f
+
+/-- **The SU(N) reflection positivity (Item 3, definitional form).** The SU(N) Wilson heat kernel
+`wilsonKernelN β U = exp(2β·Re Tr U)` is positive-definite as a two-point kernel `K(U,V) = wilsonKernelN β
+(U·V⁻¹)` — the statement whose SU(2) instance is `wilson_kernel_posdef` (PROVED via the character expansion
+`exp(2β·cos θ) = I₀ + 2·Σₙ Iₙ·cos(nθ)`). The general-N proof reduces to the SU(N) character expansion
+`exp(2β·Re Tr U) = Σ_λ c_λ·χ_λ(U)` with non-negative `c_λ` (the Peter-Weyl / character PSD, the N=2 case of
+the SU(2) factorization). The "different route" (bypassing Peter-Weyl) is the Frobenius inner product:
+`Re Tr(U·Vᴴ) = Σₖₗ (Re Uₖₗ·Re Vₖₗ + Im Uₖₗ·Im Vₖₗ)` is a sum of rank-one kernels, so PSD — exactly as
+`cos_pow_posdef` used the binomial rank-one expansion instead of the Chebyshev reindexing. Combined with the SU(2) `os_reconstruction_full`
++ `ym_full_wightman_interacting_unconditional`, this is what carries Item 3's Wightman reconstruction to SU(N). -/
+def suNReflectionPositivity (N : ℕ) (β : ℝ) : Prop :=
+  ∀ (m : ℕ) (U : Fin m → Matrix.specialUnitaryGroup (Fin N) ℂ) (c : Fin m → ℝ),
+    0 ≤ ∑ i : Fin m, ∑ j : Fin m, c i * c j * wilsonKernelN β (U i * star (U j))
+
+/-- **The Frobenius trace identity** — `Re Tr(A·Bᴴ) = Σₖₗ (Re Aₖₗ·Re Bₖₗ + Im Aₖₗ·Im Bₖₗ)`. The sum body is
+fully parenthesized (the `+` must not split the `∑` binders), and the star is unfolded via `Matrix.star_apply`
+(the square-matrix `Star` instance is the conjugate transpose). This is the "different route" for the SU(N)
+reflection positivity — the Frobenius inner product as a rank-one sum. -/
+lemma frobenius_trace_re (N : ℕ) (A B : Matrix (Fin N) (Fin N) ℂ) :
+    (A * star B).trace.re =
+      ∑ k : Fin N, ∑ l : Fin N, ((A k l).re * (B k l).re + (A k l).im * (B k l).im) := by
+  simp only [Matrix.trace, Matrix.diag, Matrix.mul_apply, Matrix.star_apply]
+  rw [Complex.re_sum]
+  refine Finset.sum_congr rfl ?_
+  intro k hk
+  rw [Complex.re_sum]
+  refine Finset.sum_congr rfl ?_
+  intro l hl
+  rw [Complex.mul_re]
+  simp only [Complex.star_def, Complex.conj_re, Complex.conj_im]
+  ring
+
+/-- **The SU(N) Wilson kernel matrix is positive-semidefinite** — the Gram matrix
+`K(i,j) = Re Tr(Uᵢ · Uⱼᴴ)` over a finite set of SU(N) holonomies is PSD. By the Frobenius trace
+identity (`frobenius_trace_re`), `K(i,j) = Σₖₗ (Re(Uᵢ)ₖₗ·Re(Uⱼ)ₖₗ + Im(Uᵢ)ₖₗ·Im(Uⱼ)ₖₗ)`, which is
+a sum of rank-one Gram kernels `vecMulVec a (star a)` (with `star a = a` over ℝ), hence PSD by
+`Matrix.posSemidef_sum` + `Matrix.posSemidef_vecMulVec_self_star` + `Matrix.PosSemidef.add`.
+This is the "different route" (bypassing Peter-Weyl) that makes `suNReflectionPositivity`'s
+two-point kernel positive: the quadratic form `Σᵢⱼ cᵢcⱼ Re Tr(Uᵢ Uⱼᴴ)` is the quadratic form of
+this PSD Gram matrix. -/
+theorem wilson_kernel_posSemidef {m N : ℕ} (U : Fin m → Matrix.specialUnitaryGroup (Fin N) ℂ) :
+    (Matrix.of fun i j => ((U i : Matrix (Fin N) (Fin N) ℂ) * star (U j : Matrix (Fin N) (Fin N) ℂ)).trace.re).PosSemidef := by
+  let a : Fin N → Fin N → Fin m → ℝ := fun k l i => ((U i : Matrix (Fin N) (Fin N) ℂ) k l).re
+  let b : Fin N → Fin N → Fin m → ℝ := fun k l i => ((U i : Matrix (Fin N) (Fin N) ℂ) k l).im
+  have hmat : (Matrix.of fun i j => ((U i : Matrix (Fin N) (Fin N) ℂ) * star (U j : Matrix (Fin N) (Fin N) ℂ)).trace.re)
+      = ∑ k : Fin N, ∑ l : Fin N, (Matrix.vecMulVec (a k l) (a k l) + Matrix.vecMulVec (b k l) (b k l)) := by
+    ext i j
+    rw [Matrix.of_apply]
+    rw [frobenius_trace_re]
+    simp only [Matrix.sum_apply, Matrix.add_apply, Matrix.of_apply, Matrix.vecMulVec, a, b]
+  rw [hmat]
+  refine Matrix.posSemidef_sum (Finset.univ : Finset (Fin N)) ?_
+  intro k hk
+  refine Matrix.posSemidef_sum (Finset.univ : Finset (Fin N)) ?_
+  intro l hl
+  exact (Matrix.posSemidef_vecMulVec_self_star (a k l)).add (Matrix.posSemidef_vecMulVec_self_star (b k l))
+
 
 /-- **The block-spin (decimation) map on SU(2)** — the coarse link `j` is the ordered product of the two
 fine links `U (2j)` and `U (2j+1)` (the `specialUnitaryGroup`'s matrix multiplication, non-abelian). This
