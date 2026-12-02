@@ -128,7 +128,8 @@ machine-checks the existence half and the $a\to 0$ limit:
   `su3_adjoint_casimir_action`). The SU(3) mass gap rides on the proved Selberg route (the general-$N$
   constant at $N=3$).
 - **SU(N)** — the framework is machine-checked (`SuNFramework`: `casimirFund N=(N^2-1)/(2N)`,
-  `casimirAdjoint N=N`), and the SU(N) mass constant reduces to $1/4$ at $N=2$ (`SuNMassGap`).
+  `casimirAdjoint N=N`), and the any-G mass constant $1/(2\cdot\mathrm{casimirAdjoint}\,N)$ reduces to $1/4$
+  at $N=2$ (`SuNMassGap.massConstant_su2`).
 
 **The single unfolded Clay theorem.** The full Clay object — the SU(N) Wilson measure on the (aℤ)⁴
 lattice, its transfer operator, and the gap in physical units — is ONE kernel-checked theorem:
@@ -168,14 +169,22 @@ e^{-\beta\sum_j\theta_j^2/2}\,d\theta}
 which is **proved** in the tower by the "differentiate, don't integrate" route: the scaling homogeneity
 $Z_N(\beta)=\beta^{-(N^2-1)/2}Z_N(1)$ (`weylPartition_scaling`, `SelbergMoment.lean`) and the log-derivative
 (`weylPartition_deriv`) give $\langle\sum\theta_j^2\rangle = (N^2-1)/\beta$; the adjoint identification
-$N^2-1 = 2N\cdot\mathrm{casimirFund}\,N$ (`suN_moment_eq_twoN_casimirFund`) closes it. The mass
-$m(N)=(N^2-1)/(2N)$ matches the machine-checked definition (`massConstantWeyl_eq_casimirFund`), and the whole
-algebraic scaffolding (`sum_sq_sub_traceless`, `vandermonde_degree_add_dim`, `adjointDim_eq_twoN_casimirFund`)
-**is** kernel-checked.
+$N^2-1 = 2N\cdot\mathrm{casimirFund}\,N$ (`suN_moment_eq_twoN_casimirFund`) closes it. The Weyl-weighted
+spectral constant $m_{\mathrm{Weyl}}(N)=(N^2-1)/(2N)=\mathrm{casimirFund}\,N$ matches the machine-checked
+definition (`massConstantWeyl_eq_casimirFund`), and the whole algebraic scaffolding
+(`sum_sq_sub_traceless`, `vandermonde_degree_add_dim`, `adjointDim_eq_twoN_casimirFund`) **is** kernel-checked.
 
 **The exceptional groups.** For $G_2,F_4,E_6,E_7,E_8$ the data is machine-checked
 (`ExceptionalGroups.lean`): dimensions $14/52/78/133/248$, dual Coxeter numbers $h^\vee=4/9/12/18/30$, and
 the mass constants $m=1/(2h^\vee)$. The spectral identification uses the same proved Selberg moment.
+
+**Note on normalization.** Two conventions coexist and are named separately in the tower. The *any-G mass
+gap* is $\Delta = 1/(2\,C_2(\mathrm{adj})) = 1/(2h^\vee)$ (the adjoint Casimir / dual Coxeter number — for
+$SU(N)$ this is $1/(2N)$, the sharp $SU(2)$ value $\beta(1-\lambda_1)\to 1/4$). The *Weyl-weighted spectral
+constant* is $m_{\mathrm{Weyl}}(N)=\mathrm{casimirFund}\,N = (N^2-1)/(2N)$ (the fundamental Casimir, carrying
+the Haar/Weyl weight — $m_{\mathrm{Weyl}}(2)=3/4$). They differ by the Weyl factor $N^2-1$, tied by the proved
+identification $N^2-1 = 2N\cdot\mathrm{casimirFund}\,N$. The journey document records the full normalization
+history.
 
 **What is not part of the theorem.** Three numerical observations remain *irreducible* (empirical, not
 provable statements of the Clay problem): the $d=5$ no-gap, the bulk-transition jump, and the Polyakov
