@@ -181,6 +181,33 @@ noncomputable def traceObservable {N L : ℕ} [NeZero L] (x y : latticeSite4 L)
     (U : latticeLinks4 L → Matrix.specialUnitaryGroup (Fin N) ℂ) : ℝ :=
   ∑ μ : Fin 4, linkTraceObservable (N := N) (L := L) μ x y U
 
+/-- **The time-slice plaquettes** — the `(0, μ)` planes (one time direction `0`, one spatial direction
+`μ ∈ Fin 3`): a spatial base site plus one of the three time-spatial planes. These are the plaquettes the
+Osterwalder–Schrader transfer matrix couples across a time-slice. -/
+abbrev latticeTimePlaquettes3 (L : ℕ) : Type := (Fin L × Fin L × Fin L × Fin L) × Fin 3
+
+/-- **The time-slice plaquette as a 4D plaquette** — the three time-spatial planes `(0,1), (0,2), (0,3)`
+are exactly the first three of the six `planeDirections` planes, so the `Fin 3` plane index embeds into the
+`Fin 6` 4D-plane index by the identity on the value. -/
+noncomputable def timePlaquette {L : ℕ} (p : latticeTimePlaquettes3 L) : latticePlaquettes4 L :=
+  (p.1, ⟨p.2.1, by omega⟩)
+
+/-- **The time-slice action** — the sum over the time-spatial plaquettes of the SU(N) plaquette action.
+This is the part of the Wilson action that lives across a single time-slice, read off the existing
+`plaquetteHolonomy` (the ordered product of the four boundary links). -/
+noncomputable def transferAction4D {N L : ℕ} [NeZero L]
+    (U : latticeLinks4 L → Matrix.specialUnitaryGroup (Fin N) ℂ) : ℝ :=
+  ∑ p : latticeTimePlaquettes3 L, wilsonPlaquetteN (plaquetteHolonomy U (timePlaquette p))
+
+/-- **The full 4D SU(N) transfer-matrix Gibbs weight** — the time-slice Boltzmann factor
+`exp(−β · transferAction4D U)`, the transfer matrix's kernel on the link configuration space. This is the
+finite positive object whose spectral gap is the mass gap; `MassGapDiamond`'s machine
+(`clustering_iff_gap`, `contraction_quadratic`) is the carrier. -/
+noncomputable def transferOperator4D {N L : ℕ} [NeZero L] (β : ℝ)
+    (U : latticeLinks4 L → Matrix.specialUnitaryGroup (Fin N) ℂ) : ℝ :=
+  Real.exp (-β * transferAction4D U)
+
+
 
 /-- **The SU(N) Wilson kernel (the transfer operator's kernel on the grid)** — `exp(2β·Re Tr U)`, the
 SU(N) heat kernel, generalizing the SU(2) S³ `exp(2β·cos θ)` (`wilsonKernel`). The transfer operator on
