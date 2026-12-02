@@ -336,6 +336,25 @@ def suNReflectionPositivity (N : ℕ) (β : ℝ) : Prop :=
   ∀ (m : ℕ) (U : Fin m → Matrix.specialUnitaryGroup (Fin N) ℂ) (c : Fin m → ℝ),
     0 ≤ ∑ i : Fin m, ∑ j : Fin m, c i * c j * wilsonKernelN β (U i * star (U j))
 
+/-- **The Frobenius trace identity** — `Re Tr(A·Bᴴ) = Σₖₗ (Re Aₖₗ·Re Bₖₗ + Im Aₖₗ·Im Bₖₗ)`. The sum body is
+fully parenthesized (the `+` must not split the `∑` binders), and the star is unfolded via `Matrix.star_apply`
+(the square-matrix `Star` instance is the conjugate transpose). This is the "different route" for the SU(N)
+reflection positivity — the Frobenius inner product as a rank-one sum. -/
+lemma frobenius_trace_re (N : ℕ) (A B : Matrix (Fin N) (Fin N) ℂ) :
+    (A * star B).trace.re =
+      ∑ k : Fin N, ∑ l : Fin N, ((A k l).re * (B k l).re + (A k l).im * (B k l).im) := by
+  simp only [Matrix.trace, Matrix.diag, Matrix.mul_apply, Matrix.star_apply]
+  rw [Complex.re_sum]
+  refine Finset.sum_congr rfl ?_
+  intro k hk
+  rw [Complex.re_sum]
+  refine Finset.sum_congr rfl ?_
+  intro l hl
+  rw [Complex.mul_re]
+  simp only [Complex.star_def, Complex.conj_re, Complex.conj_im]
+  ring
+
+
 /-- **The block-spin (decimation) map on SU(2)** — the coarse link `j` is the ordered product of the two
 fine links `U (2j)` and `U (2j+1)` (the `specialUnitaryGroup`'s matrix multiplication, non-abelian). This
 is the specific SU(2) instance of `BlockSpin.blockSpin`, the coarse-graining step of the multiscale RG. -/
