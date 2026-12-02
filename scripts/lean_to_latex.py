@@ -47,6 +47,7 @@ def lean_to_latex(s: str) -> str:
     s = s.replace("besselI", "I")
     # I n -> I_n (the Bessel order subscript)
     s = re.sub(r"I\s+([0-9]+)", r"I_{\1}", s)
+    s = re.sub(r"([a-zA-Z0-9_]+) choose ([a-zA-Z0-9_]+)", r"\\binom{\1}{\2}", s)
     s = s.replace("*", r" \cdot ")
     # unicode -> latex glyphs
     s = translate(s)
