@@ -64,13 +64,14 @@ The mass-gap / continuum chain. Grep these names in the QM files before writing 
 - massGap2D, massGap2D_pos      YMMassGap2D.lean
 - oneLoopBeta N, asymptoticFreedomExponent N  OneLoopBeta.lean
 
-## n-point a→0 convergence — the bridge (landed) (round 52)
-The literal rung (hinner/hS/hK via wilson_multi_plaquette_wightman_limit) is DONE. The remaining Clay
-existence half is the OS3-under-decimation + cross-scale FSS/cluster preservation. The concrete missing
-bridge: `PosDefKernel` (QM/PosDefKernel.lean:25, `∀ c, 0 ≤ Σ cᵢcⱼK(i,j)`, plain function) ↔
-`Matrix.PosSemidef` (Mathlib, `M.IsHermitian ∧ ∀ x : α →₀ ℝ, 0 ≤ x.sum (fun i xi => x.sum (fun j xj => xi * M i j * xj))`,
-Finsupp). Both `Matrix.PosSemidef.hadamard` (Schur product) and `Finsupp.sum_fintype` are in Mathlib; the
-bridge needs a two-level `Finsupp.sum_fintype` rewrite + the `IsHermitian` proof (`Aᴴ = A` for symmetric).
+## n-point a→0 convergence — the literal rung landed; the type-level bridge remains
+The literal rung (hinner/hS/hK via wilson_multi_plaquette_wightman_limit) is DONE. The cross-scale
+FSS/cluster preservation (the OS3-under-decimation) is LANDED below (`posdef_blockIterate`). The ONE
+remaining type-level step is the bridge `PosDefKernel` (QM/PosDefKernel.lean:25, `∀ c, 0 ≤ Σ cᵢcⱼK(i,j)`,
+plain function) ↔ `Matrix.PosSemidef` (Mathlib, `M.IsHermitian ∧ ∀ x : α →₀ ℝ, 0 ≤ x.sum (fun i xi => x.sum
+(fun j xj => xi * M i j * xj))`, Finsupp) — the plain-function kernel vs the Mathlib Finsupp matrix. Both
+`Matrix.PosSemidef.hadamard` (Schur product) and `Finsupp.sum_fintype` are in Mathlib; the bridge needs a
+two-level `Finsupp.sum_fintype` rewrite + the `IsHermitian` proof (`Aᴴ = A` for symmetric).
 
 ## OS3-under-decimation — LANDED (round 90)
 The reflection positivity survives one block-spin decimation, at both the abstract and Wilson-kernel level:

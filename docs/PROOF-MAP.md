@@ -27,7 +27,7 @@ wilson_kernel_posdef (OS3 PSD)
    → continuum_mass_gap_heat_kernel (β)(hβ) : ∃ Δ, 0 < Δ    ← the unconditional mass gap
 ```
 
-## CHAIN 2 — Existence (all PROVED; the OS reconstruction is re-proved in the tower)
+## CHAIN 2 — Existence (all PROVED; the finite-lattice OS reconstruction is re-proved, the OS theorem is accepted)
 
 ```
 wilson_kernel_posdef (OS3)  +  wilson_reflection_self_adjoint (OS2)
