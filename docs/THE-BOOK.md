@@ -152,7 +152,7 @@ as a trap a re-deriver will hit:
    needs a convex setting; the compact group is the opposite. *Read the
    hypotheses, not the name.*
 2. **The false reflection-positivity hypothesis** — two different objects were
-   given the same symbol `hΘ`. *Name distinct objects distinctly.*
+   given the same symbol hΘ. *Name distinct objects distinctly.*
 3. **The normalization discrepancy** — $1/4$ versus $3/4$ is a measure-theoretic
    difference, not bookkeeping. *The normalization is physics.*
 4. **An accepted integral mistaken for an open step** — months re-deriving the
