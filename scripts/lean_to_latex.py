@@ -27,6 +27,20 @@ def lean_to_latex(s: str) -> str:
     s = re.sub(r"\s+", " ", s).strip()
     return s
 
+def div_to_frac(s: str) -> str:
+    """Convert the top-level `/` to \frac{...}{...}, recursively (academic division)."""
+    depth = 0
+    for i, ch in enumerate(s):
+        if ch in "({[":
+            depth += 1
+        elif ch in ")}]":
+            depth -= 1
+        elif ch == "/" and depth == 0:
+            left = div_to_frac(s[:i].strip())
+            right = div_to_frac(s[i+1:].strip())
+            return r"\frac{" + left + r"}{" + right + r"}"
+    return s
+
 if __name__ == "__main__":
     for line in sys.stdin:
         print(lean_to_latex(line.strip()))
