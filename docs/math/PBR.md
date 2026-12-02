@@ -22,7 +22,9 @@ bottom coordinate forces `c₃ = 0`, then `c₂ = 0`, `c₁ = 0`, `c₀ = 0`.
 
 **Statement.**
 
-$$pbr\_matrix : : Matrix (Fin 4) (Fin 4) \mathbb{R}$$
+\texttt{pbr\_matrix}
+
+$$: Matrix (Fin 4) (Fin 4) \mathbb{R}$$
 
 The four two-copy states as columns.
 
@@ -30,7 +32,9 @@ The four two-copy states as columns.
 
 **Statement.**
 
-$$pbr\_col : (j : Fin 4) : Fin 4 \to \mathbb{R}$$
+\texttt{pbr\_col}
+
+$$(j : Fin 4) : Fin 4 \to \mathbb{R}$$
 
 The `j`-th two-copy state as a vector.
 
@@ -38,7 +42,9 @@ The `j`-th two-copy state as a vector.
 
 **Statement.**
 
-$$pbr\_two\_copy\_independent : : LinearIndependent \mathbb{R} pbr\_col$$
+\texttt{pbr\_two\_copy\_independent}
+
+$$: LinearIndependent \mathbb{R} pbr_col$$
 
 **PBR independence.** The four two-copy states `|ψᵢ⟩⊗|ψⱼ⟩` are linearly independent.
 

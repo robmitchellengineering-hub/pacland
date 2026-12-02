@@ -13,7 +13,9 @@ to the tower's `1/4` as the final step.
 
 **Statement.**
 
-$$unit\_s3\_ricci : : \mathbb{R}$$
+\texttt{unit\_s3\_ricci}
+
+$$: \mathbb{R}$$
 
 The unit S³ Ricci constant: `Ric = 2·g` (the round 3-sphere of radius 1).
 
@@ -21,7 +23,9 @@ The unit S³ Ricci constant: `Ric = 2·g` (the round 3-sphere of radius 1).
 
 **Statement.**
 
-$$tangential\_hessian\_coefficient : (\theta : \mathbb{R}) : \mathbb{R}$$
+\texttt{tangential\_hessian\_coefficient}
+
+$$(\theta : \mathbb{R}) : \mathbb{R}$$
 
 The tangential Hessian coefficient of a radial function on the unit S³: `|Hess f|²` gets `2·(f'·cot θ)²` from the two tangential directions (the `sin²θ·dΩ²` part of the metric).
 
@@ -29,7 +33,9 @@ The tangential Hessian coefficient of a radial function on the unit S³: `|Hess 
 
 **Statement.**
 
-$$hessian\_wilson\_potential : (\beta \theta : \mathbb{R}) : \mathbb{R}$$
+\texttt{hessian\_wilson\_potential}
+
+$$(\beta \theta : \mathbb{R}) : \mathbb{R}$$
 
 The Hessian of the Wilson potential `V = −2β·cos θ` (the height function): `Hess V = 2β·cos θ·g`.
 
@@ -37,7 +43,9 @@ The Hessian of the Wilson potential `V = −2β·cos θ` (the height function): 
 
 **Statement.**
 
-$$UnitS3BochnerFormula : (\beta : \mathbb{R}) (f : \mathbb{R} \to \mathbb{R}) (\theta : \mathbb{R}) : Prop$$
+\texttt{UnitS3BochnerFormula}
+
+$$(\beta : \mathbb{R}) (f : \mathbb{R} \to \mathbb{R}) (\theta : \mathbb{R}) : Prop$$
 
 **The unit-S³ Bochner formula** (the statement): for a radial `f`, `Γ₂(f) = (f'')² + 2·cot²θ·(f')² + (Ric + Hess V)·(f')²`.
 
@@ -45,7 +53,9 @@ $$UnitS3BochnerFormula : (\beta : \mathbb{R}) (f : \mathbb{R} \to \mathbb{R}) (\
 
 **Statement.**
 
-$$UnitS3BochnerIdentity : (\beta : \mathbb{R}) (f : \mathbb{R} \to \mathbb{R}) (\theta : \mathbb{R}) : Prop$$
+\texttt{UnitS3BochnerIdentity}
+
+$$(\beta : \mathbb{R}) (f : \mathbb{R} \to \mathbb{R}) (\theta : \mathbb{R}) : Prop$$
 
 **The unit-S³ Bochner identity** (the statement): `Γ₂(f) ≥ (Ric + Hess V)·Γ(f)` = `(2 + 2β·cos θ)·(f')²`, since `(f'')² + 2·cot²θ·(f')² ≥ 0`.
 

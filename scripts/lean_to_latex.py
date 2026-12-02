@@ -37,7 +37,7 @@ def lean_to_latex(s: str) -> str:
     s = re.sub(r"Type\s*\*", r"\\mathrm{Type}", s)
     s = re.sub(r"Type\s+u", r"\\mathrm{Type}", s)
     # lambda: fun a b => E -> \lambda a\,b.\ E
-    s = re.sub(r"fun\s+([^=]+?)\s*=>", lambda m: r"\lambda " + "\\,".join(m.group(1).split()) + r".\ ", s)
+    s = re.sub(r"fun\s+([^=]+?)\s*=>", lambda m: r"\lambda " + "\\,".join(x.replace("_", r"\_") for x in m.group(1).split()) + r".\ ", s)
     # sum/product binders
     s = re.sub(r"∑\s*([a-zA-Zα-ω0-9_']+)\s*,", r"\\sum_{\1} ", s)
     s = re.sub(r"∏\s*([a-zA-Zα-ω0-9_']+)\s*,", r"\\prod_{\1} ", s)
@@ -56,6 +56,7 @@ def lean_to_latex(s: str) -> str:
     # merge adjacent sub/superscripts: ₀₀ -> _{00}, ℓᵢ -> \ell_i (not _l _i)
     s = re.sub(r"(?<![\\])(_([0-9a-zA-Z]|\\[a-zA-Z]+))(?=_([0-9a-zA-Z]))", r"", s)
     s = re.sub(r"_([0-9a-zA-Z])\s+_([0-9a-zA-Z])", r"_{\1\2}", s)  # _0 _0 -> _{00}
+    s = s.replace("_ =>", r"\Rightarrow")  # Lean lambda wildcard (drop the _)
     s = re.sub(r"\s+", " ", s).strip()
     # division -> fraction, on the TYPE only (after the LAST top-level ':')
     i = _top_level(s, ":", last=True)

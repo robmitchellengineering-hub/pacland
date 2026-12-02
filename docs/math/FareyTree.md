@@ -12,7 +12,9 @@ tessellation's dual graph. The full quasi-isometry `tree ≃ H²` is the **Švar
 
 **Statement.**
 
-$$L : (z : \mathbb{C}) : \mathbb{C}$$
+\texttt{L}
+
+$$(z : \mathbb{C}) : \mathbb{C}$$
 
 The left mediant generator `L(z) = z/(z+1)`.
 
@@ -20,7 +22,9 @@ The left mediant generator `L(z) = z/(z+1)`.
 
 **Statement.**
 
-$$R : (z : \mathbb{C}) : \mathbb{C}$$
+\texttt{R}
+
+$$(z : \mathbb{C}) : \mathbb{C}$$
 
 The right mediant generator `R(z) = z + 1`.
 
@@ -28,7 +32,9 @@ The right mediant generator `R(z) = z + 1`.
 
 **Statement.**
 
-$$gen : : Bool \to (\mathbb{C} \to \mathbb{C}) | false => L | true => R /-- The word action: the path's Möbius map, first bit applied first (foldl). -/ noncomputable def word : List Bool \to (\mathbb{C} \to \mathbb{C})$$
+\texttt{gen}
+
+$$: Bool \to (\mathbb{C} \to \mathbb{C}) | false => L | true => R /-- The word action: the path's Möbius map, first bit applied first (foldl). -/ noncomputable def word : List Bool \to (\mathbb{C} \to \mathbb{C})$$
 
 The generator of the path step: `false ↦ L`, `true ↦ R`.
 
@@ -36,7 +42,9 @@ The generator of the path step: `false ↦ L`, `true ↦ R`.
 
 **Statement.**
 
-$$word : : List Bool \to (\mathbb{C} \to \mathbb{C})$$
+\texttt{word}
+
+$$: List Bool \to (\mathbb{C} \to \mathbb{C})$$
 
 The word action: the path's Möbius map, first bit applied first (foldl).
 
@@ -44,7 +52,9 @@ The word action: the path's Möbius map, first bit applied first (foldl).
 
 **Statement.**
 
-$$fareyPoint : (s : List Bool) : \mathbb{C}$$
+\texttt{fareyPoint}
+
+$$(s : List Bool) : \mathbb{C}$$
 
 The Farey point of a path: the orbit of `i` under the word.
 
@@ -52,7 +62,9 @@ The Farey point of a path: the orbit of `i` under the word.
 
 **Statement.**
 
-$$fareyPoint\_nil : : fareyPoint [] = Complex.I$$
+\texttt{fareyPoint\_nil}
+
+$$: fareyPoint [] = Complex.I$$
 
 The base point is the root's image.
 
@@ -60,7 +72,9 @@ The base point is the root's image.
 
 **Statement.**
 
-$$R\_im : (z : \mathbb{C}) : (Farey.R z).im = z.im$$
+\texttt{R\_im}
+
+$$(z : \mathbb{C}) : (Farey.R z).im = z.im$$
 
 The generator `R` (z ↦ z+1) preserves the imaginary part, hence maps the upper half-plane to itself — the first ingredient for the Švarc–Milnor orbit map (the group must act on ℍ). Mathlib's `UpperHalfPlane.isometry_real_vadd` then gives that it is an isometry.
 
@@ -68,7 +82,9 @@ The generator `R` (z ↦ z+1) preserves the imaginary part, hence maps the upper
 
 **Statement.**
 
-$$R\_eq\_add\_one : (z : \mathbb{C}) : Farey.R z = z + 1$$
+\texttt{R\_eq\_add\_one}
+
+$$(z : \mathbb{C}) : Farey.R z = z + 1$$
 
 `R` is the real translation by 1 — the map that Mathlib's `isometry_real_vadd 1` knows is an isometry of the hyperbolic metric on the upper half-plane.
 

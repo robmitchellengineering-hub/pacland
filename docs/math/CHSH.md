@@ -16,7 +16,9 @@ local-realism case `|a|, |b| ≤ 1` (by the sharp two-point bound `|x+y| + |x−
 
 **Statement.**
 
-$$chsh : (a0 a1 b0 b1 : \mathbb{R}) : \mathbb{R}$$
+\texttt{chsh}
+
+$$(a0 a1 b0 b1 : \mathbb{R}) : \mathbb{R}$$
 
 The CHSH correlation value.
 
@@ -24,7 +26,9 @@ The CHSH correlation value.
 
 **Statement.**
 
-$$chsh\_local\_bound : (a0 a1 b0 b1 : \mathbb{R}) (ha0 : a0 = 1 \lor a0 = -1) (ha1 : a1 = 1 \lor a1 = -1) (hb0 : b0 = 1 \lor b0 = -1) (hb1 : b1 = 1 \lor b1 = -1) : chsh a0 a1 b0 b1 \le 2$$
+\texttt{chsh\_local\_bound}
+
+$$(a0 a1 b0 b1 : \mathbb{R}) (ha0 : a0 = 1 \lor a0 = -1) (ha1 : a1 = 1 \lor a1 = -1) (hb0 : b0 = 1 \lor b0 = -1) (hb1 : b1 = 1 \lor b1 = -1) : chsh a0 a1 b0 b1 \le 2$$
 
 **CHSH inequality (local bound).** For deterministic ±1 local hidden variables, `S ≤ 2`.
 
@@ -32,7 +36,9 @@ $$chsh\_local\_bound : (a0 a1 b0 b1 : \mathbb{R}) (ha0 : a0 = 1 \lor a0 = -1) (h
 
 **Statement.**
 
-$$abs\_add\_abs\_sub\_le\_two : {x y : \mathbb{R}} (hx : |x| \le 1) (hy : |y| \le 1) : |x + y| + |x - y| \le 2$$
+\texttt{abs\_add\_abs\_sub\_le\_two}
+
+$${x y : \mathbb{R}} (hx : |x| \le 1) (hy : |y| \le 1) : |x + y| + |x - y| \le 2$$
 
 `|x+y| + |x-y| ≤ 2` for `|x|, |y| ≤ 1` (the sharp two-point bound).
 
@@ -40,7 +46,9 @@ $$abs\_add\_abs\_sub\_le\_two : {x y : \mathbb{R}} (hx : |x| \le 1) (hy : |y| \l
 
 **Statement.**
 
-$$chsh\_local\_bound\_general : (a0 a1 b0 b1 : \mathbb{R}) (ha0 : |a0| \le 1) (ha1 : |a1| \le 1) (hb0 : |b0| \le 1) (hb1 : |b1| \le 1) : chsh a0 a1 b0 b1 \le 2$$
+\texttt{chsh\_local\_bound\_general}
+
+$$(a0 a1 b0 b1 : \mathbb{R}) (ha0 : |a0| \le 1) (ha1 : |a1| \le 1) (hb0 : |b0| \le 1) (hb1 : |b1| \le 1) : chsh a0 a1 b0 b1 \le 2$$
 
 **CHSH inequality (general / local-realism bound).** For `|a|, |b| ≤ 1`, `S ≤ 2`.
 

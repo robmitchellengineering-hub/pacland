@@ -31,7 +31,7 @@ theorem beta_function_positive {C c : ℝ} (hc : c < C) : 0 < C - c := by
 /-- **The dimensional transmutation (the shared exponent)**: the non-perturbative gap `Δ(β) = A·e^{−b₀β}`
 and the perturbative spacing `a(β) = B·e^{−b₀β}` are governed by the SAME `b₀`, so `m_phys = Δ/a = A/B`
 is β-INDEPENDENT — the single scale Λ_QCD. This is the real spacing-uniform content (the same
-coefficient in both), NOT "define both equal to e^{−cβ}". -/
+coefficient in both), NOT "define both equal to `e^{−cβ}`". -/
 theorem shared_exponent {A B b₀ : ℝ} (hB : B ≠ 0) (β : ℝ) :
     (A * Real.exp (-b₀ * β)) / (B * Real.exp (-b₀ * β)) = A / B := by
   field_simp [Real.exp_ne_zero, hB]

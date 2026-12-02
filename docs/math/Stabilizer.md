@@ -19,7 +19,9 @@ the entanglement outside the stabilizer class) costs `2ⁿ` to simulate — the 
 
 **Statement.**
 
-$$pauliX : : Matrix (Fin 2) (Fin 2) \mathbb{C}$$
+\texttt{pauliX}
+
+$$: Matrix (Fin 2) (Fin 2) \mathbb{C}$$
 
 Pauli `X`.
 
@@ -27,7 +29,9 @@ Pauli `X`.
 
 **Statement.**
 
-$$pauliY : : Matrix (Fin 2) (Fin 2) \mathbb{C}$$
+\texttt{pauliY}
+
+$$: Matrix (Fin 2) (Fin 2) \mathbb{C}$$
 
 Pauli `Y`.
 
@@ -35,7 +39,9 @@ Pauli `Y`.
 
 **Statement.**
 
-$$pauliZ : : Matrix (Fin 2) (Fin 2) \mathbb{C}$$
+\texttt{pauliZ}
+
+$$: Matrix (Fin 2) (Fin 2) \mathbb{C}$$
 
 Pauli `Z`.
 
@@ -43,7 +49,9 @@ Pauli `Z`.
 
 **Statement.**
 
-$$had2 : : Matrix (Fin 2) (Fin 2) \mathbb{C}$$
+\texttt{had2}
+
+$$: Matrix (Fin 2) (Fin 2) \mathbb{C}$$
 
 `√2` times the Hadamard gate (unnormalized, to keep the algebra rational).
 
@@ -51,7 +59,9 @@ $$had2 : : Matrix (Fin 2) (Fin 2) \mathbb{C}$$
 
 **Statement.**
 
-$$phaseS : : Matrix (Fin 2) (Fin 2) \mathbb{C}$$
+\texttt{phaseS}
+
+$$: Matrix (Fin 2) (Fin 2) \mathbb{C}$$
 
 The phase gate `S = diag(1, i)`.
 
@@ -59,7 +69,9 @@ The phase gate `S = diag(1, i)`.
 
 **Statement.**
 
-$$phaseSdag : : Matrix (Fin 2) (Fin 2) \mathbb{C}$$
+\texttt{phaseSdag}
+
+$$: Matrix (Fin 2) (Fin 2) \mathbb{C}$$
 
 The adjoint of the phase gate `S† = diag(1, -i)`.
 
@@ -67,7 +79,9 @@ The adjoint of the phase gate `S† = diag(1, -i)`.
 
 **Statement.**
 
-$$hxh : : had2 \cdot pauliX \cdot had2 = 2 • pauliZ$$
+\texttt{hxh}
+
+$$: had2 \cdot pauliX \cdot had2 = 2 • pauliZ$$
 
 `H X H = Z` (unnormalized: `(√2 H) X (√2 H) = 2 Z`). The Hadamard conjugates X to Z.
 
@@ -75,7 +89,9 @@ $$hxh : : had2 \cdot pauliX \cdot had2 = 2 • pauliZ$$
 
 **Statement.**
 
-$$hzh : : had2 \cdot pauliZ \cdot had2 = 2 • pauliX$$
+\texttt{hzh}
+
+$$: had2 \cdot pauliZ \cdot had2 = 2 • pauliX$$
 
 `H Z H = X`. The Hadamard conjugates Z to X.
 
@@ -83,7 +99,9 @@ $$hzh : : had2 \cdot pauliZ \cdot had2 = 2 • pauliX$$
 
 **Statement.**
 
-$$hyh : : had2 \cdot pauliY \cdot had2 = (-2) • pauliY$$
+\texttt{hyh}
+
+$$: had2 \cdot pauliY \cdot had2 = (-2) • pauliY$$
 
 `H Y H = -Y`. The Hadamard conjugates Y to −Y.
 
@@ -91,7 +109,9 @@ $$hyh : : had2 \cdot pauliY \cdot had2 = (-2) • pauliY$$
 
 **Statement.**
 
-$$sxs : : phaseS \cdot pauliX \cdot phaseSdag = pauliY$$
+\texttt{sxs}
+
+$$: phaseS \cdot pauliX \cdot phaseSdag = pauliY$$
 
 `S X S† = Y`. The phase gate conjugates X to Y.
 
@@ -99,7 +119,9 @@ $$sxs : : phaseS \cdot pauliX \cdot phaseSdag = pauliY$$
 
 **Statement.**
 
-$$szs : : phaseS \cdot pauliZ \cdot phaseSdag = pauliZ$$
+\texttt{szs}
+
+$$: phaseS \cdot pauliZ \cdot phaseSdag = pauliZ$$
 
 `S Z S† = Z`. The phase gate fixes Z.
 
@@ -107,7 +129,9 @@ $$szs : : phaseS \cdot pauliZ \cdot phaseSdag = pauliZ$$
 
 **Statement.**
 
-$$sys : : phaseS \cdot pauliY \cdot phaseSdag = -pauliX$$
+\texttt{sys}
+
+$$: phaseS \cdot pauliY \cdot phaseSdag = -pauliX$$
 
 `S Y S† = -X`. The phase gate conjugates Y to −X.
 
@@ -115,7 +139,9 @@ $$sys : : phaseS \cdot pauliY \cdot phaseSdag = -pauliX$$
 
 **Statement.**
 
-$$clifford\_normalizes\_pauli : : (had2 \cdot pauliX \cdot had2 = 2 • pauliZ) \land (had2 \cdot pauliZ \cdot had2 = 2 • pauliX) \land (had2 \cdot pauliY \cdot had2 = (-2) • pauliY) \land (phaseS \cdot pauliX \cdot phaseSdag = pauliY) \land (phaseS \cdot pauliZ \cdot phaseSdag = pauliZ) \land (phaseS \cdot pauliY \cdot phaseSdag = -pauliX)$$
+\texttt{clifford\_normalizes\_pauli}
+
+$$: (had2 \cdot pauliX \cdot had2 = 2 • pauliZ) \land (had2 \cdot pauliZ \cdot had2 = 2 • pauliX) \land (had2 \cdot pauliY \cdot had2 = (-2) • pauliY) \land (phaseS \cdot pauliX \cdot phaseSdag = pauliY) \land (phaseS \cdot pauliZ \cdot phaseSdag = pauliZ) \land (phaseS \cdot pauliY \cdot phaseSdag = -pauliX)$$
 
 **The Clifford group normalizes the Pauli group** (single-qubit core). Each of H and S maps every single-qubit Pauli `{X, Y, Z}` to `±X, ±Y, ±Z` — a Pauli up to sign/phase. This closure is the algebraic fact behind Gottesman–Knill: stabilizer states (defined by Pauli stabilizers) stay stabilizer states under Clifford evolution, so the class is classically simulable.
 

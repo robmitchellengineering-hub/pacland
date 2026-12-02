@@ -10,7 +10,9 @@ step of Rung A.
 
 **Statement.**
 
-$$renormalized\_ne\_instanton : : (12 \cdot \pi ^ 2 / 11) \ne 8 \cdot \pi ^ 2$$
+\texttt{renormalized\_ne\_instanton}
+
+$$: (12 \cdot \pi ^ 2 / 11) \ne 8 \cdot \pi ^ 2$$
 
 Rung A: the renormalized mass-gap exponent `12π²/11` is NOT the single-instanton `8π²` — the β-function and the instanton are different objects.
 
@@ -18,7 +20,9 @@ Rung A: the renormalized mass-gap exponent `12π²/11` is NOT the single-instant
 
 **Statement.**
 
-$$instanton\_over\_gap\_ratio : : \frac{(8 \cdot \pi ^ 2)}{(12 \cdot \pi ^ 2 / 11)} = \frac{22}{3}$$
+\texttt{instanton\_over\_gap\_ratio}
+
+$$: \frac{(8 \cdot \pi ^ 2)}{(12 \cdot \pi ^ 2 / 11)} = \frac{22}{3}$$
 
 Rung A: the instanton exponent is `22/3` times the mass-gap exponent — the precise "different scale".
 
@@ -26,7 +30,9 @@ Rung A: the instanton exponent is `22/3` times the mass-gap exponent — the pre
 
 **Statement.**
 
-$$mass\_gap\_follows\_beta\_not\_instanton : : asymptoticFreedomExponent 2 = \frac{12 \cdot \pi ^ 2}{11} \land \frac{(8 \cdot \pi ^ 2)}{(12 \cdot \pi ^ 2 / 11)} = \frac{22}{3}$$
+\texttt{mass\_gap\_follows\_beta\_not\_instanton}
+
+$$: asymptoticFreedomExponent 2 = \frac{12 \cdot \pi ^ 2}{11} \land \frac{(8 \cdot \pi ^ 2)}{(12 \cdot \pi ^ 2 / 11)} = \frac{22}{3}$$
 
 Rung A (the reconciliation, assembled): the mass gap follows the β-function exponent `12π²/11` (which is `22/3` smaller than the instanton's `8π²`), not the instanton.
 

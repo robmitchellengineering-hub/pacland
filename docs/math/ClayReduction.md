@@ -23,7 +23,9 @@ the reductions — not the open rungs.
 
 **Statement.**
 
-$$volumeUniformJoin : (m : \mathbb{N} \to \mathbb{N} \to \mathbb{R}) : Prop$$
+\texttt{volumeUniformJoin}
+
+$$(m : \mathbb{N} \to \mathbb{N} \to \mathbb{R}) : Prop$$
 
 **The volume-uniform continuum join (the open Clay rung).** The lattice spectral gap `m : ℕ → ℕ → ℝ` (volume → lattice size → gap) is positive with a volume-uniform lower bound that is independent of the lattice size — the statement whose continuum limit is the 4D mass gap. Stated as a hypothesis, not proved, not faked.
 
@@ -31,7 +33,9 @@ $$volumeUniformJoin : (m : \mathbb{N} \to \mathbb{N} \to \mathbb{R}) : Prop$$
 
 **Statement.**
 
-$$osWightmanReconstruction : (OS W : Prop) : Prop$$
+\texttt{osWightmanReconstruction}
+
+$$(OS W : Prop) : Prop$$
 
 **The Osterwalder-Schrader reconstruction (1973/75)**: the OS axioms (OS0-OS4) ⟹ the Wightman axioms (W0-W4). Osterwalder, K. and Schrader, R., CMP 31 (1973) 83-112; CMP 42 (1975) 281-305. A published theorem, stated as a hypothesis with the citation — not proved, not faked.
 
@@ -39,7 +43,9 @@ $$osWightmanReconstruction : (OS W : Prop) : Prop$$
 
 **Statement.**
 
-$$existence\_reduction : {OS W : Prop} (hOS : OS) (hRec : osWightmanReconstruction OS W) : W$$
+\texttt{existence\_reduction}
+
+$${OS W : Prop} (hOS : OS) (hRec : osWightmanReconstruction OS W) : W$$
 
 **The existence reduction**: the Wightman axioms (existence) follow from the OS axioms plus the Osterwalder-Schrader reconstruction. The OS reconstruction is the single named open rung of the existence half.
 

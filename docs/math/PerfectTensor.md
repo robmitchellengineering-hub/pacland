@@ -27,7 +27,9 @@ Everything is kernel-checked by finite case analysis (`decide`); no `sorry`/`axi
 
 **Statement.**
 
-$$pWeight : (p : Pauli6) : \mathbb{N}$$
+\texttt{pWeight}
+
+$$(p : Pauli6) : \mathbb{N}$$
 
 A Pauli string on 6 qubits as an `(X-mask, Z-mask)`.
 
@@ -35,7 +37,9 @@ A Pauli string on 6 qubits as an `(X-mask, Z-mask)`.
 
 **Statement.**
 
-$$pWeight : (p : Pauli6) : \mathbb{N}$$
+\texttt{pWeight}
+
+$$(p : Pauli6) : \mathbb{N}$$
 
 The weight of a 6-qubit Pauli: the number of qubits where `X` or `Z` (or both, `Y`) acts.
 
@@ -43,7 +47,9 @@ The weight of a 6-qubit Pauli: the number of qubits where `X` or `Z` (or both, `
 
 **Statement.**
 
-$$pMul : (p q : Pauli6) : Pauli6$$
+\texttt{pMul}
+
+$$(p q : Pauli6) : Pauli6$$
 
 The product of two Pauli strings (up to the ignored overall phase): bitwise `xor` per mask.
 
@@ -51,7 +57,9 @@ The product of two Pauli strings (up to the ignored overall phase): bitwise `xor
 
 **Statement.**
 
-$$prodOf : (gens : List Pauli6) (k : Nat) : Pauli6$$
+\texttt{prodOf}
+
+$$(gens : List Pauli6) (k : Nat) : Pauli6$$
 
 The product of the generators selected by the binary digits of `k` (bit `i` = include the `i`-th generator in `gens`).
 
@@ -59,7 +67,9 @@ The product of the generators selected by the binary digits of `k` (bit `i` = in
 
 **Statement.**
 
-$$codeGens : : List Pauli6$$
+\texttt{codeGens}
+
+$$: List Pauli6$$
 
 The 4 stabilizer generators of the 5-qubit `[[5,1,3]]` code (qubits 0–4, qubit 5 unused): `X Z Z X I`, `I X Z Z X`, `X I X Z Z`, `Z X I X Z`.
 
@@ -67,7 +77,9 @@ The 4 stabilizer generators of the 5-qubit `[[5,1,3]]` code (qubits 0–4, qubit
 
 **Statement.**
 
-$$code\_min\_weight : : (List.range 16).all (\lambda k.\ decide (k = 0 \lor 4 \le pWeight (prodOf codeGens k))) = true$$
+\texttt{code\_min\_weight}
+
+$$: (List.range 16).all (\lambda k.\ decide (k = 0 \lor 4 \le pWeight (prodOf codeGens k))) = true$$
 
 **The `[[5,1,3]]` code has distance ≥ 3.** Every non-identity element of its stabilizer group has weight at least 4 (in fact exactly 4), so no single- or two-qubit subsystem carries a stabilizer — the algebraic core of the code's 2-erasure-correcting property.
 
@@ -75,7 +87,9 @@ $$code\_min\_weight : : (List.range 16).all (\lambda k.\ decide (k = 0 \lor 4 \l
 
 **Statement.**
 
-$$fixedGens : : List Pauli6$$
+\texttt{fixedGens}
+
+$$: List Pauli6$$
 
 The 5 generators of the *fixed logical state* (one state in the code space): the 4 code stabilizers plus the logical operator `Z_L = Z Z Z Z Z` (qubit 5 unused).
 
@@ -83,7 +97,9 @@ The 5 generators of the *fixed logical state* (one state in the code space): the
 
 **Statement.**
 
-$$code\_state\_ame52 : : (List.range 32).all (\lambda k.\ decide (k = 0 \lor 3 \le pWeight (prodOf fixedGens k))) = true$$
+\texttt{code\_state\_ame52}
+
+$$: (List.range 32).all (\lambda k.\ decide (k = 0 \lor 3 \le pWeight (prodOf fixedGens k))) = true$$
 
 **The `[[5,1,3]]` code state is `AME(5,2)`.** Every non-identity element of the fixed state's stabilizer group has weight at least 3, so every two-qubit reduced density matrix is maximally mixed — the 5 code qubits are absolutely maximally entangled across any 2 | 3 split.
 
@@ -91,7 +107,9 @@ $$code\_state\_ame52 : : (List.range 32).all (\lambda k.\ decide (k = 0 \lor 3 \
 
 **Statement.**
 
-$$happyGens : : List Pauli6$$
+\texttt{happyGens}
+
+$$: List Pauli6$$
 
 The 6 stabilizer generators of the HaPPY perfect tensor: the 4 code stabilizers (qubits 0–4) plus the logical-operator couplings to the reference qubit (qubit 5), `Z_L ⊗ Z` and `X_L ⊗ X`.
 
@@ -99,7 +117,9 @@ The 6 stabilizer generators of the HaPPY perfect tensor: the 4 code stabilizers 
 
 **Statement.**
 
-$$happy\_is\_perfect\_tensor : : (List.range 64).all (\lambda k.\ decide (k = 0 \lor 4 \le pWeight (prodOf happyGens k))) = true$$
+\texttt{happy\_is\_perfect\_tensor}
+
+$$: (List.range 64).all (\lambda k.\ decide (k = 0 \lor 4 \le pWeight (prodOf happyGens k))) = true$$
 
 **The HaPPY hexagon is a perfect tensor.** Every non-identity element of its stabilizer group has weight at least 4, so no 3-qubit subsystem carries a stabilizer and every 3-party reduced density matrix is maximally mixed: the `AME(6,3)` state — the smallest perfect tensor, the building block of the HaPPY holographic code.
 

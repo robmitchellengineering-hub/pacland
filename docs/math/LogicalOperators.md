@@ -16,7 +16,9 @@ n-qubit matrix / density-matrix layer), and this is the algebraic floor they sta
 
 **Statement.**
 
-$$popcount : (n : Nat) : Nat$$
+\texttt{popcount}
+
+$$(n : Nat) : Nat$$
 
 Popcount of a bitmask (reuses the `Nat.digits` base-2 expansion).
 
@@ -24,7 +26,9 @@ Popcount of a bitmask (reuses the `Nat.digits` base-2 expansion).
 
 **Statement.**
 
-$$commutes : (p q : Pauli6) : Bool$$
+\texttt{commutes}
+
+$$(p q : Pauli6) : Bool$$
 
 Two Pauli strings **commute** iff the symplectic overlap `|X_p ∩ Z_q| + |Z_p ∩ X_q|` is even (up to the ignored phase).
 
@@ -32,7 +36,9 @@ Two Pauli strings **commute** iff the symplectic overlap `|X_p ∩ Z_q| + |Z_p �
 
 **Statement.**
 
-$$anticommutes : (p q : Pauli6) : Bool$$
+\texttt{anticommutes}
+
+$$(p q : Pauli6) : Bool$$
 
 Two Pauli strings **anticommute** iff they do not commute.
 
@@ -40,7 +46,9 @@ Two Pauli strings **anticommute** iff they do not commute.
 
 **Statement.**
 
-$$logicalX : : Pauli6$$
+\texttt{logicalX}
+
+$$: Pauli6$$
 
 The logical `X` operator `X_L = X X X X X` (qubit 5 — the reference — untouched).
 
@@ -48,7 +56,9 @@ The logical `X` operator `X_L = X X X X X` (qubit 5 — the reference — untouc
 
 **Statement.**
 
-$$logicalZ : : Pauli6$$
+\texttt{logicalZ}
+
+$$: Pauli6$$
 
 The logical `Z` operator `Z_L = Z Z Z Z Z`.
 
@@ -56,7 +66,9 @@ The logical `Z` operator `Z_L = Z Z Z Z Z`.
 
 **Statement.**
 
-$$logicalX\_sq : : pMul logicalX logicalX = (0, 0)$$
+\texttt{logicalX\_sq}
+
+$$: pMul logicalX logicalX = (0, 0)$$
 
 `X_L` squares to the identity.
 
@@ -64,7 +76,9 @@ $$logicalX\_sq : : pMul logicalX logicalX = (0, 0)$$
 
 **Statement.**
 
-$$logicalZ\_sq : : pMul logicalZ logicalZ = (0, 0)$$
+\texttt{logicalZ\_sq}
+
+$$: pMul logicalZ logicalZ = (0, 0)$$
 
 `Z_L` squares to the identity.
 
@@ -72,7 +86,9 @@ $$logicalZ\_sq : : pMul logicalZ logicalZ = (0, 0)$$
 
 **Statement.**
 
-$$logicalXZ\_anticommute : : anticommutes logicalX logicalZ = true$$
+\texttt{logicalXZ\_anticommute}
+
+$$: anticommutes logicalX logicalZ = true$$
 
 **The code encodes one qubit.** `X_L` and `Z_L` anticommute — the single logical qubit's Pauli algebra.
 
@@ -80,7 +96,9 @@ $$logicalXZ\_anticommute : : anticommutes logicalX logicalZ = true$$
 
 **Statement.**
 
-$$logical\_commute\_with\_stabilizers : : codeGens.all (\lambda g.\ commutes logicalX g \&\& commutes logicalZ g) = true$$
+\texttt{logical\_commute\_with\_stabilizers}
+
+$$: codeGens.all (\lambda g.\ commutes logicalX g \&\& commutes logicalZ g) = true$$
 
 **The logical operators live in the normalizer.** Each of `X_L`, `Z_L` commutes with every one of the four code stabilizers, so the code space is preserved by the encoded Pauli algebra — the stabilizer form of "the encoding isometry is well defined on the code space".
 

@@ -18,7 +18,9 @@ matrix products that force the contradiction.
 
 **Statement.**
 
-$$\sigma x : : Matrix (Fin 2) (Fin 2) \mathbb{C}$$
+\texttt{σx}
+
+$$: Matrix (Fin 2) (Fin 2) \mathbb{C}$$
 
 The Pauli-σx matrix (complex).
 
@@ -26,7 +28,9 @@ The Pauli-σx matrix (complex).
 
 **Statement.**
 
-$$\sigma y : : Matrix (Fin 2) (Fin 2) \mathbb{C}$$
+\texttt{σy}
+
+$$: Matrix (Fin 2) (Fin 2) \mathbb{C}$$
 
 The Pauli-σy matrix (complex).
 
@@ -34,7 +38,9 @@ The Pauli-σy matrix (complex).
 
 **Statement.**
 
-$$\sigma z : : Matrix (Fin 2) (Fin 2) \mathbb{C}$$
+\texttt{σz}
+
+$$: Matrix (Fin 2) (Fin 2) \mathbb{C}$$
 
 The Pauli-σz matrix (complex).
 
@@ -42,7 +48,9 @@ The Pauli-σz matrix (complex).
 
 **Statement.**
 
-$$id2 : : Matrix (Fin 2) (Fin 2) \mathbb{C}$$
+\texttt{id2}
+
+$$: Matrix (Fin 2) (Fin 2) \mathbb{C}$$
 
 The 2×2 identity.
 
@@ -50,7 +58,9 @@ The 2×2 identity.
 
 **Statement.**
 
-$$kron : (A B : Matrix (Fin 2) (Fin 2) \mathbb{C}) : Matrix (Fin 2 \times Fin 2) (Fin 2 \times Fin 2) \mathbb{C}$$
+\texttt{kron}
+
+$$(A B : Matrix (Fin 2) (Fin 2) \mathbb{C}) : Matrix (Fin 2 \times Fin 2) (Fin 2 \times Fin 2) \mathbb{C}$$
 
 The Kronecker product of two 2×2 matrices (a 4×4 matrix indexed by `Fin 2 × Fin 2`).
 
@@ -58,7 +68,9 @@ The Kronecker product of two 2×2 matrices (a 4×4 matrix indexed by `Fin 2 × F
 
 **Statement.**
 
-$$kron\_mul : (A B C D : Matrix (Fin 2) (Fin 2) \mathbb{C}) : (kron A B) \cdot (kron C D) = kron (A \cdot C) (B \cdot D)$$
+\texttt{kron\_mul}
+
+$$(A B C D : Matrix (Fin 2) (Fin 2) \mathbb{C}) : (kron A B) \cdot (kron C D) = kron (A \cdot C) (B \cdot D)$$
 
 `(A⊗B)(C⊗D) = (AC)⊗(BD)`.
 
@@ -66,7 +78,9 @@ $$kron\_mul : (A B C D : Matrix (Fin 2) (Fin 2) \mathbb{C}) : (kron A B) \cdot (
 
 **Statement.**
 
-$$kron\_smul : (c d : \mathbb{C}) (A B : Matrix (Fin 2) (Fin 2) \mathbb{C}) : kron (c • A) (d • B) = (c \cdot d) • kron A B$$
+\texttt{kron\_smul}
+
+$$(c d : \mathbb{C}) (A B : Matrix (Fin 2) (Fin 2) \mathbb{C}) : kron (c • A) (d • B) = (c \cdot d) • kron A B$$
 
 Scalars factor out of the Kronecker product.
 
@@ -74,7 +88,9 @@ Scalars factor out of the Kronecker product.
 
 **Statement.**
 
-$$kron\_i\_neg\_i : : kron (Complex.I • id2) (-(Complex.I • id2)) = kron id2 id2$$
+\texttt{kron\_i\_neg\_i}
+
+$$: kron (Complex.I • id2) (-(Complex.I • id2)) = kron id2 id2$$
 
 `kron (i I₂) (-(i I₂)) = I₄`.
 
@@ -82,7 +98,9 @@ $$kron\_i\_neg\_i : : kron (Complex.I • id2) (-(Complex.I • id2)) = kron id2
 
 **Statement.**
 
-$$\sigma x\_sq : : \sigma x \cdot \sigma x = id2$$
+\texttt{σx\_sq}
+
+$$: \sigma x \cdot \sigma x = id2$$
 
 Each Pauli matrix squares to the identity.
 
@@ -90,7 +108,9 @@ Each Pauli matrix squares to the identity.
 
 **Statement.**
 
-$$\sigma x\sigma y\sigma z : : \sigma x \cdot \sigma y \cdot \sigma z = Complex.I • id2$$
+\texttt{σxσyσz}
+
+$$: \sigma x \cdot \sigma y \cdot \sigma z = Complex.I • id2$$
 
 `σx σy σz = i I`.
 
@@ -98,7 +118,9 @@ $$\sigma x\sigma y\sigma z : : \sigma x \cdot \sigma y \cdot \sigma z = Complex.
 
 **Statement.**
 
-$$\sigma y\sigma x\sigma z : : \sigma y \cdot \sigma x \cdot \sigma z = -Complex.I • id2$$
+\texttt{σyσxσz}
+
+$$: \sigma y \cdot \sigma x \cdot \sigma z = -Complex.I • id2$$
 
 `σy σx σz = -i I`.
 
@@ -106,7 +128,9 @@ $$\sigma y\sigma x\sigma z : : \sigma y \cdot \sigma x \cdot \sigma z = -Complex
 
 **Statement.**
 
-$$mermin : : Fin 3 \to Fin 3 \to Matrix (Fin 2 \times Fin 2) (Fin 2 \times Fin 2) \mathbb{C} | 0, 0 => kron \sigma x id2 | 0, 1 => kron id2 \sigma x | 0, 2 => kron \sigma x \sigma x | 1, 0 => kron id2 \sigma y | 1, 1 => kron \sigma y id2 | 1, 2 => kron \sigma y \sigma y | 2, 0 => kron \sigma x \sigma y | 2, 1 => kron \sigma y \sigma x | 2, 2 => kron \sigma z \sigma z /-- The identity 4\times 4 (as `kron id2 id2`). -/ def id4 : Matrix (Fin 2 \times Fin 2) (Fin 2 \times Fin 2) \mathbb{C}$$
+\texttt{mermin}
+
+$$: Fin 3 \to Fin 3 \to Matrix (Fin 2 \times Fin 2) (Fin 2 \times Fin 2) \mathbb{C} | 0, 0 => kron \sigma x id2 | 0, 1 => kron id2 \sigma x | 0, 2 => kron \sigma x \sigma x | 1, 0 => kron id2 \sigma y | 1, 1 => kron \sigma y id2 | 1, 2 => kron \sigma y \sigma y | 2, 0 => kron \sigma x \sigma y | 2, 1 => kron \sigma y \sigma x | 2, 2 => kron \sigma z \sigma z /-- The identity 4\times 4 (as `kron id2 id2`). -/ def id4 : Matrix (Fin 2 \times Fin 2) (Fin 2 \times Fin 2) \mathbb{C}$$
 
 The nine Mermin observables.
 
@@ -114,7 +138,9 @@ The nine Mermin observables.
 
 **Statement.**
 
-$$id4 : : Matrix (Fin 2 \times Fin 2) (Fin 2 \times Fin 2) \mathbb{C}$$
+\texttt{id4}
+
+$$: Matrix (Fin 2 \times Fin 2) (Fin 2 \times Fin 2) \mathbb{C}$$
 
 The identity 4×4 (as `kron id2 id2`).
 
@@ -122,7 +148,9 @@ The identity 4×4 (as `kron id2 id2`).
 
 **Statement.**
 
-$$mermin\_row\_products : : (mermin 0 0 \cdot mermin 0 1 \cdot mermin 0 2 = id4) \land (mermin 1 0 \cdot mermin 1 1 \cdot mermin 1 2 = id4) \land (mermin 2 0 \cdot mermin 2 1 \cdot mermin 2 2 = id4)$$
+\texttt{mermin\_row\_products}
+
+$$: (mermin 0 0 \cdot mermin 0 1 \cdot mermin 0 2 = id4) \land (mermin 1 0 \cdot mermin 1 1 \cdot mermin 1 2 = id4) \land (mermin 2 0 \cdot mermin 2 1 \cdot mermin 2 2 = id4)$$
 
 **Mermin square.** Row products are `+I₄`; the last column product is `−I₄`, the first two `+I₄`.
 
@@ -130,7 +158,9 @@ $$mermin\_row\_products : : (mermin 0 0 \cdot mermin 0 1 \cdot mermin 0 2 = id4)
 
 **Statement.**
 
-$$mermin\_no\_value\_assignment : : \neg \exists v : Fin 3 \to Fin 3 \to \mathbb{C}, (\forall i j, v i j = 1 \lor v i j = -1) \land (\forall i, v i 0 \cdot v i 1 \cdot v i 2 = 1) \land (v 0 0 \cdot v 1 0 \cdot v 2 0 = 1) \land (v 0 1 \cdot v 1 1 \cdot v 2 1 = 1) \land (v 0 2 \cdot v 1 2 \cdot v 2 2 = -1)$$
+\texttt{mermin\_no\_value\_assignment}
+
+$$: \neg \exists v : Fin 3 \to Fin 3 \to \mathbb{C}, (\forall i j, v i j = 1 \lor v i j = -1) \land (\forall i, v i 0 \cdot v i 1 \cdot v i 2 = 1) \land (v 0 0 \cdot v 1 0 \cdot v 2 0 = 1) \land (v 0 1 \cdot v 1 1 \cdot v 2 1 = 1) \land (v 0 2 \cdot v 1 2 \cdot v 2 2 = -1)$$
 
 The Mermin contradiction: no ±1 assignment `v` to the nine observables is consistent with both the row and column products.
 

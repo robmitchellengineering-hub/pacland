@@ -11,7 +11,9 @@ Here we factor the `1/√2` out of `B₀, B₁`, so the four inner expectations 
 
 **Statement.**
 
-$$paulX : : Matrix (Fin 2) (Fin 2) \mathbb{R}$$
+\texttt{paulX}
+
+$$: Matrix (Fin 2) (Fin 2) \mathbb{R}$$
 
 The Pauli-X matrix.
 
@@ -19,7 +21,9 @@ The Pauli-X matrix.
 
 **Statement.**
 
-$$paulZ : : Matrix (Fin 2) (Fin 2) \mathbb{R}$$
+\texttt{paulZ}
+
+$$: Matrix (Fin 2) (Fin 2) \mathbb{R}$$
 
 The Pauli-Z matrix.
 
@@ -27,7 +31,9 @@ The Pauli-Z matrix.
 
 **Statement.**
 
-$$bell\_expect : (A B : Matrix (Fin 2) (Fin 2) \mathbb{R}) : \mathbb{R}$$
+\texttt{bell\_expect}
+
+$$(A B : Matrix (Fin 2) (Fin 2) \mathbb{R}) : \mathbb{R}$$
 
 The Bell-state expectation `⟨Φ⁺| A⊗B |Φ⁺⟩ = (1/2)(A₀₀B₀₀ + A₀₁B₀₁ + A₁₀B₁₀ + A₁₁B₁₁)`.
 
@@ -35,7 +41,9 @@ The Bell-state expectation `⟨Φ⁺| A⊗B |Φ⁺⟩ = (1/2)(A₀₀B₀₀ + A
 
 **Statement.**
 
-$$tsirelson\_bound : : (1 / \sqrt 2) \cdot (bell\_expect paulZ (paulZ + paulX) + bell\_expect paulZ (paulZ - paulX) + bell\_expect paulX (paulZ + paulX) - bell\_expect paulX (paulZ - paulX)) = 2 \cdot \sqrt 2$$
+\texttt{tsirelson\_bound}
+
+$$: (1 / \sqrt 2) \cdot (bell_expect paulZ (paulZ + paulX) + bell_expect paulZ (paulZ - paulX) + bell_expect paulX (paulZ + paulX) - bell_expect paulX (paulZ - paulX)) = 2 \cdot \sqrt 2$$
 
 **Tsirelson bound.** The quantum CHSH value is `2√2`.
 
@@ -43,7 +51,9 @@ $$tsirelson\_bound : : (1 / \sqrt 2) \cdot (bell\_expect paulZ (paulZ + paulX) +
 
 **Statement.**
 
-$$chsh\_quantum\_violates\_local : : (2 : \mathbb{R}) < (1 / \sqrt 2) \cdot (bell\_expect paulZ (paulZ + paulX) + bell\_expect paulZ (paulZ - paulX) + bell\_expect paulX (paulZ + paulX) - bell\_expect paulX (paulZ - paulX))$$
+\texttt{chsh\_quantum\_violates\_local}
+
+$$: (2 : \mathbb{R}) < (1 / \sqrt 2) \cdot (bell_expect paulZ (paulZ + paulX) + bell_expect paulZ (paulZ - paulX) + bell_expect paulX (paulZ + paulX) - bell_expect paulX (paulZ - paulX))$$
 
 The quantum violation: the quantum CHSH value exceeds the local bound 2.
 

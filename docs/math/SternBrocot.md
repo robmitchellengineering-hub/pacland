@@ -29,7 +29,9 @@ this file supplies the boundary bijection that the binary expansion lacked.
 
 **Statement.**
 
-$$step : : Bool \to \mathbb{N} \times \mathbb{N} \to \mathbb{N} \times \mathbb{N} | false, pq => (pq.1, pq.1 + pq.2) | true, pq => (pq.1 + pq.2, pq.2) /-- The Stern-Brocot rational of a tree path. The empty path is the root `1/1`; for `b :: t` the head bit `b` is applied \cdot on top of \cdot the tail, i.e. `rational = List.foldr step (1,1)` (a path is read right-to-left as a descent from the root). This is definitionally the mediant fold `let (p, q)$$
+\texttt{step}
+
+$$: Bool \to \mathbb{N} \times \mathbb{N} \to \mathbb{N} \times \mathbb{N} | false, pq => (pq.1, pq.1 + pq.2) | true, pq => (pq.1 + pq.2, pq.2) /-- The Stern-Brocot rational of a tree path. The empty path is the root `1/1`; for `b :: t` the head bit `b` is applied \cdot on top of \cdot the tail, i.e. `rational = List.foldr step (1,1)` (a path is read right-to-left as a descent from the root). This is definitionally the mediant fold `let (p, q)$$
 
 One Stern-Brocot mediant step: `true` is the right child `(p+q)/q`, `false` is the left child `p/(p+q)`.
 
@@ -37,7 +39,9 @@ One Stern-Brocot mediant step: `true` is the right child `(p+q)/q`, `false` is t
 
 **Statement.**
 
-$$rational : : List Bool \to \mathbb{N} \times \mathbb{N} | [] => (1, 1) | b :: t => step b (rational t) /-! \#\#\# The defining examples -/ example : rational [false] = (1, 2)$$
+\texttt{rational}
+
+$$: List Bool \to \mathbb{N} \times \mathbb{N} | [] => (1, 1) | b :: t => step b (rational t) /-! \#\#\# The defining examples -/ example : rational [false] = (1, 2)$$
 
 The Stern-Brocot rational of a tree path. The empty path is the root `1/1`; for `b :: t` the head bit `b` is applied *on top of* the tail, i.e. `rational = List.foldr step (1,1)` (a path is read right-to-left as a descent from the root). This is definitionally the mediant fold `let (p, q) := rational t in if b then (p + q, q) else (p, p + q)`.
 
@@ -45,7 +49,9 @@ The Stern-Brocot rational of a tree path. The empty path is the root `1/1`; for 
 
 **Statement.**
 
-$$rational\_pos : (s : List Bool) : 0 < (rational s).1 \land 0 < (rational s).2$$
+\texttt{rational\_pos}
+
+$$(s : List Bool) : 0 < (rational s).1 \land 0 < (rational s).2$$
 
 Every Stern-Brocot rational is strictly positive in both coordinates.
 
@@ -53,7 +59,9 @@ Every Stern-Brocot rational is strictly positive in both coordinates.
 
 **Statement.**
 
-$$rational\_true\_gt : (t : List Bool) : (rational (true :: t)).1 > (rational (true :: t)).2$$
+\texttt{rational\_true\_gt}
+
+$$(t : List Bool) : (rational (true :: t)).1 > (rational (true :: t)).2$$
 
 The `true` child always has numerator greater than denominator.
 
@@ -61,7 +69,9 @@ The `true` child always has numerator greater than denominator.
 
 **Statement.**
 
-$$rational\_false\_lt : (t : List Bool) : (rational (false :: t)).1 < (rational (false :: t)).2$$
+\texttt{rational\_false\_lt}
+
+$$(t : List Bool) : (rational (false :: t)).1 < (rational (false :: t)).2$$
 
 The `false` child always has numerator less than denominator.
 
@@ -69,7 +79,9 @@ The `false` child always has numerator less than denominator.
 
 **Statement.**
 
-$$rational\_coprime : (s : List Bool) : Nat.Coprime (rational s).1 (rational s).2$$
+\texttt{rational\_coprime}
+
+$$(s : List Bool) : Nat.Coprime (rational s).1 (rational s).2$$
 
 **Reduced.** Every Stern-Brocot rational is in lowest terms: `gcd p q = 1` for `rational s = (p, q)`. The mediant step preserves coprimality (`gcd p q = gcd p (p+q) = gcd (p+q) q`).
 
@@ -77,7 +89,9 @@ $$rational\_coprime : (s : List Bool) : Nat.Coprime (rational s).1 (rational s).
 
 **Statement.**
 
-$$rational\_reduced : {s : List Bool} {p q : \mathbb{N}} (h : rational s = (p, q)) : Nat.Coprime p q$$
+\texttt{rational\_reduced}
+
+$${s : List Bool} {p q : \mathbb{N}} (h : rational s = (p, q)) : Nat.Coprime p q$$
 
 **Reduced** (explicit form): if a path hits `(p, q)` then `p` and `q` are coprime.
 
@@ -85,7 +99,9 @@ $$rational\_reduced : {s : List Bool} {p q : \mathbb{N}} (h : rational s = (p, q
 
 **Statement.**
 
-$$rational\_cons\_ne\_root : (b : Bool) (t : List Bool) : rational (b :: t) \ne (1, 1)$$
+\texttt{rational\_cons\_ne\_root}
+
+$$(b : Bool) (t : List Bool) : rational (b :: t) \ne (1, 1)$$
 
 A nonempty path never maps to the root `(1, 1)`.
 
@@ -93,7 +109,9 @@ A nonempty path never maps to the root `(1, 1)`.
 
 **Statement.**
 
-$$rational\_cons\_inj : (b c : Bool) {s t : List Bool} (h : rational (b :: s) = rational (c :: t)) : b = c \land rational s = rational t$$
+\texttt{rational\_cons\_inj}
+
+$$(b c : Bool) {s t : List Bool} (h : rational (b :: s) = rational (c :: t)) : b = c \land rational s = rational t$$
 
 Peeling one step: if `rational (b :: s) = rational (c :: t)` then `b = c` (the child direction is determined by whether the value is greater or less than `1`) and the parents agree. This is the Euclidean-algorithm inverse of the mediant rule.
 
@@ -101,7 +119,9 @@ Peeling one step: if `rational (b :: s) = rational (c :: t)` then `b = c` (the c
 
 **Statement.**
 
-$$rational\_injective : {s t : List Bool} (h : rational s = rational t) : s = t$$
+\texttt{rational\_injective}
+
+$${s t : List Bool} (h : rational s = rational t) : s = t$$
 
 **Injective.** Distinct paths give distinct rationals — the collapse `0.0111…₂ = 0.1000…₂` of the binary expansion is eliminated. (Stronger than the same-length statement: it holds across all depths, since the Stern-Brocot / Calkin–Wilf tree hits each positive rational at most once.)
 
@@ -109,7 +129,9 @@ $$rational\_injective : {s t : List Bool} (h : rational s = rational t) : s = t$
 
 **Statement.**
 
-$$rational\_injective\_of\_same\_length : {s t : List Bool} (h : rational s = rational t) (\_hl : s.length = t.length) : s = t$$
+\texttt{rational\_injective\_of\_same\_length}
+
+$${s t : List Bool} (h : rational s = rational t) (_hl : s.length = t.length) : s = t$$
 
 **Injective at equal depth** (the property that directly rules out the dyadic collapse).
 
@@ -117,7 +139,9 @@ $$rational\_injective\_of\_same\_length : {s t : List Bool} (h : rational s = ra
 
 **Statement.**
 
-$$rational\_surjective : (p q : \mathbb{N}) (hp : 0 < p) (hq : 0 < q) (hcop : Nat.Coprime p q) : \exists s : List Bool, rational s = (p, q)$$
+\texttt{rational\_surjective}
+
+$$(p q : \mathbb{N}) (hp : 0 < p) (hq : 0 < q) (hcop : Nat.Coprime p q) : \exists s : List Bool, rational s = (p, q)$$
 
 **Surjective.** Every positive reduced rational `p/q` is the Stern-Brocot rational of some path, via the Euclidean algorithm / continued-fraction descent.
 
@@ -125,7 +149,9 @@ $$rational\_surjective : (p q : \mathbb{N}) (hp : 0 < p) (hq : 0 < q) (hcop : Na
 
 **Statement.**
 
-$$rational\_existsUnique : (p q : \mathbb{N}) (hp : 0 < p) (hq : 0 < q) (hcop : Nat.Coprime p q) : \exists ! s : List Bool, rational s = (p, q)$$
+\texttt{rational\_existsUnique}
+
+$$(p q : \mathbb{N}) (hp : 0 < p) (hq : 0 < q) (hcop : Nat.Coprime p q) : \exists ! s : List Bool, rational s = (p, q)$$
 
 **Boundary = circle, exactly once.** Every positive reduced rational `p/q` is the Stern-Brocot rational of *exactly one* path. The boundary of the tree is therefore the positive rationals (the circle / projective line over ℚ), not the Cantor set — this is the fix for the QI map's collapse.
 

@@ -13,7 +13,9 @@ functional `(ev₀₀ ⊗ ev₁₁)` separating the cross terms `E₀₀⊗E₁�
 
 **Statement.**
 
-$$E00 : (K : \mathrm{Type}) [Zero K] [One K] : Matrix (Fin 2) (Fin 2) K$$
+\texttt{E00}
+
+$$(K : \mathrm{Type}) [Zero K] [One K] : Matrix (Fin 2) (Fin 2) K$$
 
 The basis matrix `E₀₀ = [[1,0],[0,0]]`.
 
@@ -21,7 +23,9 @@ The basis matrix `E₀₀ = [[1,0],[0,0]]`.
 
 **Statement.**
 
-$$E11 : (K : \mathrm{Type}) [Zero K] [One K] : Matrix (Fin 2) (Fin 2) K$$
+\texttt{E11}
+
+$$(K : \mathrm{Type}) [Zero K] [One K] : Matrix (Fin 2) (Fin 2) K$$
 
 The basis matrix `E₁₁ = [[0,0],[0,1]]`.
 
@@ -29,7 +33,9 @@ The basis matrix `E₁₁ = [[0,0],[0,1]]`.
 
 **Statement.**
 
-$$ev00 : (K : \mathrm{Type}) [CommRing K] : Matrix (Fin 2) (Fin 2) K \to _l [K] K where toFun M$$
+\texttt{ev00}
+
+$$(K : \mathrm{Type}) [CommRing K] : Matrix (Fin 2) (Fin 2) K \to _l [K] K where toFun M$$
 
 The coordinate functional `M ↦ M 0 0`.
 
@@ -37,7 +43,9 @@ The coordinate functional `M ↦ M 0 0`.
 
 **Statement.**
 
-$$ev11 : (K : \mathrm{Type}) [CommRing K] : Matrix (Fin 2) (Fin 2) K \to _l [K] K where toFun M$$
+\texttt{ev11}
+
+$$(K : \mathrm{Type}) [CommRing K] : Matrix (Fin 2) (Fin 2) K \to _l [K] K where toFun M$$
 
 The coordinate functional `M ↦ M 1 1`.
 
@@ -45,7 +53,9 @@ The coordinate functional `M ↦ M 1 1`.
 
 **Statement.**
 
-$$broadcastFunctional : (K : \mathrm{Type}) [CommRing K] : (Matrix (Fin 2) (Fin 2) K) \otimes [K] (Matrix (Fin 2) (Fin 2) K) \to _l [K] K$$
+\texttt{broadcastFunctional}
+
+$$(K : \mathrm{Type}) [CommRing K] : (Matrix (Fin 2) (Fin 2) K) \otimes [K] (Matrix (Fin 2) (Fin 2) K) \to _l [K] K$$
 
 The separating functional `(ev00 ⊗ ev11)` followed by multiplication.
 
@@ -53,7 +63,9 @@ The separating functional `(ev00 ⊗ ev11)` followed by multiplication.
 
 **Statement.**
 
-$$broadcastFunctional\_tmul : (K : \mathrm{Type}) [CommRing K] (M N : Matrix (Fin 2) (Fin 2) K) : broadcastFunctional K (M \otimes ₜ[K] N) = M 0 0 \cdot N 1 1$$
+\texttt{broadcastFunctional\_tmul}
+
+$$(K : \mathrm{Type}) [CommRing K] (M N : Matrix (Fin 2) (Fin 2) K) : broadcastFunctional K (M \otimes ₜ[K] N) = M 0 0 \cdot N 1 1$$
 
 `broadcastFunctional` on a simple tensor evaluates to `M 0 0 * N 1 1`.
 
@@ -61,7 +73,9 @@ $$broadcastFunctional\_tmul : (K : \mathrm{Type}) [CommRing K] (M N : Matrix (Fi
 
 **Statement.**
 
-$$no\_broadcasting : (K : \mathrm{Type}) [Field K] : \neg \exists T : Matrix (Fin 2) (Fin 2) K \to _l [K] (Matrix (Fin 2) (Fin 2) K) \otimes [K] (Matrix (Fin 2) (Fin 2) K), \forall M, T M = M \otimes ₜ[K] M$$
+\texttt{no\_broadcasting}
+
+$$(K : \mathrm{Type}) [Field K] : \neg \exists T : Matrix (Fin 2) (Fin 2) K \to _l [K] (Matrix (Fin 2) (Fin 2) K) \otimes [K] (Matrix (Fin 2) (Fin 2) K), \forall M, T M = M \otimes ₜ[K] M$$
 
 **No-broadcasting.** No linear map `T : End(V) → End(V)⊗End(V)` broadcasts every operator: `T M = M ⊗ M` for all `M` is impossible.
 

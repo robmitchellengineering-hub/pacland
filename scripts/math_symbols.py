@@ -16,7 +16,7 @@ SYMBOLS = [
     # operators + quantifiers
     ("∀", r"\forall"), ("∃", r"\exists"), ("∑", r"\sum"), ("∏", r"\prod"), ("∫", r"\int"),
     ("∂", r"\partial"), ("∇", r"\nabla"), ("±", r"\pm"), ("∓", r"\mp"), ("×", r"\times"),
-    ("÷", r"\div"), ("·", r"\cdot"), ("∘", r"\circ"), ("≈", r"\approx"), ("∼", r"\sim"),
+    ("÷", r"\div"), ("·", r"\cdot"), ("−", r"-"), ("∘", r"\circ"), ("≈", r"\approx"), ("∼", r"\sim"),
     ("≠", r"\ne"), ("≤", r"\le"), ("≥", r"\ge"), ("∈", r"\in"), ("∉", r"\notin"),
     ("⊆", r"\subseteq"), ("⊂", r"\subset"), ("∪", r"\cup"), ("∩", r"\cap"), ("∞", r"\infty"),
     # arrows

@@ -11,7 +11,9 @@ the oscillation is small, which is why the Dobrushin method works there and fail
 
 **Statement.**
 
-$$wilsonWeight : (\beta x : \mathbb{R}) : \mathbb{R}$$
+\texttt{wilsonWeight}
+
+$$(\beta x : \mathbb{R}) : \mathbb{R}$$
 
 The Wilson heat-kernel weight `exp(β·x)` for a real trace `x` (the `Re Tr(U_p)` of a plaquette).
 
@@ -19,7 +21,9 @@ The Wilson heat-kernel weight `exp(β·x)` for a real trace `x` (the `Re Tr(U_p)
 
 **Statement.**
 
-$$wilsonWeight\_log\_oscillation : {\beta n x y : \mathbb{R}} (h\beta : 0 \le \beta ) (hx : |x| \le n) (hy : |y| \le n) : |\log (wilsonWeight \beta x / wilsonWeight \beta y)| \le 2 \cdot n \cdot \beta$$
+\texttt{wilsonWeight\_log\_oscillation}
+
+$${\beta n x y : \mathbb{R}} (h\beta : 0 \le \beta ) (hx : |x| \le n) (hy : |y| \le n) : |\log (wilsonWeight \beta x / wilsonWeight \beta y)| \le 2 \cdot n \cdot \beta$$
 
 **The small oscillation of the Wilson weight**: for traces in `[-n, n]`, the log-ratio of the weight at two points is bounded by `2nβ` — the "small oscillation" certificate that feeds the Dobrushin/EKR influence bound. At small β (strong coupling) this oscillation is small.
 

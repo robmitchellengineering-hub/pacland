@@ -21,7 +21,9 @@ Pfaffian detects topological superconductivity. The `Pf` connection is stated he
 
 **Statement.**
 
-$$hasZeroMode : {n : \mathbb{N}} (M : Matrix (Fin n) (Fin n) \mathbb{C}) : Prop$$
+\texttt{hasZeroMode}
+
+$${n : \mathbb{N}} (M : Matrix (Fin n) (Fin n) \mathbb{C}) : Prop$$
 
 A Majorana zero mode: a nonzero vector annihilated by the mass matrix.
 
@@ -29,7 +31,9 @@ A Majorana zero mode: a nonzero vector annihilated by the mass matrix.
 
 **Statement.**
 
-$$gapped\_iff\_det\_ne\_zero : {n : \mathbb{N}} (M : Matrix (Fin n) (Fin n) \mathbb{C}) : Function.Injective M.mulVec \le ftrightarrow M.det \ne 0$$
+\texttt{gapped\_iff\_det\_ne\_zero}
+
+$${n : \mathbb{N}} (M : Matrix (Fin n) (Fin n) \mathbb{C}) : Function.Injective M.mulVec \le ftrightarrow M.det \ne 0$$
 
 The system is gapped (the mass map is injective) iff `det M ≠ 0`.
 
@@ -37,7 +41,9 @@ The system is gapped (the mass map is injective) iff `det M ≠ 0`.
 
 **Statement.**
 
-$$hasZeroMode\_iff\_not\_injective : {n : \mathbb{N}} (M : Matrix (Fin n) (Fin n) \mathbb{C}) : hasZeroMode M \le ftrightarrow \neg Function.Injective M.mulVec$$
+\texttt{hasZeroMode\_iff\_not\_injective}
+
+$${n : \mathbb{N}} (M : Matrix (Fin n) (Fin n) \mathbb{C}) : hasZeroMode M \le ftrightarrow \neg Function.Injective M.mulVec$$
 
 A zero mode exists iff the mass map is not injective.
 
@@ -45,7 +51,9 @@ A zero mode exists iff the mass map is not injective.
 
 **Statement.**
 
-$$hasZeroMode\_iff\_det\_eq\_zero : {n : \mathbb{N}} (M : Matrix (Fin n) (Fin n) \mathbb{C}) : hasZeroMode M \le ftrightarrow M.det = 0$$
+\texttt{hasZeroMode\_iff\_det\_eq\_zero}
+
+$${n : \mathbb{N}} (M : Matrix (Fin n) (Fin n) \mathbb{C}) : hasZeroMode M \le ftrightarrow M.det = 0$$
 
 The Majorana zero-mode criterion: a zero mode exists iff `det M = 0`.
 

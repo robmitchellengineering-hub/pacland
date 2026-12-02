@@ -42,7 +42,9 @@ is Jacobi's theta identity (`torus_heat_trace_theta` below), which mathlib alrea
 
 **Statement.**
 
-$$laplacianSymbol : (p : EuclideanSpace \mathbb{R} (Fin 4)) : \mathbb{R}$$
+\texttt{laplacianSymbol}
+
+$$(p : EuclideanSpace \mathbb{R} (Fin 4)) : \mathbb{R}$$
 
 The symbol of (minus) the flat Laplacian `Δ = -∑ᵢ ∂ᵢ²` on ℝ⁴: `p ↦ ‖p‖²`. The gauge-field fluctuation operator in the axial gauge is a matrix of such Laplacians on the transverse polarizations (plus a constant gauge-coupling term); its heat kernel is governed by this symbol.
 
@@ -50,7 +52,9 @@ The symbol of (minus) the flat Laplacian `Δ = -∑ᵢ ∂ᵢ²` on ℝ⁴: `p �
 
 **Statement.**
 
-$$scalarHeatTrace : (t : \mathbb{R}) : \mathbb{R}$$
+\texttt{scalarHeatTrace}
+
+$$(t : \mathbb{R}) : \mathbb{R}$$
 
 The heat trace of the free scalar Laplacian on flat ℝ⁴ (the momentum-space heat-kernel trace, un-normalized): `∫ e^{-t·‖p‖²} d⁴p`. This is one Gaussian integral per spacetime dimension, i.e. `(√(π/t))⁴ = π²/t²`.
 
@@ -58,7 +62,9 @@ The heat trace of the free scalar Laplacian on flat ℝ⁴ (the momentum-space h
 
 **Statement.**
 
-$$scalarHeatTrace\_eq : {t : \mathbb{R}} (ht : 0 < t) : scalarHeatTrace t = \frac{\pi ^ 2}{t ^ 2}$$
+\texttt{scalarHeatTrace\_eq}
+
+$${t : \mathbb{R}} (ht : 0 < t) : scalarHeatTrace t = \frac{\pi ^ 2}{t ^ 2}$$
 
 **The 4-dimensional Gaussian integral.** The heat trace of the free Laplacian on flat ℝ⁴ is `π²/t²`: the four one-dimensional Gaussian integrals `∫ e^{-t x²} dx = √(π/t)` multiply to give `(√(π/t))⁴ = π²/t²`. This is the heat-kernel `a₀` coefficient (the volume term) evaluated.
 
@@ -66,7 +72,9 @@ $$scalarHeatTrace\_eq : {t : \mathbb{R}} (ht : 0 < t) : scalarHeatTrace t = \fra
 
 **Statement.**
 
-$$universalHeatKernelCoeff : : \mathbb{R}$$
+\texttt{universalHeatKernelCoeff}
+
+$$: \mathbb{R}$$
 
 The universal heat-kernel constant: the heat trace of the free scalar Laplacian on flat ℝ⁴ at `t = 1`, normalized by the phase-space volume `(2π)⁴`. **Defined** as the Gaussian integral, and **proven** below to evaluate to `1/(16π²)`.
 
@@ -74,7 +82,9 @@ The universal heat-kernel constant: the heat trace of the free scalar Laplacian 
 
 **Statement.**
 
-$$universalHeatKernelCoeff\_eq : : universalHeatKernelCoeff = \frac{1}{(16 \cdot \pi ^ 2)}$$
+\texttt{universalHeatKernelCoeff\_eq}
+
+$$: universalHeatKernelCoeff = \frac{1}{(16 \cdot \pi ^ 2)}$$
 
 **The universal constant `1/(16π²)` falls OUT of the heat kernel.** The heat trace of the free Laplacian on flat ℝ⁴ evaluates to `π²`, and dividing by the phase-space volume `(2π)⁴` gives exactly `1/(16π²)`. This is the Seeley–DeWitt universal coefficient as an *output* of the Gaussian integral — not a typed constant.
 
@@ -82,7 +92,9 @@ $$universalHeatKernelCoeff\_eq : : universalHeatKernelCoeff = \frac{1}{(16 \cdot
 
 **Statement.**
 
-$$torus\_heat\_trace\_theta : {a : \mathbb{R}} (ha : 0 < a) : (\sum ' n : \mathbb{Z}, \exp (-\pi \cdot a \cdot (n : \mathbb{R}) ^ 2)) = \frac{(1 : \mathbb{R})}{a ^ (1 / 2 : \mathbb{R}) \cdot (\sum ' n : \mathbb{Z}, \exp (-\pi / a \cdot (n : \mathbb{R}) ^ 2))}$$
+\texttt{torus\_heat\_trace\_theta}
+
+$${a : \mathbb{R}} (ha : 0 < a) : (\sum ' n : \mathbb{Z}, \exp (-\pi \cdot a \cdot (n : \mathbb{R}) ^ 2)) = \frac{(1 : \mathbb{R})}{a ^ (1 / 2 : \mathbb{R}) \cdot (\sum ' n : \mathbb{Z}, \exp (-\pi / a \cdot (n : \mathbb{R}) ^ 2))}$$
 
 **The flat-torus heat trace is self-dual (Jacobi's theta identity).** The mode-sum heat trace of the scalar Laplacian on the flat circle is `Σₙ e^{-π a n²}`; Poisson summation gives `Σₙ e^{-π a n²} = a^{-1/2} · Σₙ e^{-π n² / a}`. This is the engine of the `t → 0` heat-kernel expansion on the torus, whose leading term is the same universal constant `1/(16π²)`. (This is mathlib's `Real.tsum_exp_neg_mul_int_sq`, restated with its heat-trace meaning.)
 
@@ -90,7 +102,9 @@ $$torus\_heat\_trace\_theta : {a : \mathbb{R}} (ha : 0 < a) : (\sum ' n : \mathb
 
 **Statement.**
 
-$$physicalPolarizations : (d : \mathbb{N}) : \mathbb{N}$$
+\texttt{physicalPolarizations}
+
+$$(d : \mathbb{N}) : \mathbb{N}$$
 
 A massless spin-1 field in `d` spacetime dimensions has `d - 2` physical (transverse) polarizations. In the axial gauge (see `QM.AxialGauge`) the temporal polarization is removed by the gauge condition `n·A = 0` and one further longitudinal polarization is removed by the residual Gauss-law constraint, leaving exactly `d - 2`.
 
@@ -98,7 +112,9 @@ A massless spin-1 field in `d` spacetime dimensions has `d - 2` physical (transv
 
 **Statement.**
 
-$$physicalPolarizations\_four : : physicalPolarizations 4 = 2$$
+\texttt{physicalPolarizations\_four}
+
+$$: physicalPolarizations 4 = 2$$
 
 **In d = 4 the massless gauge field has exactly 2 physical polarizations.** This is the degree-of-freedom count of the axial gauge: `4 - 2 = 2`.
 
@@ -106,7 +122,9 @@ $$physicalPolarizations\_four : : physicalPolarizations 4 = 2$$
 
 **Statement.**
 
-$$spinOneF2Coeff : : \mathbb{R}$$
+\texttt{spinOneF2Coeff}
+
+$$: \mathbb{R}$$
 
 The spin-1 Seeley–DeWitt `F²`-coefficient: for the gauge-field fluctuation operator in d = 4 the heat-kernel coefficient of `∫ F²` is `11/3` per unit of the adjoint Casimir (Gross–Wilczek– Politzer 1973; the transverse-gluon loop's anti-screening coefficient). This is the group/tensor *count* — the one deep constant, stated from the literature, not re-derived here.
 
@@ -114,7 +132,9 @@ The spin-1 Seeley–DeWitt `F²`-coefficient: for the gauge-field fluctuation op
 
 **Statement.**
 
-$$oneLoopBeta\_eq\_heatKernel : (N : \mathbb{R}) : QM.betaFunctionCoefficient N = spinOneF2Coeff \cdot N \cdot universalHeatKernelCoeff$$
+\texttt{oneLoopBeta\_eq\_heatKernel}
+
+$$(N : \mathbb{R}) : QM.betaFunctionCoefficient N = spinOneF2Coeff \cdot N \cdot universalHeatKernelCoeff$$
 
 **The one-loop β-function coefficient equals the assembled Seeley–DeWitt coefficient.** For SU(N), `b₀ = (11/3) · N · (1/16π²)`: the spin-1 `F²`-coefficient times the adjoint Casimir `N` times the universal heat-kernel constant (derived in `universalHeatKernelCoeff_eq`).
 
@@ -122,7 +142,9 @@ $$oneLoopBeta\_eq\_heatKernel : (N : \mathbb{R}) : QM.betaFunctionCoefficient N 
 
 **Statement.**
 
-$$seeleyDeWittCoeff\_evaluates : (N : \mathbb{R}) : spinOneF2Coeff \cdot N \cdot universalHeatKernelCoeff = \frac{11 \cdot N}{(48 \cdot \pi ^ 2)}$$
+\texttt{seeleyDeWittCoeff\_evaluates}
+
+$$(N : \mathbb{R}) : spinOneF2Coeff \cdot N \cdot universalHeatKernelCoeff = \frac{11 \cdot N}{(48 \cdot \pi ^ 2)}$$
 
 **The Seeley–DeWitt coefficient evaluates to `11N/(48π²)`.** The `11/(48π²)` is the *output* of `field_simp`/`ring` on the derived pieces `(11/3) · N · (1/16π²)` — the universal constant `1/(16π²)` came out of the heat kernel above, and the `11/3` is the spin-1 group/tensor count.
 
@@ -130,7 +152,9 @@ $$seeleyDeWittCoeff\_evaluates : (N : \mathbb{R}) : spinOneF2Coeff \cdot N \cdot
 
 **Statement.**
 
-$$oneLoopBeta\_from\_heatKernel : (N : \mathbb{R}) : QM.betaFunctionCoefficient N = \frac{11 \cdot N}{(48 \cdot \pi ^ 2)}$$
+\texttt{oneLoopBeta\_from\_heatKernel}
+
+$$(N : \mathbb{R}) : QM.betaFunctionCoefficient N = \frac{11 \cdot N}{(48 \cdot \pi ^ 2)}$$
 
 **The full chain**: the one-loop β-function coefficient is the evaluated Seeley–DeWitt coefficient, and it equals `11N/(48π²)`.
 

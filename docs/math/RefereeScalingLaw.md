@@ -11,7 +11,9 @@ running-coupling structure `ρ(β) ≤ e^{-A·e^{-(12π²/11)β}}`), which sits 
 
 **Statement.**
 
-$$mass\_gap\_of\_radius\_bound : {\rho m B : \mathbb{R}} (hm : m = -\log \rho ) (h\rho : \rho \le \exp (-B)) (h\rho 0 : 0 < \rho ) : B \le m$$
+\texttt{mass\_gap\_of\_radius\_bound}
+
+$${\rho m B : \mathbb{R}} (hm : m = -\log \rho ) (h\rho : \rho \le \exp (-B)) (h\rho 0 : 0 < \rho ) : B \le m$$
 
 **`m = -log ρ` and `ρ ≤ e^{-B}` give `B ≤ m`.** The log is antitone on `(0, ∞)`, so a radius bound transfers to a mass-gap bound. This is the single transport step behind the scaling law.
 
@@ -19,7 +21,9 @@ $$mass\_gap\_of\_radius\_bound : {\rho m B : \mathbb{R}} (hm : m = -\log \rho ) 
 
 **Statement.**
 
-$$mass\_gap\_of\_radius\_exponential : {\rho m A c \beta : \mathbb{R}} (hm : m = -\log \rho ) (h\rho : \rho \le \exp (-(A \cdot \exp (-c \cdot \beta )))) (h\rho 0 : 0 < \rho ) : A \cdot \exp (-c \cdot \beta ) \le m$$
+\texttt{mass\_gap\_of\_radius\_exponential}
+
+$${\rho m A c \beta : \mathbb{R}} (hm : m = -\log \rho ) (h\rho : \rho \le \exp (-(A \cdot \exp (-c \cdot \beta )))) (h\rho 0 : 0 < \rho ) : A \cdot \exp (-c \cdot \beta ) \le m$$
 
 **The radius bound `ρ ≤ e^{-A·e^{-cβ}}` implies `A·e^{-cβ} ≤ m(β)`.** The mass gap inherits the exponential lower bound from the spectral radius — the double exponential in the radius is the single exponential in the gap.
 
@@ -27,7 +31,9 @@ $$mass\_gap\_of\_radius\_exponential : {\rho m A c \beta : \mathbb{R}} (hm : m =
 
 **Statement.**
 
-$$refereeScalingLaw\_of\_radius\_bound : {\rho : \mathbb{R} \to \mathbb{R}} {A : \mathbb{R}} (hA0 : 0 < A) (h\rho : \forall \beta : \mathbb{R}, 0 < \beta \to \rho \beta \le \exp (-(A \cdot \exp (-(12 \cdot \pi ^ 2 / 11) \cdot \beta )))) (h\rho 0 : \forall \beta : \mathbb{R}, 0 < \beta \to 0 < \rho \beta ) : QM.refereeScalingLaw (\lambda \beta .\ -\log (\rho \beta ))$$
+\texttt{refereeScalingLaw\_of\_radius\_bound}
+
+$${\rho : \mathbb{R} \to \mathbb{R}} {A : \mathbb{R}} (hA0 : 0 < A) (h\rho : \forall \beta : \mathbb{R}, 0 < \beta \to \rho \beta \le \exp (-(A \cdot \exp (-(12 \cdot \pi ^ 2 / 11) \cdot \beta )))) (h\rho 0 : \forall \beta : \mathbb{R}, 0 < \beta \to 0 < \rho \beta ) : QM.refereeScalingLaw (\lambda \beta .\ -\log (\rho \beta ))$$
 
 **The scaling law from a radius bound.** If for every `β > 0` the transfer-matrix spectral radius satisfies `ρ(β) ≤ e^{-A·e^{-(12π²/11)β}}`, then the mass gap `m(β) = -log ρ(β)` satisfies `QM.refereeScalingLaw`. This is the closed bridge: the *radius* bound carries the running-coupling exponential, and the mass gap inherits it.
 

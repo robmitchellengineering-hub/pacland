@@ -21,7 +21,9 @@ provides the region/cut/support vocabulary it builds on.
 
 **Statement.**
 
-$$regionSize : (a : Nat) : Nat$$
+\texttt{regionSize}
+
+$$(a : Nat) : Nat$$
 
 A boundary region of the HaPPY hexagon: a subset of the 6 legs, as a bitmask (leg `i` is in the region iff bit `i` is set). `regionSize` is the number of legs in it.
 
@@ -29,7 +31,9 @@ A boundary region of the HaPPY hexagon: a subset of the 6 legs, as a bitmask (le
 
 **Statement.**
 
-$$supportedOn : (p : Pauli6) (a : Nat) : Bool$$
+\texttt{supportedOn}
+
+$$(p : Pauli6) (a : Nat) : Bool$$
 
 A Pauli string is *supported on* region `a` when every non-identity leg lies in `a` — the stabilizer form of "the operator acts only inside the boundary region" (a decidable `Bool`).
 
@@ -37,7 +41,9 @@ A Pauli string is *supported on* region `a` when every non-identity leg lies in 
 
 **Statement.**
 
-$$minCut : (a : Nat) : Nat$$
+\texttt{minCut}
+
+$$(a : Nat) : Nat$$
 
 The **minimal cut** separating region `a` from its complement. For the single hexagon tile there are no internal bonds to cut, so the cut is the smaller side.
 
@@ -45,7 +51,9 @@ The **minimal cut** separating region `a` from its complement. For the single he
 
 **Statement.**
 
-$$happy\_rt\_single\_tile : : (List.range 64).all (\lambda a.\ decide (3 < regionSize a) || (List.range 64).all (\lambda k.\ k == 0 || ! supportedOn (prodOf happyGens k) a)) = true$$
+\texttt{happy\_rt\_single\_tile}
+
+$$: (List.range 64).all (\lambda a.\ decide (3 < regionSize a) || (List.range 64).all (\lambda k.\ k == 0 || ! supportedOn (prodOf happyGens k) a)) = true$$
 
 **Ryu–Takayanagi, single tile (stabilizer form).** No non-identity element of the HaPPY hexagon's stabilizer group is supported on any region of ≤ 3 legs. Equivalently: for every boundary region `a` on the smaller side of its minimal cut (`regionSize a ≤ 3`), the reduced state carries no stabilizer and is therefore maximally mixed — the entanglement across the minimal cut is saturated (rank `2 ^ regionSize a`, the "area" of the cut).
 

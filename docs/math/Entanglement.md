@@ -18,7 +18,9 @@ entanglement (BMV / GIE) would force the coupling to be quantum.
 
 **Statement.**
 
-$$local\_channel\_preserves\_product : (\Phi : A \to _l [\mathbb{C}] A') (\Psi : B \to _l [\mathbb{C}] B') (u : A) (v : B) : TensorProduct.map \Phi \Psi (u \otimes ₜ[\mathbb{C}] v) = (\Phi u) \otimes ₜ[\mathbb{C}] (\Psi v)$$
+\texttt{local\_channel\_preserves\_product}
+
+$$(\Phi : A \to _l [\mathbb{C}] A') (\Psi : B \to _l [\mathbb{C}] B') (u : A) (v : B) : TensorProduct.map \Phi \Psi (u \otimes ₜ[\mathbb{C}] v) = (\Phi u) \otimes ₜ[\mathbb{C}] (\Psi v)$$
 
 **A local channel preserves product states.** `(Φ ⊗ Ψ)(u ⊗ v) = Φ(u) ⊗ Ψ(v)`: two systems evolving independently (a classical/LOCC channel) keep a product state a product state.
 
@@ -26,7 +28,9 @@ $$local\_channel\_preserves\_product : (\Phi : A \to _l [\mathbb{C}] A') (\Psi :
 
 **Statement.**
 
-$$local\_channel\_preserves\_separable : (\Phi : A \to _l [\mathbb{C}] A') (\Psi : B \to _l [\mathbb{C}] B') (\iota : \mathrm{Type}) [Fintype \iota ] (p : \iota \to \mathbb{C}) (u : \iota \to A) (v : \iota \to B) : TensorProduct.map \Phi \Psi (\sum i : \iota , p i • (u i \otimes ₜ[\mathbb{C}] v i)) = \sum i : \iota , p i • ((\Phi (u i)) \otimes ₜ[\mathbb{C}] (\Psi (v i)))$$
+\texttt{local\_channel\_preserves\_separable}
+
+$$(\Phi : A \to _l [\mathbb{C}] A') (\Psi : B \to _l [\mathbb{C}] B') (\iota : \mathrm{Type}) [Fintype \iota ] (p : \iota \to \mathbb{C}) (u : \iota \to A) (v : \iota \to B) : TensorProduct.map \Phi \Psi (\sum i : \iota , p i • (u i \otimes ₜ[\mathbb{C}] v i)) = \sum i : \iota , p i • ((\Phi (u i)) \otimes ₜ[\mathbb{C}] (\Psi (v i)))$$
 
 **A local channel preserves separability.** A (convex) combination of product states — a separable state — maps under `Φ ⊗ Ψ` to a combination of product states with the *same* coefficients, hence remains separable. A classical channel can move separability around but never destroy it, so it can never create entanglement.
 

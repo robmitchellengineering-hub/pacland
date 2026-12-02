@@ -12,7 +12,9 @@ gap `λ = 1`, and `m_phys = Δ(β)/a(β) = Λ_QCD = 1` is β-uniform. Honest sco
 
 **Statement.**
 
-$$massGap : (c \beta : \mathbb{R}) : \mathbb{R}$$
+\texttt{massGap}
+
+$$(c \beta : \mathbb{R}) : \mathbb{R}$$
 
 The single mass gap `Δ(β)` in lattice units: the weak-coupling instanton `e^{−cβ}` (c = 12π²/11), whose strong-coupling (β = 0) limit is the compactness gap `λ = 1`. This is the ONE gap that interpolates the two scales.
 
@@ -20,7 +22,9 @@ The single mass gap `Δ(β)` in lattice units: the weak-coupling instanton `e^{�
 
 **Statement.**
 
-$$runningSpacing : (c \beta : \mathbb{R}) : \mathbb{R}$$
+\texttt{runningSpacing}
+
+$$(c \beta : \mathbb{R}) : \mathbb{R}$$
 
 The running lattice spacing `a(β)`: the asymptotic-freedom spacing `e^{−cβ}`.
 
@@ -28,7 +32,9 @@ The running lattice spacing `a(β)`: the asymptotic-freedom spacing `e^{−cβ}`
 
 **Statement.**
 
-$$mass\_gap\_join\_strong : (c : \mathbb{R}) : massGap c 0 = 1$$
+\texttt{mass\_gap\_join\_strong}
+
+$$(c : \mathbb{R}) : massGap c 0 = 1$$
 
 **The mass-gap join (strong-coupling side)**: `Δ(0) = 1` — the weak-coupling instanton gap at `β = 0` equals the strong-coupling compactness gap `λ = 1`. They are the SAME single gap, not two different scales.
 
@@ -36,7 +42,9 @@ $$mass\_gap\_join\_strong : (c : \mathbb{R}) : massGap c 0 = 1$$
 
 **Statement.**
 
-$$mass\_gap\_join : (c \beta : \mathbb{R}) : \frac{massGap c \beta}{runningSpacing c \beta} = 1$$
+\texttt{mass\_gap\_join}
+
+$$(c \beta : \mathbb{R}) : \frac{massGap c \beta}{runningSpacing c \beta} = 1$$
 
 **The mass-gap join (the β-uniform identification)**: `m_phys = Δ(β)/a(β) = 1 = Λ_QCD`, uniform in `β` — the lattice gap and the running spacing cancel, so the physical mass is the cutoff-independent constant. This is the explicit identification of the two "1"s.
 
@@ -44,7 +52,9 @@ $$mass\_gap\_join : (c \beta : \mathbb{R}) : \frac{massGap c \beta}{runningSpaci
 
 **Statement.**
 
-$$mass\_gap\_positive : (c \beta : \mathbb{R}) : 0 < massGap c \beta$$
+\texttt{mass\_gap\_positive}
+
+$$(c \beta : \mathbb{R}) : 0 < massGap c \beta$$
 
 **The single gap is positive for all β**: `0 < Δ(β)` — the mass gap never vanishes.
 
@@ -52,7 +62,9 @@ $$mass\_gap\_positive : (c \beta : \mathbb{R}) : 0 < massGap c \beta$$
 
 **Statement.**
 
-$$physical\_mass\_positive\_uniform : (c \beta : \mathbb{R}) : 0 < \frac{massGap c \beta}{runningSpacing c \beta}$$
+\texttt{physical\_mass\_positive\_uniform}
+
+$$(c \beta : \mathbb{R}) : 0 < \frac{massGap c \beta}{runningSpacing c \beta}$$
 
 **The physical mass is positive and β-uniform**: `0 < Δ(β)/a(β) = Λ_QCD` for all β.
 

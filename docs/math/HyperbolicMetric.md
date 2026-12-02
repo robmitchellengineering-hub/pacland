@@ -33,7 +33,9 @@ No `sorry`/`axiom`/`admit`; everything is kernel-checked.
 
 **Statement.**
 
-$$minkowski\_self : (p : Hyperboloid) : minkowski p.1 p.1 = -1$$
+\texttt{minkowski\_self}
+
+$$(p : Hyperboloid) : minkowski p.1 p.1 = -1$$
 
 The Minkowski self-product of a hyperboloid point is `-1`.
 
@@ -41,7 +43,9 @@ The Minkowski self-product of a hyperboloid point is `-1`.
 
 **Statement.**
 
-$$hyperboloid\_t\_ge\_one : (p : Hyperboloid) : 1 \le p.1.1$$
+\texttt{hyperboloid\_t\_ge\_one}
+
+$$(p : Hyperboloid) : 1 \le p.1.1$$
 
 The `t`-coordinate of a hyperboloid point is `≥ 1`.
 
@@ -49,7 +53,9 @@ The `t`-coordinate of a hyperboloid point is `≥ 1`.
 
 **Statement.**
 
-$$neg\_minkowski\_ge\_one : (p q : Hyperboloid) : 1 \le -minkowski p.1 q.1$$
+\texttt{neg\_minkowski\_ge\_one}
+
+$$(p q : Hyperboloid) : 1 \le -minkowski p.1 q.1$$
 
 **Reversed Cauchy-Schwarz** for the Minkowski product: for two points on the upper hyperboloid, `-⟨p,q⟩_M ≥ 1`.
 
@@ -57,7 +63,9 @@ $$neg\_minkowski\_ge\_one : (p q : Hyperboloid) : 1 \le -minkowski p.1 q.1$$
 
 **Statement.**
 
-$$tripleDet : (u v w : \mathbb{R} \times \mathbb{R} \times \mathbb{R}) : \mathbb{R}$$
+\texttt{tripleDet}
+
+$$(u v w : \mathbb{R} \times \mathbb{R} \times \mathbb{R}) : \mathbb{R}$$
 
 The signed volume `det[u v w]` of three vectors in `ℝ³`.
 
@@ -65,7 +73,9 @@ The signed volume `det[u v w]` of three vectors in `ℝ³`.
 
 **Statement.**
 
-$$gram\_det\_eq\_neg\_det\_sq : (u v w : \mathbb{R} \times \mathbb{R} \times \mathbb{R}) : minkowski u u \cdot minkowski v v \cdot minkowski w w + 2 \cdot minkowski u v \cdot minkowski v w \cdot minkowski u w - minkowski u u \cdot minkowski v w ^ 2 - minkowski v v \cdot minkowski u w ^ 2 - minkowski w w \cdot minkowski u v ^ 2 = -(tripleDet u v w) ^ 2$$
+\texttt{gram\_det\_eq\_neg\_det\_sq}
+
+$$(u v w : \mathbb{R} \times \mathbb{R} \times \mathbb{R}) : minkowski u u \cdot minkowski v v \cdot minkowski w w + 2 \cdot minkowski u v \cdot minkowski v w \cdot minkowski u w - minkowski u u \cdot minkowski v w ^ 2 - minkowski v v \cdot minkowski u w ^ 2 - minkowski w w \cdot minkowski u v ^ 2 = -(tripleDet u v w) ^ 2$$
 
 **Gram determinant identity**: the Gram determinant of three vectors in Minkowski space equals `-det[u v w]²`. This is the algebraic core of the hyperbolic triangle inequality.
 
@@ -73,7 +83,9 @@ $$gram\_det\_eq\_neg\_det\_sq : (u v w : \mathbb{R} \times \mathbb{R} \times \ma
 
 **Statement.**
 
-$$gram\_det\_le\_zero : (p q r : Hyperboloid) : minkowski p.1 q.1 ^ 2 + minkowski q.1 r.1 ^ 2 + minkowski p.1 r.1 ^ 2 + 2 \cdot minkowski p.1 q.1 \cdot minkowski q.1 r.1 \cdot minkowski p.1 r.1 \le 1$$
+\texttt{gram\_det\_le\_zero}
+
+$$(p q r : Hyperboloid) : minkowski p.1 q.1 ^ 2 + minkowski q.1 r.1 ^ 2 + minkowski p.1 r.1 ^ 2 + 2 \cdot minkowski p.1 q.1 \cdot minkowski q.1 r.1 \cdot minkowski p.1 r.1 \le 1$$
 
 For three points on the hyperboloid, `A² + B² + C² + 2ABC ≤ 1` where `A = ⟨p,q⟩`, `B = ⟨q,r⟩`, `C = ⟨p,r⟩`.
 
@@ -81,7 +93,9 @@ For three points on the hyperboloid, `A² + B² + C² + 2ABC ≤ 1` where `A = �
 
 **Statement.**
 
-$$cosh\_triangle\_from\_gram : {a b c : \mathbb{R}} (ha : 1 \le a) (hgram : a ^ 2 + b ^ 2 + c ^ 2 - 2 \cdot a \cdot b \cdot c \le 1) : c \le a \cdot b + \sqrt (a ^ 2 - 1) \cdot \sqrt (b ^ 2 - 1)$$
+\texttt{cosh\_triangle\_from\_gram}
+
+$${a b c : \mathbb{R}} (ha : 1 \le a) (hgram : a ^ 2 + b ^ 2 + c ^ 2 - 2 \cdot a \cdot b \cdot c \le 1) : c \le a \cdot b + \sqrt (a ^ 2 - 1) \cdot \sqrt (b ^ 2 - 1)$$
 
 From the Gram determinant bound and `a ≥ 1`, the reversed triangle inequality in cosh form: `c ≤ ab + √(a²−1)√(b²−1)`.
 
@@ -89,7 +103,9 @@ From the Gram determinant bound and `a ≥ 1`, the reversed triangle inequality 
 
 **Statement.**
 
-$$arcosh\_triangle : {a b c : \mathbb{R}} (ha : 1 \le a) (hb : 1 \le b) (hc : 1 \le c) (h : c \le a \cdot b + \sqrt (a ^ 2 - 1) \cdot \sqrt (b ^ 2 - 1)) : Real.arcosh c \le Real.arcosh a + Real.arcosh b$$
+\texttt{arcosh\_triangle}
+
+$${a b c : \mathbb{R}} (ha : 1 \le a) (hb : 1 \le b) (hc : 1 \le c) (h : c \le a \cdot b + \sqrt (a ^ 2 - 1) \cdot \sqrt (b ^ 2 - 1)) : Real.arcosh c \le Real.arcosh a + Real.arcosh b$$
 
 From the cosh-form bound, the triangle inequality for `arcosh`.
 
@@ -97,7 +113,9 @@ From the cosh-form bound, the triangle inequality for `arcosh`.
 
 **Statement.**
 
-$$hyperbolic\_triangle\_of\_gram : {a b c : \mathbb{R}} (ha : 1 \le a) (hb : 1 \le b) (hc : 1 \le c) (hgram : a ^ 2 + b ^ 2 + c ^ 2 - 2 \cdot a \cdot b \cdot c \le 1) : Real.arcosh c \le Real.arcosh a + Real.arcosh b$$
+\texttt{hyperbolic\_triangle\_of\_gram}
+
+$${a b c : \mathbb{R}} (ha : 1 \le a) (hb : 1 \le b) (hc : 1 \le c) (hgram : a ^ 2 + b ^ 2 + c ^ 2 - 2 \cdot a \cdot b \cdot c \le 1) : Real.arcosh c \le Real.arcosh a + Real.arcosh b$$
 
 The full derivation: Gram bound + reversed Cauchy-Schwarz give the triangle inequality in `arcosh` form.
 
@@ -105,7 +123,9 @@ The full derivation: Gram bound + reversed Cauchy-Schwarz give the triangle ineq
 
 **Statement.**
 
-$$hyperbolicDist\_triangle : (p q r : Hyperboloid) : hyperbolicDist p r \le hyperbolicDist p q + hyperbolicDist q r$$
+\texttt{hyperbolicDist\_triangle}
+
+$$(p q r : Hyperboloid) : hyperbolicDist p r \le hyperbolicDist p q + hyperbolicDist q r$$
 
 **The triangle inequality for the hyperboloid distance.** `d(p, r) ≤ d(p, q) + d(q, r)` for all points of H².
 

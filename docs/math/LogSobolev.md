@@ -10,7 +10,9 @@ spectral gap `λ ≥ κ` of the Langevin generator.
 
 **Statement.**
 
-$$entropy : (\mu : \alpha \to \mathbb{R}) (f : \alpha \to \mathbb{R}) : \mathbb{R}$$
+\texttt{entropy}
+
+$$(\mu : \alpha \to \mathbb{R}) (f : \alpha \to \mathbb{R}) : \mathbb{R}$$
 
 The entropy of f with respect to the measure μ (μ ≥ 0, total 1): `Ent(f) = Σ μ f log f − (Σ μ f) log (Σ μ f)`.
 
@@ -18,7 +20,9 @@ The entropy of f with respect to the measure μ (μ ≥ 0, total 1): `Ent(f) = �
 
 **Statement.**
 
-$$variance : (\mu : \alpha \to \mathbb{R}) (f : \alpha \to \mathbb{R}) : \mathbb{R}$$
+\texttt{variance}
+
+$$(\mu : \alpha \to \mathbb{R}) (f : \alpha \to \mathbb{R}) : \mathbb{R}$$
 
 The variance of f with respect to the measure μ: `Var(f) = Σ μ f² − (Σ μ f)²`.
 
@@ -26,7 +30,9 @@ The variance of f with respect to the measure μ: `Var(f) = Σ μ f² − (Σ μ
 
 **Statement.**
 
-$$LogSobolev : (\mu : \alpha \to \mathbb{R}) (\Gamma : (\alpha \to \mathbb{R}) \to \alpha \to \mathbb{R}) (C : \mathbb{R}) : Prop$$
+\texttt{LogSobolev}
+
+$$(\mu : \alpha \to \mathbb{R}) (\Gamma : (\alpha \to \mathbb{R}) \to \alpha \to \mathbb{R}) (C : \mathbb{R}) : Prop$$
 
 The log-Sobolev inequality: `Ent(f²) ≤ C·Σ μ Γ(f)` for all f.
 
@@ -34,7 +40,9 @@ The log-Sobolev inequality: `Ent(f²) ≤ C·Σ μ Γ(f)` for all f.
 
 **Statement.**
 
-$$Poincare : (\mu : \alpha \to \mathbb{R}) (\Gamma : (\alpha \to \mathbb{R}) \to \alpha \to \mathbb{R}) (C' : \mathbb{R}) : Prop$$
+\texttt{Poincare}
+
+$$(\mu : \alpha \to \mathbb{R}) (\Gamma : (\alpha \to \mathbb{R}) \to \alpha \to \mathbb{R}) (C' : \mathbb{R}) : Prop$$
 
 The Poincaré inequality (the spectral gap): `Var(f) ≤ C'·Σ μ Γ(f)` for all f.
 
@@ -42,7 +50,9 @@ The Poincaré inequality (the spectral gap): `Var(f) ≤ C'·Σ μ Γ(f)` for al
 
 **Statement.**
 
-$$EntropyQuadraticAtOne : (\mu : \alpha \to \mathbb{R}) : Prop$$
+\texttt{EntropyQuadraticAtOne}
+
+$$(\mu : \alpha \to \mathbb{R}) : Prop$$
 
 The entropy's quadratic part at 1: `Ent((1+εg)²)/ε² → 2·Var(g)` as `ε → 0`.
 
@@ -50,7 +60,9 @@ The entropy's quadratic part at 1: `Ent((1+εg)²)/ε² → 2·Var(g)` as `ε �
 
 **Statement.**
 
-$$logSobolev\_implies\_poincare : {\mu : \alpha \to \mathbb{R}} {\Gamma : (\alpha \to \mathbb{R}) \to \alpha \to \mathbb{R}} {C : \mathbb{R}} (h\Gamma lin : \forall g \varepsilon , \Gamma (\lambda x.\ 1 + \varepsilon \cdot g x) = \lambda x.\ \varepsilon ^ 2 \cdot \Gamma g x) (hEnt : EntropyQuadraticAtOne \mu ) (hLS : LogSobolev \mu \Gamma C) : Poincare \mu \Gamma (C / 2)$$
+\texttt{logSobolev\_implies\_poincare}
+
+$${\mu : \alpha \to \mathbb{R}} {\Gamma : (\alpha \to \mathbb{R}) \to \alpha \to \mathbb{R}} {C : \mathbb{R}} (h\Gamma lin : \forall g \varepsilon , \Gamma (\lambda x.\ 1 + \varepsilon \cdot g x) = \lambda x.\ \varepsilon ^ 2 \cdot \Gamma g x) (hEnt : EntropyQuadraticAtOne \mu ) (hLS : LogSobolev \mu \Gamma C) : Poincare \mu \Gamma (C / 2)$$
 
 **The log-Sobolev ⟹ the Poincaré (the spectral gap)**: `Ent(f²) ≤ C·Γ(f)` gives `Var(g) ≤ (C/2)·Γ(g)` by the linearization `f = 1 + εg` and `ε → 0`.
 

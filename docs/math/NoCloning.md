@@ -12,7 +12,9 @@ a contradiction. Proven in the concrete case `V = Fin 2 → K`.
 
 **Statement.**
 
-$$e0 : (K : \mathrm{Type}) [Zero K] [One K] : Fin 2 \to K$$
+\texttt{e0}
+
+$$(K : \mathrm{Type}) [Zero K] [One K] : Fin 2 \to K$$
 
 The standard basis vector `e0 = (1, 0)`.
 
@@ -20,7 +22,9 @@ The standard basis vector `e0 = (1, 0)`.
 
 **Statement.**
 
-$$e1 : (K : \mathrm{Type}) [Zero K] [One K] : Fin 2 \to K$$
+\texttt{e1}
+
+$$(K : \mathrm{Type}) [Zero K] [One K] : Fin 2 \to K$$
 
 The standard basis vector `e1 = (0, 1)`.
 
@@ -28,7 +32,9 @@ The standard basis vector `e1 = (0, 1)`.
 
 **Statement.**
 
-$$expand\_sum\_tmul : (K : \mathrm{Type}) [CommSemiring K] : (e0 K + e1 K) \otimes ₜ[K] (e0 K + e1 K) = e0 K \otimes ₜ[K] e0 K + e0 K \otimes ₜ[K] e1 K + e1 K \otimes ₜ[K] e0 K + e1 K \otimes ₜ[K] e1 K$$
+\texttt{expand\_sum\_tmul}
+
+$$(K : \mathrm{Type}) [CommSemiring K] : (e0 K + e1 K) \otimes ₜ[K] (e0 K + e1 K) = e0 K \otimes ₜ[K] e0 K + e0 K \otimes ₜ[K] e1 K + e1 K \otimes ₜ[K] e0 K + e1 K \otimes ₜ[K] e1 K$$
 
 The tensor `(e0+e1) ⊗ (e0+e1)` expands to the four basis tensors.
 
@@ -36,7 +42,9 @@ The tensor `(e0+e1) ⊗ (e0+e1)` expands to the four basis tensors.
 
 **Statement.**
 
-$$no\_cloning : (K : \mathrm{Type}) [Field K] : \neg \exists T : (Fin 2 \to K) \to _l [K] (Fin 2 \to K) \otimes [K] (Fin 2 \to K), \forall v, T v = v \otimes ₜ[K] v$$
+\texttt{no\_cloning}
+
+$$(K : \mathrm{Type}) [Field K] : \neg \exists T : (Fin 2 \to K) \to _l [K] (Fin 2 \to K) \otimes [K] (Fin 2 \to K), \forall v, T v = v \otimes ₜ[K] v$$
 
 **No-cloning.** No linear map `T : V → V⊗V` clones every vector.
 
