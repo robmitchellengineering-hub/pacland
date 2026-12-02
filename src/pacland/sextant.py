@@ -766,6 +766,36 @@ CATALOG: dict[str, dict] = {    "chsh": {
         "tier": "result",
         "why": "clay_millennium_final unfolds the full Clay object — the SU(N) Wilson measure on the (aℤ)⁴ lattice (wilsonAction4, latticePlaquettes4), its transfer operator (wilsonKernelN = exp(2β·Re Tr U)), and the gap in physical units (casimirFund N / a) — into existence ∧ transfer-operator gap ∧ physical mass gap ∧ spectral gap, all in one theorem. The Osterwalder–Schrader reconstruction theorem remains the one accepted (cited) input; its finite-lattice form is re-proved.",
     },
+    "ym-unitary-group-compact": {
+        "claim": "the unitary group U(n) and the special unitary group SU(n) are compact — CompactSpace (Matrix.unitaryGroup (Fin n) ℂ) and CompactSpace (Matrix.specialUnitaryGroup (Fin n) ℂ), the compactness that the Haar measure requires",
+        "simulate": None,
+        "theorem": "QM.UnitaryGroupCompact.unitaryGroup_compactSpace + QM.UnitaryGroupCompact.specialUnitaryGroup_compactSpace (product topology, IsCompact.matrix)",
+        "falsifier": "an n for which the unitary/special-unitary group is not compact",
+        "oracle": ["kernel-checked (Lean) — the closed-subset-of-compact proof"],
+        "verdict": "FORCED",
+        "tier": "result",
+        "why": "UnitaryGroupCompact.lean proves both instances via the product topology: entry_norm_bound_of_unitary puts every entry in the closed unit ball, IsCompact.matrix makes the matrix space compact, isClosed_unitary + Continuous.matrix_det give closedness, and IsCompact.of_isClosed_subset closes it. This is the CompactSpace instance that Measure.haarMeasure needs.",
+    },
+    "ym-sun-haar": {
+        "claim": "the SU(N) Haar measure — suNHaar N, the normalized (probability) Haar measure on Matrix.specialUnitaryGroup (Fin N) ℂ via Measure.haarMeasure ⊤, with ContinuousInv and IsTopologicalGroup",
+        "simulate": None,
+        "theorem": "QM.UnitaryGroupCompact.suNHaar + QM.UnitaryGroupCompact.specialUnitaryGroup_continuousInv + specialUnitaryGroup_isTopologicalGroup",
+        "falsifier": "an N for which the SU(N) group lacks the continuous inverse or the topological-group structure the Haar measure needs",
+        "oracle": ["kernel-checked (Lean)"],
+        "verdict": "FORCED",
+        "tier": "result",
+        "why": "UnitaryGroupCompact.lean wires the concrete SU(N) Haar: specialUnitaryGroup_continuousInv (inv = star = conjTranspose, continuous), specialUnitaryGroup_isTopologicalGroup, and suNHaar = haarMeasure ⊤ — the normalized probability measure (⊤ = the whole compact group).",
+    },
+    "ym-wilson-kernel-posdef": {
+        "claim": "the SU(N) Wilson heat-kernel matrix is positive-semidefinite — Re Tr(Uᵢ·Uⱼᴴ) is the Frobenius inner product, a sum of rank-one kernels, so the kernel matrix is PosSemidef (the reflection-positivity rung, via the Frobenius rank-one route rather than Peter-Weyl)",
+        "simulate": None,
+        "theorem": "QM.FullLattice.frobenius_trace_re + QM.FullLattice.wilson_kernel_posSemidef",
+        "falsifier": "a finite SU(N) family U whose kernel matrix (Re Tr(Uᵢ·Uⱼᴴ)) is not positive-semidefinite",
+        "oracle": ["kernel-checked (Lean)"],
+        "verdict": "FORCED",
+        "tier": "result",
+        "why": "frobenius_trace_re proves Re Tr(A·star B) = Σₖₗ (Re Aₖₗ·Re Bₖₗ + Im Aₖₗ·Im Bₖₗ) (the parenthesized big-operator fix), and wilson_kernel_posSemidef assembles the rank-one decomposition via posSemidef_vecMulVec_self_star + posSemidef_sum + PosSemidef.add. This is the SU(N) reflection positivity, bypassing the Peter-Weyl character expansion.",
+    },
 }
 
 VERDICT_GLYPH = {"FORCED": "●", "FREE": "○", "IMPOSSIBLE": "✕", "IRREDUCIBLE": "◐"}
