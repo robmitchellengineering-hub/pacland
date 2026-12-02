@@ -4,6 +4,15 @@
 (a label), or **IMPOSSIBLE** (a no-go) — and hands you the machine-checked proof, not just the
 floating-point number.
 
+## The human-readable proof
+
+The whole verified tower is rendered as one searchable document, generated from the Lean
+source (not hand-written, so it cannot drift from the proofs):
+
+- **`COMPLETE-PROOF.pdf`** — all 90 QM modules, 333 pages, real math glyphs.
+- **`THEOREM-INDEX.md`** — 1,403 declarations, each linked to its module.
+- Permanent record (Zenodo): <https://doi.org/10.5281/zenodo.24747892>
+
 ## The headlines
 
 1. **The simulator methods are *proved*, not just tested.** The three engines everyone uses each
