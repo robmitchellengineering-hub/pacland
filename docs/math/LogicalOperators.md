@@ -80,7 +80,7 @@ $$logicalXZ\_anticommute : : anticommutes logicalX logicalZ = true$$
 
 **Statement.**
 
-$$logical\_commute\_with\_stabilizers : : codeGens.all (\lambda g.\ commutes logicalX g && commutes logicalZ g) = true$$
+$$logical\_commute\_with\_stabilizers : : codeGens.all (\lambda g.\ commutes logicalX g \&\& commutes logicalZ g) = true$$
 
 **The logical operators live in the normalizer.** Each of `X_L`, `Z_L` commutes with every one of the four code stabilizers, so the code space is preserved by the encoded Pauli algebra — the stabilizer form of "the encoding isometry is well defined on the code space".
 

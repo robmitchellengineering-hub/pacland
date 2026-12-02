@@ -52,6 +52,7 @@ def lean_to_latex(s: str) -> str:
     # unicode -> latex glyphs
     s = translate(s)
     s = s.replace("#", r"\#")
+    s = s.replace("&", r"\&")  # Lean And / alignment char -> text
     s = re.sub(r"\s+", " ", s).strip()
     # division -> fraction, on the TYPE only (after the LAST top-level ':')
     i = _top_level(s, ":", last=True)

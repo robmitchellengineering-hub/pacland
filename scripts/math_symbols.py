@@ -25,7 +25,8 @@ SYMBOLS = [
     # logic + algebra
     ("∧", r"\land"), ("∨", r"\lor"), ("¬", r"\neg"), ("⊕", r"\oplus"), ("⊗", r"\otimes"),
     ("⟨", r"\langle"), ("⟩", r"\rangle"), ("‖", r"\|"), ("⊥", r"\bot"), ("⊢", r"\vdash"),
-    ("≡", r"\equiv"), ("∠", r"\angle"),
+    ("≡", r"\equiv"), ("∠", r"\angle"), ("⌈", r"\lceil"), ("⌉", r"\rceil"),
+    ("⌊", r"\lfloor"), ("⌋", r"\rfloor"),
     # number sets + calligraphic
     ("ℝ", r"\mathbb{R}"), ("ℂ", r"\mathbb{C}"), ("ℕ", r"\mathbb{N}"), ("ℤ", r"\mathbb{Z}"),
     ("ℚ", r"\mathbb{Q}"), ("ℍ", r"\mathbb{H}"), ("𝒜", r"\mathcal{A}"), ("𝒢", r"\mathcal{G}"),
@@ -43,7 +44,11 @@ def translate(s: str) -> str:
 
 def newunicodechar_lines() -> str:
     """LaTeX `\\newunicodechar` lines for the prose glyphs, wrapped in `\\ensuremath` so they
-    work in both text and math mode. Sub/superscript markers are skipped (they need a base)."""
-    skip = {"₀","₁","₂","₃","₄","ₙ","ᵢ","ⱼ","⁰","¹","²","³","⁴","ⁿ"}
+    work in both text and math mode. Sub/superscript markers use a dummy base ({}_i) so they
+    work in text; the raw _i/^n forms are for the statement math only."""
+    extra = {"₀":"{}_0","₁":"{}_1","₂":"{}_2","₃":"{}_3","₄":"{}_4","₅":"{}_5","₆":"{}_6","₇":"{}_7","₈":"{}_8","₉":"{}_9",
+             "ₙ":"{}_n","ᵢ":"{}_i","ⱼ":"{}_j","ₘ":"{}_m","ₚ":"{}_p","ₖ":"{}_k","ₗ":"{}_l",
+             "⁰":"{}^0","¹":"{}^1","²":"{}^2","³":"{}^3","⁴":"{}^4","⁵":"{}^5","⁶":"{}^6","⁷":"{}^7","⁸":"{}^8","⁹":"{}^9","ⁿ":"{}^n"}
+    subsup = set(extra)
     return "\n".join(r"\newunicodechar{%s}{\ensuremath{%s}}" % (u, lx)
-                     for u, lx in SYMBOLS if u not in skip)
+                     for u, lx in [(u, lx) for u, lx in SYMBOLS if u not in subsup] + list(extra.items()))

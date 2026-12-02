@@ -3,23 +3,21 @@
 import subprocess, pathlib, sys, re
 
 def esc(t):
-    out = []
-    for ch in t:
-        if ch in '&#%_~':
-            out.append('\\' + ch)
-        else:
-            out.append(ch)
-    return ''.join(out)
+    # escape the LaTeX specials only when NOT already escaped (avoid doubling \# and \&)
+    t = re.sub(r'(?<!\\)_([a-zA-Z])', r'\\_\1', t)
+    return re.sub(r'(?<!\\)([#&%~])', r'\\\1', t)
 
 def render_inline(t):
-    """Backticked `...` -> $...$; if the prose still carries raw sub/superscripts or math
-    glyphs (θᵢ, ⁿ, ≤ …), wrap the whole line in $...$ so the glyphs land in math mode."""
+    """Backticked `...` -> $...$ (placeholder-protected), then escape the surrounding text
+    (the _ in identifiers, #, etc.) without touching the math."""
     import pathlib, sys
     sys.path.insert(0, str(pathlib.Path(__file__).parent))
     from lean_to_latex import lean_to_latex
     def rep(m):
-        return '$' + lean_to_latex(m.group(1)) + '$'
-    return re.sub(r'`([^`]+)`', rep, t)
+        return '\x00' + lean_to_latex(m.group(1)) + '\x00'
+    t = re.sub(r'`([^`]+)`', rep, t)
+    t = esc(t)
+    return t.replace('\x00', '$')
 
 def convert(md_path, tex_path):
     lines = pathlib.Path(md_path).read_text().split('\n')
@@ -35,11 +33,11 @@ def convert(md_path, tex_path):
     for ln in lines:
         s = ln.rstrip()
         if s.startswith('### '):
-            out.append('\\subsection*{' + esc(s[4:]) + '}')
+            out.append('\\subsection*{' + render_inline(s[4:]) + '}')
         elif s.startswith('## '):
-            out.append('\\section*{' + esc(s[3:]) + '}')
+            out.append('\\section*{' + render_inline(s[3:]) + '}')
         elif s.startswith('# '):
-            out.append('\\title{' + esc(s[2:]) + '}'); out.append(r'\maketitle')
+            out.append('\\title{' + render_inline(s[2:]) + '}'); out.append(r'\maketitle')
         elif s.startswith('$$'):
             body = s[2:].rstrip('$$')
             out.append(r'\begin{center}\small $' + body + r'$\end{center}')
