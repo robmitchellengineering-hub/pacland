@@ -1,5 +1,8 @@
 import Mathlib.Analysis.CStarAlgebra.Matrix
+import Mathlib.Analysis.Matrix.MeasurableSpace
 import Mathlib.LinearAlgebra.UnitaryGroup
+import Mathlib.MeasureTheory.Constructions.BorelSpace.Complex
+import Mathlib.MeasureTheory.Measure.Haar.Basic
 import Mathlib.Topology.Algebra.Star.Unitary
 
 /-! # The compactness of U(n) and SU(n)
@@ -21,7 +24,7 @@ noncomputable section
 
 /-- **The unitary group U(n) is compact** — a closed subset of the compact set of matrices with entries in
 the closed unit ball (the product topology, via `IsCompact.matrix`). -/
-theorem unitaryGroup_compactSpace (n : ℕ) : CompactSpace (Matrix.unitaryGroup (Fin n) ℂ) := by
+instance unitaryGroup_compactSpace (n : ℕ) : CompactSpace (Matrix.unitaryGroup (Fin n) ℂ) := by
   let K : Set ℂ := Metric.closedBall 0 1
   have hKmat : IsCompact (K.matrix : Set (Matrix (Fin n) (Fin n) ℂ)) :=
     IsCompact.matrix (isCompact_closedBall (0 : ℂ) (1 : ℝ))
@@ -33,7 +36,7 @@ theorem unitaryGroup_compactSpace (n : ℕ) : CompactSpace (Matrix.unitaryGroup 
   exact isCompact_iff_compactSpace.mp (hKmat.of_isClosed_subset hclosed hsub)
 
 /-- **The special unitary group SU(n) is compact** — the closed `det = 1` subset of the compact U(n). -/
-theorem specialUnitaryGroup_compactSpace (n : ℕ) :
+instance specialUnitaryGroup_compactSpace (n : ℕ) :
     CompactSpace (Matrix.specialUnitaryGroup (Fin n) ℂ) := by
   let K : Set ℂ := Metric.closedBall 0 1
   have hKmat : IsCompact (K.matrix : Set (Matrix (Fin n) (Fin n) ℂ)) :=
@@ -54,6 +57,29 @@ theorem specialUnitaryGroup_compactSpace (n : ℕ) :
             Set (Matrix (Fin n) (Fin n) ℂ)) by rfl]
     exact isClosed_unitary.inter hdet
   exact isCompact_iff_compactSpace.mp (hKmat.of_isClosed_subset hclosed hsub)
+
+/-- **SU(n) has continuous inversion.** The inverse on the special unitary group is `star`
+(the matrix conjugate-transpose), and `star` is continuous: on the ambient matrices it is
+`continuous_id.matrix_conjTranspose`, so on the subspace it is continuous by the induced topology.
+
+(For `Matrix.unitaryGroup`, `ContinuousInv` — and indeed the whole `IsTopologicalGroup` — is
+already inferred by `Mathlib.Topology.Algebra.Star.Unitary` from `ContinuousStar` on the matrices;
+`specialUnitaryGroup` is a `Submonoid`, not a `unitary`, so it needs this instance.) -/
+instance specialUnitaryGroup_continuousInv (n : ℕ) :
+    ContinuousInv (Matrix.specialUnitaryGroup (Fin n) ℂ) where
+  continuous_inv := continuous_induced_rng.mpr continuous_subtype_val.star
+
+/-- **SU(n) is a topological group** — continuous multiplication (inherited from the matrix
+`Submonoid`, via `Submonoid.continuousMul`) and the continuous inverse above. -/
+instance specialUnitaryGroup_isTopologicalGroup (n : ℕ) :
+    IsTopologicalGroup (Matrix.specialUnitaryGroup (Fin n) ℂ) where
+
+/-- **The SU(N) Haar measure**, the (left-)invariant probability measure on the compact group
+`Matrix.specialUnitaryGroup (Fin N) ℂ`, normalized so that the whole group `⊤` has measure `1`. -/
+noncomputable def suNHaar (N : ℕ) :
+    MeasureTheory.Measure (Matrix.specialUnitaryGroup (Fin N) ℂ) :=
+  MeasureTheory.Measure.haarMeasure
+    (⊤ : TopologicalSpace.PositiveCompacts (Matrix.specialUnitaryGroup (Fin N) ℂ))
 
 end
 
