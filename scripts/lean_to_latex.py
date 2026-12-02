@@ -23,10 +23,10 @@ def div_to_frac(s: str) -> str:
     """Relations split first (A/B = C/D -> (A/B)=(C/D)), then each side's top-level
     / -> \frac. Operator-precedence aware."""
     s = s.strip()
-    for op in ["=", "≤", "≥", "<", ">", "∧", "∨", "→", "↔"]:
+    for op in ["=", r"\le", r"\ge", "<", ">", r"\land", r"\lor", r"\to", r"\leftrightarrow"]:
         i = _top_level(s, op)
         if i != -1:
-            return div_to_frac(s[:i]) + " " + op + " " + div_to_frac(s[i+1:])
+            return div_to_frac(s[:i]) + " " + op + " " + div_to_frac(s[i+len(op):])
     i = _top_level(s, "/")
     if i != -1:
         return r"\frac{" + div_to_frac(s[:i]).strip() + r"}{" + div_to_frac(s[i+1:]).strip() + r"}"
@@ -45,6 +45,8 @@ def lean_to_latex(s: str) -> str:
     s = s.replace("Real.cos", r"\cos").replace("Real.sin", r"\sin").replace("Real.exp", r"\exp")
     s = s.replace("Real.log", r"\log").replace("Real.sqrt", r"\sqrt").replace("Real.pi", r"\pi")
     s = s.replace("besselI", "I")
+    # I n -> I_n (the Bessel order subscript)
+    s = re.sub(r"I\s+([0-9]+)", r"I_{\1}", s)
     s = s.replace("*", r" \cdot ")
     # unicode -> latex glyphs
     s = translate(s)
