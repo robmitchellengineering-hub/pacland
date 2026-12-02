@@ -291,6 +291,25 @@ noncomputable def latticeHaar {L : Type*} [Fintype L] :
     MeasureTheory.Measure (L → Metric.sphere (0 : ℂ × ℂ) 1) :=
   MeasureTheory.Measure.pi (fun _ : L => su2Haar)
 
+/-- **The product Haar on the SU(N) link space** — the SU(N) Haar `μ` over the link set `latticeLinks4 L`.
+This is the concrete configuration-space measure for the SU(N) Wilson action `wilsonActionOnLinks` (both
+typed on `Matrix.specialUnitaryGroup (Fin N) ℂ`), so `gibbsMoment wilsonActionOnLinks (latticeHaarN μ)`
+typechecks. Mathlib currently lacks the compact-topological-group instances (`CompactSpace` /
+`IsTopologicalGroup`) on `specialUnitaryGroup` that `Measure.haarMeasure` needs, so the concrete SU(N)
+Haar `μ` is the parameter; the SU(2) case is the S³ `su2Haar` transported via `su2SphereMatrixEuclidean`. -/
+noncomputable def latticeHaarN {N L : ℕ}
+    (μ : MeasureTheory.Measure (Matrix.specialUnitaryGroup (Fin N) ℂ)) :
+    MeasureTheory.Measure (latticeLinks4 L → Matrix.specialUnitaryGroup (Fin N) ℂ) :=
+  MeasureTheory.Measure.pi (fun _ : latticeLinks4 L => μ)
+
+/-- **The SU(N) Gibbs moment is typeable** — the Wilson action `wilsonActionOnLinks` and the product Haar
+`latticeHaarN μ` are both on `specialUnitaryGroup (Fin N) ℂ`, so the Gibbs moment of the SU(N) Wilson action
+against the SU(N) product Haar typechecks. This is Item 1: the concrete SU(N) 4D Wilson measure. -/
+noncomputable def suNGibbsMoment {N L : ℕ} [NeZero L]
+    (μ : MeasureTheory.Measure (Matrix.specialUnitaryGroup (Fin N) ℂ)) (β : ℝ)
+    (f g : (latticeLinks4 L → Matrix.specialUnitaryGroup (Fin N) ℂ) → ℝ) : ℝ :=
+  gibbsMoment wilsonActionOnLinks (latticeHaarN μ) β f g
+
 /-- **The block-spin (decimation) map on SU(2)** — the coarse link `j` is the ordered product of the two
 fine links `U (2j)` and `U (2j+1)` (the `specialUnitaryGroup`'s matrix multiplication, non-abelian). This
 is the specific SU(2) instance of `BlockSpin.blockSpin`, the coarse-graining step of the multiscale RG. -/
