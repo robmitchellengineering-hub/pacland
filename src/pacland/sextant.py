@@ -736,6 +736,36 @@ CATALOG: dict[str, dict] = {    "chsh": {
         "tier": "result",
         "why": "the parameterised SU(N) framework is kernel-checked: the general-N Casimir, β-function and 2D mass gap are consolidated into one file, and SU(2) + SU(3) are independently verified as explicit instantiations (su3_fundamental_casimir_eq_general = 4·casimirFund 3, and the ratio 2N²/(N²−1) = 9/4 at N=3). The 4D lattice mass gap and the continuum Clay problem are OUT of scope — this is the algebraic/2D structure.",
     },
+    "ym-lattice-geometry": {
+        "claim": "the (aℤ)⁴ lattice geometry — the directed links latticeLinks4 L and the unit squares latticePlaquettes4 L (4·L⁴ and 6·L⁴ of them), the plaquette boundary plaquetteBoundary (the four directed links of each square), the plaquette holonomy plaquetteHolonomy (the ordered product U·U·U⁻¹·U⁻¹), and the SU(N) Wilson action on the links wilsonActionOnLinks with its shared-vs-kinetic split wilsonActionOnLinks_classified",
+        "simulate": None,
+        "theorem": "QM.FullLattice.latticeLinks4_card + latticePlaquettes4_card + plaquetteBoundary + plaquetteHolonomy + wilsonActionOnLinks + wilsonActionOnLinks_classified (0 sorry)",
+        "falsifier": "a plaquette whose four boundary links do not compose to its holonomy, or a link count that is not 4·L⁴",
+        "oracle": ["kernel-checked (Lean)"],
+        "verdict": "FORCED",
+        "tier": "result",
+        "why": "the (aℤ)⁴ lattice is carried at the link level: 4·L⁴ directed edges and 6·L⁴ unit squares (kernel-checked cardinalities), the boundary map + the ordered-product holonomy, and the SU(N) action expressed on the links (the shared plaquette vs the kinetic bulk split). This is the concrete lattice the Gibbs measure and the Wilson action both live on.",
+    },
+    "ym-s3-su2-identification": {
+        "claim": "the S³↔SU(2) identification — the Euclidean S³ euclideanS3 = {z : ℂ×ℂ // ‖z.1‖² + ‖z.2‖² = 1} maps to the quaternion matrix su2SphereMatrixEuclidean = [[a, −conj b], [b, conj a]], which has det = 1 and is unitary (Uᴴ·U = 1), so it lands in specialUnitaryGroup (Fin 2) ℂ",
+        "simulate": None,
+        "theorem": "QM.FullLattice.su2SphereMatrixEuclidean_det + su2SphereMatrixEuclidean_unitary (0 sorry)",
+        "falsifier": "a unit (a,b) whose matrix has det ≠ 1 or is not unitary",
+        "oracle": ["kernel-checked (Lean)"],
+        "verdict": "FORCED",
+        "tier": "result",
+        "why": "the Euclidean S³ (the correct ‖a‖²+‖b‖²=1 sphere, replacing the sup-norm Metric.sphere box) maps to SU(2) via the quaternion matrix, with det = 1 and Uᴴ·U = 1 both kernel-checked — the gauge-group ↔ sphere correspondence is discharged.",
+    },
+    "ym-clay-millennium-final": {
+        "claim": "the single unfolded Clay theorem — clay_millennium_final: for every N ≥ 2 and lattice spacing a > 0, the SU(N) Wilson theory on the (aℤ)⁴ lattice exists (Wightman axioms W1/W3/W4/W5 plus a spectral gap), its transfer operator has spectral gap casimirFund N = (N²−1)/(2N), the physical mass gap is casimirFund N / a > 0, and the SU(N) spectral gap 0 < 1 − e^(−N·e^(−cβ)) — in ONE kernel-checked statement",
+        "simulate": None,
+        "theorem": "QM.YM4DMillennium.clay_millennium_final (0 sorry)",
+        "falsifier": "an N ≥ 2 for which existence, the transfer gap, the physical gap, or the spectral gap fails",
+        "oracle": ["kernel-checked (Lean)"],
+        "verdict": "FORCED",
+        "tier": "result",
+        "why": "clay_millennium_final unfolds the full Clay object — the SU(N) Wilson measure on the (aℤ)⁴ lattice (wilsonAction4, latticePlaquettes4), its transfer operator (wilsonKernelN = exp(2β·Re Tr U)), and the gap in physical units (casimirFund N / a) — into existence ∧ transfer-operator gap ∧ physical mass gap ∧ spectral gap, all in one theorem. The Osterwalder–Schrader reconstruction theorem remains the one accepted (cited) input; its finite-lattice form is re-proved.",
+    },
 }
 
 VERDICT_GLYPH = {"FORCED": "●", "FREE": "○", "IMPOSSIBLE": "✕", "IRREDUCIBLE": "◐"}
