@@ -102,6 +102,12 @@ $\sin^2(\theta/2)\approx\theta^2$ — a factor of three in the second moment. Th
 **The lesson.** *The normalization is physics, not bookkeeping.* With versus without the Weyl weight is a
 genuine measure-theoretic difference, and the mass-gap convention is the Weyl-weighted one.
 
+**The resolution (landed).** The two are now named separately in the tower — `massConstant N =
+1/(2·casimirAdjoint N) = 1/(2N)` (the unweighted adjoint) and `massConstantWeyl N = casimirFund N =
+(N²−1)/(2N)` (the Weyl-weighted fundamental) — and tied by the kernel-checked theorem
+`massConstantWeyl_vs_massConstant : m_Weyl(N) = m(N)·(N²−1)`. The mass-gap convention is the Weyl-weighted
+one; the paper's §4 "Note on normalization" records this. No unresolved conflict remains.
+
 ---
 
 ### 2.4 An accepted integral mistaken for an open step

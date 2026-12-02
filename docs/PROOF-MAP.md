@@ -85,7 +85,10 @@ ConnectedNPoint: connected_npoint_converges (animal-bound cluster expansion conv
 `plaquetteHolonomy`, `wilsonActionOnLinks`), the SU(N) transfer kernel (`wilsonKernelN`), and the
 physical-units gap (`suN_physical_mass_gap`) culminate in `clay_millennium_final`: existence ∧ transfer gap
 `casimirFund N` ∧ physical mass gap `casimirFund N / a` ∧ SU(N) spectral gap. The S³↔SU(2) identification
-(`euclideanS3`, `su2SphereMatrixEuclidean_det`/`_unitary`) ties the gauge group to the sphere.
+(`euclideanS3`, `su2SphereMatrixEuclidean_det`/`_unitary`) ties the gauge group to the sphere. **Normalization
+resolved:** `casimirFund N = (N²−1)/(2N)` (the Weyl-weighted fundamental, used here) and
+`GeneralG.mass (su N) = 1/(2·h∨) = 1/(2N)` (the adjoint) are the two named conventions, tied by the proved
+`massConstantWeyl_vs_massConstant : m_Weyl(N) = m(N)·(N²−1)`; the mass-gap convention is the Weyl-weighted one.
 
 **Bottom line:** Chains 1–7 are done, **fully kernel-checked** — the Selberg/GUE moment is proved (not
 cited), the non-abelian measure is the proved a→0 limit (`npoint_unique_a0_limit`), the full YM measure

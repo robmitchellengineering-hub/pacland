@@ -178,13 +178,14 @@ definition (`massConstantWeyl_eq_casimirFund`), and the whole algebraic scaffold
 (`ExceptionalGroups.lean`): dimensions $14/52/78/133/248$, dual Coxeter numbers $h^\vee=4/9/12/18/30$, and
 the mass constants $m=1/(2h^\vee)$. The spectral identification uses the same proved Selberg moment.
 
-**Note on normalization.** Two conventions coexist and are named separately in the tower. The *any-G mass
-gap* is $\Delta = 1/(2\,C_2(\mathrm{adj})) = 1/(2h^\vee)$ (the adjoint Casimir / dual Coxeter number — for
-$SU(N)$ this is $1/(2N)$, the sharp $SU(2)$ value $\beta(1-\lambda_1)\to 1/4$). The *Weyl-weighted spectral
-constant* is $m_{\mathrm{Weyl}}(N)=\mathrm{casimirFund}\,N = (N^2-1)/(2N)$ (the fundamental Casimir, carrying
-the Haar/Weyl weight — $m_{\mathrm{Weyl}}(2)=3/4$). They differ by the Weyl factor $N^2-1$, tied by the proved
-identification $N^2-1 = 2N\cdot\mathrm{casimirFund}\,N$. The journey document records the full normalization
-history.
+**Note on normalization (resolved).** This is resolved, not open. The two conventions are named separately
+in the tower and their relation is kernel-checked. The *any-G mass gap* is
+$\Delta = 1/(2\,C_2(\mathrm{adj})) = 1/(2h^\vee)$ (the adjoint Casimir / dual Coxeter number — for $SU(N)$
+this is $1/(2N)$, the sharp $SU(2)$ value $\beta(1-\lambda_1)\to 1/4$). The *Weyl-weighted spectral constant*
+is $m_{\mathrm{Weyl}}(N)=\mathrm{casimirFund}\,N = (N^2-1)/(2N)$ (the fundamental Casimir —
+$m_{\mathrm{Weyl}}(2)=3/4$). The two are tied by the kernel-checked theorem
+`massConstantWeyl_vs_massConstant : m_Weyl(N) = m(N)·(N²−1)`, and the mass-gap convention is the
+Weyl-weighted one. The journey document records the full normalization history.
 
 **What is not part of the theorem.** Three numerical observations remain *irreducible* (empirical, not
 provable statements of the Clay problem): the $d=5$ no-gap, the bulk-transition jump, and the Polyakov
