@@ -26,9 +26,10 @@ def convert(md_path, tex_path):
     import sys
     sys.path.insert(0, str(pathlib.Path(__file__).parent))
     from math_symbols import newunicodechar_lines
-    out = [r"\documentclass[11pt]{article}", r"\usepackage[margin=1in]{geometry}",
+    out = [r"\documentclass[11pt]{article}", r"\usepackage[margin=1.25in]{geometry}",
            r"\usepackage{amsmath,amssymb}", r"\usepackage{graphicx}", r"\usepackage{newunicodechar}",
-           r"\usepackage{hyperref}", r"\hypersetup{colorlinks=true,urlcolor=blue}"]
+           r"\usepackage{hyperref}", r"\emergencystretch=3em", r"\sloppy",
+           r"\hypersetup{colorlinks=true,urlcolor=blue}"]
     out.append(newunicodechar_lines())
     out.append(r"\begin{document}")
     for ln in lines:
