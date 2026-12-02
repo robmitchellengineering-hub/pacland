@@ -7,7 +7,7 @@ This file carries the concrete data of the five exceptional groups (beyond the S
 their dimensions, their dual Coxeter numbers `h∨` (= the adjoint Casimir `C₂(G) = h∨` in the standard
 normalization where the SU(N) fundamental has `C₂ = (N²−1)/(2N)`), and their mass constants
 `m = 1/(2·C₂(adj))` (the analog of SU(2)'s `1/4`). These are the standard classification values; the
-spectral identification (deriving each mass from its heat kernel Σ_λ d_λ χ_λ e^(−C₂(λ)β)) is the open step.
+spectral identification (deriving each mass from its heat kernel `Σ_λ d_λ χ_λ e^(−C₂(λ)β)`) is the open step.
 -/
 
 noncomputable section

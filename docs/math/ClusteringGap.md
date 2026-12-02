@@ -7,11 +7,11 @@ connected 2-point function of a transfer operator `T = S + P` (vacuum projection
 `P S = 0`) equals the `S`-power matrix element:
 
 ```
-G_v(k) = ⟪v, T^k v⟫ − |⟪Ω, v⟫|² = ⟪v, S^k v⟫   (k ≥ 1)
+`G_v(k) = ⟪v, T^k v⟫ − |⟪Ω, v⟫|² = ⟪v, S^k v⟫`   (k ≥ 1)
 ```
 
 So "the mass gap (‖S‖ < 1)" is literally equivalent to "the connected 2-point function decays as
-‖S‖^k". This file kernel-checks the identity; the operator-norm bound `|⟪v, S^k v⟫| ≤ ‖v‖² ‖S‖^k`
+`‖S‖^k`". This file kernel-checks the identity; the operator-norm bound `|⟪v, S^k v⟫| ≤ ‖v‖² ‖S‖^k`
 (Cauchy–Schwarz + submultiplicativity) is the next step.
 
 ### `connected2pt`  [def]

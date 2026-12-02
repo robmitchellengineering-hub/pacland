@@ -14,7 +14,10 @@ def render_inline(t):
     sys.path.insert(0, str(pathlib.Path(__file__).parent))
     from lean_to_latex import lean_to_latex
     def rep(m):
-        return '\x00' + lean_to_latex(m.group(1)) + '\x00'
+        c = m.group(1)
+        if re.search(r'[α-ωΑ-Ω∑∫∏≤≥≠→∧∨∀∃∈⊆∪∩∞·×÷^=<>+\-₀₁₂₃₄₅₆₇₈₉ⁿ⁰¹²³⁴⁵⁶⁷⁸⁹]', c):
+            return '\x00' + lean_to_latex(c) + '\x00'
+        return r'\texttt{' + c.replace('_', r'\textunderscore{}') + r'}'
     t = re.sub(r'`([^`]+)`', rep, t)
     t = esc(t)
     return t.replace('\x00', '$')

@@ -23,7 +23,7 @@ $$finite\_dimensional\_mass\_gap : (v : Fin 3 \to \mathbb{R}) : QM.faddeevPopovC
 
 **Statement.**
 
-$$reflection\_cauchy\_schwarz : {E : \mathrm{Type}} [NormedAddCommGroup E] [InnerProductSpace \mathbb{R} E] (\Theta : E \to _l _i [\mathbb{R}] E) (f g : E) : ⟪f, \Theta g⟫\_\mathbb{R} ^ 2 \le ⟪f, f⟫\_\mathbb{R} \cdot ⟪g, g⟫\_\mathbb{R}$$
+$$reflection\_cauchy\_schwarz : {E : \mathrm{Type}} [NormedAddCommGroup E] [InnerProductSpace \mathbb{R} E] (\Theta : E \to _{li} [\mathbb{R}] E) (f g : E) : \langle f, \Theta g\rangle \_\mathbb{R} ^ 2 \le \langle f, f\rangle \_\mathbb{R} \cdot \langle g, g\rangle \_\mathbb{R}$$
 
 **The reflection Cauchy–Schwarz (the FSS seed, proved).** For a linear isometry `Θ` (the reflection), the Cauchy–Schwarz `real_inner_mul_inner_self_le` gives `⟪f, Θg⟫² ≤ ⟪f,f⟫·⟪g,g⟫` — the reflection factorization the FSS chain sharpens into the Gaussian domination.
 
@@ -31,7 +31,7 @@ $$reflection\_cauchy\_schwarz : {E : \mathrm{Type}} [NormedAddCommGroup E] [Inne
 
 **Statement.**
 
-$$reflection\_positivity\_covariance\_bound : {E : \mathrm{Type}} [NormedAddCommGroup E] [InnerProductSpace \mathbb{R} E] (\Theta : E \to _l _i [\mathbb{R}] E) (f : E) (hpos : 0 \le ⟪f, \Theta f⟫\_\mathbb{R}) : ⟪f, \Theta f⟫\_\mathbb{R} \le ⟪f, f⟫\_\mathbb{R}$$
+$$reflection\_positivity\_covariance\_bound : {E : \mathrm{Type}} [NormedAddCommGroup E] [InnerProductSpace \mathbb{R} E] (\Theta : E \to _{li} [\mathbb{R}] E) (f : E) (hpos : 0 \le \langle f, \Theta f\rangle \_\mathbb{R}) : \langle f, \Theta f\rangle \_\mathbb{R} \le \langle f, f\rangle \_\mathbb{R}$$
 
 **The FSS reflection-positivity estimate — the covariance bound.** The reflection Cauchy–Schwarz with `g = f` plus reflection positivity (`⟪f, Θf⟫ ≥ 0`) gives the covariance bound `⟪f, Θf⟫ ≤ ⟪f, f⟫` — the two-point function is dominated by the free inner product. This is exactly the estimate that supplies `σ² ≤ K⁻¹` (the covariance bounded by the free propagator).
 
@@ -63,7 +63,7 @@ $$ir\_bound\_su2 : {n : \mathbb{N}} (L : Matrix (Fin n) (Fin n) \mathbb{R}) (hqu
 
 **Statement.**
 
-$$volume\_uniform\_ir\_bound : {E : \mathrm{Type}} [NormedAddCommGroup E] [InnerProductSpace \mathbb{R} E] (\Theta : E \to _l _i [\mathbb{R}] E) (f : E) (hpos : 0 \le ⟪f, \Theta f⟫\_\mathbb{R}) : ⟪f, \Theta f⟫\_\mathbb{R} \le ⟪f, f⟫\_\mathbb{R}$$
+$$volume\_uniform\_ir\_bound : {E : \mathrm{Type}} [NormedAddCommGroup E] [InnerProductSpace \mathbb{R} E] (\Theta : E \to _{li} [\mathbb{R}] E) (f : E) (hpos : 0 \le \langle f, \Theta f\rangle \_\mathbb{R}) : \langle f, \Theta f\rangle \_\mathbb{R} \le \langle f, f\rangle \_\mathbb{R}$$
 
 **The volume-uniform IR bound (extrapolated from 1D).** The reflection covariance bound is *abstract* — it holds for every inner-product space `E`, hence for every lattice volume — and the Casimir gap `2` is a constant, hence volume-independent. So the two-point function is bounded by the free propagator uniformly in the volume: this is the same method as the 1D Dirichlet identity (`quadratic_part_is_covariant_laplacian`), lifted to arbitrary `E` by reflection positivity.
 
@@ -135,7 +135,7 @@ $$gaussianDominationStatement : (g : \mathbb{R} \to \mathbb{R}) (J : \mathbb{R} 
 
 **Statement.**
 
-$$falk\_bruch : {E : \mathrm{Type}} [NormedAddCommGroup E] [InnerProductSpace \mathbb{R} E] (\Theta : E \to _l _i [\mathbb{R}] E) (f g : E) : ⟪f, \Theta g⟫\_\mathbb{R} ^ 2 \le ⟪f, f⟫\_\mathbb{R} \cdot ⟪g, g⟫\_\mathbb{R}$$
+$$falk\_bruch : {E : \mathrm{Type}} [NormedAddCommGroup E] [InnerProductSpace \mathbb{R} E] (\Theta : E \to _{li} [\mathbb{R}] E) (f g : E) : \langle f, \Theta g\rangle \_\mathbb{R} ^ 2 \le \langle f, f\rangle \_\mathbb{R} \cdot \langle g, g\rangle \_\mathbb{R}$$
 
 **The Falk–Bruch inequality** — the FSS proof's first step: reflection positivity gives the Cauchy–Schwarz for the reflected two-point function. This is exactly the already-proved reflection Cauchy–Schwarz (`reflection_cauchy_schwarz`, via the real `real_inner_mul_inner_self_le` + isometry).
 
@@ -151,7 +151,7 @@ $$freePropagator : (J : \mathbb{R} \to \mathbb{R}) (k : \mathbb{R}) : \mathbb{R}
 
 **Statement.**
 
-$$character\_orthonormal : {G : \mathrm{Type}} [AddCommGroup G] [Fintype G] (\psi _1 \psi _2 : AddChar G \mathbb{C}) : ⟪(\psi _1 : G \to \mathbb{C}), \psi _2 ⟫_n \_[\mathbb{C}] = if \psi _1 = \psi _2 then 1 else 0$$
+$$character\_orthonormal : {G : \mathrm{Type}} [AddCommGroup G] [Fintype G] (\psi _1 \psi _2 : AddChar G \mathbb{C}) : \langle (\psi _1 : G \to \mathbb{C}), \psi _2 \rangle _n \_[\mathbb{C}] = if \psi _1 = \psi _2 then 1 else 0$$
 
 **The characters form an orthonormal basis — the FSS sum over the reflection planes.** The weighted inner product of two characters is the Kronecker delta (`1` if equal, `0` otherwise). This is the real Mathlib result `AddChar.wInner_cWeight_eq_boole`, and it is exactly the Plancherel/Fourier-isometry: the character (momentum) basis is orthonormal, so the reflection Cauchy–Schwarz — abstract in `f, g` — is unchanged in the momentum basis. This is the step that makes the infrared bound a momentum-space statement.
 
@@ -159,7 +159,7 @@ $$character\_orthonormal : {G : \mathrm{Type}} [AddCommGroup G] [Fintype G] (\ps
 
 **Statement.**
 
-$$fss\_join : {E : \mathrm{Type}} [NormedAddCommGroup E] [InnerProductSpace \mathbb{R} E] (\Theta : E \to _l _i [\mathbb{R}] E) (L : E \to _l [\mathbb{R}] E) (J : \mathbb{R}) (f : E) (hpos : 0 \le ⟪f, \Theta f⟫\_\mathbb{R}) (hsym : ⟪f, L f⟫\_\mathbb{R} = J \cdot ⟪f, f⟫\_\mathbb{R}) (hJ : 0 < J) : ⟪f, \Theta f⟫\_\mathbb{R} \le \frac{⟪f, L f⟫\_\mathbb{R}}{J}$$
+$$fss\_join : {E : \mathrm{Type}} [NormedAddCommGroup E] [InnerProductSpace \mathbb{R} E] (\Theta : E \to _{li} [\mathbb{R}] E) (L : E \to _l [\mathbb{R}] E) (J : \mathbb{R}) (f : E) (hpos : 0 \le \langle f, \Theta f\rangle \_\mathbb{R}) (hsym : \langle f, L f\rangle \_\mathbb{R} = J \cdot \langle f, f\rangle \_\mathbb{R}) (hJ : 0 < J) : \langle f, \Theta f\rangle \_\mathbb{R} \le \frac{\langle f, L f\rangle \_\mathbb{R}}{J}$$
 
 **The FSS join — the covariance bound (Rayleigh quotient).** Reflection positivity (`⟪f, Θf⟫ ≤ ⟪f, f⟫`, the Cauchy–Schwarz) combined with the Laplacian's symbol (`⟪f, Lf⟫ = J·⟪f, f⟫`, the `2(1−cos k)` denominator) gives the infrared bound's core: the reflected covariance is dominated by the free propagator `⟪f, Lf⟫/J` — i.e. `g(k) ≤ 1/J(k)` up to the FSS normalization. This is the join of `falk_bruch` + `laplacian_symbol_1d` + `character_orthonormal`.
 
@@ -183,7 +183,7 @@ $$su2\_mass\_gap\_join : : QM.refereeScalingLaw (\lambda \beta .\ 2 \cdot \exp (
 
 **Statement.**
 
-$$su2\_character\_fss\_bound : {E : \mathrm{Type}} [NormedAddCommGroup E] [InnerProductSpace \mathbb{R} E] (\Theta : E \to _l _i [\mathbb{R}] E) (\chi : E) (M : \mathbb{R}) (h\chi : \| \chi \| \le M) (hpos : 0 \le ⟪\chi , \Theta \chi ⟫\_\mathbb{R}) : ⟪\chi , \Theta \chi ⟫\_\mathbb{R} \le M ^ 2$$
+$$su2\_character\_fss\_bound : {E : \mathrm{Type}} [NormedAddCommGroup E] [InnerProductSpace \mathbb{R} E] (\Theta : E \to _{li} [\mathbb{R}] E) (\chi : E) (M : \mathbb{R}) (h\chi : \| \chi \| \le M) (hpos : 0 \le \langle \chi , \Theta \chi \rangle \_\mathbb{R}) : \langle \chi , \Theta \chi \rangle \_\mathbb{R} \le M ^ 2$$
 
 **The SU(2) character FSS infrared bound (the boundedness core).** A bounded observable `χ` with `‖χ‖ ≤ M` (for the SU(2) character, `M = 2j+1` by the Weyl bound `su2_character_weyl_bound`) has its reflected covariance dominated by the free inner product, hence by `M²`: reflection positivity (`⟪χ, Θχ⟫ ≤ ⟪χ, χ⟫`) plus the bound `‖χ‖ ≤ M` gives `⟪χ, Θχ⟫ ≤ M²`. This is the character's contribution to the Gaussian domination — the bounded non-Abelian observable's two-point function is controlled.
 
@@ -191,7 +191,7 @@ $$su2\_character\_fss\_bound : {E : \mathrm{Type}} [NormedAddCommGroup E] [Inner
 
 **Statement.**
 
-$$su2\_character\_fss\_bound\_full : {E : \mathrm{Type}} [NormedAddCommGroup E] [InnerProductSpace \mathbb{R} E] (\Theta : E \to _l _i [\mathbb{R}] E) (L : E \to _l [\mathbb{R}] E) (\chi : E) (J : \mathbb{R}) (hpos : 0 \le ⟪\chi , \Theta \chi ⟫\_\mathbb{R}) (hsym : ⟪\chi , (L + (2 : \mathbb{R}) • (1 : E \to _l [\mathbb{R}] E)) \chi ⟫\_\mathbb{R} = J \cdot ⟪\chi , \chi ⟫\_\mathbb{R}) (hJ : 0 < J) : ⟪\chi , \Theta \chi ⟫\_\mathbb{R} \le \frac{⟪\chi , (L + (2 : \mathbb{R}) • (1 : E \to _l [\mathbb{R}] E)) \chi ⟫\_\mathbb{R}}{J}$$
+$$su2\_character\_fss\_bound\_full : {E : \mathrm{Type}} [NormedAddCommGroup E] [InnerProductSpace \mathbb{R} E] (\Theta : E \to _{li} [\mathbb{R}] E) (L : E \to _l [\mathbb{R}] E) (\chi : E) (J : \mathbb{R}) (hpos : 0 \le \langle \chi , \Theta \chi \rangle \_\mathbb{R}) (hsym : \langle \chi , (L + (2 : \mathbb{R}) • (1 : E \to _l [\mathbb{R}] E)) \chi \rangle \_\mathbb{R} = J \cdot \langle \chi , \chi \rangle \_\mathbb{R}) (hJ : 0 < J) : \langle \chi , \Theta \chi \rangle \_\mathbb{R} \le \frac{\langle \chi , (L + (2 : \mathbb{R}) • (1 : E \to _l [\mathbb{R}] E)) \chi \rangle \_\mathbb{R}}{J}$$
 
 **The SU(2) character FSS infrared bound (the full, Casimir join).** The reflection covariance bound (`fss_join`) applied to the *full* Faddeev–Popov operator `L + 2·id` (the momentum Laplacian plus the Casimir `2`, proved in `casimir_su2`) gives the momentum-space bound: the character's reflected covariance is dominated by the free propagator's quadratic form divided by the symbol `J = k² + 2`. This is the volume-uniform FSS estimate for the SU(2) character — the free propagator with the non-Abelian mass `2` built in.
 
@@ -199,7 +199,7 @@ $$su2\_character\_fss\_bound\_full : {E : \mathrm{Type}} [NormedAddCommGroup E] 
 
 **Statement.**
 
-$$su2\_momentum\_space\_fss\_bound : {E : \mathrm{Type}} [NormedAddCommGroup E] [InnerProductSpace \mathbb{R} E] (\Theta : E \to _l _i [\mathbb{R}] E) (L : E \to _l [\mathbb{R}] E) (f : E) (J : \mathbb{R}) (hpos : 0 \le ⟪f, \Theta f⟫\_\mathbb{R}) (hsym : ⟪f, (L + (2 : \mathbb{R}) • (1 : E \to _l [\mathbb{R}] E)) f⟫\_\mathbb{R} = J \cdot ⟪f, f⟫\_\mathbb{R}) (hJ : 0 < J) (hLpos : 0 < ⟪f, (L + (2 : \mathbb{R}) • (1 : E \to _l [\mathbb{R}] E)) f⟫\_\mathbb{R}) : \frac{⟪f, \Theta f⟫\_\mathbb{R}}{⟪f, (L + (2 : \mathbb{R}) • (1 : E \to _l [\mathbb{R}] E)) f⟫\_\mathbb{R}} \le \frac{1}{J}$$
+$$su2\_momentum\_space\_fss\_bound : {E : \mathrm{Type}} [NormedAddCommGroup E] [InnerProductSpace \mathbb{R} E] (\Theta : E \to _{li} [\mathbb{R}] E) (L : E \to _l [\mathbb{R}] E) (f : E) (J : \mathbb{R}) (hpos : 0 \le \langle f, \Theta f\rangle \_\mathbb{R}) (hsym : \langle f, (L + (2 : \mathbb{R}) • (1 : E \to _l [\mathbb{R}] E)) f\rangle \_\mathbb{R} = J \cdot \langle f, f\rangle \_\mathbb{R}) (hJ : 0 < J) (hLpos : 0 < \langle f, (L + (2 : \mathbb{R}) • (1 : E \to _l [\mathbb{R}] E)) f\rangle \_\mathbb{R}) : \frac{\langle f, \Theta f\rangle \_\mathbb{R}}{\langle f, (L + (2 : \mathbb{R}) • (1 : E \to _l [\mathbb{R}] E)) f\rangle \_\mathbb{R}} \le \frac{1}{J}$$
 
 **The SU(2) momentum-space FSS bound (the normalized two-point function ≤ the free propagator).** The reflection covariance bound on the full FP operator `L + 2·id`, divided by the operator's quadratic form, gives the *normalized* two-point function `⟪f,Θf⟫/⟪f,(L+2·id)f⟫ ≤ 1/J` — the free propagator with the Casimir mass `2` in the symbol `J = k² + 2`. This is the momentum-space form the infrared bound takes: the two-point function in momentum space is dominated by `1/(k²+2)`.
 
@@ -207,7 +207,7 @@ $$su2\_momentum\_space\_fss\_bound : {E : \mathrm{Type}} [NormedAddCommGroup E] 
 
 **Statement.**
 
-$$su2\_running\_mass\_fss\_bound : {E : \mathrm{Type}} [NormedAddCommGroup E] [InnerProductSpace \mathbb{R} E] (\Theta : E \to _l _i [\mathbb{R}] E) (L : E \to _l [\mathbb{R}] E) (f : E) (J \beta : \mathbb{R}) (m\beta : \mathbb{R}) (hm\beta : m\beta = 2 \cdot \exp (-(12 \cdot \pi ^ 2 / 11) \cdot \beta )) (hpos : 0 \le ⟪f, \Theta f⟫\_\mathbb{R}) (hsym : ⟪f, (L + m\beta ^ 2 • (1 : E \to _l [\mathbb{R}] E)) f⟫\_\mathbb{R} = J \cdot ⟪f, f⟫\_\mathbb{R}) (hJ : 0 < J) : ⟪f, \Theta f⟫\_\mathbb{R} \le \frac{⟪f, (L + m\beta ^ 2 • (1 : E \to _l [\mathbb{R}] E)) f⟫\_\mathbb{R}}{J}$$
+$$su2\_running\_mass\_fss\_bound : {E : \mathrm{Type}} [NormedAddCommGroup E] [InnerProductSpace \mathbb{R} E] (\Theta : E \to _{li} [\mathbb{R}] E) (L : E \to _l [\mathbb{R}] E) (f : E) (J \beta : \mathbb{R}) (m\beta : \mathbb{R}) (hm\beta : m\beta = 2 \cdot \exp (-(12 \cdot \pi ^ 2 / 11) \cdot \beta )) (hpos : 0 \le \langle f, \Theta f\rangle \_\mathbb{R}) (hsym : \langle f, (L + m\beta ^ 2 • (1 : E \to _l [\mathbb{R}] E)) f\rangle \_\mathbb{R} = J \cdot \langle f, f\rangle \_\mathbb{R}) (hJ : 0 < J) : \langle f, \Theta f\rangle \_\mathbb{R} \le \frac{\langle f, (L + m\beta ^ 2 • (1 : E \to _l [\mathbb{R}] E)) f\rangle \_\mathbb{R}}{J}$$
 
 **The cross-synthesis: the running mass enters the FSS chain** — the weak-coupling scale `e^(−(12π²/11)β)` is folded into the FSS infrared bound by replacing the fixed Casimir `2` with the running mass `m(β) = 2·e^(−(12π²/11)β)` in the kinetic operator `L + m(β)²·id`. The `fss_join` is agnostic to the mass, so the SAME volume-uniform chain (reflection Cauchy–Schwarz → the free propagator) holds with the running mass. This is the unification of the FSS Gaussian domination (proved) and the asymptotic- freedom scale (`c = 12π²/11`) — the two mechanisms are one bound on the one operator.
 
@@ -215,7 +215,7 @@ $$su2\_running\_mass\_fss\_bound : {E : \mathrm{Type}} [NormedAddCommGroup E] [I
 
 **Statement.**
 
-$$running\_hsym : {E : \mathrm{Type}} [NormedAddCommGroup E] [InnerProductSpace \mathbb{R} E] (L : E \to _l [\mathbb{R}] E) (f : E) (k m\beta : \mathbb{R}) (hL : ⟪f, L f⟫\_\mathbb{R} = 2 \cdot (1 - \cos k) \cdot ⟪f, f⟫\_\mathbb{R}) : ⟪f, (L + m\beta ^ 2 • (1 : E \to _l [\mathbb{R}] E)) f⟫\_\mathbb{R} = (2 \cdot (1 - \cos k) + m\beta ^ 2) \cdot ⟪f, f⟫\_\mathbb{R}$$
+$$running\_hsym : {E : \mathrm{Type}} [NormedAddCommGroup E] [InnerProductSpace \mathbb{R} E] (L : E \to _l [\mathbb{R}] E) (f : E) (k m\beta : \mathbb{R}) (hL : \langle f, L f\rangle \_\mathbb{R} = 2 \cdot (1 - \cos k) \cdot \langle f, f\rangle \_\mathbb{R}) : \langle f, (L + m\beta ^ 2 • (1 : E \to _l [\mathbb{R}] E)) f\rangle \_\mathbb{R} = (2 \cdot (1 - \cos k) + m\beta ^ 2) \cdot \langle f, f\rangle \_\mathbb{R}$$
 
 **The running `hsym` discharge** — the FP symbol with the running mass factors as `J = 2(1−cos k) + m(β)²`: the Laplacian's symbol `2(1−cos k)` (from `hL`) plus the mass term `m(β)²` (the identity's symbol). This is the explicit step that closes Rung 3's `hsym` — the kinetic operator `L + m(β)²·id` has the momentum-space symbol the FSS free propagator `1/(2J)` uses, volume-uniform.
 
@@ -223,7 +223,7 @@ $$running\_hsym : {E : \mathrm{Type}} [NormedAddCommGroup E] [InnerProductSpace 
 
 **Statement.**
 
-$$su2\_running\_mass\_momentum\_bound : {E : \mathrm{Type}} [NormedAddCommGroup E] [InnerProductSpace \mathbb{R} E] (\Theta : E \to _l _i [\mathbb{R}] E) (L : E \to _l [\mathbb{R}] E) (f : E) (J \beta : \mathbb{R}) (m\beta : \mathbb{R}) (hm\beta : m\beta = 2 \cdot \exp (-(12 \cdot \pi ^ 2 / 11) \cdot \beta )) (hpos : 0 \le ⟪f, \Theta f⟫\_\mathbb{R}) (hsym : ⟪f, (L + m\beta ^ 2 • (1 : E \to _l [\mathbb{R}] E)) f⟫\_\mathbb{R} = J \cdot ⟪f, f⟫\_\mathbb{R}) (hJ : 0 < J) (hLpos : 0 < ⟪f, (L + m\beta ^ 2 • (1 : E \to _l [\mathbb{R}] E)) f⟫\_\mathbb{R}) : \frac{⟪f, \Theta f⟫\_\mathbb{R}}{⟪f, (L + m\beta ^ 2 • (1 : E \to _l [\mathbb{R}] E)) f⟫\_\mathbb{R}} \le \frac{1}{J}$$
+$$su2\_running\_mass\_momentum\_bound : {E : \mathrm{Type}} [NormedAddCommGroup E] [InnerProductSpace \mathbb{R} E] (\Theta : E \to _{li} [\mathbb{R}] E) (L : E \to _l [\mathbb{R}] E) (f : E) (J \beta : \mathbb{R}) (m\beta : \mathbb{R}) (hm\beta : m\beta = 2 \cdot \exp (-(12 \cdot \pi ^ 2 / 11) \cdot \beta )) (hpos : 0 \le \langle f, \Theta f\rangle \_\mathbb{R}) (hsym : \langle f, (L + m\beta ^ 2 • (1 : E \to _l [\mathbb{R}] E)) f\rangle \_\mathbb{R} = J \cdot \langle f, f\rangle \_\mathbb{R}) (hJ : 0 < J) (hLpos : 0 < \langle f, (L + m\beta ^ 2 • (1 : E \to _l [\mathbb{R}] E)) f\rangle \_\mathbb{R}) : \frac{\langle f, \Theta f\rangle \_\mathbb{R}}{\langle f, (L + m\beta ^ 2 • (1 : E \to _l [\mathbb{R}] E)) f\rangle \_\mathbb{R}} \le \frac{1}{J}$$
 
 **The running-mass momentum-space infrared bound (Rung 3 assembly)** — the normalized two-point function `⟪f,Θf⟫/⟪f,(L + m(β)²·id)f⟫ ≤ 1/J` with the running mass `m(β) = 2·e^(−(12π²/11)β)`: the free propagator with the running mass in the symbol `J = 2(1−cos k) + m(β)²`. Combined with `running_hsym` and `fp_symbol_running_pos`, this is the FSS infrared bound closed around the derived running mass — the volume-uniform statement the mass gap's continuum survival needs.
 
@@ -359,7 +359,7 @@ $$wilson\_reflection\_self\_adjoint : {m : \mathbb{N}} (\theta : Fin m \to \math
 
 **Statement.**
 
-$$volume\_uniform\_covariance\_bound : {E : \mathrm{Type}} [NormedAddCommGroup E] [InnerProductSpace \mathbb{R} E] (\Theta : \mathbb{N} \to E \to _l _i [\mathbb{R}] E) (\Theta lim : E \to _l _i [\mathbb{R}] E) (\chi : E) (hpos : \forall N, 0 \le ⟪\chi , \Theta N \chi ⟫\_\mathbb{R}) (hlim : Filter.Tendsto (\lambda N.\ ⟪\chi , \Theta N \chi ⟫\_\mathbb{R}) Filter.atTop (nhds (⟪\chi , \Theta lim \chi ⟫\_\mathbb{R}))) : ⟪\chi , \Theta lim \chi ⟫\_\mathbb{R} \le ⟪\chi , \chi ⟫\_\mathbb{R}$$
+$$volume\_uniform\_covariance\_bound : {E : \mathrm{Type}} [NormedAddCommGroup E] [InnerProductSpace \mathbb{R} E] (\Theta : \mathbb{N} \to E \to _{li} [\mathbb{R}] E) (\Theta lim : E \to _{li} [\mathbb{R}] E) (\chi : E) (hpos : \forall N, 0 \le \langle \chi , \Theta N \chi \rangle \_\mathbb{R}) (hlim : Filter.Tendsto (\lambda N.\ \langle \chi , \Theta N \chi \rangle \_\mathbb{R}) Filter.atTop (nhds (\langle \chi , \Theta lim \chi \rangle \_\mathbb{R}))) : \langle \chi , \Theta lim \chi \rangle \_\mathbb{R} \le \langle \chi , \chi \rangle \_\mathbb{R}$$
 
 **The volume-uniform character covariance bound (the FSS thermodynamic-limit step).** The finite-volume covariance bound (each volume `N`, from the finite-volume reflected-correlation positivity `hpos` + the Cauchy–Schwarz) plus the pointwise convergence of the reflected correlation to the infinite-volume value gives the infinite-volume covariance bound `⟪χ, Θ∞ χ⟫ ≤ ⟪χ, χ⟫`. The single remaining input is the finite-volume `hpos` — the measure→kernel connection (the `hΘ`): that the gauge-field Gibbs measure's reflected correlation is the Wilson kernel's quadratic form, which `QM.wilson_kernel_posdef` already proves is PSD.
 
@@ -383,7 +383,7 @@ $$reflected\_correlation\_os3 : {m : \mathbb{N}} (\theta : Fin m \to \mathbb{R})
 
 **Statement.**
 
-$$latticeReflection : {m : \mathbb{N}} [NeZero m] : (PiLp 2 (\lambda \_\,:\,Fin\,m.\ \mathbb{R})) \to _l _i [\mathbb{R}] (PiLp 2 (\lambda \_\,:\,Fin\,m.\ \mathbb{R})) where toLinearMap$$
+$$latticeReflection : {m : \mathbb{N}} [NeZero m] : (PiLp 2 (\lambda \_\,:\,Fin\,m.\ \mathbb{R})) \to _{li} [\mathbb{R}] (PiLp 2 (\lambda \_\,:\,Fin\,m.\ \mathbb{R})) where toLinearMap$$
 
 **The geometric lattice reflection (the OS reflection)** — `f ↦ f ∘ (−·)` on the ℓ² space `PiLp 2 (Fin m → ℝ)`, the involution `i ↦ −i`. This IS a linear isometry (the `falk_bruch` `Θ : E →ₗᵢ[ℝ] E`), distinct from `wilsonReflection` (the kernel).
 
@@ -399,7 +399,7 @@ $$latticeLaplacian : {m : \mathbb{N}} [NeZero m] : (PiLp 2 (\lambda \_\,:\,Fin\,
 
 **Statement.**
 
-$$fss\_ir\_bound\_geometric : (\beta : \mathbb{R}) (k m : \mathbb{N}) [NeZero m] (m\beta : \mathbb{R}) (hm\beta : m\beta = 2 \cdot \exp (-(12 \cdot \pi ^ 2 / 11) \cdot \beta )) (f : PiLp 2 (\lambda \_\,:\,Fin\,m.\ \mathbb{R})) (hpos : 0 \le ⟪f, latticeReflection f⟫\_\mathbb{R}) (J : \mathbb{R}) (hJ : 0 < J) (hsym : ⟪f, (latticeLaplacian (m$$
+$$fss\_ir\_bound\_geometric : (\beta : \mathbb{R}) (k m : \mathbb{N}) [NeZero m] (m\beta : \mathbb{R}) (hm\beta : m\beta = 2 \cdot \exp (-(12 \cdot \pi ^ 2 / 11) \cdot \beta )) (f : PiLp 2 (\lambda \_\,:\,Fin\,m.\ \mathbb{R})) (hpos : 0 \le \langle f, latticeReflection f\rangle \_\mathbb{R}) (J : \mathbb{R}) (hJ : 0 < J) (hsym : \langle f, (latticeLaplacian (m$$
 
 **The FSS infrared bound for the geometric reflection, conditional on OS3.** The concrete `su2_running_mass_momentum_bound` instantiated to `Θ = latticeReflection` and `L = latticeLaplacian` on `PiLp 2`, with the running mass `m(β) = 2·e^(−(12π²/11)β)`. The only remaining hypothesis is `hpos`, the OS3 reflection positivity (the physical reflection-positivity axiom).
 
@@ -415,7 +415,7 @@ $$os3\_reflection\_positivity\_half : {m : \mathbb{N}} [NeZero m] (f : Fin m \to
 
 **Statement.**
 
-$$latticeReflection\_inner : {m : \mathbb{N}} [NeZero m] (f : PiLp 2 (\lambda \_\,:\,Fin\,m.\ \mathbb{R})) : ⟪f, latticeReflection f⟫\_\mathbb{R} = \sum i : Fin m, (WithLp.ofLp f) i \cdot (WithLp.ofLp f) (-i)$$
+$$latticeReflection\_inner : {m : \mathbb{N}} [NeZero m] (f : PiLp 2 (\lambda \_\,:\,Fin\,m.\ \mathbb{R})) : \langle f, latticeReflection f\rangle \_\mathbb{R} = \sum i : Fin m, (WithLp.ofLp f) i \cdot (WithLp.ofLp f) (-i)$$
 
 **The geometric reflection's quadratic form** — `⟪f, latticeReflection f⟫ = Σᵢ fᵢ·f(−i)`, the ℓ² form the OS3 reflection positivity quantifies over. This is the concrete shape of the `hpos` hypothesis.
 
@@ -423,7 +423,7 @@ $$latticeReflection\_inner : {m : \mathbb{N}} [NeZero m] (f : PiLp 2 (\lambda \_
 
 **Statement.**
 
-$$fss\_hpos\_one\_sided : {m : \mathbb{N}} [NeZero m] (f : PiLp 2 (\lambda \_\,:\,Fin\,m.\ \mathbb{R})) (hsupp : \forall i : Fin m, (WithLp.ofLp f) i \ne 0 \to (WithLp.ofLp f) (-i) = 0) : 0 \le ⟪f, latticeReflection f⟫\_\mathbb{R}$$
+$$fss\_hpos\_one\_sided : {m : \mathbb{N}} [NeZero m] (f : PiLp 2 (\lambda \_\,:\,Fin\,m.\ \mathbb{R})) (hsupp : \forall i : Fin m, (WithLp.ofLp f) i \ne 0 \to (WithLp.ofLp f) (-i) = 0) : 0 \le \langle f, latticeReflection f\rangle \_\mathbb{R}$$
 
 **The OS3 `hpos` discharge for the one-side-supported field** — the geometric reflection's quadratic form is `Σᵢ fᵢ·f(−i)` (by `latticeReflection_inner`), which vanishes for one-side-supported `f` (by `os3_reflection_positivity_half`), hence `0 ≤ ⟪f, latticeReflection f⟫`. This is the concrete `hpos` the FSS chain needs, stated on the ℓ² where the reflection/Laplacian live.
 
@@ -431,7 +431,7 @@ $$fss\_hpos\_one\_sided : {m : \mathbb{N}} [NeZero m] (f : PiLp 2 (\lambda \_\,:
 
 **Statement.**
 
-$$fss\_ir\_bound\_geometric\_one\_sided : (\beta : \mathbb{R}) (k m : \mathbb{N}) [NeZero m] (m\beta : \mathbb{R}) (hm\beta : m\beta = 2 \cdot \exp (-(12 \cdot \pi ^ 2 / 11) \cdot \beta )) (f : PiLp 2 (\lambda \_\,:\,Fin\,m.\ \mathbb{R})) (hsupp : \forall i : Fin m, (WithLp.ofLp f) i \ne 0 \to (WithLp.ofLp f) (-i) = 0) (J : \mathbb{R}) (hJ : 0 < J) (hsym : ⟪f, (latticeLaplacian (m$$
+$$fss\_ir\_bound\_geometric\_one\_sided : (\beta : \mathbb{R}) (k m : \mathbb{N}) [NeZero m] (m\beta : \mathbb{R}) (hm\beta : m\beta = 2 \cdot \exp (-(12 \cdot \pi ^ 2 / 11) \cdot \beta )) (f : PiLp 2 (\lambda \_\,:\,Fin\,m.\ \mathbb{R})) (hsupp : \forall i : Fin m, (WithLp.ofLp f) i \ne 0 \to (WithLp.ofLp f) (-i) = 0) (J : \mathbb{R}) (hJ : 0 < J) (hsym : \langle f, (latticeLaplacian (m$$
 
 **The FSS infrared bound, `hpos` discharged for the one-side-supported field.** The concrete `fss_ir_bound_geometric` with its OS3 hypothesis `hpos` supplied by `fss_hpos_one_sided`: for a one-side-supported `f` the reflection positivity holds (the ℓ² form vanishes), so the normalized two-point function is bounded by the running-mass free propagator `1/(2(1−cos k) + m(β)²)`. This is the volume-uniform FSS estimate with the reflection positivity axiom discharged.
 
@@ -463,7 +463,7 @@ $$momentumMode : (k m : \mathbb{N}) : PiLp 2 (\lambda \_\,:\,Fin\,m.\ \mathbb{R}
 
 **Statement.**
 
-$$mode\_hL : (k m : \mathbb{N}) [NeZero m] : ⟪momentumMode k m, latticeLaplacian (m$$
+$$mode\_hL : (k m : \mathbb{N}) [NeZero m] : \langle momentumMode k m, latticeLaplacian (m$$
 
 **The momentum mode's Laplacian symbol** — `⟪χ_k, L χ_k⟫ = 2(1−cos(2πk/m))·⟪χ_k, χ_k⟫`, the ℓ² `hL` for the mode (the `PiLp 2` inner product reduces to the finite sum `cyclic_fourier_hL_uncond`).
 
@@ -471,7 +471,7 @@ $$mode\_hL : (k m : \mathbb{N}) [NeZero m] : ⟪momentumMode k m, latticeLaplaci
 
 **Statement.**
 
-$$fss\_ir\_bound\_mode : (\beta : \mathbb{R}) (k m : \mathbb{N}) [NeZero m] (hk : k \ne 0) (m\beta : \mathbb{R}) (hm\beta : m\beta = 2 \cdot \exp (-(12 \cdot \pi ^ 2 / 11) \cdot \beta )) : \frac{⟪momentumMode k m, latticeReflection (momentumMode k m)⟫\_\mathbb{R}}{⟪momentumMode k m, (latticeLaplacian (m}$$
+$$fss\_ir\_bound\_mode : (\beta : \mathbb{R}) (k m : \mathbb{N}) [NeZero m] (hk : k \ne 0) (m\beta : \mathbb{R}) (hm\beta : m\beta = 2 \cdot \exp (-(12 \cdot \pi ^ 2 / 11) \cdot \beta )) : \frac{\langle momentumMode k m, latticeReflection (momentumMode k m)\rangle \_\mathbb{R}}{\langle momentumMode k m, (latticeLaplacian (m}$$
 
 **The momentum-mode FSS infrared bound, all hypotheses discharged.** The concrete `fss_ir_bound_geometric` instantiated to `f = momentumMode k m` (the mode `χ_k`), with `hpos` supplied by `mode_reflection_positivity` (the mode is even under reflection), `hsym` by `running_hsym` + `mode_hL`, `hJ` by `fp_symbol_running_pos`, and `hLpos` by `cyclic_mode_norm_pos`. The normalized two-point function is bounded by the running-mass free propagator `1/(2(1−cos(2πk/m)) + m(β)²)`.
 
@@ -591,7 +591,7 @@ $$freePropagatorDecay : (m\beta : \mathbb{R}) (G : \mathbb{Z} \to \mathbb{R}) : 
 
 **Statement.**
 
-$$su2\_character\_volume\_uniform\_fss : {m : \mathbb{N}} [NeZero m] (\theta : Fin m \to \mathbb{R}) (\beta : \mathbb{R}) (h\beta : 0 \le \beta ) (\chi : PiLp 2 (\lambda \_\,:\,Fin\,m.\ \mathbb{R})) (J : \mathbb{R}) (hJ : 0 < J) (h\Theta : ⟪\chi , latticeReflection \chi ⟫\_\mathbb{R} = \sum i : Fin m, \sum j : Fin m, (WithLp.ofLp \chi ) i \cdot (WithLp.ofLp \chi ) j \cdot wilsonKernel \theta \beta i j) (hsym : ⟪\chi , (latticeLaplacian (m$$
+$$su2\_character\_volume\_uniform\_fss : {m : \mathbb{N}} [NeZero m] (\theta : Fin m \to \mathbb{R}) (\beta : \mathbb{R}) (h\beta : 0 \le \beta ) (\chi : PiLp 2 (\lambda \_\,:\,Fin\,m.\ \mathbb{R})) (J : \mathbb{R}) (hJ : 0 < J) (h\Theta : \langle \chi , latticeReflection \chi \rangle \_\mathbb{R} = \sum i : Fin m, \sum j : Fin m, (WithLp.ofLp \chi ) i \cdot (WithLp.ofLp \chi ) j \cdot wilsonKernel \theta \beta i j) (hsym : \langle \chi , (latticeLaplacian (m$$
 
 **The volume-uniform SU(2)-character FSS join (the open Clay rung, stated honestly).** For a one-side field `χ` on the ℓ², if the geometric reflection's correlation equals the Wilson kernel's quadratic form (`hΘ`), then the Wilson-kernel PSD (`wilson_kernel_posdef`) supplies the OS3 `hpos`, and the FSS join gives `⟪χ,Θχ⟫ ≤ ⟪χ,(L+2·id)χ⟫/J` with `J` volume-independent. The single remaining input is `hΘ` — the genunine geometric-reflection ⇔ Wilson-kernel connection (NOT the kernel reflection's definition, which is the label-inflation trap).
 
@@ -599,7 +599,7 @@ $$su2\_character\_volume\_uniform\_fss : {m : \mathbb{N}} [NeZero m] (\theta : F
 
 **Statement.**
 
-$$hTheta\_false : (\beta : \mathbb{R}) (h\beta : 0 < \beta ) : \neg (\forall (\theta : Fin 1 \to \mathbb{R}) (\chi : PiLp 2 (\lambda \_\,:\,Fin\,1.\ \mathbb{R})), ⟪\chi , latticeReflection \chi ⟫\_\mathbb{R} = \sum i : Fin 1, \sum j : Fin 1, (WithLp.ofLp \chi ) i \cdot (WithLp.ofLp \chi ) j \cdot wilsonKernel \theta \beta i j)$$
+$$hTheta\_false : (\beta : \mathbb{R}) (h\beta : 0 < \beta ) : \neg (\forall (\theta : Fin 1 \to \mathbb{R}) (\chi : PiLp 2 (\lambda \_\,:\,Fin\,1.\ \mathbb{R})), \langle \chi , latticeReflection \chi \rangle \_\mathbb{R} = \sum i : Fin 1, \sum j : Fin 1, (WithLp.ofLp \chi ) i \cdot (WithLp.ofLp \chi ) j \cdot wilsonKernel \theta \beta i j)$$
 
 **The `hΘ` hypothesis is FALSE as stated (kernel-checked).** The geometric site reflection (`i ↦ −i`, giving `⟪χ, Θχ⟫ = Σᵢ χᵢ·χ(−i)` by `latticeReflection_inner`) is NOT the gauge-angle Wilson kernel (`exp(2β cos(θᵢ−θⱼ))`). For `m = 1` the reflection is the identity so the left side is `χ₀²`, while the kernel form is `χ₀²·exp(2β)`, and `exp(2β) ≠ 1` for `β > 0`. This is the label-inflation trap: the honest input is the measure→kernel `transferFactorization`, not this ℓ² site/angle equality.
 
@@ -671,7 +671,7 @@ $$os3\_weyl\_positivity : {\iota : \mathrm{Type}} [MeasurableSpace \iota ] (\nu 
 
 **Statement.**
 
-$$lpReflection : {\iota : \mathrm{Type}} [MeasurableSpace \iota ] (\nu : MeasureTheory.Measure \iota ) (\theta : \iota ≃ \iota ) (h\theta : MeasureTheory.MeasurePreserving \theta \nu \nu ) : (MeasureTheory.Lp \mathbb{R} 2 \nu ) \to _l _i [\mathbb{R}] (MeasureTheory.Lp \mathbb{R} 2 \nu ) where toLinearMap$$
+$$lpReflection : {\iota : \mathrm{Type}} [MeasurableSpace \iota ] (\nu : MeasureTheory.Measure \iota ) (\theta : \iota ≃ \iota ) (h\theta : MeasureTheory.MeasurePreserving \theta \nu \nu ) : (MeasureTheory.Lp \mathbb{R} 2 \nu ) \to _{li} [\mathbb{R}] (MeasureTheory.Lp \mathbb{R} 2 \nu ) where toLinearMap$$
 
 **The geometric reflection on the measure L² space** — `f ↦ f ∘ θ` for a measure-preserving involution `θ`, a linear isometry on `Lp ℝ 2 ν` (the `fss_join` `Θ : E →ₗᵢ[ℝ] E` on the measure space).
 
@@ -727,7 +727,7 @@ $$continuum\_mass\_gap\_of\_uniform\_antitone : (m : \mathbb{N} \to \mathbb{R}) 
 
 **Statement.**
 
-$$norm\_le\_norm\_of\_isometry\_quadratic : {E F : \mathrm{Type}} [NormedAddCommGroup E] [InnerProductSpace \mathbb{R} E] [CompleteSpace E] [NormedAddCommGroup F] [InnerProductSpace \mathbb{R} F] [CompleteSpace F] (T : E \to L[\mathbb{R}] E) (S : F \to L[\mathbb{R}] F) (hT : T.IsSymmetric) (hS : S.IsSymmetric) (\iota : E \to _l _i [\mathbb{R}] F) (hquad : \forall f : E, T.reApplyInnerSelf f = S.reApplyInnerSelf (\iota f)) : \| T\| \le \| S\|$$
+$$norm\_le\_norm\_of\_isometry\_quadratic : {E F : \mathrm{Type}} [NormedAddCommGroup E] [InnerProductSpace \mathbb{R} E] [CompleteSpace E] [NormedAddCommGroup F] [InnerProductSpace \mathbb{R} F] [CompleteSpace F] (T : E \to L[\mathbb{R}] E) (S : F \to L[\mathbb{R}] F) (hT : T.IsSymmetric) (hS : S.IsSymmetric) (\iota : E \to _{li} [\mathbb{R}] F) (hquad : \forall f : E, T.reApplyInnerSelf f = S.reApplyInnerSelf (\iota f)) : \| T\| \le \| S\|$$
 
 **Step 1 (abstract): operator-norm monotonicity under an isometric embedding.** If a symmetric operator `T` on `E` embeds isometrically into a symmetric operator `S` on `F` preserving the quadratic form (`reApplyInnerSelf`), then `‖T‖ ≤ ‖S‖` — the smaller space's spectral radius does not exceed the larger's. This is the variational monotonicity (Rayleigh quotient) that makes the mass gap antitone in the volume.
 
@@ -735,7 +735,7 @@ $$norm\_le\_norm\_of\_isometry\_quadratic : {E F : \mathrm{Type}} [NormedAddComm
 
 **Statement.**
 
-$$zeroExtendSucc : {V : \mathbb{N}} : (PiLp 2 (\lambda \_\,:\,Fin\,V.\ \mathbb{R})) \to _l _i [\mathbb{R}] (PiLp 2 (\lambda \_\,:\,Fin\,(V+1).\ \mathbb{R})) where toLinearMap$$
+$$zeroExtendSucc : {V : \mathbb{N}} : (PiLp 2 (\lambda \_\,:\,Fin\,V.\ \mathbb{R})) \to _{li} [\mathbb{R}] (PiLp 2 (\lambda \_\,:\,Fin\,(V+1).\ \mathbb{R})) where toLinearMap$$
 
 **The one-step zero-extension isometry** — the ℓ² space on `Fin V` embeds isometrically into `Fin (V+1)` by extending by zero on the last coordinate. This is the compression embedding whose quadratic-form preservation gives the transfer matrix's volume-monotonicity `λ₁(V) ≤ λ₁(V+1)`.
 
@@ -783,7 +783,7 @@ $$transferMatrixCLM\_symmetric : {m : \mathbb{N}} (\theta : Fin m \to \mathbb{R}
 
 **Statement.**
 
-$$transfer\_inner\_eq\_quadratic : {m : \mathbb{N}} (\theta : Fin m \to \mathbb{R}) (\beta : \mathbb{R}) (f : PiLp 2 (\lambda \_\,:\,Fin\,m.\ \mathbb{R})) : ⟪transferMatrixCLM \theta \beta f, f⟫\_\mathbb{R} = \sum i : Fin m, \sum j : Fin m, WithLp.ofLp f i \cdot WithLp.ofLp f j \cdot wilsonKernel \theta \beta i j$$
+$$transfer\_inner\_eq\_quadratic : {m : \mathbb{N}} (\theta : Fin m \to \mathbb{R}) (\beta : \mathbb{R}) (f : PiLp 2 (\lambda \_\,:\,Fin\,m.\ \mathbb{R})) : \langle transferMatrixCLM \theta \beta f, f\rangle \_\mathbb{R} = \sum i : Fin m, \sum j : Fin m, WithLp.ofLp f i \cdot WithLp.ofLp f j \cdot wilsonKernel \theta \beta i j$$
 
 **The transfer matrix's inner product equals its quadratic form** — `⟪T f, f⟫ = Σᵢⱼ fᵢ fⱼ K(i,j)`.
 

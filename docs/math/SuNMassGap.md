@@ -3,7 +3,7 @@
 
 This file carries the general-N pieces of the Clay existence/mass-gap tail: the SU(N) Wilson action
 (the real part of the fundamental character), its bound, and the fundamental character with its Weyl
-denominator — the input for the general-N heat kernel Σ_λ d_λ χ_λ e^(−C₂(λ)β) and the N-dependent mass
+denominator — the input for the general-N heat kernel `Σ_λ d_λ χ_λ e^(−C₂(λ)β)` and the N-dependent mass
 constant m(N) (reducing to 1/4 at N=2 and the SU(3) value at N=3).
 
 The SU(2)/SU(3) ladders are DONE (Su3Casimir.lean); this file lifts them, it does not re-derive them.

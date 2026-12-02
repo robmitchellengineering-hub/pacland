@@ -24,11 +24,11 @@ SYMBOLS = [
     ("⟶", r"\longrightarrow"), ("↑", r"\uparrow"), ("↓", r"\downarrow"), ("↦", r"\mapsto"),
     # logic + algebra
     ("∧", r"\land"), ("∨", r"\lor"), ("¬", r"\neg"), ("⊕", r"\oplus"), ("⊗", r"\otimes"),
-    ("⟨", r"\langle"), ("⟩", r"\rangle"), ("‖", r"\|"), ("⊥", r"\bot"), ("⊢", r"\vdash"),
+    ("⟨", r"\langle"), ("⟩", r"\rangle"), ("⟪", r"\langle"), ("⟫", r"\rangle"), ("‖", r"\|"), ("⊥", r"\bot"), ("⊢", r"\vdash"),
     ("≡", r"\equiv"), ("∠", r"\angle"), ("⌈", r"\lceil"), ("⌉", r"\rceil"),
     ("⌊", r"\lfloor"), ("⌋", r"\rfloor"),
     # number sets + calligraphic
-    ("ℝ", r"\mathbb{R}"), ("ℂ", r"\mathbb{C}"), ("ℕ", r"\mathbb{N}"), ("ℤ", r"\mathbb{Z}"),
+    ("ℝ", r"\mathbb{R}"), ("ℂ", r"\mathbb{C}"), ("ℕ", r"\mathbb{N}"), ("ℤ", r"\mathbb{Z}"), ("ℓ", r"\ell"),
     ("ℚ", r"\mathbb{Q}"), ("ℍ", r"\mathbb{H}"), ("𝒜", r"\mathcal{A}"), ("𝒢", r"\mathcal{G}"),
     # subscripts (order after the letters they attach to is fine; these are standalone)
     ("₀", r"_0"), ("₁", r"_1"), ("₂", r"_2"), ("₃", r"_3"), ("₄", r"_4"),
