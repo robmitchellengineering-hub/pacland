@@ -72,11 +72,11 @@ def convert(md_path, tex_path):
             i = j
             continue
         if s.startswith('### '):
-            out.append(r'\subsection*{' + inline(s[4:]) + '}')
+            out.append(r'\subsection{' + inline(s[4:]) + '}')
         elif s.startswith('## '):
-            out.append(r'\section*{' + inline(s[3:]) + '}')
+            out.append(r'\section{' + inline(s[3:]) + '}')
         elif s.startswith('# '):
-            out.append(r'\section*{' + inline(s[2:]) + '}')
+            out.append(r'\section{' + inline(s[2:]) + '}')
         elif s.startswith('$$'):
             body = s[2:].rstrip('$$')
             out.append(r'\begin{center}\small $' + body + r'$\end{center}')
