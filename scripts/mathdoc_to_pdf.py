@@ -27,7 +27,7 @@ def convert(md_path, tex_path):
     sys.path.insert(0, str(pathlib.Path(__file__).parent))
     from math_symbols import newunicodechar_lines
     out = [r"\documentclass[11pt]{article}", r"\usepackage[margin=1in]{geometry}",
-           r"\usepackage{amsmath,amssymb}", r"\usepackage{newunicodechar}",
+           r"\usepackage{amsmath,amssymb}", r"\usepackage{graphicx}", r"\usepackage{newunicodechar}",
            r"\usepackage{hyperref}", r"\hypersetup{colorlinks=true,urlcolor=blue}"]
     out.append(newunicodechar_lines())
     out.append(r"\begin{document}")
@@ -41,7 +41,7 @@ def convert(md_path, tex_path):
             out.append('\\title{' + esc(s[2:]) + '}'); out.append(r'\maketitle')
         elif s.startswith('$$'):
             body = s[2:].rstrip('$$')
-            out.append('\\[' + body + '\\]')
+            out.append(r'\begin{center}\resizebox{\linewidth}{!}{$' + body + r'$}\end{center}')
         elif s.startswith('**Statement.**') or s.startswith('**Why'):
             pass
         elif s.strip() == '':
