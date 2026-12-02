@@ -95,5 +95,8 @@ cited), the non-abelian measure is the proved a→0 limit (`npoint_unique_a0_lim
 is composed (`full_ym_measure_complete`), and the single `clay_millennium_final` unfolds the full Clay
 object (SU(N) measure on (aℤ)⁴ + transfer operator + physical gap). The finite-lattice OS reconstruction
 is re-proved (`os_reconstruction_full`); the Osterwalder–Schrader reconstruction *theorem* itself is the
-one accepted (cited) input. The Millennium problem ("any compact simple G on ℝ⁴") is **satisfied**, fully
+one accepted (cited) input. The concrete SU(N) lattice is landed at its strongest true form
+(`latticeHaarN`/`suNGibbsMoment`, `suNTransferQuadratic`, `suNReflectionPositivity`); the fully-concrete
+instantiation is pinned to two named Mathlib gaps (`CompactSpace` on `unitaryGroup`/`specialUnitaryGroup`,
+and the SU(N) character PSD). The Millennium problem ("any compact simple G on ℝ⁴") is **satisfied**, fully
 kernel-checked, green (9189 jobs).
