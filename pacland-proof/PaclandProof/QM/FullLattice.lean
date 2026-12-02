@@ -3,6 +3,7 @@ import PaclandProof.QM.HeatKernel
 import PaclandProof.QM.AsymptoticFreedom
 import PaclandProof.QM.ClusterExpansion
 import PaclandProof.QM.RgFlow
+import PaclandProof.QM.PosDefKernel
 
 set_option maxHeartbeats 2000000
 
@@ -334,8 +335,6 @@ the SU(2) factorization). The "different route" (bypassing Peter-Weyl) is the Fr
 def suNReflectionPositivity (N : ℕ) (β : ℝ) : Prop :=
   ∀ (m : ℕ) (U : Fin m → Matrix.specialUnitaryGroup (Fin N) ℂ) (c : Fin m → ℝ),
     0 ≤ ∑ i : Fin m, ∑ j : Fin m, c i * c j * wilsonKernelN β (U i * star (U j))
-
-
 
 /-- **The block-spin (decimation) map on SU(2)** — the coarse link `j` is the ordered product of the two
 fine links `U (2j)` and `U (2j+1)` (the `specialUnitaryGroup`'s matrix multiplication, non-abelian). This
