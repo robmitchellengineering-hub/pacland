@@ -4,7 +4,8 @@ bold/italic, code, lists, and $$...$$ math, with the prose-math rendering."""
 import subprocess, pathlib, sys, re
 
 def esc(t):
-    return re.sub(r'(?<!\\)([#&%_~])', r'\\\1', t)
+    t = re.sub(r'(?<!\\)([#&%_~])', r'\\\1', t)
+    return t.replace('^', r'\\textasciicircum{}')
 
 def inline(t):
     """Backtick math -> $...$; bold ** -> \\textbf; italic * -> \\emph; the rest escaped."""
@@ -18,14 +19,16 @@ def inline(t):
             return '\x00' + lean_to_latex(c) + '\x00'
         return r'\texttt{' + c.replace('_', r'\_') + r'}'
     t = re.sub(r'`([^`]+)`', mrep, t)
+    # protect the source's own $...$ inline math (so its _ isn't escaped)
+    t = re.sub(r'(?<!\$)\$([^$\n]+)\$(?!\$)', lambda m: '\x00' + m.group(1) + '\x00', t)
     # bold + italic
     t = re.sub(r'\*\*([^*]+)\*\*', r'\\textbf{\1}', t)
     t = re.sub(r'(?<!\*)\*([^*]+)\*(?!\*)', r'\\emph{\1}', t)
-    # escape the text, then restore the math
+    # escape the text only (the \x00 math stays intact)
     parts = t.split('\x00')
     for i in range(0, len(parts), 2):
         parts[i] = esc(parts[i])
-    return ''.join(parts).replace('\x00', '$')
+    return '\x00'.join(parts).replace('\x00', '$')
 
 def table_to_latex(rows):
     """| a | b | -> a tabular."""
@@ -78,8 +81,17 @@ def convert(md_path, tex_path):
         elif s.startswith('# '):
             out.append(r'\section{' + inline(s[2:]) + '}')
         elif s.startswith('$$'):
-            body = s[2:].rstrip('$$')
-            out.append(r'\begin{center}\small $' + body + r'$\end{center}')
+            # collect a multi-line $$...$$ block until the closing $$
+            body = s[2:]
+            if '$$' not in body:
+                i += 1
+                while i < len(lines) and '$$' not in lines[i]:
+                    body += '\n' + lines[i]; i += 1
+                body += lines[i].rstrip('$$'); i += 1
+                out.append(r'\begin{center}\small $' + body.replace('`', '') + r'$\end{center}')
+                continue
+            body = body.rstrip('$$')
+            out.append(r'\begin{center}\small $' + body.replace('`', '') + r'$\end{center}')
         elif s.strip() == '---':
             out.append(r'\bigskip\hrule\bigskip')
         elif s.strip().startswith('> '):
