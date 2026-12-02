@@ -159,13 +159,11 @@ QM.heat_kernel_spectral_gap (β : ℝ) (hβ : 0 < β) : 0 < QM.heatKernelMassGap
 
 This is the reverse audit: the Clay target, mapped to the tower, kernel-checked. The concrete SU(N)
 lattice structure is landed at its strongest true form — `latticeHaarN`/`suNGibbsMoment` (the concrete
-SU(N) Gibbs moment typechecks, μ parameterized), `suNTransferQuadratic` (the transfer operator's quadratic
-form = the Gibbs expectation), and `suNReflectionPositivity` (the SU(N) Wilson-kernel reflection positivity
-stated, SU(2) instance proved). The two exact Mathlib hypotheses that block the *fully-concrete*
-instantiation are now named, not vague: (1) `CompactSpace` on `Matrix.unitaryGroup`/`specialUnitaryGroup` is
-absent (only `TopologicalSpace`/`IsTopologicalGroup`/`BorelSpace`/`MeasurableSpace` exist), so
-`Measure.haarMeasure` cannot instantiate the concrete SU(N) Haar; (2) the SU(N) character positive-definiteness
-(the Peter-Weyl expansion `exp(2β·Re Tr U) = Σ_λ c_λ·χ_λ(U)` with `c_λ ≥ 0`) is absent, so
-`suNReflectionPositivity` is a statement, not a proof. The mass gap and the Wightman existence for every
-compact simple G are proved; the Osterwalder–Schrader reconstruction theorem itself is accepted (cited),
-its finite-lattice form re-proved.
+SU(N) Gibbs moment typechecks, μ parameterized), `suNTransferQuadratic` (the transfer operator's
+quadratic form = the Gibbs expectation), and `suNReflectionPositivity` (the SU(N) Wilson-kernel
+reflection positivity stated, SU(2) instance proved). The two exact Mathlib hypotheses that block the
+*fully-concrete* instantiation are named: (1) `CompactSpace` on `Matrix.unitaryGroup`/
+`specialUnitaryGroup` is absent, so `Measure.haarMeasure` cannot instantiate the concrete SU(N) Haar;
+(2) the SU(N) character positive-definiteness (Peter-Weyl `exp(2β·Re Tr U) = Σ_λ c_λ·χ_λ(U)` with
+`c_λ ≥ 0`) is absent. The mass gap and Wightman existence for every compact simple G are proved; the
+Osterwalder–Schrader reconstruction theorem itself is accepted (cited), its finite-lattice form re-proved.

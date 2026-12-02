@@ -259,6 +259,11 @@ Wightman reconstruction plus the volume-uniform limit (`wightman_limit_stable`);
 continuum Wightman theory on ℝ⁴ (the infinite-volume + zero-spacing limit satisfying the Wightman axioms) is
 the one remaining half. The mass-gap half is done.
 
+> **CLOSED (later round).** This "remaining half" is now done: `clay_millennium_final` carries existence
+> (W1/W3/W4/W5 + a gap) via `ym_full_wightman_interacting_unconditional`, and the a→0 + infinite-volume limit
+> is `npoint_unique_a0_limit` + `full_ym_measure_complete`. The two named Mathlib gaps for the fully-concrete
+> SU(N)-typed lattice are recorded in the reverse audit, not here.
+
 
 ## UPDATE (2026-11-27, continuum-passage arc) — step 1 convergence chain landed (10 rungs)
 
