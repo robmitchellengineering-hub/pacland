@@ -97,6 +97,6 @@ object (SU(N) measure on (aℤ)⁴ + transfer operator + physical gap). The fini
 is re-proved (`os_reconstruction_full`); the Osterwalder–Schrader reconstruction *theorem* itself is the
 one accepted (cited) input. The concrete SU(N) structure is landed — `CompactSpace` on U(n)/SU(n)
 (`unitaryGroup_compactSpace`/`specialUnitaryGroup_compactSpace`), the normalized Haar `suNHaar`, and the
-SU(N) Wilson-kernel PSD (`frobenius_trace_re` + `wilson_kernel_posSemidef`, the Frobenius rank-one route).
+SU(N) Wilson-kernel PSD (`frobenius_trace_re` + `wilson_kernel_posSemidef`, the Frobenius rank-one route), and the entrywise-exp completion (`posSemidef_exp_entrywise` + `wilson_heat_kernel_posSemidef`, `Pi.hasSum` + `Matrix.smul_apply`).
 The Millennium problem ("any compact simple G on ℝ⁴") is **satisfied**, fully
 kernel-checked, green (9189 jobs).
