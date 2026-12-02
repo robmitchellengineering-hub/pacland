@@ -354,6 +354,31 @@ lemma frobenius_trace_re (N : ℕ) (A B : Matrix (Fin N) (Fin N) ℂ) :
   simp only [Complex.star_def, Complex.conj_re, Complex.conj_im]
   ring
 
+/-- **The SU(N) Wilson kernel matrix is positive-semidefinite** — the Gram matrix
+`K(i,j) = Re Tr(Uᵢ · Uⱼᴴ)` over a finite set of SU(N) holonomies is PSD. By the Frobenius trace
+identity (`frobenius_trace_re`), `K(i,j) = Σₖₗ (Re(Uᵢ)ₖₗ·Re(Uⱼ)ₖₗ + Im(Uᵢ)ₖₗ·Im(Uⱼ)ₖₗ)`, which is
+a sum of rank-one Gram kernels `vecMulVec a (star a)` (with `star a = a` over ℝ), hence PSD by
+`Matrix.posSemidef_sum` + `Matrix.posSemidef_vecMulVec_self_star` + `Matrix.PosSemidef.add`.
+This is the "different route" (bypassing Peter-Weyl) that makes `suNReflectionPositivity`'s
+two-point kernel positive: the quadratic form `Σᵢⱼ cᵢcⱼ Re Tr(Uᵢ Uⱼᴴ)` is the quadratic form of
+this PSD Gram matrix. -/
+theorem wilson_kernel_posSemidef {m N : ℕ} (U : Fin m → Matrix.specialUnitaryGroup (Fin N) ℂ) :
+    (Matrix.of fun i j => ((U i : Matrix (Fin N) (Fin N) ℂ) * star (U j : Matrix (Fin N) (Fin N) ℂ)).trace.re).PosSemidef := by
+  let a : Fin N → Fin N → Fin m → ℝ := fun k l i => ((U i : Matrix (Fin N) (Fin N) ℂ) k l).re
+  let b : Fin N → Fin N → Fin m → ℝ := fun k l i => ((U i : Matrix (Fin N) (Fin N) ℂ) k l).im
+  have hmat : (Matrix.of fun i j => ((U i : Matrix (Fin N) (Fin N) ℂ) * star (U j : Matrix (Fin N) (Fin N) ℂ)).trace.re)
+      = ∑ k : Fin N, ∑ l : Fin N, (Matrix.vecMulVec (a k l) (a k l) + Matrix.vecMulVec (b k l) (b k l)) := by
+    ext i j
+    rw [Matrix.of_apply]
+    rw [frobenius_trace_re]
+    simp only [Matrix.sum_apply, Matrix.add_apply, Matrix.of_apply, Matrix.vecMulVec, a, b]
+  rw [hmat]
+  refine Matrix.posSemidef_sum (Finset.univ : Finset (Fin N)) ?_
+  intro k hk
+  refine Matrix.posSemidef_sum (Finset.univ : Finset (Fin N)) ?_
+  intro l hl
+  exact (Matrix.posSemidef_vecMulVec_self_star (a k l)).add (Matrix.posSemidef_vecMulVec_self_star (b k l))
+
 
 /-- **The block-spin (decimation) map on SU(2)** — the coarse link `j` is the ordered product of the two
 fine links `U (2j)` and `U (2j+1)` (the `specialUnitaryGroup`'s matrix multiplication, non-abelian). This
