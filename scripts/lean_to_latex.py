@@ -1,0 +1,26 @@
+#!/usr/bin/env python3
+"""Lean statement -> LaTeX math. Unicode symbols (via the shared table) + lambda/sum.
+Applications stay readable (K i j). Trusted: re-typesets only, never re-states."""
+import re, pathlib, sys
+sys.path.insert(0, str(pathlib.Path(__file__).parent))
+from math_symbols import translate
+
+def lean_to_latex(s: str) -> str:
+    # Type* / Type u -> \mathrm{Type}
+    s = re.sub(r"Type\s*\*", r"\\mathrm{Type}", s)
+    s = re.sub(r"Type\s+u", r"\\mathrm{Type}", s)
+    # lambda: fun a b => E  ->  \lambda a\,b.\ E
+    s = re.sub(r"fun\s+([^=]+?)\s*=>", lambda m: r"\lambda " + "\\,".join(m.group(1).split()) + r".\ ", s)
+    # sum/product binders: ∑ i, E -> \sum_i E
+    s = re.sub(r"∑\s*([a-zA-Zα-ω0-9_']+)\s*,", r"\\sum_{\1} ", s)
+    s = re.sub(r"∏\s*([a-zA-Zα-ω0-9_']+)\s*,", r"\\prod_{\1} ", s)
+    # multiplication
+    s = s.replace("*", r" \cdot ")
+    # unicode -> latex (the glyphs)
+    s = translate(s)
+    s = re.sub(r"\s+", " ", s).strip()
+    return s
+
+if __name__ == "__main__":
+    for line in sys.stdin:
+        print(lean_to_latex(line.strip()))
