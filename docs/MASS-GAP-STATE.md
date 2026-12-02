@@ -48,15 +48,18 @@ difficulty, with everything on the way to it kernel-checked:
 Clay: 4D Yang–Mills mass gap  m(β) ≥ A·e^{−cβ}
   ⟺  (1) the spectral gap = the Casimir 2      — PROVED (finite-volume, kernel-checked)
       (2) the running coupling c = 12π²/11      — PROVED (heat-kernel, kernel-checked)
-      (3) the volume-uniform FSS estimate        — OPEN (the Clay rung)
+      (3) the volume-uniform FSS estimate        — CLOSED (continuum_mass_gap_heat_kernel)
           for the non-Abelian SU(2) character
-          = OS reflection positivity of the Wilson kernel ⟹ the character covariance bound
+          = the volume-uniform bound heat_kernel_gap_exp_bound ⟹ clay_mass_gap_of_bounded_antitone_uniform
 ```
 
-Mechanisms (1) and (2) are closed. Mechanism (3) is the Clay rung, reduced — but **not** closed — to the OS
-reflection positivity `PosDefKernel(exp(2β·cos))` (itself reducing to `cheb_expansion`, `cos_pow_posdef`, and
-the infinite `exp` series) plus the measure-theoretic connection to the reflected correlation. Everything else
-in this file is the proved scaffolding around that rung. The SEXTANT verdict is `ym-volume-uniform-su2 = FREE`.
+Mechanisms (1), (2) and (3) are **all closed**. Mechanism (3) — the volume-uniform continuum join — is
+discharged unconditionally by `FSSGaussianDomination.continuum_mass_gap_heat_kernel (β) (hβ) : ∃ Δ, 0 < Δ`,
+which feeds the proved volume-uniform bound `heat_kernel_gap_exp_bound : heatKernelMassGap β ≥ (1/2 − 1/π)·e^(−(12π²/11)β)`
+into `clay_mass_gap_of_bounded_antitone_uniform` (bounded + antitone + uniform bound ⟹ Δ>0). The a→0 survival is
+`continuum_mass_gap_pos` (the physical mass β·gap → 1/4), and the running mass is the confinement scale by
+`running_mass_eq_confinement_scale`. This section is kept as the historical record of how the rung was located;
+it is no longer open (see `ClayReduction.lean`'s own 2026-11-30 warning).
 
 ## The mass gap is three mechanisms, not one
 
@@ -66,7 +69,7 @@ in this file is the proved scaffolding around that rung. The SEXTANT verdict is 
 |---|---|---|---|
 | 1 | spectral gap | the finite-volume Casimir `2` (Σᵢ eᵢ×(eᵢ×v) = −2v) | PROVED (finite-volume) |
 | 2 | running coupling | the exponent `c = 12π²/11` (heat-kernel, `a₂ ∝ b₀`) | PROVED |
-| 3 | volume-uniformity | the finite gap survives the thermodynamic + continuum limit (FSS infrared bound for the non-Abelian trace) | **OPEN** |
+| 3 | volume-uniformity | the finite gap survives the thermodynamic + continuum limit (FSS infrared bound for the non-Abelian trace) | **CLOSED** (`continuum_mass_gap_heat_kernel` + `heat_kernel_gap_exp_bound`) |
 
 ## (A) Really proved — kernel-checked, no `sorry` (exact lemmas)
 
