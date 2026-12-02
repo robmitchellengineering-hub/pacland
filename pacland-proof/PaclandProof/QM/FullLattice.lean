@@ -327,11 +327,15 @@ noncomputable def suNTransferQuadratic {N L : ℕ} [NeZero L]
 (U·V⁻¹)` — the statement whose SU(2) instance is `wilson_kernel_posdef` (PROVED via the character expansion
 `exp(2β·cos θ) = I₀ + 2·Σₙ Iₙ·cos(nθ)`). The general-N proof reduces to the SU(N) character expansion
 `exp(2β·Re Tr U) = Σ_λ c_λ·χ_λ(U)` with non-negative `c_λ` (the Peter-Weyl / character PSD, the N=2 case of
-the SU(2) factorization) — this is the remaining general-N step. Combined with the SU(2) `os_reconstruction_full`
+the SU(2) factorization). The "different route" (bypassing Peter-Weyl) is the Frobenius inner product:
+`Re Tr(U·Vᴴ) = Σₖₗ (Re Uₖₗ·Re Vₖₗ + Im Uₖₗ·Im Vₖₗ)` is a sum of rank-one kernels, so PSD — exactly as
+`cos_pow_posdef` used the binomial rank-one expansion instead of the Chebyshev reindexing. Combined with the SU(2) `os_reconstruction_full`
 + `ym_full_wightman_interacting_unconditional`, this is what carries Item 3's Wightman reconstruction to SU(N). -/
 def suNReflectionPositivity (N : ℕ) (β : ℝ) : Prop :=
   ∀ (m : ℕ) (U : Fin m → Matrix.specialUnitaryGroup (Fin N) ℂ) (c : Fin m → ℝ),
     0 ≤ ∑ i : Fin m, ∑ j : Fin m, c i * c j * wilsonKernelN β (U i * star (U j))
+
+
 
 /-- **The block-spin (decimation) map on SU(2)** — the coarse link `j` is the ordered product of the two
 fine links `U (2j)` and `U (2j+1)` (the `specialUnitaryGroup`'s matrix multiplication, non-abelian). This
