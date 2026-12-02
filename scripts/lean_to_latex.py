@@ -14,6 +14,10 @@ def lean_to_latex(s: str) -> str:
     # sum/product binders: ∑ i, E -> \sum_i E
     s = re.sub(r"∑\s*([a-zA-Zα-ω0-9_']+)\s*,", r"\\sum_{\1} ", s)
     s = re.sub(r"∏\s*([a-zA-Zα-ω0-9_']+)\s*,", r"\\prod_{\1} ", s)
+    # standard operators + Bessel function
+    s = s.replace("Real.cos", r"\cos").replace("Real.sin", r"\sin").replace("Real.exp", r"\exp")
+    s = s.replace("Real.log", r"\log").replace("Real.sqrt", r"\sqrt").replace("Real.pi", r"\pi")
+    s = s.replace("besselI", "I")  # besselI n x -> I n x (then application cleanup below)
     # multiplication
     s = s.replace("*", r" \cdot ")
     # unicode -> latex (the glyphs)

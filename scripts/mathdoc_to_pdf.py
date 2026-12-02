@@ -42,7 +42,7 @@ def convert(md_path, tex_path):
             out.append('\\title{' + esc(s[2:]) + '}'); out.append(r'\maketitle')
         elif s.startswith('$$'):
             body = s[2:].rstrip('$$')
-            out.append(r'\begin{center}\resizebox{\linewidth}{!}{$' + body + r'$}\end{center}')
+            out.append(r'\begin{center}\small $' + body + r'$\end{center}')
         elif s.startswith('**Statement.**') or s.startswith('**Why'):
             pass
         elif s.strip() == '':
