@@ -69,8 +69,7 @@ def lean_to_latex(s: str) -> str:
     i = _top_level(s, ":", last=True)
     if i != -1:
         s = s[:i+1] + " " + div_to_frac(s[i+1:].strip())
-    else:
-        s = div_to_frac(s)
+    # no ':' means it is inline backtick math — leave the / as-is, do not make a fraction
     return s
 
 if __name__ == "__main__":

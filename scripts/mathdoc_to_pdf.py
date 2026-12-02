@@ -15,7 +15,7 @@ def render_inline(t):
     from lean_to_latex import lean_to_latex
     def rep(m):
         c = m.group(1)
-        if re.search(r'[α-ωΑ-Ω∑∫∏≤≥≠→∧∨∀∃∈⊆∪∩∞·×÷^=<>+\-₀₁₂₃₄₅₆₇₈₉ⁿ⁰¹²³⁴⁵⁶⁷⁸⁹]', c):
+        if re.search(r'[α-ωΑ-Ω∑∫∏≤≥≠→∧∨∀∃∈⊆∪∩∞·×÷^=<>+\-₀₁₂₃₄₅₆₇₈₉ⁿ⁰¹²³⁴⁵⁶⁷⁸⁹ℝℂℕℤℓ𝔤]', c):
             return '\x00' + lean_to_latex(c) + '\x00'
         return r'\texttt{' + c.replace('_', r'\_') + r'}'
     t = re.sub(r'`([^`]+)`', rep, t)
