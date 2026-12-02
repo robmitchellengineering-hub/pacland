@@ -61,12 +61,12 @@ Reflection positivity (OS3) is what turns a Euclidean partition function into a
 quantum theory with a Hilbert space. The claim is that the Wilson heat kernel
 $\exp(2\beta\cos\theta)$ is **positive-definite**. The proof is a closure
 property: each power $\cos^n\theta$ is positive-definite (`cos_pow_rankone`,
-p. 257), and positive-definite kernels are closed under addition and scaling
+p. 262), and positive-definite kernels are closed under addition and scaling
 (`posdef_add`, `posdef_smul`, p. 256). The positivity is not a miracle; it is a
 closure property, and closure properties are the only miracles a mathematician
 is allowed to keep.
 
-> `wilson_kernel_posdef` — PosDefKernel.lean, p. 106
+> `wilson_kernel_posdef` — PosDefKernel.lean, p. 258
 
 ### Rung 1 — the action factors
 
@@ -95,7 +95,7 @@ The Bessel function is not the enemy; it is the *witness*.
 
 The mass constant for $\mathrm{SU}(2)$ is $3/4$, not $1/4$ — the Weyl-weighted
 fundamental Casimir, $m(G) = \operatorname{casimirFund} G = (N^2-1)/(2N)$
-(`casimirFund`, p. 135). The proof that the Weyl weighting is correct is the
+(`casimirFund`, p. 289). The proof that the Weyl weighting is correct is the
 Selberg second moment — `weylPartition_scaling` + `weylPartition_deriv`
 (p. 289) — a "differentiate, don't integrate" argument. The mass gap is not
 being *fitted* to the literature; it is being *derived* from the measure.
@@ -303,9 +303,9 @@ refer to `COMPLETE-PROOF.pdf` (the 5,690-page generated catalog).
 
 | theorem | module | page |
 |---|---|---|
-| `wilson_kernel_posdef` | PosDefKernel.lean:102 | 106 |
+| `wilson_kernel_posdef` | PosDefKernel.lean:102 | 258 |
 | `posdef_add`, `posdef_smul` | PosDefKernel.lean | 256, 257 |
-| `cos_pow_rankone` | PosDefKernel.lean | 257 |
+| `cos_pow_rankone` | PosDefKernel.lean | 262 |
 | `wilsonAction_gibbs_factorizes` | FullLattice.lean | 135 |
 | `ymTwoPointBridge_discharged` | YM4DMillennium.lean | 343 |
 | `transfer_inner_eq_quadratic` | FSSGaussianDomination.lean:1366 | 123 |
@@ -315,9 +315,9 @@ refer to `COMPLETE-PROOF.pdf` (the 5,690-page generated catalog).
 | `besselI1_lt_besselI0` | Bessel.lean | 29 |
 | `weylPartition_scaling` | SelbergMoment.lean | 289 |
 | `weylPartition_deriv` | SelbergMoment.lean | 289 |
-| `casimirFund` | ExceptionalGroups.lean | 135 |
+| `casimirFund` | ExceptionalGroups.lean | 289 |
 | `full_lattice_mass_gap_uniform` | FullLattice.lean:97 | 137 |
-| `continuum_mass_gap` | FSSGaussianDomination.lean:1214 | 40 |
+| `continuum_mass_gap` | FSSGaussianDomination.lean:1214 | 78 |
 | `continuum_mass_gap_pos` | BesselIntegral.lean:1899 | 40 |
 | `continuum_mass_eq_quarter` | BesselIntegral.lean:1906 | 41 |
 | `ym_full_wightman_interacting_unconditional` | YM4DMillennium.lean | 343 |
