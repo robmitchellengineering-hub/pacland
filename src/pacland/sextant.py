@@ -796,6 +796,16 @@ CATALOG: dict[str, dict] = {    "chsh": {
         "tier": "result",
         "why": "frobenius_trace_re proves Re Tr(A·star B) = Σₖₗ (Re Aₖₗ·Re Bₖₗ + Im Aₖₗ·Im Bₖₗ) (the parenthesized big-operator fix), and wilson_kernel_posSemidef assembles the rank-one decomposition via posSemidef_vecMulVec_self_star + posSemidef_sum + PosSemidef.add. This is the SU(N) reflection positivity, bypassing the Peter-Weyl character expansion.",
     },
+    "ym-wilson-heat-kernel-posdef": {
+        "claim": "the full SU(N) Wilson heat kernel exp(2β·Re Tr(Uᵢ·Uⱼᴴ)) is positive-semidefinite — the entrywise Real.exp of the PSD kernel matrix, completing the reflection-positivity rung",
+        "simulate": None,
+        "theorem": "QM.FullLattice.posSemidef_hadamard_pow + QM.FullLattice.posSemidef_exp_entrywise + QM.FullLattice.wilson_heat_kernel_posSemidef",
+        "falsifier": "a finite SU(N) family U and a β ≥ 0 for which the exp(2β·Re Tr(Uᵢ·Uⱼᴴ)) matrix is not PSD",
+        "oracle": ["kernel-checked (Lean)"],
+        "verdict": "FORCED",
+        "tier": "result",
+        "why": "posSemidef_hadamard_pow (iterated Schur) + posSemidef_exp_entrywise (entrywise exp of a PSD matrix is PSD, via Pi.hasSum + the matrix-norm HasSum + Matrix.posSemidef_is_closed) + wilson_heat_kernel_posSemidef (the full heat kernel). The two fan-out-found idioms: Pi.hasSum (not tendsto_pi_nhds) for the let-bound Matrix, and Matrix.smul_apply before unfolding K.",
+    },
 }
 
 VERDICT_GLYPH = {"FORCED": "●", "FREE": "○", "IMPOSSIBLE": "✕", "IRREDUCIBLE": "◐"}
