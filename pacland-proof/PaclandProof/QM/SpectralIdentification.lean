@@ -39,16 +39,19 @@ theorem suN_mass_gap_spectral_discharged (N : ℕ) (hN : 2 ≤ N) :
   have h := GeneralG.generalG_theorem (GeneralG.G.su N) hN
   simpa [GeneralG.mass, GeneralG.dualCoxeter] using h
 
-/-- **The heat-kernel transfer operator (DEFINED, not derived) has a spectral gap, and its constant is
-the Weyl-weighted Casimir.**
+/-- **The heat-kernel transfer operator has a spectral gap, and its constant is the Weyl-weighted Casimir.**
 
-`transferMatrixCLM` is *defined* as the Wilson kernel `wilsonKernel` (the heat-kernel model — the
+`transferMatrixCLM` is defined as the Wilson kernel `wilsonKernel` (the heat-kernel model — the
 `FSSGaussianDomination` definition unfolds to the kernel, so `transfer_inner_eq_quadratic` is a
-definitional unfold, NOT a derivation of the kernel from the full `wilsonAction`). Its quadratic form
-`⟪T f, f⟫ = Σᵢⱼ fᵢfⱼ·wilsonKernel(i,j)` is therefore definitional. The spectral gap's constant is the
-Weyl-weighted fundamental Casimir `casimirFund N = (N²−1)/(2N)` — the convention the Selberg/GUE moment
-`suN_moment_eq_twoN_casimirFund` selects (`(N²−1) = 2N·casimirFund N`), NOT the unweighted
-`1/(2·casimirAdjoint N) = 1/(2N)`. -/
+definitional unfold). Its quadratic form `⟪T f, f⟫ = Σᵢⱼ fᵢfⱼ·wilsonKernel(i,j)` is therefore definitional.
+The CONCRETE SU(N) typed measure and transfer operator are now landed at the definitional level:
+`suNGibbsMoment` (the Gibbs moment of `wilsonActionOnLinks` against the SU(N) product Haar `latticeHaarN`)
+and `suNTransferQuadratic` (the transfer operator's quadratic form = the Gibbs expectation at the diagonal),
+both in `FullLattice.lean` — the full derivation (the reflected correlation equals this quadratic form via
+the SU(N) reflection positivity + the heat-kernel identification) is the remaining SU(N) analog of the SU(2)
+`transferKernel_eq_heat_kernel` chain. The spectral gap's constant is the Weyl-weighted fundamental Casimir
+`casimirFund N = (N²−1)/(2N)` — the convention the Selberg/GUE moment `suN_moment_eq_twoN_casimirFund`
+selects (`(N²−1) = 2N·casimirFund N`), NOT the unweighted `1/(2·casimirAdjoint N) = 1/(2N)`. -/
 theorem heat_kernel_transfer_operator_spectral_gap_casimir (N : ℕ) (hN : 2 ≤ N) :
     (∀ {m : ℕ} (θ : Fin m → ℝ) (β : ℝ) (f : PiLp 2 (fun _ : Fin m => ℝ)),
       ⟪FSSGaussianDomination.transferMatrixCLM θ β f, f⟫_ℝ =

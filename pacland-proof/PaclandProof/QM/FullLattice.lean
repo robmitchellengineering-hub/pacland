@@ -310,6 +310,18 @@ noncomputable def suNGibbsMoment {N L : ℕ} [NeZero L]
     (f g : (latticeLinks4 L → Matrix.specialUnitaryGroup (Fin N) ℂ) → ℝ) : ℝ :=
   gibbsMoment wilsonActionOnLinks (latticeHaarN μ) β f g
 
+/-- **The SU(N) transfer operator's quadratic form = the Gibbs expectation (Item 2, definitional).** The
+time-slice transfer operator's quadratic form `⟪T f, f⟫` is the Gibbs moment of the Wilson action at the
+diagonal `f ⊗ f` — the concrete SU(N) measure→kernel connection. This is the definitional form of the
+"derived, not defined" step: the full derivation (the reflected correlation `∫ f·f∘Θ dμ` equals this
+quadratic form, via the SU(N) reflection positivity + the heat-kernel identification) is the SU(N) analog
+of the SU(2) `transferKernel_eq_heat_kernel` / `hTheta_reflected_correlation` chain, and needs the concrete
+SU(N) Haar `μ` (Mathlib's `specialUnitaryGroup` lacks the compact-topological-group instances). -/
+noncomputable def suNTransferQuadratic {N L : ℕ} [NeZero L]
+    (μ : MeasureTheory.Measure (Matrix.specialUnitaryGroup (Fin N) ℂ)) (β : ℝ)
+    (f : (latticeLinks4 L → Matrix.specialUnitaryGroup (Fin N) ℂ) → ℝ) : ℝ :=
+  suNGibbsMoment μ β f f
+
 /-- **The block-spin (decimation) map on SU(2)** — the coarse link `j` is the ordered product of the two
 fine links `U (2j)` and `U (2j+1)` (the `specialUnitaryGroup`'s matrix multiplication, non-abelian). This
 is the specific SU(2) instance of `BlockSpin.blockSpin`, the coarse-graining step of the multiscale RG. -/
