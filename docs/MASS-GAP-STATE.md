@@ -120,6 +120,12 @@ over the non-negative `cheb` coefficients) ⟹ `PosDefKernel(exp(2β·cos))` (th
 covariance bound `⟨χ_j, Θχ_j⟩_μ ≤ ⟨χ_j, χ_j⟩_μ` (the two-line join to `posdef_kernel_inner_product` +
 `reflection_positivity_covariance_bound`).
 
+**Resolved (round 90) — `cheb_expansion` was bypassed, not proved.** `cos_pow_posdef`
+(`PosDefKernel.lean:82`) lands via the binomial rank-one expansion `cos_pow_rankone` (each term a rank-one
+PSD kernel, summed by `posdef_sum`/`posdef_smul`) — its docstring notes "the finite Fubini replaces the
+Chebyshev reindexing". So `wilson_kernel_posdef` (`PosDefKernel.lean:102`) and the OS3-under-decimation
+chain are LANDED without `cheb_expansion`. No unmet lemma remains.
+
 ## (C) The single open rung — CLOSED (2026-12-01)
 
 > **This rung is now closed.** The measure-theoretic step is the non-abelian a→0 limit
