@@ -3,7 +3,6 @@
 import subprocess, pathlib, sys, re
 
 def esc(t):
-    # escape the LaTeX specials only when NOT already escaped (avoid doubling \# and \&)
     t = re.sub(r'(?<!\\)_([a-zA-Z])', r'\\_\1', t)
     return re.sub(r'(?<!\\)([#&%~])', r'\\\1', t)
 
@@ -42,7 +41,7 @@ def convert(md_path, tex_path):
         elif s.startswith('# '):
             out.append('\\title{' + render_inline(s[2:]) + '}'); out.append(r'\maketitle')
         elif s.startswith('$$'):
-            body = s[2:].rstrip('$$')
+            body = s[2:].rstrip('$$').replace('`', '')  # strip stray backticks from the captured stmt
             out.append(r'\begin{center}\small $' + body + r'$\end{center}')
         elif s.startswith('**Statement.**') or s.startswith('**Why'):
             pass
