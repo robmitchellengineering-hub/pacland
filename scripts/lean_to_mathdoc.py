@@ -61,7 +61,7 @@ def render(path):
         lines.append("")
         lines.append("**Statement.**")
         lines.append("")
-        lines.append("$$" + lean_to_latex(f"{name} : {stmt}" if stmt else f"{name}") + "$$")
+        lines.append("$$" + lean_to_latex(f"{name} : {stmt}".replace(chr(95), chr(92)+chr(95)) if stmt else f"{name}".replace(chr(95), chr(92)+chr(95))) + "$$")
         if doc:
             lines.append("")
             lines.append(doc)

@@ -18,6 +18,8 @@ def lean_to_latex(s: str) -> str:
     s = s.replace("*", r" \cdot ")
     # unicode -> latex (the glyphs)
     s = translate(s)
+    # Lean's cardinality `#` -> LaTeX \#
+    s = s.replace("#", r"\#")
     s = re.sub(r"\s+", " ", s).strip()
     return s
 

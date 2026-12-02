@@ -5,11 +5,21 @@ import subprocess, pathlib, sys, re
 def esc(t):
     out = []
     for ch in t:
-        if ch in '&#%_~^':
+        if ch in '&#%_~':
             out.append('\\' + ch)
         else:
             out.append(ch)
     return ''.join(out)
+
+def render_inline(t):
+    """Convert backticked `...` inline math to $...$ (via the Lean->LaTeX renderer),
+    and drop the backticks. The rest of the prose is left as-is (glyphs handled by newunicodechar)."""
+    import pathlib, sys
+    sys.path.insert(0, str(pathlib.Path(__file__).parent))
+    from lean_to_latex import lean_to_latex
+    def rep(m):
+        return '$' + lean_to_latex(m.group(1)) + '$'
+    return re.sub(r'`([^`]+)`', rep, t)
 
 def convert(md_path, tex_path):
     lines = pathlib.Path(md_path).read_text().split('\n')
@@ -37,7 +47,7 @@ def convert(md_path, tex_path):
         elif s.strip() == '':
             out.append('')
         else:
-            out.append(esc(s))
+            out.append(render_inline(s) if '`' in s else esc(s))
     out.append(r"\end{document}")
     pathlib.Path(tex_path).write_text('\n'.join(out))
 

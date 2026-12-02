@@ -1,3 +1,5 @@
+import re
+
 """Comprehensive unicode -> LaTeX table (the glyphs mathematicians write with a pencil)."""
 
 # (unicode, latex) — ordered so multi-char substitutions happen first where relevant
@@ -29,14 +31,14 @@ SYMBOLS = [
     ("ℚ", r"\mathbb{Q}"), ("ℍ", r"\mathbb{H}"), ("𝒜", r"\mathcal{A}"), ("𝒢", r"\mathcal{G}"),
     # subscripts (order after the letters they attach to is fine; these are standalone)
     ("₀", r"_0"), ("₁", r"_1"), ("₂", r"_2"), ("₃", r"_3"), ("₄", r"_4"),
-    ("ₙ", r"_n"), ("ᵢ", r"_i"), ("ⱼ", r"_j"),
+    ("ₙ", r"_n"), ("ᵢ", r"_i"), ("ⱼ", r"_j"), ("ₘ", r"_m"), ("ₚ", r"_p"), ("ₖ", r"_k"), ("ₗ", r"_l"),
     # superscripts
     ("⁰", r"^0"), ("¹", r"^1"), ("²", r"^2"), ("³", r"^3"), ("⁴", r"^4"), ("ⁿ", r"^n"),
 ]
 
 def translate(s: str) -> str:
     for u, lx in SYMBOLS:
-        s = s.replace(u, lx)
+        s = s.replace(u, lx + (" " if not lx.endswith("}") else ""))
     return s
 
 def newunicodechar_lines() -> str:
