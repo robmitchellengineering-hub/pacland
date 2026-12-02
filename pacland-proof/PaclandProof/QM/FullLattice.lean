@@ -379,6 +379,71 @@ theorem wilson_kernel_posSemidef {m N : ℕ} (U : Fin m → Matrix.specialUnitar
   intro l hl
   exact (Matrix.posSemidef_vecMulVec_self_star (a k l)).add (Matrix.posSemidef_vecMulVec_self_star (b k l))
 
+/-- Hadamard (entrywise) power of a PSD real matrix is PSD (iterated Schur). -/
+lemma posSemidef_hadamard_pow {m : ℕ} {K : Matrix (Fin m) (Fin m) ℝ} (hK : K.PosSemidef)
+    (n : ℕ) : (K.map (fun x : ℝ => x ^ n)).PosSemidef := by
+  induction' n with n ih
+  · have hJ : (K.map (fun _ : ℝ => (1 : ℝ))).PosSemidef := by
+      convert (Matrix.posSemidef_vecMulVec_self_star (1 : Fin m → ℝ)) using 1
+      ext i j
+      simp [Matrix.vecMulVec]
+    simpa [pow_zero] using hJ
+  · have hstep : K.map (fun x : ℝ => x ^ (n + 1)) = Matrix.hadamard (K.map (fun x : ℝ => x ^ n)) K := by
+      ext i j
+      simp [Matrix.hadamard, pow_succ]
+    rw [hstep]
+    exact Matrix.PosSemidef.hadamard ih hK
+
+/-- Entrywise `Real.exp` of a PSD real matrix is PSD. -/
+theorem posSemidef_exp_entrywise {m : ℕ} {K : Matrix (Fin m) (Fin m) ℝ} (hK : K.PosSemidef) :
+    (K.map Real.exp).PosSemidef := by
+  have hS : HasSum (fun n : ℕ => (n.factorial : ℝ)⁻¹ • K.map (fun x : ℝ => x ^ n))
+      (K.map Real.exp) := by
+    change HasSum (fun n : ℕ => (fun i : Fin m => fun j : Fin m =>
+        ((n.factorial : ℝ)⁻¹ • K.map (fun x : ℝ => x ^ n)) i j))
+      (fun i : Fin m => fun j : Fin m => (K.map Real.exp) i j)
+    rw [Pi.hasSum]
+    intro i
+    rw [Pi.hasSum]
+    intro j
+    simp only [Matrix.smul_apply, Matrix.map_apply]
+    have htsum : Real.exp (K i j) = ∑' n : ℕ, (n.factorial : ℝ)⁻¹ • (K i j) ^ n := by
+      rw [Real.exp_eq_exp_ℝ, NormedSpace.exp_eq_tsum ℝ]
+    have hsum : Summable (fun n : ℕ => (n.factorial : ℝ)⁻¹ • (K i j) ^ n) := by
+      convert (Real.summable_pow_div_factorial (K i j)) using 1
+      funext n
+      simp [div_eq_mul_inv, mul_comm]
+    rw [htsum]
+    exact hsum.hasSum
+  refine (Matrix.posSemidef_is_closed : IsClosed {A : Matrix (Fin m) (Fin m) ℝ | A.PosSemidef}).mem_of_tendsto
+    hS.tendsto_sum_nat ?_
+  refine Filter.Eventually.of_forall ?_
+  intro N
+  refine Matrix.posSemidef_sum (Finset.range N) ?_
+  intro n _
+  exact (posSemidef_hadamard_pow hK n).smul (inv_nonneg.mpr (Nat.cast_nonneg _))
+
+/-- The full Wilson heat-kernel matrix is PSD — entrywise `exp(2β·Re Tr(Uᵢ Uⱼᴴ))`. -/
+theorem wilson_heat_kernel_posSemidef (β : ℝ) (hβ : 0 ≤ β) {m N : ℕ}
+    (U : Fin m → Matrix.specialUnitaryGroup (Fin N) ℂ) :
+    (Matrix.of fun i j => Real.exp (2 * β * ((U i : Matrix (Fin N) (Fin N) ℂ) * star (U j : Matrix (Fin N) (Fin N) ℂ)).trace.re)).PosSemidef := by
+  let K : Matrix (Fin m) (Fin m) ℝ := fun i j =>
+    ((U i : Matrix (Fin N) (Fin N) ℂ) * star (U j : Matrix (Fin N) (Fin N) ℂ)).trace.re
+  have hK : K.PosSemidef := by
+    convert wilson_kernel_posSemidef U using 1
+    ext i j
+    rfl
+  have h2β : 0 ≤ 2 * β := mul_nonneg (by norm_num : (0 : ℝ) ≤ 2) hβ
+  have hscaled : ((2 * β) • K).PosSemidef := hK.smul h2β
+  have hexp : (((2 * β) • K).map Real.exp).PosSemidef := posSemidef_exp_entrywise hscaled
+  have hmap : ((2 * β) • K).map Real.exp =
+      Matrix.of fun i j => Real.exp (2 * β * ((U i : Matrix (Fin N) (Fin N) ℂ) * star (U j : Matrix (Fin N) (Fin N) ℂ)).trace.re) := by
+    ext i j
+    simp only [Matrix.map_apply, Matrix.of_apply, Matrix.smul_apply, smul_eq_mul]
+    simp only [K]
+  simpa [hmap] using hexp
+
+
 
 /-- **The block-spin (decimation) map on SU(2)** — the coarse link `j` is the ordered product of the two
 fine links `U (2j)` and `U (2j+1)` (the `specialUnitaryGroup`'s matrix multiplication, non-abelian). This
