@@ -3,8 +3,7 @@
 import subprocess, pathlib, sys, re
 
 def esc(t):
-    t = re.sub(r'(?<!\\)_([a-zA-Z])', r'\\_\1', t)
-    return re.sub(r'(?<!\\)([#&%~])', r'\\\1', t)
+    return re.sub(r'(?<!\\)([#&%_~])', r'\\\1', t)
 
 def render_inline(t):
     """Backticked `...` -> $...$ (placeholder-protected), then escape the surrounding text
@@ -18,8 +17,10 @@ def render_inline(t):
             return '\x00' + lean_to_latex(c) + '\x00'
         return r'\texttt{' + c.replace('_', r'\_') + r'}'
     t = re.sub(r'`([^`]+)`', rep, t)
-    t = esc(t)
-    return t.replace('\x00', '$')
+    parts = t.split('\x00')
+    for i in range(0, len(parts), 2):
+        parts[i] = esc(parts[i])
+    return '\x00'.join(parts).replace('\x00', '$')
 
 def convert(md_path, tex_path):
     lines = pathlib.Path(md_path).read_text().split('\n')
