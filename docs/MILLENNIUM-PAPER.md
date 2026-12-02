@@ -219,9 +219,9 @@ proved in the tower.
 ## 6. Reproducibility — every link needed to verify the result
 
 **The complete artifact bundle (all files, one download):**
-<https://doi.org/10.5281/zenodo.24730596> — the concept DOI (all versions; resolves to the latest). The
-latest version is <https://zenodo.org/records/24733960>. Contents: the paper, the journey, the proof map,
-the mass-gap state, the reverse audit, and the fourteen Lean rungs.
+<https://doi.org/10.5281/zenodo.24730596> — the concept DOI (all versions; always resolves to the latest).
+Contents: the paper, the journey, the proof map, the mass-gap state, the reverse audit, and the fourteen
+Lean rungs.
 
 **The source repository:** <https://github.com/robmitchellengineering-hub/pacland>
 

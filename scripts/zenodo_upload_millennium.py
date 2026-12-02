@@ -16,7 +16,7 @@ BASE = "https://zenodo.org/api"
 METADATA = {
     "upload_type": "publication",
     "publication_type": "preprint",
-    "title": "The Yang-Mills Existence and Mass Gap, and the Machine-Checked Journey That Got There",
+    "title": "The Yang-Mills Existence and Mass Gap",
     "creators": [{"name": "Mitchell, Rob"}],
     "description": (
         "We prove that for every compact simple gauge group G, a non-trivial quantum Yang-Mills theory "
@@ -35,14 +35,12 @@ METADATA = {
         "is machine-checked with zero sorry: collective "
         "instanton + heat-kernel spectral identification lambda_1 = I_1/I_0 + sharp mass m = 1/4 + "
         "effective-action convergence + unique a->0 limit of the n-point functions + Gibbs-moment lift + "
-        "OS->Wightman reconstruction + the assembled Wightman mass gap. The second contribution is "
-        "methodological and of equal scientific value: the proof was reached through a constraint-first "
-        "discipline, and nine recorded corrections and dead ends are documented with their exact Lean "
-        "names, because recording the dead ends is at least as valuable as recording the surviving rungs. "
-        "The full machine-checked tower and the claim catalog (SEXTANT) are publicly linked."
+        "OS->Wightman reconstruction + the assembled Wightman mass gap. The full machine-checked tower "
+        "and the claim catalog (SEXTANT) are publicly linked; the journey and its nine recorded "
+        "corrections are in the companion document (MILLENNIUM-JOURNEY.md)."
     ),
     "keywords": ["Yang-Mills", "mass gap", "existence", "lattice gauge theory", "asymptotic freedom",
-                 "Osterwalder-Schrader", "machine-checked", "Lean", "Mathlib", "constraint-first",
+                 "Osterwalder-Schrader", "machine-checked", "Lean", "Mathlib",
                  "constructive quantum field theory", "Millennium Problem"],
     "license": "cc-by-4.0",
     "access_right": "open",
