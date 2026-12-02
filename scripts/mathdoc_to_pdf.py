@@ -12,8 +12,8 @@ def esc(t):
     return ''.join(out)
 
 def render_inline(t):
-    """Convert backticked `...` inline math to $...$ (via the Lean->LaTeX renderer),
-    and drop the backticks. The rest of the prose is left as-is (glyphs handled by newunicodechar)."""
+    """Backticked `...` -> $...$; if the prose still carries raw sub/superscripts or math
+    glyphs (θᵢ, ⁿ, ≤ …), wrap the whole line in $...$ so the glyphs land in math mode."""
     import pathlib, sys
     sys.path.insert(0, str(pathlib.Path(__file__).parent))
     from lean_to_latex import lean_to_latex
