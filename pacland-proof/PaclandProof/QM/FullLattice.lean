@@ -4,6 +4,7 @@ import PaclandProof.QM.AsymptoticFreedom
 import PaclandProof.QM.ClusterExpansion
 import PaclandProof.QM.RgFlow
 import PaclandProof.QM.PosDefKernel
+import PaclandProof.QM.UnitaryGroupCompact
 
 set_option maxHeartbeats 2000000
 
@@ -152,6 +153,35 @@ noncomputable def wilsonActionOnLinks {N L : ℕ} [NeZero L]
 noncomputable def wilsonAction4 {N L : ℕ} (U : latticePlaquettes4 L → Matrix.specialUnitaryGroup (Fin N) ℂ) : ℝ :=
   ∑ p : latticePlaquettes4 L, wilsonPlaquetteN (U p)
 
+/-- **The (aℤ)⁴ lattice site** — the base of `latticeLinks4`/`latticePlaquettes4`, named so the correlation
+theorem's sites are a first-class type. -/
+abbrev latticeSite4 (L : ℕ) : Type := Fin L × Fin L × Fin L × Fin L
+
+/-- **The normalized product Haar on the SU(N) links** — the concrete full-4D measure substrate: the
+`suNHaar` product over every link `latticeLinks4 L`. -/
+noncomputable def haarMeasureOnLinks {N L : ℕ} :
+    MeasureTheory.Measure (latticeLinks4 L → Matrix.specialUnitaryGroup (Fin N) ℂ) :=
+  MeasureTheory.Measure.pi (fun _ : latticeLinks4 L => suNHaar N)
+
+/-- **The partition function** — `Z = ∫ exp(−β·wilsonActionOnLinks U) dμ_links`, the normalization of the
+full 4D SU(N) Wilson Gibbs measure. -/
+noncomputable def partitionFunction {N L : ℕ} [NeZero L] (β : ℝ) : ℝ :=
+  ∫ U : latticeLinks4 L → Matrix.specialUnitaryGroup (Fin N) ℂ,
+    Real.exp (-β * wilsonActionOnLinks U) ∂(haarMeasureOnLinks (N := N) (L := L))
+
+/-- **The gauge-invariant link-trace observable** — `Re Tr(U_μ(x) · U_μ(y)⁻¹)`, the trace of the product of
+the two link holonomies (a gauge-invariant Wilson-line observable along the μ direction, not the
+gauge-non-invariant single trace). -/
+noncomputable def linkTraceObservable {N L : ℕ} [NeZero L] (μ : Fin 4) (x y : latticeSite4 L)
+    (U : latticeLinks4 L → Matrix.specialUnitaryGroup (Fin N) ℂ) : ℝ :=
+  (Matrix.trace ((U (x, μ) : Matrix (Fin N) (Fin N) ℂ) * star (U (y, μ) : Matrix (Fin N) (Fin N) ℂ))).re
+
+/-- **The 4D trace observable** — the sum over the four directions of the gauge-invariant link trace. -/
+noncomputable def traceObservable {N L : ℕ} [NeZero L] (x y : latticeSite4 L)
+    (U : latticeLinks4 L → Matrix.specialUnitaryGroup (Fin N) ℂ) : ℝ :=
+  ∑ μ : Fin 4, linkTraceObservable (N := N) (L := L) μ x y U
+
+
 /-- **The SU(N) Wilson kernel (the transfer operator's kernel on the grid)** — `exp(2β·Re Tr U)`, the
 SU(N) heat kernel, generalizing the SU(2) S³ `exp(2β·cos θ)` (`wilsonKernel`). The transfer operator on
 the (aℤ)⁴ SU(N) lattice has this as its two-point kernel; its spectral-gap constant is the Weyl-weighted
@@ -295,9 +325,9 @@ noncomputable def latticeHaar {L : Type*} [Fintype L] :
 /-- **The product Haar on the SU(N) link space** — the SU(N) Haar `μ` over the link set `latticeLinks4 L`.
 This is the concrete configuration-space measure for the SU(N) Wilson action `wilsonActionOnLinks` (both
 typed on `Matrix.specialUnitaryGroup (Fin N) ℂ`), so `gibbsMoment wilsonActionOnLinks (latticeHaarN μ)`
-typechecks. Mathlib currently lacks the compact-topological-group instances (`CompactSpace` /
-`IsTopologicalGroup`) on `specialUnitaryGroup` that `Measure.haarMeasure` needs, so the concrete SU(N)
-Haar `μ` is the parameter; the SU(2) case is the S³ `su2Haar` transported via `su2SphereMatrixEuclidean`. -/
+typechecks. The concrete SU(N) Haar `suNHaar` is provided by `UnitaryGroupCompact.lean` (the compact-topological-group
+instances are now landed); `latticeHaarN` takes `μ` as a parameter so the SU(2) S³ `su2Haar` transport and the
+SU(N) `suNHaar` both typecheck. -/
 noncomputable def latticeHaarN {N L : ℕ}
     (μ : MeasureTheory.Measure (Matrix.specialUnitaryGroup (Fin N) ℂ)) :
     MeasureTheory.Measure (latticeLinks4 L → Matrix.specialUnitaryGroup (Fin N) ℂ) :=
