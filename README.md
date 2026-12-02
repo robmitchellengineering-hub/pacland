@@ -104,7 +104,7 @@ Two research fan-outs refined the open claim (see `docs/sm-conjecture-notes.md`,
 **Millennium (Yang–Mills):**
 - `docs/MILLENNIUM-PAPER.pdf` — *The Yang–Mills Existence and Mass Gap* (the proof)
 - `docs/MILLENNIUM-JOURNEY.pdf` — *The Machine-Checked Journey* (methodology + nine corrections)
-- Zenodo DOI: <https://doi.org/10.5281/zenodo.24747892>
+- Zenodo DOI: <https://doi.org/10.5281/zenodo.24749906>
 
 **Published:** the flagship theorem paper is on Zenodo with a permanent DOI —
 [`10.5281/zenodo.23497239`](https://doi.org/10.5281/zenodo.23497239)

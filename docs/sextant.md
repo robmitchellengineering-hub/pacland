@@ -12,7 +12,7 @@ source (not hand-written, so it cannot drift from the proofs):
 - **`COMPLETE-PROOF.pdf`** — all 90 QM modules, 333 pages, real math glyphs.
 - **`MILLENNIUM-NARRATIVE.pdf`** — the page-turner proof story, citation-anchored.
 - **`THEOREM-INDEX.md`** — 1,403 declarations, each linked to its module.
-- Permanent record (Zenodo): <https://doi.org/10.5281/zenodo.24747892>
+- Permanent record (Zenodo): <https://doi.org/10.5281/zenodo.24749906>
 
 ## The headlines
 
