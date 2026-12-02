@@ -11,7 +11,7 @@ and the trace normalization `Tr(λₐ λ_b) = 2δ_ab`. Each value is computed, n
 
 \texttt{su3GellMann}
 
-$$: Fin 8 \to Matrix (Fin 3) (Fin 3) \mathbb{C} | \langle 0, _\rangle => !![0, 1, 0; 1, 0, 0; 0, 0, 0] | \langle 1, _\rangle => !![0, -Complex.I, 0; Complex.I, 0, 0; 0, 0, 0] | \langle 2, _\rangle => !![1, 0, 0; 0, -1, 0; 0, 0, 0] | \langle 3, _\rangle => !![0, 0, 1; 0, 0, 0; 1, 0, 0] | \langle 4, _\rangle => !![0, 0, -Complex.I; 0, 0, 0; Complex.I, 0, 0] | \langle 5, _\rangle => !![0, 0, 0; 0, 0, 1; 0, 1, 0] | \langle 6, _\rangle => !![0, 0, 0; 0, 0, -Complex.I; 0, Complex.I, 0] | \langle 7, _\rangle => !![1 / \sqrt 3, 0, 0; 0, 1 / \sqrt 3, 0; 0, 0, -2 / \sqrt 3] /-- `(1/√3)^2 = 1/3` as a complex number — the \lambda ₇ Gell-Mann normalization. -/ lemma ofReal_sqrt3_inv_sq : ((\sqrt 3 : \mathbb{C})⁻^1 ) ^ 2 = (1 / 3 : \mathbb{C})$$
+$$: Fin 8 \to Matrix (Fin 3) (Fin 3) \mathbb{C} | \langle 0, _\rangle \Rightarrow !![0, 1, 0; 1, 0, 0; 0, 0, 0] | \langle 1, _\rangle \Rightarrow !![0, -Complex.I, 0; Complex.I, 0, 0; 0, 0, 0] | \langle 2, _\rangle \Rightarrow !![1, 0, 0; 0, -1, 0; 0, 0, 0] | \langle 3, _\rangle \Rightarrow !![0, 0, 1; 0, 0, 0; 1, 0, 0] | \langle 4, _\rangle \Rightarrow !![0, 0, -Complex.I; 0, 0, 0; Complex.I, 0, 0] | \langle 5, _\rangle \Rightarrow !![0, 0, 0; 0, 0, 1; 0, 1, 0] | \langle 6, _\rangle \Rightarrow !![0, 0, 0; 0, 0, -Complex.I; 0, Complex.I, 0] | \langle 7, _\rangle \Rightarrow !![1 / \sqrt 3, 0, 0; 0, 1 / \sqrt 3, 0; 0, 0, -2 / \sqrt 3] /-- `(1/√3)^2 = 1/3` as a complex number — the \lambda ₇ Gell-Mann normalization. -/ lemma ofReal_sqrt3_inv_sq : ((\sqrt 3 : \mathbb{C})⁻^1 ) ^ 2 = (1 / 3 : \mathbb{C})$$
 
 The 8 Gell-Mann matrices (3×3, Hermitian, traceless, `Tr λₐ² = 2`).
 

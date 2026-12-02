@@ -108,7 +108,7 @@ $$(a b c d e f g h i j k l m n o : \mathbb{C}) : pfaffian6 a b c d e f g h i j k
 
 \texttt{pfaffian}
 
-$$: (m : \mathbb{N}) \to Matrix (Fin (2 \cdot m)) (Fin (2 \cdot m)) \mathbb{C} \to \mathbb{C} | 0, \Rightarrow 1 | m + 1, A => \sum j : Fin (2 \cdot m + 1), (-1 : \mathbb{C}) ^ (j : \mathbb{N}) \cdot A 0 (Fin.succ j) \cdot pfaffian m (A.submatrix (\lambda i.\ Fin.succAbove (Fin.succ j) (Fin.succ i)) (\lambda i.\ Fin.succAbove (Fin.succ j) (Fin.succ i))) /-- The 4\times 4 Pfaffian — the signed sum over the three perfect matchings (the exact four-qubit matchgate amplitude). -/ def pfaffian4 (a b c d e f : \mathbb{C}) : \mathbb{C}$$
+$$: (m : \mathbb{N}) \to Matrix (Fin (2 \cdot m)) (Fin (2 \cdot m)) \mathbb{C} \to \mathbb{C} | 0, \_ \Rightarrow 1 | m + 1, A \Rightarrow \sum j : Fin (2 \cdot m + 1), (-1 : \mathbb{C}) ^ (j : \mathbb{N}) \cdot A 0 (Fin.succ j) \cdot pfaffian m (A.submatrix (\lambda i.\ Fin.succAbove (Fin.succ j) (Fin.succ i)) (\lambda i.\ Fin.succAbove (Fin.succ j) (Fin.succ i))) /-- The 4\times 4 Pfaffian — the signed sum over the three perfect matchings (the exact four-qubit matchgate amplitude). -/ def pfaffian4 (a b c d e f : \mathbb{C}) : \mathbb{C}$$
 
 **The recursive Pfaffian** (Laplace expansion along the first row), defined on even dimension `2 * m` by structural recursion on `m` — the general even-n object behind `pfaffian2`/ `pfaffian4`/`pfaffian6`. The `(m+1)`-step expands along row 0, removing rows/columns 0 and `j+1`.
 

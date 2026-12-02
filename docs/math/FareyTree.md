@@ -34,7 +34,7 @@ The right mediant generator `R(z) = z + 1`.
 
 \texttt{gen}
 
-$$: Bool \to (\mathbb{C} \to \mathbb{C}) | false => L | true => R /-- The word action: the path's Möbius map, first bit applied first (foldl). -/ noncomputable def word : List Bool \to (\mathbb{C} \to \mathbb{C})$$
+$$: Bool \to (\mathbb{C} \to \mathbb{C}) | false \Rightarrow L | true \Rightarrow R /-- The word action: the path's Möbius map, first bit applied first (foldl). -/ noncomputable def word : List Bool \to (\mathbb{C} \to \mathbb{C})$$
 
 The generator of the path step: `false ↦ L`, `true ↦ R`.
 

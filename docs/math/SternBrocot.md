@@ -31,7 +31,7 @@ this file supplies the boundary bijection that the binary expansion lacked.
 
 \texttt{step}
 
-$$: Bool \to \mathbb{N} \times \mathbb{N} \to \mathbb{N} \times \mathbb{N} | false, pq => (pq.1, pq.1 + pq.2) | true, pq => (pq.1 + pq.2, pq.2) /-- The Stern-Brocot rational of a tree path. The empty path is the root `1/1`; for `b :: t` the head bit `b` is applied \cdot on top of \cdot the tail, i.e. `rational = List.foldr step (1,1)` (a path is read right-to-left as a descent from the root). This is definitionally the mediant fold `let (p, q)$$
+$$: Bool \to \mathbb{N} \times \mathbb{N} \to \mathbb{N} \times \mathbb{N} | false, pq \Rightarrow (pq.1, pq.1 + pq.2) | true, pq \Rightarrow (pq.1 + pq.2, pq.2) /-- The Stern-Brocot rational of a tree path. The empty path is the root `1/1`; for `b :: t` the head bit `b` is applied \cdot on top of \cdot the tail, i.e. `rational = List.foldr step (1,1)` (a path is read right-to-left as a descent from the root). This is definitionally the mediant fold `let (p, q)$$
 
 One Stern-Brocot mediant step: `true` is the right child `(p+q)/q`, `false` is the left child `p/(p+q)`.
 
@@ -41,7 +41,7 @@ One Stern-Brocot mediant step: `true` is the right child `(p+q)/q`, `false` is t
 
 \texttt{rational}
 
-$$: List Bool \to \mathbb{N} \times \mathbb{N} | [] => (1, 1) | b :: t => step b (rational t) /-! \#\#\# The defining examples -/ example : rational [false] = (1, 2)$$
+$$: List Bool \to \mathbb{N} \times \mathbb{N} | [] \Rightarrow (1, 1) | b :: t \Rightarrow step b (rational t) /-! \#\#\# The defining examples -/ example : rational [false] = (1, 2)$$
 
 The Stern-Brocot rational of a tree path. The empty path is the root `1/1`; for `b :: t` the head bit `b` is applied *on top of* the tail, i.e. `rational = List.foldr step (1,1)` (a path is read right-to-left as a descent from the root). This is definitionally the mediant fold `let (p, q) := rational t in if b then (p + q, q) else (p, p + q)`.
 

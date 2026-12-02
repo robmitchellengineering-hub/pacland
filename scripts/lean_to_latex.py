@@ -52,11 +52,14 @@ def lean_to_latex(s: str) -> str:
     # unicode -> latex glyphs
     s = translate(s)
     s = s.replace("#", r"\#")
+    s = s.replace("%", r"\%")  # the modulo / comment char
     s = s.replace("&", r"\&")  # Lean And / alignment char -> text
     # merge adjacent sub/superscripts: ₀₀ -> _{00}, ℓᵢ -> \ell_i (not _l _i)
     s = re.sub(r"(?<![\\])(_([0-9a-zA-Z]|\\[a-zA-Z]+))(?=_([0-9a-zA-Z]))", r"", s)
     s = re.sub(r"_([0-9a-zA-Z])\s+_([0-9a-zA-Z])", r"_{\1\2}", s)  # _0 _0 -> _{00}
-    s = s.replace("_ =>", r"\Rightarrow")  # Lean lambda wildcard (drop the _)
+    s = re.sub(r"_([0-9a-zA-Z]) _", r"_\1", s)  # _n _ -> _n (drop the stray _)
+    s = s.replace("=>", r"\Rightarrow")  # Lean pattern-match / lambda arrow
+    s = s.replace("_ \Rightarrow", r"\_ \Rightarrow")  # restore the wildcard
     s = re.sub(r"\s+", " ", s).strip()
     # division -> fraction, on the TYPE only (after the LAST top-level ':')
     i = _top_level(s, ":", last=True)

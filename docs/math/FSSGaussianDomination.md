@@ -189,7 +189,7 @@ $$(J : \mathbb{R} \to \mathbb{R}) (k : \mathbb{R}) : \mathbb{R}$$
 
 \texttt{character\_orthonormal}
 
-$${G : \mathrm{Type}} [AddCommGroup G] [Fintype G] (\psi _1 \psi _2 : AddChar G \mathbb{C}) : \langle (\psi _1 : G \to \mathbb{C}), \psi _2 \rangle _n _[\mathbb{C}] = if \psi _1 = \psi _2 then 1 else 0$$
+$${G : \mathrm{Type}} [AddCommGroup G] [Fintype G] (\psi _1 \psi _2 : AddChar G \mathbb{C}) : \langle (\psi _1 : G \to \mathbb{C}), \psi _2 \rangle _n[\mathbb{C}] = if \psi _1 = \psi _2 then 1 else 0$$
 
 **The characters form an orthonormal basis — the FSS sum over the reflection planes.** The weighted inner product of two characters is the Kronecker delta (`1` if equal, `0` otherwise). This is the real Mathlib result `AddChar.wInner_cWeight_eq_boole`, and it is exactly the Plancherel/Fourier-isometry: the character (momentum) basis is orthonormal, so the reflection Cauchy–Schwarz — abstract in `f, g` — is unchanged in the momentum basis. This is the step that makes the infrared bound a momentum-space statement.
 

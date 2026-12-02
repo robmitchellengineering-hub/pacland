@@ -73,7 +73,7 @@ $${z \rho : \mathbb{R}} (h\rho : \rho < 1) (hz : |z| \le 1) : (|z| \le \rho \lan
 
 \texttt{blockSpinPow}
 
-$$(U : \mathbb{N} \to G) : \mathbb{N} \to \mathbb{N} \to G | 0 => U | n+1 => blockSpin (blockSpinPow U n) /-- \cdot \cdot The 1-fold block-spin is the block-spin itself \cdot \cdot (the RG flow's first step). -/ theorem blockSpinPow_one (U : \mathbb{N} \to G) (j : \mathbb{N}) : blockSpinPow U 1 j = blockSpin U j$$
+$$(U : \mathbb{N} \to G) : \mathbb{N} \to \mathbb{N} \to G | 0 \Rightarrow U | n+1 \Rightarrow blockSpin (blockSpinPow U n) /-- \cdot \cdot The 1-fold block-spin is the block-spin itself \cdot \cdot (the RG flow's first step). -/ theorem blockSpinPow_one (U : \mathbb{N} \to G) (j : \mathbb{N}) : blockSpinPow U 1 j = blockSpin U j$$
 
 The iterated block-spin (the RG flow at scale n): the coarse-graining by `2^n`.
 
@@ -273,7 +273,7 @@ $$(inner : \mathbb{N} \to (\mathbb{N} \to \mathbb{R}) \to (\mathbb{N} \to \mathb
 
 \texttt{blockSpinPow}
 
-$${G : \mathrm{Type}} [CommGroup G] (U : \mathbb{N} \to G) : \mathbb{N} \to \mathbb{N} \to G | 0 => U | k+1 => QM.blockSpin (blockSpinPow U k) @[simp] lemma blockSpinPow_succ {G : \mathrm{Type}} [CommGroup G] (U : \mathbb{N} \to G) (k : \mathbb{N}) : blockSpinPow U (k+1) = QM.blockSpin (blockSpinPow U k)$$
+$${G : \mathrm{Type}} [CommGroup G] (U : \mathbb{N} \to G) : \mathbb{N} \to \mathbb{N} \to G | 0 \Rightarrow U | k+1 \Rightarrow QM.blockSpin (blockSpinPow U k) @[simp] lemma blockSpinPow_succ {G : \mathrm{Type}} [CommGroup G] (U : \mathbb{N} \to G) (k : \mathbb{N}) : blockSpinPow U (k+1) = QM.blockSpin (blockSpinPow U k)$$
 
 **The k-fold block-spin** — the decimation composed `k` times, coarse-graining by `2^k`.
 
@@ -373,7 +373,7 @@ $${G : \mathrm{Type}} [CommGroup G] (V : \mathbb{N} \to G) (n : \mathbb{N}) : (\
 
 \texttt{blockSpinLiftPow}
 
-$${G : \mathrm{Type}} [One G] (V : \mathbb{N} \to G) : \mathbb{N} \to \mathbb{N} \to G | 0 => V | k+1 => blockSpinLift (blockSpinLiftPow V k) @[simp] lemma blockSpinLiftPow_zero {G : \mathrm{Type}} [One G] (V : \mathbb{N} \to G) : blockSpinLiftPow V 0 = V$$
+$${G : \mathrm{Type}} [One G] (V : \mathbb{N} \to G) : \mathbb{N} \to \mathbb{N} \to G | 0 \Rightarrow V | k+1 \Rightarrow blockSpinLift (blockSpinLiftPow V k) @[simp] lemma blockSpinLiftPow_zero {G : \mathrm{Type}} [One G] (V : \mathbb{N} \to G) : blockSpinLiftPow V 0 = V$$
 
 **The k-fold canonical lift** — iterating the canonical lift `k` times: at each step the coarse links go on the even sites and the identity on the odd sites. This is the multiscale lift the effective-action recursion iterates.
 

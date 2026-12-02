@@ -130,7 +130,7 @@ $$: \sigma y \cdot \sigma x \cdot \sigma z = -Complex.I • id2$$
 
 \texttt{mermin}
 
-$$: Fin 3 \to Fin 3 \to Matrix (Fin 2 \times Fin 2) (Fin 2 \times Fin 2) \mathbb{C} | 0, 0 => kron \sigma x id2 | 0, 1 => kron id2 \sigma x | 0, 2 => kron \sigma x \sigma x | 1, 0 => kron id2 \sigma y | 1, 1 => kron \sigma y id2 | 1, 2 => kron \sigma y \sigma y | 2, 0 => kron \sigma x \sigma y | 2, 1 => kron \sigma y \sigma x | 2, 2 => kron \sigma z \sigma z /-- The identity 4\times 4 (as `kron id2 id2`). -/ def id4 : Matrix (Fin 2 \times Fin 2) (Fin 2 \times Fin 2) \mathbb{C}$$
+$$: Fin 3 \to Fin 3 \to Matrix (Fin 2 \times Fin 2) (Fin 2 \times Fin 2) \mathbb{C} | 0, 0 \Rightarrow kron \sigma x id2 | 0, 1 \Rightarrow kron id2 \sigma x | 0, 2 \Rightarrow kron \sigma x \sigma x | 1, 0 \Rightarrow kron id2 \sigma y | 1, 1 \Rightarrow kron \sigma y id2 | 1, 2 \Rightarrow kron \sigma y \sigma y | 2, 0 \Rightarrow kron \sigma x \sigma y | 2, 1 \Rightarrow kron \sigma y \sigma x | 2, 2 \Rightarrow kron \sigma z \sigma z /-- The identity 4\times 4 (as `kron id2 id2`). -/ def id4 : Matrix (Fin 2 \times Fin 2) (Fin 2 \times Fin 2) \mathbb{C}$$
 
 The nine Mermin observables.
 

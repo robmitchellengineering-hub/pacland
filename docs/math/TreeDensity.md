@@ -110,7 +110,7 @@ $$(x : \mathbb{R}) (hx0 : 0 \le x) (hx1 : x < 1) (d : \mathbb{N}) : \exists k : 
 
 \texttt{dyadicBits}
 
-$$: \mathbb{N} \to \mathbb{N} \to List Bool | 0, \Rightarrow [] | d + 1, k => decide (k / 2 ^ d = 1) :: dyadicBits d (k % 2 ^ d) lemma dyadicBits_length (d k : \mathbb{N}) : (dyadicBits d k).length = d$$
+$$: \mathbb{N} \to \mathbb{N} \to List Bool | 0, \_ \Rightarrow [] | d + 1, k \Rightarrow decide (k / 2 ^ d = 1) :: dyadicBits d (k \% 2 ^ d) lemma dyadicBits_length (d k : \mathbb{N}) : (dyadicBits d k).length = d$$
 
 The length-`d` binary expansion of `k` (most-significant bit first), so that `pathAngle (dyadicBits d k) = k / 2^d` when `k < 2^d`.
 

@@ -18,7 +18,7 @@ the two facts that make it a genuine gauge-fixing:
 
 \texttt{axialGauge}
 
-$$(U : \mathbb{N} \to G) : \mathbb{N} \to G | 0 => 1 | i+1 => axialGauge U i \cdot U i /-- \cdot \cdot The axial-gauge-fixing theorem \cdot \cdot : the transform `axialGauge U` sets every link to the identity — `g i \cdot U i \cdot g (i+1)⁻^1 = 1`. Every connection is gauge-equivalent to the trivial one. -/ theorem axial_gauge_fixes (U : \mathbb{N} \to G) (i : \mathbb{N}) : axialGauge U i \cdot U i \cdot (axialGauge U (i+1))⁻^1 = 1$$
+$$(U : \mathbb{N} \to G) : \mathbb{N} \to G | 0 \Rightarrow 1 | i+1 \Rightarrow axialGauge U i \cdot U i /-- \cdot \cdot The axial-gauge-fixing theorem \cdot \cdot : the transform `axialGauge U` sets every link to the identity — `g i \cdot U i \cdot g (i+1)⁻^1 = 1`. Every connection is gauge-equivalent to the trivial one. -/ theorem axial_gauge_fixes (U : \mathbb{N} \to G) (i : \mathbb{N}) : axialGauge U i \cdot U i \cdot (axialGauge U (i+1))⁻^1 = 1$$
 
 The cumulative-product gauge transform on the infinite chain: `g (i+1) = g i · U i`, with `g 0 = 1`. This is the axial-gauge construction.
 

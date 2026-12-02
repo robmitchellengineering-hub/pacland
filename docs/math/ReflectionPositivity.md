@@ -62,7 +62,7 @@ $$(\theta : \mathbb{R}) : \cos \theta ^ 3 = \frac{(3 \cdot \cos \theta + \cos (3
 
 \texttt{cheb}
 
-$$: \mathbb{N} \to \mathbb{N} \to \mathbb{R} | 0, 0 => 1 | 0, \Rightarrow 0 | n + 1, 0 => cheb n 1 / 2 | n + 1, 1 => (2 \cdot cheb n 0 + cheb n 2) / 2 | n + 1, k + 2 => (cheb n (k + 1) + cheb n (k + 3)) / 2 /-- \cdot \cdot The Chebyshev coefficients are non-negative \cdot \cdot — the recursion averages non-negative values, so `0 \le cheb n k` for all `n, k`. -/ theorem cheb_nonneg (n k : \mathbb{N}) : 0 \le cheb n k$$
+$$: \mathbb{N} \to \mathbb{N} \to \mathbb{R} | 0, 0 \Rightarrow 1 | 0, \_ \Rightarrow 0 | n + 1, 0 \Rightarrow cheb n 1 / 2 | n + 1, 1 \Rightarrow (2 \cdot cheb n 0 + cheb n 2) / 2 | n + 1, k + 2 \Rightarrow (cheb n (k + 1) + cheb n (k + 3)) / 2 /-- \cdot \cdot The Chebyshev coefficients are non-negative \cdot \cdot — the recursion averages non-negative values, so `0 \le cheb n k` for all `n, k`. -/ theorem cheb_nonneg (n k : \mathbb{N}) : 0 \le cheb n k$$
 
 **The Chebyshev coefficients** — `cheb n k` is the coefficient of `cos(kθ)` in `cos^n(θ)`, defined by the recursion `cos^{n+1} = cos·cos^n` and the product-to-sum. All coefficients are `≥ 0` (proved next), which is what makes the Wilson heat kernel positive-definite.
 

@@ -20,7 +20,7 @@ the causal cone is a discretization of the hyperbolic plane. The **four-point co
 
 \texttt{commonPrefixLength}
 
-$$: List Bool \to List Bool \to \mathbb{N} | [], \Rightarrow 0 | _, [] => 0 | a :: as, b :: bs => if a = b then commonPrefixLength as bs + 1 else 0 /-- The graph metric of the MERA causal cone (the binary tree). -/ def treeDist (s t : List Bool) : \mathbb{N}$$
+$$: List Bool \to List Bool \to \mathbb{N} | [], \_ \Rightarrow 0 | _, [] \Rightarrow 0 | a :: as, b :: bs \Rightarrow if a = b then commonPrefixLength as bs + 1 else 0 /-- The graph metric of the MERA causal cone (the binary tree). -/ def treeDist (s t : List Bool) : \mathbb{N}$$
 
 The length of the longest common prefix of two bit strings.
 

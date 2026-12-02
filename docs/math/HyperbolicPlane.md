@@ -44,7 +44,7 @@ The hyperbolic distance on the hyperboloid model: `d(p, q) = arcosh(−⟨p, q�
 
 \texttt{pathAngle}
 
-$$: List Bool \to \mathbb{R} | [] => 0 | b :: t => (if b then (1 : \mathbb{R}) else 0) / 2 + pathAngle t / 2 /-- \cdot \cdot The quasi-isometry map \cdot \cdot (Rung 1). A tree vertex `s` maps to a hyperboloid point at hyperbolic distance `|s|` from the base `(1,0,0)` and angle `pathAngle s` — the exponential/horocyclic embedding of the tree into H^2 . This is the map the QI inequalities (Rung 1's "done when") are about. -/ noncomputable def treeToH2 (s : List Bool) : Hyperboloid$$
+$$: List Bool \to \mathbb{R} | [] \Rightarrow 0 | b :: t \Rightarrow (if b then (1 : \mathbb{R}) else 0) / 2 + pathAngle t / 2 /-- \cdot \cdot The quasi-isometry map \cdot \cdot (Rung 1). A tree vertex `s` maps to a hyperboloid point at hyperbolic distance `|s|` from the base `(1,0,0)` and angle `pathAngle s` — the exponential/horocyclic embedding of the tree into H^2 . This is the map the QI inequalities (Rung 1's "done when") are about. -/ noncomputable def treeToH2 (s : List Bool) : Hyperboloid$$
 
 The angle of a tree path — its binary expansion in `[0,1)`, computed recursively.
 
