@@ -15,9 +15,8 @@ This book is three things at once, and it is honest about which is which.
 **The mathematics** (Part I) is the story of the proof, told in a way a
 mathematician can read in one sitting. Every load-bearing sentence carries a
 citation — a Lean theorem name — and you can go check it. The page numbers
-point into `COMPLETE-PROOF.pdf`, the generated catalog of all ninety modules.
-Where a page is marked **(main)** it means the theorem lives on the `main`
-branch but not yet in this catalog build; the name is still real and greppable.
+point into `COMPLETE-PROOF.pdf`, the generated catalog of all ninety-eight
+modules (5,690 pages), so every citation is a real page you can turn to.
 
 **The method** (Part II) is the discipline that made the proof trustworthy —
 the constraint-first rule and the nine recorded failures. It is the part that
@@ -62,50 +61,50 @@ Reflection positivity (OS3) is what turns a Euclidean partition function into a
 quantum theory with a Hilbert space. The claim is that the Wilson heat kernel
 $\exp(2\beta\cos\theta)$ is **positive-definite**. The proof is a closure
 property: each power $\cos^n\theta$ is positive-definite (`cos_pow_rankone`,
-p. 240), and positive-definite kernels are closed under addition and scaling
-(`posdef_add`, `posdef_smul`, p. 239). The positivity is not a miracle; it is a
+p. 257), and positive-definite kernels are closed under addition and scaling
+(`posdef_add`, `posdef_smul`, p. 256). The positivity is not a miracle; it is a
 closure property, and closure properties are the only miracles a mathematician
 is allowed to keep.
 
-> `wilson_kernel_posdef` — PosDefKernel.lean, p. 104
+> `wilson_kernel_posdef` — PosDefKernel.lean, p. 106
 
 ### Rung 1 — the action factors
 
 The full Wilson action is a sum over plaquettes; the transfer matrix wants it
 to factor into a product. This factorization — `wilsonAction_gibbs_factorizes`
-**(main)** — was, for a while, the open bridge of the whole argument: asserted,
-not proved. It is now discharged (`ymTwoPointBridge_discharged`, **main**). A
+(p. 135) — was, for a while, the open bridge of the whole argument: asserted,
+not proved. It is now discharged (`ymTwoPointBridge_discharged`, page 343). A
 bridge is not crossed until the kernel has walked it.
 
 ### Rung 2 — the transfer matrix and its spectral gap
 
 The two-point function decays like the top of the transfer-matrix spectrum, and
 the mass gap is the logarithm of the spectral gap. The inner-product form is
-`transfer_inner_eq_quadratic` (p. 121); the kernel equals the lattice-Laplacian
-heat kernel by `transferKernel_eq_heat_kernel` (p. 137).
+`transfer_inner_eq_quadratic` (p. 123); the kernel equals the lattice-Laplacian
+heat kernel by `transferKernel_eq_heat_kernel` (p. 143).
 
 ### Rung 3 — the gap is a Bessel function away from zero
 
 The gap reduces to $1 - I_1(2\beta)/I_0(2\beta)$, and the question "is it
 positive?" reduces to "is $I_1 < I_0$?" It is: `besselI1_lt_besselI0` (p. 29),
 with the sharp bound $(1/2)e^{-c\beta} \le 1 - I_1/I_0$ by
-`heat_kernel_gap_sharp` (p. 32). The mass gap is `heatKernelMassGap` (p. 20).
+`heat_kernel_gap_sharp` (p. 33). The mass gap is `heatKernelMassGap` (p. 21).
 The Bessel function is not the enemy; it is the *witness*.
 
 ### Rung 4 — the 3/4 that is not a 1/4
 
 The mass constant for $\mathrm{SU}(2)$ is $3/4$, not $1/4$ — the Weyl-weighted
 fundamental Casimir, $m(G) = \operatorname{casimirFund} G = (N^2-1)/(2N)$
-(`casimirFund`, p. 287). The proof that the Weyl weighting is correct is the
+(`casimirFund`, p. 135). The proof that the Weyl weighting is correct is the
 Selberg second moment — `weylPartition_scaling` + `weylPartition_deriv`
-**(main)** — a "differentiate, don't integrate" argument. The mass gap is not
+(p. 289) — a "differentiate, don't integrate" argument. The mass gap is not
 being *fitted* to the literature; it is being *derived* from the measure.
 
 ### Rung 5 — the continuum limit
 
 The lattice gap survives the thermodynamic limit: `full_lattice_mass_gap_uniform`
-(p. 131) and `continuum_mass_gap` → `continuum_mass_gap_pos` (p. 40), with the
-sharp value `continuum_mass_eq_quarter` (p. 40). This is the "let $\epsilon\to0$"
+(p. 137) and `continuum_mass_gap` → `continuum_mass_gap_pos` (p. 40), with the
+sharp value `continuum_mass_eq_quarter` (p. 41). This is the "let $\epsilon\to0$"
 that every physicist writes and every mathematician fears — here it is a
 theorem, not a ritual.
 
@@ -116,7 +115,7 @@ Wightman axioms assemble unconditionally:
 
 $$W_1 \wedge W_3 \wedge W_4 \wedge W_5 \wedge (\exists \Delta > 0),$$
 
-which is `ym_full_wightman_interacting_unconditional` **(main)**. Note the last
+which is `ym_full_wightman_interacting_unconditional` (p. 343). Note the last
 word: *unconditional*. There is no "assuming the bridge". The bridge is a
 theorem, so the conclusion is a theorem.
 
@@ -300,30 +299,28 @@ looks like when it stops being a slogan and starts being a proof.
 ## Appendix A — The citation index
 
 Every load-bearing theorem in this book, with where to check it. Page numbers
-refer to `COMPLETE-PROOF.pdf` (the generated catalog); **(main)** marks the five
-bridge/Wightman/Selberg theorems that live on `main` and are rebuilt into the
-catalog in the next pass.
+refer to `COMPLETE-PROOF.pdf` (the 5,690-page generated catalog).
 
 | theorem | module | page |
 |---|---|---|
-| `wilson_kernel_posdef` | PosDefKernel.lean:102 | 104 |
-| `posdef_add`, `posdef_smul` | PosDefKernel.lean | 239 |
-| `cos_pow_rankone` | PosDefKernel.lean | 240 |
-| `wilsonAction_gibbs_factorizes` | FullLattice.lean | **(main)** |
-| `ymTwoPointBridge_discharged` | YM4DMillennium.lean | **(main)** |
-| `transfer_inner_eq_quadratic` | FSSGaussianDomination.lean:1366 | 121 |
-| `transferKernel_eq_heat_kernel` | FullLattice.lean:365 | 137 |
-| `heatKernelMassGap` | Bessel.lean:559 | 20 |
-| `heat_kernel_gap_sharp` | BesselIntegral.lean:943 | 32 |
+| `wilson_kernel_posdef` | PosDefKernel.lean:102 | 106 |
+| `posdef_add`, `posdef_smul` | PosDefKernel.lean | 256, 257 |
+| `cos_pow_rankone` | PosDefKernel.lean | 257 |
+| `wilsonAction_gibbs_factorizes` | FullLattice.lean | 135 |
+| `ymTwoPointBridge_discharged` | YM4DMillennium.lean | 343 |
+| `transfer_inner_eq_quadratic` | FSSGaussianDomination.lean:1366 | 123 |
+| `transferKernel_eq_heat_kernel` | FullLattice.lean:365 | 143 |
+| `heatKernelMassGap` | Bessel.lean:559 | 21 |
+| `heat_kernel_gap_sharp` | BesselIntegral.lean:943 | 33 |
 | `besselI1_lt_besselI0` | Bessel.lean | 29 |
-| `weylPartition_scaling` | SelbergMoment.lean | **(main)** |
-| `weylPartition_deriv` | SelbergMoment.lean | **(main)** |
-| `casimirFund` | ExceptionalGroups.lean | 287 |
-| `full_lattice_mass_gap_uniform` | FullLattice.lean:97 | 131 |
+| `weylPartition_scaling` | SelbergMoment.lean | 289 |
+| `weylPartition_deriv` | SelbergMoment.lean | 289 |
+| `casimirFund` | ExceptionalGroups.lean | 135 |
+| `full_lattice_mass_gap_uniform` | FullLattice.lean:97 | 137 |
 | `continuum_mass_gap` | FSSGaussianDomination.lean:1214 | 40 |
 | `continuum_mass_gap_pos` | BesselIntegral.lean:1899 | 40 |
-| `continuum_mass_eq_quarter` | BesselIntegral.lean:1906 | 40 |
-| `ym_full_wightman_interacting_unconditional` | YM4DMillennium.lean | **(main)** |
+| `continuum_mass_eq_quarter` | BesselIntegral.lean:1906 | 41 |
+| `ym_full_wightman_interacting_unconditional` | YM4DMillennium.lean | 343 |
 
 ## Appendix B — The honest boundary
 
@@ -1172,7 +1169,7 @@ floating-point number.
 The whole verified tower is rendered as one searchable document, generated from the Lean
 source (not hand-written, so it cannot drift from the proofs):
 
-- **`COMPLETE-PROOF.pdf`** — all 90 QM modules, 333 pages, real math glyphs.
+- **`COMPLETE-PROOF.pdf`** — all 98 QM modules, 5,690 pages, real math glyphs.
 - **`MILLENNIUM-NARRATIVE.pdf`** — the page-turner proof story, citation-anchored.
 - **`THEOREM-INDEX.md`** — 1,403 declarations, each linked to its module.
 - Permanent record (Zenodo): <https://doi.org/10.5281/zenodo.24749906>
