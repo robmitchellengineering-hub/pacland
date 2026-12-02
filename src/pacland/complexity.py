@@ -1,8 +1,8 @@
 """Complexity certificates — the VP≠VNP "rank → distance" machinery.
 
-The two computable pieces of the machine proof's hub inequality (`Paper.lem_hubs`),
+The computable pieces of the machine proof's hub inequality (`Paper.lem_hubs`),
 turned into a runnable *lower-bound* certificate on a tensor's rank across a
-partition. This is the seed of SEXTANT's `rank-lower` claim.
+partition. This is the substrate of SEXTANT's `rank-lower` claim.
 
 Math (flat case — the Euclidean metric, where a spectral point is explicit):
 
@@ -15,9 +15,8 @@ Math (flat case — the Euclidean metric, where a spectral point is explicit):
   - Contrapositive: if L beats the MINIMUM over hub placements of the rank-(r−1)
     bound, then the rank is ≥ r. That minimum is finite and computable.
 
-The falsifier (the efficient object) is a rank-(r−1) decomposition: finding one
-refutes the claim. The hub inequality is the *hard* direction, and it is what the
-VP≠VNP proof hands us.
+Ranks here are enormous (a product of wires has rank 2^{ℓ·(number of crossing
+wires)}), so the API works in LOG rank throughout — `log_rank = log2(r)`.
 """
 from __future__ import annotations
 
@@ -33,21 +32,21 @@ def wire_length(points, wires) -> float:
     return float(sum(np.linalg.norm(points[i] - points[j]) * np.log2(dim) for i, j, dim in wires))
 
 
-def _smooth_norm(x, eps: float = 1e-9) -> float:
+def _smooth_norm(x, eps: float = 1e-4) -> float:
     x = np.asarray(x, dtype=float)
     return float(np.sqrt(float(np.sum(x * x)) + eps))
 
 
-def hub_cost(points, sizes, I1, I2, hub1, hub2, r) -> float:
-    """The rank-`r` hub bound for a FIXED placement of the two hubs."""
+def hub_cost(points, sizes, I1, I2, hub1, hub2, log_rank: float) -> float:
+    """The hub bound for a FIXED hub placement, at log-rank `log_rank = log2(r)`."""
     c = sum(_smooth_norm(points[p] - hub1) * sizes[p] for p in I1)
     c += sum(_smooth_norm(points[p] - hub2) * sizes[p] for p in I2)
-    c += _smooth_norm(hub1 - hub2) * np.log2(r)
+    c += _smooth_norm(hub1 - hub2) * log_rank
     return float(c)
 
 
-def min_hub_bound(points, sizes, I1, I2, r, restarts: int = 8) -> float:
-    """Minimize the hub bound over hub placements (convex-ish; multi-start Nelder-Mead)."""
+def min_hub_bound(points, sizes, I1, I2, log_rank: float, restarts: int = 6) -> float:
+    """Minimize the hub bound over hub placements (convex; multi-start BFGS)."""
     d = points.shape[1]
 
     def median(side):
@@ -61,51 +60,75 @@ def min_hub_bound(points, sizes, I1, I2, r, restarts: int = 8) -> float:
     for _ in range(restarts):
         z0 = np.concatenate([m1 + rng.normal(0, 0.5, d), m2 + rng.normal(0, 0.5, d)])
         res = minimize(
-            lambda z: hub_cost(points, sizes, I1, I2, z[:d], z[d:], r),
+            lambda z: hub_cost(points, sizes, I1, I2, z[:d], z[d:], log_rank),
             z0,
-            method="Nelder-Mead",
-            options={"xatol": 1e-8, "fatol": 1e-8, "maxiter": 2000},
+            method="BFGS",
+            options={"gtol": 1e-8, "maxiter": 5000},
         )
         best = min(best, float(res.fun))
     return best
 
 
-def certified_rank(points, sizes, wires, I1, I2, max_r: int = 64, eps: float = 1e-6) -> int:
-    """Largest `r` such that `L > min_hub_bound(r−1)` — the certified lower bound on rank.
+def certified_log_rank(points, sizes, wires, I1, I2, lo: float = 0.0, hi: float = 400.0,
+                       eps: float = 1e-3) -> float:
+    """Largest `s` such that `L > min_hub_bound(s)` — the certified lower bound on `log2(rank)`.
 
-    Because `min_hub_bound` is monotone in `r`, the scan stops at the first `r` whose
-    bound the length does not beat; that `r` is the certificate (rank ≥ r).
+    `min_hub_bound` is monotone in `s`, so this is a binary search in log-rank.
     """
     L = wire_length(points, wires)
-    r = 1
-    while r < max_r:
-        if L > min_hub_bound(points, sizes, I1, I2, r) + eps:
-            r += 1
+    if L <= min_hub_bound(points, sizes, I1, I2, lo) + eps:
+        return lo
+    while hi - lo > eps:
+        mid = (lo + hi) / 2
+        if L > min_hub_bound(points, sizes, I1, I2, mid) + eps:
+            lo = mid
         else:
-            break
-    return r
+            hi = mid
+    return lo
 
 
-def actual_rank_crossing(wires, I1, I2) -> int:
-    """True rank of a product of wires across (I1, I2) = product of crossing-wire dims."""
-    rank = 1
+def actual_log_rank_crossing(wires, I1, I2) -> float:
+    """True `log2(rank)` of a product of wires across (I1, I2) = Σ log2(dim) of crossing wires."""
+    total = 0.0
     for i, j, dim in wires:
         if (i in I1) != (j in I1):  # exactly one end in I1
-            rank *= dim
-    return rank
+            total += np.log2(dim)
+    return float(total)
+
+
+# --- the paper's flat-case workhorse: the complete network f_{k,ℓ} ---
+
+
+def complete_network(k: int, ell: int):
+    """The flat-case complete network f_{k,ℓ} (complete graph on k nodes, ℓ bits per edge).
+
+    Ends: for edge {a,b} (a<b), end (a,b) at +e_a/2 and end (b,a) at −e_a/2 (the paper's
+    positions). Returns `(points, sizes, wires, labels)` where `labels[i] = (node, other)`.
+    """
+    labels, points, wires = [], [], []
+    index = {}
+    for a in range(k):
+        for b in range(a + 1, k):
+            pa = np.zeros(k); pa[a] = 0.5
+            ia = len(labels); labels.append((a, b)); points.append(pa); index[(a, b)] = ia
+            pb = np.zeros(k); pb[a] = -0.5
+            ib = len(labels); labels.append((b, a)); points.append(pb); index[(b, a)] = ib
+            wires.append((ia, ib, 2**ell))
+    points = np.array(points)
+    sizes = np.full(len(labels), float(ell))
+    return points, sizes, wires, labels
+
+
+def partition_by_nodes(labels, S) -> tuple[set, set]:
+    """Partition ends by node: end `(a, b)` is in I1 iff `a ∈ S` (its first index)."""
+    I1 = {i for i, (a, b) in enumerate(labels) if a in S}
+    I2 = {i for i, (a, b) in enumerate(labels) if a not in S}
+    return I1, I2
 
 
 def triangle_demo(ell: int = 5):
-    """The flat-case triangle (K3 complete network) — a concrete rank-lower instance.
-
-    Ends (a,b) at e_a/2 and (b,a) at −e_a/2 for a < b (the paper's flat-case positions).
-    Returns `(points, sizes, wires, I1, I2)`.
-    """
-    e1, e2 = np.array([1.0, 0, 0]), np.array([0, 1.0, 0])
-    # ends: (1,2) (2,1) (1,3) (3,1) (2,3) (3,2)
-    points = np.array([e1 / 2, -e1 / 2, e1 / 2, -e1 / 2, e2 / 2, -e2 / 2])
-    sizes = np.array([ell] * 6)
-    wires = [(0, 1, 2**ell), (2, 3, 2**ell), (4, 5, 2**ell)]
-    I1 = {0, 2}  # node 1
-    I2 = {1, 3, 4, 5}
+    """The flat-case triangle (K3) — a small rank-lower instance (back-compat)."""
+    points, sizes, wires, labels = complete_network(3, ell)
+    S = {0}  # node 1
+    I1, I2 = partition_by_nodes(labels, S)
     return points, sizes, wires, I1, I2

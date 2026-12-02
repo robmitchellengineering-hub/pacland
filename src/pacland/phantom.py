@@ -192,19 +192,20 @@ def verify_mera():
 def verify_rank_lower():
     """The rank-lower falsifier: does the hub-inequality certificate over-claim?
 
-    Builds the flat-case triangle (K3) tensor, certifies a lower bound on its rank across a
-    partition via the VP≠VNP "rank → distance" machinery (complexity.certified_rank), and
-    compares against the actual rank (the product of the crossing-wire dimensions). The claim
-    survives iff the certificate never exceeds the true rank.
+    Builds the flat-case complete network f_{k,ℓ} (the paper's workhorse), certifies a lower
+    bound on its rank across a balanced partition via the VP≠VNP "rank → distance" machinery
+    (complexity.certified_log_rank), and compares against the actual rank (the product of the
+    crossing-wire dimensions). Survives iff the certificate never exceeds the true rank.
     """
     from . import complexity
 
-    points, sizes, wires, I1, I2 = complexity.triangle_demo()
-    cert = complexity.certified_rank(points, sizes, wires, I1, I2)
-    actual = complexity.actual_rank_crossing(wires, I1, I2)
-    survived = cert <= actual
+    points, sizes, wires, labels = complexity.complete_network(6, 3)
+    I1, I2 = complexity.partition_by_nodes(labels, {0, 1, 2})
+    cert = complexity.certified_log_rank(points, sizes, wires, I1, I2)
+    actual = complexity.actual_log_rank_crossing(wires, I1, I2)
+    survived = cert <= actual + 1e-6
     return survived, (
-        f"triangle K3: certified rank ≥ {cert}, actual rank {actual} — "
+        f"complete network k=6 ℓ=3: certified log-rank ≥ {cert:.2f}, actual {actual:.1f} — "
         f"{'certificate does not over-claim' if survived else 'OVER-CLAIM'}"
     )
 
