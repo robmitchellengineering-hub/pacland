@@ -38,7 +38,7 @@ The Selberg second moment is obtained by DIFFERENTIATING the partition function,
 `Z_N(β) = β^(−(N²−1)/2)·Z_N(1)` (scaling homogeneity) ⟹ `⟨Σθⱼ²⟩ = −2·d/dβ log Z_N = (N²−1)/β`.
 The algebraic degree `N²−1 = N(N−1) + (N−1)` is already landed (`vandermonde_degree_add_dim` in
 `SuNMassGap.lean`). The measure-theoretic half is the change of variables `θ → θ/√β`, whose Jacobian on
-ℝ^n is `β^(−n/2)` — the `addHaar_smul` scaling. The 1D case is the key building block: -/
+`ℝ^n` is `β^(−n/2)` — the `addHaar_smul` scaling. The 1D case is the key building block: -/
 /-- **The 1D dilation change of variables.** `∫ f(x/√β) dx = √β · ∫ f(x) dx` — the dilation `x ↦ √β·y`
 has Jacobian `√β`, so the image measure scales by `√β`. This is the 1D scaling homogeneity that the
 Selberg "differentiate, don't integrate" route composes per-dimension. -/
@@ -101,7 +101,7 @@ the space the Selberg/GUE integral lives on. -/
 def tracelessCoords (N : ℕ) (x : Fin (N - 1) → ℝ) : Fin N → ℝ :=
   fun i => if h : (i : ℕ) < N - 1 then x ⟨i, h⟩ else -∑ j : Fin (N - 1), x j
 
-/-- **The Weyl partition** `Z_N(β) = ∫_{ℝ^{N−1}} |Δ(θ)|²·e^(−β·Σθⱼ²/2) dθ` — the SU(N) Selberg integral
+/-- **The Weyl partition** `Z_N(β) = ∫_{`ℝ^{N−1}`} |Δ(θ)|²·e^(−β·Σθⱼ²/2) dθ` — the SU(N) Selberg integral
 over the traceless torus (the Vandermonde-squared Weyl weight times the traceless Gaussian). -/
 noncomputable def weylPartition (N : ℕ) (β : ℝ) : ℝ :=
   ∫ x : Fin (N - 1) → ℝ,
@@ -142,7 +142,7 @@ lemma nat_mul_succ_eq_sq_sub (N : ℕ) :
   rw [← Nat.sq_sub_sq]
 
 /-- **The Weyl partition's scaling homogeneity** — `Z_N(β) = β^(−(N²−1)/2)·Z_N(1)`: the change of variables
-`x → x/√β` on ℝ^{N−1} scales the measure by `(√β)^(N−1)`, the Vandermonde by `(√β)^(−N(N−1))`, and the
+`x → x/√β` on `ℝ^{N−1}` scales the measure by `(√β)^(N−1)`, the Vandermonde by `(√β)^(−N(N−1))`, and the
 Gaussian `e^(−β·Σθⱼ²/2)` becomes `e^(−Σθⱼ²/2)` — total `(√β)^(−(N²−1)) = β^(−(N²−1)/2)`. This is the
 "differentiate, don't integrate" scaling that gives `⟨Σθⱼ²⟩ = (N²−1)/β`. -/
 theorem weylPartition_scaling (N : ℕ) (β : ℝ) (hβ : 0 < β) :

@@ -114,7 +114,7 @@ theorem maximallyEntangled_rank_ge (D r : ℕ) (h : productSum r (maximallyEntan
 
 /-- **Ryu–Takayanagi "=", general.** The maximally-entangled state of dimension D has Schmidt rank
 exactly D: the upper bound is `srank_maximally_entangled_le` and the lower bound is
-`maximallyEntangled_rank_ge`. This is the exact area law — entanglement = area = D^m, not just ≤. -/
+`maximallyEntangled_rank_ge`. This is the exact area law — entanglement = area = `D^m`, not just ≤. -/
 theorem srank_maximally_entangled (D : ℕ) :
     srank (maximallyEntangled D) = D := by
   apply le_antisymm
