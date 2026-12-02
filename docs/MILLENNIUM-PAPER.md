@@ -224,7 +224,7 @@ bulk-transition jump, and the Polyakov screening mass.
 
 ## 8. Publicly verifiable artifacts
 
-- **Permanent record (Zenodo DOI):** <https://doi.org/10.5281/zenodo.24672652>
+- **Permanent record (Zenodo DOI):** <https://doi.org/10.5281/zenodo.24747892>
 - **Lean proofs:** <https://github.com/robmitchellengineering-hub/pacland/tree/main/pacland-proof/PaclandProof/QM>
   — rebuild with `cd pacland-proof && lake build PaclandProof` (green = zero errors; a search for
   `sorry`/`admit`/`axiom` returns zero).

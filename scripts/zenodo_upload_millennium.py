@@ -86,6 +86,11 @@ def main():
     files["01-MILLENNIUM-PAPER.md"] = open("docs/MILLENNIUM-PAPER.md", "rb").read()
     if pathlib.Path("docs/MILLENNIUM-JOURNEY.pdf").exists():
         files["02-MILLENNIUM-JOURNEY.pdf"] = open("docs/MILLENNIUM-JOURNEY.pdf", "rb").read()
+    # the human-readable math documents (the whole tower + the searchable index)
+    if pathlib.Path("docs/math/COMPLETE-PROOF.pdf").exists():
+        files["03-COMPLETE-PROOF.pdf"] = open("docs/math/COMPLETE-PROOF.pdf", "rb").read()
+    if pathlib.Path("docs/math/index.md").exists():
+        files["04-THEOREM-INDEX.md"] = open("docs/math/index.md", "rb").read()
     for f in ["FSSGaussianDomination.lean", "MassGapDiamond.lean", "OneLoopBeta.lean",
               "CollectiveInstanton.lean", "OSAnalyticContinuation.lean", "OSAxioms.lean",
               "SuNMassGap.lean", "ExceptionalGroups.lean"]:
