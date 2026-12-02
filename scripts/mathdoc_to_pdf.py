@@ -3,7 +3,8 @@
 import subprocess, pathlib, sys, re
 
 def esc(t):
-    return re.sub(r'(?<!\\)([#&%_~])', r'\\\1', t)
+    t = re.sub(r'(?<!\\)([#&%_~])', r'\\\1', t)
+    return t.replace('^', r'\\textasciicircum{}')
 
 def render_inline(t):
     """Backticked `...` -> $...$ (placeholder-protected), then escape the surrounding text
@@ -42,7 +43,7 @@ def convert(md_path, tex_path):
         elif s.startswith('# '):
             out.append('\\title{' + render_inline(s[2:]) + '}'); out.append(r'\maketitle')
         elif s.startswith('$$'):
-            body = s[2:].rstrip('$$').replace('`', '')  # strip stray backticks from the captured stmt
+            body = s[2:].rstrip('$$').replace('`', '').replace(chr(0x1D524), r'\mathfrak{g}').replace(' _', r' \_')  # strip backticks + raw fraktur
             out.append(r'\begin{center}\small $' + body + r'$\end{center}')
         elif s.startswith('**Statement.**') or s.startswith('**Why'):
             pass
