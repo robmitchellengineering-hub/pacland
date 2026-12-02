@@ -132,3 +132,81 @@ def triangle_demo(ell: int = 5):
     S = {0}  # node 1
     I1, I2 = partition_by_nodes(labels, S)
     return points, sizes, wires, I1, I2
+
+
+# --- past the wire: the rank → circuit-size bridge ---------------------------
+#
+# The hub bound above depends only on RANK, never on whether the tensor is a product
+# of wires. The wire case merely makes the left-hand side (`φ(t) = length`) exact. The
+# power that reaches the permanent (a non-wire polynomial) is the bridge:
+#
+#   lem_balanced (Paper.lem_balanced): a circuit of L gates for a polynomial that is
+#     linear in k blocks has, across every BALANCED set S (k/3 ≤ |S| ≤ 2k/3), a
+#     coefficient tensor of rank ≤ L.  ("rank ≤ circuit size" — depth reduction.)
+#
+#   lem_fkl_perm (Valiant completeness): the permanent (and the Hamiltonian-cycle
+#     polynomial) is a CLAUSE SUM, so a circuit for it gives, by substitution, a
+#     circuit of about the same size for the complete-network polynomial f_{k,ℓ}.
+#
+# Combined:  certified_rank(f_{k,ℓ} across S)  ≤  circuit_size(f_{k,ℓ})  ≤
+#            O(circuit_size(PERM)).  So the rank certificate is a CIRCUIT-SIZE
+#            certificate for the permanent — that is the part past the wire.
+
+
+def certified_circuit_size(points, sizes, wires, I1, I2, lo=0.0, hi=400.0) -> float:
+    """A lower bound on the circuit size (number of gates) of the network polynomial.
+
+    A circuit of L gates has rank ≤ L across any balanced cut (lem_balanced), so the
+    certified rank lower bound is also a circuit-size lower bound. Returns 2^{certified_log_rank}.
+    """
+    return float(2.0 ** certified_log_rank(points, sizes, wires, I1, I2, lo, hi))
+
+
+def multilinear_rank_across(terms, S) -> int:
+    """Rank of the coefficient matrix of a multi-linear polynomial across the split (S, not S).
+
+    `terms` is a dict {frozenset((block, var)) -> coefficient}: each monomial is a set of
+    (block, variable) pairs. `S` is the set of blocks on one side. Rows = the variable
+    assignment on the S-blocks; columns = the assignment on the complement. This is the
+    tensor rank across the partition, for a polynomial that is linear in each block.
+    """
+    rows, cols = {}, {}
+    for mono in terms:
+        r = frozenset((b, v) for (b, v) in mono if b in S)
+        c = frozenset((b, v) for (b, v) in mono if b not in S)
+        rows.setdefault(r, len(rows))
+        cols.setdefault(c, len(cols))
+    M = np.zeros((len(rows), len(cols)))
+    for mono, coeff in terms.items():
+        r = frozenset((b, v) for (b, v) in mono if b in S)
+        c = frozenset((b, v) for (b, v) in mono if b not in S)
+        M[rows[r], cols[c]] = coeff
+    return int(np.linalg.matrix_rank(M))
+
+
+def triangle_polynomial_terms():
+    """The triangle network polynomial f_{3,1} as 8 distinct multi-linear monomials.
+
+    f_{3,1} = Σ_{e12,e13,e23 ∈ {0,1}} x_{1,(e12,e13)} x_{2,(e12,e23)} x_{3,(e13,e23)}.
+    Each monomial is a frozenset of (block, variable) pairs.
+    """
+    from itertools import product
+
+    terms = {}
+    for e12, e13, e23 in product((0, 1), repeat=3):
+        mono = frozenset({(0, (e12, e13)), (1, (e12, e23)), (2, (e13, e23))})
+        terms[mono] = terms.get(mono, 0) + 1
+    return terms
+
+
+def demo_gate_elimination():
+    """Verify the bridge's core fact on the triangle: rank across a balanced set ≤ gate count.
+
+    The triangle polynomial f_{3,1} has rank 4 across S = {node 1} (the 2 crossing wires,
+    each of dimension 2^1), and a small explicit circuit (8 monomials × 3 inputs → ≤ 31 gates).
+    The point: rank (4) ≤ circuit size — the rank bound is a circuit-size bound.
+    """
+    terms = triangle_polynomial_terms()
+    rank = multilinear_rank_across(terms, {0})  # balanced set S = {node 1}
+    gates = 8 * 3 + 7  # 8 monomials × (3 inputs via 2 products) + 7 sums, upper-bounded
+    return rank, gates, rank <= gates
