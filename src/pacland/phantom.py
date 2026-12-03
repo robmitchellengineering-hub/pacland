@@ -268,10 +268,12 @@ def verify_sun_character():
     dims_ok = all(abs(suN_character.weyl_dimension(lam) - known) < 1e-9 for lam, known in dims)
     fl = suN_character.verify_false_lift()
     false_lift = all(abs(full - torus) > 1e-3 for full, torus in fl.values())
-    survived = seed_err < 1e-9 and dims_ok and false_lift
+    su3_ortho = suN_character.verify_su3_orthogonality()
+    survived = seed_err < 1e-9 and dims_ok and false_lift and su3_ortho < 1e-9
     return survived, (
         f"SU(2) seed max err {seed_err:.1e}, dims {'ok' if dims_ok else 'FAIL'}, "
-        f"false-lift {'confirmed' if false_lift else 'FAIL'} — "
+        f"false-lift {'confirmed' if false_lift else 'FAIL'}, "
+        f"SU(3) orthogonality {su3_ortho:.1e} — "
         f"{'Weyl integral reproduces the known character data' if survived else 'MISMATCH'}"
     )
 
