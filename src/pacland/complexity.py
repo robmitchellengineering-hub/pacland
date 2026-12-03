@@ -132,6 +132,24 @@ def resource_report(points, sizes, wires, I1, I2) -> dict:
     }
 
 
+def mps_bond_dimension(n_qubits: int = 8, depth: int = 2) -> int:
+    """The SUFFICIENT side from the real MPS engine.
+
+    Runs a GHZ entangling circuit (H on qubit 0, then CNOTs along the chain, `depth` rounds)
+    through `tn_backend.TNQuantumCircuit` and returns the max bond dimension the engine actually
+    needs. The area law says entanglement ≤ log D, so this is the sufficient upper bound — the
+    half that pairs against `certified_log_rank`'s necessary lower bound.
+    """
+    from pacland.tn_backend import TNQuantumCircuit
+
+    c = TNQuantumCircuit(n_qubits)
+    for _ in range(depth):
+        c.apply_gate("H", 0)
+        for q in range(n_qubits - 1):
+            c.apply_cnot(q, q + 1)
+    return int(c.report()["max_bond_dim"])
+
+
 def price_dichotomy_demo(mu: int = 2):
     """The flat/contracting dichotomy on the rank metric of Mat_μ(F₂) (the flat boundary).
 

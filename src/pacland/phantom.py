@@ -244,11 +244,17 @@ def verify_entanglement_deficit():
     points, sizes, wires, labels = complexity.complete_network(6, 3)
     I1, I2 = complexity.partition_by_nodes(labels, {0, 1, 2})
     cert, actual, deficit = complexity.complexity_deficit(points, sizes, wires, I1, I2)
+    # the sufficient side from the REAL MPS engine (tn_backend), not just the wire-network formula
+    try:
+        mps_d = complexity.mps_bond_dimension(8, 2)
+        mps_side = f"; real MPS engine needs bond dim {mps_d} on a depth-2 circuit"
+    except Exception as e:  # tn_backend not importable (defensive)
+        mps_side = f"; MPS engine unavailable ({type(e).__name__})"
     survived = deficit >= -1e-6
     return survived, (
         f"complete network k=6 ℓ=3: entanglement ≥ 2^{cert:.2f} (certified), "
-        f"≤ 2^{actual:.1f} (area law) — entanglement deficit = {deficit:.2f} bits "
-        f"({'a large lower bound is the quantum-advantage certificate' if survived else 'OVER-CLAIM'})"
+        f"≤ 2^{actual:.1f} (area law) — entanglement deficit = {deficit:.2f} bits"
+        f"{mps_side}"
     )
 
 
