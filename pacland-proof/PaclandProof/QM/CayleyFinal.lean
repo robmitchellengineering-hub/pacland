@@ -88,4 +88,39 @@ theorem sum_fpf_term_eq_zero_of_odd_cycle_zero {n : ℕ} (A : Matrix (Fin (n + 1
     have hcond : (∀ i, σ i ≠ i) ∧ Odd (σ.cycleOf 0).support.card := Finset.mem_filter.mp hσ |>.2
     exact reverseZeroCycle_involution σ (hcond.1 0)
 
+/-- **Pairing**: for a fixed-point-free involution `τ`, the product over all indices pairs up into the
+product over the upper representatives of the two members of each edge. -/
+lemma prod_eq_prod_pair_of_matching {m : ℕ} (τ : Equiv.Perm (Fin (2 * m))) (hm : IsMatching τ)
+    (f : Fin (2 * m) → ℂ) :
+    (∏ i : Fin (2 * m), f i) = ∏ i ∈ matchingUpperSupport τ, (f i * f (τ i)) := by
+  let upper := matchingUpperSupport τ
+  have hττ : ∀ i, τ (τ i) = i := fun i => by
+    simpa [Equiv.Perm.mul_apply, pow_two] using congrFun (congrArg Equiv.toFun hm.1) i
+  have hcompl : upperᶜ = upper.image τ := by
+    ext i
+    constructor
+    · intro hi
+      have hnot : ¬ (i < τ i) := by simpa [upper, matchingUpperSupport] using hi
+      have hlt : τ i < i := lt_of_le_of_ne (le_of_not_gt hnot) (hm.2 i)
+      refine Finset.mem_image.mpr ⟨τ i, ?_, ?_⟩
+      · simpa [upper, matchingUpperSupport, hττ i] using hlt
+      · exact hττ i
+    · intro hi
+      rcases Finset.mem_image.mp hi with ⟨j, hju, hj⟩
+      have hnot : ¬ (i < τ i) := by
+        intro hiu
+        have hji : j < i := by simpa [upper, matchingUpperSupport, hj] using hju
+        have hij : i < j := by
+          have hτi : τ i = j := by rw [← hj]; exact hττ j
+          simpa [hτi] using hiu
+        omega
+      simpa [upper, matchingUpperSupport] using hnot
+  have hsplit : (∏ i : Fin (2 * m), f i) = (∏ i ∈ upper, f i) * (∏ i ∈ upperᶜ, f i) := by
+    simpa using (Finset.prod_mul_prod_compl (s := upper) f).symm
+  rw [hsplit]
+  rw [hcompl]
+  rw [Finset.prod_image (by intro i hi j hj h; exact Equiv.injective τ h)]
+  rw [← Finset.prod_mul_distrib]
+
+
 end QM
