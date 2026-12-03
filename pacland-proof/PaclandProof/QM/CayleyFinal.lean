@@ -444,4 +444,20 @@ noncomputable def reindexEquiv {m : ℕ} (j : Fin (2 * m + 1)) :
     rw [hsucc_i]
     exact Fin.succ_succAbove_predAbove (p := j) (i := x.1) x.2.2
 
+/-- For a matching, `0` is always in the upper support (its partner `τ 0` is `≠ 0`, hence `0 < τ 0`). -/
+lemma upper_mem_zero {m : ℕ} (τ : Equiv.Perm (Fin (2 * (m + 1)))) (hm : IsMatching τ) :
+    (0 : Fin (2 * (m + 1))) ∈ matchingUpperSupport τ := by
+  rw [matchingUpperSupport]
+  simp [Fin.pos_iff_ne_zero.mpr (hm.2 0)]
+
+/-- The Pfaffian term factors out the edge `(0, τ 0)`: the `A 0 (τ 0)` factor and the product over the
+remaining upper edges. This is the first half of the matching-sum induction step. -/
+lemma pfaffianTerm_factor_zero {m : ℕ} (A : Matrix (Fin (2 * (m + 1))) (Fin (2 * (m + 1))) ℂ)
+    (τ : Equiv.Perm (Fin (2 * (m + 1)))) (hm : IsMatching τ) :
+    pfaffianTerm A τ hm = (shuffleSign τ hm : ℂ) * A 0 (τ 0) *
+      (∏ i ∈ (matchingUpperSupport τ).erase 0, A i (τ i)) := by
+  rw [pfaffianTerm]
+  rw [← Finset.mul_prod_erase (matchingUpperSupport τ) (fun i => A i (τ i)) (upper_mem_zero τ hm)]
+  ring
+
 end QM
