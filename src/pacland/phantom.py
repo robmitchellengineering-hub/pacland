@@ -258,6 +258,24 @@ def verify_entanglement_deficit():
     )
 
 
+def verify_sun_character():
+    """The SU(N) character-expansion falsifier: does the Weyl integral reproduce the SU(2) Bessel
+    seed, the known character dimensions, and the false-lift negative (torus ≠ full kernel)?"""
+    from . import suN_character
+
+    seed_err = suN_character.verify_su2_seed()
+    dims = [([1], 2), ([2], 3), ([1, 0], 3), ([1, 1], 3), ([2, 1], 8), ([2, 0], 6)]
+    dims_ok = all(abs(suN_character.weyl_dimension(lam) - known) < 1e-9 for lam, known in dims)
+    fl = suN_character.verify_false_lift()
+    false_lift = all(abs(full - torus) > 1e-3 for full, torus in fl.values())
+    survived = seed_err < 1e-9 and dims_ok and false_lift
+    return survived, (
+        f"SU(2) seed max err {seed_err:.1e}, dims {'ok' if dims_ok else 'FAIL'}, "
+        f"false-lift {'confirmed' if false_lift else 'FAIL'} — "
+        f"{'Weyl integral reproduces the known character data' if survived else 'MISMATCH'}"
+    )
+
+
 def verify_hyperbolic():
     import itertools
 
@@ -387,4 +405,5 @@ FALSIFIERS = {
     "ym-rg-contraction": mass_gap_falsifiers.verify_rg_contraction,
     "ym-log-sobolev": mass_gap_falsifiers.verify_log_sobolev,
     "ym-h-theta-measure-kernel": mass_gap_falsifiers.verify_jacobi_anger_pairing,
+    "sun-character-expansion": verify_sun_character,
 }
