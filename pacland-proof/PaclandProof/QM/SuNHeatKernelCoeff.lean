@@ -1,5 +1,6 @@
 import Mathlib
 import PaclandProof.QM.Bessel
+import PaclandProof.QM.BesselRecurrence
 import PaclandProof.QM.SuNCharacter
 
 /-!
@@ -47,5 +48,21 @@ theorem su2_full_kernel_coeff_pos (n : ℕ) (β : ℝ) (hn : 0 < n) (hβ : 0 < �
 theorem su2_full_kernel_coeff_bessel (n : ℕ) (β : ℝ) :
     su2_full_kernel_coeff n β = ((n : ℝ) * besselI n (2 * β)) / β := by
   rfl
+
+/-- **The full SU(2) S³ heat-kernel mass gap is positive** — `1 − I₂(2β)/I₁(2β) > 0`, from the Bessel
+order monotonicity `I₂ < I₁` (`besselI2_lt_besselI1`) and the positivity `I₁ > 0` (`besselI_pos`). This
+is the CORRECT full-kernel gap (the fundamental/trivial eigenvalue ratio with the Weyl dimension
+cancelling), closing the rung the false torus lift `exp(2βΣcos)` left open. -/
+theorem su2_full_mass_gap_pos (β : ℝ) (hβ : 0 < β) :
+    0 < su2_full_mass_gap β := by
+  dsimp [su2_full_mass_gap, su2_full_kernel_eigenvalue]
+  have h2β : 0 < 2 * β := by positivity
+  have hI1 : 0 < besselI 1 (2 * β) := besselI_pos h2β
+  have hlt : besselI 2 (2 * β) < besselI 1 (2 * β) := besselI2_lt_besselI1 h2β
+  have hdiv : besselI 2 (2 * β) / besselI 1 (2 * β) < 1 := (div_lt_one hI1).mpr hlt
+  have hgap : 0 < 1 - besselI 2 (2 * β) / besselI 1 (2 * β) := sub_pos.mpr hdiv
+  rw [show (besselI 2 (2 * β) / β) / (besselI 1 (2 * β) / β) = besselI 2 (2 * β) / besselI 1 (2 * β) by
+    field_simp [hβ.ne']]
+  exact hgap
 
 end QM
