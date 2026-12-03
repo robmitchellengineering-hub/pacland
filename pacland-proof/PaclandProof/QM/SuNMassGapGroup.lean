@@ -16,6 +16,7 @@ Haar measure with the center-measure-zero strictness (the next rung). The Wilson
 -/
 
 open scoped BigOperators Matrix
+open MeasureTheory
 
 namespace QM
 
@@ -49,6 +50,182 @@ theorem suN_adjoint_character_le_dimension {n : ℕ} (U : Matrix (Fin n) (Fin n)
     rw [abs_of_nonneg (norm_nonneg _), abs_of_nonneg (by positivity : 0 ≤ (n : ℝ))]
     exact htr
   linarith
+
+/-- **A unit-modulus complex number with real part 1 is 1** — if `Re w = 1` and `‖w‖ ≤ 1`, then
+`w = 1`: the norm bound forces `Im w = 0` (via `‖w‖² = (Re w)² + (Im w)²`), and `Re w = 1` then
+gives `w = 1`. -/
+lemma eq_one_of_re_eq_one_of_norm_le_one {w : ℂ} (hre : w.re = 1) (hnorm : ‖w‖ ≤ 1) : w = 1 := by
+  have hnormSq : Complex.normSq w ≤ 1 := by
+    rw [Complex.normSq_eq_norm_sq]
+    simpa using (sq_le_sq₀ (norm_nonneg w) zero_le_one).2 hnorm
+  have him_sq_le : w.im ^ 2 ≤ 0 := by
+    rw [Complex.normSq_apply] at hnormSq
+    rw [hre] at hnormSq
+    nlinarith
+  have him : w.im = 0 := by
+    have hsq : w.im ^ 2 = 0 := le_antisymm him_sq_le (sq_nonneg _)
+    exact (sq_eq_zero_iff.mp hsq)
+  exact Complex.ext hre him
+
+/-- **The equality case of the trace bound is a constant list** — complex numbers each bounded by
+`1` in norm, whose sum has norm `n`, are all equal to a common unit `c`. The proof rotates the sum by
+`star c`, where `c = (∑ zᵢ)/n`: then each `star c · zᵢ` has real part `1` (the real parts sum to `n`
+and each is `≤ 1`) and norm `≤ 1`, so `star c · zᵢ = 1`, i.e. `zᵢ = c`. -/
+lemma sum_eq_card_smul_of_norm_le_one {n : ℕ} (z : Fin n → ℂ)
+    (hz : ∀ i, ‖z i‖ ≤ 1) (h : ‖∑ i, z i‖ = (n : ℝ)) :
+    ∃ c : ℂ, ‖c‖ = 1 ∧ ∀ i, z i = c := by
+  by_cases hn : n = 0
+  · subst hn
+    refine ⟨1, by norm_num, ?_⟩
+    intro i
+    exact Fin.elim0 i
+  · let c : ℂ := (∑ i, z i) / (n : ℂ)
+    have hnC : (n : ℂ) ≠ 0 := by exact_mod_cast (Nat.cast_ne_zero.mpr hn)
+    have hc : ‖c‖ = 1 := by
+      dsimp [c]
+      rw [norm_div, norm_natCast, h]
+      exact div_self (show (n : ℝ) ≠ 0 by exact_mod_cast (Nat.cast_ne_zero.mpr hn))
+    have hsum_mul : (n : ℂ) * c = ∑ i, z i := by
+      dsimp [c]
+      exact mul_div_cancel₀ _ hnC
+    have hstar : star c * c = 1 := by
+      rw [mul_comm, Complex.star_def, Complex.mul_conj, Complex.normSq_eq_norm_sq, hc]
+      norm_num
+    have hstar_sum : star c * (∑ i, z i) = (n : ℂ) := by
+      calc
+        star c * (∑ i, z i) = star c * ((n : ℂ) * c) := by rw [← hsum_mul]
+        _ = (n : ℂ) * (star c * c) := by rw [mul_left_comm]
+        _ = (n : ℂ) * 1 := by rw [hstar]
+        _ = (n : ℂ) := by simp
+    have hre_sum : ∑ i, (star c * z i).re = (n : ℝ) := by
+      have h1 : (∑ i, star c * z i).re = ((n : ℂ)).re := by
+        rw [← Finset.mul_sum, hstar_sum]
+      have h2 : (∑ i, star c * z i).re = ∑ i, (star c * z i).re :=
+        Complex.re_sum Finset.univ (fun i => star c * z i)
+      have h3 : ((n : ℂ)).re = (n : ℝ) := by norm_num
+      linarith
+    have hnorm_le : ∀ i, ‖star c * z i‖ ≤ 1 := by
+      intro i
+      rw [norm_mul, norm_star, hc]
+      simpa using hz i
+    have hre_le : ∀ i, (star c * z i).re ≤ 1 := by
+      intro i
+      exact (Complex.re_le_norm (star c * z i)).trans (hnorm_le i)
+    have hre_eq_one : ∀ i, (star c * z i).re = 1 := by
+      have hsum_zero : ∑ i, (1 - (star c * z i).re) = 0 := by
+        rw [Finset.sum_sub_distrib, hre_sum]
+        simp
+      have hnonneg : ∀ i ∈ Finset.univ, 0 ≤ 1 - (star c * z i).re := by
+        intro i hi
+        linarith [hre_le i]
+      have hzero := (Finset.sum_eq_zero_iff_of_nonneg hnonneg).mp hsum_zero
+      intro i
+      have : 1 - (star c * z i).re = 0 := hzero i (Finset.mem_univ i)
+      linarith
+    have hstar_eq : ∀ i, star c * z i = 1 := by
+      intro i
+      exact eq_one_of_re_eq_one_of_norm_le_one (hre_eq_one i) (hnorm_le i)
+    have hz_eq : ∀ i, z i = c := by
+      intro i
+      have hcancel : star c * z i = star c * c := by rw [hstar_eq i, hstar]
+      have hstar_ne : star c ≠ 0 := by
+        rw [← norm_ne_zero_iff, norm_star, hc]
+        norm_num
+      exact mul_left_cancel₀ hstar_ne hcancel
+    exact ⟨c, hc, hz_eq⟩
+
+/-- **The trace bound is attained only on scalars** — for a unitary `U`, `‖Tr U‖ = n` implies `U` is a
+scalar `c • 1` with `‖c‖ = 1`. This is the strictness rung: the diagonal entries of `U` are a list
+bounded by `1` whose sum (the trace) has norm `n`, so by `sum_eq_card_smul_of_norm_le_one` they are
+all a common unit `c`; the unitary row-orthonormality `∑ₖ ‖U i k‖² = 1` with `‖U i i‖ = 1` then forces
+every off-diagonal entry `U i j` (`i ≠ j`) to vanish. -/
+theorem trace_norm_eq_card_scalar_of_unitary {n : ℕ} (U : Matrix (Fin n) (Fin n) ℂ)
+    (hU : U ∈ Matrix.unitaryGroup (Fin n) ℂ) (h : ‖Matrix.trace U‖ = (n : ℝ)) :
+    ∃ c : ℂ, ‖c‖ = 1 ∧ U = c • (1 : Matrix (Fin n) (Fin n) ℂ) := by
+  have htrace : ‖∑ i : Fin n, U i i‖ = (n : ℝ) := by simpa [Matrix.trace] using h
+  obtain ⟨c, hc, hdiag⟩ := sum_eq_card_smul_of_norm_le_one (fun i => U i i)
+    (fun i => entry_norm_bound_of_unitary hU i i) htrace
+  have hUU : U * star U = 1 := Matrix.mem_unitaryGroup_iff.mp hU
+  -- the L² norm of each row is 1 (a diagonal entry of U * Uᴴ)
+  have hrow_norm : ∀ i, ∑ k : Fin n, ‖U i k‖ ^ 2 = 1 := by
+    intro i
+    have hdiag' : (U * star U) i i = (∑ k : Fin n, ‖U i k‖ ^ 2 : ℝ) := by
+      simp only [Matrix.mul_apply, Matrix.star_eq_conjTranspose, Matrix.conjTranspose_apply,
+        ← starRingEnd_apply, RCLike.mul_conj]
+      norm_cast
+    have hUUi : (U * star U) i i = 1 := by simp [hUU]
+    exact_mod_cast (hdiag'.symm.trans hUUi)
+  -- off-diagonal entries vanish
+  have hoff : ∀ i j, i ≠ j → U i j = 0 := by
+    intro i j hij
+    have hdiag_norm : ‖U i i‖ ^ 2 = 1 := by
+      rw [hdiag i, hc]
+      norm_num
+    have hsum_erase : (∑ k ∈ Finset.univ.erase i, ‖U i k‖ ^ 2) = 0 := by
+      have hsplit := Finset.sum_erase_add Finset.univ (fun k => ‖U i k‖ ^ 2) (Finset.mem_univ i)
+      rw [hdiag_norm, hrow_norm i] at hsplit
+      linarith
+    have hnonneg : ∀ k ∈ Finset.univ.erase i, 0 ≤ ‖U i k‖ ^ 2 := by
+      intro k hk
+      exact sq_nonneg _
+    have hzero := (Finset.sum_eq_zero_iff_of_nonneg hnonneg).mp hsum_erase
+    have hj_mem : j ∈ Finset.univ.erase i := Finset.mem_erase.mpr ⟨hij.symm, Finset.mem_univ j⟩
+    have hj_sq : ‖U i j‖ ^ 2 = 0 := hzero j hj_mem
+    exact norm_eq_zero.mp (sq_eq_zero_iff.mp hj_sq)
+  -- assemble U = c • 1
+  have hUscalar : U = c • (1 : Matrix (Fin n) (Fin n) ℂ) := by
+    ext i j
+    by_cases hij : i = j
+    · subst hij
+      calc
+        U i i = c := hdiag i
+        _ = (c • 1 : Matrix (Fin n) (Fin n) ℂ) i i := by simp
+    · calc
+        U i j = 0 := hoff i j hij
+        _ = (c • 1 : Matrix (Fin n) (Fin n) ℂ) i j := by simp [Matrix.smul_apply, hij]
+  exact ⟨c, hc, hUscalar⟩
+
+/-- **Equality in the trace bound means `U` is `U 0 0 • 1`** — the cleanest form: `‖Tr U‖ = n` forces
+`U` to be the scalar matrix `U 0 0 • 1` (all diagonal entries equal `U 0 0`, all off-diagonal entries
+zero). This is exactly the contrapositive of `‖Tr U‖ < n` whenever `U` is not scalar. -/
+theorem trace_norm_eq_card_scalar {n : ℕ} [NeZero n] (U : Matrix (Fin n) (Fin n) ℂ)
+    (hU : U ∈ Matrix.unitaryGroup (Fin n) ℂ) (h : ‖Matrix.trace U‖ = (n : ℝ)) :
+    U = (U 0 0) • (1 : Matrix (Fin n) (Fin n) ℂ) := by
+  obtain ⟨c, hc, hUc⟩ := trace_norm_eq_card_scalar_of_unitary U hU h
+  have hc0 : c = U 0 0 := by
+    simpa using (congrArg (fun M : Matrix (Fin n) (Fin n) ℂ => M 0 0) hUc).symm
+  rw [← hc0]
+  exact hUc
+
+/-- **Strict integral separation** — the abstract measure-theoretic rung of the mass gap: if `K > 0`
+pointwise and `χ ≤ 1` pointwise with `χ < 1` on a set of positive measure, then
+`∫ K·χ ∂μ < ∫ K ∂μ`. This is the STRICT half (`a_adj < a_0`): the adjoint character `χ_adj/dim_adj`
+is `≤ 1`, strictly below `1` off the (measure-zero) center, and `K = exp(β·Re Tr U) > 0`. -/
+theorem strict_integral_separation {X : Type*} [MeasurableSpace X] (μ : Measure X)
+    (K : X → ℝ) (χ : X → ℝ)
+    (hK_pos : ∀ x, 0 < K x)
+    (hK_int : Integrable K μ)
+    (hχ_le : ∀ x, χ x ≤ 1)
+    (hχ_lt : 0 < μ {x | χ x < 1})
+    (hKχ_int : Integrable (fun x => K x * χ x) μ) :
+    ∫ x, K x * χ x ∂μ < ∫ x, K x ∂μ := by
+  have hle_ae : (fun x => K x * χ x) ≤ᵐ[μ] (fun x => K x) := by
+    filter_upwards with x
+    simpa using mul_le_mul_of_nonneg_left (hχ_le x) (le_of_lt (hK_pos x))
+  have hle : ∫ x, K x * χ x ∂μ ≤ ∫ x, K x ∂μ :=
+    integral_mono_ae hKχ_int hK_int hle_ae
+  refine hle.lt_of_ne ?_
+  intro heq
+  have hEq_ae : (fun x => K x * χ x) =ᵐ[μ] (fun x => K x) :=
+    (integral_eq_iff_of_ae_le hKχ_int hK_int hle_ae).mp heq
+  have hχ_eq_one : (fun x => χ x) =ᵐ[μ] (fun _ => (1 : ℝ)) := by
+    filter_upwards [hEq_ae] with x hx
+    exact mul_left_cancel₀ (ne_of_gt (hK_pos x)) (by simpa using hx)
+  have hnull : μ {x | χ x ≠ 1} = 0 := by
+    exact ae_iff.mp hχ_eq_one
+  have hmono : μ {x | χ x < 1} ≤ μ {x | χ x ≠ 1} := by
+    exact measure_mono (fun x hx => ne_of_lt hx)
+  exact (lt_irrefl (0 : ENNReal)) (lt_of_lt_of_le hχ_lt (hmono.trans_eq hnull))
 
 end
 end QM
