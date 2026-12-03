@@ -382,4 +382,66 @@ lemma crossings_of_zero_edge_even_sub {m : ℕ} (τ : Equiv.Perm (Fin (2 * (m + 
   rw [hsub]
   exact h_even_self
 
+/-- The reindexing map of the recursive `pfaffian (m+1)`: sends `Fin (2*m)` into `Fin (2*(m+1))`
+by skipping both `0` and `Fin.succ j`. -/
+def reindexMap {m : ℕ} (j : Fin (2 * m + 1)) (i : Fin (2 * m)) : Fin (2 * (m + 1)) :=
+  Fin.succAbove (Fin.succ j) (Fin.succ i)
+
+/-- `reindexMap` is injective: it composes the injective `Fin.succ` and the injective
+`Fin.succAbove (Fin.succ j)`. -/
+lemma reindexMap_injective {m : ℕ} (j : Fin (2 * m + 1)) :
+    Function.Injective (reindexMap (m := m) j) := by
+  intro a b h
+  exact Fin.succ_injective _ (Fin.succAbove_right_injective h)
+
+/-- `reindexMap` never hits `0`. -/
+lemma reindexMap_ne_zero {m : ℕ} (j : Fin (2 * m + 1)) (i : Fin (2 * m)) :
+    reindexMap (m := m) j i ≠ 0 := by
+  rw [reindexMap]
+  intro h
+  have h0 : Fin.succAbove (Fin.succ j) 0 = 0 := by
+    rw [Fin.succAbove_of_castSucc_lt (Fin.succ j) 0 (Fin.succ_pos j)]
+    rfl
+  have h' : Fin.succAbove (Fin.succ j) (Fin.succ i) = Fin.succAbove (Fin.succ j) 0 := by
+    rw [h, h0]
+  exact Fin.succ_ne_zero i (Fin.succAbove_right_injective h')
+
+/-- `reindexMap` never hits `Fin.succ j`. -/
+lemma reindexMap_ne_succ {m : ℕ} (j : Fin (2 * m + 1)) (i : Fin (2 * m)) :
+    reindexMap (m := m) j i ≠ Fin.succ j := by
+  rw [reindexMap]
+  have hrange := Fin.range_succAbove (Fin.succ j)
+  have hmem : reindexMap (m := m) j i ∈ Set.range (Fin.succAbove (Fin.succ j)) := by
+    rw [reindexMap]
+    exact ⟨Fin.succ i, rfl⟩
+  rw [hrange] at hmem
+  exact hmem
+
+/-- **The reindexing bijection** `Fin (2*m) ≃ {i // i ≠ 0 ∧ i ≠ Fin.succ j}` used by the
+matching-sum induction: the two removed points are exactly `0` and `Fin.succ j`. -/
+noncomputable def reindexEquiv {m : ℕ} (j : Fin (2 * m + 1)) :
+    Fin (2 * m) ≃ {i : Fin (2 * (m + 1)) // i ≠ 0 ∧ i ≠ Fin.succ j} := by
+  refine Equiv.ofBijective (fun i : Fin (2 * m) =>
+    ⟨reindexMap (m := m) j i, reindexMap_ne_zero j i, reindexMap_ne_succ j i⟩) ?_
+  constructor
+  · intro a b hab
+    exact reindexMap_injective j (Subtype.ext_iff.mp hab)
+  · intro x
+    let y : Fin (2 * m + 1) := Fin.predAbove j x.1
+    have hy0 : y ≠ 0 := by
+      intro hy
+      have hsucc : Fin.succAbove (Fin.succ j) y = x.1 := by
+        exact Fin.succ_succAbove_predAbove (p := j) (i := x.1) x.2.2
+      have : x.1 = 0 := by
+        rw [← hsucc, hy]
+        simp [Fin.succAbove, Fin.succ_pos j]
+      exact x.2.1 this
+    let i : Fin (2 * m) := Fin.pred y hy0
+    refine ⟨i, ?_⟩
+    refine Subtype.ext ?_
+    change Fin.succAbove (Fin.succ j) (Fin.succ i) = x.1
+    have hsucc_i : Fin.succ i = y := Fin.succ_pred y hy0
+    rw [hsucc_i]
+    exact Fin.succ_succAbove_predAbove (p := j) (i := x.1) x.2.2
+
 end QM
