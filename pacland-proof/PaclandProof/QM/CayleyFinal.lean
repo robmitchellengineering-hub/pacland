@@ -215,4 +215,33 @@ theorem detTerm_matching_eq_prod_sq {m : ℕ} (A : Matrix (Fin (2 * m)) (Fin (2 
           rw [← mul_assoc, hneg, one_mul]
 
 
+/-- The **crossing number** of a matching: pairs of upper reps `i < j` whose edges `(i, τ i)` and
+`(j, τ j)` cross, i.e. `i < j < τ i < τ j`. This is the correct sign exponent for the Pfaffian
+(the tower's `matchingCrossings` counts the weaker `i < j < τ i`, the containment count, which gives
+the wrong sign for nested edges). -/
+def crossingCount {m : ℕ} (τ : Equiv.Perm (Fin (2 * m))) : ℕ :=
+  ((matchingUpperSupport τ).product (matchingUpperSupport τ)).filter
+    (fun p => p.1 < p.2 ∧ p.2 < τ p.1 ∧ τ p.1 < τ p.2) |>.card
+
+/-- The **shuffle sign** of a matching: `(-1)^crossings`. -/
+def shuffleSign {m : ℕ} (τ : Equiv.Perm (Fin (2 * m))) (hm : IsMatching τ) : ℤ :=
+  (-1 : ℤ) ^ crossingCount τ
+
+/-- The signed Pfaffian term of a matching: the shuffle sign times the product over the upper edges. -/
+def pfaffianTerm {m : ℕ} (A : Matrix (Fin (2 * m)) (Fin (2 * m)) ℂ) (τ : Equiv.Perm (Fin (2 * m)))
+    (hm : IsMatching τ) : ℂ :=
+  (shuffleSign τ hm : ℂ) * ∏ i ∈ matchingUpperSupport τ, A i (τ i)
+
+/-- The transposition `(0 1)` on `Fin (2*1)` is a matching. -/
+lemma swap01_isMatching : IsMatching (Equiv.swap (0 : Fin (2 * 1)) 1) := by
+  constructor
+  · ext i
+    fin_cases i <;> rfl
+  · intro i
+    fin_cases i <;> norm_num
+
+/-- The 2×2 matching has crossing number 0 (a single edge cannot cross anything). -/
+lemma crossingCount_zero_of_two : crossingCount (m := 1) (Equiv.swap (0 : Fin (2 * 1)) 1) = 0 := by
+  decide
+
 end QM
