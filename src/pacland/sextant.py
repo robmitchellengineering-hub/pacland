@@ -114,6 +114,14 @@ CATALOG: dict[str, dict] = {    "chsh": {
         "verdict": "FORCED",
         "tier": "lemma",
         "why": "rank across a cut IS the Schmidt rank; the hub inequality certifies the minimum entanglement, the area law the maximum, and the gap is how precisely the quantum resource is known — the lower bound is what makes 'quantum advantage' a certificate rather than a belief.",
+    },    "sun-character-expansion": {
+        "claim": "the SU(N) heat-kernel character expansion exp(β·Re Tr U) = Σ_λ c_λ(β)·χ_λ(U) holds with the Weyl-integral coefficients — reproducing the SU(2) Bessel seed, the known character dimensions, and the false-lift negative (torus kernel ≠ full SU(N) kernel)",
+        "theorem": "Weyl 1926 (integration formula) + QM.SuNWeylIntegral + QM.SuNCharacter + QM.SuNMeasure4D",
+        "falsifier": "a Weyl integral that fails the Bessel seed, a dimension, or matches the torus (false-lift false)",
+        "oracle": ["quantum-simulated (suN_character.py)"],
+        "verdict": "FORCED",
+        "tier": "lemma",
+        "why": "the Weyl integration formula is a theorem, so the character-expansion coefficients are forced — the tool turns the correct full-kernel coefficients into a checkable number, and the false-lift is the negative that marks where the naive torus lift fails.",
     },    "mera-hyperbolic": {
         "claim": "the MERA causal cone is a discrete hyperbolic space (Gromov 0-hyperbolic)",
         "theorem": "QM.Hyperbolic.treeDist_four_point + QM.MERA.causalConeDoubles + QM.MERA.ballVolumeExponential + QM.MERA.logDepthForced + QM.MERA.meraEmergence + QM.Hyperbolic.treeToH2",
