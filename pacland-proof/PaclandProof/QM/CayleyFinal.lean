@@ -257,4 +257,57 @@ theorem pfaffian_zero_eq_matching_sum (A : Matrix (Fin 0) (Fin 0) ℂ) :
   have hcard : ({x ∈ ({1} : Finset (Equiv.Perm (Fin 0))) | IsMatching x}.card = 1) := by decide
   simp [pfaffian, pfaffianTerm, shuffleSign, crossingCount, matchingUpperSupport, hcard]
 
+/-- A fixed-point-free involution on a finite set pairs its elements, so the set has even
+cardinality. This is the combinatorial heart of the shuffle-sign factorization: the edges strictly
+between `0` and its partner `τ 0` that stay inside `{0, …, τ 0}` come in `τ`-pairs, hence an even
+number, so the *crossing* edges have the same parity as `(τ 0).val - 1`. -/
+lemma card_even_of_fixedPointFree_involution {α : Type*} [LinearOrder α] [Fintype α] [DecidableEq α]
+    (s : Finset α) (τ : α → α)
+    (hτ_mem : ∀ i ∈ s, τ i ∈ s) (hτ_invol : ∀ i ∈ s, τ (τ i) = i) (hτ_ne : ∀ i ∈ s, τ i ≠ i) :
+    Even s.card := by
+  let upper := s.filter (fun i => i < τ i)
+  have hcompl : s = upper ∪ upper.image τ := by
+    ext i
+    constructor
+    · intro hi
+      rw [Finset.mem_union]
+      by_cases hlt : i < τ i
+      · left
+        simp [upper, hlt, hi]
+      · have hne : τ i < i := lt_of_le_of_ne (le_of_not_gt hlt) (hτ_ne i hi)
+        right
+        refine Finset.mem_image.mpr ⟨τ i, ?_, ?_⟩
+        · simp [upper, hτ_invol i hi]
+          exact ⟨hτ_mem i hi, hne⟩
+        · exact hτ_invol i hi
+    · intro hi
+      rw [Finset.mem_union] at hi
+      rcases hi with hi | hi
+      · exact (Finset.mem_filter.mp hi).1
+      · rcases Finset.mem_image.mp hi with ⟨j, hju, hj⟩
+        rw [← hj]
+        exact hτ_mem j (Finset.mem_filter.mp hju).1
+  have hdisj : Disjoint upper (upper.image τ) := by
+    rw [Finset.disjoint_left]
+    intro i hi hli
+    rcases Finset.mem_image.mp hli with ⟨j, hju, hj⟩
+    have hiu : i < τ i := (Finset.mem_filter.mp hi).2
+    have hju' : j < τ j := (Finset.mem_filter.mp hju).2
+    have hji : j < i := by simpa [hj] using hju'
+    have hij : i < j := by
+      have hτi : τ i = j := by rw [← hj]; exact hτ_invol j (Finset.mem_filter.mp hju).1
+      simpa [hτi] using hiu
+    exact (lt_asymm hij hji)
+  have hcard_img : (upper.image τ).card = upper.card := by
+    exact Finset.card_image_of_injOn (s := upper) (f := τ) (by
+      intro a ha b hb h
+      have ha' := hτ_invol a (Finset.mem_filter.mp ha).1
+      have hb' := hτ_invol b (Finset.mem_filter.mp hb).1
+      rw [← ha', h, hb'])
+  have hcard_total : s.card = upper.card + (upper.image τ).card := by
+    rw [hcompl]
+    exact Finset.card_union_of_disjoint hdisj
+  rw [hcard_total, hcard_img, ← two_mul]
+  exact even_two_mul upper.card
+
 end QM
