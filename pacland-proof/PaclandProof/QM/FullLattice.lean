@@ -137,7 +137,7 @@ def plaquetteBoundary {L : ℕ} [NeZero L] (p : latticePlaquettes4 L) : Fin 4 �
 `U : latticeLinks4 L → specialUnitaryGroup (Fin N) ℂ`, the holonomy around a plaquette is
 `U(link₀)·U(link₁)·U(link₂)⁻¹·U(link₃)⁻¹` (the ordered product of the four boundary links, the last two
 inverted for the return edges). This is the object whose trace gives the Wilson plaquette on the links. -/
-noncomputable def plaquetteHolonomy {N L : ℕ} [NeZero L] (U : latticeLinks4 L → Matrix.specialUnitaryGroup (Fin N) ℂ)
+noncomputable def plaquetteHolonomy {N L : ℕ} [NeZero N] [NeZero L] (U : latticeLinks4 L → Matrix.specialUnitaryGroup (Fin N) ℂ)
     (p : latticePlaquettes4 L) : Matrix.specialUnitaryGroup (Fin N) ℂ :=
   let b := plaquetteBoundary p
   U (b 0) * U (b 1) * (U (b 2))⁻¹ * (U (b 3))⁻¹
@@ -146,13 +146,13 @@ noncomputable def plaquetteHolonomy {N L : ℕ} [NeZero L] (U : latticeLinks4 L 
 the plaquette holonomy (the ordered product of the four boundary links). This expresses the action on the
 LINK configuration space (`latticeLinks4 L → specialUnitaryGroup (Fin N) ℂ`), the same object the Haar
 measure lives on — so `gibbsMoment` can take it. -/
-noncomputable def wilsonActionOnLinks {N L : ℕ} [NeZero L]
+noncomputable def wilsonActionOnLinks {N L : ℕ} [NeZero N] [NeZero L]
     (U : latticeLinks4 L → Matrix.specialUnitaryGroup (Fin N) ℂ) : ℝ :=
   ∑ p : latticePlaquettes4 L, wilsonPlaquetteN (plaquetteHolonomy U p)
 
 /-- **The SU(N) Wilson action on the (aℤ)⁴ lattice** — the sum over the plaquettes of the polymorphic
 `wilsonPlaquetteN`, for the concrete SU(N) gauge field `U : latticePlaquettes4 L → specialUnitaryGroup (Fin N) ℂ`. -/
-noncomputable def wilsonAction4 {N L : ℕ} (U : latticePlaquettes4 L → Matrix.specialUnitaryGroup (Fin N) ℂ) : ℝ :=
+noncomputable def wilsonAction4 {N L : ℕ} [NeZero N] (U : latticePlaquettes4 L → Matrix.specialUnitaryGroup (Fin N) ℂ) : ℝ :=
   ∑ p : latticePlaquettes4 L, wilsonPlaquetteN (U p)
 
 /-- **The (aℤ)⁴ lattice site** — the base of `latticeLinks4`/`latticePlaquettes4`, named so the correlation
@@ -161,25 +161,25 @@ abbrev latticeSite4 (L : ℕ) : Type := Fin L × Fin L × Fin L × Fin L
 
 /-- **The normalized product Haar on the SU(N) links** — the concrete full-4D measure substrate: the
 `suNHaar` product over every link `latticeLinks4 L`. -/
-noncomputable def haarMeasureOnLinks {N L : ℕ} :
+noncomputable def haarMeasureOnLinks {N L : ℕ} [NeZero N] :
     MeasureTheory.Measure (latticeLinks4 L → Matrix.specialUnitaryGroup (Fin N) ℂ) :=
   MeasureTheory.Measure.pi (fun _ : latticeLinks4 L => suNHaar N)
 
 /-- **The partition function** — `Z = ∫ exp(−β·wilsonActionOnLinks U) dμ_links`, the normalization of the
 full 4D SU(N) Wilson Gibbs measure. -/
-noncomputable def partitionFunction {N L : ℕ} [NeZero L] (β : ℝ) : ℝ :=
+noncomputable def partitionFunction {N L : ℕ} [NeZero N] [NeZero L] (β : ℝ) : ℝ :=
   ∫ U : latticeLinks4 L → Matrix.specialUnitaryGroup (Fin N) ℂ,
     Real.exp (-β * wilsonActionOnLinks U) ∂(haarMeasureOnLinks (N := N) (L := L))
 
 /-- **The gauge-invariant link-trace observable** — `Re Tr(U_μ(x) · U_μ(y)⁻¹)`, the trace of the product of
 the two link holonomies (a gauge-invariant Wilson-line observable along the μ direction, not the
 gauge-non-invariant single trace). -/
-noncomputable def linkTraceObservable {N L : ℕ} [NeZero L] (μ : Fin 4) (x y : latticeSite4 L)
+noncomputable def linkTraceObservable {N L : ℕ} [NeZero N] [NeZero L] (μ : Fin 4) (x y : latticeSite4 L)
     (U : latticeLinks4 L → Matrix.specialUnitaryGroup (Fin N) ℂ) : ℝ :=
   (Matrix.trace ((U (x, μ) : Matrix (Fin N) (Fin N) ℂ) * star (U (y, μ) : Matrix (Fin N) (Fin N) ℂ))).re
 
 /-- **The 4D trace observable** — the sum over the four directions of the gauge-invariant link trace. -/
-noncomputable def traceObservable {N L : ℕ} [NeZero L] (x y : latticeSite4 L)
+noncomputable def traceObservable {N L : ℕ} [NeZero N] [NeZero L] (x y : latticeSite4 L)
     (U : latticeLinks4 L → Matrix.specialUnitaryGroup (Fin N) ℂ) : ℝ :=
   ∑ μ : Fin 4, linkTraceObservable (N := N) (L := L) μ x y U
 
@@ -197,7 +197,7 @@ noncomputable def timePlaquette {L : ℕ} (p : latticeTimePlaquettes3 L) : latti
 /-- **The time-slice action** — the sum over the time-spatial plaquettes of the SU(N) plaquette action.
 This is the part of the Wilson action that lives across a single time-slice, read off the existing
 `plaquetteHolonomy` (the ordered product of the four boundary links). -/
-noncomputable def transferAction4D {N L : ℕ} [NeZero L]
+noncomputable def transferAction4D {N L : ℕ} [NeZero N] [NeZero L]
     (U : latticeLinks4 L → Matrix.specialUnitaryGroup (Fin N) ℂ) : ℝ :=
   ∑ p : latticeTimePlaquettes3 L, wilsonPlaquetteN (plaquetteHolonomy U (timePlaquette p))
 
@@ -205,7 +205,7 @@ noncomputable def transferAction4D {N L : ℕ} [NeZero L]
 `exp(−β · transferAction4D U)`, the transfer matrix's kernel on the link configuration space. This is the
 finite positive object whose spectral gap is the mass gap; `MassGapDiamond`'s machine
 (`clustering_iff_gap`, `contraction_quadratic`) is the carrier. -/
-noncomputable def transferOperator4D {N L : ℕ} [NeZero L] (β : ℝ)
+noncomputable def transferOperator4D {N L : ℕ} [NeZero N] [NeZero L] (β : ℝ)
     (U : latticeLinks4 L → Matrix.specialUnitaryGroup (Fin N) ℂ) : ℝ :=
   Real.exp (-β * transferAction4D U)
 
@@ -218,7 +218,7 @@ time-slices. -/
 abbrev timeLinks (L : ℕ) : Type := Fin L × Fin L × Fin L
 
 /-- **The normalized product Haar on the time links.** -/
-noncomputable def haarMeasureOnTimeLinks {N L : ℕ} :
+noncomputable def haarMeasureOnTimeLinks {N L : ℕ} [NeZero N] :
     MeasureTheory.Measure (timeLinks L → Matrix.specialUnitaryGroup (Fin N) ℂ) :=
   MeasureTheory.Measure.pi (fun _ : timeLinks L => suNHaar N)
 
@@ -236,7 +236,7 @@ noncomputable def shiftSpatial {L : ℕ} [NeZero L] (s : timeLinks L) (μ : Fin 
 /-- **The gluing of two spatial configurations + the time links into a full transfer-lattice
 configuration.** A link `(t, s, d)` is: a time link `W s` if `d = 0`; a spatial link `U (s, μ)` if
 `d = μ+1` and `t = 0`; a spatial link `V (s, μ)` if `d = μ+1` and `t = 1`. -/
-noncomputable def glueTimeSlices {N L : ℕ} [NeZero L]
+noncomputable def glueTimeSlices {N L : ℕ} [NeZero N] [NeZero L]
     (U V : latticeLinks3 L → Matrix.specialUnitaryGroup (Fin N) ℂ)
     (W : timeLinks L → Matrix.specialUnitaryGroup (Fin N) ℂ) :
     transferSite L → Fin 4 → Matrix.specialUnitaryGroup (Fin N) ℂ :=
@@ -248,7 +248,7 @@ noncomputable def glueTimeSlices {N L : ℕ} [NeZero L]
 /-- **The two-slice time-spatial plaquette holonomy** — the ordered product of the four boundary links of
 the `(0, μ)` plaquette at the spatial site `s`: the time link at `(0,s)`, the spatial link at `(1,s)` (the
 slice-1 spatial link), the time link at `(1, s+μ)` (inverted), and the spatial link at `(0,s)` (inverted). -/
-noncomputable def twoSlicePlaquetteHolonomy {N L : ℕ} [NeZero L]
+noncomputable def twoSlicePlaquetteHolonomy {N L : ℕ} [NeZero N] [NeZero L]
     (C : transferSite L → Fin 4 → Matrix.specialUnitaryGroup (Fin N) ℂ)
     (s : timeLinks L) (μ : Fin 3) : Matrix.specialUnitaryGroup (Fin N) ℂ :=
   let b0 := C ((0 : Fin 2), s) (0 : Fin 4)
@@ -259,7 +259,7 @@ noncomputable def twoSlicePlaquetteHolonomy {N L : ℕ} [NeZero L]
 
 /-- **The two-slice transfer action** — the sum over the time-spatial plaquettes of the SU(N) plaquette
 action, coupling the two spatial configurations `U` (slice 0) and `V` (slice 1) through the time links `W`. -/
-noncomputable def transferTwoSliceAction {N L : ℕ} [NeZero L] (β : ℝ)
+noncomputable def transferTwoSliceAction {N L : ℕ} [NeZero N] [NeZero L] (β : ℝ)
     (U V : latticeLinks3 L → Matrix.specialUnitaryGroup (Fin N) ℂ)
     (W : timeLinks L → Matrix.specialUnitaryGroup (Fin N) ℂ) : ℝ :=
   ∑ s : timeLinks L, ∑ μ : Fin 3,
@@ -268,7 +268,7 @@ noncomputable def transferTwoSliceAction {N L : ℕ} [NeZero L] (β : ℝ)
 /-- **The Osterwalder–Schrader transfer matrix** — the operator on the spatial configuration space whose
 `(V, U)`-entry is the integral over the time links of the two-slice Gibbs weight. Its spectral gap
 `λ₁ < 1` is the mass gap; `MassGapDiamond`'s `clustering_iff_gap`/`contraction_quadratic` carry it. -/
-noncomputable def transferMatrix4D {N L : ℕ} [NeZero L] (β : ℝ)
+noncomputable def transferMatrix4D {N L : ℕ} [NeZero N] [NeZero L] (β : ℝ)
     (U V : latticeLinks3 L → Matrix.specialUnitaryGroup (Fin N) ℂ) : ℝ :=
   ∫ W : timeLinks L → Matrix.specialUnitaryGroup (Fin N) ℂ,
     Real.exp (-β * transferTwoSliceAction (N := N) (L := L) β U V W)
@@ -276,27 +276,27 @@ noncomputable def transferMatrix4D {N L : ℕ} [NeZero L] (β : ℝ)
 
 /-- **The transfer matrix is non-negative** — `exp(−β·transferTwoSliceAction) > 0` pointwise, so the
 integral over the time links is non-negative. (Hypothesis `hnonneg` of `contraction_quadratic`.) -/
-theorem transferMatrix4D_nonneg {N L : ℕ} [NeZero L] (β : ℝ)
+theorem transferMatrix4D_nonneg {N L : ℕ} [NeZero N] [NeZero L] (β : ℝ)
     (U V : latticeLinks3 L → Matrix.specialUnitaryGroup (Fin N) ℂ) :
     0 ≤ transferMatrix4D β U V := by
   rw [transferMatrix4D]
   exact MeasureTheory.integral_nonneg (fun W => Real.exp_nonneg _)
 
 /-- **The normalized product Haar on the spatial links** — the measure the transfer matrix acts against. -/
-noncomputable def haarMeasureOnSpatialLinks {N L : ℕ} :
+noncomputable def haarMeasureOnSpatialLinks {N L : ℕ} [NeZero N] :
     MeasureTheory.Measure (latticeLinks3 L → Matrix.specialUnitaryGroup (Fin N) ℂ) :=
   MeasureTheory.Measure.pi (fun _ : latticeLinks3 L => suNHaar N)
 
 /-- **The slice partition function** — `Z(U) = ∫ V, transferMatrix4D β U V dV`, the normalization that makes
 the transfer kernel Markov. -/
-noncomputable def slicePartitionFunction {N L : ℕ} [NeZero L] (β : ℝ)
+noncomputable def slicePartitionFunction {N L : ℕ} [NeZero N] [NeZero L] (β : ℝ)
     (U : latticeLinks3 L → Matrix.specialUnitaryGroup (Fin N) ℂ) : ℝ :=
   ∫ V : latticeLinks3 L → Matrix.specialUnitaryGroup (Fin N) ℂ,
     transferMatrix4D β U V ∂(haarMeasureOnSpatialLinks (N := N) (L := L))
 
 /-- **The slice-normalized Markov transfer kernel** — `transferMatrix4D β U V / Z(U)`. Its row-integral is
 1 by construction, so it satisfies `contraction_quadratic`'s `hrow` (the Markov normalization). -/
-noncomputable def transferMarkovKernel {N L : ℕ} [NeZero L] (β : ℝ)
+noncomputable def transferMarkovKernel {N L : ℕ} [NeZero N] [NeZero L] (β : ℝ)
     (U V : latticeLinks3 L → Matrix.specialUnitaryGroup (Fin N) ℂ) : ℝ :=
   transferMatrix4D β U V / slicePartitionFunction β U
 
@@ -496,7 +496,7 @@ typed on `Matrix.specialUnitaryGroup (Fin N) ℂ`), so `gibbsMoment wilsonAction
 typechecks. The concrete SU(N) Haar `suNHaar` is provided by `UnitaryGroupCompact.lean` (the compact-topological-group
 instances are now landed); `latticeHaarN` takes `μ` as a parameter so the SU(2) S³ `su2Haar` transport and the
 SU(N) `suNHaar` both typecheck. -/
-noncomputable def latticeHaarN {N L : ℕ}
+noncomputable def latticeHaarN {N L : ℕ} [NeZero N]
     (μ : MeasureTheory.Measure (Matrix.specialUnitaryGroup (Fin N) ℂ)) :
     MeasureTheory.Measure (latticeLinks4 L → Matrix.specialUnitaryGroup (Fin N) ℂ) :=
   MeasureTheory.Measure.pi (fun _ : latticeLinks4 L => μ)
@@ -504,7 +504,7 @@ noncomputable def latticeHaarN {N L : ℕ}
 /-- **The SU(N) Gibbs moment is typeable** — the Wilson action `wilsonActionOnLinks` and the product Haar
 `latticeHaarN μ` are both on `specialUnitaryGroup (Fin N) ℂ`, so the Gibbs moment of the SU(N) Wilson action
 against the SU(N) product Haar typechecks. This is Item 1: the concrete SU(N) 4D Wilson measure. -/
-noncomputable def suNGibbsMoment {N L : ℕ} [NeZero L]
+noncomputable def suNGibbsMoment {N L : ℕ} [NeZero N] [NeZero L]
     (μ : MeasureTheory.Measure (Matrix.specialUnitaryGroup (Fin N) ℂ)) (β : ℝ)
     (f g : (latticeLinks4 L → Matrix.specialUnitaryGroup (Fin N) ℂ) → ℝ) : ℝ :=
   gibbsMoment wilsonActionOnLinks (latticeHaarN μ) β f g
@@ -516,7 +516,7 @@ diagonal `f ⊗ f` — the concrete SU(N) measure→kernel connection. This is t
 quadratic form, via the SU(N) reflection positivity + the heat-kernel identification) is the SU(N) analog
 of the SU(2) `transferKernel_eq_heat_kernel` / `hTheta_reflected_correlation` chain, and needs the concrete
 SU(N) Haar `μ` (Mathlib's `specialUnitaryGroup` lacks the compact-topological-group instances). -/
-noncomputable def suNTransferQuadratic {N L : ℕ} [NeZero L]
+noncomputable def suNTransferQuadratic {N L : ℕ} [NeZero N] [NeZero L]
     (μ : MeasureTheory.Measure (Matrix.specialUnitaryGroup (Fin N) ℂ)) (β : ℝ)
     (f : (latticeLinks4 L → Matrix.specialUnitaryGroup (Fin N) ℂ) → ℝ) : ℝ :=
   suNGibbsMoment μ β f f
@@ -1132,7 +1132,7 @@ theorem su2SphereMatrixEuclidean_unitary (z : euclideanS3) :
 SU(N) Wilson action on the links splits at a distinguished shared plaquette `p₀` (the one crossing the
 reflection/time plane) into its Boltzmann term `wilsonPlaquetteN (holonomy p₀)` plus the space-like kinetic
 sum over the remaining plaquettes. This is the on-links instance of `wilsonAction_gibbs_classified`. -/
-theorem wilsonActionOnLinks_classified {N L : ℕ} [NeZero L]
+theorem wilsonActionOnLinks_classified {N L : ℕ} [NeZero N] [NeZero L]
     (U : latticeLinks4 L → Matrix.specialUnitaryGroup (Fin N) ℂ) (p₀ : latticePlaquettes4 L) :
     wilsonActionOnLinks U = wilsonPlaquetteN (plaquetteHolonomy U p₀) +
       ∑ p ∈ (Finset.univ.erase p₀), wilsonPlaquetteN (plaquetteHolonomy U p) := by

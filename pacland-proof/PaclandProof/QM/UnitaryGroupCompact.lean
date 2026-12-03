@@ -35,28 +35,36 @@ instance unitaryGroup_compactSpace (n : ℕ) : CompactSpace (Matrix.unitaryGroup
     isClosed_unitary
   exact isCompact_iff_compactSpace.mp (hKmat.of_isClosed_subset hclosed hsub)
 
-/-- **The special unitary group SU(n) is compact** — the closed `det = 1` subset of the compact U(n). -/
-instance specialUnitaryGroup_compactSpace (n : ℕ) :
+/-- **The special unitary group SU(n) is compact** — the local matrix sup-norm + Heine–Borel
+(closed + bounded). The `Matrix.seminormedAddCommGroup` is a `[local instance]` (the sup-norm) so it is
+given explicitly as a `let`; the only `Matrix → Fin n → Fin n → ℂ` bridge needed is inside the
+`ProperSpace` have (for `pi_properSpace`). This is the upstream rung that also resolves
+`IsFiniteMeasureOnCompacts`/`IsOpenPosMeasure` on the Haar measure. -/
+instance specialUnitaryGroup_compactSpace (n : ℕ) [NeZero n] :
     CompactSpace (Matrix.specialUnitaryGroup (Fin n) ℂ) := by
-  let K : Set ℂ := Metric.closedBall 0 1
-  have hKmat : IsCompact (K.matrix : Set (Matrix (Fin n) (Fin n) ℂ)) :=
-    IsCompact.matrix (isCompact_closedBall (0 : ℂ) (1 : ℝ))
-  have hsub : (Matrix.specialUnitaryGroup (Fin n) ℂ : Set (Matrix (Fin n) (Fin n) ℂ)) ⊆ K.matrix := by
-    intro U hU i j
-    have hU' : U ∈ Matrix.unitaryGroup (Fin n) ℂ := (Matrix.mem_specialUnitaryGroup_iff.mp hU).1
-    simpa [K, Metric.mem_closedBall, dist_eq_norm] using entry_norm_bound_of_unitary hU' i j
-  have hdet : IsClosed ((MonoidHom.mker (Matrix.detMonoidHom (n := Fin n) (R := ℂ)) :
-      Set (Matrix (Fin n) (Fin n) ℂ))) := by
-    change IsClosed ((fun A : Matrix (Fin n) (Fin n) ℂ => A.det) ⁻¹' {1})
-    exact isClosed_singleton.preimage (Continuous.matrix_det continuous_id)
-  have hclosed : IsClosed (Matrix.specialUnitaryGroup (Fin n) ℂ :
-      Set (Matrix (Fin n) (Fin n) ℂ)) := by
-    rw [show (Matrix.specialUnitaryGroup (Fin n) ℂ : Set (Matrix (Fin n) (Fin n) ℂ)) =
-        (Matrix.unitaryGroup (Fin n) ℂ : Set (Matrix (Fin n) (Fin n) ℂ)) ∩
-          (MonoidHom.mker (Matrix.detMonoidHom (n := Fin n) (R := ℂ)) :
-            Set (Matrix (Fin n) (Fin n) ℂ)) by rfl]
-    exact isClosed_unitary.inter hdet
-  exact isCompact_iff_compactSpace.mp (hKmat.of_isClosed_subset hclosed hsub)
+  letI _ : NormedAddCommGroup (Matrix (Fin n) (Fin n) ℂ) := Matrix.normedAddCommGroup
+  haveI hProper : ProperSpace (Matrix (Fin n) (Fin n) ℂ) := by
+    change ProperSpace (Fin n → Fin n → ℂ)
+    exact pi_properSpace
+  apply isCompact_iff_compactSpace.mp
+  refine ((Metric.isCompact_iff_isClosed_bounded (α := Matrix (Fin n) (Fin n) ℂ)
+      (s := (Matrix.specialUnitaryGroup (Fin n) ℂ : Set (Matrix (Fin n) (Fin n) ℂ)))).mpr ⟨?closed, ?bounded⟩)
+  · -- closed
+    rw [show (Matrix.specialUnitaryGroup (Fin n) ℂ : Set (Matrix (Fin n) (Fin n) ℂ))
+          = {A : Matrix (Fin n) (Fin n) ℂ | A * star A = 1 ∧ A.det = 1} by
+        ext A
+        simp [Matrix.mem_specialUnitaryGroup_iff, Matrix.mem_unitaryGroup_iff]]
+    exact (isClosed_eq (by fun_prop) (by fun_prop)).inter (isClosed_eq (by fun_prop) (by fun_prop))
+  · -- bounded
+    refine isBounded_iff_forall_norm_le.mpr ⟨1, ?_⟩
+    intro A hA
+    rw [Matrix.norm_def]
+    rw [pi_norm_le_iff_of_nonempty]
+    intro i
+    rw [pi_norm_le_iff_of_nonempty]
+    intro j
+    have hU : A ∈ Matrix.unitaryGroup (Fin n) ℂ := (Matrix.mem_specialUnitaryGroup_iff.mp hA).1
+    exact entry_norm_bound_of_unitary hU i j
 
 /-- **SU(n) has continuous inversion.** The inverse on the special unitary group is `star`
 (the matrix conjugate-transpose), and `star` is continuous: on the ambient matrices it is
@@ -76,10 +84,18 @@ instance specialUnitaryGroup_isTopologicalGroup (n : ℕ) :
 
 /-- **The SU(N) Haar measure**, the (left-)invariant probability measure on the compact group
 `Matrix.specialUnitaryGroup (Fin N) ℂ`, normalized so that the whole group `⊤` has measure `1`. -/
-noncomputable def suNHaar (N : ℕ) :
+noncomputable def suNHaar (N : ℕ) [NeZero N] :
     MeasureTheory.Measure (Matrix.specialUnitaryGroup (Fin N) ℂ) :=
   MeasureTheory.Measure.haarMeasure
     (⊤ : TopologicalSpace.PositiveCompacts (Matrix.specialUnitaryGroup (Fin N) ℂ))
+
+/-- **`suNHaar` is a Haar measure** — registered explicitly so the `IsFiniteMeasureOnCompacts` and
+`IsOpenPosMeasure` fields (which `IsHaarMeasure` extends) resolve during typeclass synthesis. -/
+instance suNHaar_isHaarMeasure (N : ℕ) [NeZero N] : MeasureTheory.Measure.IsHaarMeasure (suNHaar N) := by
+  simpa [suNHaar] using
+    (MeasureTheory.Measure.isHaarMeasure_haarMeasure
+      (⊤ : TopologicalSpace.PositiveCompacts (Matrix.specialUnitaryGroup (Fin N) ℂ)))
+
 
 end
 
