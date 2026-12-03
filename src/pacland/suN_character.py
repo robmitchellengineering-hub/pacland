@@ -54,14 +54,13 @@ def vandermonde_sq(theta):
     return prod
 
 
-def heat_kernel_coeff(lam, beta, n=64):
-    """``c_λ(β) = (1/N!) ∫ exp(β Σ cos θ_j)·conj(χ_λ(θ))·|Δ(θ)|² dθ/(2π)^(N−1)``.
+def weyl_integral(f, N, n=64):
+    """``∫_{SU(N)} f(θ) dU = (1/N!) ∫_{Σθ=0} f(θ)·|Δ(θ)|² dθ/(2π)^(N−1)``.
 
-    Grid integration over the SU(N) torus (``Σθ_j = 0``). Singular fibres (where the
-    Vandermonde weight vanishes) contribute 0.
+    The general Weyl integration formula over the *special* unitary torus (``Σθ_j = 0``).
+    `f` is a class function on the N torus angles. Singular fibres (where the Vandermonde
+    weight vanishes) contribute 0.
     """
-    lam_full = np.array(list(lam) + [0], dtype=float)
-    N = len(lam_full)
     M = N - 1                                   # free angles (det = 1 kills one)
     grid = np.linspace(0, 2 * np.pi, n, endpoint=False)
     mesh = np.meshgrid(*([grid] * M), indexing="ij")
@@ -73,11 +72,33 @@ def heat_kernel_coeff(lam, beta, n=64):
         vand = vandermonde_sq(th)
         if vand < 1e-10:
             continue
-        kernel = np.exp(beta * np.sum(np.cos(th)))          # exp(β·Re Tr U)
-        chi = np.conj(weyl_character(lam, th))
-        val[t] = kernel * chi * vand
+        val[t] = f(th) * vand
     integral = val.sum() * (2 * np.pi / n) ** M             # ≈ ∫ f|Δ|² dθ over [0,2π]^(N−1)
     return np.real(integral) / factorial(N) / (2 * np.pi) ** M
+
+
+def heat_kernel_coeff(lam, beta, n=64):
+    """``c_λ(β) = (1/N!) ∫ exp(β Σ cos θ_j)·conj(χ_λ(θ))·|Δ(θ)|² dθ/(2π)^(N−1)``.
+
+    Grid integration over the SU(N) torus (``Σθ_j = 0``). Singular fibres (where the
+    Vandermonde weight vanishes) contribute 0.
+    """
+    N = len(lam) + 1
+    return weyl_integral(
+        lambda th: np.exp(beta * np.sum(np.cos(th))) * np.conj(weyl_character(lam, th)), N, n
+    )
+
+
+def character_orthogonality(lam, mu, n=48):
+    """``∫_{SU(N)} χ_λ(U)·conj(χ_μ(U)) dU = δ_{λμ}`` — the Peter–Weyl orthogonality.
+
+    The SU(N) analog of the SU(2) Bessel orthogonality. Returns the numerical value of the
+    overlap (≈ 1 if λ = μ, ≈ 0 otherwise), as a check on the measure + the characters together.
+    """
+    N = len(lam) + 1
+    return weyl_integral(
+        lambda th: weyl_character(lam, th) * np.conj(weyl_character(mu, th)), N, n
+    )
 
 
 def bessel_coeff(j, beta):
@@ -105,6 +126,22 @@ def verify_false_lift(beta=1.0, n=40):
         torus = np.exp(beta * np.sum(np.cos(th), axis=1)).mean()  # naive (no Weyl weight)
         out[N] = (full, torus)
     return out
+
+
+def verify_su3_orthogonality(n=48, tol=1e-3):
+    """``∫ χ_λ χ̄_μ dU = δ_{λμ}`` for SU(3) — the Peter–Weyl seed at N = 3.
+
+    The first non-trivial SU(N) check: if the Weyl measure and the det/det characters are both
+    right, every overlap is 1 on the diagonal and 0 off it. Returns the max abs deviation.
+    """
+    irreps = [([0, 0], "triv"), ([1, 0], "fund"), ([1, 1], "anti"), ([2, 1], "adj"), ([2, 0], "sym")]
+    worst = 0.0
+    for lam, _ in irreps:
+        for mu, _ in irreps:
+            val = character_orthogonality(lam, mu, n=n)
+            expected = 1.0 if lam == mu else 0.0
+            worst = max(worst, abs(val - expected))
+    return worst
 
 
 if __name__ == "__main__":

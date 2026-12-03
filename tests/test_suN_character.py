@@ -40,6 +40,10 @@ class TestSuNCharacter(unittest.TestCase):
             self.assertGreater(abs(full - torus), 1e-3,
                                msg=f"SU({N}) torus {torus:.4f} vs full {full:.4f}")
 
+    def test_su3_orthogonality(self):
+        # ∫ χ_λ χ̄_μ dU = δ_{λμ} for SU(3) — the Peter–Weyl seed at N=3 (machine precision)
+        self.assertLess(sun.verify_su3_orthogonality(n=48), 1e-9)
+
 
 if __name__ == "__main__":
     unittest.main()
