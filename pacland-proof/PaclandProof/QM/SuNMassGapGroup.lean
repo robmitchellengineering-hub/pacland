@@ -227,5 +227,23 @@ theorem strict_integral_separation {X : Type*} [MeasurableSpace X] (μ : Measure
     exact measure_mono (fun x hx => ne_of_lt hx)
   exact (lt_irrefl (0 : ENNReal)) (lt_of_lt_of_le hχ_lt (hmono.trans_eq hnull))
 
+
+/-- **The SU(N) single-plaquette heat kernel is strictly positive** — `K(U) = exp(β·Re Tr U) > 0`
+pointwise. This is the `hK_pos` input to `strict_integral_separation`. -/
+theorem suN_heat_kernel_pos (n : ℕ) (β : ℝ) (U : Matrix (Fin n) (Fin n) ℂ) :
+    0 < Real.exp (β * (Matrix.trace U).re) :=
+  Real.exp_pos _
+
+/-- **The normalized SU(N) adjoint character is ≤ 1** — `χ(U) = (‖Tr U‖² − 1)/(n²−1) ≤ 1` for a
+unitary (the weak bound, from `suN_adjoint_character_le_dimension`). This is the `hχ_le` input. -/
+theorem suN_adjoint_char_norm_le_one {n : ℕ} (hn : 1 < n) (U : Matrix (Fin n) (Fin n) ℂ)
+    (hU : U ∈ Matrix.unitaryGroup (Fin n) ℂ) :
+    (‖Matrix.trace U‖ ^ 2 - 1) / ((n : ℝ) ^ 2 - 1) ≤ 1 := by
+  have hden : 0 < (n : ℝ) ^ 2 - 1 := by
+    have hnR : (1 : ℝ) < (n : ℝ) := by exact_mod_cast hn
+    nlinarith [hnR]
+  have hle := suN_adjoint_character_le_dimension U hU
+  exact (div_le_one hden).mpr hle
+
 end
 end QM
