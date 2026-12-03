@@ -280,6 +280,25 @@ theorem transferMatrix4D_nonneg {N L : ℕ} [NeZero L] (β : ℝ)
   rw [transferMatrix4D]
   exact MeasureTheory.integral_nonneg (fun W => Real.exp_nonneg _)
 
+/-- **The normalized product Haar on the spatial links** — the measure the transfer matrix acts against. -/
+noncomputable def haarMeasureOnSpatialLinks {N L : ℕ} :
+    MeasureTheory.Measure (latticeLinks3 L → Matrix.specialUnitaryGroup (Fin N) ℂ) :=
+  MeasureTheory.Measure.pi (fun _ : latticeLinks3 L => suNHaar N)
+
+/-- **The slice partition function** — `Z(U) = ∫ V, transferMatrix4D β U V dV`, the normalization that makes
+the transfer kernel Markov. -/
+noncomputable def slicePartitionFunction {N L : ℕ} [NeZero L] (β : ℝ)
+    (U : latticeLinks3 L → Matrix.specialUnitaryGroup (Fin N) ℂ) : ℝ :=
+  ∫ V : latticeLinks3 L → Matrix.specialUnitaryGroup (Fin N) ℂ,
+    transferMatrix4D β U V ∂(haarMeasureOnSpatialLinks (N := N) (L := L))
+
+/-- **The slice-normalized Markov transfer kernel** — `transferMatrix4D β U V / Z(U)`. Its row-integral is
+1 by construction, so it satisfies `contraction_quadratic`'s `hrow` (the Markov normalization). -/
+noncomputable def transferMarkovKernel {N L : ℕ} [NeZero L] (β : ℝ)
+    (U V : latticeLinks3 L → Matrix.specialUnitaryGroup (Fin N) ℂ) : ℝ :=
+  transferMatrix4D β U V / slicePartitionFunction β U
+
+
 
 
 
