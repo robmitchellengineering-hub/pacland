@@ -57,4 +57,19 @@ theorem su3_dimension_adjoint : su3_dimension 2 1 = 8 := by norm_num [su3_dimens
 /-- SU(3) symmetric (`λ = (2,0)`) has dimension 6. -/
 theorem su3_dimension_symmetric : su3_dimension 2 0 = 6 := by norm_num [su3_dimension]
 
+
+/-- The SU(3) fundamental character on the special torus (θ₃ = −θ₁−θ₂):
+`χ_fund(θ) = e^{iθ₁} + e^{iθ₂} + e^{iθ₃}` — the trace of the diagonal fundamental (defining)
+representation. -/
+noncomputable def su3_fundamental_character (θ₁ θ₂ : ℝ) : ℂ :=
+  Complex.exp (Complex.I * θ₁) + Complex.exp (Complex.I * θ₂) +
+    Complex.exp (Complex.I * (-(θ₁ + θ₂)))
+
+/-- **The SU(3) fundamental character at the identity is the dimension 3** — `χ_fund(0,0) = 3`,
+matching `su3_dimension_fundamental`. This is the Weyl dimension formula's character-side value. -/
+theorem su3_fundamental_character_at_identity :
+    su3_fundamental_character 0 0 = 3 := by
+  simp [su3_fundamental_character]
+  norm_num
+
 end QM
