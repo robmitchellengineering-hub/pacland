@@ -1,0 +1,247 @@
+import Mathlib
+import PaclandProof.QM.CayleyGeneral
+import PaclandProof.QM.CayleyMatching
+
+/-!
+# The general Cayley identity `det A = (Pf A)²` — the final assembly
+
+Assembling the already-landed ingredients (`CayleyGeneral`: the odd-cycle cancellation via
+`reverseZeroCycle`; `CayleyMatching`: the matching structure) into `det A = (pfaffian m A)²` for every
+even-dimensional antisymmetric matrix. Done incrementally, one lemma per rung:
+
+1. `det_eq_sum_fixedPointFree` — the Leibniz sum restricts to fixed-point-free permutations (a fixed
+   point contributes `A i i = 0`).
+2. (odd-cycle cancellation) — fixed-point-free permutations with an odd cycle cancel in pairs via
+   `reverseZeroCycle`.
+3. (even-cycle ↔ matchings) — the remaining all-even-cycle permutations pair into matchings, squaring
+   the sum.
+4. `det_eq_pfaffian_sq` — the final assembly.
+-/
+
+open Matrix
+open scoped BigOperators
+
+noncomputable section
+
+namespace QM
+
+/-- **Step 1: fixed points vanish.** The determinant Leibniz sum (`det_apply'`) over all permutations
+equals the sum over fixed-point-free permutations: a permutation with a fixed point `i` carries a factor
+`A i i`, which is `0` by antisymmetry (`antisymm_diagonal_eq_zero`). -/
+theorem det_eq_sum_fixedPointFree {n : ℕ} (A : Matrix (Fin n) (Fin n) ℂ) (hA : A.transpose = -A) :
+    Matrix.det A = ∑ σ : Equiv.Perm (Fin n), if (∀ i, σ i ≠ i) then ((Equiv.Perm.sign σ : ℤ) : ℂ) * ∏ i, A (σ i) i else 0 := by
+  rw [Matrix.det_apply']
+  apply Finset.sum_congr rfl
+  intro σ hσ
+  by_cases h : ∀ i, σ i ≠ i
+  · simp [h]
+  · have hfix : ∃ i, σ i = i := by
+      simpa using not_forall.mp h
+    rcases hfix with ⟨i, hi⟩
+    have hii : A i i = 0 := antisymm_diagonal_eq_zero A hA i
+    have hterm : (∏ x : Fin n, A (σ x) x) = 0 := by
+      have hi' : A (σ i) i = 0 := by rw [hi, hii]
+      exact Finset.prod_eq_zero (Finset.mem_univ i) hi'
+    simp [h, hterm]
+
+/-- **Step 2 helper**: `reverseZeroCycle` preserves the odd-cycle-at-zero + fixed-point-free
+condition, so it is an involution on the set being summed. -/
+lemma reverseZeroCycle_mem_of_mem {n : ℕ} (σ : Equiv.Perm (Fin (n + 1)))
+    (hfree : ∀ i, σ i ≠ i) (hodd : Odd (σ.cycleOf 0).support.card) :
+    (∀ i, (reverseZeroCycle σ) i ≠ i) ∧ Odd ((reverseZeroCycle σ).cycleOf 0).support.card := by
+  have h0 : σ 0 ≠ 0 := hfree 0
+  constructor
+  · intro i
+    have hs : (reverseZeroCycle σ).support = σ.support := reverseZeroCycle_support σ h0
+    exact Equiv.Perm.mem_support.mp (by rw [hs]; exact Equiv.Perm.mem_support.mpr (hfree i))
+  · rw [reverseZeroCycle_cycleOf_zero σ h0]
+    simpa [Equiv.Perm.support_inv] using hodd
+
+/-- **Step 2**: fixed-point-free permutations with an odd cycle at `0` cancel in pairs under
+`reverseZeroCycle`, so their Leibniz terms sum to zero. -/
+theorem sum_fpf_term_eq_zero_of_odd_cycle_zero {n : ℕ} (A : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ)
+    (hA : A.transpose = -A) :
+    ∑ σ : Equiv.Perm (Fin (n + 1)) with ((∀ i, σ i ≠ i) ∧ Odd (σ.cycleOf 0).support.card),
+      ((Equiv.Perm.sign σ : ℤ) : ℂ) * ∏ i, A (σ i) i = 0 := by
+  let s : Finset (Equiv.Perm (Fin (n + 1))) := Finset.filter (fun σ => (∀ i, σ i ≠ i) ∧ Odd (σ.cycleOf 0).support.card) Finset.univ
+  let f : Equiv.Perm (Fin (n + 1)) → ℂ := fun σ => ((Equiv.Perm.sign σ : ℤ) : ℂ) * ∏ i, A (σ i) i
+  change ∑ σ ∈ s, f σ = 0
+  refine Finset.sum_involution (s := s) (f := f)
+    (g := fun σ _ => reverseZeroCycle σ)
+    (fun σ hσ => ?_)
+    (fun σ hσ _ => ?_)
+    (fun σ hσ => ?_)
+    (fun σ hσ => ?_)
+  · -- f σ + f (reverseZeroCycle σ) = 0
+    have hcond : (∀ i, σ i ≠ i) ∧ Odd (σ.cycleOf 0).support.card := Finset.mem_filter.mp hσ |>.2
+    have hneg := reverseZeroCycle_term_neg_univ σ A hA (hcond.1 0) hcond.1 hcond.2
+    change ((Equiv.Perm.sign σ : ℤ) : ℂ) * ∏ i, A (σ i) i + ((Equiv.Perm.sign (reverseZeroCycle σ) : ℤ) : ℂ) * ∏ i, A ((reverseZeroCycle σ) i) i = 0
+    rw [hneg]
+    ring
+  · -- reverseZeroCycle σ ≠ σ
+    have hcond : (∀ i, σ i ≠ i) ∧ Odd (σ.cycleOf 0).support.card := Finset.mem_filter.mp hσ |>.2
+    exact reverseZeroCycle_ne_self σ (hcond.1 0) hcond.2
+  · -- reverseZeroCycle σ ∈ s
+    have hcond : (∀ i, σ i ≠ i) ∧ Odd (σ.cycleOf 0).support.card := Finset.mem_filter.mp hσ |>.2
+    exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, reverseZeroCycle_mem_of_mem σ hcond.1 hcond.2⟩
+  · -- reverseZeroCycle (reverseZeroCycle σ) = σ
+    have hcond : (∀ i, σ i ≠ i) ∧ Odd (σ.cycleOf 0).support.card := Finset.mem_filter.mp hσ |>.2
+    exact reverseZeroCycle_involution σ (hcond.1 0)
+
+/-- **Pairing**: for a fixed-point-free involution `τ`, the product over all indices pairs up into the
+product over the upper representatives of the two members of each edge. -/
+lemma prod_eq_prod_pair_of_matching {m : ℕ} (τ : Equiv.Perm (Fin (2 * m))) (hm : IsMatching τ)
+    (f : Fin (2 * m) → ℂ) :
+    (∏ i : Fin (2 * m), f i) = ∏ i ∈ matchingUpperSupport τ, (f i * f (τ i)) := by
+  let upper := matchingUpperSupport τ
+  have hττ : ∀ i, τ (τ i) = i := fun i => by
+    simpa [Equiv.Perm.mul_apply, pow_two] using congrFun (congrArg Equiv.toFun hm.1) i
+  have hcompl : upperᶜ = upper.image τ := by
+    ext i
+    constructor
+    · intro hi
+      have hnot : ¬ (i < τ i) := by simpa [upper, matchingUpperSupport] using hi
+      have hlt : τ i < i := lt_of_le_of_ne (le_of_not_gt hnot) (hm.2 i)
+      refine Finset.mem_image.mpr ⟨τ i, ?_, ?_⟩
+      · simpa [upper, matchingUpperSupport, hττ i] using hlt
+      · exact hττ i
+    · intro hi
+      rcases Finset.mem_image.mp hi with ⟨j, hju, hj⟩
+      have hnot : ¬ (i < τ i) := by
+        intro hiu
+        have hji : j < i := by simpa [upper, matchingUpperSupport, hj] using hju
+        have hij : i < j := by
+          have hτi : τ i = j := by rw [← hj]; exact hττ j
+          simpa [hτi] using hiu
+        omega
+      simpa [upper, matchingUpperSupport] using hnot
+  have hsplit : (∏ i : Fin (2 * m), f i) = (∏ i ∈ upper, f i) * (∏ i ∈ upperᶜ, f i) := by
+    simpa using (Finset.prod_mul_prod_compl (s := upper) f).symm
+  rw [hsplit]
+  rw [hcompl]
+  rw [Finset.prod_image (by intro i hi j hj h; exact Equiv.injective τ h)]
+  rw [← Finset.prod_mul_distrib]
+
+
+/-- The complement of the upper support of a matching is exactly its image under `τ` (the lower
+representatives). -/
+lemma matchingUpperSupport_compl_eq_image {m : ℕ} (τ : Equiv.Perm (Fin (2 * m))) (hm : IsMatching τ) :
+    (matchingUpperSupport τ)ᶜ = (matchingUpperSupport τ).image τ := by
+  ext i
+  constructor
+  · intro hi
+    have hnot : ¬ (i < τ i) := by simpa [matchingUpperSupport] using hi
+    have hlt : τ i < i := lt_of_le_of_ne (le_of_not_gt hnot) (hm.2 i)
+    refine Finset.mem_image.mpr ⟨τ i, ?_, ?_⟩
+    · have hττ : τ (τ i) = i := by
+        simpa [Equiv.Perm.mul_apply, pow_two] using congrFun (congrArg Equiv.toFun hm.1) i
+      simpa [matchingUpperSupport, hττ] using hlt
+    · simpa [Equiv.Perm.mul_apply, pow_two] using congrFun (congrArg Equiv.toFun hm.1) i
+  · intro hi
+    rcases Finset.mem_image.mp hi with ⟨j, hju, hj⟩
+    have hnot : ¬ (i < τ i) := by
+      intro hiu
+      have hji : j < i := by simpa [matchingUpperSupport, hj] using hju
+      have hτj : τ (τ j) = j := by
+        simpa [Equiv.Perm.mul_apply, pow_two] using congrFun (congrArg Equiv.toFun hm.1) j
+      have hτi : τ i = j := by rw [← hj]; exact hτj
+      have hij : i < j := by simpa [hτi] using hiu
+      omega
+    simpa [matchingUpperSupport] using hnot
+
+/-- The upper support of a matching on `Fin (2m)` has `m` elements (one per edge). -/
+lemma matchingUpperSupport_card_eq {m : ℕ} (τ : Equiv.Perm (Fin (2 * m))) (hm : IsMatching τ) :
+    (matchingUpperSupport τ).card = m := by
+  have hcompl := matchingUpperSupport_compl_eq_image τ hm
+  have hcard_img : ((matchingUpperSupport τ).image τ).card = (matchingUpperSupport τ).card :=
+    Finset.card_image_of_injective _ (Equiv.injective τ)
+  have hcompl_card : (matchingUpperSupport τ)ᶜ.card = (matchingUpperSupport τ).card := by
+    simpa [hcompl] using hcard_img
+  have h' : (matchingUpperSupport τ).card + (matchingUpperSupport τ)ᶜ.card = 2 * m := by
+    rw [Finset.card_add_card_compl]
+    simp
+  have h : (matchingUpperSupport τ).card + (matchingUpperSupport τ).card = 2 * m := by
+    simpa [hcompl_card] using h'
+  nlinarith
+
+/-- **Step 3 ingredient**: the determinant's Leibniz term for a perfect matching `τ` equals the product
+of the squared upper entries — the sign `(-1)^m` cancels the `(-1)^m` from the antisymmetric pair factors. -/
+theorem detTerm_matching_eq_prod_sq {m : ℕ} (A : Matrix (Fin (2 * m)) (Fin (2 * m)) ℂ) (hA : A.transpose = -A)
+    (τ : Equiv.Perm (Fin (2 * m))) (hm : IsMatching τ) :
+    ((Equiv.Perm.sign τ : ℤ) : ℂ) * ∏ i, A (τ i) i = ∏ i ∈ matchingUpperSupport τ, (A i (τ i)) ^ 2 := by
+  have hsign : ((Equiv.Perm.sign τ : ℤ) : ℂ) = (-1 : ℂ) ^ m := by
+    rw [sign_fixedPointFree_involution τ hm.1 hm.2]
+    norm_num [Int.cast_pow]
+  have hantisymm : ∀ i j, A i j = - A j i := fun i j => congrFun (congrFun hA j) i
+  have hττ : ∀ i, τ (τ i) = i := fun i => by
+    simpa [Equiv.Perm.mul_apply, pow_two] using congrFun (congrArg Equiv.toFun hm.1) i
+  have hcard := matchingUpperSupport_card_eq τ hm
+  calc
+    ((Equiv.Perm.sign τ : ℤ) : ℂ) * ∏ i, A (τ i) i
+        = (-1 : ℂ)^m * ∏ i, A (τ i) i := by rw [hsign]
+    _ = (-1 : ℂ)^m * (∏ i ∈ matchingUpperSupport τ, (A (τ i) i * A (τ (τ i)) (τ i))) := by
+          rw [prod_eq_prod_pair_of_matching τ hm (fun i => A (τ i) i)]
+    _ = (-1 : ℂ)^m * (∏ i ∈ matchingUpperSupport τ, (A (τ i) i * A i (τ i))) := by
+          congr 1
+          apply Finset.prod_congr rfl
+          intro i hi
+          rw [hττ i]
+    _ = (-1 : ℂ)^m * (∏ i ∈ matchingUpperSupport τ, (-(A i (τ i)) * A i (τ i))) := by
+          congr 1
+          apply Finset.prod_congr rfl
+          intro i hi
+          rw [hantisymm (τ i) i]
+    _ = (-1 : ℂ)^m * (∏ i ∈ matchingUpperSupport τ, (-(A i (τ i)) ^ 2)) := by
+          congr 1
+          apply Finset.prod_congr rfl
+          intro i hi
+          ring
+    _ = (-1 : ℂ)^m * ((-1 : ℂ)^m * ∏ i ∈ matchingUpperSupport τ, (A i (τ i)) ^ 2) := by
+          congr 1
+          calc
+            (∏ i ∈ matchingUpperSupport τ, (-(A i (τ i)) ^ 2))
+                = ∏ i ∈ matchingUpperSupport τ, ((-1 : ℂ) * (A i (τ i)) ^ 2) := by
+                  apply Finset.prod_congr rfl
+                  intro i hi
+                  ring
+            _ = (∏ i ∈ matchingUpperSupport τ, (-1 : ℂ)) * (∏ i ∈ matchingUpperSupport τ, (A i (τ i)) ^ 2) := by
+                  rw [Finset.prod_mul_distrib]
+            _ = (-1 : ℂ)^m * (∏ i ∈ matchingUpperSupport τ, (A i (τ i)) ^ 2) := by
+                  rw [Finset.prod_const, hcard]
+    _ = ∏ i ∈ matchingUpperSupport τ, (A i (τ i)) ^ 2 := by
+          have hneg : (-1 : ℂ)^m * (-1 : ℂ)^m = 1 := by
+            rw [← mul_pow]
+            norm_num
+          rw [← mul_assoc, hneg, one_mul]
+
+
+/-- The **crossing number** of a matching: pairs of upper reps `i < j` whose edges `(i, τ i)` and
+`(j, τ j)` cross, i.e. `i < j < τ i < τ j`. This is the correct sign exponent for the Pfaffian
+(the tower's `matchingCrossings` counts the weaker `i < j < τ i`, the containment count, which gives
+the wrong sign for nested edges). -/
+def crossingCount {m : ℕ} (τ : Equiv.Perm (Fin (2 * m))) : ℕ :=
+  ((matchingUpperSupport τ).product (matchingUpperSupport τ)).filter
+    (fun p => p.1 < p.2 ∧ p.2 < τ p.1 ∧ τ p.1 < τ p.2) |>.card
+
+/-- The **shuffle sign** of a matching: `(-1)^crossings`. -/
+def shuffleSign {m : ℕ} (τ : Equiv.Perm (Fin (2 * m))) (hm : IsMatching τ) : ℤ :=
+  (-1 : ℤ) ^ crossingCount τ
+
+/-- The signed Pfaffian term of a matching: the shuffle sign times the product over the upper edges. -/
+def pfaffianTerm {m : ℕ} (A : Matrix (Fin (2 * m)) (Fin (2 * m)) ℂ) (τ : Equiv.Perm (Fin (2 * m)))
+    (hm : IsMatching τ) : ℂ :=
+  (shuffleSign τ hm : ℂ) * ∏ i ∈ matchingUpperSupport τ, A i (τ i)
+
+/-- The transposition `(0 1)` on `Fin (2*1)` is a matching. -/
+lemma swap01_isMatching : IsMatching (Equiv.swap (0 : Fin (2 * 1)) 1) := by
+  constructor
+  · ext i
+    fin_cases i <;> rfl
+  · intro i
+    fin_cases i <;> norm_num
+
+/-- The 2×2 matching has crossing number 0 (a single edge cannot cross anything). -/
+lemma crossingCount_zero_of_two : crossingCount (m := 1) (Equiv.swap (0 : Fin (2 * 1)) 1) = 0 := by
+  decide
+
+end QM
