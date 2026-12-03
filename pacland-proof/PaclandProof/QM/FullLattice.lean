@@ -207,6 +207,73 @@ noncomputable def transferOperator4D {N L : ℕ} [NeZero L] (β : ℝ)
     (U : latticeLinks4 L → Matrix.specialUnitaryGroup (Fin N) ℂ) : ℝ :=
   Real.exp (-β * transferAction4D U)
 
+/-- **The spatial links (3 directions)** — the links of a fixed time-slice, the configuration space the
+Osterwalder–Schrader transfer matrix acts on. -/
+abbrev latticeLinks3 (L : ℕ) : Type := (Fin L × Fin L × Fin L) × Fin 3
+
+/-- **The time-direction links** — one per spatial site, the links in the `0` (time) direction coupling two
+time-slices. -/
+abbrev timeLinks (L : ℕ) : Type := Fin L × Fin L × Fin L
+
+/-- **The normalized product Haar on the time links.** -/
+noncomputable def haarMeasureOnTimeLinks {N L : ℕ} :
+    MeasureTheory.Measure (timeLinks L → Matrix.specialUnitaryGroup (Fin N) ℂ) :=
+  MeasureTheory.Measure.pi (fun _ : timeLinks L => suNHaar N)
+
+/-- **The two-time-slice transfer site** — `(t ∈ Fin 2, s ∈ timeLinks L)`, two time-slices over the spatial
+torus. The transfer matrix propagates from slice 0 to slice 1. -/
+abbrev transferSite (L : ℕ) : Type := Fin 2 × timeLinks L
+
+/-- **Shift a spatial site by +1 in a spatial direction (the periodic `+1 mod L`).** -/
+noncomputable def shiftSpatial {L : ℕ} [NeZero L] (s : timeLinks L) (μ : Fin 3) : timeLinks L :=
+  match μ.1 with
+  | 0 => (s.1 + 1, s.2.1, s.2.2)
+  | 1 => (s.1, s.2.1 + 1, s.2.2)
+  | _ => (s.1, s.2.1, s.2.2 + 1)
+
+/-- **The gluing of two spatial configurations + the time links into a full transfer-lattice
+configuration.** A link `(t, s, d)` is: a time link `W s` if `d = 0`; a spatial link `U (s, μ)` if
+`d = μ+1` and `t = 0`; a spatial link `V (s, μ)` if `d = μ+1` and `t = 1`. -/
+noncomputable def glueTimeSlices {N L : ℕ} [NeZero L]
+    (U V : latticeLinks3 L → Matrix.specialUnitaryGroup (Fin N) ℂ)
+    (W : timeLinks L → Matrix.specialUnitaryGroup (Fin N) ℂ) :
+    transferSite L → Fin 4 → Matrix.specialUnitaryGroup (Fin N) ℂ :=
+  fun l d =>
+    if h : d.1 = 0 then W l.2
+    else if l.1.1 = 0 then U (l.2, ⟨d.1 - 1, by omega⟩)
+    else V (l.2, ⟨d.1 - 1, by omega⟩)
+
+/-- **The two-slice time-spatial plaquette holonomy** — the ordered product of the four boundary links of
+the `(0, μ)` plaquette at the spatial site `s`: the time link at `(0,s)`, the spatial link at `(1,s)` (the
+slice-1 spatial link), the time link at `(1, s+μ)` (inverted), and the spatial link at `(0,s)` (inverted). -/
+noncomputable def twoSlicePlaquetteHolonomy {N L : ℕ} [NeZero L]
+    (C : transferSite L → Fin 4 → Matrix.specialUnitaryGroup (Fin N) ℂ)
+    (s : timeLinks L) (μ : Fin 3) : Matrix.specialUnitaryGroup (Fin N) ℂ :=
+  let b0 := C ((0 : Fin 2), s) (0 : Fin 4)
+  let b1 := C ((1 : Fin 2), s) ⟨μ.1 + 1, by omega⟩
+  let b2 := C ((1 : Fin 2), shiftSpatial s μ) (0 : Fin 4)
+  let b3 := C ((0 : Fin 2), s) ⟨μ.1 + 1, by omega⟩
+  b0 * b1 * b2⁻¹ * b3⁻¹
+
+/-- **The two-slice transfer action** — the sum over the time-spatial plaquettes of the SU(N) plaquette
+action, coupling the two spatial configurations `U` (slice 0) and `V` (slice 1) through the time links `W`. -/
+noncomputable def transferTwoSliceAction {N L : ℕ} [NeZero L] (β : ℝ)
+    (U V : latticeLinks3 L → Matrix.specialUnitaryGroup (Fin N) ℂ)
+    (W : timeLinks L → Matrix.specialUnitaryGroup (Fin N) ℂ) : ℝ :=
+  ∑ s : timeLinks L, ∑ μ : Fin 3,
+    wilsonPlaquetteN (twoSlicePlaquetteHolonomy (N := N) (L := L) (glueTimeSlices U V W) s μ)
+
+/-- **The Osterwalder–Schrader transfer matrix** — the operator on the spatial configuration space whose
+`(V, U)`-entry is the integral over the time links of the two-slice Gibbs weight. Its spectral gap
+`λ₁ < 1` is the mass gap; `MassGapDiamond`'s `clustering_iff_gap`/`contraction_quadratic` carry it. -/
+noncomputable def transferMatrix4D {N L : ℕ} [NeZero L] (β : ℝ)
+    (U V : latticeLinks3 L → Matrix.specialUnitaryGroup (Fin N) ℂ) : ℝ :=
+  ∫ W : timeLinks L → Matrix.specialUnitaryGroup (Fin N) ℂ,
+    Real.exp (-β * transferTwoSliceAction (N := N) (L := L) β U V W)
+      ∂(haarMeasureOnTimeLinks (N := N) (L := L))
+
+
+
 
 
 /-- **The SU(N) Wilson kernel (the transfer operator's kernel on the grid)** — `exp(2β·Re Tr U)`, the
