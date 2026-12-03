@@ -72,4 +72,5 @@ theorem su3_fundamental_character_at_identity :
   simp [su3_fundamental_character]
   norm_num
 
+
 end QM
