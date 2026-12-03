@@ -73,4 +73,17 @@ theorem su3_fundamental_character_at_identity :
   norm_num
 
 
+
+/-- The SU(3) adjoint character on the torus — `χ_adj(θ) = |χ_fund(θ)|² − 1` (the adjoint is the
+traceless part of `fund ⊗ fund*`, dimension N²−1 = 8). This is the mass-gap pin: the gauge-invariant
+glueball lives in the adjoint sector. -/
+noncomputable def su3_adjoint_character (θ₁ θ₂ : ℝ) : ℝ :=
+  Complex.normSq (su3_fundamental_character θ₁ θ₂) - 1
+
+/-- **The SU(3) adjoint character at the identity is the dimension 8** — `χ_adj(0,0) = |3|² − 1 = 8`,
+matching `su3_dimension_adjoint`. -/
+theorem su3_adjoint_character_at_identity :
+    su3_adjoint_character 0 0 = 8 := by
+  norm_num [su3_adjoint_character, su3_fundamental_character_at_identity]
+
 end QM
