@@ -189,6 +189,93 @@ def verify_mera():
     return survived, s
 
 
+def verify_rank_lower():
+    """The rank-lower falsifier: does the hub-inequality certificate over-claim?
+
+    Builds the flat-case complete network f_{k,ℓ} (the paper's workhorse), certifies a lower
+    bound on its rank across a balanced partition via the VP≠VNP "rank → distance" machinery
+    (complexity.certified_log_rank), and compares against the actual rank (the product of the
+    crossing-wire dimensions). Survives iff the certificate never exceeds the true rank.
+    """
+    from . import complexity
+
+    points, sizes, wires, labels = complexity.complete_network(6, 3)
+    I1, I2 = complexity.partition_by_nodes(labels, {0, 1, 2})
+    cert = complexity.certified_log_rank(points, sizes, wires, I1, I2)
+    actual = complexity.actual_log_rank_crossing(wires, I1, I2)
+    survived = cert <= actual + 1e-6
+    return survived, (
+        f"complete network k=6 ℓ=3: certified log-rank ≥ {cert:.2f}, actual {actual:.1f} — "
+        f"{'certificate does not over-claim' if survived else 'OVER-CLAIM'}"
+    )
+
+
+def verify_complexity_deficit():
+    """The complexity-deficit falsifier: does the certificate over-claim, and what is the gap?
+
+    The computational twin of pacland's verification deficit: necessary (rank-lower) vs
+    sufficient (the network's actual rank), with the uncertified remainder as the deficit.
+    Survives iff the certificate never exceeds the true rank (deficit ≥ 0).
+    """
+    from . import complexity
+
+    points, sizes, wires, labels = complexity.complete_network(6, 3)
+    I1, I2 = complexity.partition_by_nodes(labels, {0, 1, 2})
+    cert, actual, deficit = complexity.complexity_deficit(points, sizes, wires, I1, I2)
+    survived = deficit >= -1e-6
+    return survived, (
+        f"complete network k=6 ℓ=3: certified ≥ 2^{cert:.2f}, actual 2^{actual:.1f} — "
+        f"complexity deficit = {deficit:.2f} bits ({cert / actual:.1%} certified)"
+    )
+
+
+def verify_entanglement_deficit():
+    """The entanglement-deficit falsifier: the quantum-advantage certificate.
+
+    A tensor network's rank across a cut IS its Schmidt rank (entanglement). The hub
+    inequality certifies the NECESSARY lower bound; the area law gives the SUFFICIENT upper
+    bound; the gap is the entanglement deficit. A large certified lower bound is exactly the
+    quantum-advantage certificate: the state provably needs that much entanglement, so a
+    classical simulation capped below it is provably impossible. Survives iff the certificate
+    never over-claims (deficit ≥ 0).
+    """
+    from . import complexity
+
+    points, sizes, wires, labels = complexity.complete_network(6, 3)
+    I1, I2 = complexity.partition_by_nodes(labels, {0, 1, 2})
+    cert, actual, deficit = complexity.complexity_deficit(points, sizes, wires, I1, I2)
+    # the sufficient side from the REAL MPS engine (tn_backend), not just the wire-network formula
+    try:
+        mps_d = complexity.mps_bond_dimension(8, 2)
+        mps_side = f"; real MPS engine needs bond dim {mps_d} on a depth-2 circuit"
+    except Exception as e:  # tn_backend not importable (defensive)
+        mps_side = f"; MPS engine unavailable ({type(e).__name__})"
+    survived = deficit >= -1e-6
+    return survived, (
+        f"complete network k=6 ℓ=3: entanglement ≥ 2^{cert:.2f} (certified), "
+        f"≤ 2^{actual:.1f} (area law) — entanglement deficit = {deficit:.2f} bits"
+        f"{mps_side}"
+    )
+
+
+def verify_sun_character():
+    """The SU(N) character-expansion falsifier: does the Weyl integral reproduce the SU(2) Bessel
+    seed, the known character dimensions, and the false-lift negative (torus ≠ full kernel)?"""
+    from . import suN_character
+
+    seed_err = suN_character.verify_su2_seed()
+    dims = [([1], 2), ([2], 3), ([1, 0], 3), ([1, 1], 3), ([2, 1], 8), ([2, 0], 6)]
+    dims_ok = all(abs(suN_character.weyl_dimension(lam) - known) < 1e-9 for lam, known in dims)
+    fl = suN_character.verify_false_lift()
+    false_lift = all(abs(full - torus) > 1e-3 for full, torus in fl.values())
+    survived = seed_err < 1e-9 and dims_ok and false_lift
+    return survived, (
+        f"SU(2) seed max err {seed_err:.1e}, dims {'ok' if dims_ok else 'FAIL'}, "
+        f"false-lift {'confirmed' if false_lift else 'FAIL'} — "
+        f"{'Weyl integral reproduces the known character data' if survived else 'MISMATCH'}"
+    )
+
+
 def verify_hyperbolic():
     import itertools
 
@@ -304,6 +391,9 @@ FALSIFIERS = {
     "mermin": verify_mermin,
     "bell-classical": verify_bell,
     "entanglement-area": verify_mera,
+    "rank-lower": verify_rank_lower,
+    "complexity-deficit": verify_complexity_deficit,
+    "entanglement-deficit": verify_entanglement_deficit,
     "mera-hyperbolic": verify_hyperbolic,
     "black-hole-entropy": verify_black_hole_entropy,
     "black-hole-unitarity": verify_black_hole_unitarity,
@@ -315,4 +405,5 @@ FALSIFIERS = {
     "ym-rg-contraction": mass_gap_falsifiers.verify_rg_contraction,
     "ym-log-sobolev": mass_gap_falsifiers.verify_log_sobolev,
     "ym-h-theta-measure-kernel": mass_gap_falsifiers.verify_jacobi_anger_pairing,
+    "sun-character-expansion": verify_sun_character,
 }

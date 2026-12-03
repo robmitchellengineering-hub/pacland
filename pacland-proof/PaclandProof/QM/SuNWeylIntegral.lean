@@ -1,0 +1,64 @@
+import Mathlib
+
+/-!
+# The SU(N) Weyl integration formula — rung 2 of the Weyl ladder
+
+The full 4D SU(N) measure lives on the *group* `SU(N)`; every integral over it reduces to the
+maximal torus by the **Weyl integration formula**::
+
+    ∫_{SU(N)} f(U) dU = (1/N!) ∫_{Σθ_j=0} f(diag(θ)) · ∏_{j<k} |e^{iθ_j} − e^{iθ_k}|² dθ
+
+where the weight `∏_{j<k} |e^{iθ_j} − e^{iθ_k}|² = ∏_{j<k} 4·sin²((θ_j−θ_k)/2)` is the squared
+Vandermonde determinant (`Mathlib.det_vandermonde`), and `1/N!` is the Weyl-group order.
+
+This file kernel-checks the **SU(2) seed** — the `(2/π)·sin²θ` measure that the rest of the tower
+uses — and defines the general `weyl_weight` that the character-expansion tool
+(`src/pacland/suN_character.py`) evaluates numerically. The general-N Jacobian
+`dU → (1/N!)·|Δ|²·dθ` is Weyl 1926 (cited); the Python tool is its numerical witness, this file
+its SU(2) anchor.
+-/
+
+open Real intervalIntegral
+open scoped BigOperators
+
+noncomputable section
+
+namespace QM
+
+/-- The SU(2) Weyl density `(2/π)·sin²θ` on the conjugacy classes `[0, π]`. This is the reduction
+of the normalised Haar measure `dU` on SU(2) to the single torus angle (the `N=2` Vandermonde²). -/
+def su2_weyl_density (θ : ℝ) : ℝ :=
+  (2 / Real.pi) * (Real.sin θ) ^ 2
+
+/-- **SU(2) Weyl normalisation**: the reduced Haar measure is a probability measure —
+`∫_{SU(2)} dU = (2/π)·∫₀^π sin²θ dθ = 1`. This is the measure fact the character-expansion tool
+checks (`test_haar_normalization`), and it is what makes the `1/π`-weights normalise correctly
+throughout the strong-coupling tower. -/
+theorem su2_weyl_normalization :
+    (∫ θ in (0 : ℝ)..Real.pi, su2_weyl_density θ) = 1 := by
+  unfold su2_weyl_density
+  rw [intervalIntegral.integral_const_mul]
+  have h_sin_sq : (∫ θ in (0 : ℝ)..Real.pi, (Real.sin θ) ^ 2) = Real.pi / 2 := by
+    rw [integral_sin_sq]
+    norm_num [Real.sin_zero, Real.cos_zero, Real.sin_pi, Real.cos_pi]
+  rw [h_sin_sq]
+  field_simp [Real.pi_ne_zero]
+
+/-- The SU(N) Weyl weight `∏_{j<k} 4·sin²((θ_j − θ_k)/2)` — the squared Vandermonde
+`|det(vandermonde (e^{iθ}))|²` in real form. `Mathlib.det_vandermonde` gives the determinant as
+`∏_{j<k}(v_j − v_i)`; the Weyl weight is that determinant's modulus squared, rewritten via
+`|e^{iθ_j} − e^{iθ_k}|² = 4·sin²((θ_j − θ_k)/2)`. -/
+def weyl_weight {N : ℕ} (θ : Fin N → ℝ) : ℝ :=
+  ∏ i : Fin N, ∏ j ∈ Finset.Ioi i, (4 * (Real.sin ((θ j - θ i) / 2)) ^ 2)
+
+/-- **The N=2 weight is even** — `4·sin²((θ₁−θ₂)/2) = 4·sin²((θ₂−θ₁)/2)`, so the Weyl weight is
+well-defined regardless of the ordering of the torus angles (the `sin²` absorbs the sign). -/
+theorem weyl_weight_two_even (θ₁ θ₂ : ℝ) :
+    4 * (Real.sin ((θ₁ - θ₂) / 2)) ^ 2 = 4 * (Real.sin ((θ₂ - θ₁) / 2)) ^ 2 := by
+  have h : Real.sin ((θ₁ - θ₂) / 2) = -Real.sin ((θ₂ - θ₁) / 2) := by
+    rw [show (θ₁ - θ₂) / 2 = -((θ₂ - θ₁) / 2) by ring]
+    rw [Real.sin_neg]
+  rw [h]
+  ring
+
+end QM
