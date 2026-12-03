@@ -244,4 +244,17 @@ lemma swap01_isMatching : IsMatching (Equiv.swap (0 : Fin (2 * 1)) 1) := by
 lemma crossingCount_zero_of_two : crossingCount (m := 1) (Equiv.swap (0 : Fin (2 * 1)) 1) = 0 := by
   decide
 
+/-- `IsMatching` is decidable: a finite computation on the permutation. This makes the sum over
+matchings (a `Finset`/`Fintype` over the subtype) computable, clearing the tooling blocker for the
+matching-sum induction. -/
+instance decidableIsMatching {n : ℕ} (τ : Equiv.Perm (Fin n)) : Decidable (IsMatching τ) := by
+  unfold IsMatching
+  infer_instance
+
+/-- **Base case of the matching-sum = pfaffian**: for `m = 0` both sides are `1`. -/
+theorem pfaffian_zero_eq_matching_sum (A : Matrix (Fin 0) (Fin 0) ℂ) :
+    pfaffian 0 A = ∑ τ : Equiv.Perm (Fin 0), if h : IsMatching τ then pfaffianTerm (m := 0) A τ h else 0 := by
+  have hcard : ({x ∈ ({1} : Finset (Equiv.Perm (Fin 0))) | IsMatching x}.card = 1) := by decide
+  simp [pfaffian, pfaffianTerm, shuffleSign, crossingCount, matchingUpperSupport, hcard]
+
 end QM
