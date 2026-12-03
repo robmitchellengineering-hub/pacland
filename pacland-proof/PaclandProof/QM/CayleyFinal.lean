@@ -123,4 +123,96 @@ lemma prod_eq_prod_pair_of_matching {m : ℕ} (τ : Equiv.Perm (Fin (2 * m))) (h
   rw [← Finset.prod_mul_distrib]
 
 
+/-- The complement of the upper support of a matching is exactly its image under `τ` (the lower
+representatives). -/
+lemma matchingUpperSupport_compl_eq_image {m : ℕ} (τ : Equiv.Perm (Fin (2 * m))) (hm : IsMatching τ) :
+    (matchingUpperSupport τ)ᶜ = (matchingUpperSupport τ).image τ := by
+  ext i
+  constructor
+  · intro hi
+    have hnot : ¬ (i < τ i) := by simpa [matchingUpperSupport] using hi
+    have hlt : τ i < i := lt_of_le_of_ne (le_of_not_gt hnot) (hm.2 i)
+    refine Finset.mem_image.mpr ⟨τ i, ?_, ?_⟩
+    · have hττ : τ (τ i) = i := by
+        simpa [Equiv.Perm.mul_apply, pow_two] using congrFun (congrArg Equiv.toFun hm.1) i
+      simpa [matchingUpperSupport, hττ] using hlt
+    · simpa [Equiv.Perm.mul_apply, pow_two] using congrFun (congrArg Equiv.toFun hm.1) i
+  · intro hi
+    rcases Finset.mem_image.mp hi with ⟨j, hju, hj⟩
+    have hnot : ¬ (i < τ i) := by
+      intro hiu
+      have hji : j < i := by simpa [matchingUpperSupport, hj] using hju
+      have hτj : τ (τ j) = j := by
+        simpa [Equiv.Perm.mul_apply, pow_two] using congrFun (congrArg Equiv.toFun hm.1) j
+      have hτi : τ i = j := by rw [← hj]; exact hτj
+      have hij : i < j := by simpa [hτi] using hiu
+      omega
+    simpa [matchingUpperSupport] using hnot
+
+/-- The upper support of a matching on `Fin (2m)` has `m` elements (one per edge). -/
+lemma matchingUpperSupport_card_eq {m : ℕ} (τ : Equiv.Perm (Fin (2 * m))) (hm : IsMatching τ) :
+    (matchingUpperSupport τ).card = m := by
+  have hcompl := matchingUpperSupport_compl_eq_image τ hm
+  have hcard_img : ((matchingUpperSupport τ).image τ).card = (matchingUpperSupport τ).card :=
+    Finset.card_image_of_injective _ (Equiv.injective τ)
+  have hcompl_card : (matchingUpperSupport τ)ᶜ.card = (matchingUpperSupport τ).card := by
+    simpa [hcompl] using hcard_img
+  have h' : (matchingUpperSupport τ).card + (matchingUpperSupport τ)ᶜ.card = 2 * m := by
+    rw [Finset.card_add_card_compl]
+    simp
+  have h : (matchingUpperSupport τ).card + (matchingUpperSupport τ).card = 2 * m := by
+    simpa [hcompl_card] using h'
+  nlinarith
+
+/-- **Step 3 ingredient**: the determinant's Leibniz term for a perfect matching `τ` equals the product
+of the squared upper entries — the sign `(-1)^m` cancels the `(-1)^m` from the antisymmetric pair factors. -/
+theorem detTerm_matching_eq_prod_sq {m : ℕ} (A : Matrix (Fin (2 * m)) (Fin (2 * m)) ℂ) (hA : A.transpose = -A)
+    (τ : Equiv.Perm (Fin (2 * m))) (hm : IsMatching τ) :
+    ((Equiv.Perm.sign τ : ℤ) : ℂ) * ∏ i, A (τ i) i = ∏ i ∈ matchingUpperSupport τ, (A i (τ i)) ^ 2 := by
+  have hsign : ((Equiv.Perm.sign τ : ℤ) : ℂ) = (-1 : ℂ) ^ m := by
+    rw [sign_fixedPointFree_involution τ hm.1 hm.2]
+    norm_num [Int.cast_pow]
+  have hantisymm : ∀ i j, A i j = - A j i := fun i j => congrFun (congrFun hA j) i
+  have hττ : ∀ i, τ (τ i) = i := fun i => by
+    simpa [Equiv.Perm.mul_apply, pow_two] using congrFun (congrArg Equiv.toFun hm.1) i
+  have hcard := matchingUpperSupport_card_eq τ hm
+  calc
+    ((Equiv.Perm.sign τ : ℤ) : ℂ) * ∏ i, A (τ i) i
+        = (-1 : ℂ)^m * ∏ i, A (τ i) i := by rw [hsign]
+    _ = (-1 : ℂ)^m * (∏ i ∈ matchingUpperSupport τ, (A (τ i) i * A (τ (τ i)) (τ i))) := by
+          rw [prod_eq_prod_pair_of_matching τ hm (fun i => A (τ i) i)]
+    _ = (-1 : ℂ)^m * (∏ i ∈ matchingUpperSupport τ, (A (τ i) i * A i (τ i))) := by
+          congr 1
+          apply Finset.prod_congr rfl
+          intro i hi
+          rw [hττ i]
+    _ = (-1 : ℂ)^m * (∏ i ∈ matchingUpperSupport τ, (-(A i (τ i)) * A i (τ i))) := by
+          congr 1
+          apply Finset.prod_congr rfl
+          intro i hi
+          rw [hantisymm (τ i) i]
+    _ = (-1 : ℂ)^m * (∏ i ∈ matchingUpperSupport τ, (-(A i (τ i)) ^ 2)) := by
+          congr 1
+          apply Finset.prod_congr rfl
+          intro i hi
+          ring
+    _ = (-1 : ℂ)^m * ((-1 : ℂ)^m * ∏ i ∈ matchingUpperSupport τ, (A i (τ i)) ^ 2) := by
+          congr 1
+          calc
+            (∏ i ∈ matchingUpperSupport τ, (-(A i (τ i)) ^ 2))
+                = ∏ i ∈ matchingUpperSupport τ, ((-1 : ℂ) * (A i (τ i)) ^ 2) := by
+                  apply Finset.prod_congr rfl
+                  intro i hi
+                  ring
+            _ = (∏ i ∈ matchingUpperSupport τ, (-1 : ℂ)) * (∏ i ∈ matchingUpperSupport τ, (A i (τ i)) ^ 2) := by
+                  rw [Finset.prod_mul_distrib]
+            _ = (-1 : ℂ)^m * (∏ i ∈ matchingUpperSupport τ, (A i (τ i)) ^ 2) := by
+                  rw [Finset.prod_const, hcard]
+    _ = ∏ i ∈ matchingUpperSupport τ, (A i (τ i)) ^ 2 := by
+          have hneg : (-1 : ℂ)^m * (-1 : ℂ)^m = 1 := by
+            rw [← mul_pow]
+            norm_num
+          rw [← mul_assoc, hneg, one_mul]
+
+
 end QM
