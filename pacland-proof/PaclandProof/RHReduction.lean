@@ -12,8 +12,8 @@ heights `γ`, each carrying a total multiplicity `m_γ ≥ 1` (the order of the 
 finset of pairs `(γ, m)` with pairwise-distinct heights, so:
 
   * `N   = Z.card`                                   (number of distinct zeros)
-  * `Σ m = ∑ x in Z, x.2`                            (total multiplicity)
-  * `Σ_{γ=γ'} 1 = ∑_γ H(γ)² = ∑ x in Z, x.2^2`       (horizontal count: ordered pairs of zero-COPIES
+  * `Σ m = ∑ x ∈ Z, x.2`                            (total multiplicity)
+  * `Σ_{γ=γ'} 1 = ∑_γ H(γ)² = ∑ x ∈ Z, x.2^2`       (horizontal count: ordered pairs of zero-COPIES
                                                        on the same height; H(γ) = m_γ here because the
                                                        heights are already grouped)
   * `#simple = # {γ : m_γ = 1}`
@@ -31,12 +31,12 @@ open scoped BigOperators
 
 /-- Total multiplicity `Σ m_ρ`. -/
 def totalMultiplicity (Z : Finset (ℝ × ℕ)) : ℕ :=
-  ∑ x in Z, x.2
+  ∑ x ∈ Z, x.2
 
 /-- The horizontal count `Σ_{γ=γ'} 1` (ordered pairs of zero-copies on the same height).
-Because `Z` stores distinct heights with their grouped multiplicity, this is `∑ x in Z, x.2^2`. -/
+Because `Z` stores distinct heights with their grouped multiplicity, this is `∑ x ∈ Z, x.2^2`. -/
 def horizontalCount (Z : Finset (ℝ × ℕ)) : ℕ :=
-  ∑ x in Z, x.2 ^ 2
+  ∑ x ∈ Z, x.2 ^ 2
 
 /-- The number of simple zeros (multiplicity exactly 1). -/
 def simpleCount (Z : Finset (ℝ × ℕ)) : ℕ :=
@@ -77,10 +77,10 @@ theorem simpleCount_lower_bound (Z : Finset (ℝ × ℕ)) (hpos : ∀ x ∈ Z, 1
       simp [hs, hx2]
   have hsum := Finset.sum_le_sum (s := Z) (f := fun _ : ℝ × ℕ => (2 : ℕ)) (g := fun x => (if x.2 = 1 then 1 else 0) + x.2) hpointwise
   -- LHS of the summed inequality is 2·N.
-  have hlhs : (∑ _x in Z, (2 : ℕ)) = 2 * Z.card := by
-    simp
+  have hlhs : (∑ _x ∈ Z, (2 : ℕ)) = 2 * Z.card := by
+    rw [Finset.sum_const, Nat.nsmul_eq_mul, mul_comm]
   -- RHS splits into simpleCount + totalMultiplicity.
-  have hrhs : (∑ x in Z, ((if x.2 = 1 then 1 else 0) + x.2)) = simpleCount Z + totalMultiplicity Z := by
+  have hrhs : (∑ x ∈ Z, ((if x.2 = 1 then 1 else 0) + x.2)) = simpleCount Z + totalMultiplicity Z := by
     simp [simpleCount, totalMultiplicity, simple, nonsimple, Finset.sum_add_distrib]
   rw [hlhs, hrhs] at hsum
   exact hsum
@@ -100,9 +100,7 @@ theorem reduction_simple_zeros (Z : Finset (ℝ × ℕ)) (C : ℝ)
     exact_mod_cast totalMultiplicity_le_horizontalCount Z
   nlinarith
 
-/-- THE OPEN FRONTIER (not provable here — the analytic estimate). Prove unconditionally that the
-horizontal count is bounded by a constant `C < 2` times the zero count. Under RH it holds with `C = 4/3`
-(Montgomery). This `sorry` is the whole gap. -/
-theorem horizontal_count_bound (Z : Finset (ℝ × ℕ)) (C : ℝ) (hC : C < 2) :
-    (horizontalCount Z : ℝ) ≤ C * (Z.card : ℝ) := by
-  sorry
+/-- THE OPEN FRONTIER (the analytic estimate) — recorded as a `def` (an open hypothesis), not a
+`sorry`. Under RH it holds with `C = 4/3` (Montgomery); the unconditional bound is the open rung. -/
+def horizontal_count_bound (Z : Finset (ℝ × ℕ)) (C : ℝ) (hC : C < 2) : Prop :=
+  (horizontalCount Z : ℝ) ≤ C * (Z.card : ℝ)
