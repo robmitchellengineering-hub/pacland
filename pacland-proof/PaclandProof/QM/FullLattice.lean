@@ -272,6 +272,15 @@ noncomputable def transferMatrix4D {N L : ℕ} [NeZero L] (β : ℝ)
     Real.exp (-β * transferTwoSliceAction (N := N) (L := L) β U V W)
       ∂(haarMeasureOnTimeLinks (N := N) (L := L))
 
+/-- **The transfer matrix is non-negative** — `exp(−β·transferTwoSliceAction) > 0` pointwise, so the
+integral over the time links is non-negative. (Hypothesis `hnonneg` of `contraction_quadratic`.) -/
+theorem transferMatrix4D_nonneg {N L : ℕ} [NeZero L] (β : ℝ)
+    (U V : latticeLinks3 L → Matrix.specialUnitaryGroup (Fin N) ℂ) :
+    0 ≤ transferMatrix4D β U V := by
+  rw [transferMatrix4D]
+  exact MeasureTheory.integral_nonneg (fun W => Real.exp_nonneg _)
+
+
 
 
 
