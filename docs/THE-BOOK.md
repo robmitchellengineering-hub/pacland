@@ -334,8 +334,9 @@ drift does not matter.
 ---
 
 *The formal statements live in `COMPLETE-PROOF.pdf`; the searchable index in
-`THEOREM-INDEX.md`; the full method in "The Machine-Checked Journey." This book
-is the story that strings them together.*
+`docs/math/index.md`; the full method in "The Machine-Checked Journey." This book
+is the story that strings them together. Start at `00-PACKAGE-README.md` for the
+whole map.*
 
 
 
@@ -829,7 +830,7 @@ that, for the first time, a Millennium sentence is no longer "mostly sure."
 ---
 
 *Citations: this narrative anchors every load-bearing step to a Lean name in
-the tower (see `TOWER-INDEX.md` and the searchable `THEOREM-INDEX.md`). The
+the tower (see `docs/math/index.md`, the searchable index). The
 formal statements themselves are generated in `COMPLETE-PROOF.pdf`, so the
 words above can drift — but the theorems they point at cannot.*
 
@@ -1171,7 +1172,7 @@ source (not hand-written, so it cannot drift from the proofs):
 
 - **`COMPLETE-PROOF.pdf`** — all 98 QM modules, 5,690 pages, real math glyphs.
 - **`MILLENNIUM-NARRATIVE.pdf`** — the page-turner proof story, citation-anchored.
-- **`THEOREM-INDEX.md`** — 1,403 declarations, each linked to its module.
+- **`docs/math/index.md`** — 1,483 declarations, each linked to its module.
 - Permanent record (Zenodo): <https://doi.org/10.5281/zenodo.24749906>
 
 ## The headlines
