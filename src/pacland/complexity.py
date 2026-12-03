@@ -45,8 +45,12 @@ def hub_cost(points, sizes, I1, I2, hub1, hub2, log_rank: float) -> float:
     return float(c)
 
 
-def min_hub_bound(points, sizes, I1, I2, log_rank: float, restarts: int = 6) -> float:
-    """Minimize the hub bound over hub placements (convex; multi-start BFGS)."""
+def min_hub_bound(points, sizes, I1, I2, log_rank: float, restarts: int = 2) -> float:
+    """Minimize the hub bound over hub placements (convex; multi-start BFGS).
+
+    A fast, coarse minimum is the SAFE direction: any value ≥ the true minimum gives a
+    conservative (weaker, never over-claiming) certificate, so a loose tolerance is fine.
+    """
     d = points.shape[1]
 
     def median(side):
@@ -63,7 +67,7 @@ def min_hub_bound(points, sizes, I1, I2, log_rank: float, restarts: int = 6) -> 
             lambda z: hub_cost(points, sizes, I1, I2, z[:d], z[d:], log_rank),
             z0,
             method="BFGS",
-            options={"gtol": 1e-8, "maxiter": 5000},
+            options={"gtol": 1e-5, "maxiter": 1000},
         )
         best = min(best, float(res.fun))
     return best
@@ -94,6 +98,21 @@ def actual_log_rank_crossing(wires, I1, I2) -> float:
         if (i in I1) != (j in I1):  # exactly one end in I1
             total += np.log2(dim)
     return float(total)
+
+
+def complexity_deficit(points, sizes, wires, I1, I2, lo=0.0, hi=400.0):
+    """The complexity deficit: the uncertified gap between the actual rank and the certified
+    lower bound, in log-rank bits.
+
+    The computational twin of pacland's verification deficit: the hub inequality certifies a
+    NECESSARY lower bound (rank ≥ 2^cert), the network's own structure gives the SUFFICIENT
+    upper bound (rank ≤ 2^actual), and the gap `actual − cert` is how much of the resource the
+    certificate does not pin down. Small = tightly known; large = loosely known.
+    Returns `(certified_log_rank, actual_log_rank, deficit_bits)`.
+    """
+    cert = certified_log_rank(points, sizes, wires, I1, I2, lo, hi)
+    actual = actual_log_rank_crossing(wires, I1, I2)
+    return cert, actual, actual - cert
 
 
 # --- the paper's flat-case workhorse: the complete network f_{k,ℓ} ---

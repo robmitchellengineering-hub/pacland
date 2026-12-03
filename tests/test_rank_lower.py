@@ -13,15 +13,19 @@ class TestRankLower(unittest.TestCase):
         # flat-case complete network f_{6,3}, balanced partition S = {0,1,2}
         self.points, self.sizes, self.wires, self.labels = complexity.complete_network(6, 3)
         self.I1, self.I2 = complexity.partition_by_nodes(self.labels, {0, 1, 2})
+        # the certificate is the slow part — compute it once and reuse across the assertions
+        self.cert = complexity.certified_log_rank(self.points, self.sizes, self.wires, self.I1, self.I2)
+        self.actual = complexity.actual_log_rank_crossing(self.wires, self.I1, self.I2)
 
     def test_certificate_is_nontrivial(self):
-        cert = complexity.certified_log_rank(self.points, self.sizes, self.wires, self.I1, self.I2)
-        self.assertGreater(cert, 2.0, "certified log-rank should be non-trivial (> 2 bits)")
+        self.assertGreater(self.cert, 2.0, "certified log-rank should be non-trivial (> 2 bits)")
 
     def test_certificate_does_not_overclaim(self):
-        cert = complexity.certified_log_rank(self.points, self.sizes, self.wires, self.I1, self.I2)
-        actual = complexity.actual_log_rank_crossing(self.wires, self.I1, self.I2)
-        self.assertLessEqual(cert, actual + 1e-6, "certificate must not over-claim (certified ≤ actual)")
+        self.assertLessEqual(self.cert, self.actual + 1e-6, "certificate must not over-claim (certified ≤ actual)")
+
+    def test_complexity_deficit_is_nonnegative(self):
+        deficit = self.actual - self.cert
+        self.assertGreaterEqual(deficit, -1e-6, "deficit must be non-negative (never over-claim)")
 
 
 if __name__ == "__main__":

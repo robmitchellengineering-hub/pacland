@@ -210,6 +210,25 @@ def verify_rank_lower():
     )
 
 
+def verify_complexity_deficit():
+    """The complexity-deficit falsifier: does the certificate over-claim, and what is the gap?
+
+    The computational twin of pacland's verification deficit: necessary (rank-lower) vs
+    sufficient (the network's actual rank), with the uncertified remainder as the deficit.
+    Survives iff the certificate never exceeds the true rank (deficit ≥ 0).
+    """
+    from . import complexity
+
+    points, sizes, wires, labels = complexity.complete_network(6, 3)
+    I1, I2 = complexity.partition_by_nodes(labels, {0, 1, 2})
+    cert, actual, deficit = complexity.complexity_deficit(points, sizes, wires, I1, I2)
+    survived = deficit >= -1e-6
+    return survived, (
+        f"complete network k=6 ℓ=3: certified ≥ 2^{cert:.2f}, actual 2^{actual:.1f} — "
+        f"complexity deficit = {deficit:.2f} bits ({cert / actual:.1%} certified)"
+    )
+
+
 def verify_hyperbolic():
     import itertools
 
@@ -326,6 +345,7 @@ FALSIFIERS = {
     "bell-classical": verify_bell,
     "entanglement-area": verify_mera,
     "rank-lower": verify_rank_lower,
+    "complexity-deficit": verify_complexity_deficit,
     "mera-hyperbolic": verify_hyperbolic,
     "black-hole-entropy": verify_black_hole_entropy,
     "black-hole-unitarity": verify_black_hole_unitarity,
