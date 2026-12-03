@@ -1,6 +1,7 @@
 import Mathlib
 import PaclandProof.QM.Bessel
 import PaclandProof.QM.BesselRecurrence
+import PaclandProof.QM.SuNHeatKernelRecurrence
 import PaclandProof.QM.SuNCharacter
 
 /-!
@@ -80,5 +81,31 @@ theorem suN_mass_gap_pos_of_fundamental_below
   have hlt : (c_fundamental / dim_fundamental) / c_trivial < 1 :=
     (div_lt_one hc).mpr hbelow
   exact sub_pos.mpr hlt
+
+
+/-- **The SU(2) adjoint eigenvalue is strictly below the trivial** — `I₃ < I₁`, from the general
+recurrence `I₁ − I₃ = (4/x)·I₂` (`bessel_recurrence_general` at n=1) and `I₂ > 0`. This is the ADJOINT
+mass-gap pin (the gauge-invariant glueball; the fundamental is gauge-variant by Elitzur). -/
+lemma besselI3_lt_besselI1 {x : ℝ} (hx : 0 < x) : besselI 3 x < besselI 1 x := by
+  have hrec := bessel_recurrence_general 1 (by norm_num) x hx
+  have hI2 : 0 < besselI 2 x := besselI_pos hx
+  have hdiff : 0 < besselI 1 x - besselI 3 x := by
+    rw [hrec]
+    exact mul_pos (div_pos (by norm_num) hx) hI2
+  linarith
+
+/-- **The SU(2) adjoint mass gap is positive** — `1 − I₃(2β)/I₁(2β) > 0`, the spectral gap between the
+adjoint and the trivial eigenvalues (the gauge-invariant mass gap). This is the correct object (the
+adjoint/trivial ratio), and it is the SU(2) case of the general SU(N) adjoint mass gap `1 − c_adj/c_0`. -/
+theorem su2_adjoint_mass_gap_pos (β : ℝ) (hβ : 0 < β) :
+    0 < 1 - (besselI 3 (2 * β) / β) / (besselI 1 (2 * β) / β) := by
+  have h2β : 0 < 2 * β := by positivity
+  have hI1 : 0 < besselI 1 (2 * β) := besselI_pos h2β
+  have hlt : besselI 3 (2 * β) < besselI 1 (2 * β) := besselI3_lt_besselI1 h2β
+  have hdiv : besselI 3 (2 * β) / besselI 1 (2 * β) < 1 := (div_lt_one hI1).mpr hlt
+  have hgap : 0 < 1 - besselI 3 (2 * β) / besselI 1 (2 * β) := sub_pos.mpr hdiv
+  rw [show (besselI 3 (2 * β) / β) / (besselI 1 (2 * β) / β) = besselI 3 (2 * β) / besselI 1 (2 * β) by
+    field_simp [hβ.ne']]
+  exact hgap
 
 end QM
