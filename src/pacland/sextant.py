@@ -106,6 +106,14 @@ CATALOG: dict[str, dict] = {    "chsh": {
         "verdict": "FORCED",
         "tier": "lemma",
         "why": "the complexity deficit is the computational twin of the verification deficit: necessary (rank-lower) minus sufficient (actual rank), and the gap is how precisely the resource is known — relations, never values, now for computation.",
+    },    "entanglement-deficit": {
+        "claim": "a tensor network's entanglement (Schmidt rank) across a cut is bounded below by the hub-inequality certificate and above by the area law — the gap is the entanglement deficit, and a large certified lower bound is the quantum-advantage certificate",
+        "theorem": "Paper.lem_hubs (rank → distance, the necessary lower bound) + QM.MERA (entanglement = area, the sufficient upper bound)",
+        "falsifier": "a state whose certified entanglement exceeds its area-law bound (over-claim)",
+        "oracle": ["quantum-simulated (complexity.py)"],
+        "verdict": "FORCED",
+        "tier": "lemma",
+        "why": "rank across a cut IS the Schmidt rank; the hub inequality certifies the minimum entanglement, the area law the maximum, and the gap is how precisely the quantum resource is known — the lower bound is what makes 'quantum advantage' a certificate rather than a belief.",
     },    "mera-hyperbolic": {
         "claim": "the MERA causal cone is a discrete hyperbolic space (Gromov 0-hyperbolic)",
         "theorem": "QM.Hyperbolic.treeDist_four_point + QM.MERA.causalConeDoubles + QM.MERA.ballVolumeExponential + QM.MERA.logDepthForced + QM.MERA.meraEmergence + QM.Hyperbolic.treeToH2",

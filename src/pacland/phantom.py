@@ -229,6 +229,29 @@ def verify_complexity_deficit():
     )
 
 
+def verify_entanglement_deficit():
+    """The entanglement-deficit falsifier: the quantum-advantage certificate.
+
+    A tensor network's rank across a cut IS its Schmidt rank (entanglement). The hub
+    inequality certifies the NECESSARY lower bound; the area law gives the SUFFICIENT upper
+    bound; the gap is the entanglement deficit. A large certified lower bound is exactly the
+    quantum-advantage certificate: the state provably needs that much entanglement, so a
+    classical simulation capped below it is provably impossible. Survives iff the certificate
+    never over-claims (deficit ≥ 0).
+    """
+    from . import complexity
+
+    points, sizes, wires, labels = complexity.complete_network(6, 3)
+    I1, I2 = complexity.partition_by_nodes(labels, {0, 1, 2})
+    cert, actual, deficit = complexity.complexity_deficit(points, sizes, wires, I1, I2)
+    survived = deficit >= -1e-6
+    return survived, (
+        f"complete network k=6 ℓ=3: entanglement ≥ 2^{cert:.2f} (certified), "
+        f"≤ 2^{actual:.1f} (area law) — entanglement deficit = {deficit:.2f} bits "
+        f"({'a large lower bound is the quantum-advantage certificate' if survived else 'OVER-CLAIM'})"
+    )
+
+
 def verify_hyperbolic():
     import itertools
 
@@ -346,6 +369,7 @@ FALSIFIERS = {
     "entanglement-area": verify_mera,
     "rank-lower": verify_rank_lower,
     "complexity-deficit": verify_complexity_deficit,
+    "entanglement-deficit": verify_entanglement_deficit,
     "mera-hyperbolic": verify_hyperbolic,
     "black-hole-entropy": verify_black_hole_entropy,
     "black-hole-unitarity": verify_black_hole_unitarity,

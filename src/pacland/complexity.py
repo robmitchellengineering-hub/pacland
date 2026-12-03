@@ -115,6 +115,38 @@ def complexity_deficit(points, sizes, wires, I1, I2, lo=0.0, hi=400.0):
     return cert, actual, actual - cert
 
 
+def resource_report(points, sizes, wires, I1, I2) -> dict:
+    """The full complexity-deficit picture for a tensor network across a cut.
+
+    Returns a dict: `lower_log_rank` (certified, necessary), `upper_log_rank` (actual,
+    sufficient), `deficit_bits` (the uncertified gap), `certified_fraction`, and `case`
+    ('flat' — the Euclidean metric, the computable case; 'contracting' would be the hard one).
+    """
+    lower, upper, deficit = complexity_deficit(points, sizes, wires, I1, I2)
+    return {
+        "lower_log_rank": lower,
+        "upper_log_rank": upper,
+        "deficit_bits": deficit,
+        "certified_fraction": lower / upper,
+        "case": "flat",
+    }
+
+
+def price_dichotomy_demo(mu: int = 2):
+    """The flat/contracting dichotomy on the rank metric of Mat_μ(F₂) (the flat boundary).
+
+    The rank metric `|a, a+W|² = rk(W)` has `D(r)² = r`, so `D(μ)² = μ = μ·D(1)²` — the
+    subadditivity is an EQUALITY, so there is no `s` with `s² < μ` and `D(μ) ≤ s·D(1)`. It is
+    therefore NOT contracting; by the dichotomy (thm_alt) it is the flat (Euclidean-adjacent) case.
+    Returns `(D1_sq, Dmu_sq, mu, contracting)`.
+    """
+    D1_sq = 1.0          # rank metric: squared distance of a rank-1 difference is 1
+    Dmu_sq = float(mu)   # rank metric: squared distance of a rank-μ difference is μ
+    # contracting iff D(mu)² < mu · D(1)² strictly
+    contracting = Dmu_sq < mu * D1_sq
+    return D1_sq, Dmu_sq, mu, contracting
+
+
 # --- the paper's flat-case workhorse: the complete network f_{k,ℓ} ---
 
 
