@@ -182,4 +182,13 @@ theorem su2_heat_coeff_general (j : ℕ) (hj : 0 < j) (β : ℝ) (hβ : 0 < β) 
   -- (2/π)·(π/2)·(2(2j+1)/(2β))·I_{2j+1}(2β) = (2j+1)·I_{2j+1}(2β)/β
   field_simp [hβ, Real.pi_ne_zero]
 
+
+/-- **The SU(2) adjoint heat-kernel coefficient** — `c_adj(β) = 3·I₃(2β)/β`, the j=1 case of
+`su2_heat_coeff_general`. This is the N=2 anchor of the general `suN_heat_coeff_adj`: the adjoint
+coefficient (dimension 3) of the single-plaquette heat kernel. -/
+theorem su2_heat_coeff_adj (β : ℝ) (hβ : 0 < β) :
+    (2 / Real.pi) * ∫ θ in (0 : ℝ)..Real.pi, Real.exp (2 * β * Real.cos θ) * Real.sin (3 * θ) * Real.sin θ
+      = 3 * besselI 3 (2 * β) / β := by
+  simpa [show ((2 * 1 + 1 : ℕ) : ℝ) = 3 by norm_num] using (su2_heat_coeff_general 1 (by norm_num) β hβ)
+
 end QM
