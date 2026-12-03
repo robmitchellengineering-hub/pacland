@@ -325,6 +325,24 @@ bound — the honest, named open rung, recorded here rather than faked. -/
 def ymGapDeficit (mGap : ℝ → ℝ) : Prop :=
   refereeScalingLaw mGap
 
+/-- **The strong-coupling heat-kernel gap satisfies the referee's scaling law.** The exact Clay rung
+`refereeScalingLaw mGap = ∃ A > 0, ∀ β > 0, A·e^(−(12π²/11)β) ≤ mGap β` holds for the strong-coupling
+heat-kernel gap `heatKernelMassGap`, with `A = 1/2 − 1/π` — the `heat_kernel_gap_exp_bound`. This is
+the referee's own test, PROVED for the strong-coupling collective mode; the open rung is the SAME
+`refereeScalingLaw` for the full 4D SU(N) transfer operator's gap `transferMatrix4D`. -/
+theorem referee_scaling_law_heat_kernel :
+    refereeScalingLaw heatKernelMassGap := by
+  refine ⟨(1 / 2 - 1 / Real.pi), ?_, ?_⟩
+  · have hpos : (0 : ℝ) < 1 / 2 - 1 / Real.pi := by
+      rw [show (1 / 2 - 1 / Real.pi : ℝ) = (1 / Real.pi) * (Real.pi / 2 - 1) by
+        field_simp [Real.pi_ne_zero]]
+      exact mul_pos (div_pos (by norm_num) Real.pi_pos) (by
+        linarith [Real.pi_gt_three])
+    exact hpos
+  · intro β hβ
+    exact heat_kernel_gap_exp_bound β hβ
+
+
 
 
 
