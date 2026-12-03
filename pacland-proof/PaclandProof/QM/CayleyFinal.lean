@@ -44,4 +44,48 @@ theorem det_eq_sum_fixedPointFree {n : ℕ} (A : Matrix (Fin n) (Fin n) ℂ) (hA
       exact Finset.prod_eq_zero (Finset.mem_univ i) hi'
     simp [h, hterm]
 
+/-- **Step 2 helper**: `reverseZeroCycle` preserves the odd-cycle-at-zero + fixed-point-free
+condition, so it is an involution on the set being summed. -/
+lemma reverseZeroCycle_mem_of_mem {n : ℕ} (σ : Equiv.Perm (Fin (n + 1)))
+    (hfree : ∀ i, σ i ≠ i) (hodd : Odd (σ.cycleOf 0).support.card) :
+    (∀ i, (reverseZeroCycle σ) i ≠ i) ∧ Odd ((reverseZeroCycle σ).cycleOf 0).support.card := by
+  have h0 : σ 0 ≠ 0 := hfree 0
+  constructor
+  · intro i
+    have hs : (reverseZeroCycle σ).support = σ.support := reverseZeroCycle_support σ h0
+    exact Equiv.Perm.mem_support.mp (by rw [hs]; exact Equiv.Perm.mem_support.mpr (hfree i))
+  · rw [reverseZeroCycle_cycleOf_zero σ h0]
+    simpa [Equiv.Perm.support_inv] using hodd
+
+/-- **Step 2**: fixed-point-free permutations with an odd cycle at `0` cancel in pairs under
+`reverseZeroCycle`, so their Leibniz terms sum to zero. -/
+theorem sum_fpf_term_eq_zero_of_odd_cycle_zero {n : ℕ} (A : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ)
+    (hA : A.transpose = -A) :
+    ∑ σ : Equiv.Perm (Fin (n + 1)) with ((∀ i, σ i ≠ i) ∧ Odd (σ.cycleOf 0).support.card),
+      ((Equiv.Perm.sign σ : ℤ) : ℂ) * ∏ i, A (σ i) i = 0 := by
+  let s : Finset (Equiv.Perm (Fin (n + 1))) := Finset.filter (fun σ => (∀ i, σ i ≠ i) ∧ Odd (σ.cycleOf 0).support.card) Finset.univ
+  let f : Equiv.Perm (Fin (n + 1)) → ℂ := fun σ => ((Equiv.Perm.sign σ : ℤ) : ℂ) * ∏ i, A (σ i) i
+  change ∑ σ ∈ s, f σ = 0
+  refine Finset.sum_involution (s := s) (f := f)
+    (g := fun σ _ => reverseZeroCycle σ)
+    (fun σ hσ => ?_)
+    (fun σ hσ _ => ?_)
+    (fun σ hσ => ?_)
+    (fun σ hσ => ?_)
+  · -- f σ + f (reverseZeroCycle σ) = 0
+    have hcond : (∀ i, σ i ≠ i) ∧ Odd (σ.cycleOf 0).support.card := Finset.mem_filter.mp hσ |>.2
+    have hneg := reverseZeroCycle_term_neg_univ σ A hA (hcond.1 0) hcond.1 hcond.2
+    change ((Equiv.Perm.sign σ : ℤ) : ℂ) * ∏ i, A (σ i) i + ((Equiv.Perm.sign (reverseZeroCycle σ) : ℤ) : ℂ) * ∏ i, A ((reverseZeroCycle σ) i) i = 0
+    rw [hneg]
+    ring
+  · -- reverseZeroCycle σ ≠ σ
+    have hcond : (∀ i, σ i ≠ i) ∧ Odd (σ.cycleOf 0).support.card := Finset.mem_filter.mp hσ |>.2
+    exact reverseZeroCycle_ne_self σ (hcond.1 0) hcond.2
+  · -- reverseZeroCycle σ ∈ s
+    have hcond : (∀ i, σ i ≠ i) ∧ Odd (σ.cycleOf 0).support.card := Finset.mem_filter.mp hσ |>.2
+    exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, reverseZeroCycle_mem_of_mem σ hcond.1 hcond.2⟩
+  · -- reverseZeroCycle (reverseZeroCycle σ) = σ
+    have hcond : (∀ i, σ i ≠ i) ∧ Odd (σ.cycleOf 0).support.card := Finset.mem_filter.mp hσ |>.2
+    exact reverseZeroCycle_involution σ (hcond.1 0)
+
 end QM
