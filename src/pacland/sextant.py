@@ -806,6 +806,16 @@ CATALOG: dict[str, dict] = {    "chsh": {
         "tier": "result",
         "why": "posSemidef_hadamard_pow (iterated Schur) + posSemidef_exp_entrywise (entrywise exp of a PSD matrix is PSD, via Pi.hasSum + the matrix-norm HasSum + Matrix.posSemidef_is_closed) + wilson_heat_kernel_posSemidef (the full heat kernel). The two fan-out-found idioms: Pi.hasSum (not tendsto_pi_nhds) for the let-bound Matrix, and Matrix.smul_apply before unfolding K.",
     },
+    "ym-gap-deficit": {
+        "claim": "the YM mass-gap DEFICIT certificate — the certified (necessary, PROVED) strong-coupling bound certifiedGapLower β = (1/2−1/π)·e^(−(12π²/11)β) ≤ heatKernelMassGap β, against the actual (sufficient, OPEN) full 4D SU(N) transfer-operator volume-uniform bound refereeScalingLaw (A·e^(−(12π²/11)β) ≤ mGap β). The deficit is the named non-perturbative gap between the certified strong-coupling bound and the full transfer-operator bound — recorded honestly, not faked",
+        "simulate": None,
+        "theorem": "QM.FullLattice.certifiedGapLower + certified_gap_holds (the cert side, 0 sorry) + ymGapDeficit = refereeScalingLaw (the actual side, open)",
+        "falsifier": "a β > 0 with heatKernelMassGap β < certifiedGapLower β (refutes the cert), or a proof of refereeScalingLaw (closes the deficit)",
+        "oracle": ["kernel-checked (Lean)"],
+        "verdict": "IRREDUCIBLE",
+        "tier": "result",
+        "why": "certified_gap_holds proves the strong-coupling necessary bound (heat_kernel_gap_exp_bound, the cert side is FORCED). ymGapDeficit records refereeScalingLaw — the full-measure volume-uniform bound — as the actual side that is the open Clay rung. The deficit is the honest non-perturbative gap: the certified lower bound is proved, the full transfer-operator bound is open (the complexity-deficit discipline applied to the mass gap).",
+    },
 }
 
 VERDICT_GLYPH = {"FORCED": "●", "FREE": "○", "IMPOSSIBLE": "✕", "IRREDUCIBLE": "◐"}
