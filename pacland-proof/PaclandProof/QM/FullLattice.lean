@@ -5,6 +5,8 @@ import PaclandProof.QM.ClusterExpansion
 import PaclandProof.QM.RgFlow
 import PaclandProof.QM.PosDefKernel
 import PaclandProof.QM.UnitaryGroupCompact
+import PaclandProof.QM.Bessel
+import PaclandProof.QM.MassGapDiamond
 
 set_option maxHeartbeats 2000000
 
@@ -297,6 +299,32 @@ noncomputable def slicePartitionFunction {N L : ℕ} [NeZero L] (β : ℝ)
 noncomputable def transferMarkovKernel {N L : ℕ} [NeZero L] (β : ℝ)
     (U V : latticeLinks3 L → Matrix.specialUnitaryGroup (Fin N) ℂ) : ℝ :=
   transferMatrix4D β U V / slicePartitionFunction β U
+
+/-- **The certified (strong-coupling) gap lower bound** — `(1/2 − 1/π)·e^(−(12π²/11)β)`, the proved
+necessary bound on the heat-kernel mass gap (`heat_kernel_gap_exp_bound`). This is the `cert` side of
+the complexity-deficit certificate. -/
+noncomputable def certifiedGapLower (β : ℝ) : ℝ :=
+  (1 / 2 - 1 / Real.pi) * Real.exp (-(12 * Real.pi ^ 2 / 11) * β)
+
+/-- **The certified gap holds for the strong-coupling heat kernel.** The heat-kernel mass gap
+`heatKernelMassGap = 1 − I₁(2β)/I₀(2β)` is bounded below by `certifiedGapLower β`, for every β > 0.
+This is the `cert` side, PROVED (the necessary lower bound). -/
+theorem certified_gap_holds (β : ℝ) (hβ : 0 < β) :
+    certifiedGapLower β ≤ heatKernelMassGap β :=
+  heat_kernel_gap_exp_bound β hβ
+
+/-- **The YM mass-gap deficit certificate** (the complexity-deficit discipline applied to the gap).
+
+- **certified (necessary, proved):** the strong-coupling heat-kernel gap `heatKernelMassGap β ≥
+  certifiedGapLower β` — `certified_gap_holds`.
+- **actual (sufficient, open):** the full 4D SU(N) transfer operator's volume-uniform gap
+  `refereeScalingLaw mGap` — the non-perturbative bound `A·e^(−(12π²/11)β) ≤ mGap β`.
+
+The **deficit** is the gap between the certified strong-coupling bound and the full transfer-operator
+bound — the honest, named open rung, recorded here rather than faked. -/
+def ymGapDeficit (mGap : ℝ → ℝ) : Prop :=
+  refereeScalingLaw mGap
+
 
 
 
