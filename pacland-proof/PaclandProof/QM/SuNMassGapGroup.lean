@@ -2,6 +2,7 @@ import Mathlib.Analysis.CStarAlgebra.Matrix
 import Mathlib.LinearAlgebra.UnitaryGroup
 import PaclandProof.QM.SuNCharacter
 import PaclandProof.QM.SuNWilsonLoop
+import PaclandProof.QM.UnitaryGroupCompact
 
 /-!
 # The SU(N) adjoint mass gap — the group-side spectral separation (steps 2–3)
@@ -244,6 +245,39 @@ theorem suN_adjoint_char_norm_le_one {n : ℕ} (hn : 1 < n) (U : Matrix (Fin n) 
     nlinarith [hnR]
   have hle := suN_adjoint_character_le_dimension U hU
   exact (div_le_one hden).mpr hle
+
+
+/-- **The SU(N) heat kernel is integrable against the Haar measure** — continuous (trace + real part
++ exp) on the compact group, hence integrable via `ContinuousOn.integrableOn_compact`. -/
+theorem suN_heat_kernel_integrable (n : ℕ) [NeZero n] (β : ℝ) :
+    Integrable (fun U : Matrix.specialUnitaryGroup (Fin n) ℂ =>
+      Real.exp (β * (Matrix.trace (U : Matrix (Fin n) (Fin n) ℂ)).re)) (suNHaar n) := by
+  let f : Matrix.specialUnitaryGroup (Fin n) ℂ → ℝ :=
+    fun U => Real.exp (β * (Matrix.trace (U : Matrix (Fin n) (Fin n) ℂ)).re)
+  have hcont : Continuous f := by
+    dsimp [f]
+    exact Real.continuous_exp.comp (continuous_const.mul (Complex.continuous_re.comp (Continuous.matrix_trace continuous_subtype_val)))
+  have hK : IsCompact (Set.univ : Set (Matrix.specialUnitaryGroup (Fin n) ℂ)) := isCompact_univ
+  have hI : IntegrableOn f (Set.univ : Set (Matrix.specialUnitaryGroup (Fin n) ℂ)) (suNHaar n) :=
+    ContinuousOn.integrableOn_compact hK hcont.continuousOn
+  simpa [f] using hI
+
+/-- **The χ-weighted heat kernel is integrable** — `K·χ` with `χ` the normalized adjoint character,
+continuous and bounded, hence integrable. -/
+theorem suN_heat_kernel_weighted_integrable (n : ℕ) [NeZero n] (hn : 1 < n) (β : ℝ) :
+    Integrable (fun U : Matrix.specialUnitaryGroup (Fin n) ℂ =>
+      Real.exp (β * (Matrix.trace (U : Matrix (Fin n) (Fin n) ℂ)).re) *
+        ((‖Matrix.trace (U : Matrix (Fin n) (Fin n) ℂ)‖ ^ 2 - 1) / ((n : ℝ) ^ 2 - 1))) (suNHaar n) := by
+  let f : Matrix.specialUnitaryGroup (Fin n) ℂ → ℝ :=
+    fun U => Real.exp (β * (Matrix.trace (U : Matrix (Fin n) (Fin n) ℂ)).re) *
+      ((‖Matrix.trace (U : Matrix (Fin n) (Fin n) ℂ)‖ ^ 2 - 1) / ((n : ℝ) ^ 2 - 1))
+  have hcont : Continuous f := by
+    dsimp [f]
+    fun_prop
+  have hK : IsCompact (Set.univ : Set (Matrix.specialUnitaryGroup (Fin n) ℂ)) := isCompact_univ
+  have hI : IntegrableOn f (Set.univ : Set (Matrix.specialUnitaryGroup (Fin n) ℂ)) (suNHaar n) :=
+    ContinuousOn.integrableOn_compact hK hcont.continuousOn
+  simpa [f] using hI
 
 end
 end QM
