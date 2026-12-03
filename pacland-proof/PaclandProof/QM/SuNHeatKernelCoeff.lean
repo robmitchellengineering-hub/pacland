@@ -65,4 +65,20 @@ theorem su2_full_mass_gap_pos (β : ℝ) (hβ : 0 < β) :
     field_simp [hβ.ne']]
   exact hgap
 
+
+/-- **The SU(N) mass gap's Peter–Weyl structure.** The transfer operator is diagonal in the irreps,
+so its leading eigenvalue is the trivial `λ_trivial = c_trivial/1` and the next is the fundamental
+`λ_fundamental = c_fundamental/dim_fundamental`. The mass gap `1 − λ_fundamental/λ_trivial` is positive
+iff the fundamental eigenvalue is strictly below the trivial one. This is the general-N form of the
+SU(2) rung `su2_full_mass_gap_pos` (where `c_trivial = I₁/β`, `c_fundamental/dim = I₂/β`, and the
+inequality is `besselI2_lt_besselI1`). -/
+theorem suN_mass_gap_pos_of_fundamental_below
+    (c_trivial c_fundamental dim_fundamental : ℝ)
+    (hc : 0 < c_trivial) (hdim : 0 < dim_fundamental)
+    (hbelow : c_fundamental / dim_fundamental < c_trivial) :
+    0 < 1 - (c_fundamental / dim_fundamental) / c_trivial := by
+  have hlt : (c_fundamental / dim_fundamental) / c_trivial < 1 :=
+    (div_lt_one hc).mpr hbelow
+  exact sub_pos.mpr hlt
+
 end QM
