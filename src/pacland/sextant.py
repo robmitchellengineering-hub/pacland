@@ -90,6 +90,30 @@ CATALOG: dict[str, dict] = {    "chsh": {
         "verdict": "FORCED",
         "why": "a sum of r = D^m simple tensors has simple rank ≤ r (the area law, the algebraic "
                "core of Ryu–Takayanagi / MERA 'entanglement = geometry').",
+    },    "rank-lower": {
+        "claim": "a tensor that is a product of wires requires rank ≥ r across a partition whenever its certified length beats every rank-(r−1) hub bound",
+        "theorem": "Paper.lem_hubs (the hub inequality: rank r across a split ⟹ log φ(t) ≤ wire costs + hub distance · log r) + Paper.def_spectral — the VP≠VNP 'rank → distance' machinery",
+        "falsifier": "a rank-(r−1) decomposition across the partition (the certificate would over-claim)",
+        "oracle": ["quantum-simulated (complexity.py: scipy hub minimization)"],
+        "verdict": "FORCED",
+        "tier": "lemma",
+        "why": "a product of wires has exactly-known length; the hub inequality bounds any rank-≤(r−1) representation; so a length above that bound certifies rank ≥ r — the hard direction the area law doesn't give.",
+    },    "complexity-deficit": {
+        "claim": "a tensor network's rank across a cut is certified to within a deficit — the hub inequality never over-claims, and the uncertified remainder between the necessary and sufficient bounds is the complexity deficit",
+        "theorem": "Paper.lem_hubs (rank → distance) + Paper.def_spectral — the necessary half; the network's own structure is the sufficient half",
+        "falsifier": "a tensor where the certificate over-claims (certified rank > actual rank, a negative deficit)",
+        "oracle": ["quantum-simulated (complexity.py)"],
+        "verdict": "FORCED",
+        "tier": "lemma",
+        "why": "the complexity deficit is the computational twin of the verification deficit: necessary (rank-lower) minus sufficient (actual rank), and the gap is how precisely the resource is known — relations, never values, now for computation.",
+    },    "entanglement-deficit": {
+        "claim": "a tensor network's entanglement (Schmidt rank) across a cut is bounded below by the hub-inequality certificate and above by the area law — the gap is the entanglement deficit, and a large certified lower bound is the quantum-advantage certificate",
+        "theorem": "Paper.lem_hubs (rank → distance, the necessary lower bound) + QM.MERA (entanglement = area, the sufficient upper bound)",
+        "falsifier": "a state whose certified entanglement exceeds its area-law bound (over-claim)",
+        "oracle": ["quantum-simulated (complexity.py)"],
+        "verdict": "FORCED",
+        "tier": "lemma",
+        "why": "rank across a cut IS the Schmidt rank; the hub inequality certifies the minimum entanglement, the area law the maximum, and the gap is how precisely the quantum resource is known — the lower bound is what makes 'quantum advantage' a certificate rather than a belief.",
     },    "mera-hyperbolic": {
         "claim": "the MERA causal cone is a discrete hyperbolic space (Gromov 0-hyperbolic)",
         "theorem": "QM.Hyperbolic.treeDist_four_point + QM.MERA.causalConeDoubles + QM.MERA.ballVolumeExponential + QM.MERA.logDepthForced + QM.MERA.meraEmergence + QM.Hyperbolic.treeToH2",
