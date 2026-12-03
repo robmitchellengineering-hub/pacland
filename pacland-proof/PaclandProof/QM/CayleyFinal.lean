@@ -244,4 +244,142 @@ lemma swap01_isMatching : IsMatching (Equiv.swap (0 : Fin (2 * 1)) 1) := by
 lemma crossingCount_zero_of_two : crossingCount (m := 1) (Equiv.swap (0 : Fin (2 * 1)) 1) = 0 := by
   decide
 
+/-- `IsMatching` is decidable: a finite computation on the permutation. This makes the sum over
+matchings (a `Finset`/`Fintype` over the subtype) computable, clearing the tooling blocker for the
+matching-sum induction. -/
+instance decidableIsMatching {n : ℕ} (τ : Equiv.Perm (Fin n)) : Decidable (IsMatching τ) := by
+  unfold IsMatching
+  infer_instance
+
+/-- **Base case of the matching-sum = pfaffian**: for `m = 0` both sides are `1`. -/
+theorem pfaffian_zero_eq_matching_sum (A : Matrix (Fin 0) (Fin 0) ℂ) :
+    pfaffian 0 A = ∑ τ : Equiv.Perm (Fin 0), if h : IsMatching τ then pfaffianTerm (m := 0) A τ h else 0 := by
+  have hcard : ({x ∈ ({1} : Finset (Equiv.Perm (Fin 0))) | IsMatching x}.card = 1) := by decide
+  simp [pfaffian, pfaffianTerm, shuffleSign, crossingCount, matchingUpperSupport, hcard]
+
+/-- A fixed-point-free involution on a finite set pairs its elements, so the set has even
+cardinality. This is the combinatorial heart of the shuffle-sign factorization: the edges strictly
+between `0` and its partner `τ 0` that stay inside `{0, …, τ 0}` come in `τ`-pairs, hence an even
+number, so the *crossing* edges have the same parity as `(τ 0).val - 1`. -/
+lemma card_even_of_fixedPointFree_involution {α : Type*} [LinearOrder α] [Fintype α] [DecidableEq α]
+    (s : Finset α) (τ : α → α)
+    (hτ_mem : ∀ i ∈ s, τ i ∈ s) (hτ_invol : ∀ i ∈ s, τ (τ i) = i) (hτ_ne : ∀ i ∈ s, τ i ≠ i) :
+    Even s.card := by
+  let upper := s.filter (fun i => i < τ i)
+  have hcompl : s = upper ∪ upper.image τ := by
+    ext i
+    constructor
+    · intro hi
+      rw [Finset.mem_union]
+      by_cases hlt : i < τ i
+      · left
+        simp [upper, hlt, hi]
+      · have hne : τ i < i := lt_of_le_of_ne (le_of_not_gt hlt) (hτ_ne i hi)
+        right
+        refine Finset.mem_image.mpr ⟨τ i, ?_, ?_⟩
+        · simp [upper, hτ_invol i hi]
+          exact ⟨hτ_mem i hi, hne⟩
+        · exact hτ_invol i hi
+    · intro hi
+      rw [Finset.mem_union] at hi
+      rcases hi with hi | hi
+      · exact (Finset.mem_filter.mp hi).1
+      · rcases Finset.mem_image.mp hi with ⟨j, hju, hj⟩
+        rw [← hj]
+        exact hτ_mem j (Finset.mem_filter.mp hju).1
+  have hdisj : Disjoint upper (upper.image τ) := by
+    rw [Finset.disjoint_left]
+    intro i hi hli
+    rcases Finset.mem_image.mp hli with ⟨j, hju, hj⟩
+    have hiu : i < τ i := (Finset.mem_filter.mp hi).2
+    have hju' : j < τ j := (Finset.mem_filter.mp hju).2
+    have hji : j < i := by simpa [hj] using hju'
+    have hij : i < j := by
+      have hτi : τ i = j := by rw [← hj]; exact hτ_invol j (Finset.mem_filter.mp hju).1
+      simpa [hτi] using hiu
+    exact (lt_asymm hij hji)
+  have hcard_img : (upper.image τ).card = upper.card := by
+    exact Finset.card_image_of_injOn (s := upper) (f := τ) (by
+      intro a ha b hb h
+      have ha' := hτ_invol a (Finset.mem_filter.mp ha).1
+      have hb' := hτ_invol b (Finset.mem_filter.mp hb).1
+      rw [← ha', h, hb'])
+  have hcard_total : s.card = upper.card + (upper.image τ).card := by
+    rw [hcompl]
+    exact Finset.card_union_of_disjoint hdisj
+  rw [hcard_total, hcard_img, ← two_mul]
+  exact even_two_mul upper.card
+
+/-- **Sign-factorization**: the number of edges crossing `(0, τ 0)` has the same parity as
+`(τ 0).val - 1`. -/
+lemma crossings_of_zero_edge_even_sub {m : ℕ} (τ : Equiv.Perm (Fin (2 * (m + 1)))) (hm : IsMatching τ) :
+    Even ((τ 0).val - 1 - ((Finset.univ : Finset (Fin (2 * (m + 1)))).filter
+      (fun i => 0 < i ∧ i < τ 0 ∧ τ 0 < τ i)).card) := by
+  let self_pairs := (Finset.univ : Finset (Fin (2 * (m + 1)))).filter (fun i => 0 < i ∧ i < τ 0 ∧ τ i < τ 0)
+  let crossings := (Finset.univ : Finset (Fin (2 * (m + 1)))).filter (fun i => 0 < i ∧ i < τ 0 ∧ τ 0 < τ i)
+  have hττ : ∀ i, τ (τ i) = i := fun i => by
+    simpa [Equiv.Perm.mul_apply, pow_two] using congrFun (congrArg Equiv.toFun hm.1) i
+  have h_even_self : Even self_pairs.card := by
+    apply card_even_of_fixedPointFree_involution (s := self_pairs) (τ := fun i => τ i)
+    · intro i hi
+      have h0 : 0 < i := (Finset.mem_filter.mp hi).2.1
+      have hlt : i < τ 0 := (Finset.mem_filter.mp hi).2.2.1
+      have hτi : τ i < τ 0 := (Finset.mem_filter.mp hi).2.2.2
+      rw [Finset.mem_filter]
+      constructor
+      · simp
+      · constructor
+        · have hτi0 : τ i ≠ 0 := by
+            intro hz
+            have hi : i = τ 0 := by rw [← hττ i, hz]
+            exact (lt_irrefl (τ 0)) (by simpa [hi] using hlt)
+          exact lt_of_le_of_ne (Nat.zero_le _) (by intro hz; exact hτi0 (Eq.symm hz))
+        · constructor
+          · exact hτi
+          · rw [hττ i]; exact hlt
+    · intro i hi
+      exact hττ i
+    · intro i hi
+      exact hm.2 i
+  have hpartition : (Finset.univ : Finset (Fin (2 * (m + 1)))).filter (fun i => 0 < i ∧ i < τ 0) = self_pairs ∪ crossings := by
+    ext i
+    simp only [self_pairs, crossings, Finset.mem_filter, Finset.mem_union]
+    constructor
+    · intro h
+      have h0 : 0 < i := h.2.1
+      have hlt : i < τ 0 := h.2.2
+      by_cases hτi : τ i < τ 0
+      · left; exact ⟨h.1, h0, hlt, hτi⟩
+      · have hne : τ i ≠ τ 0 := by
+          intro h
+          have : i = 0 := by rw [← hττ i, h, hττ 0]
+          exact (ne_of_gt h0) this
+        have hτ0 : τ 0 < τ i := lt_of_le_of_ne (le_of_not_gt hτi) (Ne.symm hne)
+        right; exact ⟨h.1, h0, hlt, hτ0⟩
+    · intro h
+      rcases h with h | h
+      · exact ⟨h.1, h.2.1, h.2.2.1⟩
+      · exact ⟨h.1, h.2.1, h.2.2.1⟩
+  have hdisj : Disjoint self_pairs crossings := by
+    rw [Finset.disjoint_left]
+    intro i hi hli
+    have hτi_lt : τ i < τ 0 := (Finset.mem_filter.mp hi).2.2.2
+    have hτi_gt : τ 0 < τ i := (Finset.mem_filter.mp hli).2.2.2
+    exact (not_lt_of_ge (le_of_lt hτi_lt)) hτi_gt
+  have hcount : ((Finset.univ : Finset (Fin (2 * (m + 1)))).filter (fun i => 0 < i ∧ i < τ 0)).card = self_pairs.card + crossings.card := by
+    rw [hpartition]
+    rw [Finset.card_union_of_disjoint hdisj]
+  have hinterval : ((Finset.univ : Finset (Fin (2 * (m + 1)))).filter (fun i => 0 < i ∧ i < τ 0)).card = (τ 0).val - 1 := by
+    rw [show (Finset.univ : Finset (Fin (2 * (m + 1)))).filter (fun i => 0 < i ∧ i < τ 0)
+        = Finset.Ioo (0 : Fin (2 * (m + 1))) (τ 0) by
+      ext i
+      simp]
+    simp
+  have htotal : self_pairs.card + crossings.card = (τ 0).val - 1 := by
+    rw [← hcount, hinterval]
+  change Even ((τ 0).val - 1 - crossings.card)
+  have hsub : (τ 0).val - 1 - crossings.card = self_pairs.card := by omega
+  rw [hsub]
+  exact h_even_self
+
 end QM
