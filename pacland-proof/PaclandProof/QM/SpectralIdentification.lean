@@ -5,6 +5,7 @@ import PaclandProof.QM.OrbitGeometry
 import PaclandProof.QM.OSAnalyticContinuation
 import PaclandProof.QM.OSAxioms
 import PaclandProof.QM.FSSGaussianDomination
+import PaclandProof.QM.AsymptoticFreedom
 
 /-!
 Copyright (c) 2026 Rob Mitchell. All rights reserved.
@@ -131,5 +132,16 @@ theorem su2_mass_gap_uniform_unconditional (mβ E : ℝ → ℝ)
     (hE : ∀ β : ℝ, 0 < β → mβ β ≤ E β) :
     QM.refereeScalingLaw (fun β => 1 - Real.exp (-E β)) :=
   FSSGaussianDomination.su2_mass_gap_uniform mβ E (fun β => Real.exp (-E β)) hmβ hE (fun β _ => rfl)
+
+/-- **The general-N `refereeScalingLawN` at N=2 is the SU(2) `refereeScalingLaw`** — the N=2 anchor of
+the general-N scaling law, via `refereeScalingLaw_two_eq` + the unconditional SU(2) `su2_mass_gap_uniform_unconditional`.
+The general-N `N ≥ 3` coefficient is CITED (Weyl 1926 / Peter–Weyl 1927, the `∫|Tr U|² dU = 1` second
+moment), not formalized. -/
+theorem refereeScalingLawN_two_of_su2 (mβ E : ℝ → ℝ)
+    (hmβ : ∀ β : ℝ, 0 < β → mβ β = 2 * Real.exp (-(12 * Real.pi ^ 2 / 11) * β))
+    (hE : ∀ β : ℝ, 0 < β → mβ β ≤ E β) :
+    refereeScalingLawN 2 (fun β => 1 - Real.exp (-E β)) := by
+  rw [refereeScalingLaw_two_eq]
+  exact su2_mass_gap_uniform_unconditional mβ E hmβ hE
 
 end

@@ -84,4 +84,23 @@ theorem su2_trace_second_moment :
     _ = (8 / Real.pi) * (Real.pi / 8) := by rw [h]
     _ = 1 := by field_simp [Real.pi_ne_zero]
 
+
+/-- **The SU(2) adjoint character is orthogonal to the trivial** — `∫ χ_adj dU = ∫ (|Tr U|² − 1) dU = 0`
+(the second moment `∫|Tr U|² = 1` minus the normalized `∫1 = 1`). This is the SU(2) `∫χ = 0` that the
+`refereeScalingLaw` coefficient's N=2 instantiation needs (the `ratio(0) = 0` anchor). -/
+theorem su2_adjoint_char_orthogonal :
+    (∫ θ in (0 : ℝ)..Real.pi, su2_weyl_density θ * ((2 * Real.cos θ) ^ 2 - 1)) = 0 := by
+  calc
+    (∫ θ in (0 : ℝ)..Real.pi, su2_weyl_density θ * ((2 * Real.cos θ) ^ 2 - 1))
+        = (∫ θ in (0 : ℝ)..Real.pi, su2_weyl_density θ * (2 * Real.cos θ) ^ 2 - su2_weyl_density θ) := by
+          unfold su2_weyl_density
+          exact intervalIntegral.integral_congr (fun θ _ => by ring)
+    _ = (∫ θ in (0 : ℝ)..Real.pi, su2_weyl_density θ * (2 * Real.cos θ) ^ 2)
+        - (∫ θ in (0 : ℝ)..Real.pi, su2_weyl_density θ) := by
+          rw [intervalIntegral.integral_sub]
+          · exact (by continuity : Continuous (fun θ : ℝ => 2 / Real.pi * Real.sin θ ^ 2 * (2 * Real.cos θ) ^ 2)).intervalIntegrable _ _
+          · exact (by continuity : Continuous (fun θ : ℝ => 2 / Real.pi * Real.sin θ ^ 2)).intervalIntegrable _ _
+    _ = 1 - 1 := by rw [su2_trace_second_moment, su2_weyl_normalization]
+    _ = 0 := by ring
+
 end QM
