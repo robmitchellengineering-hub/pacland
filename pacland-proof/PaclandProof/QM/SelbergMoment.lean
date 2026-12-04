@@ -35,10 +35,10 @@ Selberg/Mehta/GUE eigenvalue integral. The precise missing fact and the minimal 
 are recorded at the bottom of this file (## The scaling homogeneity (the "differentiate, don't integrate" route)
 
 The Selberg second moment is obtained by DIFFERENTIATING the partition function, not integrating it:
-`Z_N(β) = β^(−(N²−1)/2)·Z_N(1)` (scaling homogeneity) ⟹ `⟨Σθⱼ²⟩ = −2·d/dβ log Z_N = (N²−1)/β`.
+`Z_N(β) = β^{-(N²−1)/2}·Z_N(1)` (scaling homogeneity) ⟹ `⟨Σθⱼ²⟩ = −2·d/dβ log Z_N = (N²−1)/β`.
 The algebraic degree `N²−1 = N(N−1) + (N−1)` is already landed (`vandermonde_degree_add_dim` in
 `SuNMassGap.lean`). The measure-theoretic half is the change of variables `θ → θ/√β`, whose Jacobian on
-ℝ^n is `β^(−n/2)` — the `addHaar_smul` scaling. The 1D case is the key building block: -/
+`ℝ^n` is `β^(−n/2)` — the `addHaar_smul` scaling. The 1D case is the key building block: -/
 /-- **The 1D dilation change of variables.** `∫ f(x/√β) dx = √β · ∫ f(x) dx` — the dilation `x ↦ √β·y`
 has Jacobian `√β`, so the image measure scales by `√β`. This is the 1D scaling homogeneity that the
 Selberg "differentiate, don't integrate" route composes per-dimension. -/
@@ -141,8 +141,8 @@ lemma nat_mul_succ_eq_sq_sub (N : ℕ) :
   rw [Nat.mul_comm]
   rw [← Nat.sq_sub_sq]
 
-/-- **The Weyl partition's scaling homogeneity** — `Z_N(β) = β^(−(N²−1)/2)·Z_N(1)`: the change of variables
-`x → x/√β` on ℝ^{N−1} scales the measure by `(√β)^(N−1)`, the Vandermonde by `(√β)^(−N(N−1))`, and the
+/-- **The Weyl partition's scaling homogeneity** — `Z_N(β) = β^{-(N²−1)/2}·Z_N(1)`: the change of variables
+`x → x/√β` on `ℝ^{N−1}` scales the measure by `(√β)^(N−1)`, the Vandermonde by `(√β)^(−N(N−1))`, and the
 Gaussian `e^(−β·Σθⱼ²/2)` becomes `e^(−Σθⱼ²/2)` — total `(√β)^(−(N²−1)) = β^(−(N²−1)/2)`. This is the
 "differentiate, don't integrate" scaling that gives `⟨Σθⱼ²⟩ = (N²−1)/β`. -/
 theorem weylPartition_scaling (N : ℕ) (β : ℝ) (hβ : 0 < β) :
