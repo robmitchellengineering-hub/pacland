@@ -1700,4 +1700,39 @@ theorem exp_gram_posdef {ι E : Type*} [Fintype ι] [NormedAddCommGroup E] [Inne
         (by positivity) (gram_pow_posdef v n.1))
   simpa [xij] using (posdef_of_tendsto (fun N => fun i j => ∑ n ∈ Finset.range N, (xij i j)^n / (n.factorial : ℝ)) (fun i j => Real.exp (xij i j)) hlim hK)
 
+
+/-- **The Re/Im sum-identity** — the Frobenius `∑ₖ∑ₗ(Re·Re + Im·Im)` equals the single product-sum
+over `(Fin N × Fin N) × Fin 2` with the `if p.2 = 0 then Re else Im` factor. Via `Fintype.sum_prod_type`
+twice + `Fin.sum_univ_two`. -/
+lemma sum_re_im_eq_sum_prod (N : ℕ) (A B : Matrix (Fin N) (Fin N) ℂ) :
+    (∑ k : Fin N, ∑ l : Fin N, ((A k l).re * (B k l).re + (A k l).im * (B k l).im))
+      = ∑ p : (Fin N × Fin N) × Fin 2,
+          (if p.2 = 0 then (A p.1.1 p.1.2).re else (A p.1.1 p.1.2).im) *
+            (if p.2 = 0 then (B p.1.1 p.1.2).re else (B p.1.1 p.1.2).im) := by
+  rw [Fintype.sum_prod_type, Fintype.sum_prod_type]
+  simp [Fin.sum_univ_two]
+
+/-- **The SU(N) reflection positivity** — `wilsonKernelN β (Uᵢ·star Uⱼ) = exp(2β·Re Tr(Uᵢ Uⱼᴴ))` is
+positive-definite, via the Frobenius inner `Re Tr(A·Bᴴ) = Σₖₗ(Re·Re + Im·Im)` viewed as the Euclidean
+Gram of the `(Re, Im)` parts, then `exp_gram_posdef`. -/
+theorem suNReflectionPositivity_proved (N : ℕ) (β : ℝ) (hβ : 0 ≤ β) :
+    QM.suNReflectionPositivity N β := by
+  intro m U c
+  let w : Fin m → EuclideanSpace ℝ ((Fin N × Fin N) × Fin 2) :=
+    fun i => WithLp.toLp (2 : ENNReal) (fun p : (Fin N × Fin N) × Fin 2 =>
+      if p.2 = 0 then ((U i : Matrix (Fin N) (Fin N) ℂ) p.1.1 p.1.2).re
+      else ((U i : Matrix (Fin N) (Fin N) ℂ) p.1.1 p.1.2).im)
+  have hkey : ∀ i j, wilsonKernelN β (U i * star (U j)) = Real.exp (2 * β * inner ℝ (w i) (w j)) := by
+    intro i j
+    simp [wilsonKernelN, w]
+    congr 1
+    · left
+      rw [frobenius_trace_re]
+      rw [PiLp.inner_apply]
+      simp only [WithLp.ofLp]
+      rw [sum_re_im_eq_sum_prod]
+      simp [inner, mul_comm]
+  have hpos := exp_gram_posdef w (2 * β) (by nlinarith [hβ]) c
+  simpa [hkey] using hpos
+
 end QM
