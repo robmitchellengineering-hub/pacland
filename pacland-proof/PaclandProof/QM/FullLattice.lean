@@ -1575,4 +1575,30 @@ theorem su2_sphere_mul_trace (θ₁ θ₂ φ y₀ : ℝ) (y : Fin 3 → ℝ) :
   simp [Fin.sum_univ_three]
   ring
 
+
+/-- **The SU(N) reflected trace kernel is positive-definite** — `Re Tr(U·Vᴴ) = Σₖₗ (Re Uₖₗ·Re Vₖₗ +
+Im Uₖₗ·Im Vₖₗ)` is a sum of rank-one PSD kernels (the Frobenius inner product). This is the rank-one
+half of the SU(N) reflection positivity `suNReflectionPositivity`; the `exp`-preserves-PSD half (lifting
+`Re Tr` to `exp(2β·Re Tr)` via the Taylor series + Schur power) is the remaining sub-rung. -/
+theorem re_trace_posdef {N m : ℕ} (U : Fin m → Matrix.specialUnitaryGroup (Fin N) ℂ) :
+    PosDefKernel (fun i j => ((U i : Matrix (Fin N) (Fin N) ℂ) * star (U j : Matrix (Fin N) (Fin N) ℂ)).trace.re) := by
+  rw [show (fun i j => ((U i : Matrix (Fin N) (Fin N) ℂ) * star (U j : Matrix (Fin N) (Fin N) ℂ)).trace.re) =
+        fun i j => ∑ k : Fin N, ∑ l : Fin N,
+          (((U i : Matrix (Fin N) (Fin N) ℂ) k l).re * ((U j : Matrix (Fin N) (Fin N) ℂ) k l).re +
+           ((U i : Matrix (Fin N) (Fin N) ℂ) k l).im * ((U j : Matrix (Fin N) (Fin N) ℂ) k l).im) by
+    funext i j
+    exact frobenius_trace_re N (U i : Matrix (Fin N) (Fin N) ℂ) (U j : Matrix (Fin N) (Fin N) ℂ)]
+  apply posdef_sum (α := Fin m) (ι := Fin N) (fun k => fun i j => ∑ l : Fin N,
+    (((U i : Matrix (Fin N) (Fin N) ℂ) k l).re * ((U j : Matrix (Fin N) (Fin N) ℂ) k l).re +
+     ((U i : Matrix (Fin N) (Fin N) ℂ) k l).im * ((U j : Matrix (Fin N) (Fin N) ℂ) k l).im))
+  intro k
+  apply posdef_sum (α := Fin m) (ι := Fin N) (fun l => fun i j =>
+    (((U i : Matrix (Fin N) (Fin N) ℂ) k l).re * ((U j : Matrix (Fin N) (Fin N) ℂ) k l).re +
+     ((U i : Matrix (Fin N) (Fin N) ℂ) k l).im * ((U j : Matrix (Fin N) (Fin N) ℂ) k l).im))
+  intro l
+  exact posdef_add (fun i j => ((U i : Matrix (Fin N) (Fin N) ℂ) k l).re * ((U j : Matrix (Fin N) (Fin N) ℂ) k l).re)
+    (fun i j => ((U i : Matrix (Fin N) (Fin N) ℂ) k l).im * ((U j : Matrix (Fin N) (Fin N) ℂ) k l).im)
+    (rank_one_posdef_kernel (fun i => ((U i : Matrix (Fin N) (Fin N) ℂ) k l).re))
+    (rank_one_posdef_kernel (fun i => ((U i : Matrix (Fin N) (Fin N) ℂ) k l).im))
+
 end QM
