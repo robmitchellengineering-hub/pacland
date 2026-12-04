@@ -1638,4 +1638,21 @@ lemma posSemidef_exists_conjTranspose_mul_self {n : Type*} [Fintype n] [Decidabl
         intro x _
         ring
 
+
+/-- **The Schur power of a Gram matrix is PSD** — `(gram)ᵢⱼⁿ` is PSD for each `n`, by induction on
+`n` via the Schur product theorem `Matrix.PosSemidef.hadamard` (base `n=0`: the all-ones matrix is the
+Gram of the constant `1`). This is the entrywise-power half of exp-preserves-PSD. -/
+theorem gram_pow_posSemidef {ι E : Type*} [Fintype ι] [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    (v : ι → E) (n : ℕ) :
+    (Matrix.of (fun i j => (Matrix.gram ℝ v) i j ^ n)).PosSemidef := by
+  induction n with
+  | zero =>
+      change (Matrix.of (fun _ _ : ι => (1 : ℝ))).PosSemidef
+      simpa [Matrix.gram] using (Matrix.posSemidef_gram ℝ (fun _ : ι => (1 : ℝ)))
+  | succ n ih =>
+      have hpow : (Matrix.of (fun i j => (Matrix.gram ℝ v) i j ^ n)).PosSemidef := ih
+      have hgram : (Matrix.gram ℝ v).PosSemidef := Matrix.posSemidef_gram ℝ v
+      have hhad := Matrix.PosSemidef.hadamard hpow hgram
+      simpa [pow_succ, Matrix.hadamard] using hhad
+
 end QM
