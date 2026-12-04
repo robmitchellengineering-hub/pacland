@@ -523,4 +523,34 @@ lemma crossingCount_decomp {m : ℕ} (τ : Equiv.Perm (Fin (2 * (m + 1)))) (hm :
         simpa [C, crossingPred] using filter_crossing_ne_zero_eq τ]
       simp [Finset.card_product, crossingCountRest]
 
+/-- `(-1)^a = (-1)^b` whenever `a - b` is even (with `b ≤ a`): `a = b + 2k`, and `(-1)^(2k) = 1`. -/
+lemma neg_one_pow_eq_of_even_sub {a b : ℕ} (h : Even (a - b)) (hle : b ≤ a) :
+    (-1 : ℤ) ^ a = (-1 : ℤ) ^ b := by
+  rcases h with ⟨k, hk⟩
+  have hEq : a = b + 2 * k := by omega
+  rw [hEq, pow_add, pow_mul]
+  simp
+
+/-- **Sign factorization** (parity form): the shuffle sign splits as `(-1)^((τ 0).val - 1)` times
+`(-1)^crossingCountRest` — the crossing count through `(0, τ 0)` has parity `(τ 0).val - 1` (by
+`crossings_of_zero_edge_even_sub`), matching the `(-1)^j` in the recursive `pfaffian (m+1)`. -/
+lemma shuffleSign_eq_neg_one_pow_mul {m : ℕ} (τ : Equiv.Perm (Fin (2 * (m + 1)))) (hm : IsMatching τ) :
+    shuffleSign τ hm = (-1 : ℤ) ^ ((τ 0).val - 1) * (-1 : ℤ) ^ crossingCountRest τ := by
+  unfold shuffleSign crossingCountRest
+  rw [crossingCount_decomp τ hm]
+  rw [pow_add]
+  have hle : ((Finset.univ : Finset (Fin (2 * (m + 1)))).filter (fun i => 0 < i ∧ i < τ 0 ∧ τ 0 < τ i)).card ≤ (τ 0).val - 1 := by
+    have hsub : ((Finset.univ : Finset (Fin (2 * (m + 1)))).filter (fun i => 0 < i ∧ i < τ 0 ∧ τ 0 < τ i))
+        ⊆ ((Finset.univ : Finset (Fin (2 * (m + 1)))).filter (fun i => 0 < i ∧ i < τ 0)) := by
+      intro i hi
+      simpa [Finset.mem_filter, Finset.mem_univ] using ⟨(Finset.mem_filter.mp hi).2.1, (Finset.mem_filter.mp hi).2.2.1⟩
+    have hcard : ((Finset.univ : Finset (Fin (2 * (m + 1)))).filter (fun i => 0 < i ∧ i < τ 0)).card = (τ 0).val - 1 := by
+      rw [show (Finset.univ : Finset (Fin (2 * (m + 1)))).filter (fun i => 0 < i ∧ i < τ 0)
+          = Finset.Ioo (0 : Fin (2 * (m + 1))) (τ 0) by
+        ext i
+        simp]
+      simp
+    exact (Finset.card_le_card hsub).trans_eq hcard
+  simp [crossingCountRest, neg_one_pow_eq_of_even_sub (crossings_of_zero_edge_even_sub τ hm) hle]
+
 end QM
