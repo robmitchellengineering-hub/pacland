@@ -553,4 +553,42 @@ lemma shuffleSign_eq_neg_one_pow_mul {m : ℕ} (τ : Equiv.Perm (Fin (2 * (m + 1
     exact (Finset.card_le_card hsub).trans_eq hcard
   simp [crossingCountRest, neg_one_pow_eq_of_even_sub (crossings_of_zero_edge_even_sub τ hm) hle]
 
+/-- `reindexMap j` is strictly order-preserving: it is `Fin.succAbove (Fin.succ j) ∘ Fin.succ`. -/
+lemma reindexMap_lt_iff {m : ℕ} (j : Fin (2 * m + 1)) (i i' : Fin (2 * m)) :
+    reindexMap (m := m) j i < reindexMap (m := m) j i' ↔ i < i' := by
+  rw [reindexMap, reindexMap]
+  rw [Fin.succAbove_lt_succAbove_iff]
+  exact Fin.succ_lt_succ_iff
+
+/-- The matching on `Fin (2*m)` obtained from a matching `τ` on `Fin (2*(m+1))` by deleting the
+edge `(0, τ 0)` and reindexing the complement `{i // i ≠ 0 ∧ i ≠ τ 0}` via `reindexEquiv`. -/
+noncomputable def remainingMatching {m : ℕ} (τ : Equiv.Perm (Fin (2 * (m + 1)))) (hm : IsMatching τ) :
+    Equiv.Perm (Fin (2 * m)) := by
+  let j : Fin (2 * m + 1) := Fin.pred (τ 0) (hm.2 0)
+  have hτ0 : τ 0 = Fin.succ j := by
+    simpa [j] using (Fin.succ_pred (τ 0) (hm.2 0))
+  have hsq : ∀ i : Fin (2 * (m + 1)), τ (τ i) = i := by
+    intro i
+    simpa [pow_two] using congrFun (congrArg Equiv.toFun hm.1) i
+  have hmaps : ∀ (x : {i : Fin (2 * (m + 1)) // i ≠ 0 ∧ i ≠ Fin.succ j}),
+      τ x.1 ≠ 0 ∧ τ x.1 ≠ Fin.succ j := by
+    intro x
+    constructor
+    · intro h
+      have : x.1 = Fin.succ j := by
+        rw [← hsq x.1, h]
+        simpa [hτ0] using hsq 0
+      exact x.2.2 this
+    · intro h
+      have : x.1 = 0 := by
+        rw [← hsq x.1, h]
+        simpa [hτ0] using hsq 0
+      exact x.2.1 this
+  let τ' : Equiv.Perm {i : Fin (2 * (m + 1)) // i ≠ 0 ∧ i ≠ Fin.succ j} :=
+  { toFun := fun x => ⟨τ x.1, hmaps x⟩
+    invFun := fun x => ⟨τ x.1, hmaps x⟩
+    left_inv := fun x => Subtype.ext (hsq x.1)
+    right_inv := fun x => Subtype.ext (hsq x.1) }
+  exact (reindexEquiv j).trans (τ'.trans (reindexEquiv j).symm)
+
 end QM
