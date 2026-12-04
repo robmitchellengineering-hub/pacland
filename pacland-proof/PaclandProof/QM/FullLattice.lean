@@ -1753,4 +1753,23 @@ theorem wilsonActionOnLinks_exp_eq_prod {N L : ℕ} [NeZero N] [NeZero L]
   rw [Finset.mul_sum, Real.exp_sum]
   simpa [Finset.card_univ]
 
+
+/-- **The SU(N) Gibbs moment = `exp(−β·#P)` × the heat-kernel product quadratic form** — the SU(N)
+analog of the SU(2) `gibbs_expectation_eq_heat_kernel_quadratic`: the Gibbs expectation's Boltzmann
+weight factors (via `wilsonActionOnLinks_exp_eq_prod`) into the product of the single-plaquette heat
+kernels, up to the constant `exp(−β·#P)`. -/
+theorem suNGibbsMoment_eq_prod_heat_kernel {N L : ℕ} [NeZero N] [NeZero L]
+    (μ : MeasureTheory.Measure (Matrix.specialUnitaryGroup (Fin N) ℂ)) (β : ℝ)
+    (f g : (latticeLinks4 L → Matrix.specialUnitaryGroup (Fin N) ℂ) → ℝ) :
+    suNGibbsMoment μ β f g =
+      Real.exp (-β * (Fintype.card (latticePlaquettes4 L) : ℝ)) *
+        ∫ U : (latticeLinks4 L → Matrix.specialUnitaryGroup (Fin N) ℂ),
+          f U * g U * (∏ p : latticePlaquettes4 L, Real.exp (β * (Matrix.trace (plaquetteHolonomy U p : Matrix (Fin N) (Fin N) ℂ)).re)) ∂(latticeHaarN μ) := by
+  unfold suNGibbsMoment gibbsMoment
+  simp_rw [wilsonActionOnLinks_exp_eq_prod]
+  conv_rhs => rw [← MeasureTheory.integral_const_mul]
+  congr 1
+  funext U
+  ring
+
 end QM
