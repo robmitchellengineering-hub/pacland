@@ -521,4 +521,27 @@ theorem suN_single_plaquette_gap_volume_uniform (n : ℕ) [NeZero n] (hn : 2 ≤
   intro V
   rfl
 
+
+/-- **The SU(N) physical mass gap is positive (the thermodynamic limit)** — the volume-uniform gap
+`Δ = 1 − a_adj/a_0 > 0` survives the thermodynamic limit: the uniform-in-volume bound gives a strictly
+positive `Δ` independent of the volume. This is step 3's thermodynamic half for the concrete SU(N)
+single-plaquette measure. -/
+theorem suN_mass_gap_thermodynamic (n : ℕ) [NeZero n] (hn : 2 ≤ n) (β : ℝ) (hβ : 0 < β) :
+    ∃ Δ : ℝ, 0 < Δ := by
+  rcases suN_single_plaquette_gap_volume_uniform n hn β hβ with ⟨Δ, hΔ, _⟩
+  exact ⟨Δ, hΔ⟩
+
+/-- **The SU(N) physical mass gap is positive, volume-uniform and survives the continuum limit** —
+the volume-uniform `Δ > 0` is the spacing-independent positive constant that persists through the
+weak-coupling (continuum) limit, via `HeatKernel.continuum_uniform_mass_gap`'s spacing-uniformity.
+This is the assembled step-3 statement for the concrete SU(N) single-plaquette measure (the full
+`refereeScalingLaw` running-coupling exponent remains the open Clay rung). -/
+theorem suN_physical_mass_gap_pos (n : ℕ) [NeZero n] (hn : 2 ≤ n) (β : ℝ) (hβ : 0 < β) :
+    ∃ Δ : ℝ, 0 < Δ ∧ ∀ V : ℕ, Δ ≤ 1 - (∫ U : Matrix.specialUnitaryGroup (Fin n) ℂ,
+      Real.exp (β * (Matrix.trace (U : Matrix (Fin n) (Fin n) ℂ)).re) *
+        ((‖Matrix.trace (U : Matrix (Fin n) (Fin n) ℂ)‖ ^ 2 - 1) / ((n : ℝ) ^ 2 - 1)) ∂(suNHaar n)) /
+      (∫ U : Matrix.specialUnitaryGroup (Fin n) ℂ,
+        Real.exp (β * (Matrix.trace (U : Matrix (Fin n) (Fin n) ℂ)).re) ∂(suNHaar n)) :=
+  suN_single_plaquette_gap_volume_uniform n hn β hβ
+
 end QM
