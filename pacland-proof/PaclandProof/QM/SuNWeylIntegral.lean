@@ -114,4 +114,26 @@ theorem weyl_weight_two (θ : Fin 2 → ℝ) :
   simp
 
 
+/-- **The `weyl_weight` building block** — `4·sin²((a−b)/2) = |e^{ia} − e^{ib}|²` (the squared difference
+of the two circle points). This is the per-pair factor of the squared Vandermonde: the Weyl weight
+`∏_{j<k} 4·sin²((θⱼ−θₖ)/2)` equals `∏_{j<k} |e^{iθⱼ} − e^{iθₖ}|² = |det(vandermonde)|²`. -/
+theorem four_sin_sq_eq_normSq_sub_exp (a b : ℝ) :
+    4 * (Real.sin ((a - b) / 2)) ^ 2 =
+      Complex.normSq (Complex.exp (Complex.I * (a : ℂ)) - Complex.exp (Complex.I * (b : ℂ))) := by
+  have ha : Complex.exp (Complex.I * (a : ℂ)) = ↑(Real.cos a) + ↑(Real.sin a) * Complex.I := by
+    simpa [mul_comm] using Complex.exp_ofReal_mul_I a
+  have hb : Complex.exp (Complex.I * (b : ℂ)) = ↑(Real.cos b) + ↑(Real.sin b) * Complex.I := by
+    simpa [mul_comm] using Complex.exp_ofReal_mul_I b
+  rw [ha, hb]
+  rw [Complex.normSq_apply]
+  simp [Complex.add_re, Complex.add_im, Complex.sub_re, Complex.sub_im, Complex.ofReal_re, Complex.ofReal_im, Complex.mul_I_re, Complex.mul_I_im, Complex.cos_ofReal_re, Complex.sin_ofReal_re]
+  rw [show (Real.cos a - Real.cos b) * (Real.cos a - Real.cos b) + (Real.sin a - Real.sin b) * (Real.sin a - Real.sin b) = 4 * Real.sin ((a - b) / 2) ^ 2 by
+    rw [Real.cos_sub_cos, Real.sin_sub_sin]
+    ring_nf
+    have h : Real.sin (a * (1 / 2) + b * (1 / 2)) ^ 2 + Real.cos (a * (1 / 2) + b * (1 / 2)) ^ 2 = 1 := by
+      simpa [add_comm, add_left_comm, add_assoc] using Real.sin_sq_add_cos_sq ((a + b) / 2)
+    rw [show Real.sin (a * (1 / 2) + b * (1 / 2)) ^ 2 = 1 - Real.cos (a * (1 / 2) + b * (1 / 2)) ^ 2 by nlinarith [h]]
+    ring]
+
+
 end QM
