@@ -61,4 +61,27 @@ theorem weyl_weight_two_even (θ₁ θ₂ : ℝ) :
   rw [h]
   ring
 
+
+/-- **The SU(2) trace second moment** — on the torus `Tr U = 2·cos θ`, the normalized Haar integral
+`∫ |Tr U|² dU = ∫₀^π (2/π)·sin²θ·(2·cos θ)² dθ = 1`. This is the SU(2) anchor for the general-N
+`∫|Tr U|² dU = 1` (the Weyl/Peter–Weyl orthogonality, cited for N ≥ 3). -/
+theorem su2_trace_second_moment :
+    (∫ θ in (0 : ℝ)..Real.pi, su2_weyl_density θ * (2 * Real.cos θ) ^ 2) = 1 := by
+  unfold su2_weyl_density
+  have h : (∫ θ in (0 : ℝ)..Real.pi, (Real.sin θ) ^ 2 * (Real.cos θ) ^ 2) = Real.pi / 8 := by
+    rw [integral_sin_sq_mul_cos_sq]
+    have hsin4 : Real.sin (4 * Real.pi) = 0 := Real.sin_nat_mul_pi 4
+    norm_num [Real.sin_zero, hsin4]
+  have hpoint : ∀ θ, (2 / Real.pi) * (Real.sin θ) ^ 2 * (2 * Real.cos θ) ^ 2
+      = (8 / Real.pi) * ((Real.sin θ) ^ 2 * (Real.cos θ) ^ 2) := by
+    intro θ; ring
+  calc
+    (∫ θ in (0 : ℝ)..Real.pi, (2 / Real.pi) * (Real.sin θ) ^ 2 * (2 * Real.cos θ) ^ 2)
+        = (∫ θ in (0 : ℝ)..Real.pi, (8 / Real.pi) * ((Real.sin θ) ^ 2 * (Real.cos θ) ^ 2)) := by
+          exact intervalIntegral.integral_congr (fun θ _ => hpoint θ)
+    _ = (8 / Real.pi) * (∫ θ in (0 : ℝ)..Real.pi, (Real.sin θ) ^ 2 * (Real.cos θ) ^ 2) := by
+          rw [intervalIntegral.integral_const_mul]
+    _ = (8 / Real.pi) * (Real.pi / 8) := by rw [h]
+    _ = 1 := by field_simp [Real.pi_ne_zero]
+
 end QM
