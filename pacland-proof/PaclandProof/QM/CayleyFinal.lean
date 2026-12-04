@@ -553,4 +553,11 @@ lemma shuffleSign_eq_neg_one_pow_mul {m : ℕ} (τ : Equiv.Perm (Fin (2 * (m + 1
     exact (Finset.card_le_card hsub).trans_eq hcard
   simp [crossingCountRest, neg_one_pow_eq_of_even_sub (crossings_of_zero_edge_even_sub τ hm) hle]
 
+/-- `reindexMap j` is strictly order-preserving: it is `Fin.succAbove (Fin.succ j) ∘ Fin.succ`. -/
+lemma reindexMap_lt_iff {m : ℕ} (j : Fin (2 * m + 1)) (i i' : Fin (2 * m)) :
+    reindexMap (m := m) j i < reindexMap (m := m) j i' ↔ i < i' := by
+  rw [reindexMap, reindexMap]
+  rw [Fin.succAbove_lt_succAbove_iff]
+  exact Fin.succ_lt_succ_iff
+
 end QM
