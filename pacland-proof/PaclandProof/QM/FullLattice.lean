@@ -1608,4 +1608,34 @@ theorem inner_tmul_self {E : Type*} [NormedAddCommGroup E] [InnerProductSpace �
     inner ℝ (u ⊗ₜ[ℝ] u) (v ⊗ₜ[ℝ] v) = inner ℝ u v * inner ℝ u v := by
   exact TensorProduct.inner_tmul ℝ u v u v
 
+
+/-- **The PSD factorization `A = Xᴴ · X`** (the Cholesky-style square root) — derived from the spectral
+theorem + the non-negative eigenvalues + `Real.sqrt`. This is the input the Schur product theorem
+(entrywise product of PSD is PSD) needs to close exp-preserves-PSD. -/
+lemma posSemidef_exists_conjTranspose_mul_self {n : Type*} [Fintype n] [DecidableEq n]
+    (A : Matrix n n ℝ) (hA : A.PosSemidef) :
+    ∃ X : Matrix n n ℝ, A = Matrix.conjTranspose X * X := by
+  let U : Matrix n n ℝ := hA.1.eigenvectorUnitary
+  let d := fun i : n => Real.sqrt (hA.1.eigenvalues i)
+  refine ⟨Matrix.diagonal d * Matrix.conjTranspose U, ?_⟩
+  calc
+    A = U * Matrix.diagonal (hA.1.eigenvalues) * Matrix.conjTranspose U := by
+        simpa [U, Matrix.star_eq_conjTranspose, Matrix.conjTranspose] using hA.1.spectral_theorem
+    _ = U * (Matrix.diagonal d * Matrix.diagonal d) * Matrix.conjTranspose U := by
+        rw [Matrix.diagonal_mul_diagonal]
+        congr 2
+        ext i j
+        by_cases hij : i = j
+        · subst j
+          simp [d, Matrix.diagonal_apply]
+          nlinarith [Real.sq_sqrt (hA.eigenvalues_nonneg i)]
+        · simp [d, Matrix.diagonal_apply, hij]
+    _ = Matrix.conjTranspose (Matrix.diagonal d * Matrix.conjTranspose U) * (Matrix.diagonal d * Matrix.conjTranspose U) := by
+        rw [Matrix.conjTranspose_mul, Matrix.conjTranspose_conjTranspose, Matrix.diagonal_conjTranspose]
+        ext i j
+        simp [Matrix.mul_apply, Matrix.diagonal_apply, TrivialStar.star_trivial]
+        apply Finset.sum_congr rfl
+        intro x _
+        ring
+
 end QM
