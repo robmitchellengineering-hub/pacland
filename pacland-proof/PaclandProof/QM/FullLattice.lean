@@ -1601,4 +1601,11 @@ theorem re_trace_posdef {N m : ℕ} (U : Fin m → Matrix.specialUnitaryGroup (F
     (rank_one_posdef_kernel (fun i => ((U i : Matrix (Fin N) (Fin N) ℂ) k l).re))
     (rank_one_posdef_kernel (fun i => ((U i : Matrix (Fin N) (Fin N) ℂ) k l).im))
 
+
+/-- **The `n = 2` tensor-power inner-product identity** — `⟪u⊗u, v⊗v⟫ = ⟪u,v⟫²` (the base case of the
+tensor-power induction for exp-preserves-PSD). -/
+theorem inner_tmul_self {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (u v : E) :
+    inner ℝ (u ⊗ₜ[ℝ] u) (v ⊗ₜ[ℝ] v) = inner ℝ u v * inner ℝ u v := by
+  exact TensorProduct.inner_tmul ℝ u v u v
+
 end QM
