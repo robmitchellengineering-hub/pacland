@@ -1772,4 +1772,20 @@ theorem suNGibbsMoment_eq_prod_heat_kernel {N L : ℕ} [NeZero N] [NeZero L]
   funext U
   ring
 
+
+/-- **The SU(N) transfer quadratic form is non-negative** — the transfer operator's quadratic form
+`⟪T f, f⟫ = ∫ f²·e^(−β·S)` is ≥ 0 (the integrand `f²·e^(−β·S) ≥ 0` pointwise). This is the transfer-operator
+half of the reflection positivity: the positivity of the quadratic form, the input to the spectral-gap
+lower bound (the OS reconstruction `T = e^(−H)` → the spectrum `≥ 0`). -/
+theorem suNTransferQuadratic_nonneg {N L : ℕ} [NeZero N] [NeZero L]
+    (μ : MeasureTheory.Measure (Matrix.specialUnitaryGroup (Fin N) ℂ)) (β : ℝ)
+    (f : (latticeLinks4 L → Matrix.specialUnitaryGroup (Fin N) ℂ) → ℝ) :
+    0 ≤ suNTransferQuadratic μ β f := by
+  unfold suNTransferQuadratic suNGibbsMoment gibbsMoment
+  refine MeasureTheory.integral_nonneg ?_
+  intro U
+  have h1 : 0 ≤ f U * f U := by simpa [sq] using sq_nonneg (f U)
+  have h2 : 0 ≤ Real.exp (-β * wilsonActionOnLinks U) := le_of_lt (Real.exp_pos _)
+  exact mul_nonneg h1 h2
+
 end QM
