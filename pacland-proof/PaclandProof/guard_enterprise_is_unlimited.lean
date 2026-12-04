@@ -13,14 +13,7 @@ def guard_enterprise_is_unlimited : Guard := {
   invariant := 43
 }
 
-/-- FORMALISABLE FACT: the structural kernel computed find_once = true (deterministic); recorded as an
-    assumption. The kernel, not Lean, is the prover of this fact. -/
-axiom guard_enterprise_is_unlimited_find_once : Guard.find_once guard_enterprise_is_unlimited subject_enterprise_is_unlimited
-
-/-- BLACK-BOX CONTRACT: mutation observed the check rejects the sabotage; recorded as an assumption. -/
-axiom guard_enterprise_is_unlimited_conforms : Guard.rejects_sabotage guard_enterprise_is_unlimited
-
 /-- THE CONDITIONAL GUARANTEE — the theorem Lean actually proves: given an unambiguous site and a
     conforming check, the guard catches its declared fault. -/
-theorem guard_enterprise_is_unlimited_catches : Guard.catches guard_enterprise_is_unlimited subject_enterprise_is_unlimited :=
-  Guard.catches_intro guard_enterprise_is_unlimited subject_enterprise_is_unlimited guard_enterprise_is_unlimited_find_once guard_enterprise_is_unlimited_conforms
+def guard_enterprise_is_unlimited_catches : Guard.find_once guard_enterprise_is_unlimited subject_enterprise_is_unlimited → Guard.rejects_sabotage guard_enterprise_is_unlimited → Guard.catches guard_enterprise_is_unlimited subject_enterprise_is_unlimited :=
+  Guard.catches_intro guard_enterprise_is_unlimited subject_enterprise_is_unlimited

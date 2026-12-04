@@ -264,8 +264,10 @@ the one remaining half. The mass-gap half is done.
 
 > **CLOSED (later round).** This "remaining half" is now done: `clay_millennium_final` carries existence
 > (W1/W3/W4/W5 + a gap) via `ym_full_wightman_interacting_unconditional`, and the a→0 + infinite-volume limit
-> is `npoint_unique_a0_limit` + `full_ym_measure_complete`. The two named Mathlib gaps for the fully-concrete
-> SU(N)-typed lattice are recorded in the reverse audit, not here.
+> is `npoint_unique_a0_limit` + `full_ym_measure_complete`. The two Mathlib gaps for the fully-concrete
+> SU(N)-typed lattice are CLOSED: `unitaryGroup_compactSpace`/`specialUnitaryGroup_compactSpace` (CompactSpace
+> U(n)/SU(n)), `suNHaar` (the normalized probability Haar), and `posSemidef_exp_entrywise`/
+> `wilson_heat_kernel_posSemidef` (the entrywise-exp PSD). Recorded in the reverse audit.
 
 
 ## UPDATE (2026-11-27, continuum-passage arc) — step 1 convergence chain landed (10 rungs)

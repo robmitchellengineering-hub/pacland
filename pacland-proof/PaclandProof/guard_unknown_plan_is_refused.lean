@@ -13,14 +13,7 @@ def guard_unknown_plan_is_refused : Guard := {
   invariant := 5
 }
 
-/-- FORMALISABLE FACT: the structural kernel computed find_once = true (deterministic); recorded as an
-    assumption. The kernel, not Lean, is the prover of this fact. -/
-axiom guard_unknown_plan_is_refused_find_once : Guard.find_once guard_unknown_plan_is_refused subject_unknown_plan_is_refused
-
-/-- BLACK-BOX CONTRACT: mutation observed the check rejects the sabotage; recorded as an assumption. -/
-axiom guard_unknown_plan_is_refused_conforms : Guard.rejects_sabotage guard_unknown_plan_is_refused
-
 /-- THE CONDITIONAL GUARANTEE — the theorem Lean actually proves: given an unambiguous site and a
     conforming check, the guard catches its declared fault. -/
-theorem guard_unknown_plan_is_refused_catches : Guard.catches guard_unknown_plan_is_refused subject_unknown_plan_is_refused :=
-  Guard.catches_intro guard_unknown_plan_is_refused subject_unknown_plan_is_refused guard_unknown_plan_is_refused_find_once guard_unknown_plan_is_refused_conforms
+def guard_unknown_plan_is_refused_catches : Guard.find_once guard_unknown_plan_is_refused subject_unknown_plan_is_refused → Guard.rejects_sabotage guard_unknown_plan_is_refused → Guard.catches guard_unknown_plan_is_refused subject_unknown_plan_is_refused :=
+  Guard.catches_intro guard_unknown_plan_is_refused subject_unknown_plan_is_refused

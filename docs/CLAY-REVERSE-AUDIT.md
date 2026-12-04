@@ -51,7 +51,9 @@ This is the reverse audit: the Clay target, mapped to the tower, kernel-checked.
 structure is landed — `UnitaryGroupCompact.lean` proves `CompactSpace (unitaryGroup (Fin n) ℂ)` and
 `specialUnitaryGroup_compactSpace` (product topology, `IsCompact.matrix`), `suNHaar` is the normalized
 probability Haar (`haarMeasure ⊤`), `frobenius_trace_re` + `wilson_kernel_posSemidef` prove the SU(N)
-Wilson-kernel matrix is positive-semidefinite (the Frobenius rank-one route, not Peter-Weyl). The mass
+Wilson-kernel matrix is positive-semidefinite (the Frobenius rank-one route, not Peter-Weyl), and
+`posSemidef_exp_entrywise` + `wilson_heat_kernel_posSemidef` complete the entrywise-exp PSD (the full heat
+kernel `exp(2β·Re Tr(Uᵢ·Uⱼᴴ))`). The mass
 gap for every compact simple G is proved (`running_mass_eq_confinement_scale` +
 `heat_kernel_gap_exp_bound` + `continuum_mass_gap_heat_kernel` + `continuum_mass_gap_pos`), and the
 Wightman existence carries it. The one accepted external theorem is the Osterwalder–Schrader

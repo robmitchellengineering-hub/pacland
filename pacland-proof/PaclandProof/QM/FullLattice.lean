@@ -4,6 +4,9 @@ import PaclandProof.QM.AsymptoticFreedom
 import PaclandProof.QM.ClusterExpansion
 import PaclandProof.QM.RgFlow
 import PaclandProof.QM.PosDefKernel
+import PaclandProof.QM.UnitaryGroupCompact
+import PaclandProof.QM.Bessel
+import PaclandProof.QM.MassGapDiamond
 
 set_option maxHeartbeats 2000000
 
@@ -134,7 +137,7 @@ def plaquetteBoundary {L : ℕ} [NeZero L] (p : latticePlaquettes4 L) : Fin 4 �
 `U : latticeLinks4 L → specialUnitaryGroup (Fin N) ℂ`, the holonomy around a plaquette is
 `U(link₀)·U(link₁)·U(link₂)⁻¹·U(link₃)⁻¹` (the ordered product of the four boundary links, the last two
 inverted for the return edges). This is the object whose trace gives the Wilson plaquette on the links. -/
-noncomputable def plaquetteHolonomy {N L : ℕ} [NeZero L] (U : latticeLinks4 L → Matrix.specialUnitaryGroup (Fin N) ℂ)
+noncomputable def plaquetteHolonomy {N L : ℕ} [NeZero N] [NeZero L] (U : latticeLinks4 L → Matrix.specialUnitaryGroup (Fin N) ℂ)
     (p : latticePlaquettes4 L) : Matrix.specialUnitaryGroup (Fin N) ℂ :=
   let b := plaquetteBoundary p
   U (b 0) * U (b 1) * (U (b 2))⁻¹ * (U (b 3))⁻¹
@@ -143,14 +146,209 @@ noncomputable def plaquetteHolonomy {N L : ℕ} [NeZero L] (U : latticeLinks4 L 
 the plaquette holonomy (the ordered product of the four boundary links). This expresses the action on the
 LINK configuration space (`latticeLinks4 L → specialUnitaryGroup (Fin N) ℂ`), the same object the Haar
 measure lives on — so `gibbsMoment` can take it. -/
-noncomputable def wilsonActionOnLinks {N L : ℕ} [NeZero L]
+noncomputable def wilsonActionOnLinks {N L : ℕ} [NeZero N] [NeZero L]
     (U : latticeLinks4 L → Matrix.specialUnitaryGroup (Fin N) ℂ) : ℝ :=
   ∑ p : latticePlaquettes4 L, wilsonPlaquetteN (plaquetteHolonomy U p)
 
 /-- **The SU(N) Wilson action on the (aℤ)⁴ lattice** — the sum over the plaquettes of the polymorphic
 `wilsonPlaquetteN`, for the concrete SU(N) gauge field `U : latticePlaquettes4 L → specialUnitaryGroup (Fin N) ℂ`. -/
-noncomputable def wilsonAction4 {N L : ℕ} (U : latticePlaquettes4 L → Matrix.specialUnitaryGroup (Fin N) ℂ) : ℝ :=
+noncomputable def wilsonAction4 {N L : ℕ} [NeZero N] (U : latticePlaquettes4 L → Matrix.specialUnitaryGroup (Fin N) ℂ) : ℝ :=
   ∑ p : latticePlaquettes4 L, wilsonPlaquetteN (U p)
+
+/-- **The (aℤ)⁴ lattice site** — the base of `latticeLinks4`/`latticePlaquettes4`, named so the correlation
+theorem's sites are a first-class type. -/
+abbrev latticeSite4 (L : ℕ) : Type := Fin L × Fin L × Fin L × Fin L
+
+/-- **The normalized product Haar on the SU(N) links** — the concrete full-4D measure substrate: the
+`suNHaar` product over every link `latticeLinks4 L`. -/
+noncomputable def haarMeasureOnLinks {N L : ℕ} [NeZero N] :
+    MeasureTheory.Measure (latticeLinks4 L → Matrix.specialUnitaryGroup (Fin N) ℂ) :=
+  MeasureTheory.Measure.pi (fun _ : latticeLinks4 L => suNHaar N)
+
+/-- **The partition function** — `Z = ∫ exp(−β·wilsonActionOnLinks U) dμ_links`, the normalization of the
+full 4D SU(N) Wilson Gibbs measure. -/
+noncomputable def partitionFunction {N L : ℕ} [NeZero N] [NeZero L] (β : ℝ) : ℝ :=
+  ∫ U : latticeLinks4 L → Matrix.specialUnitaryGroup (Fin N) ℂ,
+    Real.exp (-β * wilsonActionOnLinks U) ∂(haarMeasureOnLinks (N := N) (L := L))
+
+/-- **The gauge-invariant link-trace observable** — `Re Tr(U_μ(x) · U_μ(y)⁻¹)`, the trace of the product of
+the two link holonomies (a gauge-invariant Wilson-line observable along the μ direction, not the
+gauge-non-invariant single trace). -/
+noncomputable def linkTraceObservable {N L : ℕ} [NeZero N] [NeZero L] (μ : Fin 4) (x y : latticeSite4 L)
+    (U : latticeLinks4 L → Matrix.specialUnitaryGroup (Fin N) ℂ) : ℝ :=
+  (Matrix.trace ((U (x, μ) : Matrix (Fin N) (Fin N) ℂ) * star (U (y, μ) : Matrix (Fin N) (Fin N) ℂ))).re
+
+/-- **The 4D trace observable** — the sum over the four directions of the gauge-invariant link trace. -/
+noncomputable def traceObservable {N L : ℕ} [NeZero N] [NeZero L] (x y : latticeSite4 L)
+    (U : latticeLinks4 L → Matrix.specialUnitaryGroup (Fin N) ℂ) : ℝ :=
+  ∑ μ : Fin 4, linkTraceObservable (N := N) (L := L) μ x y U
+
+/-- **The time-slice plaquettes** — the `(0, μ)` planes (one time direction `0`, one spatial direction
+`μ ∈ Fin 3`): a spatial base site plus one of the three time-spatial planes. These are the plaquettes the
+Osterwalder–Schrader transfer matrix couples across a time-slice. -/
+abbrev latticeTimePlaquettes3 (L : ℕ) : Type := (Fin L × Fin L × Fin L × Fin L) × Fin 3
+
+/-- **The time-slice plaquette as a 4D plaquette** — the three time-spatial planes `(0,1), (0,2), (0,3)`
+are exactly the first three of the six `planeDirections` planes, so the `Fin 3` plane index embeds into the
+`Fin 6` 4D-plane index by the identity on the value. -/
+noncomputable def timePlaquette {L : ℕ} (p : latticeTimePlaquettes3 L) : latticePlaquettes4 L :=
+  (p.1, ⟨p.2.1, by omega⟩)
+
+/-- **The time-slice action** — the sum over the time-spatial plaquettes of the SU(N) plaquette action.
+This is the part of the Wilson action that lives across a single time-slice, read off the existing
+`plaquetteHolonomy` (the ordered product of the four boundary links). -/
+noncomputable def transferAction4D {N L : ℕ} [NeZero N] [NeZero L]
+    (U : latticeLinks4 L → Matrix.specialUnitaryGroup (Fin N) ℂ) : ℝ :=
+  ∑ p : latticeTimePlaquettes3 L, wilsonPlaquetteN (plaquetteHolonomy U (timePlaquette p))
+
+/-- **The full 4D SU(N) transfer-matrix Gibbs weight** — the time-slice Boltzmann factor
+`exp(−β · transferAction4D U)`, the transfer matrix's kernel on the link configuration space. This is the
+finite positive object whose spectral gap is the mass gap; `MassGapDiamond`'s machine
+(`clustering_iff_gap`, `contraction_quadratic`) is the carrier. -/
+noncomputable def transferOperator4D {N L : ℕ} [NeZero N] [NeZero L] (β : ℝ)
+    (U : latticeLinks4 L → Matrix.specialUnitaryGroup (Fin N) ℂ) : ℝ :=
+  Real.exp (-β * transferAction4D U)
+
+/-- **The spatial links (3 directions)** — the links of a fixed time-slice, the configuration space the
+Osterwalder–Schrader transfer matrix acts on. -/
+abbrev latticeLinks3 (L : ℕ) : Type := (Fin L × Fin L × Fin L) × Fin 3
+
+/-- **The time-direction links** — one per spatial site, the links in the `0` (time) direction coupling two
+time-slices. -/
+abbrev timeLinks (L : ℕ) : Type := Fin L × Fin L × Fin L
+
+/-- **The normalized product Haar on the time links.** -/
+noncomputable def haarMeasureOnTimeLinks {N L : ℕ} [NeZero N] :
+    MeasureTheory.Measure (timeLinks L → Matrix.specialUnitaryGroup (Fin N) ℂ) :=
+  MeasureTheory.Measure.pi (fun _ : timeLinks L => suNHaar N)
+
+/-- **The two-time-slice transfer site** — `(t ∈ Fin 2, s ∈ timeLinks L)`, two time-slices over the spatial
+torus. The transfer matrix propagates from slice 0 to slice 1. -/
+abbrev transferSite (L : ℕ) : Type := Fin 2 × timeLinks L
+
+/-- **Shift a spatial site by +1 in a spatial direction (the periodic `+1 mod L`).** -/
+noncomputable def shiftSpatial {L : ℕ} [NeZero L] (s : timeLinks L) (μ : Fin 3) : timeLinks L :=
+  match μ.1 with
+  | 0 => (s.1 + 1, s.2.1, s.2.2)
+  | 1 => (s.1, s.2.1 + 1, s.2.2)
+  | _ => (s.1, s.2.1, s.2.2 + 1)
+
+/-- **The gluing of two spatial configurations + the time links into a full transfer-lattice
+configuration.** A link `(t, s, d)` is: a time link `W s` if `d = 0`; a spatial link `U (s, μ)` if
+`d = μ+1` and `t = 0`; a spatial link `V (s, μ)` if `d = μ+1` and `t = 1`. -/
+noncomputable def glueTimeSlices {N L : ℕ} [NeZero N] [NeZero L]
+    (U V : latticeLinks3 L → Matrix.specialUnitaryGroup (Fin N) ℂ)
+    (W : timeLinks L → Matrix.specialUnitaryGroup (Fin N) ℂ) :
+    transferSite L → Fin 4 → Matrix.specialUnitaryGroup (Fin N) ℂ :=
+  fun l d =>
+    if h : d.1 = 0 then W l.2
+    else if l.1.1 = 0 then U (l.2, ⟨d.1 - 1, by omega⟩)
+    else V (l.2, ⟨d.1 - 1, by omega⟩)
+
+/-- **The two-slice time-spatial plaquette holonomy** — the ordered product of the four boundary links of
+the `(0, μ)` plaquette at the spatial site `s`: the time link at `(0,s)`, the spatial link at `(1,s)` (the
+slice-1 spatial link), the time link at `(1, s+μ)` (inverted), and the spatial link at `(0,s)` (inverted). -/
+noncomputable def twoSlicePlaquetteHolonomy {N L : ℕ} [NeZero N] [NeZero L]
+    (C : transferSite L → Fin 4 → Matrix.specialUnitaryGroup (Fin N) ℂ)
+    (s : timeLinks L) (μ : Fin 3) : Matrix.specialUnitaryGroup (Fin N) ℂ :=
+  let b0 := C ((0 : Fin 2), s) (0 : Fin 4)
+  let b1 := C ((1 : Fin 2), s) ⟨μ.1 + 1, by omega⟩
+  let b2 := C ((1 : Fin 2), shiftSpatial s μ) (0 : Fin 4)
+  let b3 := C ((0 : Fin 2), s) ⟨μ.1 + 1, by omega⟩
+  b0 * b1 * b2⁻¹ * b3⁻¹
+
+/-- **The two-slice transfer action** — the sum over the time-spatial plaquettes of the SU(N) plaquette
+action, coupling the two spatial configurations `U` (slice 0) and `V` (slice 1) through the time links `W`. -/
+noncomputable def transferTwoSliceAction {N L : ℕ} [NeZero N] [NeZero L] (β : ℝ)
+    (U V : latticeLinks3 L → Matrix.specialUnitaryGroup (Fin N) ℂ)
+    (W : timeLinks L → Matrix.specialUnitaryGroup (Fin N) ℂ) : ℝ :=
+  ∑ s : timeLinks L, ∑ μ : Fin 3,
+    wilsonPlaquetteN (twoSlicePlaquetteHolonomy (N := N) (L := L) (glueTimeSlices U V W) s μ)
+
+/-- **The Osterwalder–Schrader transfer matrix** — the operator on the spatial configuration space whose
+`(V, U)`-entry is the integral over the time links of the two-slice Gibbs weight. Its spectral gap
+`λ₁ < 1` is the mass gap; `MassGapDiamond`'s `clustering_iff_gap`/`contraction_quadratic` carry it. -/
+noncomputable def transferMatrix4D {N L : ℕ} [NeZero N] [NeZero L] (β : ℝ)
+    (U V : latticeLinks3 L → Matrix.specialUnitaryGroup (Fin N) ℂ) : ℝ :=
+  ∫ W : timeLinks L → Matrix.specialUnitaryGroup (Fin N) ℂ,
+    Real.exp (-β * transferTwoSliceAction (N := N) (L := L) β U V W)
+      ∂(haarMeasureOnTimeLinks (N := N) (L := L))
+
+/-- **The transfer matrix is non-negative** — `exp(−β·transferTwoSliceAction) > 0` pointwise, so the
+integral over the time links is non-negative. (Hypothesis `hnonneg` of `contraction_quadratic`.) -/
+theorem transferMatrix4D_nonneg {N L : ℕ} [NeZero N] [NeZero L] (β : ℝ)
+    (U V : latticeLinks3 L → Matrix.specialUnitaryGroup (Fin N) ℂ) :
+    0 ≤ transferMatrix4D β U V := by
+  rw [transferMatrix4D]
+  exact MeasureTheory.integral_nonneg (fun W => Real.exp_nonneg _)
+
+/-- **The normalized product Haar on the spatial links** — the measure the transfer matrix acts against. -/
+noncomputable def haarMeasureOnSpatialLinks {N L : ℕ} [NeZero N] :
+    MeasureTheory.Measure (latticeLinks3 L → Matrix.specialUnitaryGroup (Fin N) ℂ) :=
+  MeasureTheory.Measure.pi (fun _ : latticeLinks3 L => suNHaar N)
+
+/-- **The slice partition function** — `Z(U) = ∫ V, transferMatrix4D β U V dV`, the normalization that makes
+the transfer kernel Markov. -/
+noncomputable def slicePartitionFunction {N L : ℕ} [NeZero N] [NeZero L] (β : ℝ)
+    (U : latticeLinks3 L → Matrix.specialUnitaryGroup (Fin N) ℂ) : ℝ :=
+  ∫ V : latticeLinks3 L → Matrix.specialUnitaryGroup (Fin N) ℂ,
+    transferMatrix4D β U V ∂(haarMeasureOnSpatialLinks (N := N) (L := L))
+
+/-- **The slice-normalized Markov transfer kernel** — `transferMatrix4D β U V / Z(U)`. Its row-integral is
+1 by construction, so it satisfies `contraction_quadratic`'s `hrow` (the Markov normalization). -/
+noncomputable def transferMarkovKernel {N L : ℕ} [NeZero N] [NeZero L] (β : ℝ)
+    (U V : latticeLinks3 L → Matrix.specialUnitaryGroup (Fin N) ℂ) : ℝ :=
+  transferMatrix4D β U V / slicePartitionFunction β U
+
+/-- **The certified (strong-coupling) gap lower bound** — `(1/2 − 1/π)·e^(−(12π²/11)β)`, the proved
+necessary bound on the heat-kernel mass gap (`heat_kernel_gap_exp_bound`). This is the `cert` side of
+the complexity-deficit certificate. -/
+noncomputable def certifiedGapLower (β : ℝ) : ℝ :=
+  (1 / 2 - 1 / Real.pi) * Real.exp (-(12 * Real.pi ^ 2 / 11) * β)
+
+/-- **The certified gap holds for the strong-coupling heat kernel.** The heat-kernel mass gap
+`heatKernelMassGap = 1 − I₁(2β)/I₀(2β)` is bounded below by `certifiedGapLower β`, for every β > 0.
+This is the `cert` side, PROVED (the necessary lower bound). -/
+theorem certified_gap_holds (β : ℝ) (hβ : 0 < β) :
+    certifiedGapLower β ≤ heatKernelMassGap β :=
+  heat_kernel_gap_exp_bound β hβ
+
+/-- **The YM mass-gap deficit certificate** (the complexity-deficit discipline applied to the gap).
+
+- **certified (necessary, proved):** the strong-coupling heat-kernel gap `heatKernelMassGap β ≥
+  certifiedGapLower β` — `certified_gap_holds`.
+- **actual (sufficient, open):** the full 4D SU(N) transfer operator's volume-uniform gap
+  `refereeScalingLaw mGap` — the non-perturbative bound `A·e^(−(12π²/11)β) ≤ mGap β`.
+
+The **deficit** is the gap between the certified strong-coupling bound and the full transfer-operator
+bound — the honest, named open rung, recorded here rather than faked. -/
+def ymGapDeficit (mGap : ℝ → ℝ) : Prop :=
+  refereeScalingLaw mGap
+
+/-- **The strong-coupling heat-kernel gap satisfies the referee's scaling law.** The exact Clay rung
+`refereeScalingLaw mGap = ∃ A > 0, ∀ β > 0, A·e^(−(12π²/11)β) ≤ mGap β` holds for the strong-coupling
+heat-kernel gap `heatKernelMassGap`, with `A = 1/2 − 1/π` — the `heat_kernel_gap_exp_bound`. This is
+the referee's own test, PROVED for the strong-coupling collective mode; the open rung is the SAME
+`refereeScalingLaw` for the full 4D SU(N) transfer operator's gap `transferMatrix4D`. -/
+theorem referee_scaling_law_heat_kernel :
+    refereeScalingLaw heatKernelMassGap := by
+  refine ⟨(1 / 2 - 1 / Real.pi), ?_, ?_⟩
+  · have hpos : (0 : ℝ) < 1 / 2 - 1 / Real.pi := by
+      rw [show (1 / 2 - 1 / Real.pi : ℝ) = (1 / Real.pi) * (Real.pi / 2 - 1) by
+        field_simp [Real.pi_ne_zero]]
+      exact mul_pos (div_pos (by norm_num) Real.pi_pos) (by
+        linarith [Real.pi_gt_three])
+    exact hpos
+  · intro β hβ
+    exact heat_kernel_gap_exp_bound β hβ
+
+
+
+
+
+
+
+
 
 /-- **The SU(N) Wilson kernel (the transfer operator's kernel on the grid)** — `exp(2β·Re Tr U)`, the
 SU(N) heat kernel, generalizing the SU(2) S³ `exp(2β·cos θ)` (`wilsonKernel`). The transfer operator on
@@ -295,10 +493,10 @@ noncomputable def latticeHaar {L : Type*} [Fintype L] :
 /-- **The product Haar on the SU(N) link space** — the SU(N) Haar `μ` over the link set `latticeLinks4 L`.
 This is the concrete configuration-space measure for the SU(N) Wilson action `wilsonActionOnLinks` (both
 typed on `Matrix.specialUnitaryGroup (Fin N) ℂ`), so `gibbsMoment wilsonActionOnLinks (latticeHaarN μ)`
-typechecks. Mathlib currently lacks the compact-topological-group instances (`CompactSpace` /
-`IsTopologicalGroup`) on `specialUnitaryGroup` that `Measure.haarMeasure` needs, so the concrete SU(N)
-Haar `μ` is the parameter; the SU(2) case is the S³ `su2Haar` transported via `su2SphereMatrixEuclidean`. -/
-noncomputable def latticeHaarN {N L : ℕ}
+typechecks. The concrete SU(N) Haar `suNHaar` is provided by `UnitaryGroupCompact.lean` (the compact-topological-group
+instances are now landed); `latticeHaarN` takes `μ` as a parameter so the SU(2) S³ `su2Haar` transport and the
+SU(N) `suNHaar` both typecheck. -/
+noncomputable def latticeHaarN {N L : ℕ} [NeZero N]
     (μ : MeasureTheory.Measure (Matrix.specialUnitaryGroup (Fin N) ℂ)) :
     MeasureTheory.Measure (latticeLinks4 L → Matrix.specialUnitaryGroup (Fin N) ℂ) :=
   MeasureTheory.Measure.pi (fun _ : latticeLinks4 L => μ)
@@ -306,7 +504,7 @@ noncomputable def latticeHaarN {N L : ℕ}
 /-- **The SU(N) Gibbs moment is typeable** — the Wilson action `wilsonActionOnLinks` and the product Haar
 `latticeHaarN μ` are both on `specialUnitaryGroup (Fin N) ℂ`, so the Gibbs moment of the SU(N) Wilson action
 against the SU(N) product Haar typechecks. This is Item 1: the concrete SU(N) 4D Wilson measure. -/
-noncomputable def suNGibbsMoment {N L : ℕ} [NeZero L]
+noncomputable def suNGibbsMoment {N L : ℕ} [NeZero N] [NeZero L]
     (μ : MeasureTheory.Measure (Matrix.specialUnitaryGroup (Fin N) ℂ)) (β : ℝ)
     (f g : (latticeLinks4 L → Matrix.specialUnitaryGroup (Fin N) ℂ) → ℝ) : ℝ :=
   gibbsMoment wilsonActionOnLinks (latticeHaarN μ) β f g
@@ -318,7 +516,7 @@ diagonal `f ⊗ f` — the concrete SU(N) measure→kernel connection. This is t
 quadratic form, via the SU(N) reflection positivity + the heat-kernel identification) is the SU(N) analog
 of the SU(2) `transferKernel_eq_heat_kernel` / `hTheta_reflected_correlation` chain, and needs the concrete
 SU(N) Haar `μ` (Mathlib's `specialUnitaryGroup` lacks the compact-topological-group instances). -/
-noncomputable def suNTransferQuadratic {N L : ℕ} [NeZero L]
+noncomputable def suNTransferQuadratic {N L : ℕ} [NeZero N] [NeZero L]
     (μ : MeasureTheory.Measure (Matrix.specialUnitaryGroup (Fin N) ℂ)) (β : ℝ)
     (f : (latticeLinks4 L → Matrix.specialUnitaryGroup (Fin N) ℂ) → ℝ) : ℝ :=
   suNGibbsMoment μ β f f
@@ -934,7 +1132,7 @@ theorem su2SphereMatrixEuclidean_unitary (z : euclideanS3) :
 SU(N) Wilson action on the links splits at a distinguished shared plaquette `p₀` (the one crossing the
 reflection/time plane) into its Boltzmann term `wilsonPlaquetteN (holonomy p₀)` plus the space-like kinetic
 sum over the remaining plaquettes. This is the on-links instance of `wilsonAction_gibbs_classified`. -/
-theorem wilsonActionOnLinks_classified {N L : ℕ} [NeZero L]
+theorem wilsonActionOnLinks_classified {N L : ℕ} [NeZero N] [NeZero L]
     (U : latticeLinks4 L → Matrix.specialUnitaryGroup (Fin N) ℂ) (p₀ : latticePlaquettes4 L) :
     wilsonActionOnLinks U = wilsonPlaquetteN (plaquetteHolonomy U p₀) +
       ∑ p ∈ (Finset.univ.erase p₀), wilsonPlaquetteN (plaquetteHolonomy U p) := by
@@ -1376,5 +1574,165 @@ theorem su2_sphere_mul_trace (θ₁ θ₂ φ y₀ : ℝ) (y : Fin 3 → ℝ) :
   rw [su2_quaternion_mul_trace]
   simp [Fin.sum_univ_three]
   ring
+
+
+/-- **The SU(N) reflected trace kernel is positive-definite** — `Re Tr(U·Vᴴ) = Σₖₗ (Re Uₖₗ·Re Vₖₗ +
+Im Uₖₗ·Im Vₖₗ)` is a sum of rank-one PSD kernels (the Frobenius inner product). This is the rank-one
+half of the SU(N) reflection positivity `suNReflectionPositivity`; the `exp`-preserves-PSD half (lifting
+`Re Tr` to `exp(2β·Re Tr)` via the Taylor series + Schur power) is the remaining sub-rung. -/
+theorem re_trace_posdef {N m : ℕ} (U : Fin m → Matrix.specialUnitaryGroup (Fin N) ℂ) :
+    PosDefKernel (fun i j => ((U i : Matrix (Fin N) (Fin N) ℂ) * star (U j : Matrix (Fin N) (Fin N) ℂ)).trace.re) := by
+  rw [show (fun i j => ((U i : Matrix (Fin N) (Fin N) ℂ) * star (U j : Matrix (Fin N) (Fin N) ℂ)).trace.re) =
+        fun i j => ∑ k : Fin N, ∑ l : Fin N,
+          (((U i : Matrix (Fin N) (Fin N) ℂ) k l).re * ((U j : Matrix (Fin N) (Fin N) ℂ) k l).re +
+           ((U i : Matrix (Fin N) (Fin N) ℂ) k l).im * ((U j : Matrix (Fin N) (Fin N) ℂ) k l).im) by
+    funext i j
+    exact frobenius_trace_re N (U i : Matrix (Fin N) (Fin N) ℂ) (U j : Matrix (Fin N) (Fin N) ℂ)]
+  apply posdef_sum (α := Fin m) (ι := Fin N) (fun k => fun i j => ∑ l : Fin N,
+    (((U i : Matrix (Fin N) (Fin N) ℂ) k l).re * ((U j : Matrix (Fin N) (Fin N) ℂ) k l).re +
+     ((U i : Matrix (Fin N) (Fin N) ℂ) k l).im * ((U j : Matrix (Fin N) (Fin N) ℂ) k l).im))
+  intro k
+  apply posdef_sum (α := Fin m) (ι := Fin N) (fun l => fun i j =>
+    (((U i : Matrix (Fin N) (Fin N) ℂ) k l).re * ((U j : Matrix (Fin N) (Fin N) ℂ) k l).re +
+     ((U i : Matrix (Fin N) (Fin N) ℂ) k l).im * ((U j : Matrix (Fin N) (Fin N) ℂ) k l).im))
+  intro l
+  exact posdef_add (fun i j => ((U i : Matrix (Fin N) (Fin N) ℂ) k l).re * ((U j : Matrix (Fin N) (Fin N) ℂ) k l).re)
+    (fun i j => ((U i : Matrix (Fin N) (Fin N) ℂ) k l).im * ((U j : Matrix (Fin N) (Fin N) ℂ) k l).im)
+    (rank_one_posdef_kernel (fun i => ((U i : Matrix (Fin N) (Fin N) ℂ) k l).re))
+    (rank_one_posdef_kernel (fun i => ((U i : Matrix (Fin N) (Fin N) ℂ) k l).im))
+
+
+/-- **The `n = 2` tensor-power inner-product identity** — `⟪u⊗u, v⊗v⟫ = ⟪u,v⟫²` (the base case of the
+tensor-power induction for exp-preserves-PSD). -/
+theorem inner_tmul_self {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (u v : E) :
+    inner ℝ (u ⊗ₜ[ℝ] u) (v ⊗ₜ[ℝ] v) = inner ℝ u v * inner ℝ u v := by
+  exact TensorProduct.inner_tmul ℝ u v u v
+
+
+/-- **The PSD factorization `A = Xᴴ · X`** (the Cholesky-style square root) — derived from the spectral
+theorem + the non-negative eigenvalues + `Real.sqrt`. This is the input the Schur product theorem
+(entrywise product of PSD is PSD) needs to close exp-preserves-PSD. -/
+lemma posSemidef_exists_conjTranspose_mul_self {n : Type*} [Fintype n] [DecidableEq n]
+    (A : Matrix n n ℝ) (hA : A.PosSemidef) :
+    ∃ X : Matrix n n ℝ, A = Matrix.conjTranspose X * X := by
+  let U : Matrix n n ℝ := hA.1.eigenvectorUnitary
+  let d := fun i : n => Real.sqrt (hA.1.eigenvalues i)
+  refine ⟨Matrix.diagonal d * Matrix.conjTranspose U, ?_⟩
+  calc
+    A = U * Matrix.diagonal (hA.1.eigenvalues) * Matrix.conjTranspose U := by
+        simpa [U, Matrix.star_eq_conjTranspose, Matrix.conjTranspose] using hA.1.spectral_theorem
+    _ = U * (Matrix.diagonal d * Matrix.diagonal d) * Matrix.conjTranspose U := by
+        rw [Matrix.diagonal_mul_diagonal]
+        congr 2
+        ext i j
+        by_cases hij : i = j
+        · subst j
+          simp [d, Matrix.diagonal_apply]
+          nlinarith [Real.sq_sqrt (hA.eigenvalues_nonneg i)]
+        · simp [d, Matrix.diagonal_apply, hij]
+    _ = Matrix.conjTranspose (Matrix.diagonal d * Matrix.conjTranspose U) * (Matrix.diagonal d * Matrix.conjTranspose U) := by
+        rw [Matrix.conjTranspose_mul, Matrix.conjTranspose_conjTranspose, Matrix.diagonal_conjTranspose]
+        ext i j
+        simp [Matrix.mul_apply, Matrix.diagonal_apply, TrivialStar.star_trivial]
+        apply Finset.sum_congr rfl
+        intro x _
+        ring
+
+
+/-- **The Schur power of a Gram matrix is PSD** — `(gram)ᵢⱼⁿ` is PSD for each `n`, by induction on
+`n` via the Schur product theorem `Matrix.PosSemidef.hadamard` (base `n=0`: the all-ones matrix is the
+Gram of the constant `1`). This is the entrywise-power half of exp-preserves-PSD. -/
+theorem gram_pow_posSemidef {ι E : Type*} [Fintype ι] [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    (v : ι → E) (n : ℕ) :
+    (Matrix.of (fun i j => (Matrix.gram ℝ v) i j ^ n)).PosSemidef := by
+  induction n with
+  | zero =>
+      change (Matrix.of (fun _ _ : ι => (1 : ℝ))).PosSemidef
+      simpa [Matrix.gram] using (Matrix.posSemidef_gram ℝ (fun _ : ι => (1 : ℝ)))
+  | succ n ih =>
+      have hpow : (Matrix.of (fun i j => (Matrix.gram ℝ v) i j ^ n)).PosSemidef := ih
+      have hgram : (Matrix.gram ℝ v).PosSemidef := Matrix.posSemidef_gram ℝ v
+      have hhad := Matrix.PosSemidef.hadamard hpow hgram
+      simpa [pow_succ, Matrix.hadamard] using hhad
+
+
+/-- **The Schur power of a Gram matrix is PSD, in `PosDefKernel` form** — the bridge from the
+`Matrix.PosSemidef` Schur power to the tower's `PosDefKernel` (via `posSemidef_iff_dotProduct_mulVec`
++ `Finset.mul_sum`). -/
+theorem gram_pow_posdef {ι E : Type*} [Fintype ι] [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    (v : ι → E) (n : ℕ) :
+    PosDefKernel (fun i j => (Matrix.gram ℝ v) i j ^ n) := by
+  intro c
+  change 0 ≤ ∑ i, ∑ j, c i * c j * (Matrix.gram ℝ v) i j ^ n
+  simpa [Matrix.mulVec, dotProduct, TrivialStar.star_trivial, mul_comm, mul_assoc, mul_left_comm, Finset.mul_sum, Finset.sum_mul]
+    using (Matrix.posSemidef_iff_dotProduct_mulVec.mp (gram_pow_posSemidef v n)).2 c
+
+/-- **exp of a Gram kernel is positive-definite** — `exp(c·⟪vᵢ,vⱼ⟫)` is PSD via the Taylor series
+`Σ cⁿ/n!·⟪vᵢ,vⱼ⟫ⁿ` + the Schur power (`gram_pow_posdef`) + `posdef_sum`/`posdef_smul` +
+`posdef_of_tendsto`. This is the exp-preserves-PSD step. -/
+theorem exp_gram_posdef {ι E : Type*} [Fintype ι] [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    (v : ι → E) (c : ℝ) (hc : 0 ≤ c) :
+    PosDefKernel (fun i j => Real.exp (c * inner ℝ (v i) (v j))) := by
+  let xij : ι → ι → ℝ := fun i j => c * inner ℝ (v i) (v j)
+  have hlim : ∀ i j, Filter.Tendsto (fun N : ℕ => ∑ n ∈ Finset.range N, (xij i j)^n / (n.factorial : ℝ)) Filter.atTop (nhds (Real.exp (xij i j))) := by
+    intro i j
+    have hsum : Summable (fun n : ℕ => (xij i j)^n / (n.factorial : ℝ)) := Real.summable_pow_div_factorial (xij i j)
+    have hhas : HasSum (fun n : ℕ => (xij i j)^n / (n.factorial : ℝ)) (Real.exp (xij i j)) := by
+      rw [Real.exp_eq_exp_ℝ, NormedSpace.exp_eq_tsum ℝ]
+      simpa [div_eq_mul_inv, mul_comm] using hsum.hasSum
+    exact (hsum.hasSum_iff_tendsto_nat).mp hhas
+  have hK : ∀ N : ℕ, PosDefKernel (fun i j => ∑ n ∈ Finset.range N, (xij i j)^n / (n.factorial : ℝ)) := by
+    intro N
+    have hrewrite : (fun i j => ∑ n ∈ Finset.range N, (xij i j)^n / (n.factorial : ℝ)) = fun i j => ∑ n ∈ Finset.range N, (c^n / (n.factorial : ℝ)) * (Matrix.gram ℝ v) i j ^ n := by
+      funext i j
+      apply Finset.sum_congr rfl
+      intro n hn
+      dsimp [xij, Matrix.gram]
+      rw [mul_pow]
+      ring
+    rw [hrewrite]
+    have hfin : (fun i j => ∑ n ∈ Finset.range N, (c^n / (n.factorial : ℝ)) * (Matrix.gram ℝ v) i j ^ n) = fun i j => ∑ n : Fin N, (c^(n.1) / (n.1.factorial : ℝ)) * (Matrix.gram ℝ v) i j ^ (n.1) := by
+      funext i j
+      rw [← Fin.sum_univ_eq_sum_range]
+    rw [hfin]
+    exact posdef_sum (fun n : Fin N => fun i j => (c^(n.1) / (n.1.factorial : ℝ)) * (Matrix.gram ℝ v) i j ^ (n.1))
+      (fun n => posdef_smul (fun i j => (Matrix.gram ℝ v) i j ^ (n.1)) (c^(n.1) / (n.1.factorial : ℝ))
+        (by positivity) (gram_pow_posdef v n.1))
+  simpa [xij] using (posdef_of_tendsto (fun N => fun i j => ∑ n ∈ Finset.range N, (xij i j)^n / (n.factorial : ℝ)) (fun i j => Real.exp (xij i j)) hlim hK)
+
+
+/-- **The Re/Im sum-identity** — the Frobenius `∑ₖ∑ₗ(Re·Re + Im·Im)` equals the single product-sum
+over `(Fin N × Fin N) × Fin 2` with the `if p.2 = 0 then Re else Im` factor. Via `Fintype.sum_prod_type`
+twice + `Fin.sum_univ_two`. -/
+lemma sum_re_im_eq_sum_prod (N : ℕ) (A B : Matrix (Fin N) (Fin N) ℂ) :
+    (∑ k : Fin N, ∑ l : Fin N, ((A k l).re * (B k l).re + (A k l).im * (B k l).im))
+      = ∑ p : (Fin N × Fin N) × Fin 2,
+          (if p.2 = 0 then (A p.1.1 p.1.2).re else (A p.1.1 p.1.2).im) *
+            (if p.2 = 0 then (B p.1.1 p.1.2).re else (B p.1.1 p.1.2).im) := by
+  rw [Fintype.sum_prod_type, Fintype.sum_prod_type]
+  simp [Fin.sum_univ_two]
+
+/-- **The SU(N) reflection positivity** — `wilsonKernelN β (Uᵢ·star Uⱼ) = exp(2β·Re Tr(Uᵢ Uⱼᴴ))` is
+positive-definite, via the Frobenius inner `Re Tr(A·Bᴴ) = Σₖₗ(Re·Re + Im·Im)` viewed as the Euclidean
+Gram of the `(Re, Im)` parts, then `exp_gram_posdef`. -/
+theorem suNReflectionPositivity_proved (N : ℕ) (β : ℝ) (hβ : 0 ≤ β) :
+    QM.suNReflectionPositivity N β := by
+  intro m U c
+  let w : Fin m → EuclideanSpace ℝ ((Fin N × Fin N) × Fin 2) :=
+    fun i => WithLp.toLp (2 : ENNReal) (fun p : (Fin N × Fin N) × Fin 2 =>
+      if p.2 = 0 then ((U i : Matrix (Fin N) (Fin N) ℂ) p.1.1 p.1.2).re
+      else ((U i : Matrix (Fin N) (Fin N) ℂ) p.1.1 p.1.2).im)
+  have hkey : ∀ i j, wilsonKernelN β (U i * star (U j)) = Real.exp (2 * β * inner ℝ (w i) (w j)) := by
+    intro i j
+    simp [wilsonKernelN, w]
+    congr 1
+    · left
+      rw [frobenius_trace_re]
+      rw [PiLp.inner_apply]
+      simp only [WithLp.ofLp]
+      rw [sum_re_im_eq_sum_prod]
+      simp [inner, mul_comm]
+  have hpos := exp_gram_posdef w (2 * β) (by nlinarith [hβ]) c
+  simpa [hkey] using hpos
 
 end QM

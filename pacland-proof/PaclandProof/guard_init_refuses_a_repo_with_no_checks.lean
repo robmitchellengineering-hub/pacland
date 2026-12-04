@@ -13,14 +13,7 @@ def guard_init_refuses_a_repo_with_no_checks : Guard := {
   invariant := 13
 }
 
-/-- FORMALISABLE FACT: the structural kernel computed find_once = true (deterministic); recorded as an
-    assumption. The kernel, not Lean, is the prover of this fact. -/
-axiom guard_init_refuses_a_repo_with_no_checks_find_once : Guard.find_once guard_init_refuses_a_repo_with_no_checks subject_init_refuses_a_repo_with_no_checks
-
-/-- BLACK-BOX CONTRACT: mutation observed the check rejects the sabotage; recorded as an assumption. -/
-axiom guard_init_refuses_a_repo_with_no_checks_conforms : Guard.rejects_sabotage guard_init_refuses_a_repo_with_no_checks
-
 /-- THE CONDITIONAL GUARANTEE — the theorem Lean actually proves: given an unambiguous site and a
     conforming check, the guard catches its declared fault. -/
-theorem guard_init_refuses_a_repo_with_no_checks_catches : Guard.catches guard_init_refuses_a_repo_with_no_checks subject_init_refuses_a_repo_with_no_checks :=
-  Guard.catches_intro guard_init_refuses_a_repo_with_no_checks subject_init_refuses_a_repo_with_no_checks guard_init_refuses_a_repo_with_no_checks_find_once guard_init_refuses_a_repo_with_no_checks_conforms
+def guard_init_refuses_a_repo_with_no_checks_catches : Guard.find_once guard_init_refuses_a_repo_with_no_checks subject_init_refuses_a_repo_with_no_checks → Guard.rejects_sabotage guard_init_refuses_a_repo_with_no_checks → Guard.catches guard_init_refuses_a_repo_with_no_checks subject_init_refuses_a_repo_with_no_checks :=
+  Guard.catches_intro guard_init_refuses_a_repo_with_no_checks subject_init_refuses_a_repo_with_no_checks

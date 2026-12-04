@@ -192,4 +192,151 @@ lemma besselI1_lt_besselI0_of_le_two {β : ℝ} (hβ : 0 < β) (hβle : β ≤ 2
     linarith
   linarith
 
+/-- The integrand factorization for the `I₁ > I₂` comparison: `cos θ − cos(2θ) = (1 − cos θ)(1 + 2 cos θ)`.
+Since `1 − cos θ ≥ 0` always, the sign of the integrand is the sign of `1 + 2 cos θ`. -/
+lemma cos_sub_cos_two_mul_eq {θ : ℝ} :
+    Real.cos θ - Real.cos (2 * θ) = (1 - Real.cos θ) * (1 + 2 * Real.cos θ) := by
+  rw [Real.cos_two_mul]
+  ring
+
+/-- The antiderivative of `cos (2·θ)`: `∫ θ in a..b, cos (2θ) = (sin (2b) − sin (2a)) / 2`. -/
+lemma integral_cos_two_mul (a b : ℝ) :
+    ∫ θ in a..b, Real.cos (2 * θ) = (Real.sin (2 * b) - Real.sin (2 * a)) / 2 := by
+  have h := intervalIntegral.mul_integral_comp_mul_left (f := Real.cos) (c := 2) (a := a) (b := b)
+  rw [integral_cos] at h
+  linarith
+
+/-- `∫₀^{π/2} (cos θ − cos(2θ)) dθ = 1` — the unweighted positive mass on `[0, π/2]`. -/
+lemma integral_cos_sub_cos_two_on_pi_div_two :
+    ∫ θ in (0 : ℝ)..(Real.pi / 2), (Real.cos θ - Real.cos (2 * θ)) = 1 := by
+  rw [intervalIntegral.integral_sub]
+  · rw [integral_cos, integral_cos_two_mul]
+    have hπ : 2 * (Real.pi / 2) = Real.pi := by ring
+    rw [hπ]
+    norm_num [Real.sin_pi_div_two, Real.sin_pi]
+  · exact (by fun_prop : Continuous (fun θ : ℝ => Real.cos θ)).intervalIntegrable (0 : ℝ) (Real.pi / 2)
+  · exact (by fun_prop : Continuous (fun θ : ℝ => Real.cos (2 * θ))).intervalIntegrable (0 : ℝ) (Real.pi / 2)
+
+/-- `∫_{π/2}^π (cos θ − cos(2θ)) dθ = −1` — the unweighted negative mass on `[π/2, π]`. -/
+lemma integral_cos_sub_cos_two_on_pi_div_two_pi :
+    ∫ θ in (Real.pi / 2)..Real.pi, (Real.cos θ - Real.cos (2 * θ)) = -1 := by
+  rw [intervalIntegral.integral_sub]
+  · rw [integral_cos, integral_cos_two_mul]
+    have hπ : 2 * (Real.pi / 2) = Real.pi := by ring
+    rw [hπ]
+    norm_num [Real.sin_pi, Real.sin_two_pi, Real.sin_pi_div_two]
+  · exact (by fun_prop : Continuous (fun θ : ℝ => Real.cos θ)).intervalIntegrable (Real.pi / 2) Real.pi
+  · exact (by fun_prop : Continuous (fun θ : ℝ => Real.cos (2 * θ))).intervalIntegrable (Real.pi / 2) Real.pi
+
+/-- On `[0, π/2]` (where `cos θ ≥ 0`) the weight `e^{x cos θ} ≥ 1`, so
+`e^{x cos θ}(cos θ − cos 2θ) ≥ cos θ − cos 2θ`. -/
+lemma exp_cos_mul_cos_sub_cos_two_ge_self_of_cos_nonneg {x : ℝ} (hx : 0 < x) {θ : ℝ}
+    (hcos : 0 ≤ Real.cos θ) :
+    Real.cos θ - Real.cos (2 * θ) ≤ Real.exp (x * Real.cos θ) * (Real.cos θ - Real.cos (2 * θ)) := by
+  have hxcos : 0 ≤ x * Real.cos θ := mul_nonneg (le_of_lt hx) hcos
+  have hw : 1 ≤ Real.exp (x * Real.cos θ) := by simpa using (Real.one_le_exp hxcos)
+  have hh : 0 ≤ Real.cos θ - Real.cos (2 * θ) := by
+    rw [cos_sub_cos_two_mul_eq]
+    exact mul_nonneg (by linarith [Real.cos_le_one θ]) (by linarith [hcos])
+  simpa [one_mul] using
+    (mul_le_mul_of_nonneg_right hw hh : (1 : ℝ) * (Real.cos θ - Real.cos (2 * θ)) ≤
+      Real.exp (x * Real.cos θ) * (Real.cos θ - Real.cos (2 * θ)))
+
+/-- The monotone-weight rearrangement bound: for every `θ`,
+`e^{-x/2}(cos θ − cos 2θ) ≤ e^{x cos θ}(cos θ − cos 2θ)`. The integrand `cos θ − cos 2θ =
+(1 − cos θ)(1 + 2 cos θ)` has the sign of `cos θ + 1/2`, and `e^{x cos θ} − e^{-x/2}` also has the
+sign of `cos θ + 1/2`, so the product `(e^{x cos θ} − e^{-x/2})(cos θ − cos 2θ)` is non-negative. -/
+lemma exp_cos_mul_cos_sub_cos_two_ge_exp_neg_half_mul {x : ℝ} (hx : 0 < x) (θ : ℝ) :
+    Real.exp (-x / 2) * (Real.cos θ - Real.cos (2 * θ)) ≤
+      Real.exp (x * Real.cos θ) * (Real.cos θ - Real.cos (2 * θ)) := by
+  by_cases hc : -(1 / 2) ≤ Real.cos θ
+  · have hxcos : -x / 2 ≤ x * Real.cos θ := by
+      nlinarith [mul_le_mul_of_nonneg_right hc (le_of_lt hx)]
+    have hw : Real.exp (-x / 2) ≤ Real.exp (x * Real.cos θ) := Real.exp_le_exp.mpr hxcos
+    have hh : 0 ≤ Real.cos θ - Real.cos (2 * θ) := by
+      rw [cos_sub_cos_two_mul_eq]
+      exact mul_nonneg (by linarith [Real.cos_le_one θ]) (by linarith [hc])
+    exact mul_le_mul_of_nonneg_right hw hh
+  · have hc' : Real.cos θ ≤ -(1 / 2) := le_of_lt (lt_of_not_ge hc)
+    have hxcos' : x * Real.cos θ ≤ -x / 2 := by
+      nlinarith [mul_le_mul_of_nonneg_right hc' (le_of_lt hx)]
+    have hw' : Real.exp (x * Real.cos θ) ≤ Real.exp (-x / 2) := Real.exp_le_exp.mpr hxcos'
+    have hh' : Real.cos θ - Real.cos (2 * θ) ≤ 0 := by
+      rw [cos_sub_cos_two_mul_eq]
+      exact mul_nonpos_of_nonneg_of_nonpos (by linarith [Real.cos_le_one θ]) (by linarith [hc'])
+    exact mul_le_mul_of_nonpos_right hw' hh'
+
+/-- **Strict positivity of the `I₁ − I₂` integral**: `∫₀^π e^{x cos θ}(cos θ − cos 2θ) dθ > 0` for
+`x > 0`. Split at `π/2`: on `[0, π/2]` the weight `e^{x cos θ} ≥ 1` and the integrand is `≥ 0`, giving
+mass `≥ 1`; on `[π/2, π]` the rearrangement bound lowers the mass by `e^{-x/2} ∫(cos θ − cos 2θ) =
+−e^{-x/2}`. The total is `≥ 1 − e^{-x/2} > 0`. -/
+lemma integral_exp_cos_mul_cos_sub_cos_two_pos (x : ℝ) (hx : 0 < x) :
+    0 < ∫ θ in (0 : ℝ)..Real.pi, Real.exp (x * Real.cos θ) * (Real.cos θ - Real.cos (2 * θ)) := by
+  have hcont : Continuous (fun θ : ℝ => Real.exp (x * Real.cos θ) * (Real.cos θ - Real.cos (2 * θ))) := by
+    fun_prop
+  have hsplit : ∫ θ in (0 : ℝ)..Real.pi, Real.exp (x * Real.cos θ) * (Real.cos θ - Real.cos (2 * θ)) =
+      (∫ θ in (0 : ℝ)..(Real.pi / 2), Real.exp (x * Real.cos θ) * (Real.cos θ - Real.cos (2 * θ))) +
+        (∫ θ in (Real.pi / 2)..Real.pi, Real.exp (x * Real.cos θ) * (Real.cos θ - Real.cos (2 * θ))) := by
+    rw [intervalIntegral.integral_add_adjacent_intervals]
+    · exact hcont.intervalIntegrable (0 : ℝ) (Real.pi / 2)
+    · exact hcont.intervalIntegrable (Real.pi / 2) Real.pi
+  have hfirst : 1 ≤ ∫ θ in (0 : ℝ)..(Real.pi / 2), Real.exp (x * Real.cos θ) * (Real.cos θ - Real.cos (2 * θ)) := by
+    have hmono : (∫ θ in (0 : ℝ)..(Real.pi / 2), (Real.cos θ - Real.cos (2 * θ))) ≤
+        ∫ θ in (0 : ℝ)..(Real.pi / 2), Real.exp (x * Real.cos θ) * (Real.cos θ - Real.cos (2 * θ)) := by
+      refine intervalIntegral.integral_mono_on (by linarith [Real.pi_pos]) ?_ ?_ ?_
+      · exact (by fun_prop : Continuous (fun θ : ℝ => Real.cos θ - Real.cos (2 * θ))).intervalIntegrable (0 : ℝ) (Real.pi / 2)
+      · exact hcont.intervalIntegrable (0 : ℝ) (Real.pi / 2)
+      · intro θ hθ
+        have hcos : 0 ≤ Real.cos θ :=
+          Real.cos_nonneg_of_mem_Icc ⟨by linarith [hθ.1, Real.pi_pos], hθ.2⟩
+        exact exp_cos_mul_cos_sub_cos_two_ge_self_of_cos_nonneg hx hcos
+    rwa [integral_cos_sub_cos_two_on_pi_div_two] at hmono
+  have hsecond : Real.exp (-x / 2) * (-1) ≤
+      ∫ θ in (Real.pi / 2)..Real.pi, Real.exp (x * Real.cos θ) * (Real.cos θ - Real.cos (2 * θ)) := by
+    have hmono : (∫ θ in (Real.pi / 2)..Real.pi, Real.exp (-x / 2) * (Real.cos θ - Real.cos (2 * θ))) ≤
+        ∫ θ in (Real.pi / 2)..Real.pi, Real.exp (x * Real.cos θ) * (Real.cos θ - Real.cos (2 * θ)) := by
+      refine intervalIntegral.integral_mono_on (by linarith [Real.pi_pos]) ?_ ?_ ?_
+      · exact (by fun_prop : Continuous (fun θ : ℝ => Real.exp (-x / 2) * (Real.cos θ - Real.cos (2 * θ)))).intervalIntegrable (Real.pi / 2) Real.pi
+      · exact hcont.intervalIntegrable (Real.pi / 2) Real.pi
+      · intro θ hθ
+        exact exp_cos_mul_cos_sub_cos_two_ge_exp_neg_half_mul hx θ
+    have hmono' : Real.exp (-x / 2) * (∫ θ in (Real.pi / 2)..Real.pi, (Real.cos θ - Real.cos (2 * θ))) ≤
+        ∫ θ in (Real.pi / 2)..Real.pi, Real.exp (x * Real.cos θ) * (Real.cos θ - Real.cos (2 * θ)) := by
+      rw [intervalIntegral.integral_const_mul] at hmono
+      simpa using hmono
+    rw [integral_cos_sub_cos_two_on_pi_div_two_pi] at hmono'
+    simpa using hmono'
+  rw [hsplit]
+  have hlow : 0 < 1 + Real.exp (-x / 2) * (-1) := by
+    have hneg : -x / 2 < 0 := by linarith [hx]
+    have hlt : Real.exp (-x / 2) < 1 := by
+      simpa using (Real.exp_lt_exp.mpr hneg : Real.exp (-x / 2) < Real.exp 0)
+    nlinarith
+  nlinarith [hfirst, hsecond, hlow]
+
+/-- **`I₂(x) < I₁(x)` for `x > 0`** — the modified Bessel functions decrease in order. From the
+Jacobi–Anger integrals `I₁ = (1/π)∫e^{x cos θ}cos θ` and `I₂ = (1/π)∫e^{x cos θ}cos(2θ)`, the
+difference is `(1/π)∫e^{x cos θ}(cos θ − cos 2θ)`, which is strictly positive by
+`integral_exp_cos_mul_cos_sub_cos_two_pos`. -/
+lemma besselI2_lt_besselI1 {x : ℝ} (hx : 0 < x) : besselI 2 x < besselI 1 x := by
+  have hx0 : 0 ≤ x := le_of_lt hx
+  have hI1 := besselI_one_eq_integral x hx0
+  have hI2 := besselI_two_eq_integral x hx0
+  have hsub : besselI 1 x - besselI 2 x =
+      (1 / Real.pi) * ∫ θ in (0 : ℝ)..Real.pi, Real.exp (x * Real.cos θ) * (Real.cos θ - Real.cos (2 * θ)) := by
+    rw [hI1, hI2]
+    rw [← mul_sub]
+    rw [← intervalIntegral.integral_sub]
+    · congr 1
+      exact intervalIntegral.integral_congr (fun θ _ => by ring)
+    · exact (by fun_prop : Continuous (fun θ : ℝ => Real.exp (x * Real.cos θ) * Real.cos θ)).intervalIntegrable (0 : ℝ) Real.pi
+    · exact (by fun_prop : Continuous (fun θ : ℝ => Real.exp (x * Real.cos θ) * Real.cos (2 * θ))).intervalIntegrable (0 : ℝ) Real.pi
+  have hpos : 0 < ∫ θ in (0 : ℝ)..Real.pi, Real.exp (x * Real.cos θ) * (Real.cos θ - Real.cos (2 * θ)) :=
+    integral_exp_cos_mul_cos_sub_cos_two_pos x hx
+  have hpi : 0 < (1 / Real.pi : ℝ) := div_pos (by norm_num) Real.pi_pos
+  have hmain : 0 < besselI 1 x - besselI 2 x := by
+    rw [hsub]
+    exact mul_pos hpi hpos
+  linarith
+
 end QM

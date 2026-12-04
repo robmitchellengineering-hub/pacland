@@ -288,6 +288,13 @@
       "rung": "five-dimensional SU(2) Yang-Mills is confining (the string tension stays nonzero and does not run to zero as β grows) — a nonzero string tension is evidence for confinement, NOT a proof that d=5 has no spectral mass gap (confinement and a mass gap are distinct statements)",
       "routes": [],
       "evidence": []
+    },
+    {
+      "name": "ym-gap-deficit",
+      "state": "open",
+      "rung": "the full 4D SU(N) transfer-operator volume-uniform bound refereeScalingLaw (A·e^(−(12π²/11)β) ≤ mGap β) — the actual (sufficient) side of the mass-gap deficit, still open",
+      "routes": [],
+      "evidence": []
     }
   ],
   "rejections": [

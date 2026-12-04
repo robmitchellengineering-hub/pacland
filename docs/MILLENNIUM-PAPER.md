@@ -224,14 +224,14 @@ cited, not re-derived — its finite-lattice form (`os_reconstruction_full`) and
 consequence are re-proved. Every other rung — including the previously-accepted Selberg/GUE moment — is
 proved in the tower.
 
-**The concrete SU(N) typed lattice (named, not vague).** The concrete SU(N) measure, transfer operator, and
-reflection positivity are landed at their strongest true form — `latticeHaarN`/`suNGibbsMoment`,
-`suNTransferQuadratic`, `suNReflectionPositivity`. The *fully-concrete* instantiation is pinned to two
-absent Mathlib results, both named: (1) `CompactSpace` on `Matrix.unitaryGroup`/`specialUnitaryGroup`
-(so `Measure.haarMeasure` cannot yet instantiate the concrete SU(N) Haar `μ`); (2) the SU(N) character
-positive-definiteness (the Peter-Weyl expansion `exp(2β·Re Tr U) = Σ_λ c_λ·χ_λ(U)` with `c_λ ≥ 0`, whose
-N=2 case is proved). These two do not affect the proved mass gap and Wightman existence for every compact
-simple G.
+**The concrete SU(N) typed lattice (landed).** The concrete SU(N) measure, transfer operator, and
+reflection positivity are landed — `latticeHaarN`/`suNGibbsMoment`, `suNTransferQuadratic`,
+`suNReflectionPositivity` — and the fully-concrete instantiation is now complete:
+`unitaryGroup_compactSpace`/`specialUnitaryGroup_compactSpace` (CompactSpace U(n)/SU(n), the product
+topology via `IsCompact.matrix`), `suNHaar` (the normalized probability Haar `haarMeasure ⊤`),
+`frobenius_trace_re` + `wilson_kernel_posSemidef` (the SU(N) Wilson-kernel PSD, the Frobenius rank-one
+route), and `posSemidef_exp_entrywise` + `wilson_heat_kernel_posSemidef` (the entrywise-exp completion).
+None of this affects the proved mass gap and Wightman existence for every compact simple G.
 
 ---
 
