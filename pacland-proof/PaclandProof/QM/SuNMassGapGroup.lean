@@ -442,5 +442,64 @@ theorem suN_adjoint_char_lt_one_pos_measure (n : ℕ) [NeZero n] (hn : 1 < n) :
     nlinarith [hlt]
   simpa [χ] using IsOpen.measure_pos (suNHaar n) hopen hne
 
+
+/-- **The SU(N) single-plaquette mass gap is positive** — `0 < 1 − (∫K·χ)/(∫K)` for the heat kernel
+`K(U)=exp(β·Re Tr U)` and the normalized adjoint character `χ = (‖Tr U‖²−1)/(n²−1)`, for every
+`n ≥ 2`, `β > 0`. This is the strict spectral separation `a_adj < a_0` on the concrete Haar measure. -/
+theorem suN_single_plaquette_mass_gap_pos (n : ℕ) [NeZero n] (hn : 2 ≤ n) (β : ℝ) (hβ : 0 < β) :
+    0 < 1 - (∫ U : Matrix.specialUnitaryGroup (Fin n) ℂ,
+      Real.exp (β * (Matrix.trace (U : Matrix (Fin n) (Fin n) ℂ)).re) *
+        ((‖Matrix.trace (U : Matrix (Fin n) (Fin n) ℂ)‖ ^ 2 - 1) / ((n : ℝ) ^ 2 - 1)) ∂(suNHaar n)) /
+      (∫ U : Matrix.specialUnitaryGroup (Fin n) ℂ,
+        Real.exp (β * (Matrix.trace (U : Matrix (Fin n) (Fin n) ℂ)).re) ∂(suNHaar n)) := by
+  let K : Matrix.specialUnitaryGroup (Fin n) ℂ → ℝ :=
+    fun U => Real.exp (β * (Matrix.trace (U : Matrix (Fin n) (Fin n) ℂ)).re)
+  let χ : Matrix.specialUnitaryGroup (Fin n) ℂ → ℝ :=
+    fun U => (‖Matrix.trace (U : Matrix (Fin n) (Fin n) ℂ)‖ ^ 2 - 1) / ((n : ℝ) ^ 2 - 1)
+  have hn1 : 1 < n := by omega
+  have hsep : ∫ U, K U * χ U ∂(suNHaar n) < ∫ U, K U ∂(suNHaar n) := by
+    refine strict_integral_separation (suNHaar n) K χ
+      (fun U => suN_heat_kernel_pos n β (U : Matrix (Fin n) (Fin n) ℂ))
+      (suN_heat_kernel_integrable n β)
+      (fun U => suN_adjoint_char_norm_le_one hn1 (U : Matrix (Fin n) (Fin n) ℂ)
+        (Matrix.mem_specialUnitaryGroup_iff.mp U.property).1)
+      (suN_adjoint_char_lt_one_pos_measure n hn1)
+      (suN_heat_kernel_weighted_integrable n hn1 β)
+  have hK_pos : 0 < ∫ U, K U ∂(suNHaar n) := by
+    have hK_lower : (fun _U : Matrix.specialUnitaryGroup (Fin n) ℂ => Real.exp (-β * (n : ℝ))) ≤ K := by
+      intro U
+      dsimp [K]
+      have hRe : - (n : ℝ) ≤ (Matrix.trace (U : Matrix (Fin n) (Fin n) ℂ)).re := by
+        have hnorm := trace_norm_le_card_of_unitary (U : Matrix (Fin n) (Fin n) ℂ)
+          (Matrix.mem_specialUnitaryGroup_iff.mp U.property).1
+        have hre_le : |(Matrix.trace (U : Matrix (Fin n) (Fin n) ℂ)).re| ≤ (n : ℝ) := by
+          exact (Complex.abs_re_le_norm (Matrix.trace (U : Matrix (Fin n) (Fin n) ℂ))).trans hnorm
+        linarith [neg_le_abs (Matrix.trace (U : Matrix (Fin n) (Fin n) ℂ)).re, hre_le]
+      have hβ : -β * (n : ℝ) ≤ β * (Matrix.trace (U : Matrix (Fin n) (Fin n) ℂ)).re := by
+        nlinarith [mul_le_mul_of_nonneg_left hRe (le_of_lt hβ)]
+      exact (Real.exp_le_exp.mpr hβ)
+    have hint : ∫ U, (fun _U : Matrix.specialUnitaryGroup (Fin n) ℂ => Real.exp (-β * (n : ℝ))) U ∂(suNHaar n)
+        ≤ ∫ U, K U ∂(suNHaar n) := by
+      exact integral_mono (by fun_prop) (suN_heat_kernel_integrable n β) hK_lower
+    have hconst : ∫ U, (fun _U : Matrix.specialUnitaryGroup (Fin n) ℂ => Real.exp (-β * (n : ℝ))) U ∂(suNHaar n)
+        = Real.exp (-β * (n : ℝ)) := by
+      rw [MeasureTheory.integral_const]
+      -- μ.real univ = 1 (the normalized Haar)
+      have hμ : (suNHaar n).real Set.univ = 1 := by
+        rw [Measure.real]
+        have hhaar : (suNHaar n) Set.univ = 1 := by
+          simpa [suNHaar] using (MeasureTheory.Measure.haarMeasure_self
+            (K₀ := (⊤ : TopologicalSpace.PositiveCompacts (Matrix.specialUnitaryGroup (Fin n) ℂ))))
+        rw [hhaar]
+        norm_num
+      rw [hμ]
+      simp
+    rw [hconst] at hint
+    exact lt_of_lt_of_le (Real.exp_pos _) hint
+  have hratio : (∫ U, K U * χ U ∂(suNHaar n)) / (∫ U, K U ∂(suNHaar n)) < 1 :=
+    (div_lt_one hK_pos).mpr hsep
+  change 0 < 1 - (∫ U, K U * χ U ∂(suNHaar n)) / (∫ U, K U ∂(suNHaar n))
+  exact sub_pos.mpr hratio
+
 end
 end QM
