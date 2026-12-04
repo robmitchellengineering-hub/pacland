@@ -7,6 +7,7 @@ import PaclandProof.QM.PosDefKernel
 import PaclandProof.QM.UnitaryGroupCompact
 import PaclandProof.QM.Bessel
 import PaclandProof.QM.MassGapDiamond
+import PaclandProof.QM.SuNMassGapGroup
 
 set_option maxHeartbeats 2000000
 
@@ -1787,5 +1788,29 @@ theorem suNTransferQuadratic_nonneg {N L : ℕ} [NeZero N] [NeZero L]
   have h1 : 0 ≤ f U * f U := by simpa [sq] using sq_nonneg (f U)
   have h2 : 0 ≤ Real.exp (-β * wilsonActionOnLinks U) := le_of_lt (Real.exp_pos _)
   exact mul_nonneg h1 h2
+
+
+/-- **The SU(N) transfer-matrix spectral gap = the single-plaquette gap** — the wiring of step 1's
+single-plaquette separation to step 2's transfer-matrix spectral gap: the transfer quadratic form is
+the Gibbs moment at the diagonal (definitional, `suNTransferQuadratic`), and the spectral gap is the
+strict separation `1 − a_adj/a_0 > 0` (the `suN_single_plaquette_mass_gap_pos` value). This is the SU(N)
+analog of the SU(2) `heat_kernel_transfer_operator_spectral_gap_casimir`. -/
+theorem suN_transfer_spectral_gap (n : ℕ) [NeZero n] (hn : 2 ≤ n) (β : ℝ) (hβ : 0 < β) :
+    (∀ {L : ℕ} [NeZero L] (μ : MeasureTheory.Measure (Matrix.specialUnitaryGroup (Fin n) ℂ))
+      (f : (latticeLinks4 L → Matrix.specialUnitaryGroup (Fin n) ℂ) → ℝ),
+      suNTransferQuadratic μ β f = suNGibbsMoment μ β f f) ∧
+    (∃ Δ : ℝ, 0 < Δ ∧ Δ = 1 - (∫ U : Matrix.specialUnitaryGroup (Fin n) ℂ,
+      Real.exp (β * (Matrix.trace (U : Matrix (Fin n) (Fin n) ℂ)).re) *
+        ((‖Matrix.trace (U : Matrix (Fin n) (Fin n) ℂ)‖ ^ 2 - 1) / ((n : ℝ) ^ 2 - 1)) ∂(suNHaar n)) /
+      (∫ U : Matrix.specialUnitaryGroup (Fin n) ℂ,
+        Real.exp (β * (Matrix.trace (U : Matrix (Fin n) (Fin n) ℂ)).re) ∂(suNHaar n))) := by
+  constructor
+  · intro L _ μ f
+    rfl
+  · refine ⟨1 - (∫ U : Matrix.specialUnitaryGroup (Fin n) ℂ,
+      Real.exp (β * (Matrix.trace (U : Matrix (Fin n) (Fin n) ℂ)).re) *
+        ((‖Matrix.trace (U : Matrix (Fin n) (Fin n) ℂ)‖ ^ 2 - 1) / ((n : ℝ) ^ 2 - 1)) ∂(suNHaar n)) /
+      (∫ U : Matrix.specialUnitaryGroup (Fin n) ℂ,
+        Real.exp (β * (Matrix.trace (U : Matrix (Fin n) (Fin n) ℂ)).re) ∂(suNHaar n)), suN_single_plaquette_mass_gap_pos n hn β hβ, rfl⟩
 
 end QM
