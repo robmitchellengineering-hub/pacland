@@ -616,4 +616,16 @@ lemma remainingMatching_isMatching {m : ℕ} (τ : Equiv.Perm (Fin (2 * (m + 1))
     exact hm.2 (reindexEquiv j i) (by
       simpa [complementPerm] using congrArg Subtype.val h')
 
+/-- Reindexing commutes with the remaining matching: `reindexMap j (σ i) = τ (reindexMap j i)`. -/
+lemma reindexMap_remainingMatching {m : ℕ} (τ : Equiv.Perm (Fin (2 * (m + 1)))) (hm : IsMatching τ)
+    (i : Fin (2 * m)) :
+    reindexMap (m := m) (Fin.pred (τ 0) (hm.2 0)) (remainingMatching τ hm i) =
+      τ (reindexMap (m := m) (Fin.pred (τ 0) (hm.2 0)) i) := by
+  let j : Fin (2 * m + 1) := Fin.pred (τ 0) (hm.2 0)
+  let hτ0 : τ 0 = Fin.succ j := (Fin.succ_pred (τ 0) (hm.2 0)).symm
+  change ↑(reindexEquiv j (remainingMatching τ hm i)) = τ ↑(reindexEquiv j i)
+  dsimp [remainingMatching]
+  rw [Equiv.apply_symm_apply]
+  simp [complementPerm, j]
+
 end QM
