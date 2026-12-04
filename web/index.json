@@ -95,6 +95,13 @@
    "title": "The Yang\u2013Mills state \u2014 CLOSED (2026-12-01, final)"
   },
   {
+   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/GAP-REGISTRY.md",
+   "kind": "doc",
+   "path": "docs/GAP-REGISTRY.md",
+   "summary": "So the \"CLOSED (9189 jobs, no sorry)\" banner is technically true about sorry, but the chain depends on balabanMultiscaleHypothesis \u2014 a named assumption, not a theorem.",
+   "title": "The gap registry \u2014 what \"done\" actually is, and what is still open"
+  },
+  {
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/HTHE-PAIRING.md",
    "kind": "doc",
    "path": "docs/HTHE-PAIRING.md",
