@@ -1,0 +1,1486 @@
+# Theorem index (searchable)
+**1483 declarations** across the QM modules.
+
+- `mobius` — [AdSCFT](AdSCFT.md)
+- `mobius_one` — [AdSCFT](AdSCFT.md)
+- `connected_exists_visiting_walk` — [AnimalsBound](AnimalsBound.md) — **A connected graph has a walk visiting every vertex**
+- `tree_euler_tour_length` — [AnimalsBound](AnimalsBound.md) — **Every finite tree has a closed walk visiting every vertex with length at most `2·(n−1)`**
+- `connected_subset_tour` — [AnimalsBound](AnimalsBound.md) — **A connected induced subset of a tree has a tour**
+- `rooted_tree_tour` — [AnimalsBound](AnimalsBound.md) — **A tree has a rooted tour**
+- `rooted_subset_tour` — [AnimalsBound](AnimalsBound.md) — **A rooted connected subset has a rooted tour**
+- `rooted_animals_count_bound` — [AnimalsBound](AnimalsBound.md) — **The rooted-animals count**
+- `connected_subset_tour_gen` — [AnimalsBound](AnimalsBound.md) — **A connected induced subset of an ARBITRARY finite graph has a tour**
+- `rooted_connected_subset_tour_gen` — [AnimalsBound](AnimalsBound.md) — **A rooted connected subset of an ARBITRARY graph has a rooted tour**
+- `rooted_cluster_weights_summable` — [AnimalsBound](AnimalsBound.md) — **Arrow A: the animal bound gives the size-class summability of the cluster weights**
+- `connected_clusters_count_bound` — [AnimalsBound](AnimalsBound.md) — **Arrow B (first half): the full connected-cluster count is volume-bounded**
+- `full_cluster_weights_summable` — [AnimalsBound](AnimalsBound.md) — **Arrow B (second half): the full cluster-weight series is volume-bounded**
+- `cluster_expansion_tendsto` — [AnimalsBound](AnimalsBound.md) — **The infinite-volume cluster expansion converges**
+- `cluster_weight_prod_bound` — [AnimalsBound](AnimalsBound.md) — **The cluster-weight product bound**
+- `AsymptoticFreedom` — [AsymptoticFreedom](AsymptoticFreedom.md) — **The asymptotic-freedom hypothesis (the open step)**
+- `asymptotic_freedom_falsifiable` — [AsymptoticFreedom](AsymptoticFreedom.md) — **The hypothesis is falsifiable**
+- `instanton_weight` — [AsymptoticFreedom](AsymptoticFreedom.md) — **The instanton (winding) weight is maximized at |n| = 1**
+- `instanton_weight_max_one` — [AsymptoticFreedom](AsymptoticFreedom.md) — **The instanton (winding) weight is maximized at |n| = 1**
+- `InstantonLowerBound` — [AsymptoticFreedom](AsymptoticFreedom.md) — **The instanton (tunneling) lower bound**
+- `instanton_lower_bound_realizes` — [AsymptoticFreedom](AsymptoticFreedom.md) — **The instanton lower bound realizes the asymptotic-freedom hypothesis with `c = 1`**
+- `compactness_gap_satisfies_instanton_bound` — [AsymptoticFreedom](AsymptoticFreedom.md) — **The compactness gap satisfies the instanton lower bound**
+- `AsymptoticFreedomUpper` — [AsymptoticFreedom](AsymptoticFreedom.md) — **The asymptotic-freedom upper bound (the true open step)**
+- `betaFunctionCoefficient` — [AsymptoticFreedom](AsymptoticFreedom.md) — **The SU(2) asymptotic-freedom exponent**
+- `asymptoticFreedomExponent` — [AsymptoticFreedom](AsymptoticFreedom.md) — **The SU(2) asymptotic-freedom exponent**
+- `su2_exponent` — [AsymptoticFreedom](AsymptoticFreedom.md) — **The SU(2) asymptotic-freedom exponent**
+- `betaFunctionCoefficient_two` — [AsymptoticFreedom](AsymptoticFreedom.md) — **The SU(2) one-loop beta coefficient**
+- `su2ConfinementScale` — [AsymptoticFreedom](AsymptoticFreedom.md) — **The SU(2) confinement scale (the dimensional transmutation)**
+- `su2ConfinementScale_eq` — [AsymptoticFreedom](AsymptoticFreedom.md) — **The running mass IS the confinement scale**
+- `running_mass_eq_confinement_scale` — [AsymptoticFreedom](AsymptoticFreedom.md) — **The running mass IS the confinement scale**
+- `collectiveInstantonWeight` — [AsymptoticFreedom](AsymptoticFreedom.md) — **The collective (full-lattice) instanton weight**
+- `running_mass_pos` — [AsymptoticFreedom](AsymptoticFreedom.md) — **The running mass is positive**
+- `running_mass_decay` — [AsymptoticFreedom](AsymptoticFreedom.md) — **The running mass decays at weak coupling**
+- `beta_function_positive` — [AsymptoticFreedomSign](AsymptoticFreedomSign.md) — **Asymptotic freedom (the sign)**
+- `shared_exponent` — [AsymptoticFreedomSign](AsymptoticFreedomSign.md) — **The dimensional transmutation (the shared exponent)**
+- `physical_mass_bounded` — [AsymptoticFreedomSign](AsymptoticFreedomSign.md) — **The positivity close**
+- `wilson_convention_su2` — [AsymptoticFreedomSign](AsymptoticFreedomSign.md) — **Convention flag**
+- `axialGauge` — [AxialGauge](AxialGauge.md) — **The axial-gauge-fixing theorem**
+- `axial_gauge_fixes` — [AxialGauge](AxialGauge.md) — **The axial-gauge-fixing theorem**
+- `axial_gauge_unique` — [AxialGauge](AxialGauge.md) — **Uniqueness up to a constant**
+- `carreDuChamp` — [BakryEmery](BakryEmery.md) — **The carré du champ is non-negative for a diffusion generator.**
+- `Gamma2` — [BakryEmery](BakryEmery.md) — **The carré du champ is non-negative for a diffusion generator.**
+- `BakryEmeryCondition` — [BakryEmery](BakryEmery.md) — **The carré du champ is non-negative for a diffusion generator.**
+- `IsDiffusion` — [BakryEmery](BakryEmery.md) — **The carré du champ is non-negative for a diffusion generator.**
+- `carreDuChamp_nonneg` — [BakryEmery](BakryEmery.md) — **The carré du champ is non-negative for a diffusion generator.**
+- `bakryEmery_condition_mono` — [BakryEmery](BakryEmery.md) — **The Bakry–Émery condition is monotone in the curvature**
+- `bakryEmery_iff_bochner` — [BakryEmery](BakryEmery.md) — **The Bakry–Émery condition is the Bochner inequality**
+- `bakryEmery_decay` — [BakryEmery](BakryEmery.md) — **The Grönwall decay**
+- `bakryEmery_spectral_gap_bochner` — [BakryEmery](BakryEmery.md) — **The integrated Bochner bound — the spectral-gap rung.**
+- `Gamma2Bilin` — [BakryEmeryLSI](BakryEmeryLSI.md) — **The Γ₂ ≥ κ·Γ step (Fisher-information decay).**
+- `BakryEmeryConditionBilin` — [BakryEmeryLSI](BakryEmeryLSI.md) — **The Γ₂ ≥ κ·Γ step (Fisher-information decay).**
+- `gamma2Bilin_diag` — [BakryEmeryLSI](BakryEmeryLSI.md) — **The Γ₂ ≥ κ·Γ step (Fisher-information decay).**
+- `fisherInformation` — [BakryEmeryLSI](BakryEmeryLSI.md) — **The Γ₂ ≥ κ·Γ step (Fisher-information decay).**
+- `bakryEmery_fisher_decay` — [BakryEmeryLSI](BakryEmeryLSI.md) — **The Γ₂ ≥ κ·Γ step (Fisher-information decay).**
+- `bakryEmery_logSobolev` — [BakryEmeryLSI](BakryEmeryLSI.md) — **The structural log-Sobolev rung**
+- `su2_log_sobolev_constant` — [BakryEmeryLSI](BakryEmeryLSI.md) — **The SU(2) log-Sobolev constant.**
+- `su2_log_sobolev` — [BakryEmeryLSI](BakryEmeryLSI.md) — **The `ym-log-sobolev` rung (SU(2) instantiation).**
+- `su2_poincare_gap` — [BakryEmeryLSI](BakryEmeryLSI.md) — **The SU(2) 1-plaquette Poincaré (spectral) gap**
+- `strong_coupling_contracts` — [BakryEmeryLSI](BakryEmeryLSI.md) — **The SU(2) strong-coupling contraction rate is below 1**
+- `strong_coupling_iterate_contracts` — [BakryEmeryLSI](BakryEmeryLSI.md) — **The block-spin iteration contracts to zero**
+- `besselI` — [Bessel](Bessel.md) — **Non-negativity of the modified Bessel function**
+- `besselI_nonneg` — [Bessel](Bessel.md) — **Non-negativity of the modified Bessel function**
+- `su2_coefficient_nonneg` — [Bessel](Bessel.md) — **The SU(2) character-expansion coefficient is non-negative**
+- `besselI_summable_of_nonneg` — [Bessel](Bessel.md) — **Strict positivity of the modified Bessel function**
+- `besselI_pos` — [Bessel](Bessel.md) — **Strict positivity of the modified Bessel function**
+- `jacobi_anger_real` — [Bessel](Bessel.md) — **Jacobi–Anger expansion (real form)**
+- `wilson_heat_kernel_chebyshev` — [Bessel](Bessel.md) — **The Wilson heat kernel's Chebyshev expansion**
+- `hTheta_character_orthogonality_ne` — [Bessel](Bessel.md) — **The `hΘ` character orthogonality (the real-name Peter–Weyl for the SU(2)/SO(3) trace)**
+- `hTheta_character_norm` — [Bessel](Bessel.md) — **The `hΘ` character norm**
+- `hTheta_character_mean` — [Bessel](Bessel.md) — **The `hΘ` character mean**
+- `wilson_heat_kernel_rank_one` — [Bessel](Bessel.md) — **The `hΘ` two-variable rank-one decomposition**
+- `heat_kernel_diagonal_expansion` — [Bessel](Bessel.md) — **The diagonal character-expansion evaluation.**
+- `integral_cos_of_ne_zero` — [Bessel](Bessel.md) — **The Fourier ingredient `∫₀^π cos(kθ) dθ = 0`**
+- `integral_cos_of_ne_zero_int` — [Bessel](Bessel.md) — **The ℤ Fourier ingredient `∫₀^π cos(kθ) dθ = 0`**
+- `sin_mul_sin_eq` — [Bessel](Bessel.md) — **The product-to-sum identity**
+- `su2_character_orthogonality_ne` — [Bessel](Bessel.md) — **The SU(2) `sin` character orthogonality (off-diagonal, `n ≠ m`)**
+- `su2_character_orthogonality_diag` — [Bessel](Bessel.md) — **The SU(2) `sin` character norm (diagonal)**
+- `heatKernelMassGap` — [Bessel](Bessel.md) — **The heat-kernel mass gap**
+- `poly_beats_exp` — [Bessel](Bessel.md) — **The polynomial beats the exponential (corrected)**
+- `integral_cos_n_zero` — [Bessel](Bessel.md) — **Interval cosine orthogonality**
+- `tsum_pow_two_mul_div_factorial` — [Bessel](Bessel.md) — **Bessel upper bound**
+- `besselI_le_exp_bound` — [Bessel](Bessel.md) — **Bessel upper bound**
+- `besselI_summable` — [Bessel](Bessel.md) — **The Bessel sequence is summable**
+- `integral_exp_cos_eq_pi_mul_besselI_zero` — [Bessel](Bessel.md) — **Jacobi–Anger integral representation of `I₀`**
+- `besselI_zero_le_exp` — [Bessel](Bessel.md) — **`I₀(x) ≤ eˣ`**
+- `integral_cos_succ_mul_cos` — [Bessel](Bessel.md) — **`∫₀^π cos((n+1)θ) cos θ dθ = π/2` if `n = 0`, else `0`**
+- `besselI_one_eq_integral` — [Bessel](Bessel.md) — **Jacobi–Anger for `I₁`**
+- `besselI_two_eq_integral` — [Bessel](Bessel.md) — **Jacobi–Anger for `I₂`**
+- `besselI_sub_le` — [Bessel](Bessel.md) — **`I₀(x) − I₁(x) ≥ 1/2 − 1/π`**
+- `heat_kernel_gap_exp_bound` — [Bessel](Bessel.md) — **The mass-gap exponential bound**
+- `heat_kernel_spectral_gap` — [Bessel](Bessel.md) — **Positivity of the mass gap**
+- `integral_exp_cos_mul_cos_two_pi` — [Bessel](Bessel.md) — **The full-circle `I₁` integral representation**
+- `integral_exp_cos_mul_sin_two_pi` — [Bessel](Bessel.md) — **The full-circle `sin` integral vanishes**
+- `heat_kernel_integral_two_pi_periodic` — [Bessel](Bessel.md) — **The `2π`-periodicity of the heat-kernel integrand**
+- `heat_kernel_eigenfunction_cos` — [Bessel](Bessel.md) — **The heat-kernel eigenfunction lemma (the spectral identification)**
+- `integral_exp_cos_two_pi` — [Bessel](Bessel.md) — **The vacuum eigenvalue**
+- `heat_kernel_spectral_identification` — [Bessel](Bessel.md) — **The spectral identification `λ₁ = I₁(2β)/I₀(2β)`**
+- `orthogonality_integral_evaluates_to_mass_gap` — [Bessel](Bessel.md) — **The orthogonality-integral normalization → the clean I₁/I₀ ratio.**
+- `su2_weyl_measure_normalized` — [Bessel](Bessel.md) — **The SU(2) Weyl (Haar) measure is normalized**
+- `blockSpin_average_bound` — [Bessel](Bessel.md) — **The block-spin average (the RG step's renormalised density) is bounded**
+- `su2_character_orthonormal` — [Bessel](Bessel.md) — **The SU(2) character orthonormality (Weyl form)**
+- `su2_char2_triple` — [Bessel](Bessel.md) — **The n=2 character (triple-angle)**
+- `integral_cos_zero_pi` — [BesselIntegral](BesselIntegral.md) — **The Wallis recurrence**
+- `integral_cos_sq_pi` — [BesselIntegral](BesselIntegral.md) — **The Wallis recurrence**
+- `wallis_recurrence` — [BesselIntegral](BesselIntegral.md) — **The Wallis recurrence**
+- `wallis_closed` — [BesselIntegral](BesselIntegral.md) — **The closed Wallis form**
+- `integral_cos_odd_pow` — [BesselIntegral](BesselIntegral.md) — **The odd powers integrate to zero**
+- `integral_tsum_exp_cos` — [BesselIntegral](BesselIntegral.md) — **The term-by-term integration of the exp series on [0, π]**
+- `tsum_even_cos_eq_besselI0` — [BesselIntegral](BesselIntegral.md) — **The even terms give the Bessel series**
+- `tsum_exp_cos_coeff` — [BesselIntegral](BesselIntegral.md) — **The full coefficient identity**
+- `integral_exp_cos_eq_besselI0` — [BesselIntegral](BesselIntegral.md) — **The Jacobi–Anger n=0 projection**
+- `integral_tsum_exp_cos_mul_cos` — [BesselIntegral](BesselIntegral.md) — **The term-by-term integration of the exp series × cos on [0, π]**
+- `tsum_exp_cos_mul_cos_coeff` — [BesselIntegral](BesselIntegral.md) — **The n=1 coefficient identity**
+- `integral_exp_cos_mul_cos_eq_besselI1` — [BesselIntegral](BesselIntegral.md) — **The Jacobi–Anger n=1 projection**
+- `besselI0_hasDerivAt` — [BesselIntegral](BesselIntegral.md) — **The derivative recurrence `I₀′ = I₁`**
+- `integral_sin_sq_exp_cos` — [BesselIntegral](BesselIntegral.md) — **The second derivative recurrence's key integral**
+- `besselI1_hasDerivAt` — [BesselIntegral](BesselIntegral.md) — **The second derivative recurrence `I₁′ = I₀ − I₁/β`**
+- `bessel_ratio_hasDerivAt` — [BesselIntegral](BesselIntegral.md) — **The Riccati equation for the Bessel ratio**
+- `activity_hasDerivAt` — [BesselIntegral](BesselIntegral.md) — **The Riccati equation for the activity**
+- `besselI1_lt_besselI0` — [BesselIntegral](BesselIntegral.md) — **The Bessel order `I₁ < I₀` for all β > 0**
+- `barrier_hasDerivAt` — [BesselIntegral](BesselIntegral.md) — **The derivative of the barrier**
+- `besselI0_continuous` — [BesselIntegral](BesselIntegral.md) — **Continuity of `I₀`**
+- `besselI1_continuousOn_Ici_one` — [BesselIntegral](BesselIntegral.md) — **Continuity of `I₁` on `[1, ∞)`**
+- `barrier_pos` — [BesselIntegral](BesselIntegral.md) — **The barrier positivity**
+- `bessel_activity_le_one_div_beta` — [BesselIntegral](BesselIntegral.md) — **The concentration bound**
+- `bessel_ratio_I2_I1_lt_two_div_beta` — [BesselIntegral](BesselIntegral.md) — **The full SU(2) plaquette concentration**
+- `no_crossing_barrier` — [BesselIntegral](BesselIntegral.md) — **No-crossing barrier**
+- `besselI_zero_zero` — [BesselIntegral](BesselIntegral.md) — **The Amos sign analysis**
+- `besselI_one_zero` — [BesselIntegral](BesselIntegral.md) — **The Amos sign analysis**
+- `besselI1_continuousOn_Icc` — [BesselIntegral](BesselIntegral.md) — **The Amos sign analysis**
+- `amos_sign` — [BesselIntegral](BesselIntegral.md) — **The Amos sign analysis**
+- `besselI1_continuousOn_symm` — [BesselIntegral](BesselIntegral.md) — **The Amos bound**
+- `besselI1_continuous` — [BesselIntegral](BesselIntegral.md) — **The Amos bound**
+- `besselI0_pos_all` — [BesselIntegral](BesselIntegral.md) — **The Amos bound**
+- `bessel_ratio_continuous` — [BesselIntegral](BesselIntegral.md) — **The Amos bound**
+- `bessel_ratio_zero` — [BesselIntegral](BesselIntegral.md) — **The Amos bound**
+- `besselI_one_div_besselI_zero_le_x_div_x_add_half` — [BesselIntegral](BesselIntegral.md) — **The Amos bound**
+- `heat_kernel_gap_poly` — [BesselIntegral](BesselIntegral.md) — **The sharp polynomial bound**
+- `heat_kernel_gap_sharp` — [BesselIntegral](BesselIntegral.md) — **The sharp coefficient `A = 1/2`**
+- `transfer_matrix_power_summable` — [BesselIntegral](BesselIntegral.md) — **The transfer-matrix decay is summable**
+- `su2_log_gap_pos` — [BesselIntegral](BesselIntegral.md) — **The SU(2) log mass gap is positive**
+- `su2_mayer_series_converges` — [BesselIntegral](BesselIntegral.md) — **The SU(2) cluster/Mayer series converges**
+- `heat_kernel_gap_tendsto_zero` — [BesselIntegral](BesselIntegral.md) — **The bare lattice gap vanishes in the continuum limit**
+- `naive_scale_ratio_lower_bound` — [BesselIntegral](BesselIntegral.md) — **The naive scale-matching ratio grows exponentially**
+- `physical_mass_scale_bounds` — [BesselIntegral](BesselIntegral.md) — **The correct scale-matching: the physical mass `β·(1 − I₁/I₀)` is finite and positive.**
+- `physical_mass_lower_bound_tendsto` — [BesselIntegral](BesselIntegral.md) — **The physical-mass lower bound converges to `1/4`**
+- `bessel_ratio_lower_sign` — [BesselIntegral](BesselIntegral.md) — **The lower-barrier sign**
+- `bessel_ratio_ge_x_div_x_add_three` — [BesselIntegral](BesselIntegral.md) — **The lower bound on the Bessel ratio**
+- `no_crossing_barrier_from` — [BesselIntegral](BesselIntegral.md) — **The restart no-crossing barrier**
+- `bessel_ratio_inv_hasDerivAt` — [BesselIntegral](BesselIntegral.md) — **The Riccati equation for the reciprocal ratio `Φ = I₀/I₁`**
+- `bessel_binomial_convolution` — [BesselIntegral](BesselIntegral.md) — **The Chu–Vandermonde convolution for the Bessel square**
+- `bessel_chu_vandermonde_real` — [BesselIntegral](BesselIntegral.md) — **The Chu–Vandermonde identity in factorial form**
+- `bessel_turan_weighted_sum` — [BesselIntegral](BesselIntegral.md) — **The clean reduction identity**
+- `besselI_one_sq_eq_series` — [BesselIntegral](BesselIntegral.md) — **The Bessel-square product formula**
+- `bessel_binomial_convolution_I0I2` — [BesselIntegral](BesselIntegral.md) — **The Chu–Vandermonde convolution for `I₀I₂`**
+- `bessel_chu_vandermonde_I0I2` — [BesselIntegral](BesselIntegral.md) — **The Chu–Vandermonde for `I₀I₂` in factorial form**
+- `besselI_zero_mul_two_eq_series` — [BesselIntegral](BesselIntegral.md) — **The `I₀I₂` product formula**
+- `besselI_turan_series` — [BesselIntegral](BesselIntegral.md) — **The Turán series**
+- `besselI_turan_pos` — [BesselIntegral](BesselIntegral.md) — **The Turán inequality**
+- `besselI2_hasDerivAt` — [BesselIntegral](BesselIntegral.md) — **The derivative of `I₂`**
+- `bessel_double_ratio_deriv` — [BesselIntegral](BesselIntegral.md) — **The double-ratio cubic nullcline**
+- `besselI_two_le_three_div_22` — [BesselIntegral](BesselIntegral.md) — **The pointwise bounds for the seed**
+- `besselI_one_ge_nine_div_sixteen` — [BesselIntegral](BesselIntegral.md) — **The seed lower bound**
+- `besselI_sharp_seed` — [BesselIntegral](BesselIntegral.md) — **The sharp-bound seed at `x = 1`**
+- `sharp_cubic_no_crossing_sign` — [BesselIntegral](BesselIntegral.md) — **The no-crossing sign**
+- `sharp_cubic_nonpos` — [BesselIntegral](BesselIntegral.md) — **The sharp cubic holds**
+- `sharp_gap_upper` — [BesselIntegral](BesselIntegral.md) — **The sharp upper bound on the gap**
+- `physical_mass_tendsto_sharp` — [BesselIntegral](BesselIntegral.md) — **The sharp cutoff-independence**
+- `physical_correlation_length_diverges` — [BesselIntegral](BesselIntegral.md) — **The physical correlation length diverges in the continuum limit**
+- `rescaled_two_point_converges` — [BesselIntegral](BesselIntegral.md) — **The rescaled two-point function converges pointwise**
+- `continuum_mass_gap_pos` — [BesselIntegral](BesselIntegral.md) — **The continuum mass gap is positive**
+- `continuum_mass_eq_quarter` — [BesselIntegral](BesselIntegral.md) — **The continuum mass is the sharp value `1/4`**
+- `running_coupling_ratio_tendsto_one` — [BesselIntegral](BesselIntegral.md) — **The running-coupling ratio tends to `1`**
+- `besselI_one_ge_half_mul` — [BesselIntegral](BesselIntegral.md) — **The leading-term lower bound**
+- `bessel_factorial_identity` — [BesselRecurrence](BesselRecurrence.md) — **The telescoping sum**
+- `bessel_term_identity` — [BesselRecurrence](BesselRecurrence.md) — **The telescoping sum**
+- `bessel_telescope_sum` — [BesselRecurrence](BesselRecurrence.md) — **The telescoping sum**
+- `besselPartial` — [BesselRecurrence](BesselRecurrence.md) — **The finite Bessel recurrence**
+- `bessel_recurrence_partial` — [BesselRecurrence](BesselRecurrence.md) — **The finite Bessel recurrence**
+- `besselPartial_tendsto` — [BesselRecurrence](BesselRecurrence.md) — **The full Bessel recurrence**
+- `bessel_recurrence` — [BesselRecurrence](BesselRecurrence.md) — **The full Bessel recurrence**
+- `besselI2_lt_besselI0` — [BesselRecurrence](BesselRecurrence.md) — **The modified Bessel functions are decreasing in order**
+- `besselPartial_hasDerivAt` — [BesselRecurrence](BesselRecurrence.md) — **The order monotonicity for strong coupling**
+- `besselI1_lt_besselI0_of_le_two` — [BesselRecurrence](BesselRecurrence.md) — **The order monotonicity for strong coupling**
+- `su2_weyl_integral_heat_kernel` — [BesselRecurrence](BesselRecurrence.md) — **The SU(2) Weyl integral of the heat kernel**
+- `blockSpin_partition_ge_one` — [BesselRecurrence](BesselRecurrence.md) — **The RG step's partition function is bounded below by `1`**
+- `su2_cos_two_moment` — [BesselRecurrence](BesselRecurrence.md) — **The `cos(2θ)` Weyl moment**
+- `integral_sin_nat` — [BesselRecurrence](BesselRecurrence.md) — **The basic sine integral**
+- `su2_sin_odd_moment` — [BesselRecurrence](BesselRecurrence.md) — **The odd sine Weyl moment**
+- `su2_cos_moment_ne_two` — [BesselRecurrence](BesselRecurrence.md) — **The `cos(nθ)` Weyl moment vanishes for `n ≠ 0, 2`**
+- `integral_cos_succ_mul_cos_two_shift` — [BesselRecurrence](BesselRecurrence.md) — **The shifted `cos(2θ₁)` projection of a cosine mode**
+- `bessel_factorial_identity_general` — [BesselRecurrence](BesselRecurrence.md) — **The general Bessel factorial identity**
+- `bessel_recurrence_general` — [BesselRecurrence](BesselRecurrence.md) — **The general Bessel recurrence**
+- `integral_cos_succ_mul_cos_n` — [BesselRecurrence](BesselRecurrence.md) — **The general cosine orthogonality**
+- `besselI_eq_integral_general` — [BesselRecurrence](BesselRecurrence.md) — **The general Jacobi–Anger moment**
+- `weyl_character_coefficient` — [BesselRecurrence](BesselRecurrence.md) — **The SU(2) Weyl character coefficient**
+- `besselI_mul_succ_summable` — [BesselRecurrence](BesselRecurrence.md) — **The derivative series is summable**
+- `weyl_character_formula` — [BesselRecurrence](BesselRecurrence.md) — **The SU(2) Weyl character formula**
+- `su2_char_conv_one` — [BesselRecurrence](BesselRecurrence.md) — **The torus-diagonal n=1 SU(2) character convolution**
+- `cos_phi_orthogonality` — [BesselRecurrence](BesselRecurrence.md) — **The φ-angle cosine orthogonality**
+- `su2_pseudoreality_scalar` — [BesselRecurrence](BesselRecurrence.md) — **The SU(2) pseudoreality scalar**
+- `su2_trace_sq_weyl_eq_neg_one` — [BesselRecurrence](BesselRecurrence.md) — **The trace form of the SU(2) pseudoreality**
+- `su2_trace_weyl_eq_zero` — [BesselRecurrence](BesselRecurrence.md) — **The scalar `∫ Tr(U₂) = 0`**
+- `su2_cos_sq_weyl_moment` — [BesselRecurrence](BesselRecurrence.md) — **The S³ moment `∫ x₀² = 1/4` in the Weyl form**
+- `integral_cos_full_period_zero` — [BesselRecurrence](BesselRecurrence.md) — **The full-period cosine integral**
+- `integral_sin_full_period_zero` — [BesselRecurrence](BesselRecurrence.md) — **The full-period sine integral**
+- `integral_cos_mul_sin_zero` — [BesselRecurrence](BesselRecurrence.md) — **The θ₂ odd moment**
+- `su2_sq_scalar_weyl` — [BesselRecurrence](BesselRecurrence.md) — **The scalar part of the pseudoreality**
+- `integral_sin_eq_two` — [BesselRecurrence](BesselRecurrence.md) — **The S² area factor**
+- `su2_direction_moment_u1` — [BesselRecurrence](BesselRecurrence.md) — **The S² direction moment `∫ u₁ = 0`**
+- `su2_direction_moment_u2` — [BesselRecurrence](BesselRecurrence.md) — **The S² direction moment `∫ u₂ = 0`**
+- `su2_direction_moment_u3` — [BesselRecurrence](BesselRecurrence.md) — **The S² direction moment `∫ u₃ = 0`**
+- `su2_sq_scalar_nested` — [BesselRecurrence](BesselRecurrence.md) — **The scalar part of the pseudoreality (nested)**
+- `su2_odd_moment_u1_nested` — [BesselRecurrence](BesselRecurrence.md) — **The trace-zero odd moment (u₁, nested)**
+- `su2_odd_moment_u2_nested` — [BesselRecurrence](BesselRecurrence.md) — **The trace-zero odd moment (u₂, nested)**
+- `su2_odd_moment_u3_nested` — [BesselRecurrence](BesselRecurrence.md) — **The trace-zero odd moment (u₃, nested)**
+- `integral_add_const_sin_period` — [BesselRecurrence](BesselRecurrence.md) — **The φ-period helper**
+- `su2_sphere_sq_entry_00_integral` — [BesselRecurrence](BesselRecurrence.md) — **The matrix pseudoreality's `(0,0)` entry**
+- `integral_add_const_cos_period` — [BesselRecurrence](BesselRecurrence.md) — **The φ-period helper (cosine)**
+- `su2_sphere_sq_entry_11_integral` — [BesselRecurrence](BesselRecurrence.md) — **The matrix pseudoreality's `(1,1)` entry**
+- `su2_sphere_sq_entry_01_integral` — [BesselRecurrence](BesselRecurrence.md) — **The matrix pseudoreality's `(0,1)` entry**
+- `su2_sphere_sq_entry_10_integral` — [BesselRecurrence](BesselRecurrence.md) — **The matrix pseudoreality's `(1,0)` entry**
+- `su2_sphere_sq_integral` — [BesselRecurrence](BesselRecurrence.md) — **The SU(2) matrix pseudoreality (unnormalized)**
+- `integral_cos_sq_sin` — [BesselRecurrence](BesselRecurrence.md) — **The direction moment `∫ cos²θ·sin θ = 2/3`**
+- `integral_sin_four` — [BesselRecurrence](BesselRecurrence.md) — **The θ₁ moment `∫ sin⁴θ = 3π/8`**
+- `su2_direction_moment_x1_sq` — [BesselRecurrence](BesselRecurrence.md) — **The S³ direction moment `∫ x₁² = 1/4`**
+- `su2_direction_moment_x1x2_zero` — [BesselRecurrence](BesselRecurrence.md) — **The off-diagonal direction moments `∫ x₁x₂ = ∫ x₁x₃ = ∫ x₂x₃ = 0`**
+- `su2_trace_conj_integral` — [BesselRecurrence](BesselRecurrence.md) — **The trace form of the general pseudoreality (unnormalized)**
+- `su2_x0_sq_nested` — [BesselRecurrence](BesselRecurrence.md) — **The unnormalized `∫x₀²` nested moment**
+- `su2_x0_sq_matrix` — [BesselRecurrence](BesselRecurrence.md) — **The scalar coefficient matrix integral**
+- `su2_odd_conj_matrix` — [BesselRecurrence](BesselRecurrence.md) — **The odd (anti-commutator) matrix integral**
+- `integral_cos_two_full_period_zero` — [BesselRecurrence](BesselRecurrence.md) — **The unnormalized diagonal direction moments**
+- `integral_sin_cube` — [BesselRecurrence](BesselRecurrence.md) — **The unnormalized diagonal direction moments**
+- `integral_cos_sq_full` — [BesselRecurrence](BesselRecurrence.md) — **The unnormalized diagonal direction moments**
+- `integral_sin_sq_full` — [BesselRecurrence](BesselRecurrence.md) — **The unnormalized diagonal direction moments**
+- `su2_direction_moment_x1_sq_unnorm` — [BesselRecurrence](BesselRecurrence.md) — **The unnormalized diagonal direction moments**
+- `su2_direction_moment_x2_sq_unnorm` — [BesselRecurrence](BesselRecurrence.md) — **The unnormalized diagonal direction moment**
+- `su2_direction_moment_x3_sq_unnorm` — [BesselRecurrence](BesselRecurrence.md) — **The unnormalized diagonal direction moment**
+- `su2_xbx_matrix` — [BesselRecurrence](BesselRecurrence.md) — **The X·B·X direction-moment integral**
+- `su2_conj_integral` — [BesselRecurrence](BesselRecurrence.md) — **The full general pseudoreality (unnormalized)**
+- `integral_cos_two_half_period_zero` — [BesselRecurrence](BesselRecurrence.md) — **The S³ volume**
+- `integral_sin_sq_half` — [BesselRecurrence](BesselRecurrence.md) — **The S³ volume**
+- `su2_volume_nested` — [BesselRecurrence](BesselRecurrence.md) — **The S³ volume**
+- `su2_trace_conj_AB_integral` — [BesselRecurrence](BesselRecurrence.md) — **The `∫ Tr(U₂AU₂B)` integral**
+- `su2_char_conv_n1` — [BesselRecurrence](BesselRecurrence.md) — **The n=1 character convolution**
+- `su2_char_sq_moment` — [BesselRecurrence](BesselRecurrence.md) — **The second character moment**
+- `su2_coupling_advance_x2` — [BesselRecurrence](BesselRecurrence.md) — **The coupling-advance x² coefficient**
+- `su2_u2_first_moment_zero` — [BesselRecurrence](BesselRecurrence.md) — **The first moment `∫ U₂ dU₂ = 0`**
+- `su2_trace_first_moment_zero` — [BesselRecurrence](BesselRecurrence.md) — **The trace first moment**
+- `su2_effective_plaquette_weight` — [BesselRecurrence](BesselRecurrence.md) — **The effective-plaquette weight**
+- `integral_cos_four_half_period_zero` — [BesselRecurrence](BesselRecurrence.md) — **The 4th-order x₀ moment**
+- `integral_cos_sq_two_half` — [BesselRecurrence](BesselRecurrence.md) — **The 4th-order x₀ moment**
+- `integral_cos_sq_sin_sq` — [BesselRecurrence](BesselRecurrence.md) — **The 4th-order x₀ moment**
+- `integral_cos_four_sin_sq` — [BesselRecurrence](BesselRecurrence.md) — **The 4th-order x₀ moment**
+- `integral_cos_sq_sin_four` — [BesselRecurrence](BesselRecurrence.md) — **The nested 4th-order x₀ moment**
+- `su2_x0_four_nested` — [BesselRecurrence](BesselRecurrence.md) — **The nested 4th-order x₀ moment**
+- `su2_direction_moment_x0_sq_x1_sq` — [BesselRecurrence](BesselRecurrence.md) — **The cross moment `∫x₀²x₁²`**
+- `su2_direction_moment_x0_sq_x2_sq` — [BesselRecurrence](BesselRecurrence.md) — **The cross moment `∫x₀²x₂²`**
+- `su2_direction_moment_x0_sq_x3_sq` — [BesselRecurrence](BesselRecurrence.md) — **The cross moment `∫x₀²x₃²`**
+- `su2_char_conv_torus_diag` — [BesselRecurrence](BesselRecurrence.md) — **The n-th torus convolution (diagonal, `n = m`)**
+- `su2_cos_phi_orthogonality_n` — [BesselRecurrence](BesselRecurrence.md) — **The n-th φ-angle cosine orthogonality**
+- `su2_char2_sq_moment` — [BesselRecurrence](BesselRecurrence.md) — **The n=2 character norm**
+- `integral_sin_six` — [BesselRecurrence](BesselRecurrence.md) — **The 4th-order direction moment `∫x₁⁴`**
+- `integral_cos_four_sin` — [BesselRecurrence](BesselRecurrence.md) — **The 4th-order direction moment `∫x₁⁴`**
+- `integral_cos_sq_sin_cube` — [BesselRecurrence](BesselRecurrence.md) — **The 4th-order direction moment `∫x₁⁴`**
+- `su2_direction_moment_x1_four` — [BesselRecurrence](BesselRecurrence.md) — **The 4th-order direction moment `∫x₁⁴`**
+- `su2_direction_moment_x1_sq_x2_sq` — [BesselRecurrence](BesselRecurrence.md) — **The 4th-order cross direction moment `∫x₁²x₂²`**
+- `su2_char2_mean` — [BesselRecurrence](BesselRecurrence.md) — **The n=2 character mean**
+- `su2_conj_inv_integral` — [BesselRecurrence](BesselRecurrence.md) — **The conjugation average**
+- `su2_4link_term1` — [BesselRecurrence](BesselRecurrence.md) — **The 4-link term 1 (x₀⁴)**
+- `su2_4link_term5` — [BesselRecurrence](BesselRecurrence.md) — **The 4-link term 5 (4th-order)**
+- `su2_x0_sq_conj` — [BesselRecurrence](BesselRecurrence.md) — **The generic cross-moment contraction**
+- `su2_4link_trace_integral` — [BesselRecurrence](BesselRecurrence.md) — **The 4-link trace integral**
+- `su2_4link_matrix5` — [BesselRecurrence](BesselRecurrence.md) — **The 4th-order matrix term**
+- `su2_4link4_trace_integral` — [BesselRecurrence](BesselRecurrence.md) — **The 4-matrix 4-link trace integral**
+- `su2_4link4_AA_BB` — [BesselRecurrence](BesselRecurrence.md) — **The 4-link AABB specialization**
+- `su2_trace_conj_inv` — [BesselRecurrence](BesselRecurrence.md) — **The conjugation-average trace**
+- `su2_trace_fourth_moment` — [BesselRecurrence](BesselRecurrence.md) — **The 4th-order trace moment**
+- `su2_char2_conv` — [BesselRecurrence](BesselRecurrence.md) — **The n=2 character convolution**
+- `su2_char_fusion` — [BesselRecurrence](BesselRecurrence.md) — **The character fusion (Chebyshev recurrence)**
+- `su2_chebyshev_phi_integral_2` — [BesselRecurrence](BesselRecurrence.md) — **The φ-integral of `U₂`**
+- `blockSpin` — [BlockSpin](BlockSpin.md) — **The block-spin preserves the total holonomy**
+- `blockSpin_preserves_holonomy` — [BlockSpin](BlockSpin.md) — **The block-spin preserves the total holonomy**
+- `blockSpin_lipschitz` — [BlockSpin](BlockSpin.md) — **The block-spin map is 1-Lipschitz in the metric group**
+- `blockSpin_contracts_two` — [BlockSpin](BlockSpin.md) — **The block-spin contracts a uniform fine-field distance by `2`**
+- `blockSpin_average_pos` — [BlockSpin](BlockSpin.md) — **The block-spin RG average's weight is positive**
+- `su2_full_generator` — [BochnerIdentity](BochnerIdentity.md) — **The Bochner formula (the statement, corrected)**
+- `BochnerFormulaSu2` — [BochnerIdentity](BochnerIdentity.md) — **The Bochner formula (the statement, corrected)**
+- `Su2BochnerIdentity` — [BochnerIdentity](BochnerIdentity.md) — **The SU(2) Bochner identity (the statement)**
+- `Su2GoodSetCurvature` — [BochnerIdentity](BochnerIdentity.md) — **The Bochner identity implies the good-set curvature**
+- `chsh` — [CHSH](CHSH.md) — **CHSH inequality (local bound).**
+- `chsh_local_bound` — [CHSH](CHSH.md) — **CHSH inequality (local bound).**
+- `abs_add_abs_sub_le_two` — [CHSH](CHSH.md) — **CHSH inequality (general / local-realism bound).**
+- `chsh_local_bound_general` — [CHSH](CHSH.md) — **CHSH inequality (general / local-realism bound).**
+- `antisymm_diagonal_eq_zero` — [CayleyGeneral](CayleyGeneral.md)
+- `prod_support_apply_inv_eq_neg_pow` — [CayleyGeneral](CayleyGeneral.md)
+- `prod_support_apply_eq_neg_inv_of_odd` — [CayleyGeneral](CayleyGeneral.md)
+- `prod_support_apply_eq_neg_inv_of_odd_cycle` — [CayleyGeneral](CayleyGeneral.md)
+- `sign_inv_eq_sign` — [CayleyGeneral](CayleyGeneral.md)
+- `sign_fixedPointFree_involution` — [CayleyGeneral](CayleyGeneral.md)
+- `prod_mul_disjoint_support` — [CayleyGeneral](CayleyGeneral.md)
+- `prod_mul_disjoint_support_full` — [CayleyGeneral](CayleyGeneral.md)
+- `twin_sign_eq_product_neg` — [CayleyGeneral](CayleyGeneral.md)
+- `sign_odd_cycle_eq_one` — [CayleyGeneral](CayleyGeneral.md)
+- `reverseZeroCycle` — [CayleyGeneral](CayleyGeneral.md)
+- `reverseZeroCycle_cycleOf_zero` — [CayleyGeneral](CayleyGeneral.md)
+- `reverseZeroCycle_involution` — [CayleyGeneral](CayleyGeneral.md)
+- `reverseZeroCycle_term_neg` — [CayleyGeneral](CayleyGeneral.md)
+- `prod_univ_eq_prod_support` — [CayleyGeneral](CayleyGeneral.md)
+- `reverseZeroCycle_support` — [CayleyGeneral](CayleyGeneral.md)
+- `reverseZeroCycle_term_neg_univ` — [CayleyGeneral](CayleyGeneral.md)
+- `matchingUpperSupport` — [CayleyGeneral](CayleyGeneral.md)
+- `matchingUpperSupport_card` — [CayleyGeneral](CayleyGeneral.md)
+- `matchingCrossings` — [CayleyMatching](CayleyMatching.md) — **2×2 base**
+- `matchingSign` — [CayleyMatching](CayleyMatching.md) — **2×2 base**
+- `matchingTerm` — [CayleyMatching](CayleyMatching.md) — **2×2 base**
+- `matchingSign_eq_one_of_two` — [CayleyMatching](CayleyMatching.md) — **2×2 base**
+- `sigma4` — [CayleyMatching](CayleyMatching.md) — **Atomic unit of the bijection (4-cycle):**
+- `atomic4_weight` — [CayleyMatching](CayleyMatching.md) — **Atomic unit of the bijection (4-cycle):**
+- `volumeUniformJoin` — [ClayReduction](ClayReduction.md) — **The volume-uniform continuum join (the open Clay rung).**
+- `osWightmanReconstruction` — [ClayReduction](ClayReduction.md) — **The Osterwalder-Schrader reconstruction (1973/75)**
+- `existence_reduction` — [ClayReduction](ClayReduction.md) — **The existence reduction**
+- `cluster_expansion_converges_iff` — [ClusterExpansion](ClusterExpansion.md) — **The exponential of the connected part converges (the cluster-expansion identity)**
+- `exp_of_summable_tendsto` — [ClusterExpansion](ClusterExpansion.md) — **The exponential of the connected part converges (the cluster-expansion identity)**
+- `connected2pt` — [ClusteringGap](ClusteringGap.md) — **M2, the algebraic heart of the clustering ⟺ gap bridge.**
+- `connected2pt_eq_spower` — [ClusteringGap](ClusteringGap.md) — **M2, the algebraic heart of the clustering ⟺ gap bridge.**
+- `zeroMomentumWinding` — [CollectiveInstanton](CollectiveInstanton.md) — **The collective (zero-momentum) action**
+- `collective_action` — [CollectiveInstanton](CollectiveInstanton.md) — **The collective (zero-momentum) action**
+- `collectiveAction` — [CollectiveInstanton](CollectiveInstanton.md) — **The full-lattice collective partition function is positive**
+- `collectiveAction_eq_sum` — [CollectiveInstanton](CollectiveInstanton.md) — **The full-lattice collective partition function is positive**
+- `collectivePartition_pos` — [CollectiveInstanton](CollectiveInstanton.md) — **The full-lattice collective partition function is positive**
+- `connected_npoint_converges` — [ConnectedNPoint](ConnectedNPoint.md) — **The interacting connected n-point converges (the cluster-expansion identity).**
+- `field_space_gauge_fixing_well_defined` — [ConnectedNPoint](ConnectedNPoint.md) — **The gauge-invariant field space (the orbit space `𝒜/𝒢`) is well-defined.**
+- `field_space_continuum_mass_gap` — [ConnectedNPoint](ConnectedNPoint.md) — **The Yang–Mills field space on ℝ⁴ carries a positive mass gap.**
+- `ym_measure_mass_gap` — [ConnectedNPoint](ConnectedNPoint.md) — **The Yang–Mills measure on the orbit space `𝒜/𝒢` is well-defined and carries a positive mass gap.**
+- `animal_bound_mass_gap` — [ConnectedNPoint](ConnectedNPoint.md) — **The animal bound closes the non-abelian mass gap.**
+- `animal_bound_spectral_gap` — [ConnectedNPoint](ConnectedNPoint.md) — **The animal bound + the spectral (Hilbert-Pólya / Riemann) concept close the non-abelian gap.**
+- `su2_spectral_gap_unconditional` — [ConnectedNPoint](ConnectedNPoint.md) — **The unconditional SU(2) spectral gap.**
+- `anyG_spectral_gap` — [ConnectedNPoint](ConnectedNPoint.md) — **The any-G spectral gap.**
+- `OSAxioms` — [ConstructiveQFT](ConstructiveQFT.md) — **The Osterwalder–Schrader axioms (lattice / finite-dimensional form).**
+- `reflectionPositivity` — [ConstructiveQFT](ConstructiveQFT.md) — **Reflection positivity (OS2) alone.**
+- `os_reconstruction_spectral_condition` — [ConstructiveQFT](ConstructiveQFT.md) — **The reconstruction — the spectral half.**
+- `os_reconstruction_mass_gap` — [ConstructiveQFT](ConstructiveQFT.md) — **The reconstruction — the mass-gap half.**
+- `thermodynamic_limit_mass_gap` — [ConstructiveQFT](ConstructiveQFT.md) — **The thermodynamic limit (the construction's infinite-volume passage).**
+- `luscher_finite_size` — [ConstructiveQFT](ConstructiveQFT.md) — **The Lüscher finite-size formula (the thermodynamic limit with an explicit rate).**
+- `volume_independent_is_volume_uniform` — [ConstructiveQFT](ConstructiveQFT.md) — **A volume-independent positive quantity is a volume-uniform lower bound.**
+- `mass_gap_from_volume_independent_tension` — [ConstructiveQFT](ConstructiveQFT.md) — **The Coulomb route closes the thermodynamic limit.**
+- `two_state_dirichlet_identity` — [ConstructiveQFT](ConstructiveQFT.md) — **The 2-state Dirichlet identity (the explicit gap mechanism).**
+- `two_state_gap` — [ConstructiveQFT](ConstructiveQFT.md) — **The 2-state gap is `2·p`**
+- `dirichlet_identity` — [ConstructiveQFT](ConstructiveQFT.md) — **The Dirichlet identity (the general mixing-rate gap).**
+- `mixing_gap_bound` — [ConstructiveQFT](ConstructiveQFT.md) — **The mixing gap bound (the explicit volume-uniform lower bound).**
+- `spread_pos_of_nonconstant` — [ConstructiveQFT](ConstructiveQFT.md) — **The spread is positive on non-constant vectors**
+- `mass_gap_from_mixing` — [ConstructiveQFT](ConstructiveQFT.md) — **The finite-dimensional mass gap.**
+- `mixing_positive` — [ConstructiveQFT](ConstructiveQFT.md) — **The mixing positivity (the physical input).**
+- `mayer_series_converges` — [ConstructiveQFT](ConstructiveQFT.md) — **The cluster-expansion convergence (the construction's first rung).**
+- `clustering_gives_activity_bound` — [ConstructiveQFT](ConstructiveQFT.md) — **The clustering rate gives the cluster-activity bound.**
+- `clustering_implies_cluster_expansion` — [ConstructiveQFT](ConstructiveQFT.md) — **The clustering implies the cluster expansion converges**
+- `mass_gap_from_hypotheses` — [ConstructiveQFT](ConstructiveQFT.md) — **The finite-β mass gap from the physical hypotheses.**
+- `physical_mass_gap_constant` — [ConstructiveQFT](ConstructiveQFT.md) — **The last rung's scaling: the continuum limit.**
+- `physical_mass_gap_constant_pos` — [ConstructiveQFT](ConstructiveQFT.md) — **The last rung's positivity:**
+- `ym_spectral_decomposition_governs_correlation` — [ConstructiveQFT](ConstructiveQFT.md) — **The spectral decomposition from the Haar + Wilson + gauge constraints, and the transfer operator governs the Yang–Mills correlation functions.**
+- `gibbs_moment_wightman_hilbert` — [ContinuumWightman](ContinuumWightman.md) — **W0 (positivity) for the continuum object**
+- `gibbs_moment_wightman_locality` — [ContinuumWightman](ContinuumWightman.md) — **W3 (locality) for the continuum object**
+- `continuum_wightman_covariance` — [ContinuumWightman](ContinuumWightman.md) — **W1 (covariance) for the ℝ continuum Wilson heat kernel**
+- `continuum_wightman_locality` — [ContinuumWightman](ContinuumWightman.md) — **W3 (locality) for the ℝ continuum Wilson heat kernel**
+- `continuum_wightman_vacuum` — [ContinuumWightman](ContinuumWightman.md) — **W4 (vacuum) for the ℝ continuum Wilson heat kernel**
+- `continuum_wightman_reconstruction` — [ContinuumWightman](ContinuumWightman.md) — **The full OS ⟹ Wightman reconstruction for the ℝ continuum (rung B)**
+- `WightmanCovariance4` — [ContinuumWightman](ContinuumWightman.md) — **W1 (Minkowski covariance) on ℝ⁴**
+- `wilsonHeatKernel4` — [ContinuumWightman](ContinuumWightman.md) — **The 4D Wilson heat kernel**
+- `continuum_wightman_covariance4` — [ContinuumWightman](ContinuumWightman.md) — **W1 (covariance) on ℝ⁴**
+- `continuum_wightman_locality4` — [ContinuumWightman](ContinuumWightman.md) — **W3 (locality) on ℝ⁴**
+- `continuum_wightman_vacuum4` — [ContinuumWightman](ContinuumWightman.md) — **W4 (vacuum) on ℝ⁴**
+- `continuum_wightman_reconstruction4` — [ContinuumWightman](ContinuumWightman.md) — **The full OS ⟹ Wightman reconstruction on ℝ⁴**
+- `cos_mul_cos` — [CosPowers](CosPowers.md) — **The square of the cosine kernel is positive-definite**
+- `const_kernel_posdef` — [CosPowers](CosPowers.md) — **The square of the cosine kernel is positive-definite**
+- `cos_double_posdef` — [CosPowers](CosPowers.md) — **The square of the cosine kernel is positive-definite**
+- `cos_sq_kernel_posdef` — [CosPowers](CosPowers.md) — **The square of the cosine kernel is positive-definite**
+- `cos_product_posdef` — [CosPowers](CosPowers.md) — **The pointwise product of two cosine kernels is positive-definite**
+- `heat_kernel_truncated_posdef` — [CosPowers](CosPowers.md) — **The truncated Wilson heat kernel is positive-definite**
+- `cos_scaled_posdef` — [CosPowers](CosPowers.md) — **The cube of the cosine kernel is positive-definite**
+- `cos_cube_expansion` — [CosPowers](CosPowers.md) — **The cube of the cosine kernel is positive-definite**
+- `cos_cube_posdef` — [CosPowers](CosPowers.md) — **The cube of the cosine kernel is positive-definite**
+- `cos_four_expansion` — [CosPowers](CosPowers.md) — **The fourth power of the cosine kernel is positive-definite**
+- `cos_four_posdef` — [CosPowers](CosPowers.md) — **The fourth power of the cosine kernel is positive-definite**
+- `heat_kernel_truncated_posdef_gen` — [CosPowers](CosPowers.md) — **The general truncated Wilson heat kernel is positive-definite**
+- `real_exp_eq_tsum` — [CosPowers](CosPowers.md) — **The full Wilson heat kernel is positive-definite**
+- `heat_kernel_posdef_of_cos_pow` — [CosPowers](CosPowers.md) — **The full Wilson heat kernel is positive-definite**
+- `cos_mul_cos_nat` — [CosPowers](CosPowers.md) — **The full Wilson heat kernel is positive-definite**
+- `IsPosCosComb` — [CosPowers](CosPowers.md) — **The full Wilson heat kernel is positive-definite**
+- `isPosCosComb_one` — [CosPowers](CosPowers.md) — **The full Wilson heat kernel is positive-definite**
+- `posdef_finset_sum` — [CosPowers](CosPowers.md) — **The full Wilson heat kernel is positive-definite**
+- `cos_summand_split` — [CosPowers](CosPowers.md) — **The full Wilson heat kernel is positive-definite**
+- `isPosCosComb_step` — [CosPowers](CosPowers.md) — **The full Wilson heat kernel is positive-definite**
+- `isPosCosComb_all` — [CosPowers](CosPowers.md) — **The full Wilson heat kernel is positive-definite**
+- `heat_kernel_posdef` — [CosPowers](CosPowers.md) — **The full Wilson heat kernel is positive-definite**
+- `covariantDerivative` — [CovariantLaplacian](CovariantLaplacian.md) — **The trivial connection gives the free Laplacian.**
+- `covariantLaplacian` — [CovariantLaplacian](CovariantLaplacian.md) — **The trivial connection gives the free Laplacian.**
+- `covariant_laplacian_trivial` — [CovariantLaplacian](CovariantLaplacian.md) — **The trivial connection gives the free Laplacian.**
+- `covariant_dirichlet_form_nonneg` — [CovariantLaplacian](CovariantLaplacian.md) — **The covariant Dirichlet form is non-negative.**
+- `fieldStrength` — [CovariantLaplacian](CovariantLaplacian.md) — **The field strength (the curvature) — the plaquette's phase.**
+- `fieldStrength_antisym` — [CovariantLaplacian](CovariantLaplacian.md) — **The field strength is anti-symmetric.**
+- `covariant_derivative_annihilates_constant` — [CovariantLaplacian](CovariantLaplacian.md) — **The covariant derivative annihilates constants (for `U = 1`).**
+- `covariant_laplacian_annihilates_constant` — [CovariantLaplacian](CovariantLaplacian.md) — **The covariant Laplacian annihilates constants.**
+- `abel_summation` — [CovariantLaplacian](CovariantLaplacian.md) — **Abel summation (summation by parts) for the forward difference.**
+- `dirichlet_identity` — [CovariantLaplacian](CovariantLaplacian.md) — **The Dirichlet identity (with boundary).**
+- `fieldStrength1D` — [CovariantLaplacian](CovariantLaplacian.md) — **The 1D field strength (the curvature) is the covariant derivative.**
+- `quadratic_part_is_covariant_laplacian` — [CovariantLaplacian](CovariantLaplacian.md) — **The quadratic part of the action is the covariant Laplacian (step 1's conclusion).**
+- `nonAbelianFieldStrength` — [CovariantLaplacian](CovariantLaplacian.md) — **The non-Abelian field strength (the full SU(2) curvature).**
+- `nonAbelian_reduces_to_abelian` — [CovariantLaplacian](CovariantLaplacian.md) — **The Abelian reduction.**
+- `local_channel_preserves_product` — [Entanglement](Entanglement.md) — **A local channel preserves product states.**
+- `local_channel_preserves_separable` — [Entanglement](Entanglement.md) — **A local channel preserves separability.**
+- `g2Dim` — [ExceptionalGroups](ExceptionalGroups.md) — **The exceptional group dimensions**
+- `g2DualCoxeter` — [ExceptionalGroups](ExceptionalGroups.md) — **The exceptional dual Coxeter numbers**
+- `g2Mass` — [ExceptionalGroups](ExceptionalGroups.md) — **The exceptional mass constants**
+- `exceptional_mass_pos` — [ExceptionalGroups](ExceptionalGroups.md) — **The exceptional mass constants are positive**
+- `exceptional_dim_values` — [ExceptionalGroups](ExceptionalGroups.md) — **The exceptional dimensions are the standard values**
+- `cauchy_schwarz_statement` — [FSSGaussianDomination](FSSGaussianDomination.md) — **The Cauchy–Schwarz inequality**
+- `finite_dimensional_mass_gap` — [FSSGaussianDomination](FSSGaussianDomination.md) — **The combination — the finite-dimensional mass gap is the Casimir.**
+- `reflection_cauchy_schwarz` — [FSSGaussianDomination](FSSGaussianDomination.md) — **The reflection Cauchy–Schwarz (the FSS seed, proved).**
+- `reflection_positivity_covariance_bound` — [FSSGaussianDomination](FSSGaussianDomination.md) — **The FSS reflection-positivity estimate — the covariance bound.**
+- `fssGaussianDomination` — [FSSGaussianDomination](FSSGaussianDomination.md) — **The FSS Gaussian domination (the open Clay rung, stated).**
+- `massGapTwoMechanisms` — [FSSGaussianDomination](FSSGaussianDomination.md) — **The two mechanisms combine (the mass gap).**
+- `ir_bound_su2` — [FSSGaussianDomination](FSSGaussianDomination.md) — **The IR bound for SU(2) — the Casimir gap is the operator's spectral gap.**
+- `volume_uniform_ir_bound` — [FSSGaussianDomination](FSSGaussianDomination.md) — **The volume-uniform IR bound (extrapolated from 1D).**
+- `laplacian_symbol_1d` — [FSSGaussianDomination](FSSGaussianDomination.md) — **The 1D discrete Laplacian's symbol is `2(1 − cos k)`.**
+- `sin_nat_mul_two_pi` — [FSSGaussianDomination](FSSGaussianDomination.md) — **`sin(2πn) = 0`**
+- `cos_fin_periodic` — [FSSGaussianDomination](FSSGaussianDomination.md) — **The cyclic Fourier mode's periodicity**
+- `cos_fin_periodic_sub` — [FSSGaussianDomination](FSSGaussianDomination.md) — **The cyclic Fourier mode's periodicity (the `i−1` direction)**
+- `fp_symbol_su2` — [FSSGaussianDomination](FSSGaussianDomination.md) — **The full Faddeev–Popov symbol for SU(2).**
+- `fp_symbol_running_pos` — [FSSGaussianDomination](FSSGaussianDomination.md) — **The running FP symbol is positive**
+- `ReflectionPositive` — [FSSGaussianDomination](FSSGaussianDomination.md) — **Reflection positivity of a bilinear form (the Osterwalder–Schrader axiom).**
+- `gaussianDominationStatement` — [FSSGaussianDomination](FSSGaussianDomination.md) — **The FSS Gaussian domination (the theorem to prove).**
+- `falk_bruch` — [FSSGaussianDomination](FSSGaussianDomination.md) — **The Falk–Bruch inequality**
+- `freePropagator` — [FSSGaussianDomination](FSSGaussianDomination.md) — **The free propagator in momentum space.**
+- `character_orthonormal` — [FSSGaussianDomination](FSSGaussianDomination.md) — **The characters form an orthonormal basis — the FSS sum over the reflection planes.**
+- `fss_join` — [FSSGaussianDomination](FSSGaussianDomination.md) — **The FSS join — the covariance bound (Rayleigh quotient).**
+- `casimir_infrared_bound` — [FSSGaussianDomination](FSSGaussianDomination.md) — **The Casimir mass supplies the infrared bound (the SU(2) input).**
+- `su2_mass_gap_join` — [FSSGaussianDomination](FSSGaussianDomination.md) — **The SU(2) mass gap (the one input lemma — the join).**
+- `su2_character_fss_bound` — [FSSGaussianDomination](FSSGaussianDomination.md) — **The SU(2) character FSS infrared bound (the boundedness core).**
+- `su2_character_fss_bound_full` — [FSSGaussianDomination](FSSGaussianDomination.md) — **The SU(2) character FSS infrared bound (the full, Casimir join).**
+- `su2_momentum_space_fss_bound` — [FSSGaussianDomination](FSSGaussianDomination.md) — **The SU(2) momentum-space FSS bound (the normalized two-point function ≤ the free propagator).**
+- `su2_running_mass_fss_bound` — [FSSGaussianDomination](FSSGaussianDomination.md) — **The cross-synthesis: the running mass enters the FSS chain**
+- `running_hsym` — [FSSGaussianDomination](FSSGaussianDomination.md) — **The running `hsym` discharge**
+- `su2_running_mass_momentum_bound` — [FSSGaussianDomination](FSSGaussianDomination.md) — **The running-mass momentum-space infrared bound (Rung 3 assembly)**
+- `wilsonKernel` — [FSSGaussianDomination](FSSGaussianDomination.md) — **The transfer matrix IS the Wilson kernel**
+- `wilsonTransferMatrix` — [FSSGaussianDomination](FSSGaussianDomination.md) — **The transfer matrix IS the Wilson kernel**
+- `wilson_kernel_symmetric` — [FSSGaussianDomination](FSSGaussianDomination.md) — **The OS1 covariance**
+- `wilson_kernel_covariance` — [FSSGaussianDomination](FSSGaussianDomination.md) — **The OS1 covariance**
+- `os_axioms_wilson` — [FSSGaussianDomination](FSSGaussianDomination.md) — **The OS axioms OS1–OS4 for the Wilson kernel, assembled.**
+- `wilson_block_posdef` — [FSSGaussianDomination](FSSGaussianDomination.md) — **The block-spin decimation preserves the Wilson kernel's reflection positivity**
+- `wilsonReflection` — [FSSGaussianDomination](FSSGaussianDomination.md) — **The kernel-defined reflection `Θ`**
+- `wilsonLaplacian` — [FSSGaussianDomination](FSSGaussianDomination.md) — **The lattice Laplacian on the periodic lattice**
+- `wilson_laplacian_dirichlet` — [FSSGaussianDomination](FSSGaussianDomination.md) — **The Laplacian's quadratic form is the Dirichlet form**
+- `wilson_laplacian_nonneg` — [FSSGaussianDomination](FSSGaussianDomination.md) — **The Laplacian is positive-semidefinite**
+- `cyclic_fourier_hL` — [FSSGaussianDomination](FSSGaussianDomination.md) — **The cyclic Fourier symbol (the `hL` discharge, conditional on the two periodicities).**
+- `cyclic_fourier_hL_uncond` — [FSSGaussianDomination](FSSGaussianDomination.md) — **The unconditional cyclic Fourier symbol**
+- `cyclic_mode_norm_pos` — [FSSGaussianDomination](FSSGaussianDomination.md) — **The cyclic mode's norm is positive**
+- `wilson_reflection_connection` — [FSSGaussianDomination](FSSGaussianDomination.md) — **The connection `hΘ`**
+- `wilson_reflection_positivity` — [FSSGaussianDomination](FSSGaussianDomination.md) — **The reflection positivity**
+- `wilson_reflection_self_adjoint` — [FSSGaussianDomination](FSSGaussianDomination.md) — **The reflection is self-adjoint**
+- `volume_uniform_covariance_bound` — [FSSGaussianDomination](FSSGaussianDomination.md) — **The volume-uniform character covariance bound (the FSS thermodynamic-limit step).**
+- `reflectedCorrelation` — [FSSGaussianDomination](FSSGaussianDomination.md) — **The reflected correlation**
+- `reflected_correlation_os3` — [FSSGaussianDomination](FSSGaussianDomination.md) — **The OS3 (reflection positivity) for the reflected correlation**
+- `latticeReflection` — [FSSGaussianDomination](FSSGaussianDomination.md) — **The geometric lattice reflection (the OS reflection)**
+- `latticeLaplacian` — [FSSGaussianDomination](FSSGaussianDomination.md) — **The lattice Laplacian on the ℓ² space**
+- `fss_ir_bound_geometric` — [FSSGaussianDomination](FSSGaussianDomination.md) — **The FSS infrared bound for the geometric reflection, conditional on OS3.**
+- `os3_reflection_positivity_half` — [FSSGaussianDomination](FSSGaussianDomination.md) — **The OS3 reflection positivity for a one-side-supported field**
+- `latticeReflection_inner` — [FSSGaussianDomination](FSSGaussianDomination.md) — **The geometric reflection's quadratic form**
+- `fss_hpos_one_sided` — [FSSGaussianDomination](FSSGaussianDomination.md) — **The OS3 `hpos` discharge for the one-side-supported field**
+- `fss_ir_bound_geometric_one_sided` — [FSSGaussianDomination](FSSGaussianDomination.md) — **The FSS infrared bound, `hpos` discharged for the one-side-supported field.**
+- `mode_reflection_eq` — [FSSGaussianDomination](FSSGaussianDomination.md) — **The momentum mode is even under the reflection**
+- `mode_reflection_positivity` — [FSSGaussianDomination](FSSGaussianDomination.md) — **The momentum mode's reflected quadratic form is non-negative**
+- `momentumMode` — [FSSGaussianDomination](FSSGaussianDomination.md) — **The momentum mode as an ℓ² vector**
+- `mode_hL` — [FSSGaussianDomination](FSSGaussianDomination.md) — **The momentum mode's Laplacian symbol**
+- `fss_ir_bound_mode` — [FSSGaussianDomination](FSSGaussianDomination.md) — **The momentum-mode FSS infrared bound, all hypotheses discharged.**
+- `mass_gap_scaling_from_mass` — [FSSGaussianDomination](FSSGaussianDomination.md) — **The running mass supplies the referee scaling law**
+- `mass_gap_from_lower_bound` — [FSSGaussianDomination](FSSGaussianDomination.md) — **A mass-gap lower bound yields the referee scaling law**
+- `one_sub_exp_ge_half` — [FSSGaussianDomination](FSSGaussianDomination.md) — **The spectral-gap core inequality**
+- `spectral_gap_from_lam1` — [FSSGaussianDomination](FSSGaussianDomination.md) — **The spectral-gap lower bound from the eigenvalue bound**
+- `spectral_gap_pos` — [FSSGaussianDomination](FSSGaussianDomination.md) — **The finite-volume spectral gap is positive**
+- `mass_gap_finite_volume` — [FSSGaussianDomination](FSSGaussianDomination.md) — **The finite-volume mass gap (Step A) — exponential clustering from the mass rate.**
+- `eigenvalue_le_exp_neg_mass` — [FSSGaussianDomination](FSSGaussianDomination.md) — **The eigenvalue bound from the energy dispersion**
+- `exponential_radius_contraction` — [FSSGaussianDomination](FSSGaussianDomination.md) — **The exponential radius contraction**
+- `energy_ge_mass` — [FSSGaussianDomination](FSSGaussianDomination.md) — **The relativistic energy is bounded below by the mass**
+- `energy_ge_mass_lattice` — [FSSGaussianDomination](FSSGaussianDomination.md) — **The lattice dispersion lower bound**
+- `hlam_assembly` — [FSSGaussianDomination](FSSGaussianDomination.md) — **The full eigenvalue-bound assembly (Step A's last connective)**
+- `stepA_mass_gap` — [FSSGaussianDomination](FSSGaussianDomination.md) — **Step A's final assembly — the finite-volume mass gap from the dispersion.**
+- `stepA_theorem` — [FSSGaussianDomination](FSSGaussianDomination.md) — **Step A — the finite-volume mass gap (the complete deliverable).**
+- `freePropagatorDecay` — [FSSGaussianDomination](FSSGaussianDomination.md) — **The lattice free-propagator decay (the Fourier inversion, Step A's last input).**
+- `su2_character_volume_uniform_fss` — [FSSGaussianDomination](FSSGaussianDomination.md) — **The volume-uniform SU(2)-character FSS join (the open Clay rung, stated honestly).**
+- `hTheta_false` — [FSSGaussianDomination](FSSGaussianDomination.md) — **The `hΘ` hypothesis is FALSE as stated (kernel-checked).**
+- `transferFactorization` — [FSSGaussianDomination](FSSGaussianDomination.md) — **The transfer-matrix factorization (the honest hΘ).**
+- `freePropagatorDecay_holds` — [FSSGaussianDomination](FSSGaussianDomination.md) — **The explicit lattice free propagator satisfies the decay**
+- `one_sub_exp_ge_quarter` — [FSSGaussianDomination](FSSGaussianDomination.md) — **The gap lower bound on [0,2]**
+- `sin_sq_pi_sub` — [FSSGaussianDomination](FSSGaussianDomination.md) — **The Weyl density is reflection-invariant**
+- `weyl_reflection_invariant` — [FSSGaussianDomination](FSSGaussianDomination.md) — **The Weyl density's reflection-invariance**
+- `os3_measure_positivity` — [FSSGaussianDomination](FSSGaussianDomination.md) — **The OS3 reflection positivity, conditional on the factorization**
+- `reflection_factorization` — [FSSGaussianDomination](FSSGaussianDomination.md) — **The reflection factorization (Fubini across the reflection plane)**
+- `os3_weyl_positivity` — [FSSGaussianDomination](FSSGaussianDomination.md) — **The concrete OS3 for the symmetric Weyl product**
+- `lpReflection` — [FSSGaussianDomination](FSSGaussianDomination.md) — **The geometric reflection on the measure L² space**
+- `su2_mass_gap_uniform` — [FSSGaussianDomination](FSSGaussianDomination.md) — **The finite synthesis — the volume-uniform mass gap from the finite chain.**
+- `heat_kernel_radius_contraction` — [FSSGaussianDomination](FSSGaussianDomination.md) — **Threading the heat-kernel mass into the radius contraction**
+- `heat_kernel_mass_gap_uniform` — [FSSGaussianDomination](FSSGaussianDomination.md) — **The volume-uniform mass gap from the heat kernel**
+- `continuum_mass_gap` — [FSSGaussianDomination](FSSGaussianDomination.md) — **The final conditional — continuum existence + uniform gap ⟹ continuum mass gap.**
+- `unique_limit_of_antitone_subseq` — [FSSGaussianDomination](FSSGaussianDomination.md) — **Uniqueness of the infinite-volume limit from monotonicity (Step 2).**
+- `continuum_mass_gap_of_uniform_antitone` — [FSSGaussianDomination](FSSGaussianDomination.md) — **Step 3 — the mass gap from monotonicity + uniform bound + subsequential existence.**
+- `norm_le_norm_of_isometry_quadratic` — [FSSGaussianDomination](FSSGaussianDomination.md) — **Step 1 (abstract): operator-norm monotonicity under an isometric embedding.**
+- `zeroExtendSucc` — [FSSGaussianDomination](FSSGaussianDomination.md) — **The one-step zero-extension isometry**
+- `sum_ite_castSucc` — [FSSGaussianDomination](FSSGaussianDomination.md) — **The `if (j < V)` filter over `Fin (V+1)` is the sum over `Fin V` via `castSucc`.**
+- `wilson_quadratic_zeroExtend` — [FSSGaussianDomination](FSSGaussianDomination.md) — **The Wilson quadratic form is preserved by the zero-extension.**
+- `transferMatrixLinearMap` — [FSSGaussianDomination](FSSGaussianDomination.md) — **The transfer matrix as a linear map on the ℓ² space**
+- `transferMatrixCLM` — [FSSGaussianDomination](FSSGaussianDomination.md) — **The transfer matrix as a continuous linear map**
+- `transferMatrixCLM_symmetric` — [FSSGaussianDomination](FSSGaussianDomination.md) — **The transfer matrix is symmetric**
+- `transfer_inner_eq_quadratic` — [FSSGaussianDomination](FSSGaussianDomination.md) — **The transfer matrix's inner product equals its quadratic form**
+- `transfer_norm_monotone` — [FSSGaussianDomination](FSSGaussianDomination.md) — **The transfer matrix's spectral radius is monotone in the volume**
+- `gap_antitone_of_transfer_norm_monotone` — [FSSGaussianDomination](FSSGaussianDomination.md) — **The mass gap is antitone in the volume**
+- `transferEnergy` — [FSSGaussianDomination](FSSGaussianDomination.md) — **The energy = the negative log of the transfer-matrix eigenvalue**
+- `transfer_eigenvalue_eq_exp_neg_energy` — [FSSGaussianDomination](FSSGaussianDomination.md) — **The eigenvalue = the exponential of the negative energy**
+- `mass_gap_subseq_of_bounded` — [FSSGaussianDomination](FSSGaussianDomination.md) — **The bounded mass-gap sequence has a convergent subsequence (Bolzano–Weierstrass).**
+- `clay_mass_gap_of_bounded_antitone_uniform` — [FSSGaussianDomination](FSSGaussianDomination.md) — **The continuum mass gap, from boundedness + antitone + uniform bound**
+- `continuum_mass_gap_heat_kernel` — [FSSGaussianDomination](FSSGaussianDomination.md) — **The continuum mass gap from the heat kernel**
+- `wightman_mass_gap_assembled` — [FSSGaussianDomination](FSSGaussianDomination.md)
+- `fssInfraredBound` — [FSSInfraredBound](FSSInfraredBound.md) — **The FSS infrared bound (the open rung, stated).**
+- `infrared_bound_gives_volume_uniform` — [FSSInfraredBound](FSSInfraredBound.md) — **The infrared bound's rate gives the volume-uniform gap.**
+- `gaussianDomination` — [FSSInfraredBound](FSSInfraredBound.md) — **The Gaussian domination (the final rung, stated).**
+- `massGapTwoMechanisms` — [FSSInfraredBound](FSSInfraredBound.md) — **The two mechanisms, conjoined — the mass gap needs BOTH.**
+- `running_coupling_is_mechanism_two` — [FSSInfraredBound](FSSInfraredBound.md) — **Mechanism 2, stated alone: the running-coupling scale.**
+- `massGapUnified` — [FSSInfraredBound](FSSInfraredBound.md) — **The unified mass-gap statement — ONE object, ONE bound.**
+- `rgContraction` — [FSSInfraredBound](FSSInfraredBound.md) — **The RG contraction — one map, one rate.**
+- `rgContractionMassGap` — [FSSInfraredBound](FSSInfraredBound.md) — **The unified mass-gap theorem — the single open target.**
+- `block_spin_contraction_su2` — [FSSInfraredBound](FSSInfraredBound.md) — **The block-spin contraction carries the SU(2) scale**
+- `scaling_law_bound_positive` — [FSSInfraredBound](FSSInfraredBound.md) — **The scaling-law bound is positive.**
+- `running_coupling_radius_positive` — [FSSInfraredBound](FSSInfraredBound.md) — **The running-coupling radius bound is positive.**
+- `contraction_iterate_decay` — [FSSInfraredBound](FSSInfraredBound.md) — **The contraction rate is the gap.**
+- `strict_contraction_gives_gap` — [FSSInfraredBound](FSSInfraredBound.md) — **A strict contraction gives a positive gap.**
+- `L` — [FareyTree](FareyTree.md)
+- `R` — [FareyTree](FareyTree.md)
+- `gen` — [FareyTree](FareyTree.md)
+- `word` — [FareyTree](FareyTree.md)
+- `fareyPoint` — [FareyTree](FareyTree.md)
+- `fareyPoint_nil` — [FareyTree](FareyTree.md)
+- `R_im` — [FareyTree](FareyTree.md)
+- `R_eq_add_one` — [FareyTree](FareyTree.md)
+- `dimensional_transmutation` — [ForcedRelation](ForcedRelation.md) — **The dimensional transmutation (forced)**
+- `beta_positive_from_continuum_limit` — [ForcedRelation](ForcedRelation.md) — **Asymptotic freedom (b₀ > 0) forced by the continuum limit**
+- `delta_positive_from_relation` — [ForcedRelation](ForcedRelation.md) — **The positivity close (forced)**
+- `full_wilson_action_reflection_symmetric` — [FullLattice](FullLattice.md) — **The full Wilson action's reflection symmetry**
+- `full_lattice_transfer_posdef` — [FullLattice](FullLattice.md) — **The full lattice's transfer matrix (the time-slice product) is positive-semidefinite**
+- `fss_reflected_correlation_factorization` — [FullLattice](FullLattice.md) — **The FSS factorization**
+- `fss_reflection_positivity_square` — [FullLattice](FullLattice.md) — **The FSS reflection positivity (the square form)**
+- `wilsonPlaquette` — [FullLattice](FullLattice.md) — **The Wilson 1-plaquette action on SU(2)**
+- `wilsonPlaquetteN` — [FullLattice](FullLattice.md) — **The SU(N) Wilson plaquette (polymorphic)**
+- `latticeLinks4_card` — [FullLattice](FullLattice.md) — **The (aℤ)⁴ lattice**
+- `latticeLinks4_card` — [FullLattice](FullLattice.md) — **The links of the (aℤ)⁴ lattice**
+- `latticeLinks4_card` — [FullLattice](FullLattice.md) — **The (aℤ)⁴ lattice geometry: 4 links and 6 plaquettes per site.**
+- `shiftSite` — [FullLattice](FullLattice.md) — **Shift a site by +1 in a direction (the periodic `+1 mod L`, via `Fin` addition).**
+- `planeDirections` — [FullLattice](FullLattice.md) — **The two coordinate directions of a plane.**
+- `boundaryLinks` — [FullLattice](FullLattice.md) — **The four directed boundary links of a square in the (μ,ν)-plane.**
+- `plaquetteBoundary` — [FullLattice](FullLattice.md) — **The plaquette↔link boundary map (all 6 planes).**
+- `plaquetteHolonomy` — [FullLattice](FullLattice.md) — **The plaquette holonomy — the ordered product of the four boundary links.**
+- `wilsonActionOnLinks` — [FullLattice](FullLattice.md) — **The SU(N) Wilson action on the links**
+- `wilsonAction4` — [FullLattice](FullLattice.md) — **The SU(N) Wilson action on the (aℤ)⁴ lattice**
+- `wilsonKernelN` — [FullLattice](FullLattice.md) — **The SU(N) Wilson kernel (the transfer operator's kernel on the grid)**
+- `wilsonAction` — [FullLattice](FullLattice.md) — **The full Wilson action**
+- `wilsonAction_gibbs_factorizes` — [FullLattice](FullLattice.md) — **The full Wilson action's Gibbs weight factorizes into the product of the plaquette weights.**
+- `wilsonAction_gibbs_classified` — [FullLattice](FullLattice.md) — **The transfer-matrix classification: the shared (time-like) plaquette vs the space-like bulk.**
+- `wilson_trace_reflection_invariant` — [FullLattice](FullLattice.md) — **The trace invariance under the reflection Θ**
+- `haar_measure_positivity` — [FullLattice](FullLattice.md) — **The Haar measure's positivity**
+- `full_lattice_os3_haar` — [FullLattice](FullLattice.md) — **The full lattice's OS3 (the Haar-measure form)**
+- `full_lattice_mass_gap_uniform` — [FullLattice](FullLattice.md) — **The full lattice's mass gap survives the thermodynamic + continuum limits**
+- `gibbs_weight_reflection_symmetric` — [FullLattice](FullLattice.md) — **The Gibbs weight's reflection symmetry**
+- `asymptotic_freedom_exponent_pos` — [FullLattice](FullLattice.md) — **The asymptotic-freedom exponent is positive**
+- `gibbsMeasure` — [FullLattice](FullLattice.md) — **The physical Gibbs measure**
+- `su2Haar` — [FullLattice](FullLattice.md) — **The SU(2) Haar measure as the S³ round measure**
+- `latticeHaar4` — [FullLattice](FullLattice.md) — **The product Haar on the concrete (aℤ)⁴ links**
+- `su2WilsonAction` — [FullLattice](FullLattice.md) — **The SU(2) Wilson action on the S³**
+- `su2WilsonAction_reflection_symmetric` — [FullLattice](FullLattice.md) — **The S³ Wilson action's reflection symmetry**
+- `latticeHaar` — [FullLattice](FullLattice.md) — **The product Haar over the links**
+- `blockSpinSU2` — [FullLattice](FullLattice.md) — **The block-spin (decimation) map on SU(2)**
+- `clusterActivity` — [FullLattice](FullLattice.md) — **The cluster-expansion activity**
+- `cluster_activity_abs_lt_one` — [FullLattice](FullLattice.md) — **The cluster-expansion activity is below 1**
+- `cluster_expansion_converges_small_field` — [FullLattice](FullLattice.md) — **The cluster expansion converges in the small-field region**
+- `polymer_expansion_subset` — [FullLattice](FullLattice.md) — **The polymer-expansion subset identity**
+- `linked_cluster_log_prod` — [FullLattice](FullLattice.md) — **The linked-cluster expansion (first step)**
+- `linked_cluster_weights` — [FullLattice](FullLattice.md) — **The connected-cluster weights**
+- `cluster_weight_bound` — [FullLattice](FullLattice.md) — **The connected-cluster weight decays**
+- `cluster_weights_summable` — [FullLattice](FullLattice.md) — **The cluster weights are absolutely summable**
+- `walk_count_bound` — [FullLattice](FullLattice.md) — **The walks-count bound**
+- `animals_weight_summable` — [FullLattice](FullLattice.md) — **The animals-weight series converges**
+- `animals_majorant_summable` — [FullLattice](FullLattice.md) — **The actual animals majorant converges**
+- `animals_majorant_tour_summable` — [FullLattice](FullLattice.md) — **The tour-length majorant converges**
+- `rg_quadratic_contraction` — [FullLattice](FullLattice.md) — **The quadratic RG contraction (volume-uniform)**
+- `s3Inner` — [FullLattice](FullLattice.md) — **The S³ inner product (the SU(2) trace product's real part).**
+- `transferKernel` — [FullLattice](FullLattice.md) — **The transfer-matrix kernel (the boundary coupling's Boltzmann factor).**
+- `transferKernel_eq_heat_kernel` — [FullLattice](FullLattice.md) — **The transfer-matrix kernel IS the heat kernel.**
+- `torusPoint` — [FullLattice](FullLattice.md) — **The maximal-torus S³ point**
+- `s3Inner_torus_eq_cos` — [FullLattice](FullLattice.md) — **The S³ inner product on the maximal torus is the class-angle cosine**
+- `wilson_action_derives_transfer_kernel` — [FullLattice](FullLattice.md) — **The transfer matrix's kernel is DERIVED from the Wilson action — the transfer-matrix method.**
+- `hTheta_reflected_correlation` — [FullLattice](FullLattice.md) — **The reflection-plane split (the `hΘ` measure half).**
+- `gibbsMoment_su2WilsonAction_eq_transferKernel_diagonal` — [FullLattice](FullLattice.md) — **The one-point Gibbs moment = the transfer kernel at the diagonal.**
+- `gibbs_expectation_eq_heat_kernel_quadratic` — [FullLattice](FullLattice.md) — **The actual Gibbs expectation is the heat kernel's quadratic form.**
+- `hTheta_reflected_correlation_nonneg` — [FullLattice](FullLattice.md) — **The reflected correlation is non-negative**
+- `su2_adjugate_eq_trace_sub` — [FullLattice](FullLattice.md) — **The 2×2 adjugate identity**
+- `su2_trace_identity` — [FullLattice](FullLattice.md) — **The SU(2) trace identity**
+- `su2_central_matrix_eq_scalar` — [FullLattice](FullLattice.md) — **The SU(2) Schur lemma**
+- `su2_trace_conj_invariant` — [FullLattice](FullLattice.md) — **The trace conjugation invariance**
+- `su2_central_matrix_trace_neg_one_eq_neg_half` — [FullLattice](FullLattice.md) — **The Schur lemma applied to the pseudoreality**
+- `su2_trace_one` — [FullLattice](FullLattice.md) — **The SU(2) fundamental dimension**
+- `su2Pauli1` — [FullLattice](FullLattice.md) — **The Pauli algebra square**
+- `su2PauliVec` — [FullLattice](FullLattice.md) — **The Pauli algebra square**
+- `su2_pauli_sq` — [FullLattice](FullLattice.md) — **The Pauli algebra square**
+- `complex_I_sq` — [FullLattice](FullLattice.md) — **The Pauli tracelessness**
+- `su2_pauli_trace_zero` — [FullLattice](FullLattice.md) — **The Pauli tracelessness**
+- `su2Quaternion` — [FullLattice](FullLattice.md) — **The S³ → SU(2) matrix map.**
+- `su2SphereMatrix` — [FullLattice](FullLattice.md) — **The S³ → SU(2) matrix map.**
+- `euclideanS3` — [FullLattice](FullLattice.md) — **The Euclidean S³**
+- `su2SphereMatrixEuclidean` — [FullLattice](FullLattice.md) — **The Euclidean S³ → SU(2) matrix map.**
+- `su2SphereMatrixEuclidean_det` — [FullLattice](FullLattice.md) — **The Euclidean S³ → SU(2) map has determinant 1.**
+- `su2SphereMatrixEuclidean_unitary` — [FullLattice](FullLattice.md) — **The Euclidean S³ → SU(2) map is unitary.**
+- `wilsonActionOnLinks_classified` — [FullLattice](FullLattice.md) — **The transfer-matrix factorization on the links: the shared plaquette vs the kinetic bulk.**
+- `su2_quaternion_sq` — [FullLattice](FullLattice.md) — **The SU(2) quaternion square**
+- `su2_quaternion_sq_trace` — [FullLattice](FullLattice.md) — **The quaternion trace**
+- `su2_direction_norm` — [FullLattice](FullLattice.md) — **The S² direction normalization**
+- `su2_sphere_norm_sq` — [FullLattice](FullLattice.md) — **The S³ direction squared norm**
+- `su2_pauli_vec_entry_00` — [FullLattice](FullLattice.md) — **The Pauli conjugation sum**
+- `su2_quaternion_sq_entry_00` — [FullLattice](FullLattice.md) — **The Pauli conjugation sum**
+- `su2SphereQuaternion` — [FullLattice](FullLattice.md) — **The Pauli conjugation sum**
+- `su2_sphere_sq_entry_00` — [FullLattice](FullLattice.md) — **The Pauli conjugation sum**
+- `su2_pauli_vec_entry_11` — [FullLattice](FullLattice.md) — **The Pauli conjugation sum**
+- `su2_quaternion_sq_entry_11` — [FullLattice](FullLattice.md) — **The Pauli conjugation sum**
+- `su2_quaternion_sq_entry_01` — [FullLattice](FullLattice.md) — **The Pauli conjugation sum**
+- `su2_quaternion_sq_entry_10` — [FullLattice](FullLattice.md) — **The Pauli conjugation sum**
+- `su2_sphere_sq_entry_11` — [FullLattice](FullLattice.md) — **The Pauli conjugation sum**
+- `su2_sphere_sq_entry_01` — [FullLattice](FullLattice.md) — **The Pauli conjugation sum**
+- `su2_sphere_sq_entry_10` — [FullLattice](FullLattice.md) — **The Pauli conjugation sum**
+- `su2_pauli_conj_sum` — [FullLattice](FullLattice.md) — **The Pauli conjugation sum**
+- `su2_quaternion_conj_trace` — [FullLattice](FullLattice.md) — **The trace form of the quaternion conjugation**
+- `su2_pauli_vec_trace_mul` — [FullLattice](FullLattice.md) — **The Pauli-vector trace linearity**
+- `su2_pauli_vec_mul_apply` — [FullLattice](FullLattice.md) — **The Pauli-vector-times-matrix entry**
+- `su2_pauli_vec_mul_apply_right` — [FullLattice](FullLattice.md) — **The matrix-times-Pauli-vector entry**
+- `su2_conj_generic` — [FullLattice](FullLattice.md) — **The generic quaternion conjugation**
+- `su2_quaternion_conj` — [FullLattice](FullLattice.md) — **The quaternion conjugation expansion**
+- `su2_quaternion_det` — [FullLattice](FullLattice.md) — **The quaternion determinant**
+- `su2_sphere_det_one` — [FullLattice](FullLattice.md) — **The sphere quaternion has det = 1**
+- `su2_sphere_inv_mul_self` — [FullLattice](FullLattice.md) — **The sphere inverse cancellation**
+- `su2_sphere_conj_inv` — [FullLattice](FullLattice.md) — **The conjugated inverse cancellation**
+- `su2_trace_conv_identity` — [FullLattice](FullLattice.md) — **The pointwise convolution trace identity**
+- `su2_quaternion_trace` — [FullLattice](FullLattice.md) — **The quaternion trace**
+- `su2_sphere_trace` — [FullLattice](FullLattice.md) — **The sphere quaternion trace**
+- `su2_quaternion_trace_re` — [FullLattice](FullLattice.md) — **The full-S³ trace/S³ identification (off the torus): `Re Tr V = 2·x₀`.**
+- `su2_quaternion_wilsonPlaquette_action` — [FullLattice](FullLattice.md) — **The Wilson plaquette action of the quaternion = `1 − 2·x₀`**
+- `su2_conj_inv_generic` — [FullLattice](FullLattice.md) — **The generic conjugate expansion**
+- `su2_trace_sq_eq_trace_sq_add_two` — [FullLattice](FullLattice.md) — **The trace-square identity**
+- `su2_fierz` — [FullLattice](FullLattice.md) — **The SU(2) Fierz identity**
+- `su2_pauli_conj_sum_four` — [FullLattice](FullLattice.md) — **The 4-fold Pauli contraction**
+- `su2_pauli_conj_sum_four_cross` — [FullLattice](FullLattice.md) — **The 4-fold Pauli contraction (cross)**
+- `su2_trace_inv_mul` — [FullLattice](FullLattice.md) — **The inverse-trace relation**
+- `su2_trace_inv_eq` — [FullLattice](FullLattice.md) — **The inverse trace equals the trace**
+- `su2_cayley_hamilton_det` — [FullLattice](FullLattice.md) — **The 2×2 Cayley–Hamilton**
+- `su2_cayley_hamilton` — [FullLattice](FullLattice.md) — **The SU(2) Cayley–Hamilton**
+- `su2_trace_sq_mul` — [FullLattice](FullLattice.md) — **The higher trace identity**
+- `su2_quaternion_mul_trace` — [FullLattice](FullLattice.md) — **The quaternion product trace**
+- `su2_sphere_mul_trace` — [FullLattice](FullLattice.md) — **The sphere-product trace**
+- `drift_total_nonpos` — [FullLatticeLyapunov](FullLatticeLyapunov.md) — **The full-lattice drift is the COLLECTIVE term**
+- `drift_total_vanishes_on_soft_mode` — [FullLatticeLyapunov](FullLatticeLyapunov.md) — **The soft mode (the drop point)**
+- `soft_mode_exists` — [FullLatticeLyapunov](FullLatticeLyapunov.md) — **The soft mode exists and is genuinely collective**
+- `trace_conj_inv` — [GaugeOrbit](GaugeOrbit.md) — **The trace is conjugacy-invariant**
+- `wilsonWeight_gauge_inv` — [GaugeOrbit](GaugeOrbit.md) — **The Wilson weight is gauge-invariant**
+- `orbit_space_no_ceiling` — [GaugeOrbit](GaugeOrbit.md) — **The contrast that is the whole attack**
+- `gaussianHeatKernel4` — [GaussianHeatKernel4](GaussianHeatKernel4.md) — **The 4D Gaussian (ℝ⁴ Laplacian) heat kernel**
+- `gaussianHeatKernel4_covariant` — [GaussianHeatKernel4](GaussianHeatKernel4.md) — **W1 (covariance) for the Gaussian 4D heat kernel**
+- `gaussianHeatKernel4_symmetric` — [GaussianHeatKernel4](GaussianHeatKernel4.md) — **W3 (locality) for the Gaussian 4D heat kernel**
+- `gaussianHeatKernel4_vacuum` — [GaussianHeatKernel4](GaussianHeatKernel4.md) — **W4 (vacuum) for the Gaussian 4D heat kernel**
+- `gaussianHeatKernel4_bounded` — [GaussianHeatKernel4](GaussianHeatKernel4.md) — **W5 (temperedness / boundedness) for the Gaussian 4D heat kernel**
+- `ouGenerator` — [GaussianLSI](GaussianLSI.md) — **The carré du champ of the OU generator is `Γ(f) = (f')²`.**
+- `deriv_sq` — [GaussianLSI](GaussianLSI.md) — **The carré du champ of the OU generator is `Γ(f) = (f')²`.**
+- `deriv_mul_deriv` — [GaussianLSI](GaussianLSI.md) — **The carré du champ of the OU generator is `Γ(f) = (f')²`.**
+- `ou_carre_du_champ` — [GaussianLSI](GaussianLSI.md) — **The carré du champ of the OU generator is `Γ(f) = (f')²`.**
+- `ou_carre_du_champ_general` — [GaussianLSI](GaussianLSI.md) — **The diffusion identity: `Γ(f,g) = f'·g'`**
+- `trace_is_fundamental_character` — [GaussianRigidity](GaussianRigidity.md) — **Character rigidity: the SU(2) trace is the fundamental character.**
+- `covariantDerivative` — [GaussianRigidity](GaussianRigidity.md) — **Gauge-invariance rigidity: the covariance is the covariant Laplacian.**
+- `perCharacterGaussianDomination` — [GaussianRigidity](GaussianRigidity.md) — **The per-character Gaussian domination (the open rung, stated).**
+- `bounded_character_linear_bound` — [GaussianRigidity](GaussianRigidity.md) — **The bounded character gives the linear bound.**
+- `gaussian_domination_sums` — [GaussianRigidity](GaussianRigidity.md) — **The per-character domination sums to the trace's domination (the "sum" step).**
+- `freePropagator` — [GaussianRigidity](GaussianRigidity.md) — **The free propagator is the covariant Laplacian's inverse.**
+- `freeGaussian` — [GaussianRigidity](GaussianRigidity.md) — **The free Gaussian.**
+- `freeGaussian_pos` — [GaussianRigidity](GaussianRigidity.md) — **The free Gaussian is positive.**
+- `bounded_character_quadratic_bound` — [GaussianRigidity](GaussianRigidity.md) — **The bounded character gives the quadratic (sub-Gaussian) bound.**
+- `reflectionCauchySchwarz` — [GaussianRigidity](GaussianRigidity.md) — **The reflection Cauchy–Schwarz (the FSS seed, stated).**
+- `sharpening_transport` — [GaussianRigidity](GaussianRigidity.md) — **The sharpening transport.**
+- `G` — [GeneralGMassGap](GeneralGMassGap.md) — **The SU(N) dual Coxeter number is the adjoint Casimir**
+- `dualCoxeter` — [GeneralGMassGap](GeneralGMassGap.md) — **The SU(N) dual Coxeter number is the adjoint Casimir**
+- `mass` — [GeneralGMassGap](GeneralGMassGap.md) — **The SU(N) dual Coxeter number is the adjoint Casimir**
+- `dualCoxeter_su_eq_casimirAdjoint` — [GeneralGMassGap](GeneralGMassGap.md) — **The SU(N) dual Coxeter number is the adjoint Casimir**
+- `mass_suN_eq_framework` — [GeneralGMassGap](GeneralGMassGap.md) — **The SU(N) general-G mass equals the framework mass constant**
+- `mass_su2` — [GeneralGMassGap](GeneralGMassGap.md) — **SU(2)**
+- `mass_su3` — [GeneralGMassGap](GeneralGMassGap.md) — **SU(3)**
+- `mass_suN` — [GeneralGMassGap](GeneralGMassGap.md) — **SU(N)**
+- `mass_g2` — [GeneralGMassGap](GeneralGMassGap.md) — **G₂**
+- `mass_f4` — [GeneralGMassGap](GeneralGMassGap.md) — **F₄**
+- `mass_e6` — [GeneralGMassGap](GeneralGMassGap.md) — **E₆**
+- `mass_e7` — [GeneralGMassGap](GeneralGMassGap.md) — **E₇**
+- `mass_e8` — [GeneralGMassGap](GeneralGMassGap.md) — **E₈**
+- `mass_pos_su` — [GeneralGMassGap](GeneralGMassGap.md) — **The SU(N) mass gap is positive**
+- `mass_pos_exceptional` — [GeneralGMassGap](GeneralGMassGap.md) — **The exceptional mass gaps are positive**
+- `general_mass_gap` — [GeneralGMassGap](GeneralGMassGap.md) — **The general-G mass gap**
+- `general_continuum_mass_gap` — [GeneralGMassGap](GeneralGMassGap.md) — **The general-G continuum mass gap**
+- `general_mass_gap_volume_uniform` — [GeneralGMassGap](GeneralGMassGap.md) — **The general-G mass gap is volume-uniform.**
+- `general_mass_gap_thermodynamic` — [GeneralGMassGap](GeneralGMassGap.md) — **The general-G mass gap survives the thermodynamic limit**
+- `generalG_theorem` — [GeneralGMassGap](GeneralGMassGap.md) — **The general-G theorem.**
+- `onePlaquetteAction` — [GradientFlow](GradientFlow.md) — **The geometric reflection Θ**
+- `reflectionTheta` — [GradientFlow](GradientFlow.md) — **The geometric reflection Θ**
+- `wilson_action_reflection_symmetric` — [GradientFlow](GradientFlow.md) — **The reflection symmetry of the Wilson action**
+- `onePlaquetteAction_deriv` — [GradientFlow](GradientFlow.md) — **The gradient flow decreases the action.**
+- `gradient_flow_monotone` — [GradientFlow](GradientFlow.md) — **The gradient flow decreases the action.**
+- `gradient_flow_decreases` — [GradientFlow](GradientFlow.md) — **The flow is a descent direction**
+- `gradientFlow` — [GradientFlow](GradientFlow.md) — **The flow-time contraction rate — route (2) of `refereeScalingLaw`.**
+- `gradientFlow_contraction_rate` — [GradientFlow](GradientFlow.md) — **The flow-time contraction rate — route (2) of `refereeScalingLaw`.**
+- `contraction_pow_le_exp` — [GradientFlow](GradientFlow.md) — **The contraction iterates to exponential decay.**
+- `flow_rate_gap_lower_bound` — [GradientFlow](GradientFlow.md) — **The flow-time rate is a lower bound on the gap (the quantitative mechanism).**
+- `boltzmannWeight` — [GradientFlow](GradientFlow.md) — **The Boltzmann weight is reflection-symmetric**
+- `boltzmann_weight_reflection_symmetric` — [GradientFlow](GradientFlow.md) — **The Boltzmann weight is reflection-symmetric**
+- `antipode_measure_suppression` — [GradientFlow](GradientFlow.md) — **The antipode's measure suppression — the "ceiling is an artifact" mechanism.**
+- `effective_gap_positive` — [GradientFlow](GradientFlow.md) — **The effective (measure-weighted) flow rate — the last clean rung before the AF constant.**
+- `effective_rate_below_one` — [GradientFlow](GradientFlow.md) — **The flow still contracts on net.**
+- `integrated_curvature_bound` — [GradientFlow](GradientFlow.md) — **The measure-weighted (integrated) curvature bound.**
+- `effective_curvature_positive` — [GradientFlow](GradientFlow.md) — **The effective curvature is positive when the good region wins.**
+- `asymptoticFreedomScale` — [GradientFlow](GradientFlow.md) — **The asymptotic-freedom scale (objective 2 — the known one-loop input).**
+- `afScale` — [GradientFlow](GradientFlow.md) — **The asymptotic-freedom scale**
+- `dimensionlessMassGap` — [GradientFlow](GradientFlow.md) — **The dimensionless mass gap**
+- `mass_gap_dimensional_transmutation` — [GradientFlow](GradientFlow.md) — **The dimensional transmutation — the honest reframing.**
+- `mass_gap_iff_positive_ratio` — [GradientFlow](GradientFlow.md) — **The mass gap is positive iff the dimensionless ratio is positive.**
+- `volumeUniformRatio` — [GradientFlow](GradientFlow.md) — **The volume-uniform dimensionless ratio**
+- `refereeScalingLaw_iff_volumeUniformRatio` — [GradientFlow](GradientFlow.md) — **The reduction: the mass gap is the volume-uniform ratio times the known AF scale.**
+- `orbit_curvature_integrated_gap` — [GradientFlow](GradientFlow.md) — **The `ym-orbifold-curvature` rung (integrated form).**
+- `rg_contraction_positive` — [GradientFlow](GradientFlow.md) — **The `ym-rg-contraction` rung.**
+- `determinant_scale` — [HeatKernel](HeatKernel.md) — **The log-determinant identity.**
+- `determinant_gives_exponent` — [HeatKernel](HeatKernel.md) — **The determinant yields the exponent.**
+- `determinantDoesNotBoundMinimum` — [HeatKernel](HeatKernel.md) — **The honest boundary, stated as a Prop.**
+- `string_tension_runs` — [HeatKernel](HeatKernel.md) — **The string tension runs with the coupling**
+- `string_tension_positive` — [HeatKernel](HeatKernel.md) — **The string tension never collapses to zero**
+- `spacing_uniform_mass_gap` — [HeatKernel](HeatKernel.md) — **The spacing-uniform mass gap**
+- `spacing_uniform_monotone` — [HeatKernel](HeatKernel.md) — **The spacing-uniform lower bound is monotone in the coupling**
+- `continuum_uniform_mass_gap` — [HeatKernel](HeatKernel.md) — **The continuum-uniform mass gap**
+- `commonPrefixLength` — [Hyperbolic](Hyperbolic.md) — **Symmetry**
+- `treeDist` — [Hyperbolic](Hyperbolic.md) — **Symmetry**
+- `treeDistR` — [Hyperbolic](Hyperbolic.md) — **Symmetry**
+- `commonPrefixLength_symm` — [Hyperbolic](Hyperbolic.md) — **Symmetry**
+- `treeDist_symm` — [Hyperbolic](Hyperbolic.md) — **Symmetry**
+- `commonPrefix_length_le` — [Hyperbolic](Hyperbolic.md) — **Shared-prefix transitivity**
+- `take_eq_of_le_lcp` — [Hyperbolic](Hyperbolic.md) — **Shared-prefix transitivity**
+- `le_lcp_of_take_eq` — [Hyperbolic](Hyperbolic.md) — **Shared-prefix transitivity**
+- `commonPrefix_min_le` — [Hyperbolic](Hyperbolic.md) — **Shared-prefix transitivity**
+- `commonPrefix_triangle` — [Hyperbolic](Hyperbolic.md) — **The tree key lemma**
+- `treeDist_triangle` — [Hyperbolic](Hyperbolic.md) — **The triangle inequality**
+- `lcp_four_point` — [Hyperbolic](Hyperbolic.md) — **Gromov 0-hyperbolicity**
+- `treeDist_four_point` — [Hyperbolic](Hyperbolic.md) — **Gromov 0-hyperbolicity**
+- `quasiIsometric` — [Hyperbolic](Hyperbolic.md) — **A quasi-isometry**
+- `quasiIsometricReal` — [Hyperbolic](Hyperbolic.md) — **A quasi-isometry for ℝ-valued metrics.**
+- `quasiIsometric_refl` — [Hyperbolic](Hyperbolic.md) — **A quasi-isometry maps balls into balls**
+- `quasiIsometric_ball_image` — [Hyperbolic](Hyperbolic.md) — **A quasi-isometry maps balls into balls**
+- `quasiIsometric_coarse_injective` — [Hyperbolic](Hyperbolic.md) — **A quasi-isometry is coarsely injective**
+- `minkowski_self` — [HyperbolicMetric](HyperbolicMetric.md) — **Reversed Cauchy-Schwarz**
+- `hyperboloid_t_ge_one` — [HyperbolicMetric](HyperbolicMetric.md) — **Reversed Cauchy-Schwarz**
+- `neg_minkowski_ge_one` — [HyperbolicMetric](HyperbolicMetric.md) — **Reversed Cauchy-Schwarz**
+- `tripleDet` — [HyperbolicMetric](HyperbolicMetric.md) — **Gram determinant identity**
+- `gram_det_eq_neg_det_sq` — [HyperbolicMetric](HyperbolicMetric.md) — **Gram determinant identity**
+- `gram_det_le_zero` — [HyperbolicMetric](HyperbolicMetric.md) — **The triangle inequality for the hyperboloid distance.**
+- `cosh_triangle_from_gram` — [HyperbolicMetric](HyperbolicMetric.md) — **The triangle inequality for the hyperboloid distance.**
+- `arcosh_triangle` — [HyperbolicMetric](HyperbolicMetric.md) — **The triangle inequality for the hyperboloid distance.**
+- `hyperbolic_triangle_of_gram` — [HyperbolicMetric](HyperbolicMetric.md) — **The triangle inequality for the hyperboloid distance.**
+- `hyperbolicDist_triangle` — [HyperbolicMetric](HyperbolicMetric.md) — **The triangle inequality for the hyperboloid distance.**
+- `Hyperboloid` — [HyperbolicPlane](HyperbolicPlane.md) — **The quasi-isometry map**
+- `minkowski` — [HyperbolicPlane](HyperbolicPlane.md) — **The quasi-isometry map**
+- `hyperbolicDist` — [HyperbolicPlane](HyperbolicPlane.md) — **The quasi-isometry map**
+- `pathAngle` — [HyperbolicPlane](HyperbolicPlane.md) — **The quasi-isometry map**
+- `treeToH2` — [HyperbolicPlane](HyperbolicPlane.md) — **The quasi-isometry map**
+- `treeToH2_depth` — [HyperbolicPlane](HyperbolicPlane.md) — **The map is radially isometric**
+- `treeToH2_depth_inj` — [HyperbolicPlane](HyperbolicPlane.md) — **The map is injective in depth.**
+- `pathAngle_nonneg` — [HyperbolicPlane](HyperbolicPlane.md) — **Coarse injectivity, angular.**
+- `pathAngle_lt_one` — [HyperbolicPlane](HyperbolicPlane.md) — **Coarse injectivity, angular.**
+- `pathAngle_inj` — [HyperbolicPlane](HyperbolicPlane.md) — **Coarse injectivity, angular.**
+- `minkowski_treeToH2` — [HyperbolicPlane](HyperbolicPlane.md) — **The diameter bound**
+- `hyperbolicDist_le_add` — [HyperbolicPlane](HyperbolicPlane.md) — **The diameter bound**
+- `pathAngle_append_false` — [HyperbolicPlane](HyperbolicPlane.md) — **The false-child edge is purely radial**
+- `hyperbolicDist_falseChild` — [HyperbolicPlane](HyperbolicPlane.md) — **The false-child edge is purely radial**
+- `hyperbolicDist_ge_radial` — [HyperbolicPlane](HyperbolicPlane.md) — **The radial lower bound.**
+- `sinh_le_exp` — [HyperbolicPlane](HyperbolicPlane.md) — **The edge upper bound**
+- `one_sub_cos_le_sq_div_two` — [HyperbolicPlane](HyperbolicPlane.md) — **The edge upper bound**
+- `pathAngle_append_true` — [HyperbolicPlane](HyperbolicPlane.md) — **The edge upper bound**
+- `sinh_ln2_mul_le_two_pow` — [HyperbolicPlane](HyperbolicPlane.md) — **The edge upper bound**
+- `pathAngle_append_sub` — [HyperbolicPlane](HyperbolicPlane.md) — **The edge upper bound**
+- `hyperbolicDist_edge_le` — [HyperbolicPlane](HyperbolicPlane.md) — **The edge upper bound**
+- `unique_limit_of_cauchy` — [InfiniteVolumeUniqueness](InfiniteVolumeUniqueness.md) — **Uniqueness of the infinite-volume limit via the Cauchy criterion.**
+- `clustering_implies_cauchy` — [InfiniteVolumeUniqueness](InfiniteVolumeUniqueness.md) — **Clustering ⟹ Cauchy.**
+- `tunnelingMatrix` — [InstantonTrial](InstantonTrial.md) — **The instanton (winding-1) trial state is an eigenvector of the tunneling matrix with eigenvalue `t`**
+- `instantonTrialState` — [InstantonTrial](InstantonTrial.md) — **The instanton (winding-1) trial state is an eigenvector of the tunneling matrix with eigenvalue `t`**
+- `dot` — [InstantonTrial](InstantonTrial.md) — **The instanton (winding-1) trial state is an eigenvector of the tunneling matrix with eigenvalue `t`**
+- `instanton_eigenvector` — [InstantonTrial](InstantonTrial.md) — **The instanton (winding-1) trial state is an eigenvector of the tunneling matrix with eigenvalue `t`**
+- `instanton_rayleigh_quotient` — [InstantonTrial](InstantonTrial.md) — **The instanton trial state has the Rayleigh quotient `t`**
+- `instanton_upper_bound` — [InstantonTrial](InstantonTrial.md) — **The instanton upper bound**
+- `collective_instanton_upper_bound` — [InstantonTrial](InstantonTrial.md) — **The collective instanton variational upper bound**
+- `collective_weight_su2` — [InstantonTrial](InstantonTrial.md) — **The collective instanton weight is the physical scale**
+- `entropy` — [LogSobolev](LogSobolev.md) — **The log-Sobolev ⟹ the Poincaré (the spectral gap)**
+- `variance` — [LogSobolev](LogSobolev.md) — **The log-Sobolev ⟹ the Poincaré (the spectral gap)**
+- `LogSobolev` — [LogSobolev](LogSobolev.md) — **The log-Sobolev ⟹ the Poincaré (the spectral gap)**
+- `Poincare` — [LogSobolev](LogSobolev.md) — **The log-Sobolev ⟹ the Poincaré (the spectral gap)**
+- `EntropyQuadraticAtOne` — [LogSobolev](LogSobolev.md) — **The log-Sobolev ⟹ the Poincaré (the spectral gap)**
+- `logSobolev_implies_poincare` — [LogSobolev](LogSobolev.md) — **The log-Sobolev ⟹ the Poincaré (the spectral gap)**
+- `popcount` — [LogicalOperators](LogicalOperators.md) — **The code encodes one qubit.**
+- `commutes` — [LogicalOperators](LogicalOperators.md) — **The code encodes one qubit.**
+- `anticommutes` — [LogicalOperators](LogicalOperators.md) — **The code encodes one qubit.**
+- `logicalX` — [LogicalOperators](LogicalOperators.md) — **The code encodes one qubit.**
+- `logicalZ` — [LogicalOperators](LogicalOperators.md) — **The code encodes one qubit.**
+- `logicalX_sq` — [LogicalOperators](LogicalOperators.md) — **The code encodes one qubit.**
+- `logicalZ_sq` — [LogicalOperators](LogicalOperators.md) — **The code encodes one qubit.**
+- `logicalXZ_anticommute` — [LogicalOperators](LogicalOperators.md) — **The code encodes one qubit.**
+- `logical_commute_with_stabilizers` — [LogicalOperators](LogicalOperators.md) — **The logical operators live in the normalizer.**
+- `productSum` — [MERA](MERA.md) — **The area law, non-trivial.**
+- `srank` — [MERA](MERA.md) — **The area law, non-trivial.**
+- `srank_le_of_productSum` — [MERA](MERA.md) — **The area law, non-trivial.**
+- `stdBasis` — [MERA](MERA.md) — **Ryu–Takayanagi "=", general (upper bound).**
+- `maximallyEntangled` — [MERA](MERA.md) — **Ryu–Takayanagi "=", general (upper bound).**
+- `srank_maximally_entangled_le` — [MERA](MERA.md) — **Ryu–Takayanagi "=", general (upper bound).**
+- `row` — [MERA](MERA.md) — **Ryu–Takayanagi "=", general (lower bound).**
+- `row_maximallyEntangled` — [MERA](MERA.md) — **Ryu–Takayanagi "=", general (lower bound).**
+- `maximallyEntangled_rank_ge` — [MERA](MERA.md) — **Ryu–Takayanagi "=", general (lower bound).**
+- `srank_maximally_entangled` — [MERA](MERA.md) — **Ryu–Takayanagi "=", general.**
+- `srank_simple_eq_one` — [MERA](MERA.md) — **Ryu–Takayanagi "=", cleanest case.**
+- `areaLaw_rank` — [MERA](MERA.md) — **The area law (rank form).**
+- `bondConfigurations` — [MERA](MERA.md) — **The area of a cut.**
+- `meraDepth` — [MERA](MERA.md) — **The logarithmic depth of MERA.**
+- `causalConeWidth` — [MERA](MERA.md) — **The hyperbolic growth**
+- `causalConeDoubles` — [MERA](MERA.md) — **The hyperbolic growth**
+- `causalConeCoversBoundary` — [MERA](MERA.md) — **The holographic reach.**
+- `logDepthForced` — [MERA](MERA.md) — **The emergence lower bound.**
+- `meraEmergence` — [MERA](MERA.md) — **Emergence, assembled.**
+- `ballVolume` — [MERA](MERA.md) — **The exponential volume growth — the metric half of "MERA = AdS".**
+- `ballVolumeExponential` — [MERA](MERA.md) — **The exponential volume growth — the metric half of "MERA = AdS".**
+- `exponential_beats_square` — [MERA](MERA.md) — **Exponential beats quadratic, generally**
+- `ballVolume_growth_class` — [MERA](MERA.md) — **The quasi-isometry growth invariant, stated cleanly.**
+- `hyperbolicBeatsEuclidean` — [MERA](MERA.md) — **Hyperbolic beats Euclidean, concretely.**
+- `hasZeroMode` — [MajoranaGap](MajoranaGap.md)
+- `gapped_iff_det_ne_zero` — [MajoranaGap](MajoranaGap.md)
+- `hasZeroMode_iff_not_injective` — [MajoranaGap](MajoranaGap.md)
+- `hasZeroMode_iff_det_eq_zero` — [MajoranaGap](MajoranaGap.md)
+- `secondEigenvalueBelowOne` — [MassGapDiamond](MassGapDiamond.md) — **Face 2 — the second eigenvalue is strictly below the top.**
+- `spectralGap` — [MassGapDiamond](MassGapDiamond.md) — **Face 1 — the spectral gap.**
+- `exponentialClustering` — [MassGapDiamond](MassGapDiamond.md) — **Face 3 — exponential clustering.**
+- `stringTensionPositive` — [MassGapDiamond](MassGapDiamond.md) — **Face 5 — positive string tension.**
+- `areaLaw` — [MassGapDiamond](MassGapDiamond.md) — **Face 4 — the area law.**
+- `volumeUniformJoinLower` — [MassGapDiamond](MassGapDiamond.md) — **Face 6 — the volume-uniform join.**
+- `spectralGap_iff_secondEigenvalue` — [MassGapDiamond](MassGapDiamond.md) — **The first equivalence (kernel-checked): the spectral gap is the second eigenvalue below one.**
+- `areaLaw_iff_massGap` — [MassGapDiamond](MassGapDiamond.md) — **The area-law ⟺ mass-gap equivalence.**
+- `mass_gap_bounds_string_tension` — [MassGapDiamond](MassGapDiamond.md) — **The reverse bound: the mass gap IS the string tension (the temporal–spatial duality).**
+- `string_tension_iff_gap` — [MassGapDiamond](MassGapDiamond.md) — **The area law ⟺ the mass gap, kernel-checked**
+- `areaLaw_bounds_gap` — [MassGapDiamond](MassGapDiamond.md) — **The forward transport: the area law ⟹ the mass gap.**
+- `gap_bounds_areaLaw` — [MassGapDiamond](MassGapDiamond.md) — **The reverse transport — the open rung.**
+- `pow_hermitian` — [MassGapDiamond](MassGapDiamond.md) — **The time-reflection persists**
+- `posdef_pow` — [MassGapDiamond](MassGapDiamond.md) — **The reflection positivity persists (PSD)**
+- `spectralRadiusDecay` — [MassGapDiamond](MassGapDiamond.md) — **The spectral-radius decay (the deep rung — NOT yet kernel-checked).**
+- `conj_pow` — [MassGapDiamond](MassGapDiamond.md) — **The telescoping (the conjugation commutes with powers).**
+- `transferMatrix_power_spectral` — [MassGapDiamond](MassGapDiamond.md) — **The spectral theorem for the transfer-matrix power.**
+- `conj_diagonal_quadratic` — [MassGapDiamond](MassGapDiamond.md) — **The quadratic form of a unitarily-diagonalized matrix is the spectral sum.**
+- `correlation_spectral_sum` — [MassGapDiamond](MassGapDiamond.md) — **Step 3 — the correlation is the spectral sum.**
+- `unitary_entry_le_one` — [MassGapDiamond](MassGapDiamond.md) — **The entries of a unitary matrix are bounded by 1**
+- `transferMatrix_entry_bound` — [MassGapDiamond](MassGapDiamond.md) — **Step 4 (the entrywise bound) — the eigenvalue radius bounds the matrix entries.**
+- `conj_diagonal_entry_bound` — [MassGapDiamond](MassGapDiamond.md) — **The general entry bound.**
+- `transferMatrix_power_decay` — [MassGapDiamond](MassGapDiamond.md) — **Step 5 (the decay — gap ⟹ clustering).**
+- `eigenvalue_bound_of_entries` — [MassGapDiamond](MassGapDiamond.md) — **Step 5 converse (clustering ⟹ gap) — the eigenvalue is bounded by the entries.**
+- `clustering_iff_gap` — [MassGapDiamond](MassGapDiamond.md) — **Step 5 (the full equivalence) — the gap ⟺ clustering, kernel-checked.**
+- `refereeScalingLaw` — [MassGapDiamond](MassGapDiamond.md) — **Step 6 — `refereeScalingLaw` (the open Clay rung).**
+- `refereeScalingLawFalsifier` — [MassGapDiamond](MassGapDiamond.md) — **The falsifier.**
+- `mass_gap_reduction` — [MassGapDiamond](MassGapDiamond.md) — **The mass-gap reduction (Steps 1–6, the honest summary).**
+- `conj_diagonal_sub` — [MassGapDiamond](MassGapDiamond.md) — **The conjugation is linear.**
+- `chessboard_estimate` — [MassGapDiamond](MassGapDiamond.md) — **The chessboard estimate (transfer-matrix form) — the OS3 reflection-positivity route.**
+- `vacuum_fixed_point` — [MassGapDiamond](MassGapDiamond.md) — **The vacuum — the normalization.**
+- `dirichlet_form_nonneg` — [MassGapDiamond](MassGapDiamond.md) — **The Dirichlet form is non-negative — the core of the contraction.**
+- `row_sum_quadratic` — [MassGapDiamond](MassGapDiamond.md) — **The row-sum identity.**
+- `col_sum_quadratic` — [MassGapDiamond](MassGapDiamond.md) — **The column-sum identity.**
+- `contraction_quadratic` — [MassGapDiamond](MassGapDiamond.md) — **The contraction — `⟨x, T x⟩ ≤ ⟨x, x⟩`.**
+- `volumeUniformGap` — [MassGapDiamond](MassGapDiamond.md) — **The volume-uniform gap.**
+- `mass_gap_reduction_volumeUniform` — [MassGapDiamond](MassGapDiamond.md) — **The mass-gap reduction, restated with the volume-uniformity.**
+- `refereeScalingLaw_not_uniform_gap` — [MassGapDiamond](MassGapDiamond.md) — **The reduction is sufficient, not the gap itself.**
+- `unitary_row_norm` — [MassGapDiamond](MassGapDiamond.md) — **The row unitarity.**
+- `unitary_row_sum_abs_le_one` — [MassGapDiamond](MassGapDiamond.md) — **The Cauchy–Schwarz row bound — the key to the volume-uniform entrywise bound.**
+- `transferMatrix_entry_bound_uniform` — [MassGapDiamond](MassGapDiamond.md) — **The volume-uniform entrywise bound — `|Tᵢⱼ| ≤ r`, with no `·m` factor.**
+- `transferMatrix_power_decay_uniform` — [MassGapDiamond](MassGapDiamond.md) — **The volume-uniform power decay — `|(Tⁿ)ᵢⱼ| ≤ λ₁ⁿ`, no `·m` factor.**
+- `transfer_matrix_power_summable_entry` — [MassGapDiamond](MassGapDiamond.md) — **The transfer-matrix power entries are summable in `n`**
+- `transfer_matrix_green_summable` — [MassGapDiamond](MassGapDiamond.md) — **The transfer-matrix Green's function (resolvent) converges**
+- `connected_correlation_green_summable` — [MassGapDiamond](MassGapDiamond.md) — **The connected-correlation Green's function is summable in the separation `d`**
+- `connected_correlation_tendsto` — [MassGapDiamond](MassGapDiamond.md) — **The connected-correlation thermodynamic limit (`hlim` for the connected object)**
+- `two_mul_lt_sq_add_sq_of_ne` — [MassGapDiamond](MassGapDiamond.md) — **The strict AM-GM.**
+- `surface_tension_bounds_gap` — [MassGapDiamond](MassGapDiamond.md) — **The surface tension bounds the gap — the chessboard estimate's content.**
+- `contraction_quadratic_strict` — [MassGapDiamond](MassGapDiamond.md) — **The strict contraction — `⟨x, T x⟩ < ⟨x, x⟩` for non-constant `x`.**
+- `unitary_column_norm` — [MassGapDiamond](MassGapDiamond.md) — **The column unitarity.**
+- `strict_gap_of_mixing` — [MassGapDiamond](MassGapDiamond.md) — **The strict gap — mixing ⟹ `λₖ < 1`.**
+- `coulomb_confinement_mass_gap` — [MassGapDiamond](MassGapDiamond.md) — **The Coulomb string tension route to the mass gap.**
+- `volumeUniformCoulomb` — [MassGapDiamond](MassGapDiamond.md) — **The volume-uniform Coulomb confinement**
+- `correlationLength` — [MassGapDiamond](MassGapDiamond.md) — **The correlation length**
+- `correlation_length_exponential` — [MassGapDiamond](MassGapDiamond.md) — **The numerics route's fundamental limit.**
+- `u1_coulomb_tension_zero` — [MassGapDiamond](MassGapDiamond.md) — **The U(1) Coulomb tension is ZERO**
+- `basis0` — [MassGapDiamond](MassGapDiamond.md) — **The 𝔰𝔲(2) Lie bracket (the cross product) is NON-TRIVIAL**
+- `crossProduct_nonTrivial` — [MassGapDiamond](MassGapDiamond.md) — **The 𝔰𝔲(2) Lie bracket (the cross product) is NON-TRIVIAL**
+- `crossProduct_ne_zero` — [MassGapDiamond](MassGapDiamond.md) — **The 𝔰𝔲(2) Lie bracket is non-zero**
+- `casimir_su2` — [MassGapDiamond](MassGapDiamond.md) — **The 𝔰𝔲(2) Casimir is `−2·id`**
+- `casimir_su2_positive` — [MassGapDiamond](MassGapDiamond.md) — **The Casimir is non-degenerate (positive)**
+- `faddeevPopovConstantMode` — [MassGapDiamond](MassGapDiamond.md) — **The Faddeev–Popov operator's zero-momentum (constant-mode) sector**
+- `faddeevPopov_constant_mode_gap` — [MassGapDiamond](MassGapDiamond.md) — **The gap transports.**
+- `massive_laplacian_gap` — [MassGapDiamond](MassGapDiamond.md) — **The massive-Laplacian gap (the finite-dimensional transport to the FULL operator).**
+- `gribovGhost` — [MassGapDiamond](MassGapDiamond.md) — **The IR suppression (the horizon)**
+- `yukawaGhost` — [MassGapDiamond](MassGapDiamond.md) — **The IR suppression (the horizon)**
+- `coulombPotential` — [MassGapDiamond](MassGapDiamond.md) — **The IR suppression (the horizon)**
+- `gribov_ir_suppression` — [MassGapDiamond](MassGapDiamond.md) — **The IR suppression (the horizon)**
+- `yukawa_no_suppression` — [MassGapDiamond](MassGapDiamond.md) — **The mass (no suppression)**
+- `gribov_confinement` — [MassGapDiamond](MassGapDiamond.md) — **The confinement**
+- `yukawa_deconfinement` — [MassGapDiamond](MassGapDiamond.md) — **The deconfinement**
+- `ad_e3_zero_mode` — [MassGapDiamond](MassGapDiamond.md) — **The zero mode of `ad(e₃)` is the Cartan direction**
+- `hamiltonian` — [MassGapDiamond](MassGapDiamond.md) — **The Hamiltonian `H = I − T`**
+- `hamiltonian_spectral_condition` — [MassGapDiamond](MassGapDiamond.md) — **The spectral condition (the OS/Wightman output).**
+- `hamiltonian_mass_gap` — [MassGapDiamond](MassGapDiamond.md) — **The mass gap (the OS/Wightman output).**
+- `physicalMassGap` — [MassGapDiamond](MassGapDiamond.md) — **The physical mass gap**
+- `physical_mass_gap_positive` — [MassGapDiamond](MassGapDiamond.md) — **The continuum limit.**
+- `volumeUniform` — [MassGapDiamond](MassGapDiamond.md) — **The thermodynamic limit.**
+- `massGap` — [MassGapJoin](MassGapJoin.md) — **The mass-gap join (strong-coupling side)**
+- `runningSpacing` — [MassGapJoin](MassGapJoin.md) — **The mass-gap join (strong-coupling side)**
+- `mass_gap_join_strong` — [MassGapJoin](MassGapJoin.md) — **The mass-gap join (strong-coupling side)**
+- `mass_gap_join` — [MassGapJoin](MassGapJoin.md) — **The mass-gap join (the β-uniform identification)**
+- `mass_gap_positive` — [MassGapJoin](MassGapJoin.md) — **The single gap is positive for all β**
+- `physical_mass_positive_uniform` — [MassGapJoin](MassGapJoin.md) — **The physical mass is positive and β-uniform**
+- `pfaffian2` — [Matchgate](Matchgate.md) — **Matchgate core (2×2).**
+- `pfaffian2_is_perfect_matching` — [Matchgate](Matchgate.md) — **Matchgate core (2×2).**
+- `pfaffian2_sq_eq_det` — [Matchgate](Matchgate.md) — **Matchgate core (2×2).**
+- `det_fin_four` — [Matchgate](Matchgate.md) — **The general 4×4 determinant**
+- `det_fin_four` — [Matchgate](Matchgate.md) — **The general 4×4 determinant**
+- `det_fin_five` — [Matchgate](Matchgate.md) — **The general 5×5 determinant**
+- `det_fin_five` — [Matchgate](Matchgate.md) — **The general 5×5 determinant**
+- `pfaffian6` — [Matchgate](Matchgate.md) — **Matchgate core (6×6).**
+- `pfaffian6_sq_eq_det` — [Matchgate](Matchgate.md) — **Matchgate core (6×6).**
+- `pfaffian` — [Matchgate](Matchgate.md) — **The recursive Pfaffian**
+- `pfaffian4` — [Matchgate](Matchgate.md) — **Matchgate core (4×4, the even companion).**
+- `pfaffian4_sq_eq_det` — [Matchgate](Matchgate.md) — **Matchgate core (4×4, the even companion).**
+- `det_antisymm_sign` — [Matchgate](Matchgate.md) — **The general sign theorem.**
+- `det_antisymm_odd_eq_zero` — [Matchgate](Matchgate.md) — **The structural wall-move.**
+- `det_three_antisymm_eq_zero` — [Matchgate](Matchgate.md) — **Odd dimension kills the determinant.**
+- `σx` — [Mermin](Mermin.md) — **Mermin square.**
+- `σy` — [Mermin](Mermin.md) — **Mermin square.**
+- `σz` — [Mermin](Mermin.md) — **Mermin square.**
+- `id2` — [Mermin](Mermin.md) — **Mermin square.**
+- `kron` — [Mermin](Mermin.md) — **Mermin square.**
+- `kron_mul` — [Mermin](Mermin.md) — **Mermin square.**
+- `kron_smul` — [Mermin](Mermin.md) — **Mermin square.**
+- `kron_i_neg_i` — [Mermin](Mermin.md) — **Mermin square.**
+- `σx_sq` — [Mermin](Mermin.md) — **Mermin square.**
+- `σxσyσz` — [Mermin](Mermin.md) — **Mermin square.**
+- `σyσxσz` — [Mermin](Mermin.md) — **Mermin square.**
+- `mermin` — [Mermin](Mermin.md) — **Mermin square.**
+- `id4` — [Mermin](Mermin.md) — **Mermin square.**
+- `mermin_row_products` — [Mermin](Mermin.md) — **Mermin square.**
+- `mermin_no_value_assignment` — [Mermin](Mermin.md)
+- `E00` — [NoBroadcasting](NoBroadcasting.md) — **No-broadcasting.**
+- `E11` — [NoBroadcasting](NoBroadcasting.md) — **No-broadcasting.**
+- `ev00` — [NoBroadcasting](NoBroadcasting.md) — **No-broadcasting.**
+- `ev11` — [NoBroadcasting](NoBroadcasting.md) — **No-broadcasting.**
+- `broadcastFunctional` — [NoBroadcasting](NoBroadcasting.md) — **No-broadcasting.**
+- `broadcastFunctional_tmul` — [NoBroadcasting](NoBroadcasting.md) — **No-broadcasting.**
+- `no_broadcasting` — [NoBroadcasting](NoBroadcasting.md) — **No-broadcasting.**
+- `e0` — [NoCloning](NoCloning.md) — **No-cloning.**
+- `e1` — [NoCloning](NoCloning.md) — **No-cloning.**
+- `expand_sum_tmul` — [NoCloning](NoCloning.md) — **No-cloning.**
+- `no_cloning` — [NoCloning](NoCloning.md) — **No-cloning.**
+- `holonomy` — [NonAbelianBlockSpin](NonAbelianBlockSpin.md) — **The non-Abelian block-spin preserves the ordered holonomy.**
+- `blockSpinSU2_preserves_holonomy` — [NonAbelianBlockSpin](NonAbelianBlockSpin.md) — **The non-Abelian block-spin preserves the ordered holonomy.**
+- `blockSpinSU2_blockSpinLift` — [NonAbelianBlockSpin](NonAbelianBlockSpin.md) — **The non-Abelian canonical lift is a right inverse of the block-spin.**
+- `blockSpinEffectiveActionSU2` — [NonAbelianBlockSpin](NonAbelianBlockSpin.md) — **The non-Abelian block-spin effective action.**
+- `blockSpinEffectiveActionSU2_apply` — [NonAbelianBlockSpin](NonAbelianBlockSpin.md) — **The effective action is consistent with the block-spin.**
+- `sum_single` — [OSAnalyticContinuation](OSAnalyticContinuation.md) — **B1 (first rung) — the diagonal of a reflection-positive kernel is non-negative.**
+- `sum_delta_delta` — [OSAnalyticContinuation](OSAnalyticContinuation.md) — **B1 (first rung) — the diagonal of a reflection-positive kernel is non-negative.**
+- `posdef_diag_nonneg` — [OSAnalyticContinuation](OSAnalyticContinuation.md) — **B1 (first rung) — the diagonal of a reflection-positive kernel is non-negative.**
+- `quad_two_point` — [OSAnalyticContinuation](OSAnalyticContinuation.md) — **B1 core — the reflection-positivity contraction (Cauchy–Schwarz).**
+- `posdef_cauchy_schwarz` — [OSAnalyticContinuation](OSAnalyticContinuation.md) — **B1 core — the reflection-positivity contraction (Cauchy–Schwarz).**
+- `posdef_contraction` — [OSAnalyticContinuation](OSAnalyticContinuation.md) — **B1 contraction (normalized) — the transfer matrix is a contraction.**
+- `finsupp_double_sum_eq` — [OSAnalyticContinuation](OSAnalyticContinuation.md) — **B1 spectral condition — the transfer matrix is positive-semidefinite (matrix form).**
+- `transferMatrix_posSemidef_matrix` — [OSAnalyticContinuation](OSAnalyticContinuation.md) — **B1 spectral condition — the transfer matrix is positive-semidefinite (matrix form).**
+- `transferMatrix_eigenvalues_nonneg` — [OSAnalyticContinuation](OSAnalyticContinuation.md) — **B1 spectral condition — the transfer matrix has non-negative eigenvalues.**
+- `os_reconstruction_actual` — [OSAnalyticContinuation](OSAnalyticContinuation.md) — **The actual OS reconstruction (existence half) — B1 + B2, with the mass gap left open.**
+- `wick_rotation_cos` — [OSAnalyticContinuation](OSAnalyticContinuation.md) — **B1 (Wick rotation of the angle)**
+- `wick_rotation_wilson` — [OSAnalyticContinuation](OSAnalyticContinuation.md) — **B1 (Wick rotation of the Wilson propagator)**
+- `wick_rotation_wilson_real` — [OSAnalyticContinuation](OSAnalyticContinuation.md) — **B1 (the Minkowski continuation is real)**
+- `transferMatrix_spectral` — [OSAnalyticContinuation](OSAnalyticContinuation.md) — **B1 (spectral representation)**
+- `transferHamiltonian` — [OSAnalyticContinuation](OSAnalyticContinuation.md) — **The Hamiltonian**
+- `transferHamiltonian_hermitian` — [OSAnalyticContinuation](OSAnalyticContinuation.md) — **B1 (the Hamiltonian is self-adjoint)**
+- `OSCovariance` — [OSAxioms](OSAxioms.md) — **OS1 (Euclidean covariance)**
+- `OSSymmetry` — [OSAxioms](OSAxioms.md) — **OS2 (symmetry)**
+- `OSReflectionPositivity` — [OSAxioms](OSAxioms.md) — **OS3 (reflection positivity)**
+- `OSClustering` — [OSAxioms](OSAxioms.md) — **OS4 (clustering)**
+- `os_reconstruction` — [OSAxioms](OSAxioms.md) — **The Osterwalder–Schrader reconstruction (the scaffold)**
+- `clay_assembly` — [OSAxioms](OSAxioms.md) — **The Clay assembly — the proven scaffold, with the current rung state**
+- `wilson_kernel_covariant` — [OSAxioms](OSAxioms.md) — **OS1 (Euclidean covariance) for the Wilson heat kernel**
+- `wilson_kernel_reflection` — [OSAxioms](OSAxioms.md) — **OS1 (reflection covariance) for the Wilson heat kernel**
+- `wilson_kernel_bounded` — [OSAxioms](OSAxioms.md) — **OS4 (clustering, the uniform bound) for the Wilson heat kernel**
+- `exponential_clustering_tendsto` — [OSAxioms](OSAxioms.md) — **OS4 (exponential clustering)**
+- `exponential_clustering_rate` — [OSAxioms](OSAxioms.md) — **OS4 (exponential clustering, the concrete rate)**
+- `WightmanHilbert` — [OSAxioms](OSAxioms.md) — **W0 (Hilbert space, the reconstruction output)**
+- `WightmanMassGap` — [OSAxioms](OSAxioms.md) — **W2 (spectral condition / mass gap)**
+- `posdef_kernel_inner_product` — [OSAxioms](OSAxioms.md) — **The reconstruction (the GNS step)**
+- `os_reconstruction_full` — [OSAxioms](OSAxioms.md) — **The Osterwalder–Schrader reconstruction (the scaffold)**
+- `clay_assembly_final` — [OSAxioms](OSAxioms.md) — **scaffold (D47) — NOT the Clay theorem.**
+- `WightmanLocality` — [OSAxioms](OSAxioms.md) — **W3 (locality)**
+- `WightmanVacuum` — [OSAxioms](OSAxioms.md) — **W4 (unique vacuum)**
+- `wilson_kernel_local` — [OSAxioms](OSAxioms.md) — **The Wilson heat kernel satisfies W3 (locality)**
+- `wilson_kernel_vacuum` — [OSAxioms](OSAxioms.md) — **The Wilson heat kernel satisfies W4 (unique vacuum)**
+- `WightmanCovariance` — [OSAxioms](OSAxioms.md) — **W1 (Minkowski covariance)**
+- `wick_rotation` — [OSAxioms](OSAxioms.md) — **The Wick rotation (the Euclidean → Minkowski covariance)**
+- `os_wightman_reconstruction` — [OSAxioms](OSAxioms.md) — **The full Osterwalder–Schrader ⟹ Wightman reconstruction**
+- `transferMatrix` — [OSAxioms](OSAxioms.md) — **The OS3 reflection positivity ⟹ the transfer matrix is positive-semidefinite**
+- `transferMatrix_pos_semidef` — [OSAxioms](OSAxioms.md) — **The OS3 reflection positivity ⟹ the transfer matrix is positive-semidefinite**
+- `transferMatrix_symmetric` — [OSAxioms](OSAxioms.md) — **The transfer matrix is symmetric**
+- `transferMatrix_spectral_condition` — [OSAxioms](OSAxioms.md) — **The spectral condition (the Hamiltonian H ≥ 0)**
+- `wightman_limit_stable` — [OSAxioms](OSAxioms.md) — **The reconstruction is stable under the continuum limit**
+- `wightman_locality_limit` — [OSAxioms](OSAxioms.md) — **W3 (locality) is closed under pointwise limits**
+- `wightman_vacuum_limit` — [OSAxioms](OSAxioms.md) — **W4 (unique vacuum) is closed under pointwise limits**
+- `wightman_covariance_limit` — [OSAxioms](OSAxioms.md) — **W1 (Minkowski covariance) is closed under pointwise limits**
+- `mass_gap_limit_pos` — [OSAxioms](OSAxioms.md) — **W2 (the mass gap) is closed under the a→0 limit**
+- `wightman_reconstruction_limit` — [OSAxioms](OSAxioms.md) — **The OS→Wightman reconstruction is closed under the a→0 limit**
+- `oneLoopBeta` — [OneLoopBeta](OneLoopBeta.md) — **The one-loop β-function coefficient**
+- `asymptoticFreedomExponent_eq` — [OneLoopBeta](OneLoopBeta.md) — **The asymptotic-freedom exponent derived from b₀**
+- `su2_exponent_derived` — [OneLoopBeta](OneLoopBeta.md) — **The SU(2) exponent derived from the one-loop β-function**
+- `oneLoopBeta_ne_instanton` — [OneLoopBeta](OneLoopBeta.md) — **The β-function is the vacuum polarization**
+- `su2LieBracket` — [OrbitCurvature](OrbitCurvature.md) — **The A-tensor is NON-ZERO**
+- `aTensor` — [OrbitCurvature](OrbitCurvature.md) — **The A-tensor is NON-ZERO**
+- `aTensorNormSq` — [OrbitCurvature](OrbitCurvature.md) — **The A-tensor is NON-ZERO**
+- `su2e0` — [OrbitCurvature](OrbitCurvature.md) — **The A-tensor is NON-ZERO**
+- `su2e1` — [OrbitCurvature](OrbitCurvature.md) — **The A-tensor is NON-ZERO**
+- `aTensor_nonzero` — [OrbitCurvature](OrbitCurvature.md) — **The A-tensor is NON-ZERO**
+- `connection_space_flat` — [OrbitCurvature](OrbitCurvature.md) — **The connection space is FLAT**
+- `orbit_curvature_positive_derived` — [OrbitCurvature](OrbitCurvature.md) — **The orbit-space curvature is positive, DERIVED (no hypotheses)**
+- `orbit_curvature_beta_uniform` — [OrbitCurvature](OrbitCurvature.md) — **The orbit-space curvature is β-uniform positive**
+- `kinetic_metric_pos_def` — [OrbitGeometry](OrbitGeometry.md) — **The kinetic metric is positive-definite**
+- `oneill_sectional_curvature` — [OrbitGeometry](OrbitGeometry.md) — **The O'Neill formula — Singer's positive-curvature observation**
+- `orbit_space_positive_curvature` — [OrbitGeometry](OrbitGeometry.md) — **The orbit-space curvature is positive**
+- `orbit_space_mass_gap` — [OrbitGeometry](OrbitGeometry.md) — **The mass gap from the positive orbit-space curvature**
+- `orbit_spectral_gap_coefficient` — [OrbitSpectralGap](OrbitSpectralGap.md) — **The spectral-gap coefficient from the derived orbit-space curvature**
+- `orbit_spectral_gap_derived` — [OrbitSpectralGap](OrbitSpectralGap.md) — **The spectral gap from the derived orbit-space curvature**
+- `reflection_positivity_variance_nonneg` — [OttoReznikoff](OttoReznikoff.md) — **The reflection positivity ⟹ the spectral gap ≥ 0**
+- `reflection_positivity_spectral_gap` — [OttoReznikoff](OttoReznikoff.md) — **The reflection positivity ⟹ the spectral gap λ > 0**
+- `reflection_positivity_gap` — [OttoReznikoff](OttoReznikoff.md) — **The reflection positivity ⟹ the spectral gap**
+- `pbr_matrix` — [PBR](PBR.md) — **PBR independence.**
+- `pbr_col` — [PBR](PBR.md) — **PBR independence.**
+- `pbr_two_copy_independent` — [PBR](PBR.md) — **PBR independence.**
+- `pWeight` — [PerfectTensor](PerfectTensor.md) — **The `[[5,1,3]]` code has distance ≥ 3.**
+- `pWeight` — [PerfectTensor](PerfectTensor.md) — **The `[[5,1,3]]` code has distance ≥ 3.**
+- `pMul` — [PerfectTensor](PerfectTensor.md) — **The `[[5,1,3]]` code has distance ≥ 3.**
+- `prodOf` — [PerfectTensor](PerfectTensor.md) — **The `[[5,1,3]]` code has distance ≥ 3.**
+- `codeGens` — [PerfectTensor](PerfectTensor.md) — **The `[[5,1,3]]` code has distance ≥ 3.**
+- `code_min_weight` — [PerfectTensor](PerfectTensor.md) — **The `[[5,1,3]]` code has distance ≥ 3.**
+- `fixedGens` — [PerfectTensor](PerfectTensor.md) — **The `[[5,1,3]]` code state is `AME(5,2)`.**
+- `code_state_ame52` — [PerfectTensor](PerfectTensor.md) — **The `[[5,1,3]]` code state is `AME(5,2)`.**
+- `happyGens` — [PerfectTensor](PerfectTensor.md) — **The HaPPY hexagon is a perfect tensor.**
+- `happy_is_perfect_tensor` — [PerfectTensor](PerfectTensor.md) — **The HaPPY hexagon is a perfect tensor.**
+- `pfaffian_sq_eq_det_2` — [PfaffianRec](PfaffianRec.md)
+- `pfaffian_sq_eq_det_4` — [PfaffianRec](PfaffianRec.md)
+- `pfaffian_transform_2` — [PfaffianRec](PfaffianRec.md)
+- `PosDefKernel` — [PosDefKernel](PosDefKernel.md) — **PSD is closed under addition**
+- `posdef_add` — [PosDefKernel](PosDefKernel.md) — **PSD is closed under addition**
+- `posdef_smul` — [PosDefKernel](PosDefKernel.md) — **PSD is closed under non-negative scaling**
+- `posdef_sum` — [PosDefKernel](PosDefKernel.md) — **PSD is closed under finite sums**
+- `posdef_of_tendsto` — [PosDefKernel](PosDefKernel.md) — **PSD is closed under pointwise limits**
+- `rank_one_posdef_kernel` — [PosDefKernel](PosDefKernel.md) — **The rank-one kernel as a `PosDefKernel`**
+- `cos_pow_posdef` — [PosDefKernel](PosDefKernel.md) — **cos(θᵢ−θⱼ)ⁿ is positive-definite**
+- `wilson_kernel_posdef` — [PosDefKernel](PosDefKernel.md) — **The Wilson heat kernel is positive-definite**
+- `volume_uniform_psd` — [PosDefKernel](PosDefKernel.md) — **The volume-uniform FSS estimate (the kernel form, the thermodynamic-limit step).**
+- `posdef_hadamard` — [PosDefKernel](PosDefKernel.md) — **The Schur product theorem**
+- `posdef_submatrix` — [PosDefKernel](PosDefKernel.md) — **The coarse-graining (reindexing) preserves PSD**
+- `posdef_block` — [PosDefKernel](PosDefKernel.md) — **The block-spin decimation preserves PSD**
+- `posdef_hadamardPow` — [PosDefKernel](PosDefKernel.md) — **The Hadamard power is PSD**
+- `symm_iterate` — [PosDefKernel](PosDefKernel.md) — **Symmetry is closed under iteration**
+- `posdef_iterate` — [PosDefKernel](PosDefKernel.md) — **PSD is closed under iteration**
+- `posdef_blockIterate` — [PosDefKernel](PosDefKernel.md) — **The k-fold block-spin preserves PSD**
+- `mass_gap_of_radius_bound` — [RefereeScalingLaw](RefereeScalingLaw.md) — **`m = -log ρ` and `ρ ≤ e^{-B}` give `B ≤ m`.**
+- `mass_gap_of_radius_exponential` — [RefereeScalingLaw](RefereeScalingLaw.md) — **The radius bound `ρ ≤ e^{-A·e^{-cβ}}` implies `A·e^{-cβ} ≤ m(β)`.**
+- `refereeScalingLaw_of_radius_bound` — [RefereeScalingLaw](RefereeScalingLaw.md) — **The scaling law from a radius bound.**
+- `cos_kernel_posdef` — [ReflectionPositivity](ReflectionPositivity.md) — **The cosine kernel is positive-definite**
+- `one_plus_cos_two_posdef` — [ReflectionPositivity](ReflectionPositivity.md) — **The `1 + cos(2·)` kernel is positive-definite**
+- `cos_sq_posdef` — [ReflectionPositivity](ReflectionPositivity.md) — **cos² is positive-definite**
+- `cos_mul_cos_n` — [ReflectionPositivity](ReflectionPositivity.md) — **The product-to-sum identity**
+- `cos_cube_eq` — [ReflectionPositivity](ReflectionPositivity.md) — **cos³ = (3·cos θ + cos 3θ)/4**
+- `cheb` — [ReflectionPositivity](ReflectionPositivity.md) — **The Chebyshev coefficients**
+- `cheb_nonneg` — [ReflectionPositivity](ReflectionPositivity.md) — **The Chebyshev coefficients are non-negative**
+- `cos_pow_rankone` — [ReflectionPositivity](ReflectionPositivity.md) — **The binomial rank-one expansion**
+- `rank_one_posdef` — [ReflectionPositivity](ReflectionPositivity.md) — **The rank-one kernel is positive-definite**
+- `renormalized_ne_instanton` — [RenormalizedAction](RenormalizedAction.md)
+- `instanton_over_gap_ratio` — [RenormalizedAction](RenormalizedAction.md)
+- `mass_gap_follows_beta_not_instanton` — [RenormalizedAction](RenormalizedAction.md)
+- `blockSpin_twice` — [RgFlow](RgFlow.md) — **The block-spin RG flow**
+- `blockSpin_twice_preserves_holonomy` — [RgFlow](RgFlow.md) — **The RG flow preserves the total holonomy at the 4-fold scale**
+- `cluster_expansion_converges` — [RgFlow](RgFlow.md) — **The small-field cluster expansion converges uniformly in the block-spin scale**
+- `cluster_expansion_uniform_bound` — [RgFlow](RgFlow.md) — **UV stability (the small-field spacing-uniform control)**
+- `small_large_field_decomposition` — [RgFlow](RgFlow.md) — **The small/large-field decomposition**
+- `uv_stability` — [RgFlow](RgFlow.md) — **UV stability (the spacing-uniform bound)**
+- `blockSpinPow` — [RgFlow](RgFlow.md) — **The 1-fold block-spin is the block-spin itself**
+- `blockSpinPow_one` — [RgFlow](RgFlow.md) — **The 1-fold block-spin is the block-spin itself**
+- `blockSpinPow_eq_prod` — [RgFlow](RgFlow.md) — **The n-fold block-spin is the product of the `2^n` fine links**
+- `running_coupling_activity_bound` — [RgFlow](RgFlow.md) — **The running-coupling scale is a valid activity bound**
+- `uv_stability_running_coupling` — [RgFlow](RgFlow.md) — **The cluster expansion converges uniformly at the running-coupling scale**
+- `cluster_activity_condition` — [RgFlow](RgFlow.md) — **The concrete SU(2) cluster-expansion convergence condition**
+- `plaquette_activity_bound` — [RgFlow](RgFlow.md) — **The single-plaquette activity bound**
+- `one_sub_cos_le_sq_div_two_all` — [RgFlow](RgFlow.md) — **The small-field action estimate**
+- `plaquette_activity_small_field` — [RgFlow](RgFlow.md) — **The small-field plaquette activity bound**
+- `small_field_cutoff` — [RgFlow](RgFlow.md) — **The small-field cutoff**
+- `large_field_weight_bound` — [RgFlow](RgFlow.md) — **The large-field weight bound**
+- `su2_cluster_weight_bound` — [RgFlow](RgFlow.md) — **The concrete SU(2) cluster-weight bound**
+- `prod_le_prod_of_le_nonneg` — [RgFlow](RgFlow.md) — **The concrete SU(2) cluster-weight bound**
+- `wilson_product_expansion` — [RgFlow](RgFlow.md) — **The Wilson product expansion**
+- `running_coupling_activity_tendsto_zero` — [RgFlow](RgFlow.md) — **The running-coupling activity vanishes in the continuum limit**
+- `cluster_expansion_bound_tendsto_one` — [RgFlow](RgFlow.md) — **The cluster-expansion bound converges to `1` in the continuum limit**
+- `cluster_weight_majorant_tendsto_zero` — [RgFlow](RgFlow.md) — **The total cluster-weight majorant vanishes in the continuum limit**
+- `small_field_cutoff_tendsto_zero` — [RgFlow](RgFlow.md) — **The small-field cutoff vanishes in the continuum limit**
+- `large_field_measure_tendsto_zero` — [RgFlow](RgFlow.md) — **The large-field region's total measure contribution vanishes in the continuum limit**
+- `balabanMultiscaleHypothesis` — [RgFlow](RgFlow.md) — **The Balaban multiscale hypothesis, stated precisely.**
+- `blockSpinPow` — [RgFlow](RgFlow.md) — **The k-fold block-spin**
+- `blockSpinPow_shift` — [RgFlow](RgFlow.md) — **The block-spin commutes with the k-fold decimation**
+- `blockSpinPow_preserves_holonomy` — [RgFlow](RgFlow.md) — **The k-fold block-spin preserves the total holonomy**
+- `prod_range_even_odd` — [RgFlow](RgFlow.md) — **The even/odd product split**
+- `blockSpin2D` — [RgFlow](RgFlow.md) — **The 2D block-spin decimation**
+- `blockSpin2D_preserves_holonomy` — [RgFlow](RgFlow.md) — **The 2D block-spin preserves the total holonomy**
+- `blockSpinLift` — [RgFlow](RgFlow.md) — **The canonical lift of a coarse field**
+- `blockSpin_blockSpinLift` — [RgFlow](RgFlow.md) — **The canonical lift is a right inverse of the block-spin**
+- `blockSpinEffectiveAction` — [RgFlow](RgFlow.md) — **The block-spin effective action (stage 1 of the Balaban induction)**
+- `blockSpinLift_preserves_holonomy` — [RgFlow](RgFlow.md) — **The canonical lift preserves the total holonomy**
+- `blockSpinLiftPow` — [RgFlow](RgFlow.md) — **The k-fold canonical lift**
+- `blockSpinEffectiveAction_pow` — [RgFlow](RgFlow.md) — **The effective-action recursion composes**
+- `blockSpinEffectiveAction_nonneg` — [RgFlow](RgFlow.md) — **The block-spin effective action stays non-negative**
+- `blockSpinPairEffectiveAction` — [RgFlow](RgFlow.md) — **The single-pair block-spin effective action (the honest measure-theoretic RG step)**
+- `blockSpinPairEffectiveAction_integral_nonneg` — [RgFlow](RgFlow.md) — **The fiber integral is non-negative**
+- `blockSpinPairEffectiveAction_integrand_le_one` — [RgFlow](RgFlow.md) — **The Gibbs weight is bounded by 1**
+- `blockSpinEffectiveAction_nonneg_pow` — [RgFlow](RgFlow.md) — **The effective action stays non-negative at every scale**
+- `blockSpinFullEffectiveAction_factorizing` — [RgFlow](RgFlow.md) — **The full-lattice effective action (factorizing case)**
+- `blockSpinAdd` — [RgFlow](RgFlow.md) — **The additive block-spin over ℤ**
+- `reflect_blockSpin_not_commute_add` — [RgFlow](RgFlow.md) — **The reflection does NOT commute with the block-spin (additive witness)**
+- `blockSpinEffectiveAction_constant_fixed` — [RgFlow](RgFlow.md) — **The constant action is a fixed point of the effective-action RG**
+- `blockSpinLift_identity` — [RgFlow](RgFlow.md) — **The identity field is a fixed point of the lift**
+- `blockSpinLiftPow_identity` — [RgFlow](RgFlow.md) — **The identity field is a fixed point of the k-fold lift**
+- `blockSpinLiftPow_origin` — [RgFlow](RgFlow.md) — **The origin's value is preserved under the k-fold lift**
+- `blockSpinLift_odd` — [RgFlow](RgFlow.md) — **An odd site is sent to the identity**
+- `blockSpinLiftPow_even` — [RgFlow](RgFlow.md) — **An even site halves under the lift**
+- `blockSpinLiftPow_ge_self_one` — [RgFlow](RgFlow.md) — **Every non-zero site collapses to the identity once the scale reaches it**
+- `blockSpinEffectiveAction_identity_constant` — [RgFlow](RgFlow.md) — **The effective action at the trivial field is constant**
+- `blockSpinLift_origin_localized_fixed` — [RgFlow](RgFlow.md) — **The origin-localized field is a fixed point of the lift**
+- `FiniteSupport` — [RgFlow](RgFlow.md) — **Finite-support action**
+- `effective_action_converges` — [RgFlow](RgFlow.md) — **The effective action converges at general fields (finite-support)**
+- `originLocalize` — [RgFlow](RgFlow.md) — **The origin-localization of a field**
+- `originLocalize_lift` — [RgFlow](RgFlow.md) — **The origin-localization commutes with the lift**
+- `effective_action_limit_fixed` — [RgFlow](RgFlow.md) — **The effective-action limit is RG-invariant**
+- `effective_action_tendsto` — [RgFlow](RgFlow.md) — **The effective action converges to the origin-localized limit**
+- `tendsto_unique` — [RgFlow](RgFlow.md) — **A sequence has at most one limit**
+- `gibbsMoment` — [RgFlow](RgFlow.md) — **The Gibbs-moment (the correlation as a moment of the effective-action Gibbs measure)**
+- `gibbsMoment_integrand_tendsto` — [RgFlow](RgFlow.md) — **The Gibbs-moment integrand converges pointwise**
+- `gibbsMoment_integrand_le_bound` — [RgFlow](RgFlow.md) — **The Gibbs-moment integrand is bounded by the observable norms**
+- `gibbsMoment_integrand_measurable` — [RgFlow](RgFlow.md) — **The Gibbs-moment integrand is measurable**
+- `gibbs_moment_lift` — [RgFlow](RgFlow.md) — **The Gibbs-moment lift (the DCT discharge)**
+- `npoint_unique_a0_limit` — [RgFlow](RgFlow.md) — **The n-point functions have a unique a→0 limit (the specific instantiation)**
+- `regionSize` — [RyuTakayanagi](RyuTakayanagi.md) — **Ryu–Takayanagi, single tile (stabilizer form).**
+- `supportedOn` — [RyuTakayanagi](RyuTakayanagi.md) — **Ryu–Takayanagi, single tile (stabilizer form).**
+- `minCut` — [RyuTakayanagi](RyuTakayanagi.md) — **Ryu–Takayanagi, single tile (stabilizer form).**
+- `happy_rt_single_tile` — [RyuTakayanagi](RyuTakayanagi.md) — **Ryu–Takayanagi, single tile (stabilizer form).**
+- `unit_s3_ricci` — [S3Bochner](S3Bochner.md) — **The unit-S³ Bochner formula**
+- `tangential_hessian_coefficient` — [S3Bochner](S3Bochner.md) — **The unit-S³ Bochner formula**
+- `hessian_wilson_potential` — [S3Bochner](S3Bochner.md) — **The unit-S³ Bochner formula**
+- `UnitS3BochnerFormula` — [S3Bochner](S3Bochner.md) — **The unit-S³ Bochner formula**
+- `UnitS3BochnerIdentity` — [S3Bochner](S3Bochner.md) — **The unit-S³ Bochner identity**
+- `laplacianSymbol` — [SeeleyDeWitt](SeeleyDeWitt.md) — **The 4-dimensional Gaussian integral.**
+- `scalarHeatTrace` — [SeeleyDeWitt](SeeleyDeWitt.md) — **The 4-dimensional Gaussian integral.**
+- `scalarHeatTrace_eq` — [SeeleyDeWitt](SeeleyDeWitt.md) — **The 4-dimensional Gaussian integral.**
+- `universalHeatKernelCoeff` — [SeeleyDeWitt](SeeleyDeWitt.md) — **The universal constant `1/(16π²)` falls OUT of the heat kernel.**
+- `universalHeatKernelCoeff_eq` — [SeeleyDeWitt](SeeleyDeWitt.md) — **The universal constant `1/(16π²)` falls OUT of the heat kernel.**
+- `torus_heat_trace_theta` — [SeeleyDeWitt](SeeleyDeWitt.md) — **The flat-torus heat trace is self-dual (Jacobi's theta identity).**
+- `physicalPolarizations` — [SeeleyDeWitt](SeeleyDeWitt.md) — **In d = 4 the massless gauge field has exactly 2 physical polarizations.**
+- `physicalPolarizations_four` — [SeeleyDeWitt](SeeleyDeWitt.md) — **In d = 4 the massless gauge field has exactly 2 physical polarizations.**
+- `spinOneF2Coeff` — [SeeleyDeWitt](SeeleyDeWitt.md) — **The one-loop β-function coefficient equals the assembled Seeley–DeWitt coefficient.**
+- `oneLoopBeta_eq_heatKernel` — [SeeleyDeWitt](SeeleyDeWitt.md) — **The one-loop β-function coefficient equals the assembled Seeley–DeWitt coefficient.**
+- `seeleyDeWittCoeff_evaluates` — [SeeleyDeWitt](SeeleyDeWitt.md) — **The Seeley–DeWitt coefficient evaluates to `11N/(48π²)`.**
+- `oneLoopBeta_from_heatKernel` — [SeeleyDeWitt](SeeleyDeWitt.md) — **The full chain**
+- `integral_comp_div_sqrt_beta` — [SelbergMoment](SelbergMoment.md) — **The 1D dilation change of variables.**
+- `integral_comp_div_sqrt_beta_fin` — [SelbergMoment](SelbergMoment.md) — **The N-dim dilation change of variables.**
+- `integral_comp_div_sqrt_beta_fin_reverse` — [SelbergMoment](SelbergMoment.md) — **The reverse N-dim dilation.**
+- `suNVandermondeSq_div_sqrt_beta` — [SelbergMoment](SelbergMoment.md) — **The squared Vandermonde scales by `(√β)^(−N(N−1))` under `θ → θ/√β`**
+- `hasDerivAt_log_rpow_neg` — [SelbergMoment](SelbergMoment.md) — **The log-derivative of the scaling form.**
+- `tracelessCoords` — [SelbergMoment](SelbergMoment.md) — **The traceless-torus parametrization.**
+- `weylPartition` — [SelbergMoment](SelbergMoment.md) — **The Weyl partition**
+- `tracelessCoords_div_sqrt` — [SelbergMoment](SelbergMoment.md) — **The parametrization commutes with scaling.**
+- `exp_arg_scaled` — [SelbergMoment](SelbergMoment.md) — **The exp-argument scaling.**
+- `nat_mul_succ_add` — [SelbergMoment](SelbergMoment.md) — **The exponent collection**
+- `nat_mul_succ_eq_sq_sub` — [SelbergMoment](SelbergMoment.md) — **`(N−1)(N+1) = N²−1`**
+- `weylPartition_scaling` — [SelbergMoment](SelbergMoment.md) — **The Weyl partition's scaling homogeneity**
+- `weylPartition_deriv` — [SelbergMoment](SelbergMoment.md) — **The derivative of the Weyl partition = −(N−1)(N+1)/(2β)·Z_N**
+- `suN_moment_adjointDim` — [SelbergMoment](SelbergMoment.md) — **The spectral identification: the moment's degree is the adjoint dimension.**
+- `suN_moment_eq_twoN_casimirFund` — [SelbergMoment](SelbergMoment.md) — **The moment ties to the fundamental Casimir.**
+- `integral_sq_exp_neg_mul_sq` — [SelbergMoment](SelbergMoment.md) — **The 1D Gaussian second moment**
+- `gaussian_moment_ratio` — [SelbergMoment](SelbergMoment.md) — **The 1D Gaussian moment ratio**
+- `gaussian_moment_ratio_beta` — [SelbergMoment](SelbergMoment.md) — **The 1D Gaussian moment ratio in the physics normalization `e^(−β x²/2)`**
+- `gaussian_moment_eq_one` — [SelbergMoment](SelbergMoment.md) — **`∫ (x² − 1)·e^(−x²/2) dx = 0` over `ℝ`**
+- `prod_ite_const` — [SelbergMoment](SelbergMoment.md) — **The pair count product form**
+- `exp_neg_b_sum_sq` — [SelbergMoment](SelbergMoment.md) — **The SU(N) Gaussian weight factorizes over the Cartan angles**
+- `sq_mul_exp_neg_b_sum_sq_eq_prod` — [SelbergMoment](SelbergMoment.md) — **Pointwise coordinate split**
+- `integrable_sq_mul_exp` — [SelbergMoment](SelbergMoment.md) — **Integrability of `θ_j² · e^(−b Σθ²)` on `ℝ^N`**
+- `integral_sq_coord_gaussian` — [SelbergMoment](SelbergMoment.md) — **The `j`-th coordinate second moment**
+- `suN_gaussian_second_moment` — [SelbergMoment](SelbergMoment.md) — **The SU(N) unconstrained Gaussian second moment**
+- `suN_gaussian_second_moment_beta` — [SelbergMoment](SelbergMoment.md) — **The SU(N) unconstrained Gaussian second moment in the physics normalization `e^(−β Σθ²/2)`**
+- `trace_mul_eq_sum` — [SelbergMoment](SelbergMoment.md) — **The trace of a matrix square is the sum of the entry products**
+- `trace_mul_self_re_eq_sum_normSq` — [SelbergMoment](SelbergMoment.md) — **The real part of the trace of the square of a Hermitian matrix is the sum of the squared moduli**
+- `latticeSpacing` — [SpacingUniform](SpacingUniform.md) — **The spacing-uniform lemma (exact scaling)**
+- `latticeGap` — [SpacingUniform](SpacingUniform.md) — **The spacing-uniform lemma (exact scaling)**
+- `physicalMass` — [SpacingUniform](SpacingUniform.md) — **The spacing-uniform lemma (exact scaling)**
+- `spacing_uniform_exact` — [SpacingUniform](SpacingUniform.md) — **The spacing-uniform lemma (exact scaling)**
+- `spacing_uniform` — [SpacingUniform](SpacingUniform.md) — **The spacing-uniform lemma (bounded scaling)**
+- `suN_mass_gap_spectral_discharged` — [SpectralIdentification](SpectralIdentification.md) — **The SU(N) mass gap, spectral identification discharged.**
+- `heat_kernel_transfer_operator_spectral_gap_casimir` — [SpectralIdentification](SpectralIdentification.md) — **The heat-kernel transfer operator (DEFINED, not derived) has a spectral gap, and its constant is the Weyl-weighted Casimir.**
+- `millennium_anyG_mass_gap` — [SpectralIdentification](SpectralIdentification.md) — **The "any compact simple G" mass gap, spectral identification discharged.**
+- `field_space_mass_gap` — [SpectralIdentification](SpectralIdentification.md) — **The field-space (gauge-invariant orbit) mass gap.**
+- `transfer_eigenvalue_exp_neg_gap` — [SpectralIdentification](SpectralIdentification.md) — **The measure→kernel identification: the transfer eigenvalue `λ = e^(−Δ)`.**
+- `millennium_anyG_wightman` — [SpectralIdentification](SpectralIdentification.md) — **The Millennium assembly for every compact simple G.**
+- `su2_mass_gap_uniform_unconditional` — [SpectralIdentification](SpectralIdentification.md) — **The unconditional SU(2) mass-gap scaling law**
+- `pauliX` — [Stabilizer](Stabilizer.md) — **The Clifford group normalizes the Pauli group**
+- `pauliY` — [Stabilizer](Stabilizer.md) — **The Clifford group normalizes the Pauli group**
+- `pauliZ` — [Stabilizer](Stabilizer.md) — **The Clifford group normalizes the Pauli group**
+- `had2` — [Stabilizer](Stabilizer.md) — **The Clifford group normalizes the Pauli group**
+- `phaseS` — [Stabilizer](Stabilizer.md) — **The Clifford group normalizes the Pauli group**
+- `phaseSdag` — [Stabilizer](Stabilizer.md) — **The Clifford group normalizes the Pauli group**
+- `hxh` — [Stabilizer](Stabilizer.md) — **The Clifford group normalizes the Pauli group**
+- `hzh` — [Stabilizer](Stabilizer.md) — **The Clifford group normalizes the Pauli group**
+- `hyh` — [Stabilizer](Stabilizer.md) — **The Clifford group normalizes the Pauli group**
+- `sxs` — [Stabilizer](Stabilizer.md) — **The Clifford group normalizes the Pauli group**
+- `szs` — [Stabilizer](Stabilizer.md) — **The Clifford group normalizes the Pauli group**
+- `sys` — [Stabilizer](Stabilizer.md) — **The Clifford group normalizes the Pauli group**
+- `clifford_normalizes_pauli` — [Stabilizer](Stabilizer.md) — **The Clifford group normalizes the Pauli group**
+- `step` — [SternBrocot](SternBrocot.md) — **Reduced.**
+- `rational` — [SternBrocot](SternBrocot.md) — **Reduced.**
+- `rational_pos` — [SternBrocot](SternBrocot.md) — **Reduced.**
+- `rational_true_gt` — [SternBrocot](SternBrocot.md) — **Reduced.**
+- `rational_false_lt` — [SternBrocot](SternBrocot.md) — **Reduced.**
+- `rational_coprime` — [SternBrocot](SternBrocot.md) — **Reduced.**
+- `rational_reduced` — [SternBrocot](SternBrocot.md) — **Reduced**
+- `rational_cons_ne_root` — [SternBrocot](SternBrocot.md) — **Injective.**
+- `rational_cons_inj` — [SternBrocot](SternBrocot.md) — **Injective.**
+- `rational_injective` — [SternBrocot](SternBrocot.md) — **Injective.**
+- `rational_injective_of_same_length` — [SternBrocot](SternBrocot.md) — **Injective at equal depth**
+- `rational_surjective` — [SternBrocot](SternBrocot.md) — **Surjective.**
+- `rational_existsUnique` — [SternBrocot](SternBrocot.md) — **Boundary = circle, exactly once.**
+- `su2_character` — [Su2Character](Su2Character.md) — **The Weyl bound**
+- `su2_character_weyl_bound` — [Su2Character](Su2Character.md) — **The Weyl bound**
+- `wilson_weight_bound` — [Su2Character](Su2Character.md) — **The single-plaquette Wilson weight is pinned in `[e^(−β), e^β]`**
+- `singlePlaquettePartition` — [Su2Character](Su2Character.md) — **The single-plaquette partition function**
+- `singlePlaquettePartition_pos` — [Su2Character](Su2Character.md) — **The partition function is positive**
+- `singlePlaquettePartition_le` — [Su2Character](Su2Character.md) — **The partition function is bounded by the free (uniform) weight**
+- `heat_kernel_gaussian_not_uniform` — [Su2Character](Su2Character.md) — **FALSIFIER for mg-gd-001 (heat-kernel Gaussianization is not uniform)**
+- `su2_ricci` — [Su2Curvature](Su2Curvature.md) — **The curvature ceiling (kernel-checked)**
+- `hessian_reTr` — [Su2Curvature](Su2Curvature.md) — **The curvature ceiling (kernel-checked)**
+- `su2_curvature` — [Su2Curvature](Su2Curvature.md) — **The curvature ceiling (kernel-checked)**
+- `su2_curvature_ceiling` — [Su2Curvature](Su2Curvature.md) — **The curvature ceiling (kernel-checked)**
+- `su2_curvature_pos_strong` — [Su2Curvature](Su2Curvature.md) — **The strong-coupling regime is safe**
+- `su3GellMann` — [Su3Casimir](Su3Casimir.md) — **The Gell-Mann trace normalization**
+- `ofReal_sqrt3_inv_sq` — [Su3Casimir](Su3Casimir.md) — **The Gell-Mann trace normalization**
+- `su3_gellmann_trace_sq` — [Su3Casimir](Su3Casimir.md) — **The Gell-Mann trace normalization**
+- `su3_fundamental_casimir` — [Su3Casimir](Su3Casimir.md) — **The SU(3) fundamental quadratic Casimir**
+- `su3_fierz` — [Su3Casimir](Su3Casimir.md) — **The SU(3) Fierz conjugation average**
+- `su3_adjoint_casimir_action` — [Su3Casimir](Su3Casimir.md) — **The SU(3) adjoint Casimir action**
+- `su3FundamentalCharacter` — [Su3Character](Su3Character.md) — **The fundamental dimension**
+- `su3AdjointCharacter` — [Su3Character](Su3Character.md) — **The fundamental dimension**
+- `su3_fundamental_char_dim` — [Su3Character](Su3Character.md) — **The fundamental dimension**
+- `su3_adjoint_char_dim` — [Su3Character](Su3Character.md) — **The adjoint dimension**
+- `su3_exp_unit_norm` — [Su3Character](Su3Character.md) — **The unit-norm torus exponential**
+- `su3_fundamental_char_bounded` — [Su3Character](Su3Character.md) — **The SU(3) Weyl bound**
+- `su3WeylDenominator` — [Su3Character](Su3Character.md) — **The Weyl denominator is alternating**
+- `su3_weyl_denominator_antisymm` — [Su3Character](Su3Character.md) — **The Weyl denominator is alternating**
+- `exp_mul_I_sub_exp_neg_mul_I` — [Su3Character](Su3Character.md) — **`e^{ib} − e^{−ib} = 2i·sin b`**
+- `abs_exp_sub_exp` — [Su3Character](Su3Character.md) — **`|e^{iθ} − e^{iφ}| = 2·|sin((θ−φ)/2)|`**
+- `su3_weyl_denominator_norm` — [Su3Character](Su3Character.md) — **The SU(3) Weyl denominator's modulus**
+- `exp_mul_I_add_exp_neg_mul_I` — [Su3Character](Su3Character.md) — **`e^{ib} + e^{−ib} = 2·cos b`**
+- `su3_adjoint_char_real` — [Su3Character](Su3Character.md) — **The SU(3) adjoint character is real**
+- `exp_I_mul_add_exp_neg_I_mul` — [Su3Character](Su3Character.md) — **`e^{I·b} + e^{−I·b} = 2cos b`**
+- `su2_character_recurrence` — [Su3Character](Su3Character.md) — **The SU(2) character recurrence (Chebyshev U)**
+- `casimirAdjoint` — [SuNFramework](SuNFramework.md) — **SU(2) fundamental Casimir**
+- `su2_casimirFund_eq` — [SuNFramework](SuNFramework.md) — **SU(2) fundamental Casimir**
+- `su3_casimirFund_eq` — [SuNFramework](SuNFramework.md) — **SU(3) fundamental Casimir**
+- `su2_adjoint_eq_framework` — [SuNFramework](SuNFramework.md) — **SU(2) adjoint Casimir verified against the framework**
+- `su3_adjoint_eq_framework` — [SuNFramework](SuNFramework.md) — **SU(3) adjoint Casimir verified against the framework**
+- `casimir_ratio_general` — [SuNFramework](SuNFramework.md) — **The adjoint/fundamental Casimir ratio, parameterised**
+- `su3_casimir_ratio_eq_framework` — [SuNFramework](SuNFramework.md) — **SU(3) adjoint/fundamental ratio instantiated**
+- `su2_exponent_eq_framework` — [SuNFramework](SuNFramework.md) — **SU(2) one-loop β-function exponent**
+- `su3_exponent_eq_framework` — [SuNFramework](SuNFramework.md) — **SU(3) one-loop β-function exponent**
+- `su2_massGap2D_eq` — [SuNFramework](SuNFramework.md) — **SU(2) exact 2D mass gap instantiated**
+- `su3_massGap2D_eq` — [SuNFramework](SuNFramework.md) — **SU(3) exact 2D mass gap instantiated**
+- `massGap2D_pos_framework` — [SuNFramework](SuNFramework.md) — **The 2D mass gap is positive for all N ≥ 2**
+- `suNWilsonAction` — [SuNMassGap](SuNMassGap.md) — **The SU(N) Wilson action**
+- `suN_wilson_action_le_N` — [SuNMassGap](SuNMassGap.md) — **The SU(N) Wilson-action bound**
+- `suNCharFund` — [SuNMassGap](SuNMassGap.md) — **The SU(N) fundamental character**
+- `suNCharFund_re` — [SuNMassGap](SuNMassGap.md) — **The SU(N) Wilson action is the real part of the fundamental character**
+- `suNWeylDenominator` — [SuNMassGap](SuNMassGap.md) — **The SU(N) Weyl denominator**
+- `su2_suNWilsonAction` — [SuNMassGap](SuNMassGap.md) — **The SU(2) Wilson action agrees with the single-angle case**
+- `suN_wilson_action_ge_neg_N` — [SuNMassGap](SuNMassGap.md) — **The SU(N) Wilson-action lower bound**
+- `suN_heat_kernel_bound` — [SuNMassGap](SuNMassGap.md) — **The SU(N) heat-kernel bound**
+- `suN_heat_kernel_lower_bound` — [SuNMassGap](SuNMassGap.md) — **The SU(N) heat-kernel lower bound**
+- `suN_gap_identity` — [SuNMassGap](SuNMassGap.md) — **The SU(N) gap decomposition**
+- `suN_gap_integrand_nonneg` — [SuNMassGap](SuNMassGap.md) — **The SU(N) spectral-gap integrand is pointwise non-negative**
+- `suN_gap_pointwise_lower` — [SuNMassGap](SuNMassGap.md) — **The SU(N) pointwise mass-gap lower inequality**
+- `massConstant` — [SuNMassGap](SuNMassGap.md) — **The SU(N) 4D mass constant**
+- `massConstant_su2` — [SuNMassGap](SuNMassGap.md) — **The SU(2) mass constant is `1/4`**
+- `massConstant_su3` — [SuNMassGap](SuNMassGap.md) — **The SU(3) mass constant is `1/6`**
+- `massConstant_pos` — [SuNMassGap](SuNMassGap.md) — **The SU(N) mass constant is positive for N ≥ 1**
+- `fundDim` — [SuNMassGap](SuNMassGap.md) — **The SU(N) fundamental-representation dimension**
+- `adjointDim` — [SuNMassGap](SuNMassGap.md) — **The SU(N) adjoint-representation dimension**
+- `fundDim_su2` — [SuNMassGap](SuNMassGap.md) — **The SU(2) dimensions**
+- `adjointDim_su3` — [SuNMassGap](SuNMassGap.md) — **The SU(3) adjoint dimension**
+- `adjointDim_eq` — [SuNMassGap](SuNMassGap.md) — **The SU(N) adjoint dimension is the rank-1 gap multiplicity**
+- `suNCharFund_at_identity` — [SuNMassGap](SuNMassGap.md) — **The SU(N) fundamental character at the identity is N**
+- `suNCharAdjoint` — [SuNMassGap](SuNMassGap.md) — **The SU(N) adjoint character**
+- `suNCharAdjoint_at_identity` — [SuNMassGap](SuNMassGap.md) — **The SU(N) adjoint character at the identity is N²−1**
+- `suNCharAdjoint_at_identity_nonneg` — [SuNMassGap](SuNMassGap.md) — **The SU(N) adjoint character is real and non-negative at the identity**
+- `one_sub_cos_le_sq` — [SuNMassGap](SuNMassGap.md) — **The cosine quadratic upper bound**
+- `suN_gap_quadratic_upper` — [SuNMassGap](SuNMassGap.md) — **The SU(N) gap quadratic upper bound**
+- `sum_sq_sub` — [SuNMassGap](SuNMassGap.md) — **The Vandermonde↔Casimir identity**
+- `sum_sq_sub_traceless` — [SuNMassGap](SuNMassGap.md) — **The traceless Vandermonde form is the fundamental Casimir**
+- `card_pairs` — [SuNMassGap](SuNMassGap.md) — **The pair count**
+- `suNVandermondeSq` — [SuNMassGap](SuNMassGap.md) — **The real squared Vandermonde**
+- `suNVandermondeSq_homogeneous` — [SuNMassGap](SuNMassGap.md) — **The squared Vandermonde is homogeneous of degree `N(N−1)`**
+- `integral_gaussian_moment` — [SuNMassGap](SuNMassGap.md) — **The Gaussian second-moment identity**
+- `massConstantWeyl` — [SuNMassGap](SuNMassGap.md) — **The Weyl-weighted mass constant**
+- `massConstantWeyl_eq` — [SuNMassGap](SuNMassGap.md) — **The Weyl-weighted mass constant equals the fundamental Casimir**
+- `massConstantWeyl_vs_massConstant` — [SuNMassGap](SuNMassGap.md) — **The two mass-constant conventions differ by the adjoint dimension**
+- `massConstantWeyl_eq_casimirFund` — [SuNMassGap](SuNMassGap.md) — **The Weyl-weighted mass constant equals the fundamental Casimir**
+- `vandermonde_degree_add_dim` — [SuNMassGap](SuNMassGap.md) — **The scaling exponent of the Weyl partition is the adjoint dimension**
+- `adjointDim_eq_twoN_casimirFund` — [SuNMassGap](SuNMassGap.md) — **The scaling exponent equals the fundamental Casimir times 2N**
+- `su2LeviCivita` — [SuNStructure](SuNStructure.md) — **The literal one-loop group factor, kernel-checked**
+- `su2StructureConstant` — [SuNStructure](SuNStructure.md) — **The literal one-loop group factor, kernel-checked**
+- `su2_structure_constant_identity` — [SuNStructure](SuNStructure.md) — **The literal one-loop group factor, kernel-checked**
+- `su2AdjointMatrix` — [SuNStructure](SuNStructure.md) — **The adjoint Killing form is the trace, and the trace evaluates to `N`**
+- `su2_adjoint_trace_identity` — [SuNStructure](SuNStructure.md) — **The adjoint Killing form is the trace, and the trace evaluates to `N`**
+- `su2AdjointCasimir` — [SuNStructure](SuNStructure.md) — **`C₂(G) = N`, kernel-checked**
+- `su2_adjoint_casimir` — [SuNStructure](SuNStructure.md) — **`C₂(G) = N`, kernel-checked**
+- `su2_adjoint_square_trace` — [SuNStructure](SuNStructure.md)
+- `tHooftRenormalizable` — [THooftRenormalizability](THooftRenormalizability.md) — **'t Hooft renormalizability (the known theorem, 1971)**
+- `renormalizability_implies_cutoff_independence` — [THooftRenormalizability](THooftRenormalizability.md) — **The renormalizability ⟹ the cutoff-independence**
+- `renormalizability_implies_mass_gap` — [THooftRenormalizability](THooftRenormalizability.md) — **The renormalizability ⟹ the mass gap**
+- `renormalizability_from_uv_stability` — [THooftRenormalizability](THooftRenormalizability.md) — **The renormalizability derived from the UV stability**
+- `size_n_cluster_weight_bound` — [THooftRenormalizability](THooftRenormalizability.md) — **The size-`n` total cluster weight bound**
+- `size_n_cluster_weight_summable` — [THooftRenormalizability](THooftRenormalizability.md) — **The size-class cluster-weight series is summable**
+- `transferFactorization_single_plaquette` — [TransferFactorization](TransferFactorization.md) — **The single-plaquette transfer factorization (honest `hΘ`).**
+- `transferFactorization_of_transported` — [TransferFactorization](TransferFactorization.md) — **The general reflection-transported kernel discharges `transferFactorization`.**
+- `heat_kernel_inner_const` — [TransferFactorization](TransferFactorization.md) — **The heat-kernel n-point functions are volume-independent**
+- `heat_kernel_wightman_limit_stable` — [TransferFactorization](TransferFactorization.md) — **The heat-kernel Wightman reconstruction is volume-stable.**
+- `transfer_partial_sum_hilbert` — [TransferFactorization](TransferFactorization.md) — **The transfer-matrix partial-sum correlation is a Wightman Hilbert form.**
+- `multi_plaquette_wightman_limit` — [TransferFactorization](TransferFactorization.md) — **The multi-plaquette n-point a→0 convergence (the Wightman limit).**
+- `equispacedAngles` — [TransferFactorization](TransferFactorization.md) — **The equispaced lattice angles**
+- `cos_equispaced_shift` — [TransferFactorization](TransferFactorization.md) — **The cyclic-shift identity**
+- `wilsonKernel_rowSum_const_equispaced` — [TransferFactorization](TransferFactorization.md) — **The Wilson-kernel row sums are constant at the equispaced angles**
+- `wilsonNormalizedTransfer` — [TransferFactorization](TransferFactorization.md) — **The normalized Wilson-kernel transfer matrix at the equispaced angles**
+- `wilsonNormalizedTransfer_rowSum` — [TransferFactorization](TransferFactorization.md) — **The normalized transfer matrix has unit row sums**
+- `wilsonNormalizedTransfer_symm` — [TransferFactorization](TransferFactorization.md) — **The normalized transfer matrix is symmetric**
+- `wilsonNormalizedTransfer_pos` — [TransferFactorization](TransferFactorization.md) — **The normalized transfer matrix is strictly positive**
+- `wilsonNormalizedTransfer_strict_gap` — [TransferFactorization](TransferFactorization.md) — **The normalized transfer matrix's non-constant eigenvectors have eigenvalue `< 1`**
+- `wilsonNormalizedTransfer_posSemidef` — [TransferFactorization](TransferFactorization.md) — **The normalized transfer matrix is PSD**
+- `wilsonNormalizedTransfer_mulVec_const` — [TransferFactorization](TransferFactorization.md) — **The normalized transfer matrix fixes the constant vector**
+- `wilsonNormalizedTransfer_eigenvalue_le_one` — [TransferFactorization](TransferFactorization.md) — **The normalized transfer matrix's eigenvalues are all `≤ 1`**
+- `wilsonNormalizedTransfer_quadratic_le` — [TransferFactorization](TransferFactorization.md) — **The doubly-stochastic contraction**
+- `wilsonHalfTransfer_hlam` — [TransferFactorization](TransferFactorization.md) — **The half-normalized transfer matrix is a strict contraction**
+- `wilson_multi_plaquette_wightman_limit` — [TransferFactorization](TransferFactorization.md) — **The multi-plaquette Wightman limit at the equispaced angles**
+- `h2point` — [TreeDensity](TreeDensity.md) — **Parametrisation.**
+- `treeToH2_eq_h2point` — [TreeDensity](TreeDensity.md) — **Parametrisation.**
+- `hyperbolicDist_h2point` — [TreeDensity](TreeDensity.md) — **Parametrisation.**
+- `hyperbolicDist_comm` — [TreeDensity](TreeDensity.md) — **Parametrisation.**
+- `hyperboloid_param` — [TreeDensity](TreeDensity.md) — **Parametrisation.**
+- `exp_ln2_mul_eq_two_pow` — [TreeDensity](TreeDensity.md) — **Radial density.**
+- `one_sub_cos_le_sq_div_two_general` — [TreeDensity](TreeDensity.md) — **Radial density.**
+- `radial_approx` — [TreeDensity](TreeDensity.md) — **Radial density.**
+- `dyadic_approx` — [TreeDensity](TreeDensity.md) — **Dyadic density in angle.**
+- `dyadicBits` — [TreeDensity](TreeDensity.md) — **The distance bound from coordinate approximation.**
+- `dyadicBits_exists` — [TreeDensity](TreeDensity.md) — **The distance bound from coordinate approximation.**
+- `hyperbolicDist_bound_of_approx` — [TreeDensity](TreeDensity.md) — **The distance bound from coordinate approximation.**
+- `treeToH2_quasiSurjective` — [TreeDensity](TreeDensity.md) — **Quasi-surjectivity.**
+- `edgeBound` — [TreeDensity](TreeDensity.md) — **Edge-chain upper bound.**
+- `hyperbolicDist_self` — [TreeDensity](TreeDensity.md) — **Edge-chain upper bound.**
+- `treeToH2_append_dist_le` — [TreeDensity](TreeDensity.md) — **Edge-chain upper bound.**
+- `hyperbolicDist_le_edge_mul_treeDistR` — [TreeDensity](TreeDensity.md) — **Coarse Lipschitz (the true upper half of the quasi-isometry).**
+- `treeToH2_coarseLipschitz` — [TreeDensity](TreeDensity.md) — **The map is coarsely Lipschitz.**
+- `antipodalS` — [TreeDensity](TreeDensity.md) — **The collapse.**
+- `antipodalT` — [TreeDensity](TreeDensity.md) — **The collapse.**
+- `treeDist_antipodal` — [TreeDensity](TreeDensity.md) — **The collapse.**
+- `hyperbolicDist_antipodal_bounded` — [TreeDensity](TreeDensity.md) — **The collapse.**
+- `treeDistR_antipodal_unbounded` — [TreeDensity](TreeDensity.md) — **`treeToH2` is not coarsely injective.**
+- `treeToH2_not_coarsely_injective` — [TreeDensity](TreeDensity.md) — **`treeToH2` is not coarsely injective.**
+- `treeToH2_not_quasiIsometric` — [TreeDensity](TreeDensity.md) — **`treeToH2` is not a quasi-isometry.**
+- `paulX` — [Tsirelson](Tsirelson.md) — **Tsirelson bound.**
+- `paulZ` — [Tsirelson](Tsirelson.md) — **Tsirelson bound.**
+- `bell_expect` — [Tsirelson](Tsirelson.md) — **Tsirelson bound.**
+- `tsirelson_bound` — [Tsirelson](Tsirelson.md) — **Tsirelson bound.**
+- `chsh_quantum_violates_local` — [Tsirelson](Tsirelson.md)
+- `wilsonWeight_trivial` — [WangCriterion](WangCriterion.md) — **The Wilson weight at the trivial connection**
+- `wilsonWeight_antipode` — [WangCriterion](WangCriterion.md) — **The Wilson weight at the antipode**
+- `wilsonWeight_antipode_suppressed` — [WangCriterion](WangCriterion.md) — **The antipode is exponentially suppressed relative to the trivial connection**
+- `LyapunovCondition` — [WangCriterion](WangCriterion.md) — **The Lyapunov (drift) condition**
+- `wang_criterion` — [WangCriterion](WangCriterion.md) — **Wang's criterion (the abstract statement)**
+- `reTr_deriv` — [WangCriterion](WangCriterion.md) — **The gradient of `Re Tr = 2cos θ` points toward the trivial connection**
+- `drift_downhill` — [WangCriterion](WangCriterion.md) — **The drift is downhill (the Lyapunov contractivity)**
+- `su2_lyapunov` — [WangCriterion](WangCriterion.md) — **The Lyapunov condition holds (1D)**
+- `su2_lyapunov_condition` — [WangCriterion](WangCriterion.md) — **The Lyapunov condition holds (1D)**
+- `WeakCouplingWangCriterion` — [WeakCouplingWang](WeakCouplingWang.md) — **The weak-coupling Wang's criterion**
+- `Su2WeakCouplingWangCriterion` — [WeakCouplingWang](WeakCouplingWang.md) — **The SU(2) weak-coupling Wang's criterion**
+- `Su2MassGapViaWang` — [WeakCouplingWang](WeakCouplingWang.md) — **The claim that must be proven**
+- `wick_rotation_metric` — [WickRotation](WickRotation.md) — **The Wick rotation (the Euclidean → Minkowski metric)**
+- `wick_rotation_involutive` — [WickRotation](WickRotation.md) — **The Wick rotation is involutive up to time reversal**
+- `wick_rotation_covariance` — [WickRotation](WickRotation.md) — **The Wick rotation preserves the Euclidean covariance**
+- `wilsonWeight` — [WilsonOscillation](WilsonOscillation.md) — **The small oscillation of the Wilson weight**
+- `wilsonWeight_log_oscillation` — [WilsonOscillation](WilsonOscillation.md) — **The small oscillation of the Wilson weight**
+- `twoPoint4` — [YM4DMillennium](YM4DMillennium.md) — **The 4D two-point function of the Yang–Mills theory**
+- `ym_millennium_r4` — [YM4DMillennium](YM4DMillennium.md) — **The Yang–Mills theory on ℝ⁴ satisfies the Wightman axioms + the mass gap (the final assembly)**
+- `twoPoint4_bounded` — [YM4DMillennium](YM4DMillennium.md) — **The two-point function is bounded**
+- `twoPoint4_contDiff` — [YM4DMillennium](YM4DMillennium.md) — **The two-point function is smooth**
+- `cosSum_hasTemperateGrowth` — [YM4DMillennium](YM4DMillennium.md) — **The cosine-sum `2β·Σcos(xᵢ−yᵢ)` has temperate growth**
+- `cosine_sum_abs_le_four` — [YM4DMillennium](YM4DMillennium.md) — **The sum of four cosines is bounded by 4**
+- `twoPoint4_hasTemperateGrowth` — [YM4DMillennium](YM4DMillennium.md) — **The two-point function has temperate growth**
+- `gaussianThreePoint` — [YM4DMillennium](YM4DMillennium.md) — **The Gaussian 3-point Wightman function**
+- `gaussianThreePoint_covariant` — [YM4DMillennium](YM4DMillennium.md) — **W1 (covariance) for the Gaussian 3-point**
+- `gaussianThreePoint_cyclic` — [YM4DMillennium](YM4DMillennium.md) — **W3 (permutation symmetry) for the Gaussian 3-point**
+- `ym_full_wightman_assembly` — [YM4DMillennium](YM4DMillennium.md) — **The full Wightman assembly for the Yang–Mills two-point function on ℝ⁴**
+- `ymTwoPointBridge` — [YM4DMillennium](YM4DMillennium.md) — **The two-point bridge (the named hypothesis).**
+- `ym_full_wightman_conditional_on_bridge` — [YM4DMillennium](YM4DMillennium.md) — **The Wightman assembly, conditional on the two-point bridge.**
+- `twoPoint4_eq_prod_wilsonKernel` — [YM4DMillennium](YM4DMillennium.md) — **The 4D two-point factors as the product of the 1D Wilson kernels (the collective mode).**
+- `twoPoint4_from_transferKernel` — [YM4DMillennium](YM4DMillennium.md) — **The interacting measure's two-point, built from the S³ transfer kernel.**
+- `twoPoint4_from_transferKernel_eq` — [YM4DMillennium](YM4DMillennium.md) — **The S³→ℝ⁴ identification: the transfer-kernel-built two-point equals `twoPoint4`.**
+- `ymTwoPointBridge_discharged` — [YM4DMillennium](YM4DMillennium.md) — **`ymTwoPointBridge` is DISCHARGED by the actual transfer-kernel-built two-point.**
+- `ym_full_wightman_interacting_unconditional` — [YM4DMillennium](YM4DMillennium.md) — **The Wightman assembly applies to the interacting measure's two-point UNCONDITIONALLY.**
+- `clay_millennium_unfolded` — [YM4DMillennium](YM4DMillennium.md) — **The Clay Millennium statement — the single unfolded theorem.**
+- `clay_millennium_unfolded_suN` — [YM4DMillennium](YM4DMillennium.md) — **The Clay statement for the concrete SU(N) group.**
+- `suN_physical_mass_gap` — [YM4DMillennium](YM4DMillennium.md) — **The SU(N) mass gap in physical units.**
+- `clay_millennium_unfolded_suN_physical` — [YM4DMillennium](YM4DMillennium.md) — **The Clay statement for the concrete SU(N) theory in physical units.**
+- `clay_millennium_unfolded_suN_lattice` — [YM4DMillennium](YM4DMillennium.md) — **The concrete (aℤ)⁴ SU(N) Clay statement.**
+- `clay_millennium_final` — [YM4DMillennium](YM4DMillennium.md) — **The final Clay statement — the SU(N) Wilson measure on the (aℤ)⁴ lattice, its transfer operator, and the gap in physical units.**
+- `alphaAt` — [YMMassGap](YMMassGap.md) — **The regime gap (negative direction).**
+- `ceilingBeta` — [YMMassGap](YMMassGap.md) — **The regime gap (negative direction).**
+- `massRate` — [YMMassGap](YMMassGap.md) — **The regime gap (negative direction).**
+- `massRate_tendsto_zero` — [YMMassGap](YMMassGap.md) — **The regime gap (negative direction).**
+- `alphaAt_ceiling_eq_one` — [YMMassGap](YMMassGap.md) — **The ceiling is exactly where α = 1.**
+- `massRate_neg_of_one_lt` — [YMMassGap](YMMassGap.md) — **Past the ceiling (α > 1) the Dobrushin mass rate is negative**
+- `confinementScale` — [YMMassGap](YMMassGap.md) — **The mass gap is a value, not a relation (dimensional transmutation).**
+- `confinementScale_mono_of_coupling` — [YMMassGap](YMMassGap.md) — **The mass gap is a value, not a relation (dimensional transmutation).**
+- `massRate_pos` — [YMMassGap](YMMassGap.md) — **The weak-coupling obstruction (kernel-checked):**
+- `influenceBound` — [YMMassGap](YMMassGap.md) — **The weak-coupling obstruction (kernel-checked):**
+- `influenceBound_tendsto_one` — [YMMassGap](YMMassGap.md) — **The weak-coupling obstruction (kernel-checked):**
+- `influenceBound_mono` — [YMMassGap](YMMassGap.md)
+- `casimirFund` — [YMMassGap2D](YMMassGap2D.md) — **The exact 2D SU(2) string tension**
+- `stringTension` — [YMMassGap2D](YMMassGap2D.md) — **The exact 2D SU(2) string tension**
+- `massGap2D` — [YMMassGap2D](YMMassGap2D.md) — **The exact 2D SU(2) string tension**
+- `stringTension_su2` — [YMMassGap2D](YMMassGap2D.md) — **The exact 2D SU(2) string tension**
+- `massGap2D_pos` — [YMMassGap2D](YMMassGap2D.md) — **The 2D mass gap is positive**
+- `su2_casimir` — [YMMassGap2D](YMMassGap2D.md) — **The exact 2D SU(2) mass gap**
+- `su2_energy` — [YMMassGap2D](YMMassGap2D.md) — **The exact 2D SU(2) mass gap**
+- `su2_mass_gap` — [YMMassGap2D](YMMassGap2D.md) — **The exact 2D SU(2) mass gap**
+- `su2_energy_pos` — [YMMassGap2D](YMMassGap2D.md) — **The area law / string tension**
+- `su2_mass_gap_eq_general` — [YMMassGap2D](YMMassGap2D.md) — **The area law / string tension**
+- `wilsonLoop_area_law` — [YMMassGap2D](YMMassGap2D.md) — **The area law / string tension**
+- `stringTension_eq_casimir` — [YMMassGap2D](YMMassGap2D.md) — **The mass gap is the smallest positive Casimir**
+- `su2_dim_n` — [YMMassGap2D](YMMassGap2D.md) — **The mass gap is the smallest positive Casimir**
+- `su2_casimir_n_minimal` — [YMMassGap2D](YMMassGap2D.md) — **The mass gap is the smallest positive Casimir**
+- `su2_casimir_n_one` — [YMMassGap2D](YMMassGap2D.md) — **The fundamental (n = 1) dominates the excited sectors**
+- `su2_boltzmann_zero` — [YMMassGap2D](YMMassGap2D.md) — **The fundamental (n = 1) dominates the excited sectors**
+- `su2_boltzmann_fundamental_max` — [YMMassGap2D](YMMassGap2D.md) — **The fundamental (n = 1) dominates the excited sectors**
+- `su2_partition` — [YMMassGap2D](YMMassGap2D.md)
+- `gaugeAction` — [YangMillsConnectionSpace](YangMillsConnectionSpace.md) — **The Yang–Mills connection space on ℝ⁴**
+- `gaugeAction` — [YangMillsConnectionSpace](YangMillsConnectionSpace.md) — **The gauge group on ℝ⁴**
+- `gaugeAction` — [YangMillsConnectionSpace](YangMillsConnectionSpace.md) — **The gauge action**
+- `gaugeAction_mul` — [YangMillsConnectionSpace](YangMillsConnectionSpace.md) — **The gauge action is a valid (left) group action**
+- `gaugeAction_one` — [YangMillsConnectionSpace](YangMillsConnectionSpace.md) — **The trivial gauge transformation is the identity action.**
+- `yangMillsOrbitSpace` — [YangMillsConnectionSpace](YangMillsConnectionSpace.md) — **The gauge-invariant orbit space `𝒜/𝒢`**
+- `yangMillsOrbitSpace_nonempty` — [YangMillsConnectionSpace](YangMillsConnectionSpace.md) — **The orbit space `𝒜/𝒢` on ℝ⁴ is nonempty**
+- `ym_r4_mass_gap` — [YangMillsConnectionSpace](YangMillsConnectionSpace.md) — **The Yang–Mills measure and mass gap carry over to the ℝ⁴ connection space.**
+- `ymGaussianCovariance` — [YangMillsMeasure](YangMillsMeasure.md) — **The covariance of the Gaussian Yang–Mills measure**
+- `ymGaussianCovariance_valid` — [YangMillsMeasure](YangMillsMeasure.md) — **The covariance is a valid symmetric bounded kernel**
+- `ymGaussianMeasure_characterized` — [YangMillsMeasure](YangMillsMeasure.md) — **The Gaussian (free) Yang–Mills measure is the Gaussian measure with the covariance**
+- `nonabelian_measure_a0_limit` — [YangMillsMeasure](YangMillsMeasure.md) — **The non-abelian Yang–Mills measure on the infinite-dimensional space**
+- `full_ym_measure_complete` — [YangMillsMeasure](YangMillsMeasure.md) — **The full Yang–Mills measure on the ℝ⁴ connection space is complete**
+- `full_ym_measure_complete_assembled` — [YangMillsMeasure](YangMillsMeasure.md) — **The full YM measure, EXPLICITLY composed**
+- `ym_collectiveMode_governs_correlation` — [YangMillsMeasure](YangMillsMeasure.md) — **The bridge, discharged — the collective mode governs the full 4D Yang–Mills correlation.**

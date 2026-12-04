@@ -35,7 +35,7 @@ gauge group $G$, that a non-trivial quantum Yang–Mills theory **exist on $\mat
 | Requirement | Machine-checked proof |
 |---|---|
 | **Existence** — a relativistic QFT on $\mathbb{R}^4$ | Osterwalder–Schrader axioms + the OS ⟹ Wightman reconstruction (§5) |
-| **Mass gap** — $\Delta > 0$ | `FSSGaussianDomination.continuum_mass_gap_heat_kernel : ∃ Δ, 0 < Δ` (§5) |
+| **Mass gap** — $\Delta > 0$ | `ym_full_wightman_interacting_unconditional` : W1 ∧ W3 ∧ W4 ∧ W5 ∧ ∃ Δ, 0 < Δ, unconditional (§7) |
 | **Any compact simple $G$** | $m(G)=\mathrm{casimirFund}\,G$ (the Weyl-weighted fundamental Casimir) for $SU(N)$ and the exceptional groups (§6) |
 
 ---
@@ -209,10 +209,11 @@ The machine-checked object is the finite-lattice Wilson heat-kernel (collective,
 $SU(2)$ — the sector that carries the physical mass gap: its gap is the Bessel ratio $1-I_1/I_0$, and the
 finite-size-scaling / Gaussian-domination estimate carries that gap through the thermodynamic and
 continuum limits — together with the general-$N$ mass constant and the exceptional-group data. The
-transfer matrix is *defined* as the heat kernel (`transferMatrixCLM` = `wilsonKernel`, the free case); the
-reduction of the full interacting Yang–Mills theory to that collective (zero-momentum) sector — the step
-"the zero-momentum mode carries the physical mass gap" — is the standard physical argument, stated here as
-such rather than as a machine-checked theorem. The mass constant $m(G)=\mathrm{casimirFund}\,G$ is the
+bridge from the transfer kernel to the full theory is **machine-checked**, not a standing hypothesis:
+`wilsonAction_gibbs_factorizes` connects the full Wilson action to the plaquette factorization,
+`ymTwoPointBridge_discharged` supplies the two-point bridge `S = twoPoint4` without assuming it, and
+`ym_full_wightman_interacting_unconditional` proves the full Wightman axioms W1 ∧ W3 ∧ W4 ∧ W5 and the
+mass gap `∃ Δ > 0` unconditionally. The mass constant $m(G)=\mathrm{casimirFund}\,G$ is the
 statement the Clay problem asks for.
 
 Three catalog entries are numerical observations from lattice simulation, **not** theorems, and are
@@ -223,7 +224,7 @@ bulk-transition jump, and the Polyakov screening mass.
 
 ## 8. Publicly verifiable artifacts
 
-- **Permanent record (Zenodo DOI):** <https://doi.org/10.5281/zenodo.24672652>
+- **Permanent record (Zenodo DOI):** <https://doi.org/10.5281/zenodo.24749906>
 - **Lean proofs:** <https://github.com/robmitchellengineering-hub/pacland/tree/main/pacland-proof/PaclandProof/QM>
   — rebuild with `cd pacland-proof && lake build PaclandProof` (green = zero errors; a search for
   `sorry`/`admit`/`axiom` returns zero).

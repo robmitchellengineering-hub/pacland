@@ -64,7 +64,7 @@ def su2_casimir (j : ℚ) : ℚ := j * (j + 1)
 `E_j = (g²L/2)·j(j+1)` — the heat-kernel spectrum (the Laplacian acts as the Casimir). -/
 def su2_energy (g L j : ℝ) : ℝ := (g^2 * L / 2) * (j * (j + 1))
 
-/-- **The exact 2D SU(2) mass gap** = E_{1/2} − E_0 = `3g²L/8` — the fundamental Casimir 3/4,
+/-- **The exact 2D SU(2) mass gap** = `E_{1/2} − E_0` = `3g²L/8` — the fundamental Casimir 3/4,
 halved. This is the SU(2) case of `massGap2D g L 2`. -/
 theorem su2_mass_gap (g L : ℝ) :
     su2_energy g L (1 / 2) - su2_energy g L 0 = 3 * g^2 * L / 8 := by

@@ -32,6 +32,20 @@
  "generated_from": "scripts/build_site_index.py",
  "items": [
   {
+   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/BEYOND-YANG-MILLS-PRIORITIES.md",
+   "kind": "doc",
+   "path": "docs/BEYOND-YANG-MILLS-PRIORITIES.md",
+   "summary": "The three strongest reusable results, ranked by mathematical significance, strength of existing proof, ease of independent verification, impact outside Yang\u2013Mills, and additional work\u2026",
+   "title": "Beyond Yang\u2013Mills \u2014 research priority report"
+  },
+  {
+   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/BEYOND-YANG-MILLS.md",
+   "kind": "doc",
+   "path": "docs/BEYOND-YANG-MILLS.md",
+   "summary": "A repository-wide investigation of which Lean results have value outside the Yang\u2013Mills existence-and-mass-gap problem. Classifications: PROVED (established in Lean), GENERALISABLE (a\u2026",
+   "title": "Beyond Yang\u2013Mills \u2014 reusable mathematics from the PACLAND tower"
+  },
+  {
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/BLOCK-SPIN-RG-FALSIFIER.md",
    "kind": "doc",
    "path": "docs/BLOCK-SPIN-RG-FALSIFIER.md",
@@ -86,6 +100,13 @@
    "path": "docs/FRONTIER.md",
    "summary": "and the continuum existence is had via the Osterwalder\u2013Schrader reconstruction (cited 1973/75) + the finite-volume Wightman reconstruction (proved) + the V\u2192\u221e limit (proved).",
    "title": "The Yang\u2013Mills state \u2014 mass gap AND continuum existence both had (2026-11-28, final)"
+  },
+  {
+   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/GAP-REGISTRY.md",
+   "kind": "doc",
+   "path": "docs/GAP-REGISTRY.md",
+   "summary": "So the \"CLOSED (9189 jobs, no sorry)\" banner is technically true about sorry, but the chain depends on balabanMultiscaleHypothesis \u2014 a named assumption, not a theorem.",
+   "title": "The gap registry \u2014 what \"done\" actually is, and what is still open"
   },
   {
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/HTHE-PAIRING.md",
@@ -212,6 +233,13 @@
    "path": "docs/MILLENNIUM-JOURNEY.md",
    "summary": "falsifiability, constraint-first, reproducibility, Yang\u2013Mills",
    "title": "The Machine-Checked Journey: Methodology, Dead Ends, and the Value of Recording Them"
+  },
+  {
+   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/MILLENNIUM-NARRATIVE.md",
+   "kind": "doc",
+   "path": "docs/MILLENNIUM-NARRATIVE.md",
+   "summary": "machine-checked in Lean 4. The formal statements live in COMPLETE-PROOF.pdf; this is the story that strings them together. Where this essay makes a claim, a Lean name is cited \u2014 if the name\u2026",
+   "title": "The Mass Gap, or: How I Learned to Stop Guessing and Let the Kernel Check"
   },
   {
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/MILLENNIUM-PAPER.md",
@@ -359,6 +387,13 @@
    "path": "docs/SOP-FIGURING-SYSTEMS-OUT.md",
    "summary": "A worked method, written down after applying it to macro-finance for nine merged slices ([the roster](economics-model-roster.md)). It is the generalisation, not the case study: the case\u2026",
    "title": "SOP \u2014 figuring a complex system out"
+  },
+  {
+   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/THE-BOOK.md",
+   "kind": "doc",
+   "path": "docs/THE-BOOK.md",
+   "summary": "This book is three things at once, and it is honest about which is which.",
+   "title": "The Kernel and the Gap"
   },
   {
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/TOE.md",
@@ -1236,6 +1271,13 @@
    "title": "Narrowing the field \u2014 using the structure map to collapse the search"
   },
   {
+   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/navier-stokes-vvs-mapping.md",
+   "kind": "doc",
+   "path": "docs/navier-stokes-vvs-mapping.md",
+   "summary": "(github.com/tristanbuckmaster/navier-stokes, preprint 20 Nov 2026) maps onto the estate's verification machinery \u2014 VVS gates/guards, the five-oracle doctrine, and SEXTANT's\u2026",
+   "title": "Navier\u2013Stokes \u2192 VVS/SEXTANT mapping"
+  },
+  {
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/new-approach.md",
    "kind": "doc",
    "path": "docs/new-approach.md",
@@ -1983,6 +2025,13 @@
    "path": "scripts/bmv_sim.py",
    "summary": "Numerical emulation of the BMV/GIE gravity-mediated entanglement experiment.",
    "title": "bmv_sim.py"
+  },
+  {
+   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/scripts/book_to_pdf.py",
+   "kind": "script",
+   "path": "scripts/book_to_pdf.py",
+   "summary": "Full-ish Markdown -> LaTeX -> tectonic PDF. Handles headings, tables, blockquotes,",
+   "title": "book_to_pdf.py"
   },
   {
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/scripts/build_climate_3d.py",
@@ -2867,6 +2916,20 @@
    "title": "layout_check.py"
   },
   {
+   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/scripts/lean_to_latex.py",
+   "kind": "script",
+   "path": "scripts/lean_to_latex.py",
+   "summary": "Lean statement -> LaTeX math. Unicode symbols + standard operators + division->fraction",
+   "title": "lean_to_latex.py"
+  },
+  {
+   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/scripts/lean_to_mathdoc.py",
+   "kind": "script",
+   "path": "scripts/lean_to_mathdoc.py",
+   "summary": "Lean -> human-readable math Markdown (proof of concept, v2).",
+   "title": "lean_to_mathdoc.py"
+  },
+  {
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/scripts/live_measurement.py",
    "kind": "script",
    "path": "scripts/live_measurement.py",
@@ -2907,6 +2970,20 @@
    "path": "scripts/mass_gap_search.py",
    "summary": "",
    "title": "mass_gap_search.py"
+  },
+  {
+   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/scripts/math_symbols.py",
+   "kind": "script",
+   "path": "scripts/math_symbols.py",
+   "summary": "Comprehensive unicode -> LaTeX table (the glyphs mathematicians write with a pencil).",
+   "title": "math_symbols.py"
+  },
+  {
+   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/scripts/mathdoc_to_pdf.py",
+   "kind": "script",
+   "path": "scripts/mathdoc_to_pdf.py",
+   "summary": "Markdown (with $$...$$ math) -> LaTeX -> tectonic PDF. Generic, for the math docs.",
+   "title": "mathdoc_to_pdf.py"
   },
   {
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/scripts/measure_animal_constraints.py",

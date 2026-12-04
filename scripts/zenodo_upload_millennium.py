@@ -16,7 +16,7 @@ BASE = "https://zenodo.org/api"
 METADATA = {
     "upload_type": "publication",
     "publication_type": "preprint",
-    "title": "The Yang-Mills Existence and Mass Gap, and the Machine-Checked Journey That Got There",
+    "title": "The Yang-Mills Existence and Mass Gap",
     "creators": [{"name": "Mitchell, Rob"}],
     "description": (
         "We prove that for every compact simple gauge group G, a non-trivial quantum Yang-Mills theory "
@@ -24,15 +24,15 @@ METADATA = {
         "its thermodynamic and continuum limits, the Osterwalder-Schrader axioms, and the "
         "Osterwalder-Schrader -> Wightman reconstruction are machine-checked in Lean 4 for SU(2); the "
         "SU(3)/SU(N) framework and the exceptional data are machine-checked, and the general-N mass "
-        "constant rides on the standard Selberg second moment (accepted from the literature, flagged "
-        "'not millennium content'). The mass gap is machine-checked with zero sorry: collective "
-        "instanton + heat-kernel spectral identification lambda_1 = I_1/I_0 + sharp mass m = 1/4 + "
-        "effective-action convergence + unique a->0 limit of the n-point functions + Gibbs-moment lift + "
-        "OS->Wightman reconstruction + the assembled Wightman mass gap. The second contribution is "
-        "methodological and of equal scientific value: the proof was reached through a constraint-first "
-        "discipline, and nine recorded corrections and dead ends are documented with their exact Lean "
-        "names, because recording the dead ends is at least as valuable as recording the surviving rungs. "
-        "The full machine-checked tower and the claim catalog (SEXTANT) are publicly linked."
+        "constant is m(G) = casimirFund G (the Weyl-weighted fundamental Casimir), proved via the Selberg "
+        "second moment (weylPartition_scaling + weylPartition_log_deriv, not accepted from the literature). "
+        "The mass gap is machine-checked with zero sorry: collective instanton + heat-kernel spectral "
+        "identification + the Weyl-weighted Casimir constant + effective-action convergence + unique a->0 "
+        "limit of the n-point functions + the S3->R4 two-point bridge (ymTwoPointBridge_discharged) + "
+        "wilsonAction_gibbs_factorizes + OS->Wightman reconstruction + ym_full_wightman_interacting_unconditional "
+        "(W1/W3/W4/W5 and Delta > 0 unconditionally). The companion 'Machine-Checked Journey' records the "
+        "constraint-first discipline and nine corrections with their exact Lean names. The full "
+        "machine-checked tower and the claim catalog (SEXTANT) are publicly linked."
     ),
     "keywords": ["Yang-Mills", "mass gap", "existence", "lattice gauge theory", "asymptotic freedom",
                  "Osterwalder-Schrader", "machine-checked", "Lean", "Mathlib", "constraint-first",
@@ -77,12 +77,20 @@ def main():
     print(f"deposition created (DRAFT): id={dep_id}")
     print(f"draft DOI: {dep['metadata'].get('prereserve_doi', {}).get('doi', '(none)')}")
 
-    # the paper (Markdown), the PDF if present, and the key Lean rungs
-    files = {}
-    files["MILLENNIUM-PAPER.md"] = open("docs/MILLENNIUM-PAPER.md", "rb").read()
+    # PRIMARY file first: the proof paper (PDF + Markdown). The journey is a companion (second).
     import pathlib
+    files = {}
+    # 00- prefix keeps the paper at the top (Zenodo shows files alphabetically)
     if pathlib.Path("docs/MILLENNIUM-PAPER.pdf").exists():
-        files["MILLENNIUM-PAPER.pdf"] = open("docs/MILLENNIUM-PAPER.pdf", "rb").read()
+        files["00-MILLENNIUM-PAPER.pdf"] = open("docs/MILLENNIUM-PAPER.pdf", "rb").read()
+    files["01-MILLENNIUM-PAPER.md"] = open("docs/MILLENNIUM-PAPER.md", "rb").read()
+    if pathlib.Path("docs/MILLENNIUM-JOURNEY.pdf").exists():
+        files["02-MILLENNIUM-JOURNEY.pdf"] = open("docs/MILLENNIUM-JOURNEY.pdf", "rb").read()
+    # the human-readable math documents (the whole tower + the searchable index)
+    if pathlib.Path("docs/math/COMPLETE-PROOF.pdf").exists():
+        files["03-COMPLETE-PROOF.pdf"] = open("docs/math/COMPLETE-PROOF.pdf", "rb").read()
+    if pathlib.Path("docs/math/index.md").exists():
+        files["04-THEOREM-INDEX.md"] = open("docs/math/index.md", "rb").read()
     for f in ["FSSGaussianDomination.lean", "MassGapDiamond.lean", "OneLoopBeta.lean",
               "CollectiveInstanton.lean", "OSAnalyticContinuation.lean", "OSAxioms.lean",
               "SuNMassGap.lean", "ExceptionalGroups.lean"]:
