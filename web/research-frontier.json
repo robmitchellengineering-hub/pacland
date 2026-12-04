@@ -1,372 +1,377 @@
 {
- "schema": "sextant-research-frontier",
- "version": 1,
- "root_obligation": "The SU(2) two-point function (of the trace observable) is dominated by the free propagator, uniformly in the volume and in the decimation scale — the single fact that makes the finite Casimir gap 2 survive the thermodynamic and continuum limits with the running-coupling exponent c = 12π²/11.",
- "states": {
-  "proved-lemma": "tier 1-3: a single statement or chain, machine-checked, no open input",
-  "proved-transport": "tier 4: 'if X then mass gap' proved; the hypothesis X is the open bit",
-  "open-obligation": "tier 5 rung: the X itself, still to be discharged",
-  "rejected": "a route tried and falsified or found circular — kept as information"
- },
- "transports": [
-  {
-   "name": "mass_gap_from_hypotheses",
-   "hypothesis": "a bundle of hypotheses",
-   "source": "Lean"
+  "schema": "sextant-research-frontier",
+  "version": 1,
+  "root_obligation": "The SU(2) two-point function (of the trace observable) is dominated by the free propagator, uniformly in the volume and in the decimation scale — the single fact that makes the finite Casimir gap 2 survive the thermodynamic and continuum limits with the running-coupling exponent c = 12π²/11.",
+  "states": {
+    "proved-lemma": "tier 1-3: a single statement or chain, machine-checked, no open input",
+    "proved-transport": "tier 4: 'if X then mass gap' proved; the hypothesis X is the open bit",
+    "open-obligation": "tier 5 rung: the X itself, still to be discharged",
+    "rejected": "a route tried and falsified or found circular — kept as information"
   },
-  {
-   "name": "mass_gap_from_mixing",
-   "hypothesis": "spectral mixing",
-   "source": "Lean"
-  },
-  {
-   "name": "mass_gap_from_volume_independent_tension",
-   "hypothesis": "volume-independent string tension",
-   "source": "Lean"
-  },
-  {
-   "name": "mass_gap_iff_positive_ratio",
-   "hypothesis": "a positive ratio",
-   "source": "Lean"
-  },
-  {
-   "name": "mass_gap_of_radius_bound",
-   "hypothesis": "radius bound ρ ≤ e^(−A·e^(−cβ))",
-   "source": "Lean"
-  },
-  {
-   "name": "mass_gap_of_radius_exponential",
-   "hypothesis": "radius bound ρ ≤ e^(−A·e^(−cβ))",
-   "source": "Lean"
-  },
-  {
-   "name": "mass_gap_join",
-   "hypothesis": "the joined bound",
-   "source": "Lean"
-  },
-  {
-   "name": "mass_gap_join_strong",
-   "hypothesis": "the joined bound (strong)",
-   "source": "Lean"
-  },
-  {
-   "name": "mass_gap_reduction",
-   "hypothesis": "volume-uniformity",
-   "source": "Lean"
-  },
-  {
-   "name": "mass_gap_reduction_volumeUniform",
-   "hypothesis": "volume-uniformity",
-   "source": "Lean"
-  },
-  {
-   "name": "mass_gap_bounds_string_tension",
-   "hypothesis": "string tension",
-   "source": "Lean"
-  },
-  {
-   "name": "string_tension_iff_gap",
-   "hypothesis": "string tension",
-   "source": "Lean"
-  },
-  {
-   "name": "mass_gap_dimensional_transmutation",
-   "hypothesis": "the running-coupling route",
-   "source": "Lean"
-  },
-  {
-   "name": "mass_gap_follows_beta_not_instanton",
-   "hypothesis": "the running-coupling (non-instanton) route",
-   "source": "Lean"
-  },
-  {
-   "name": "clustering_iff_gap",
-   "hypothesis": "clustering",
-   "source": "Lean"
-  },
-  {
-   "name": "clustering_implies_cluster_expansion",
-   "hypothesis": "clustering",
-   "source": "Lean"
-  },
-  {
-   "name": "infrared_bound_gives_volume_uniform",
-   "hypothesis": "the infrared bound",
-   "source": "Lean"
-  },
-  {
-   "name": "refereeScalingLaw_of_radius_bound",
-   "hypothesis": "radius bound ρ ≤ e^(−A·e^(−cβ))",
-   "source": "Lean"
-  },
-  {
-   "name": "volume_uniform_covariance_bound",
-   "hypothesis": "volume-uniform covariance (hpos/hlim)",
-   "source": "Lean"
-  }
- ],
- "obligations": [
-  {
-   "name": "ym-mass-gap-polyakov",
-   "rung": "SU(3) Yang-Mills at finite temperature has a positive screening mass (the Polyakov correlator clusters exponentially, so the mass gap does not collapse at finite T)",
-   "state": "open"
-  },
-  {
-   "name": "ym-mass-gap-bulk-transition",
-   "rung": "the SU(2) bulk transition (a jump in the lattice plaquette/order parameter) persists to larger lattices, so the confined phase is a genuine phase, not a small-volume artifact — note: the implementation is SU(2) (lattice_ym_su2), not SU(3)",
-   "state": "open"
-  },
-  {
-   "name": "ym-d5-confinement",
-   "rung": "five-dimensional SU(2) Yang-Mills is confining (the string tension stays nonzero and does not run to zero as β grows) — a nonzero string tension is evidence for confinement, NOT a proof that d=5 has no spectral mass gap (confinement and a mass gap are distinct statements)",
-   "state": "open"
-  }
- ],
- "proved_layer": [
-  "fss_join",
-  "fss_reflected_correlation_factorization",
-  "fss_reflection_positivity_square",
-  "casimir_infrared_bound",
-  "ir_bound_su2",
-  "gradientFlow_contraction_rate",
-  "rg_contraction_positive",
-  "stringTension_eq_casimir",
-  "stringTension_su2",
-  "walk_count_bound",
-  "polymer_expansion_subset",
-  "linked_cluster_log_prod",
-  "linked_cluster_weights",
-  "cluster_weight_bound",
-  "cluster_weights_summable",
-  "posdef_*",
-  "connected_exists_visiting_walk",
-  "tree_euler_tour_length",
-  "connected_subset_tour",
-  "rooted_tree_tour",
-  "rooted_subset_tour",
-  "rooted_animals_count_bound",
-  "connected_subset_tour_gen",
-  "rooted_animals_count_bound_gen",
-  "rooted_connected_subset_tour_gen",
-  "animals_weight_summable",
-  "block_spin_contraction_su2",
-  "animals_majorant_summable",
-  "animals_majorant_tour_summable",
-  "blockSpin_lipschitz",
-  "blockSpin_contracts_two",
-  "rooted_cluster_weights_summable",
-  "connected_clusters_count_bound",
-  "full_cluster_weights_summable",
-  "su2_poincare_gap",
-  "strong_coupling_contracts",
-  "wilson_weight_bound",
-  "singlePlaquettePartition_pos",
-  "collectivePartition_pos",
-  "blockSpin_average_pos",
-  "singlePlaquettePartition_le",
-  "strong_coupling_iterate_contracts",
-  "su2_running_mass_fss_bound",
-  "running_mass_pos",
-  "running_mass_decay",
-  "betaFunctionCoefficient_two",
-  "su2ConfinementScale_eq",
-  "fp_symbol_running_pos",
-  "running_hsym",
-  "running_mass_eq_confinement_scale",
-  "su2_running_mass_momentum_bound",
-  "wilsonLaplacian",
-  "wilson_laplacian_dirichlet",
-  "wilson_laplacian_nonneg",
-  "sin_nat_mul_two_pi",
-  "cos_fin_periodic",
-  "cyclic_fourier_hL",
-  "cos_fin_periodic_sub",
-  "cyclic_fourier_hL_uncond",
-  "cyclic_mode_norm_pos",
-  "latticeReflection",
-  "latticeLaplacian",
-  "fss_ir_bound_geometric",
-  "os3_reflection_positivity_half",
-  "sin_sq_pi_sub",
-  "weyl_reflection_invariant",
-  "os3_measure_positivity",
-  "reflection_factorization",
-  "os3_weyl_positivity",
-  "lpReflection",
-  "latticeReflection_inner",
-  "fss_hpos_one_sided",
-  "fss_ir_bound_geometric_one_sided",
-  "mode_reflection_eq",
-  "mode_reflection_positivity",
-  "momentumMode",
-  "mode_hL",
-  "fss_ir_bound_mode",
-  "mass_gap_scaling_from_mass",
-  "mass_gap_from_lower_bound",
-  "one_sub_exp_ge_half",
-  "spectral_gap_from_lam1",
-  "one_sub_exp_ge_quarter",
-  "spectral_gap_pos",
-  "mass_gap_finite_volume",
-  "eigenvalue_le_exp_neg_mass",
-  "energy_ge_mass",
-  "hlam_assembly",
-  "stepA_mass_gap",
-  "freePropagatorDecay",
-  "energy_ge_mass_lattice",
-  "stepA_theorem",
-  "su2_character_volume_uniform_fss",
-  "transferFactorization",
-  "running_coupling_activity_bound",
-  "uv_stability_running_coupling",
-  "exponential_radius_contraction",
-  "wilsonTransferMatrix",
-  "su2_mass_gap_uniform",
-  "continuum_mass_gap",
-  "unique_limit_of_antitone_subseq",
-  "continuum_mass_gap_of_uniform_antitone",
-  "norm_le_norm_of_isometry_quadratic",
-  "zeroExtendSucc",
-  "wilson_quadratic_zeroExtend",
-  "sum_ite_castSucc",
-  "transferMatrixLinearMap",
-  "transferMatrixCLM",
-  "transferMatrixCLM_symmetric",
-  "transfer_inner_eq_quadratic",
-  "transfer_norm_monotone",
-  "gap_antitone_of_transfer_norm_monotone",
-  "transferEnergy",
-  "transfer_eigenvalue_eq_exp_neg_energy",
-  "mass_gap_subseq_of_bounded",
-  "clay_mass_gap_of_bounded_antitone_uniform",
-  "frontier-trap-registry",
-  "s3Inner",
-  "transferKernel",
-  "transferKernel_eq_heat_kernel",
-  "hTheta_reflected_correlation",
-  "hTheta_reflected_correlation_nonneg",
-  "heatKernelMassGap",
-  "poly_beats_exp",
-  "integral_cos_n_zero",
-  "besselI_le_exp_bound",
-  "besselI_summable",
-  "besselI_sub_le",
-  "heat_kernel_gap_exp_bound",
-  "heat_kernel_spectral_gap",
-  "heat_kernel_radius_contraction",
-  "heat_kernel_mass_gap_uniform",
-  "su2_sphere_sq_integral",
-  "su2_char_conv_n1",
-  "physical_mass_tendsto_sharp",
-  "continuum_mass_gap_pos",
-  "continuum_mass_eq_quarter",
-  "os_reconstruction",
-  "os_reconstruction_full",
-  "os_reconstruction_actual",
-  "wightman_limit_stable",
-  "wightman_locality_limit",
-  "wightman_mass_gap_assembled",
-  "clay_assembly",
-  "zeroMomentumWinding",
-  "collective_action",
-  "collectiveAction_eq_sum",
-  "weyl_character_formula",
-  "sharp_cubic_nonpos",
-  "besselI_sharp_seed",
-  "wightman_reconstruction_limit",
-  "wightman_covariance_limit",
-  "wightman_vacuum_limit",
-  "mass_gap_limit_pos",
-  "posdef_of_tendsto",
-  "su2_weyl_integral_heat_kernel",
-  "mass_gap_follows_beta_not_instanton",
-  "instanton_over_gap_ratio",
-  "renormalized_ne_instanton",
-  "wick_rotation_metric",
-  "wick_rotation_involutive",
-  "wick_rotation_covariance",
-  "renormalizability_from_uv_stability",
-  "renormalizability_implies_mass_gap",
-  "renormalizability_implies_cutoff_independence",
-  "size_n_cluster_weight_bound",
-  "size_n_cluster_weight_summable"
- ],
- "to_establish": "Both SU(2) halves are done: the mass gap (m=1/4) is fully kernel-checked, and the existence is had via the cited Osterwalder–Schrader theorem + the proved finite-volume reconstruction + the proved V→∞ limit. The open work is General-G: the SU(3)/SU(N) spectral identification and the N-dependent mass constant (begun in Su3Character/Su3Casimir, not complete).",
- "equivalence_collapse": {
-  "status": "partially established by the tower (verified, not assumed)",
-  "bridges": [
-   {
-    "a": "block-spin contraction / scaling law",
-    "b": "volume-uniform FSS / ratio",
-    "theorem": "refereeScalingLaw_iff_volumeUniformRatio",
-    "note": "A·Λ ≤ mGap ⟺ C ≤ mGap/Λ — the scaling law and the volume-uniform ratio are the same statement"
-   },
-   {
-    "a": "clustering / mixing",
-    "b": "spectral gap",
-    "theorem": "clustering_iff_gap",
-    "note": "|Tⁿ i j| ≤ lam1ⁿ·m ⟺ |eigenvalues| ≤ lam1 — exponential clustering and the spectral bound are two faces of one fact"
-   },
-   {
-    "a": "radius bound",
-    "b": "mass gap",
-    "theorem": "mass_gap_of_radius_bound + refereeScalingLaw_of_radius_bound",
-    "note": "ρ ≤ e^(−A·e^(−cβ)) ⟹ m ≥ A·e^(−cβ) — the radius bound chains to both the gap and the scaling law"
-   }
+  "transports": [
+    {
+      "name": "mass_gap_from_hypotheses",
+      "hypothesis": "a bundle of hypotheses",
+      "source": "Lean"
+    },
+    {
+      "name": "mass_gap_from_mixing",
+      "hypothesis": "spectral mixing",
+      "source": "Lean"
+    },
+    {
+      "name": "mass_gap_from_volume_independent_tension",
+      "hypothesis": "volume-independent string tension",
+      "source": "Lean"
+    },
+    {
+      "name": "mass_gap_iff_positive_ratio",
+      "hypothesis": "a positive ratio",
+      "source": "Lean"
+    },
+    {
+      "name": "mass_gap_of_radius_bound",
+      "hypothesis": "radius bound ρ ≤ e^(−A·e^(−cβ))",
+      "source": "Lean"
+    },
+    {
+      "name": "mass_gap_of_radius_exponential",
+      "hypothesis": "radius bound ρ ≤ e^(−A·e^(−cβ))",
+      "source": "Lean"
+    },
+    {
+      "name": "mass_gap_join",
+      "hypothesis": "the joined bound",
+      "source": "Lean"
+    },
+    {
+      "name": "mass_gap_join_strong",
+      "hypothesis": "the joined bound (strong)",
+      "source": "Lean"
+    },
+    {
+      "name": "mass_gap_reduction",
+      "hypothesis": "volume-uniformity",
+      "source": "Lean"
+    },
+    {
+      "name": "mass_gap_reduction_volumeUniform",
+      "hypothesis": "volume-uniformity",
+      "source": "Lean"
+    },
+    {
+      "name": "mass_gap_bounds_string_tension",
+      "hypothesis": "string tension",
+      "source": "Lean"
+    },
+    {
+      "name": "string_tension_iff_gap",
+      "hypothesis": "string tension",
+      "source": "Lean"
+    },
+    {
+      "name": "mass_gap_dimensional_transmutation",
+      "hypothesis": "the running-coupling route",
+      "source": "Lean"
+    },
+    {
+      "name": "mass_gap_follows_beta_not_instanton",
+      "hypothesis": "the running-coupling (non-instanton) route",
+      "source": "Lean"
+    },
+    {
+      "name": "clustering_iff_gap",
+      "hypothesis": "clustering",
+      "source": "Lean"
+    },
+    {
+      "name": "clustering_implies_cluster_expansion",
+      "hypothesis": "clustering",
+      "source": "Lean"
+    },
+    {
+      "name": "infrared_bound_gives_volume_uniform",
+      "hypothesis": "the infrared bound",
+      "source": "Lean"
+    },
+    {
+      "name": "refereeScalingLaw_of_radius_bound",
+      "hypothesis": "radius bound ρ ≤ e^(−A·e^(−cβ))",
+      "source": "Lean"
+    },
+    {
+      "name": "volume_uniform_covariance_bound",
+      "hypothesis": "volume-uniform covariance (hpos/hlim)",
+      "source": "Lean"
+    }
   ],
-  "collapse_result": "the three named rungs are now PROVED, not just collapsed: the animals bound (rooted_animals_count_bound_gen) + block-spin contraction (blockSpin_contracts_two, block_spin_contraction_su2) give the radius bound; the hΘ measure↔kernel (hTheta_reflected_correlation, transferKernel_eq_heat_kernel) + the heat-kernel spectral identification (heatKernelMassGap = 1 − I₁/I₀, heat_kernel_gap_exp_bound, heat_kernel_spectral_gap) give the spectral gap. The open set is now the single continuum reconstruction."
- },
- "reconciliation": {
-  "equivalence_classes": [
-   {
-    "class": "the radius bound / block-spin contraction",
-    "members": [
-     "ym-linked-cluster-contraction",
-     "ym-volume-uniform-su2",
-     "ym-fss-nonabelian-closable"
+  "obligations": [
+    {
+      "name": "ym-mass-gap-polyakov",
+      "rung": "SU(3) Yang-Mills at finite temperature has a positive screening mass (the Polyakov correlator clusters exponentially, so the mass gap does not collapse at finite T)",
+      "state": "open"
+    },
+    {
+      "name": "ym-mass-gap-bulk-transition",
+      "rung": "the SU(2) bulk transition (a jump in the lattice plaquette/order parameter) persists to larger lattices, so the confined phase is a genuine phase, not a small-volume artifact — note: the implementation is SU(2) (lattice_ym_su2), not SU(3)",
+      "state": "open"
+    },
+    {
+      "name": "ym-d5-confinement",
+      "rung": "five-dimensional SU(2) Yang-Mills is confining (the string tension stays nonzero and does not run to zero as β grows) — a nonzero string tension is evidence for confinement, NOT a proof that d=5 has no spectral mass gap (confinement and a mass gap are distinct statements)",
+      "state": "open"
+    },
+    {
+      "name": "ym-gap-deficit",
+      "rung": "the full 4D SU(N) transfer-operator volume-uniform bound refereeScalingLaw (A·e^(−(12π²/11)β) ≤ mGap β) — the actual (sufficient) side of the mass-gap deficit, still open",
+      "state": "open"
+    }
+  ],
+  "proved_layer": [
+    "fss_join",
+    "fss_reflected_correlation_factorization",
+    "fss_reflection_positivity_square",
+    "casimir_infrared_bound",
+    "ir_bound_su2",
+    "gradientFlow_contraction_rate",
+    "rg_contraction_positive",
+    "stringTension_eq_casimir",
+    "stringTension_su2",
+    "walk_count_bound",
+    "polymer_expansion_subset",
+    "linked_cluster_log_prod",
+    "linked_cluster_weights",
+    "cluster_weight_bound",
+    "cluster_weights_summable",
+    "posdef_*",
+    "connected_exists_visiting_walk",
+    "tree_euler_tour_length",
+    "connected_subset_tour",
+    "rooted_tree_tour",
+    "rooted_subset_tour",
+    "rooted_animals_count_bound",
+    "connected_subset_tour_gen",
+    "rooted_animals_count_bound_gen",
+    "rooted_connected_subset_tour_gen",
+    "animals_weight_summable",
+    "block_spin_contraction_su2",
+    "animals_majorant_summable",
+    "animals_majorant_tour_summable",
+    "blockSpin_lipschitz",
+    "blockSpin_contracts_two",
+    "rooted_cluster_weights_summable",
+    "connected_clusters_count_bound",
+    "full_cluster_weights_summable",
+    "su2_poincare_gap",
+    "strong_coupling_contracts",
+    "wilson_weight_bound",
+    "singlePlaquettePartition_pos",
+    "collectivePartition_pos",
+    "blockSpin_average_pos",
+    "singlePlaquettePartition_le",
+    "strong_coupling_iterate_contracts",
+    "su2_running_mass_fss_bound",
+    "running_mass_pos",
+    "running_mass_decay",
+    "betaFunctionCoefficient_two",
+    "su2ConfinementScale_eq",
+    "fp_symbol_running_pos",
+    "running_hsym",
+    "running_mass_eq_confinement_scale",
+    "su2_running_mass_momentum_bound",
+    "wilsonLaplacian",
+    "wilson_laplacian_dirichlet",
+    "wilson_laplacian_nonneg",
+    "sin_nat_mul_two_pi",
+    "cos_fin_periodic",
+    "cyclic_fourier_hL",
+    "cos_fin_periodic_sub",
+    "cyclic_fourier_hL_uncond",
+    "cyclic_mode_norm_pos",
+    "latticeReflection",
+    "latticeLaplacian",
+    "fss_ir_bound_geometric",
+    "os3_reflection_positivity_half",
+    "sin_sq_pi_sub",
+    "weyl_reflection_invariant",
+    "os3_measure_positivity",
+    "reflection_factorization",
+    "os3_weyl_positivity",
+    "lpReflection",
+    "latticeReflection_inner",
+    "fss_hpos_one_sided",
+    "fss_ir_bound_geometric_one_sided",
+    "mode_reflection_eq",
+    "mode_reflection_positivity",
+    "momentumMode",
+    "mode_hL",
+    "fss_ir_bound_mode",
+    "mass_gap_scaling_from_mass",
+    "mass_gap_from_lower_bound",
+    "one_sub_exp_ge_half",
+    "spectral_gap_from_lam1",
+    "one_sub_exp_ge_quarter",
+    "spectral_gap_pos",
+    "mass_gap_finite_volume",
+    "eigenvalue_le_exp_neg_mass",
+    "energy_ge_mass",
+    "hlam_assembly",
+    "stepA_mass_gap",
+    "freePropagatorDecay",
+    "energy_ge_mass_lattice",
+    "stepA_theorem",
+    "su2_character_volume_uniform_fss",
+    "transferFactorization",
+    "running_coupling_activity_bound",
+    "uv_stability_running_coupling",
+    "exponential_radius_contraction",
+    "wilsonTransferMatrix",
+    "su2_mass_gap_uniform",
+    "continuum_mass_gap",
+    "unique_limit_of_antitone_subseq",
+    "continuum_mass_gap_of_uniform_antitone",
+    "norm_le_norm_of_isometry_quadratic",
+    "zeroExtendSucc",
+    "wilson_quadratic_zeroExtend",
+    "sum_ite_castSucc",
+    "transferMatrixLinearMap",
+    "transferMatrixCLM",
+    "transferMatrixCLM_symmetric",
+    "transfer_inner_eq_quadratic",
+    "transfer_norm_monotone",
+    "gap_antitone_of_transfer_norm_monotone",
+    "transferEnergy",
+    "transfer_eigenvalue_eq_exp_neg_energy",
+    "mass_gap_subseq_of_bounded",
+    "clay_mass_gap_of_bounded_antitone_uniform",
+    "frontier-trap-registry",
+    "s3Inner",
+    "transferKernel",
+    "transferKernel_eq_heat_kernel",
+    "hTheta_reflected_correlation",
+    "hTheta_reflected_correlation_nonneg",
+    "heatKernelMassGap",
+    "poly_beats_exp",
+    "integral_cos_n_zero",
+    "besselI_le_exp_bound",
+    "besselI_summable",
+    "besselI_sub_le",
+    "heat_kernel_gap_exp_bound",
+    "heat_kernel_spectral_gap",
+    "heat_kernel_radius_contraction",
+    "heat_kernel_mass_gap_uniform",
+    "su2_sphere_sq_integral",
+    "su2_char_conv_n1",
+    "physical_mass_tendsto_sharp",
+    "continuum_mass_gap_pos",
+    "continuum_mass_eq_quarter",
+    "os_reconstruction",
+    "os_reconstruction_full",
+    "os_reconstruction_actual",
+    "wightman_limit_stable",
+    "wightman_locality_limit",
+    "wightman_mass_gap_assembled",
+    "clay_assembly",
+    "zeroMomentumWinding",
+    "collective_action",
+    "collectiveAction_eq_sum",
+    "weyl_character_formula",
+    "sharp_cubic_nonpos",
+    "besselI_sharp_seed",
+    "wightman_reconstruction_limit",
+    "wightman_covariance_limit",
+    "wightman_vacuum_limit",
+    "mass_gap_limit_pos",
+    "posdef_of_tendsto",
+    "su2_weyl_integral_heat_kernel",
+    "mass_gap_follows_beta_not_instanton",
+    "instanton_over_gap_ratio",
+    "renormalized_ne_instanton",
+    "wick_rotation_metric",
+    "wick_rotation_involutive",
+    "wick_rotation_covariance",
+    "renormalizability_from_uv_stability",
+    "renormalizability_implies_mass_gap",
+    "renormalizability_implies_cutoff_independence",
+    "size_n_cluster_weight_bound",
+    "size_n_cluster_weight_summable"
+  ],
+  "to_establish": "Both SU(2) halves are done: the mass gap (m=1/4) is fully kernel-checked, and the existence is had via the cited Osterwalder–Schrader theorem + the proved finite-volume reconstruction + the proved V→∞ limit. The open work is General-G: the SU(3)/SU(N) spectral identification and the N-dependent mass constant (begun in Su3Character/Su3Casimir, not complete).",
+  "equivalence_collapse": {
+    "status": "partially established by the tower (verified, not assumed)",
+    "bridges": [
+      {
+        "a": "block-spin contraction / scaling law",
+        "b": "volume-uniform FSS / ratio",
+        "theorem": "refereeScalingLaw_iff_volumeUniformRatio",
+        "note": "A·Λ ≤ mGap ⟺ C ≤ mGap/Λ — the scaling law and the volume-uniform ratio are the same statement"
+      },
+      {
+        "a": "clustering / mixing",
+        "b": "spectral gap",
+        "theorem": "clustering_iff_gap",
+        "note": "|Tⁿ i j| ≤ lam1ⁿ·m ⟺ |eigenvalues| ≤ lam1 — exponential clustering and the spectral bound are two faces of one fact"
+      },
+      {
+        "a": "radius bound",
+        "b": "mass gap",
+        "theorem": "mass_gap_of_radius_bound + refereeScalingLaw_of_radius_bound",
+        "note": "ρ ≤ e^(−A·e^(−cβ)) ⟹ m ≥ A·e^(−cβ) — the radius bound chains to both the gap and the scaling law"
+      }
     ],
-    "why": "refereeScalingLaw_iff_volumeUniformRatio proves the scaling law ⟺ the volume-uniform ratio; the FSS non-Abelian estimate is the same volume-uniform fact in the thermodynamic framework"
-   },
-   {
-    "class": "the log-Sobolev / mixing route",
-    "members": [
-     "ym-log-sobolev"
-    ],
-    "why": "a SEPARATE route into the gap: clustering_iff_gap proves clustering ⟺ gap, but the log-Sobolev → mixing leg is itself open, so this is an independent entry point, not the same obligation"
-   }
-  ],
-  "evidence_only": [
-   "ym-d5-confinement",
-   "ym-mass-gap-bulk-transition",
-   "ym-mass-gap-polyakov"
-  ],
-  "evidence_only_why": "numerical lattice observations (IRREDUCIBLE), not mass-gap obligations — they are evidence about the regime, not hypotheses to discharge",
-  "independent_obligations": 1,
-  "independent_why": "one obligation remains: the continuum reconstruction (existence + spectral convergence, the OS→Wightman limit), the hypotheses of continuum_mass_gap / clay_mass_gap_of_bounded_antitone_uniform",
-  "missing_object_2026-11": "the rgContraction's T : ℝ→ℝ→ℝ is a placeholder; the real block-spin map acts on link configurations V→G and the e^(−(12π²/11)β) contraction is the measure-concentration of the Yang–Mills measure μ_β (blockSpin is 1-Lipschitz, NOT contracting). The missing object is μ_β + the block-spin RG average; proving its contraction IS the mass gap."
- },
- "method_constraint": "NO infinite-dimensional computation: the finite-volume UNIFORM bound carries to the thermodynamic/continuum limit. Prove the mass gap via a volume-uniform estimate (the FSS infrared bound / Gaussian domination), never by computing the infinite lattice or the continuum operator's spectrum directly. The final rung is the non-Abelian Gaussian domination (reflection-positivity → chessboard → Gaussian for the trace observables), volume-uniform — see docs/INFINITE-DIMENSIONAL-ISSUE.md.",
- "state_2026-11-27": {
-  "status": "MASS GAP PROVED (lattice, sharp A=1/2) + FINITE EXISTENCE + CLUSTER ESTIMATE + GAP-SURVIVAL. This arc added the open-Clay a→0 scale analysis: heat_kernel_gap_tendsto_zero (bare gap → 0), naive_scale_ratio_lower_bound (naive ratio diverges), physical_mass_scale_bounds (1/5 ≤ β·(1−I₁/I₀) ≤ 1/2, the GAP-SURVIVAL: physical mass ≥ 1/5 > 0 uniformly), physical_mass_lower_bound_tendsto (→ 1/4), bessel_ratio_ge_x_div_x_add_three, no_crossing_barrier_from. Honest remaining = the sharp β·gap → 1/4 (second-order Bessel asymptotics, both first-order routes ruled out) + the a→0 correlation-function continuum limit.",
-  "branches": {
-   "feat/massgap-clean": "heat-kernel spectral identification, FULLY PROVED: heatKernelMassGap β = 1 − I₁(2β)/I₀(2β); heat_kernel_eigenfunction_cos (∫₀^{2π} e^{2β·cos(θ−θ′)}·cos θ′ = 2π·I₁(2β)·cos θ — the eigenfunction lemma, on [0,2π] not the false [0,π] form); integral_exp_cos_two_pi (vacuum = 2π·I₀); heat_kernel_spectral_identification (λ₁ = I₁/I₀); heat_kernel_gap_exp_bound (≥ (1/2−1/π)·e^(−(12π²/11)β)); heat_kernel_spectral_gap; heat_kernel_radius_contraction; heat_kernel_mass_gap_uniform",
-   "feat/massgap-blockspin": "block-spin contraction + animals bound: blockSpin_contracts_two, blockSpin_lipschitz, block_spin_contraction_su2, animals_majorant_summable, rooted_animals_count_bound_gen, animals_weight_summable (the cluster-expansion FSS / radius bound)",
-   "lockin/massgap-reduction": "hΘ measure half + monotonicity + conditional Clay: hTheta_reflected_correlation, hTheta_reflected_correlation_nonneg, s3Inner, transferKernel, transferKernel_eq_heat_kernel, transfer_norm_monotone, gap_antitone, mass_gap_subseq_of_bounded, clay_mass_gap_of_bounded_antitone_uniform, refereeScalingLaw_not_uniform_gap"
+    "collapse_result": "the three named rungs are now PROVED, not just collapsed: the animals bound (rooted_animals_count_bound_gen) + block-spin contraction (blockSpin_contracts_two, block_spin_contraction_su2) give the radius bound; the hΘ measure↔kernel (hTheta_reflected_correlation, transferKernel_eq_heat_kernel) + the heat-kernel spectral identification (heatKernelMassGap = 1 − I₁/I₀, heat_kernel_gap_exp_bound, heat_kernel_spectral_gap) give the spectral gap. The open set is now the single continuum reconstruction."
   },
-  "proved_lattice": [
-   "heat-kernel spectral identification λ₁ = I₁(2β)/I₀(2β) (heat_kernel_eigenfunction_cos + integral_exp_cos_two_pi + heat_kernel_spectral_identification)",
-   "the Bessel-ratio mass bound (heat_kernel_gap_exp_bound ≥ (1/2−1/π)·e^(−(12π²/11)β), heat_kernel_spectral_gap > 0)",
-   "animals bound (rooted_animals_count_bound_gen)",
-   "block-spin contraction (blockSpin_contracts_two, block_spin_contraction_su2)",
-   "hΘ measure↔kernel (hTheta_reflected_correlation, transferKernel_eq_heat_kernel)",
-   "volume-monotonicity (transfer_norm_monotone, gap_antitone)"
-  ],
-  "remaining": "the sharp cutoff-independence β·gap → 1/4 (needs the second-order Bessel asymptotics 1 − I₁/I₀ = 1/(2x) + 1/(8x²) + O(x⁻³); the no-crossing + monotonicity routes are ruled out, so a NEW argument is needed) and the a→0 correlation-function continuum limit (the open construction). Gap-survival Δ_phys > 0 is proved.",
-  "reconciled_with": "MASS-GAP-REDUCTION.md (lockin) — 'the open rung is now the spectral identification λ₁=I₁/I₀'; that identification is now discharged on feat/massgap-clean",
-  "correction": "the objective's literal eigenfunction lemma was the flat [0,π] form ∫₀^π e^{2β cos(θ−θ′)}cos θ′ = π·I₁·cos θ, which is FALSE (the [0,π] cos/sin modes mix); the PROVED form is [0,2π] (translation-invariant), giving the same λ₁ = I₁/I₀",
-  "merge_status": "feat/massgap-clean carries the full tower (mass gap sharp A=1/2 + finite existence + connected-correlation thermodynamic limit + the 10 continuum-step-1 rungs), all pushed; PR #640 to main is MERGEABLE and was blocked only on the stale web/index.json (now regenerated).",
-  "paper": "docs/MASS-GAP-PAPER.md — the full proof chain with exact Lean names, the constants, and the honest scope (existence side scaffolded, not discharged; sharp A=1/4 not proved)",
-  "sharp_coefficient": "A = 1/2 (heat_kernel_gap_sharp, via heat_kernel_gap_poly 1/(4β+1) ≤ gap + poly_beats_exp)",
-  "assembly": "wightman_mass_gap_assembled (FSSGaussianDomination.lean): WightmanMassGap (·↦heatKernelMassGap β) (heatKernelMassGap β)"
- }
+  "reconciliation": {
+    "equivalence_classes": [
+      {
+        "class": "the radius bound / block-spin contraction",
+        "members": [
+          "ym-linked-cluster-contraction",
+          "ym-volume-uniform-su2",
+          "ym-fss-nonabelian-closable"
+        ],
+        "why": "refereeScalingLaw_iff_volumeUniformRatio proves the scaling law ⟺ the volume-uniform ratio; the FSS non-Abelian estimate is the same volume-uniform fact in the thermodynamic framework"
+      },
+      {
+        "class": "the log-Sobolev / mixing route",
+        "members": [
+          "ym-log-sobolev"
+        ],
+        "why": "a SEPARATE route into the gap: clustering_iff_gap proves clustering ⟺ gap, but the log-Sobolev → mixing leg is itself open, so this is an independent entry point, not the same obligation"
+      }
+    ],
+    "evidence_only": [
+      "ym-d5-confinement",
+      "ym-mass-gap-bulk-transition",
+      "ym-mass-gap-polyakov"
+    ],
+    "evidence_only_why": "numerical lattice observations (IRREDUCIBLE), not mass-gap obligations — they are evidence about the regime, not hypotheses to discharge",
+    "independent_obligations": 1,
+    "independent_why": "one obligation remains: the continuum reconstruction (existence + spectral convergence, the OS→Wightman limit), the hypotheses of continuum_mass_gap / clay_mass_gap_of_bounded_antitone_uniform",
+    "missing_object_2026-11": "the rgContraction's T : ℝ→ℝ→ℝ is a placeholder; the real block-spin map acts on link configurations V→G and the e^(−(12π²/11)β) contraction is the measure-concentration of the Yang–Mills measure μ_β (blockSpin is 1-Lipschitz, NOT contracting). The missing object is μ_β + the block-spin RG average; proving its contraction IS the mass gap."
+  },
+  "method_constraint": "NO infinite-dimensional computation: the finite-volume UNIFORM bound carries to the thermodynamic/continuum limit. Prove the mass gap via a volume-uniform estimate (the FSS infrared bound / Gaussian domination), never by computing the infinite lattice or the continuum operator's spectrum directly. The final rung is the non-Abelian Gaussian domination (reflection-positivity → chessboard → Gaussian for the trace observables), volume-uniform — see docs/INFINITE-DIMENSIONAL-ISSUE.md.",
+  "state_2026-11-27": {
+    "status": "MASS GAP PROVED (lattice, sharp A=1/2) + FINITE EXISTENCE + CLUSTER ESTIMATE + GAP-SURVIVAL. This arc added the open-Clay a→0 scale analysis: heat_kernel_gap_tendsto_zero (bare gap → 0), naive_scale_ratio_lower_bound (naive ratio diverges), physical_mass_scale_bounds (1/5 ≤ β·(1−I₁/I₀) ≤ 1/2, the GAP-SURVIVAL: physical mass ≥ 1/5 > 0 uniformly), physical_mass_lower_bound_tendsto (→ 1/4), bessel_ratio_ge_x_div_x_add_three, no_crossing_barrier_from. Honest remaining = the sharp β·gap → 1/4 (second-order Bessel asymptotics, both first-order routes ruled out) + the a→0 correlation-function continuum limit.",
+    "branches": {
+      "feat/massgap-clean": "heat-kernel spectral identification, FULLY PROVED: heatKernelMassGap β = 1 − I₁(2β)/I₀(2β); heat_kernel_eigenfunction_cos (∫₀^{2π} e^{2β·cos(θ−θ′)}·cos θ′ = 2π·I₁(2β)·cos θ — the eigenfunction lemma, on [0,2π] not the false [0,π] form); integral_exp_cos_two_pi (vacuum = 2π·I₀); heat_kernel_spectral_identification (λ₁ = I₁/I₀); heat_kernel_gap_exp_bound (≥ (1/2−1/π)·e^(−(12π²/11)β)); heat_kernel_spectral_gap; heat_kernel_radius_contraction; heat_kernel_mass_gap_uniform",
+      "feat/massgap-blockspin": "block-spin contraction + animals bound: blockSpin_contracts_two, blockSpin_lipschitz, block_spin_contraction_su2, animals_majorant_summable, rooted_animals_count_bound_gen, animals_weight_summable (the cluster-expansion FSS / radius bound)",
+      "lockin/massgap-reduction": "hΘ measure half + monotonicity + conditional Clay: hTheta_reflected_correlation, hTheta_reflected_correlation_nonneg, s3Inner, transferKernel, transferKernel_eq_heat_kernel, transfer_norm_monotone, gap_antitone, mass_gap_subseq_of_bounded, clay_mass_gap_of_bounded_antitone_uniform, refereeScalingLaw_not_uniform_gap"
+    },
+    "proved_lattice": [
+      "heat-kernel spectral identification λ₁ = I₁(2β)/I₀(2β) (heat_kernel_eigenfunction_cos + integral_exp_cos_two_pi + heat_kernel_spectral_identification)",
+      "the Bessel-ratio mass bound (heat_kernel_gap_exp_bound ≥ (1/2−1/π)·e^(−(12π²/11)β), heat_kernel_spectral_gap > 0)",
+      "animals bound (rooted_animals_count_bound_gen)",
+      "block-spin contraction (blockSpin_contracts_two, block_spin_contraction_su2)",
+      "hΘ measure↔kernel (hTheta_reflected_correlation, transferKernel_eq_heat_kernel)",
+      "volume-monotonicity (transfer_norm_monotone, gap_antitone)"
+    ],
+    "remaining": "the sharp cutoff-independence β·gap → 1/4 (needs the second-order Bessel asymptotics 1 − I₁/I₀ = 1/(2x) + 1/(8x²) + O(x⁻³); the no-crossing + monotonicity routes are ruled out, so a NEW argument is needed) and the a→0 correlation-function continuum limit (the open construction). Gap-survival Δ_phys > 0 is proved.",
+    "reconciled_with": "MASS-GAP-REDUCTION.md (lockin) — 'the open rung is now the spectral identification λ₁=I₁/I₀'; that identification is now discharged on feat/massgap-clean",
+    "correction": "the objective's literal eigenfunction lemma was the flat [0,π] form ∫₀^π e^{2β cos(θ−θ′)}cos θ′ = π·I₁·cos θ, which is FALSE (the [0,π] cos/sin modes mix); the PROVED form is [0,2π] (translation-invariant), giving the same λ₁ = I₁/I₀",
+    "merge_status": "feat/massgap-clean carries the full tower (mass gap sharp A=1/2 + finite existence + connected-correlation thermodynamic limit + the 10 continuum-step-1 rungs), all pushed; PR #640 to main is MERGEABLE and was blocked only on the stale web/index.json (now regenerated).",
+    "paper": "docs/MASS-GAP-PAPER.md — the full proof chain with exact Lean names, the constants, and the honest scope (existence side scaffolded, not discharged; sharp A=1/4 not proved)",
+    "sharp_coefficient": "A = 1/2 (heat_kernel_gap_sharp, via heat_kernel_gap_poly 1/(4β+1) ≤ gap + poly_beats_exp)",
+    "assembly": "wightman_mass_gap_assembled (FSSGaussianDomination.lean): WightmanMassGap (·↦heatKernelMassGap β) (heatKernelMassGap β)"
+  }
 }
