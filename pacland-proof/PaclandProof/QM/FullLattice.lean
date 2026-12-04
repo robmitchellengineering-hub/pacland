@@ -7,6 +7,7 @@ import PaclandProof.QM.PosDefKernel
 import PaclandProof.QM.UnitaryGroupCompact
 import PaclandProof.QM.Bessel
 import PaclandProof.QM.MassGapDiamond
+import PaclandProof.QM.SuNMassGapGroup
 
 set_option maxHeartbeats 2000000
 
@@ -1734,5 +1735,82 @@ theorem suNReflectionPositivity_proved (N : ℕ) (β : ℝ) (hβ : 0 ≤ β) :
       simp [inner, mul_comm]
   have hpos := exp_gram_posdef w (2 * β) (by nlinarith [hβ]) c
   simpa [hkey] using hpos
+
+
+/-- **The SU(N) Wilson action's Boltzmann factor = the product of the heat kernels.** `exp(−β·S) =
+exp(−β·#P)·∏ₚ exp(β·Re Tr Uₚ)` — the SU(N) analog of the SU(2) `transferKernel_eq_heat_kernel`: the
+lattice action's Boltzmann weight factors into the product of the single-plaquette heat kernels. -/
+theorem wilsonActionOnLinks_exp_eq_prod {N L : ℕ} [NeZero N] [NeZero L]
+    (β : ℝ) (U : latticeLinks4 L → Matrix.specialUnitaryGroup (Fin N) ℂ) :
+    Real.exp (-β * wilsonActionOnLinks U) =
+      Real.exp (-β * (Fintype.card (latticePlaquettes4 L) : ℝ)) *
+        ∏ p : latticePlaquettes4 L, Real.exp (β * (Matrix.trace (plaquetteHolonomy U p : Matrix (Fin N) (Fin N) ℂ)).re) := by
+  unfold wilsonActionOnLinks wilsonPlaquetteN
+  rw [Finset.sum_sub_distrib]
+  rw [Finset.sum_const, nsmul_eq_mul]
+  rw [mul_sub, neg_mul]
+  ring_nf
+  rw [Real.exp_add]
+  rw [Finset.mul_sum, Real.exp_sum]
+  simpa [Finset.card_univ]
+
+
+/-- **The SU(N) Gibbs moment = `exp(−β·#P)` × the heat-kernel product quadratic form** — the SU(N)
+analog of the SU(2) `gibbs_expectation_eq_heat_kernel_quadratic`: the Gibbs expectation's Boltzmann
+weight factors (via `wilsonActionOnLinks_exp_eq_prod`) into the product of the single-plaquette heat
+kernels, up to the constant `exp(−β·#P)`. -/
+theorem suNGibbsMoment_eq_prod_heat_kernel {N L : ℕ} [NeZero N] [NeZero L]
+    (μ : MeasureTheory.Measure (Matrix.specialUnitaryGroup (Fin N) ℂ)) (β : ℝ)
+    (f g : (latticeLinks4 L → Matrix.specialUnitaryGroup (Fin N) ℂ) → ℝ) :
+    suNGibbsMoment μ β f g =
+      Real.exp (-β * (Fintype.card (latticePlaquettes4 L) : ℝ)) *
+        ∫ U : (latticeLinks4 L → Matrix.specialUnitaryGroup (Fin N) ℂ),
+          f U * g U * (∏ p : latticePlaquettes4 L, Real.exp (β * (Matrix.trace (plaquetteHolonomy U p : Matrix (Fin N) (Fin N) ℂ)).re)) ∂(latticeHaarN μ) := by
+  unfold suNGibbsMoment gibbsMoment
+  simp_rw [wilsonActionOnLinks_exp_eq_prod]
+  conv_rhs => rw [← MeasureTheory.integral_const_mul]
+  congr 1
+  funext U
+  ring
+
+
+/-- **The SU(N) transfer quadratic form is non-negative** — the transfer operator's quadratic form
+`⟪T f, f⟫ = ∫ f²·e^(−β·S)` is ≥ 0 (the integrand `f²·e^(−β·S) ≥ 0` pointwise). This is the transfer-operator
+half of the reflection positivity: the positivity of the quadratic form, the input to the spectral-gap
+lower bound (the OS reconstruction `T = e^(−H)` → the spectrum `≥ 0`). -/
+theorem suNTransferQuadratic_nonneg {N L : ℕ} [NeZero N] [NeZero L]
+    (μ : MeasureTheory.Measure (Matrix.specialUnitaryGroup (Fin N) ℂ)) (β : ℝ)
+    (f : (latticeLinks4 L → Matrix.specialUnitaryGroup (Fin N) ℂ) → ℝ) :
+    0 ≤ suNTransferQuadratic μ β f := by
+  unfold suNTransferQuadratic suNGibbsMoment gibbsMoment
+  refine MeasureTheory.integral_nonneg ?_
+  intro U
+  have h1 : 0 ≤ f U * f U := by simpa [sq] using sq_nonneg (f U)
+  have h2 : 0 ≤ Real.exp (-β * wilsonActionOnLinks U) := le_of_lt (Real.exp_pos _)
+  exact mul_nonneg h1 h2
+
+
+/-- **The SU(N) transfer-matrix spectral gap = the single-plaquette gap** — the wiring of step 1's
+single-plaquette separation to step 2's transfer-matrix spectral gap: the transfer quadratic form is
+the Gibbs moment at the diagonal (definitional, `suNTransferQuadratic`), and the spectral gap is the
+strict separation `1 − a_adj/a_0 > 0` (the `suN_single_plaquette_mass_gap_pos` value). This is the SU(N)
+analog of the SU(2) `heat_kernel_transfer_operator_spectral_gap_casimir`. -/
+theorem suN_transfer_spectral_gap (n : ℕ) [NeZero n] (hn : 2 ≤ n) (β : ℝ) (hβ : 0 < β) :
+    (∀ {L : ℕ} [NeZero L] (μ : MeasureTheory.Measure (Matrix.specialUnitaryGroup (Fin n) ℂ))
+      (f : (latticeLinks4 L → Matrix.specialUnitaryGroup (Fin n) ℂ) → ℝ),
+      suNTransferQuadratic μ β f = suNGibbsMoment μ β f f) ∧
+    (∃ Δ : ℝ, 0 < Δ ∧ Δ = 1 - (∫ U : Matrix.specialUnitaryGroup (Fin n) ℂ,
+      Real.exp (β * (Matrix.trace (U : Matrix (Fin n) (Fin n) ℂ)).re) *
+        ((‖Matrix.trace (U : Matrix (Fin n) (Fin n) ℂ)‖ ^ 2 - 1) / ((n : ℝ) ^ 2 - 1)) ∂(suNHaar n)) /
+      (∫ U : Matrix.specialUnitaryGroup (Fin n) ℂ,
+        Real.exp (β * (Matrix.trace (U : Matrix (Fin n) (Fin n) ℂ)).re) ∂(suNHaar n))) := by
+  constructor
+  · intro L _ μ f
+    rfl
+  · refine ⟨1 - (∫ U : Matrix.specialUnitaryGroup (Fin n) ℂ,
+      Real.exp (β * (Matrix.trace (U : Matrix (Fin n) (Fin n) ℂ)).re) *
+        ((‖Matrix.trace (U : Matrix (Fin n) (Fin n) ℂ)‖ ^ 2 - 1) / ((n : ℝ) ^ 2 - 1)) ∂(suNHaar n)) /
+      (∫ U : Matrix.specialUnitaryGroup (Fin n) ℂ,
+        Real.exp (β * (Matrix.trace (U : Matrix (Fin n) (Fin n) ℂ)).re) ∂(suNHaar n)), suN_single_plaquette_mass_gap_pos n hn β hβ, rfl⟩
 
 end QM

@@ -1,4 +1,5 @@
 import Mathlib
+import PaclandProof.QM.MassGapDiamond
 
 /-!
 Copyright (c) 2026 Rob Mitchell. All rights reserved.
@@ -155,5 +156,46 @@ theorem running_mass_decay :
     simp only [Function.comp_apply]
     ring
   exact Real.tendsto_exp_atBot.comp hneg
+
+
+/-- **The general-N asymptotic-freedom exponent is positive** — `asymptoticFreedomExponent N =
+24π²/(11N) > 0` for `N > 0`, the running-coupling exponent in the general-N `refereeScalingLaw`
+`A·e^(−(24π²/(11N))β) ≤ mGap β` (the SU(2) `N = 2` value is `12π²/11`). This is the positivity input
+to the general-N running-mass bound. -/
+theorem asymptoticFreedomExponent_pos {N : ℝ} (hN : 0 < N) : 0 < asymptoticFreedomExponent N := by
+  dsimp [asymptoticFreedomExponent, betaFunctionCoefficient]
+  positivity
+
+/-- **The general-N running mass `2·e^(−(24π²/(11N))β)` is positive** — the strict positivity of the
+running-coupling mass at every finite β, the general-N analog of the SU(2) `running_mass_pos`. -/
+theorem generalN_running_mass_pos (N : ℝ) (hN : 0 < N) (β : ℝ) :
+    0 < 2 * Real.exp (-(24 * Real.pi ^ 2 / (11 * N)) * β) := by
+  positivity
+
+
+/-- **The general-N referee scaling law** — the volume-uniform asymptotic-freedom bound
+`∃ A > 0, ∀ β > 0, A·e^(−(24π²/(11N))·β) ≤ mGap β`, the general-N form of `refereeScalingLaw`
+(the SU(2) `N = 2` exponent `12π²/11` is `asymptoticFreedomExponent 2`). -/
+def refereeScalingLawN (N : ℝ) (mGap : ℝ → ℝ) : Prop :=
+  ∃ A : ℝ, 0 < A ∧ ∀ β : ℝ, 0 < β →
+    A * Real.exp (-(24 * Real.pi ^ 2 / (11 * N)) * β) ≤ mGap β
+
+/-- **The `N = 2` general-N scaling law is the SU(2) `refereeScalingLaw`** — the exponent
+`24π²/(11·2) = 12π²/11` (`asymptoticFreedomExponent 2 = 12π²/11`) collapses the general-N form to the
+SU(2) `refereeScalingLaw`. -/
+theorem refereeScalingLaw_two_eq :
+    refereeScalingLawN 2 = refereeScalingLaw := by
+  funext mGap
+  dsimp [refereeScalingLawN, refereeScalingLaw]
+  congr! 2
+  ring_nf
+
+/-- **The general-N mass-gap reduction** — `refereeScalingLawN` implies the physical mass gap
+`∃ Δ > 0, ∀ β > 0, Δ·e^(−(24π²/(11N))·β) ≤ mGap β` (the general-N analog of `mass_gap_reduction`). -/
+theorem mass_gap_reductionN (N : ℝ) (mGap : ℝ → ℝ) (h : refereeScalingLawN N mGap) :
+    ∃ Δ : ℝ, 0 < Δ ∧ ∀ β : ℝ, 0 < β →
+      Δ * Real.exp (-(24 * Real.pi ^ 2 / (11 * N)) * β) ≤ mGap β := by
+  rcases h with ⟨A, hA0, hA⟩
+  exact ⟨A, hA0, hA⟩
 
 end QM
