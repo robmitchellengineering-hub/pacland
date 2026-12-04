@@ -1655,4 +1655,49 @@ theorem gram_pow_posSemidef {ι E : Type*} [Fintype ι] [NormedAddCommGroup E] [
       have hhad := Matrix.PosSemidef.hadamard hpow hgram
       simpa [pow_succ, Matrix.hadamard] using hhad
 
+
+/-- **The Schur power of a Gram matrix is PSD, in `PosDefKernel` form** — the bridge from the
+`Matrix.PosSemidef` Schur power to the tower's `PosDefKernel` (via `posSemidef_iff_dotProduct_mulVec`
++ `Finset.mul_sum`). -/
+theorem gram_pow_posdef {ι E : Type*} [Fintype ι] [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    (v : ι → E) (n : ℕ) :
+    PosDefKernel (fun i j => (Matrix.gram ℝ v) i j ^ n) := by
+  intro c
+  change 0 ≤ ∑ i, ∑ j, c i * c j * (Matrix.gram ℝ v) i j ^ n
+  simpa [Matrix.mulVec, dotProduct, TrivialStar.star_trivial, mul_comm, mul_assoc, mul_left_comm, Finset.mul_sum, Finset.sum_mul]
+    using (Matrix.posSemidef_iff_dotProduct_mulVec.mp (gram_pow_posSemidef v n)).2 c
+
+/-- **exp of a Gram kernel is positive-definite** — `exp(c·⟪vᵢ,vⱼ⟫)` is PSD via the Taylor series
+`Σ cⁿ/n!·⟪vᵢ,vⱼ⟫ⁿ` + the Schur power (`gram_pow_posdef`) + `posdef_sum`/`posdef_smul` +
+`posdef_of_tendsto`. This is the exp-preserves-PSD step. -/
+theorem exp_gram_posdef {ι E : Type*} [Fintype ι] [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    (v : ι → E) (c : ℝ) (hc : 0 ≤ c) :
+    PosDefKernel (fun i j => Real.exp (c * inner ℝ (v i) (v j))) := by
+  let xij : ι → ι → ℝ := fun i j => c * inner ℝ (v i) (v j)
+  have hlim : ∀ i j, Filter.Tendsto (fun N : ℕ => ∑ n ∈ Finset.range N, (xij i j)^n / (n.factorial : ℝ)) Filter.atTop (nhds (Real.exp (xij i j))) := by
+    intro i j
+    have hsum : Summable (fun n : ℕ => (xij i j)^n / (n.factorial : ℝ)) := Real.summable_pow_div_factorial (xij i j)
+    have hhas : HasSum (fun n : ℕ => (xij i j)^n / (n.factorial : ℝ)) (Real.exp (xij i j)) := by
+      rw [Real.exp_eq_exp_ℝ, NormedSpace.exp_eq_tsum ℝ]
+      simpa [div_eq_mul_inv, mul_comm] using hsum.hasSum
+    exact (hsum.hasSum_iff_tendsto_nat).mp hhas
+  have hK : ∀ N : ℕ, PosDefKernel (fun i j => ∑ n ∈ Finset.range N, (xij i j)^n / (n.factorial : ℝ)) := by
+    intro N
+    have hrewrite : (fun i j => ∑ n ∈ Finset.range N, (xij i j)^n / (n.factorial : ℝ)) = fun i j => ∑ n ∈ Finset.range N, (c^n / (n.factorial : ℝ)) * (Matrix.gram ℝ v) i j ^ n := by
+      funext i j
+      apply Finset.sum_congr rfl
+      intro n hn
+      dsimp [xij, Matrix.gram]
+      rw [mul_pow]
+      ring
+    rw [hrewrite]
+    have hfin : (fun i j => ∑ n ∈ Finset.range N, (c^n / (n.factorial : ℝ)) * (Matrix.gram ℝ v) i j ^ n) = fun i j => ∑ n : Fin N, (c^(n.1) / (n.1.factorial : ℝ)) * (Matrix.gram ℝ v) i j ^ (n.1) := by
+      funext i j
+      rw [← Fin.sum_univ_eq_sum_range]
+    rw [hfin]
+    exact posdef_sum (fun n : Fin N => fun i j => (c^(n.1) / (n.1.factorial : ℝ)) * (Matrix.gram ℝ v) i j ^ (n.1))
+      (fun n => posdef_smul (fun i j => (Matrix.gram ℝ v) i j ^ (n.1)) (c^(n.1) / (n.1.factorial : ℝ))
+        (by positivity) (gram_pow_posdef v n.1))
+  simpa [xij] using (posdef_of_tendsto (fun N => fun i j => ∑ n ∈ Finset.range N, (xij i j)^n / (n.factorial : ℝ)) (fun i j => Real.exp (xij i j)) hlim hK)
+
 end QM
