@@ -156,4 +156,19 @@ theorem running_mass_decay :
     ring
   exact Real.tendsto_exp_atBot.comp hneg
 
+
+/-- **The general-N asymptotic-freedom exponent is positive** — `asymptoticFreedomExponent N =
+24π²/(11N) > 0` for `N > 0`, the running-coupling exponent in the general-N `refereeScalingLaw`
+`A·e^(−(24π²/(11N))β) ≤ mGap β` (the SU(2) `N = 2` value is `12π²/11`). This is the positivity input
+to the general-N running-mass bound. -/
+theorem asymptoticFreedomExponent_pos {N : ℝ} (hN : 0 < N) : 0 < asymptoticFreedomExponent N := by
+  dsimp [asymptoticFreedomExponent, betaFunctionCoefficient]
+  positivity
+
+/-- **The general-N running mass `2·e^(−(24π²/(11N))β)` is positive** — the strict positivity of the
+running-coupling mass at every finite β, the general-N analog of the SU(2) `running_mass_pos`. -/
+theorem generalN_running_mass_pos (N : ℝ) (hN : 0 < N) (β : ℝ) :
+    0 < 2 * Real.exp (-(24 * Real.pi ^ 2 / (11 * N)) * β) := by
+  positivity
+
 end QM
