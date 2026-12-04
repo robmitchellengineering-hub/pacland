@@ -279,5 +279,168 @@ theorem suN_heat_kernel_weighted_integrable (n : ℕ) [NeZero n] (hn : 1 < n) (�
     ContinuousOn.integrableOn_compact hK hcont.continuousOn
   simpa [f] using hI
 
+
+/-- **A non-central SU(n) witness**: `diag(i, −i, 1, …, 1)` — trace `n−2` (real), determinant `1`. -/
+noncomputable def suN_nonCentralWitness (n : ℕ) : Matrix (Fin n) (Fin n) ℂ :=
+  Matrix.diagonal (fun i : Fin n => if i.val = 0 then Complex.I else if i.val = 1 then -Complex.I else 1)
+
+theorem suN_diag_mul_star (n : ℕ) (i : Fin n) :
+    (if i.val = 0 then Complex.I else if i.val = 1 then -Complex.I else 1) *
+      star (if i.val = 0 then Complex.I else if i.val = 1 then -Complex.I else 1) = 1 := by
+  by_cases hi0 : i.val = 0
+  · simp [hi0]
+  · by_cases hi1 : i.val = 1
+    · simp [hi0, hi1]
+    · simp [hi0, hi1]
+
+theorem suN_nonCentralWitness_mem (n : ℕ) [NeZero n] (hn : 1 < n) :
+    suN_nonCentralWitness n ∈ Matrix.specialUnitaryGroup (Fin n) ℂ := by
+  rw [Matrix.mem_specialUnitaryGroup_iff]
+  constructor
+  · rw [Matrix.mem_unitaryGroup_iff]
+    rw [suN_nonCentralWitness, Matrix.star_eq_conjTranspose, Matrix.diagonal_conjTranspose,
+      Matrix.diagonal_mul_diagonal, ← Matrix.diagonal_one]
+    ext i j
+    simp [Matrix.diagonal_apply]
+    by_cases hij : i = j
+    · subst j
+      simpa using suN_diag_mul_star n i
+    · simp [hij]
+  · rw [suN_nonCentralWitness, Matrix.det_diagonal]
+    let d : Fin n → ℂ := fun i => if i.val = 0 then Complex.I else if i.val = 1 then -Complex.I else 1
+    have h01 : (0 : Fin n) ≠ (1 : Fin n) := by
+      intro h
+      have hval := congrArg Fin.val h
+      rw [Fin.val_zero n] at hval
+      rw [Fin.val_one'] at hval
+      rw [Nat.mod_eq_of_lt hn] at hval
+      norm_num at hval
+    change (∏ i : Fin n, d i) = 1
+    rw [← Finset.mul_prod_erase Finset.univ d (Finset.mem_univ (0 : Fin n))]
+    rw [← Finset.mul_prod_erase (Finset.univ.erase (0 : Fin n)) d
+      (Finset.mem_erase.mpr ⟨h01.symm, Finset.mem_univ (1 : Fin n)⟩)]
+    have hd0 : d (0 : Fin n) = Complex.I := by
+      change (if (0 : Fin n).val = 0 then Complex.I else if (0 : Fin n).val = 1 then -Complex.I else 1) = Complex.I
+      rw [Fin.val_zero n]
+      norm_num
+    have hd1 : d (1 : Fin n) = -Complex.I := by
+      change (if (1 : Fin n).val = 0 then Complex.I else if (1 : Fin n).val = 1 then -Complex.I else 1) = -Complex.I
+      rw [Fin.val_one']
+      rw [Nat.mod_eq_of_lt hn]
+      norm_num
+    have hrest : (∏ x ∈ (Finset.univ.erase (0 : Fin n)).erase (1 : Fin n), d x) = 1 := by
+      apply Finset.prod_eq_one
+      intro x hx
+      have hxne1 : x ≠ (1 : Fin n) := (Finset.mem_erase.mp hx).1
+      have hxne0 : x ≠ (0 : Fin n) := (Finset.mem_erase.mp ((Finset.mem_erase.mp hx).2)).1
+      have hx0 : x.val ≠ 0 := by intro h; exact hxne0 (Fin.ext h)
+      have hx1 : x.val ≠ 1 := by
+        intro h
+        have hx1' : x.val = (1 : Fin n).val := by
+          rw [Fin.val_one', Nat.mod_eq_of_lt hn]
+          exact h
+        exact hxne1 (Fin.ext hx1')
+      change (if x.val = 0 then Complex.I else if x.val = 1 then -Complex.I else 1) = 1
+      simp [hx0, hx1]
+    rw [hd0, hd1, hrest]
+    ring_nf
+    simp [Complex.I_mul_I]
+
+theorem suN_nonCentralWitness_trace_lt (n : ℕ) [NeZero n] (hn : 1 < n) :
+    ‖Matrix.trace (suN_nonCentralWitness n)‖ < (n : ℝ) := by
+  have htr : Matrix.trace (suN_nonCentralWitness n) = ((n : ℂ) - 2) := by
+    rw [suN_nonCentralWitness, Matrix.trace_diagonal]
+    let d : Fin n → ℂ := fun i => if i.val = 0 then Complex.I else if i.val = 1 then -Complex.I else 1
+    have h01 : (0 : Fin n) ≠ (1 : Fin n) := by
+      intro h
+      have hval := congrArg Fin.val h
+      rw [Fin.val_zero n] at hval
+      rw [Fin.val_one'] at hval
+      rw [Nat.mod_eq_of_lt hn] at hval
+      norm_num at hval
+    change (∑ i : Fin n, d i) = (n : ℂ) - 2
+    rw [← Finset.sum_erase_add Finset.univ d (Finset.mem_univ (0 : Fin n))]
+    rw [← Finset.sum_erase_add (Finset.univ.erase (0 : Fin n)) d
+      (Finset.mem_erase.mpr ⟨h01.symm, Finset.mem_univ (1 : Fin n)⟩)]
+    have hd0 : d (0 : Fin n) = Complex.I := by
+      change (if (0 : Fin n).val = 0 then Complex.I else if (0 : Fin n).val = 1 then -Complex.I else 1) = Complex.I
+      rw [Fin.val_zero n]
+      norm_num
+    have hd1 : d (1 : Fin n) = -Complex.I := by
+      change (if (1 : Fin n).val = 0 then Complex.I else if (1 : Fin n).val = 1 then -Complex.I else 1) = -Complex.I
+      rw [Fin.val_one']
+      rw [Nat.mod_eq_of_lt hn]
+      norm_num
+    have hrest : (∑ x ∈ (Finset.univ.erase (0 : Fin n)).erase (1 : Fin n), d x) = ((n : ℂ) - 2) := by
+      have hsum1 : (∑ x ∈ (Finset.univ.erase (0 : Fin n)).erase (1 : Fin n), d x)
+          = ∑ _x ∈ (Finset.univ.erase (0 : Fin n)).erase (1 : Fin n), (1 : ℂ) := by
+        apply Finset.sum_congr rfl
+        intro x hx
+        have hxne1 : x ≠ (1 : Fin n) := (Finset.mem_erase.mp hx).1
+        have hxne0 : x ≠ (0 : Fin n) := (Finset.mem_erase.mp ((Finset.mem_erase.mp hx).2)).1
+        have hx0 : x.val ≠ 0 := by intro h; exact hxne0 (Fin.ext h)
+        have hx1 : x.val ≠ 1 := by
+          intro h
+          have hx1' : x.val = (1 : Fin n).val := by
+            rw [Fin.val_one', Nat.mod_eq_of_lt hn]
+            exact h
+          exact hxne1 (Fin.ext hx1')
+        change (if x.val = 0 then Complex.I else if x.val = 1 then -Complex.I else 1) = 1
+        simp [hx0, hx1]
+      rw [hsum1]
+      rw [Finset.sum_const]
+      rw [Finset.card_erase_of_mem (Finset.mem_erase.mpr ⟨h01.symm, Finset.mem_univ (1 : Fin n)⟩)]
+      rw [Finset.card_erase_of_mem (Finset.mem_univ (0 : Fin n))]
+      rw [Finset.card_univ]
+      rw [Fintype.card_fin]
+      have hncard : (n - 1 - 1 : ℕ) = n - 2 := by omega
+      rw [hncard]
+      simp [nsmul_eq_mul]
+      rw [Nat.cast_sub (by omega : 2 ≤ n)]
+      ring
+    rw [hd0, hd1, hrest]
+    ring_nf
+  rw [htr]
+  have hnorm : ‖(n : ℂ) - 2‖ = (n : ℝ) - 2 := by
+    have hn2 : 0 ≤ (n : ℝ) - 2 := by
+      have hnR : (2 : ℝ) ≤ (n : ℝ) := by exact_mod_cast (Nat.succ_le_iff.mpr hn)
+      linarith
+    have hnn : 0 ≤ ‖(n : ℂ) - 2‖ := norm_nonneg _
+    have hsq : ‖(n : ℂ) - 2‖ ^ 2 = ((n : ℝ) - 2) ^ 2 := by
+      rw [← Complex.normSq_eq_norm_sq]
+      norm_num [Complex.normSq, Complex.normSq_apply]
+      ring
+    nlinarith [hsq, hnn, hn2]
+  rw [hnorm]
+  linarith
+
+
+/-- **The strict set `{χ < 1}` has positive Haar measure** — it is open (continuity of `χ`) and
+non-empty (the non-central witness), so the open-positivity of the Haar measure gives `0 < μ`. -/
+theorem suN_adjoint_char_lt_one_pos_measure (n : ℕ) [NeZero n] (hn : 1 < n) :
+    0 < suNHaar n {U : Matrix.specialUnitaryGroup (Fin n) ℂ |
+      (‖Matrix.trace (U : Matrix (Fin n) (Fin n) ℂ)‖ ^ 2 - 1) / ((n : ℝ) ^ 2 - 1) < 1} := by
+  let χ : Matrix.specialUnitaryGroup (Fin n) ℂ → ℝ :=
+    fun U => (‖Matrix.trace (U : Matrix (Fin n) (Fin n) ℂ)‖ ^ 2 - 1) / ((n : ℝ) ^ 2 - 1)
+  have hcont : Continuous χ := by
+    dsimp [χ]
+    fun_prop
+  have hopen : IsOpen {U : Matrix.specialUnitaryGroup (Fin n) ℂ | χ U < 1} := by
+    exact (isOpen_lt hcont continuous_const)
+  have hne : {U : Matrix.specialUnitaryGroup (Fin n) ℂ | χ U < 1}.Nonempty := by
+    refine ⟨⟨suN_nonCentralWitness n, suN_nonCentralWitness_mem n hn⟩, ?_⟩
+    dsimp [χ]
+    have hden : 0 < (n : ℝ) ^ 2 - 1 := by
+      have hnR : (1 : ℝ) < (n : ℝ) := by exact_mod_cast hn
+      nlinarith [hnR]
+    have hlt : ‖Matrix.trace (suN_nonCentralWitness n)‖ ^ 2 < (n : ℝ) ^ 2 := by
+      have htr := suN_nonCentralWitness_trace_lt n hn
+      rw [sq_lt_sq]
+      rw [abs_of_nonneg (norm_nonneg _), abs_of_nonneg (by positivity : 0 ≤ (n : ℝ))]
+      exact htr
+    rw [div_lt_one hden]
+    nlinarith [hlt]
+  simpa [χ] using IsOpen.measure_pos (suNHaar n) hopen hne
+
 end
 end QM
