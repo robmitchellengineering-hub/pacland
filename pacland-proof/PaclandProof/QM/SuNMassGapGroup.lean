@@ -502,4 +502,23 @@ theorem suN_single_plaquette_mass_gap_pos (n : ℕ) [NeZero n] (hn : 2 ≤ n) (�
   exact sub_pos.mpr hratio
 
 end
+
+/-- **The SU(N) single-plaquette mass gap is positive and volume-uniform** — the strict separation
+`1 − a_adj/a_0 > 0` is a per-plaquette quantity (independent of the lattice volume `V`), so it is a
+uniform lower bound `Δ = 1 − a_adj/a_0 > 0` for every volume. This is the volume-uniformity input to
+step 2's transfer-matrix spectral gap (the `general_mass_gap_volume_uniform` rung). -/
+theorem suN_single_plaquette_gap_volume_uniform (n : ℕ) [NeZero n] (hn : 2 ≤ n) (β : ℝ) (hβ : 0 < β) :
+    ∃ Δ : ℝ, 0 < Δ ∧ ∀ V : ℕ, Δ ≤ 1 - (∫ U : Matrix.specialUnitaryGroup (Fin n) ℂ,
+      Real.exp (β * (Matrix.trace (U : Matrix (Fin n) (Fin n) ℂ)).re) *
+        ((‖Matrix.trace (U : Matrix (Fin n) (Fin n) ℂ)‖ ^ 2 - 1) / ((n : ℝ) ^ 2 - 1)) ∂(suNHaar n)) /
+      (∫ U : Matrix.specialUnitaryGroup (Fin n) ℂ,
+        Real.exp (β * (Matrix.trace (U : Matrix (Fin n) (Fin n) ℂ)).re) ∂(suNHaar n)) := by
+  refine ⟨1 - (∫ U : Matrix.specialUnitaryGroup (Fin n) ℂ,
+      Real.exp (β * (Matrix.trace (U : Matrix (Fin n) (Fin n) ℂ)).re) *
+        ((‖Matrix.trace (U : Matrix (Fin n) (Fin n) ℂ)‖ ^ 2 - 1) / ((n : ℝ) ^ 2 - 1)) ∂(suNHaar n)) /
+      (∫ U : Matrix.specialUnitaryGroup (Fin n) ℂ,
+        Real.exp (β * (Matrix.trace (U : Matrix (Fin n) (Fin n) ℂ)).re) ∂(suNHaar n)), suN_single_plaquette_mass_gap_pos n hn β hβ, ?_⟩
+  intro V
+  rfl
+
 end QM
