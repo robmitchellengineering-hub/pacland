@@ -1735,4 +1735,22 @@ theorem suNReflectionPositivity_proved (N : ℕ) (β : ℝ) (hβ : 0 ≤ β) :
   have hpos := exp_gram_posdef w (2 * β) (by nlinarith [hβ]) c
   simpa [hkey] using hpos
 
+
+/-- **The SU(N) Wilson action's Boltzmann factor = the product of the heat kernels.** `exp(−β·S) =
+exp(−β·#P)·∏ₚ exp(β·Re Tr Uₚ)` — the SU(N) analog of the SU(2) `transferKernel_eq_heat_kernel`: the
+lattice action's Boltzmann weight factors into the product of the single-plaquette heat kernels. -/
+theorem wilsonActionOnLinks_exp_eq_prod {N L : ℕ} [NeZero N] [NeZero L]
+    (β : ℝ) (U : latticeLinks4 L → Matrix.specialUnitaryGroup (Fin N) ℂ) :
+    Real.exp (-β * wilsonActionOnLinks U) =
+      Real.exp (-β * (Fintype.card (latticePlaquettes4 L) : ℝ)) *
+        ∏ p : latticePlaquettes4 L, Real.exp (β * (Matrix.trace (plaquetteHolonomy U p : Matrix (Fin N) (Fin N) ℂ)).re) := by
+  unfold wilsonActionOnLinks wilsonPlaquetteN
+  rw [Finset.sum_sub_distrib]
+  rw [Finset.sum_const, nsmul_eq_mul]
+  rw [mul_sub, neg_mul]
+  ring_nf
+  rw [Real.exp_add]
+  rw [Finset.mul_sum, Real.exp_sum]
+  simpa [Finset.card_univ]
+
 end QM
