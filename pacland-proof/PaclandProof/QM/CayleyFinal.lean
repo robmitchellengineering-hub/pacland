@@ -560,35 +560,60 @@ lemma reindexMap_lt_iff {m : ℕ} (j : Fin (2 * m + 1)) (i i' : Fin (2 * m)) :
   rw [Fin.succAbove_lt_succAbove_iff]
   exact Fin.succ_lt_succ_iff
 
+/-- `τ^2 = 1`, so `τ (τ i) = i` for a matching. -/
+lemma matching_sq {m : ℕ} (τ : Equiv.Perm (Fin (2 * (m + 1)))) (hm : IsMatching τ)
+    (i : Fin (2 * (m + 1))) : τ (τ i) = i := by
+  simpa [pow_two] using congrFun (congrArg Equiv.toFun hm.1) i
+
+/-- The complement `{i // i ≠ 0 ∧ i ≠ τ 0}` is `τ`-invariant. -/
+lemma complement_mem {m : ℕ} (τ : Equiv.Perm (Fin (2 * (m + 1)))) (hm : IsMatching τ)
+    (j : Fin (2 * m + 1)) (hτ0 : τ 0 = Fin.succ j)
+    (x : {i : Fin (2 * (m + 1)) // i ≠ 0 ∧ i ≠ Fin.succ j}) :
+    τ x.1 ≠ 0 ∧ τ x.1 ≠ Fin.succ j := by
+  constructor
+  · intro h
+    have : x.1 = Fin.succ j := by
+      rw [← matching_sq τ hm x.1, h]
+      simpa [hτ0] using matching_sq τ hm 0
+    exact x.2.2 this
+  · intro h
+    have : x.1 = 0 := by
+      rw [← matching_sq τ hm x.1, h]
+      simpa [hτ0] using matching_sq τ hm 0
+    exact x.2.1 this
+
+/-- The restriction of a matching `τ` to the complement `{i // i ≠ 0 ∧ i ≠ τ 0}`. -/
+noncomputable def complementPerm {m : ℕ} (τ : Equiv.Perm (Fin (2 * (m + 1)))) (hm : IsMatching τ)
+    (j : Fin (2 * m + 1)) (hτ0 : τ 0 = Fin.succ j) :
+    Equiv.Perm {i : Fin (2 * (m + 1)) // i ≠ 0 ∧ i ≠ Fin.succ j} :=
+  { toFun := fun x => ⟨τ x.1, complement_mem τ hm j hτ0 x⟩
+    invFun := fun x => ⟨τ x.1, complement_mem τ hm j hτ0 x⟩
+    left_inv := fun x => Subtype.ext (matching_sq τ hm x.1)
+    right_inv := fun x => Subtype.ext (matching_sq τ hm x.1) }
+
 /-- The matching on `Fin (2*m)` obtained from a matching `τ` on `Fin (2*(m+1))` by deleting the
-edge `(0, τ 0)` and reindexing the complement `{i // i ≠ 0 ∧ i ≠ τ 0}` via `reindexEquiv`. -/
+edge `(0, τ 0)` and reindexing the complement via `reindexEquiv`. -/
 noncomputable def remainingMatching {m : ℕ} (τ : Equiv.Perm (Fin (2 * (m + 1)))) (hm : IsMatching τ) :
-    Equiv.Perm (Fin (2 * m)) := by
+    Equiv.Perm (Fin (2 * m)) :=
   let j : Fin (2 * m + 1) := Fin.pred (τ 0) (hm.2 0)
-  have hτ0 : τ 0 = Fin.succ j := by
-    simpa [j] using (Fin.succ_pred (τ 0) (hm.2 0))
-  have hsq : ∀ i : Fin (2 * (m + 1)), τ (τ i) = i := by
-    intro i
-    simpa [pow_two] using congrFun (congrArg Equiv.toFun hm.1) i
-  have hmaps : ∀ (x : {i : Fin (2 * (m + 1)) // i ≠ 0 ∧ i ≠ Fin.succ j}),
-      τ x.1 ≠ 0 ∧ τ x.1 ≠ Fin.succ j := by
-    intro x
-    constructor
-    · intro h
-      have : x.1 = Fin.succ j := by
-        rw [← hsq x.1, h]
-        simpa [hτ0] using hsq 0
-      exact x.2.2 this
-    · intro h
-      have : x.1 = 0 := by
-        rw [← hsq x.1, h]
-        simpa [hτ0] using hsq 0
-      exact x.2.1 this
-  let τ' : Equiv.Perm {i : Fin (2 * (m + 1)) // i ≠ 0 ∧ i ≠ Fin.succ j} :=
-  { toFun := fun x => ⟨τ x.1, hmaps x⟩
-    invFun := fun x => ⟨τ x.1, hmaps x⟩
-    left_inv := fun x => Subtype.ext (hsq x.1)
-    right_inv := fun x => Subtype.ext (hsq x.1) }
-  exact (reindexEquiv j).trans (τ'.trans (reindexEquiv j).symm)
+  let hτ0 : τ 0 = Fin.succ j := (Fin.succ_pred (τ 0) (hm.2 0)).symm
+  (reindexEquiv j).trans ((complementPerm τ hm j hτ0).trans (reindexEquiv j).symm)
+
+/-- The remaining matching is again a matching (an involution with no fixed points). -/
+lemma remainingMatching_isMatching {m : ℕ} (τ : Equiv.Perm (Fin (2 * (m + 1)))) (hm : IsMatching τ) :
+    IsMatching (remainingMatching τ hm) := by
+  let j : Fin (2 * m + 1) := Fin.pred (τ 0) (hm.2 0)
+  let hτ0 : τ 0 = Fin.succ j := (Fin.succ_pred (τ 0) (hm.2 0)).symm
+  constructor
+  · ext i
+    simp [remainingMatching, j, hτ0, complementPerm, pow_two, Equiv.trans_apply,
+      Equiv.apply_symm_apply, Equiv.symm_apply_apply]
+    simp [matching_sq τ hm]
+  · intro i h
+    simp [remainingMatching, j, hτ0, complementPerm, Equiv.trans_apply] at h
+    have h' := congrArg (reindexEquiv j) h
+    rw [Equiv.apply_symm_apply] at h'
+    exact hm.2 (reindexEquiv j i) (by
+      simpa [complementPerm] using congrArg Subtype.val h')
 
 end QM
