@@ -20,6 +20,7 @@ even-dimensional antisymmetric matrix. Done incrementally, one lemma per rung:
 
 open Matrix
 open scoped BigOperators
+open Classical
 
 noncomputable section
 
@@ -459,5 +460,67 @@ lemma pfaffianTerm_factor_zero {m : ℕ} (A : Matrix (Fin (2 * (m + 1))) (Fin (2
   rw [pfaffianTerm]
   rw [← Finset.mul_prod_erase (matchingUpperSupport τ) (fun i => A i (τ i)) (upper_mem_zero τ hm)]
   ring
+
+/-- The crossing condition on a pair of upper reps: `i < j < τ i < τ j`. -/
+def crossingPred {m : ℕ} (τ : Equiv.Perm (Fin (2 * (m + 1)))) (p : Fin (2 * (m + 1)) × Fin (2 * (m + 1))) : Prop :=
+  p.1 < p.2 ∧ p.2 < τ p.1 ∧ τ p.1 < τ p.2
+
+/-- The crossings of a matching that do not involve the edge `(0, τ 0)`. -/
+def crossingCountRest {m : ℕ} (τ : Equiv.Perm (Fin (2 * (m + 1)))) : ℕ :=
+  (Finset.filter (crossingPred τ) (Finset.product ((matchingUpperSupport τ).erase 0) ((matchingUpperSupport τ).erase 0))).card
+
+/-- The crossing pairs `(p.1, p.2)` with `p.1 = 0` are exactly `{0} ×ˢ` the zero-crossing indices. -/
+lemma filter_crossing_zero_eq {m : ℕ} (τ : Equiv.Perm (Fin (2 * (m + 1)))) (hm : IsMatching τ) :
+    Finset.filter (fun p => p.1 = 0) (Finset.filter (crossingPred τ) (Finset.product (matchingUpperSupport τ) (matchingUpperSupport τ)))
+      = Finset.product ({0} : Finset (Fin (2 * (m + 1))))
+          (Finset.filter (fun i => 0 < i ∧ i < τ 0 ∧ τ 0 < τ i) (Finset.univ : Finset (Fin (2 * (m + 1))))) := by
+  have hzero : (0 : Fin (2 * (m + 1))) ∈ matchingUpperSupport τ := upper_mem_zero τ hm
+  ext p
+  simp only [Finset.mem_filter, Finset.mem_product, Finset.mem_singleton, Finset.product_eq_sprod, crossingPred]
+  constructor
+  · intro h
+    rcases h with ⟨⟨hprod, hP⟩, h10⟩
+    exact ⟨h10, by simpa [h10] using hP⟩
+  · intro h
+    rcases h with ⟨h10, hP⟩
+    rcases hP with ⟨hu, hrest⟩
+    rcases hrest with ⟨h01, h12, h21⟩
+    exact ⟨⟨⟨by simpa [h10] using hzero, by simpa [matchingUpperSupport] using (lt_trans h12 h21)⟩,
+      by simpa [h10] using ⟨h01, h12, h21⟩⟩, h10⟩
+
+/-- The crossing pairs with `p.1 ≠ 0` are exactly the pairs of non-zero upper reps satisfying the
+crossing condition. -/
+lemma filter_crossing_ne_zero_eq {m : ℕ} (τ : Equiv.Perm (Fin (2 * (m + 1)))) :
+    Finset.filter (fun p => p.1 ≠ 0) (Finset.filter (crossingPred τ) (Finset.product (matchingUpperSupport τ) (matchingUpperSupport τ)))
+      = Finset.filter (crossingPred τ) (Finset.product ((matchingUpperSupport τ).erase 0) ((matchingUpperSupport τ).erase 0)) := by
+  ext p
+  aesop (add simp [Finset.mem_filter, Finset.mem_product, Finset.mem_erase, crossingPred, lt_trans])
+
+/-- **Crossing-count decomposition**: crossings split into those through `0` and the rest. -/
+lemma crossingCount_decomp {m : ℕ} (τ : Equiv.Perm (Fin (2 * (m + 1)))) (hm : IsMatching τ) :
+    crossingCount τ = ((Finset.univ : Finset (Fin (2 * (m + 1)))).filter (fun i => 0 < i ∧ i < τ 0 ∧ τ 0 < τ i)).card + crossingCountRest τ := by
+  let C := ((matchingUpperSupport τ).product (matchingUpperSupport τ)).filter (crossingPred τ)
+  have hsplit : C = Finset.filter (fun p => p.1 = 0) C ∪ Finset.filter (fun p => p.1 ≠ 0) C := by
+    ext p
+    simp only [C, Finset.mem_filter, Finset.mem_union]
+    by_cases h : p.1 = 0 <;> simp [h]
+  have hdisj : Disjoint (Finset.filter (fun p => p.1 = 0) C) (Finset.filter (fun p => p.1 ≠ 0) C) := by
+    rw [Finset.disjoint_left]
+    intro p hp1 hp2
+    exact (Finset.mem_filter.mp hp2).2 (Finset.mem_filter.mp hp1).2
+  calc
+    crossingCount τ = C.card := by
+      apply congrArg Finset.card
+      ext p
+      simp [crossingCount, C, crossingPred]
+    _ = (Finset.filter (fun p => p.1 = 0) C ∪ Finset.filter (fun p => p.1 ≠ 0) C).card := congrArg Finset.card hsplit
+    _ = (Finset.filter (fun p => p.1 = 0) C).card + (Finset.filter (fun p => p.1 ≠ 0) C).card := Finset.card_union_of_disjoint hdisj
+    _ = ((Finset.univ : Finset (Fin (2 * (m + 1)))).filter (fun i => 0 < i ∧ i < τ 0 ∧ τ 0 < τ i)).card + crossingCountRest τ := by
+      rw [show Finset.filter (fun p => p.1 = 0) C = ({0} : Finset (Fin (2 * (m + 1)))).product
+          ((Finset.univ : Finset (Fin (2 * (m + 1)))).filter (fun i => 0 < i ∧ i < τ 0 ∧ τ 0 < τ i)) by
+        simpa [C, crossingPred] using filter_crossing_zero_eq τ hm]
+      rw [show Finset.filter (fun p => p.1 ≠ 0) C = Finset.filter (crossingPred τ) (Finset.product ((matchingUpperSupport τ).erase 0) ((matchingUpperSupport τ).erase 0)) by
+        simpa [C, crossingPred] using filter_crossing_ne_zero_eq τ]
+      simp [Finset.card_product, crossingCountRest]
 
 end QM
