@@ -103,4 +103,15 @@ theorem su2_adjoint_char_orthogonal :
     _ = 1 - 1 := by rw [su2_trace_second_moment, su2_weyl_normalization]
     _ = 0 := by ring
 
+/-- **The N=2 `weyl_weight` reduces to the single pair** — `∏_{j<k} 4·sin²((θⱼ−θₖ)/2) = 4·sin²((θ₁−θ₀)/2)`
+for the two torus angles. This is the general-N weight's N=2 instantiation, matching the SU(2)
+`su2_weyl_density`'s `(2/π)·sin²θ` (up to the conjugacy-class normalization). -/
+theorem weyl_weight_two (θ : Fin 2 → ℝ) :
+    weyl_weight θ = 4 * (Real.sin ((θ 1 - θ 0) / 2)) ^ 2 := by
+  unfold weyl_weight
+  simp [Fin.sum_univ_two]
+  rw [show Finset.Ioi (1 : Fin 2) = ∅ by decide]
+  simp
+
+
 end QM
