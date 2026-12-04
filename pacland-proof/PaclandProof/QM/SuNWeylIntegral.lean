@@ -136,4 +136,18 @@ theorem four_sin_sq_eq_normSq_sub_exp (a b : ℝ) :
     ring]
 
 
+/-- **The `weyl_weight` is the product of the squared pairwise differences** — `∏_{j<k} 4·sin²((θⱼ−θₖ)/2)
+= ∏_{j<k} |e^{iθⱼ} − e^{iθₖ}|²`, per pair via `four_sin_sq_eq_normSq_sub_exp`. This is the real form of the
+squared Vandermonde `|det(vandermonde (e^{iθ}))|²`. -/
+theorem weyl_weight_eq_prod_normSq_sub {N : ℕ} (θ : Fin N → ℝ) :
+    weyl_weight θ = ∏ i : Fin N, ∏ j ∈ Finset.Ioi i,
+      Complex.normSq (Complex.exp (Complex.I * (θ j : ℂ)) - Complex.exp (Complex.I * (θ i : ℂ))) := by
+  unfold weyl_weight
+  apply Finset.prod_congr rfl
+  intro i hi
+  apply Finset.prod_congr rfl
+  intro j hj
+  rw [four_sin_sq_eq_normSq_sub_exp (θ j) (θ i)]
+
+
 end QM
