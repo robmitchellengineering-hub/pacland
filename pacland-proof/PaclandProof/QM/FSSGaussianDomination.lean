@@ -1582,6 +1582,23 @@ theorem measure_running_hsym {m : ℕ} [NeZero m] (μ : MeasureTheory.Measure (F
   ring
 
 
+/-- **The running-mass inverse lower bound** — `1/(4 + 4·e^{−2cβ}) ≥ (1/8)·e^{−cβ}`: the running mass
+`mβ = 2·e^{−cβ}` makes the inverse kinetic symbol `1/J = 1/(2(1−cos k) + mβ²) ≥ 1/(4 + 4·e^{−2cβ})`
+carry the exponential `(1/8)·e^{−cβ}` (since `2(1−cos k) ≤ 4`). This is the coefficient step feeding
+`refereeScalingLaw` from the volume-uniform `≤ 1/J`. -/
+theorem running_mass_inverse_lower (c : ℝ) (hc : 0 < c) (β : ℝ) (hβ : 0 ≤ β) :
+    (1 / 8 : ℝ) * Real.exp (-c * β) ≤ 1 / (4 + 4 * Real.exp (-2 * c * β)) := by
+  have hexp2 : Real.exp (-2 * c * β) ≤ 1 := (Real.exp_le_one_iff).mpr (by nlinarith [mul_nonneg (le_of_lt hc) hβ])
+  have hexp1 : Real.exp (-c * β) ≤ 1 := (Real.exp_le_one_iff).mpr (by nlinarith [mul_nonneg (le_of_lt hc) hβ])
+  have hden : 4 + 4 * Real.exp (-2 * c * β) ≤ 8 := by nlinarith [hexp2]
+  have hpos : 0 < 4 + 4 * Real.exp (-2 * c * β) := by positivity
+  have hfrac : (1 : ℝ) / 8 ≤ 1 / (4 + 4 * Real.exp (-2 * c * β)) := by
+    exact (one_div_le_one_div (by norm_num : (0 : ℝ) < 8) hpos).mpr hden
+  have hmul : (1 / 8 : ℝ) * Real.exp (-c * β) ≤ (1 : ℝ) / 8 := by
+    nlinarith [hexp1]
+  linarith
+
+
 end FSSGaussianDomination
 
 end
