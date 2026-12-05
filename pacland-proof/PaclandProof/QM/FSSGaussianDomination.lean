@@ -1535,6 +1535,31 @@ theorem wilson_kernel_quadratic_le_measure_norm {m : ℕ} [NeZero m] (θ : Fin m
   exact reflection_measure_covariance_bound μ Θ hΘemb hΘ f (by measurability) hfsq hfmul
 
 
+/-- **The honest block-spin contraction** (measure form, `≤ 1/J`): the Wilson-kernel quadratic form
+normalized by the kinetic operator is bounded by `1/J`, from `wilson_kernel_quadratic_le_measure_norm`
+plus the measure-weighted `hsym` `∫ f·(L+2·id)f ∂μ = J·∫ f² ∂μ`. This is the honest replacement for the
+false-`hΘ` `su2_character_volume_uniform_fss`, and is the volume-uniform input to `refereeScalingLaw`. -/
+theorem wilson_kernel_contraction {m : ℕ} [NeZero m] (θ : Fin m → ℝ) (β : ℝ) (hβ : 0 ≤ β)
+    (μ : MeasureTheory.Measure (Fin m)) (Θ : Fin m → Fin m) (hΘemb : MeasurableEmbedding Θ) (hΘ : MeasureTheory.MeasurePreserving Θ μ μ)
+    (L : (Fin m → ℝ) →ₗ[ℝ] (Fin m → ℝ)) (f : Fin m → ℝ) (J : ℝ) (hJ : 0 < J)
+    (hTF : transferFactorization μ Θ (wilsonKernel θ β))
+    (hfsq : MeasureTheory.Integrable (fun x => f x ^ 2) μ) (hfmul : MeasureTheory.Integrable (fun x => f x * f (Θ x)) μ)
+    (hsym : ∫ x, f x * (L f x + 2 * f x) ∂μ = J * ∫ x, f x ^ 2 ∂μ)
+    (hLpos : 0 < ∫ x, f x * (L f x + 2 * f x) ∂μ) :
+    (∑ i : Fin m, ∑ j : Fin m, f i * f j * wilsonKernel θ β i j) / (∫ x, f x * (L f x + 2 * f x) ∂μ) ≤ 1 / J := by
+  have hle := wilson_kernel_quadratic_le_measure_norm θ β hβ μ Θ hΘemb hΘ f hTF hfsq hfmul
+  have hleJ : (∑ i : Fin m, ∑ j : Fin m, f i * f j * wilsonKernel θ β i j) * J ≤ ∫ x, f x * (L f x + 2 * f x) ∂μ := by
+    have hle2 : (∑ i : Fin m, ∑ j : Fin m, f i * f j * wilsonKernel θ β i j) ≤ ∫ x, f x ^ 2 ∂μ := hle
+    have hsq2 : ∫ x, f x ^ 2 ∂μ = (∫ x, f x * (L f x + 2 * f x) ∂μ) / J := by
+      rw [hsym]
+      field_simp [hJ.ne']
+    rw [hsq2] at hle2
+    nlinarith
+  rw [div_le_iff₀ hLpos]
+  have hdiv : (∑ i : Fin m, ∑ j : Fin m, f i * f j * wilsonKernel θ β i j) ≤ (∫ x, f x * (L f x + 2 * f x) ∂μ) / J := (le_div_iff₀ hJ).mpr hleJ
+  simpa [div_eq_mul_inv, mul_comm, mul_left_comm, mul_assoc] using hdiv
+
+
 end FSSGaussianDomination
 
 end
