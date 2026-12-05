@@ -230,4 +230,27 @@ theorem su2_weyl_normalization_full :
   norm_num
 
 
+/-- **The single-angle Weyl normalization** — `∫₀^{2π} 4·sin²(θ/2) dθ = 4π`, the inner integral of the
+Selberg recursion: `∫∏_{j<k} 4·sin²((θⱼ−θₖ)/2) dθ = N!·(2π)^{N−1}` reduces to `N−1` copies of this
+`4π` (the shift-invariance of `sin²`). -/
+theorem suN_inner_normalization_zero :
+    (∫ θ in (0 : ℝ)..(2 * Real.pi), 4 * (Real.sin (θ / 2)) ^ 2) = 4 * Real.pi := by
+  rw [show (fun θ : ℝ => 4 * (Real.sin (θ / 2)) ^ 2) = (fun θ => 2 - 2 * Real.cos θ) by
+    funext θ
+    rw [Real.sin_sq_eq_half_sub]
+    ring]
+  rw [intervalIntegral.integral_sub]
+  · rw [intervalIntegral.integral_const]
+    have hcos : (∫ θ in (0 : ℝ)..(2 * Real.pi), (2 * Real.cos θ)) = 0 := by
+      rw [intervalIntegral.integral_const_mul]
+      rw [integral_cos]
+      have hsin2π : Real.sin (2 * Real.pi) = 0 := by simpa using Real.sin_nat_mul_pi 2
+      rw [hsin2π]
+      norm_num
+    rw [hcos]
+    ring
+  · exact continuous_const.intervalIntegrable _ _
+  · exact (by fun_prop : Continuous (fun θ : ℝ => 2 * Real.cos θ)).intervalIntegrable _ _
+
+
 end QM
