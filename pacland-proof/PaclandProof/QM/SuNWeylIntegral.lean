@@ -673,4 +673,30 @@ theorem su3_weyl_normalization_with_cos_13 :
   rw [hswap]
   exact su3_weyl_normalization_with_cos
 
+
+/-- **The cos-weighted two-factor** — `∫₀^{2π} 4·sin²((θ−a)/2)·4·sin²((θ−b)/2)·cos(θ−a) = −4π − 4π·cos(a−b)`,
+via `4·sin² = 2−2·cos` + the cos-moment seeds. The inner seed for the SU(3)-with-cos (2,3) moment. -/
+theorem suN_two_factor_cos_weighted (a b : ℝ) :
+    (∫ θ in (0 : ℝ)..(2 * Real.pi), (4 * (Real.sin ((θ - a) / 2)) ^ 2) * (4 * (Real.sin ((θ - b) / 2)) ^ 2) * Real.cos (θ - a)) = -4 * Real.pi - 4 * Real.pi * Real.cos (a - b) := by
+  rw [show (fun θ : ℝ => (4 * (Real.sin ((θ - a) / 2)) ^ 2) * (4 * (Real.sin ((θ - b) / 2)) ^ 2) * Real.cos (θ - a)) = (fun θ => 4 * Real.cos (θ - a) - 4 * (Real.cos (θ - a)) ^ 2 - 4 * Real.cos (θ - a) * Real.cos (θ - b) + 4 * (Real.cos (θ - a)) ^ 2 * Real.cos (θ - b)) by funext θ; rw [Real.sin_sq_eq_half_sub ((θ - a) / 2), Real.sin_sq_eq_half_sub ((θ - b) / 2)]; ring]
+  have hA : IntervalIntegrable (fun θ : ℝ => 4 * Real.cos (θ - a)) MeasureTheory.volume 0 (2 * Real.pi) := by exact @Continuous.intervalIntegrable ℝ _ MeasureTheory.volume _ (fun θ : ℝ => 4 * Real.cos (θ - a)) (by fun_prop) 0 (2 * Real.pi)
+  have hB : IntervalIntegrable (fun θ : ℝ => 4 * (Real.cos (θ - a)) ^ 2) MeasureTheory.volume 0 (2 * Real.pi) := by exact @Continuous.intervalIntegrable ℝ _ MeasureTheory.volume _ (fun θ : ℝ => 4 * (Real.cos (θ - a)) ^ 2) (by fun_prop) 0 (2 * Real.pi)
+  have hC : IntervalIntegrable (fun θ : ℝ => 4 * Real.cos (θ - a) * Real.cos (θ - b)) MeasureTheory.volume 0 (2 * Real.pi) := by exact @Continuous.intervalIntegrable ℝ _ MeasureTheory.volume _ (fun θ : ℝ => 4 * Real.cos (θ - a) * Real.cos (θ - b)) (by fun_prop) 0 (2 * Real.pi)
+  have hD : IntervalIntegrable (fun θ : ℝ => 4 * (Real.cos (θ - a)) ^ 2 * Real.cos (θ - b)) MeasureTheory.volume 0 (2 * Real.pi) := by exact @Continuous.intervalIntegrable ℝ _ MeasureTheory.volume _ (fun θ : ℝ => 4 * (Real.cos (θ - a)) ^ 2 * Real.cos (θ - b)) (by fun_prop) 0 (2 * Real.pi)
+  rw [intervalIntegral.integral_add (a := (0 : ℝ)) (b := 2 * Real.pi) (f := fun θ => 4 * Real.cos (θ - a) - 4 * (Real.cos (θ - a)) ^ 2 - 4 * Real.cos (θ - a) * Real.cos (θ - b)) (g := fun θ => 4 * (Real.cos (θ - a)) ^ 2 * Real.cos (θ - b)) (by exact @Continuous.intervalIntegrable ℝ _ MeasureTheory.volume _ (fun θ : ℝ => 4 * Real.cos (θ - a) - 4 * (Real.cos (θ - a)) ^ 2 - 4 * Real.cos (θ - a) * Real.cos (θ - b)) (by fun_prop) 0 (2 * Real.pi)) hD]
+  rw [intervalIntegral.integral_sub (a := (0 : ℝ)) (b := 2 * Real.pi) (f := fun θ => 4 * Real.cos (θ - a) - 4 * (Real.cos (θ - a)) ^ 2) (g := fun θ => 4 * Real.cos (θ - a) * Real.cos (θ - b)) (by exact @Continuous.intervalIntegrable ℝ _ MeasureTheory.volume _ (fun θ : ℝ => 4 * Real.cos (θ - a) - 4 * (Real.cos (θ - a)) ^ 2) (by fun_prop) 0 (2 * Real.pi)) hC]
+  rw [intervalIntegral.integral_sub (a := (0 : ℝ)) (b := 2 * Real.pi) (f := fun θ => 4 * Real.cos (θ - a)) (g := fun θ => 4 * (Real.cos (θ - a)) ^ 2) hA hB]
+  rw [intervalIntegral.integral_const_mul (4 : ℝ) (fun θ => Real.cos (θ - a))]
+  rw [integral_cos_sub_zero a]
+  rw [intervalIntegral.integral_const_mul (4 : ℝ) (fun θ => (Real.cos (θ - a)) ^ 2)]
+  rw [integral_cos_sub_sq a]
+  rw [show (fun θ : ℝ => 4 * Real.cos (θ - a) * Real.cos (θ - b)) = (fun θ => 4 * (Real.cos (θ - a) * Real.cos (θ - b))) by funext θ; ring]
+  rw [intervalIntegral.integral_const_mul (4 : ℝ) (fun θ => Real.cos (θ - a) * Real.cos (θ - b))]
+  rw [integral_cos_sub_mul_cos_sub a b]
+  rw [show (fun θ : ℝ => 4 * (Real.cos (θ - a)) ^ 2 * Real.cos (θ - b)) = (fun θ => 4 * ((Real.cos (θ - a)) ^ 2 * Real.cos (θ - b))) by funext θ; ring]
+  rw [intervalIntegral.integral_const_mul (4 : ℝ) (fun θ => (Real.cos (θ - a)) ^ 2 * Real.cos (θ - b))]
+  rw [show (fun θ : ℝ => (Real.cos (θ - a)) ^ 2 * Real.cos (θ - b)) = (fun θ => Real.cos (θ - a) * Real.cos (θ - a) * Real.cos (θ - b)) by funext θ; ring]
+  rw [integral_cos_sub_mul_cos_sub_mul_cos_sub a a b]
+  ring
+
 end QM
