@@ -404,4 +404,38 @@ theorem suN_two_factor_normalization (a b : ℝ) :
   rw [h1, h2, h3, h4]
   ring
 
+
+/-- **The shift-invariant cos² integral** — `∫₀^{2π} cos²(θ−a) = π`, via the antiderivative
+`sin(2θ−2a)/2` (`integral_eq_sub_of_hasDerivAt`) and the `2π`-periodic reduction. The Selberg recursion's
+off-diagonal seed. -/
+theorem integral_cos_sub_sq (a : ℝ) :
+    (∫ θ in (0 : ℝ)..(2 * Real.pi), (Real.cos (θ - a)) ^ 2) = Real.pi := by
+  rw [show (fun θ : ℝ => (Real.cos (θ - a)) ^ 2) = (fun θ => 1 / 2 + Real.cos (2 * θ - 2 * a) / 2) by funext θ; rw [Real.cos_sq]; ring]
+  have hcos2a : (∫ θ in (0 : ℝ)..(2 * Real.pi), Real.cos (2 * θ - 2 * a)) = 0 := by
+    have hderiv : ∀ x ∈ Set.uIcc (0 : ℝ) (2 * Real.pi), HasDerivAt (fun θ => Real.sin (2 * θ - 2 * a) / 2) (Real.cos (2 * x - 2 * a)) x := by
+      intro x hx
+      have hd : HasDerivAt (fun θ => 2 * θ - 2 * a) 2 x := by
+        simpa [sub_eq_add_neg] using ((hasDerivAt_id x).const_mul 2).sub_const (2 * a)
+      have hsin := Real.hasDerivAt_sin (2 * x - 2 * a)
+      have hcomp := HasDerivAt.comp x hsin hd
+      have hdiv := hcomp.div_const 2
+      simpa [mul_comm] using hdiv
+    have hint : IntervalIntegrable (fun θ => Real.cos (2 * θ - 2 * a)) MeasureTheory.volume 0 (2 * Real.pi) := by
+      exact @Continuous.intervalIntegrable ℝ _ MeasureTheory.volume _ (fun θ : ℝ => Real.cos (2 * θ - 2 * a)) (by fun_prop) 0 (2 * Real.pi)
+    rw [intervalIntegral.integral_eq_sub_of_hasDerivAt hderiv hint]
+    rw [show 2 * (2 * Real.pi) - 2 * a = 2 * Real.pi + (2 * Real.pi - 2 * a) by ring]
+    rw [Real.sin_add]
+    rw [Real.sin_two_pi, Real.cos_two_pi]
+    rw [Real.sin_sub]
+    rw [Real.sin_two_pi, Real.cos_two_pi]
+    simp
+  have hA' : IntervalIntegrable (fun θ : ℝ => (1 / 2 : ℝ)) MeasureTheory.volume 0 (2 * Real.pi) := by exact @Continuous.intervalIntegrable ℝ _ MeasureTheory.volume _ (fun θ : ℝ => (1 / 2 : ℝ)) continuous_const 0 (2 * Real.pi)
+  have hB' : IntervalIntegrable (fun θ : ℝ => Real.cos (2 * θ - 2 * a) / 2) MeasureTheory.volume 0 (2 * Real.pi) := by exact @Continuous.intervalIntegrable ℝ _ MeasureTheory.volume _ (fun θ : ℝ => Real.cos (2 * θ - 2 * a) / 2) (by fun_prop) 0 (2 * Real.pi)
+  rw [intervalIntegral.integral_add hA' hB']
+  rw [show (∫ θ in (0 : ℝ)..(2 * Real.pi), (1 / 2 : ℝ)) = Real.pi by rw [intervalIntegral.integral_const]; ring]
+  rw [show (fun θ : ℝ => Real.cos (2 * θ - 2 * a) / 2) = (fun θ => (1 / 2 : ℝ) * Real.cos (2 * θ - 2 * a)) by funext θ; ring]
+  rw [intervalIntegral.integral_const_mul (1 / 2 : ℝ) (fun θ => Real.cos (2 * θ - 2 * a))]
+  rw [hcos2a]
+  ring
+
 end QM
