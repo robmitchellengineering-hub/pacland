@@ -253,4 +253,31 @@ theorem suN_inner_normalization_zero :
   · exact (by fun_prop : Continuous (fun θ : ℝ => 2 * Real.cos θ)).intervalIntegrable _ _
 
 
+/-- **The shift-invariant single-angle Weyl normalization** — `∫₀^{2π} 4·sin²((θ−a)/2) dθ = 4π`,
+independent of `a`. This is the exact inner integral of the Selberg recursion: integrating the
+`∏_{j<k} 4·sin²((θⱼ−θₖ)/2)` over one free torus angle yields `4π` regardless of the other angles, so
+`∫|Δ|² dθ = N!·(2π)^{N−1}` follows by iterating. -/
+theorem suN_inner_normalization (a : ℝ) :
+    (∫ θ in (0 : ℝ)..(2 * Real.pi), 4 * (Real.sin ((θ - a) / 2)) ^ 2) = 4 * Real.pi := by
+  rw [show (fun θ : ℝ => 4 * (Real.sin ((θ - a) / 2)) ^ 2) = (fun θ => 2 - 2 * Real.cos (θ - a)) by
+    funext θ
+    rw [Real.sin_sq_eq_half_sub]
+    ring]
+  rw [intervalIntegral.integral_sub]
+  · rw [intervalIntegral.integral_const]
+    have hcos : (∫ θ in (0 : ℝ)..(2 * Real.pi), (2 * Real.cos (θ - a))) = 0 := by
+      rw [intervalIntegral.integral_const_mul]
+      rw [show (fun θ : ℝ => Real.cos (θ - a)) = (fun θ => Real.cos θ * Real.cos a + Real.sin θ * Real.sin a) by
+        funext θ
+        rw [Real.cos_sub]]
+      simp [intervalIntegral.integral_add, intervalIntegral.integral_mul_const, integral_cos, integral_sin, mul_comm]
+      rw [show Real.sin (Real.pi * 2) = 0 by simpa [mul_comm] using Real.sin_nat_mul_pi 2]
+      rw [show Real.cos (Real.pi * 2) = 1 by simpa [mul_comm] using Real.cos_nat_mul_pi 2]
+      norm_num
+    rw [hcos]
+    ring
+  · exact continuous_const.intervalIntegrable _ _
+  · exact (by fun_prop : Continuous (fun θ : ℝ => 2 * Real.cos (θ - a))).intervalIntegrable _ _
+
+
 end QM
