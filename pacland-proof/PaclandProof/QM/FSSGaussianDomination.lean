@@ -1481,6 +1481,16 @@ theorem wightman_mass_gap_assembled (β : ℝ) (hβ : 0 < β) :
     · intro x hx
       exact le_rfl
 
+/-- **The honest `hpos` (no false `hΘ`)** — the Wilson-kernel quadratic form is non-negative, directly from
+`QM.wilson_kernel_posdef` (the OS3 reflection positivity) with no ℓ² site-reflection identification. This is
+the input the block-spin contraction needs, replacing the false `hΘ` (`hTheta_false`). -/
+theorem wilson_kernel_quadratic_nonneg {m : ℕ} [NeZero m] (θ : Fin m → ℝ) (β : ℝ) (hβ : 0 ≤ β)
+    (χ : PiLp 2 (fun _ : Fin m => ℝ)) :
+    0 ≤ ∑ i : Fin m, ∑ j : Fin m, (WithLp.ofLp χ) i * (WithLp.ofLp χ) j * wilsonKernel θ β i j := by
+  change 0 ≤ ∑ i : Fin m, ∑ j : Fin m, (WithLp.ofLp χ) i * (WithLp.ofLp χ) j * Real.exp (2 * β * Real.cos (θ i - θ j))
+  exact (QM.wilson_kernel_posdef θ β hβ) (WithLp.ofLp χ)
+
+
 end FSSGaussianDomination
 
 end
