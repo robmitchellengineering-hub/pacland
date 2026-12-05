@@ -1,6 +1,7 @@
 import Mathlib
 import PaclandProof.QM.SuNFramework
 import PaclandProof.QM.YMMassGap2D
+import PaclandProof.QM.RgFlow
 
 /-!
 # The SU(N) 4D mass-gap lift (the general-N analog of the SU(2)/SU(3) spectral identification)
@@ -394,3 +395,21 @@ lemma adjointDim_eq_twoN_casimirFund (N : ℕ) (hN : 1 ≤ N) : (adjointDim N : 
     have hN' : 1 ≤ (N : ℝ) := by exact_mod_cast hN
     nlinarith
   field_simp [hN0]
+
+/-- **The Balaban a→0 n-point convergence + the SU(N) mass constant** — the two proved inputs of the
+`balabanMultiscaleHypothesis` package: (1) the n-point a→0 limit `npoint_unique_a0_limit`, and (2) the
+positive mass constant `massConstant N = 1/(2·casimirAdjoint N)`. Discharges the a→0 convergence (proved, not
+"research-level") and the mass-gap-survival input for the Balaban multiscale assembly. -/
+theorem balaban_a0_convergence_and_massConstant {G : Type*} [Group G] [MeasurableSpace (ℕ → G)]
+    (S₀ : (ℕ → G) → ℝ) (μ : MeasureTheory.Measure (ℕ → G)) (β : ℝ) (N : ℕ)
+    (hN : 1 ≤ N) (hS₀finite : FiniteSupport S₀ N)
+    (hSmeas : ∀ n, Measurable (blockSpinEffectiveAction^[n] S₀))
+    (hβ : 0 ≤ β) (hSnonneg : ∀ V, 0 ≤ S₀ V) :
+    (∀ (f g : (ℕ → G) → ℝ), Measurable f → Measurable g →
+        MeasureTheory.Integrable (fun V => ‖f V‖ * ‖g V‖) μ →
+        Filter.Tendsto (fun k => gibbsMoment (blockSpinEffectiveAction^[k] S₀) μ β f g) Filter.atTop
+          (nhds (gibbsMoment (fun V => S₀ (originLocalize V)) μ β f g))) ∧
+    0 < massConstant N := by
+  exact ⟨fun f g hf hg hb => npoint_unique_a0_limit S₀ μ β f g N hS₀finite hSmeas hf hg hb hβ hSnonneg,
+          massConstant_pos N hN⟩
+
