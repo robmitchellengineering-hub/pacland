@@ -189,4 +189,32 @@ theorem weyl_weight_three (θ : Fin 3 → ℝ) :
   simp [mul_assoc, mul_left_comm, mul_comm]
 
 
+/-- **The general-N trace second-moment identity** — `|Tr U|² = |Σ e^{iθⱼ}|² = Σ_{j,k} cos(θⱼ−θₖ)`
+(the real form of `Σ_{j,k} e^{i(θⱼ−θₖ)}`, the `sin` part cancels by antisymmetry). This is the input to
+`∫|Tr U|² dU = 1` via the Weyl integration formula + the diagonal/off-diagonal orthogonality. -/
+theorem normSq_sum_exp_eq_sum_cos {N : ℕ} (θ : Fin N → ℝ) :
+    Complex.normSq (∑ j : Fin N, Complex.exp (Complex.I * (θ j : ℂ))) = ∑ j : Fin N, ∑ k : Fin N, Real.cos (θ j - θ k) := by
+  rw [Complex.normSq_apply]
+  have hre : (∑ j : Fin N, Complex.exp (Complex.I * (θ j : ℂ))).re = ∑ j : Fin N, Real.cos (θ j) := by
+    change Complex.reLm (∑ j : Fin N, Complex.exp (Complex.I * (θ j : ℂ))) = ∑ j : Fin N, Real.cos (θ j)
+    rw [map_sum]
+    apply Finset.sum_congr rfl
+    intro j hj
+    rw [mul_comm]
+    rw [Complex.exp_ofReal_mul_I]
+    change Complex.reLm (↑(Real.cos (θ j)) + ↑(Real.sin (θ j)) * Complex.I) = Real.cos (θ j)
+    simp [Complex.reLm, Complex.add_re, Complex.ofReal_re, Complex.mul_I_re, Complex.ofReal_im, Complex.cos_ofReal_re, Complex.sin_ofReal_re]
+  have him : (∑ j : Fin N, Complex.exp (Complex.I * (θ j : ℂ))).im = ∑ j : Fin N, Real.sin (θ j) := by
+    change Complex.imLm (∑ j : Fin N, Complex.exp (Complex.I * (θ j : ℂ))) = ∑ j : Fin N, Real.sin (θ j)
+    rw [map_sum]
+    apply Finset.sum_congr rfl
+    intro j hj
+    rw [mul_comm]
+    rw [Complex.exp_ofReal_mul_I]
+    change Complex.imLm (↑(Real.cos (θ j)) + ↑(Real.sin (θ j)) * Complex.I) = Real.sin (θ j)
+    simp [Complex.imLm, Complex.add_im, Complex.ofReal_im, Complex.mul_I_im, Complex.ofReal_re, Complex.sin_ofReal_re, Complex.cos_ofReal_im]
+  rw [hre, him]
+  simp [Finset.sum_mul_sum, Finset.sum_add_distrib, Real.cos_sub]
+
+
 end QM
