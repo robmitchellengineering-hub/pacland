@@ -1521,6 +1521,20 @@ theorem reflection_measure_covariance_bound {α : Type*} [MeasurableSpace α]
   nlinarith
 
 
+/-- **The honest block-spin contraction key step** (measure form): the Wilson-kernel quadratic form is
+bounded by the Gibbs-measure second moment, `Σ fᵢfⱼ·wilsonKernel θ β i j ≤ ∫ f² ∂μ`, wiring the
+measure→kernel `transferFactorization` (`∫ f·f∘Θ ∂μ = Σ fᵢfⱼ·wilsonKernel`) through
+`reflection_measure_covariance_bound`. This is the honest replacement for the false ℓ² `hΘ` in
+`su2_character_volume_uniform_fss`. -/
+theorem wilson_kernel_quadratic_le_measure_norm {m : ℕ} [NeZero m] (θ : Fin m → ℝ) (β : ℝ) (hβ : 0 ≤ β)
+    (μ : MeasureTheory.Measure (Fin m)) (Θ : Fin m → Fin m) (hΘemb : MeasurableEmbedding Θ) (hΘ : MeasureTheory.MeasurePreserving Θ μ μ)
+    (f : Fin m → ℝ) (hTF : transferFactorization μ Θ (wilsonKernel θ β))
+    (hfsq : MeasureTheory.Integrable (fun x => f x ^ 2) μ) (hfmul : MeasureTheory.Integrable (fun x => f x * f (Θ x)) μ) :
+    ∑ i : Fin m, ∑ j : Fin m, f i * f j * wilsonKernel θ β i j ≤ ∫ x, f x ^ 2 ∂μ := by
+  rw [← hTF f]
+  exact reflection_measure_covariance_bound μ Θ hΘemb hΘ f (by measurability) hfsq hfmul
+
+
 end FSSGaussianDomination
 
 end
