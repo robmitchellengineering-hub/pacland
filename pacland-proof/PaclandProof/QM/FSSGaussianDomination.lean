@@ -1560,6 +1560,28 @@ theorem wilson_kernel_contraction {m : ℕ} [NeZero m] (θ : Fin m → ℝ) (β 
   simpa [div_eq_mul_inv, mul_comm, mul_left_comm, mul_assoc] using hdiv
 
 
+/-- **The measure-weighted running `hsym`** — the kinetic operator `L + mβ²·id` has the momentum-space
+symbol `2(1−cos k) + mβ²` in the Gibbs-measure form: `∫ f·(L f + mβ²·f) ∂μ = (2(1−cos k) + mβ²)·∫ f² ∂μ`,
+given `∫ f·Lf ∂μ = 2(1−cos k)·∫ f² ∂μ`. This is the measure analogue of `running_hsym` and discharges the
+`hsym` hypothesis of `wilson_kernel_contraction`. -/
+theorem measure_running_hsym {m : ℕ} [NeZero m] (μ : MeasureTheory.Measure (Fin m))
+    (L : (Fin m → ℝ) →ₗ[ℝ] (Fin m → ℝ)) (f : Fin m → ℝ) (k mβ : ℝ)
+    (hLint : MeasureTheory.Integrable (fun x => f x * (L f x)) μ)
+    (hfsq : MeasureTheory.Integrable (fun x => f x ^ 2) μ)
+    (hL : ∫ x, f x * (L f x) ∂μ = 2 * (1 - Real.cos k) * ∫ x, f x ^ 2 ∂μ) :
+    ∫ x, f x * (L f x + mβ ^ 2 * f x) ∂μ = (2 * (1 - Real.cos k) + mβ ^ 2) * ∫ x, f x ^ 2 ∂μ := by
+  have hsum : ∫ x, f x * (L f x + mβ ^ 2 * f x) ∂μ = ∫ x, (f x * (L f x) + mβ ^ 2 * (f x ^ 2)) ∂μ := by
+    apply MeasureTheory.integral_congr_ae
+    filter_upwards with x
+    ring
+  rw [hsum]
+  have hmβ : MeasureTheory.Integrable (fun x => mβ ^ 2 * (f x ^ 2)) μ := hfsq.const_mul (mβ ^ 2)
+  rw [MeasureTheory.integral_add hLint hmβ]
+  rw [MeasureTheory.integral_const_mul (mβ ^ 2) (fun x => f x ^ 2)]
+  rw [hL]
+  ring
+
+
 end FSSGaussianDomination
 
 end
