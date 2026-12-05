@@ -58,3 +58,23 @@ theorem one_sub_exp_neg_ge_half (x : ℝ) (hx0 : 0 ≤ x) (hx1 : x ≤ 1) :
   have h_exp_le : Real.exp (-x) ≤ 1 - x / 2 := h_exp_le_inv.trans h_inv_le
   linarith
 
+theorem su2_confinement_scale_separation (β : ℝ) (hβ : 0 < β) :
+    Real.exp (-(12 * Real.pi ^ 2 / 11) * β) ≤ 1 / β := by
+  let c : ℝ := 12 * Real.pi ^ 2 / 11
+  have hc : 1 ≤ c := by
+    dsimp [c]
+    nlinarith [Real.pi_gt_three]
+  have h_exp_le : Real.exp (-c * β) ≤ (c * β)⁻¹ := by
+    have hpos : 0 < c * β := by dsimp [c]; positivity
+    rw [show -c * β = -(c * β) by ring]
+    rw [Real.exp_neg]
+    rw [inv_le_inv₀ (Real.exp_pos (c * β)) hpos]
+    have h1 : c * β ≤ Real.exp (c * β) := by
+      have h : c * β + 1 ≤ Real.exp (c * β) := by simpa [add_comm] using Real.add_one_le_exp (c * β)
+      exact le_trans (le_add_of_nonneg_right (by nlinarith)) h
+    exact h1
+  have h_inv_le : (c * β)⁻¹ ≤ β⁻¹ := by
+    rw [inv_le_inv₀ (by dsimp [c]; positivity) hβ]
+    nlinarith [hc, hβ]
+  simpa [c, one_div, mul_comm] using h_exp_le.trans h_inv_le
+
