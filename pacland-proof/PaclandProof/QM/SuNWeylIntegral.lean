@@ -581,4 +581,20 @@ theorem suN_three_factor_normalization (a b c : ℝ) :
   rw [hconst, h1, h2, h3, h4, h5, h6, h7]
   ring
 
+
+/-- **The inner cos²-moment** — `∫₀^{2π} 4·sin²((θ−a)/2)·cos²(θ−a) = 2π`, via `4·sin² = 2−2·cos` plus
+`integral_cos_sub_sq` and `integral_cos_sub_mul_cos_sub_mul_cos_sub`. The SU(3)-with-cos moment seed. -/
+theorem suN_inner_cos_sq_mul (a : ℝ) :
+    (∫ θ in (0 : ℝ)..(2 * Real.pi), 4 * (Real.sin ((θ - a) / 2)) ^ 2 * (Real.cos (θ - a)) ^ 2) = 2 * Real.pi := by
+  rw [show (fun θ : ℝ => 4 * (Real.sin ((θ - a) / 2)) ^ 2 * (Real.cos (θ - a)) ^ 2) = (fun θ => 2 * (Real.cos (θ - a)) ^ 2 - 2 * (Real.cos (θ - a)) ^ 3) by funext θ; rw [Real.sin_sq_eq_half_sub ((θ - a) / 2)]; ring]
+  have hA : IntervalIntegrable (fun θ : ℝ => 2 * (Real.cos (θ - a)) ^ 2) MeasureTheory.volume 0 (2 * Real.pi) := by exact @Continuous.intervalIntegrable ℝ _ MeasureTheory.volume _ (fun θ : ℝ => 2 * (Real.cos (θ - a)) ^ 2) (by fun_prop) 0 (2 * Real.pi)
+  have hB : IntervalIntegrable (fun θ : ℝ => 2 * (Real.cos (θ - a)) ^ 3) MeasureTheory.volume 0 (2 * Real.pi) := by exact @Continuous.intervalIntegrable ℝ _ MeasureTheory.volume _ (fun θ : ℝ => 2 * (Real.cos (θ - a)) ^ 3) (by fun_prop) 0 (2 * Real.pi)
+  rw [intervalIntegral.integral_sub hA hB]
+  rw [intervalIntegral.integral_const_mul (2 : ℝ) (fun θ => (Real.cos (θ - a)) ^ 2)]
+  rw [integral_cos_sub_sq a]
+  rw [intervalIntegral.integral_const_mul (2 : ℝ) (fun θ => (Real.cos (θ - a)) ^ 3)]
+  rw [show (fun θ : ℝ => (Real.cos (θ - a)) ^ 3) = (fun θ => Real.cos (θ - a) * Real.cos (θ - a) * Real.cos (θ - a)) by funext θ; ring]
+  rw [integral_cos_sub_mul_cos_sub_mul_cos_sub a a a]
+  ring
+
 end QM
