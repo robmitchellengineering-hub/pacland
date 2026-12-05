@@ -517,4 +517,41 @@ theorem integral_cos_three_mul_sub_zero (d : ℝ) :
   rw [Real.sin_neg]
   ring
 
+
+/-- **The three-cos product vanishes** — `∫₀^{2π} cos(θ−a)·cos(θ−b)·cos(θ−c) = 0`, via the
+product-to-sum `cos(θ−a)cos(θ−b) = (cos(b−a)+cos(2θ−a−b))/2` then `integral_cos_sub_zero` and
+`integral_cos_three_mul_sub_zero`. The three-factor seed for the general-N Selberg recursion. -/
+theorem integral_cos_sub_mul_cos_sub_mul_cos_sub (a b c : ℝ) :
+    (∫ θ in (0 : ℝ)..(2 * Real.pi), Real.cos (θ - a) * Real.cos (θ - b) * Real.cos (θ - c)) = 0 := by
+  rw [show (fun θ : ℝ => Real.cos (θ - a) * Real.cos (θ - b) * Real.cos (θ - c)) = (fun θ => (1 / 2) * Real.cos (b - a) * Real.cos (θ - c) + (1 / 4) * (Real.cos (θ - a - b + c) + Real.cos (3 * θ - a - b - c))) by
+    funext θ
+    have h1 : Real.cos (θ - a) * Real.cos (θ - b) = (Real.cos (b - a) + Real.cos (2 * θ - a - b)) / 2 := by
+      have hs := Real.cos_sub (θ - a) (θ - b)
+      have ha := Real.cos_add (θ - a) (θ - b)
+      rw [show (θ - a) - (θ - b) = b - a by ring] at hs
+      rw [show (θ - a) + (θ - b) = 2 * θ - a - b by ring] at ha
+      nlinarith [hs, ha]
+    rw [h1]
+    rw [show ((Real.cos (b - a) + Real.cos (2 * θ - a - b)) / 2) * Real.cos (θ - c) = (Real.cos (b - a) * Real.cos (θ - c) + Real.cos (2 * θ - a - b) * Real.cos (θ - c)) / 2 by ring]
+    have h2 : Real.cos (2 * θ - a - b) * Real.cos (θ - c) = (Real.cos (θ - a - b + c) + Real.cos (3 * θ - a - b - c)) / 2 := by
+      have hs := Real.cos_sub (2 * θ - a - b) (θ - c)
+      have ha := Real.cos_add (2 * θ - a - b) (θ - c)
+      rw [show (2 * θ - a - b) - (θ - c) = θ - a - b + c by ring] at hs
+      rw [show (2 * θ - a - b) + (θ - c) = 3 * θ - a - b - c by ring] at ha
+      nlinarith [hs, ha]
+    rw [h2]
+    ring]
+  have hA : IntervalIntegrable (fun θ : ℝ => (1 / 2) * Real.cos (b - a) * Real.cos (θ - c)) MeasureTheory.volume 0 (2 * Real.pi) := by exact @Continuous.intervalIntegrable ℝ _ MeasureTheory.volume _ (fun θ : ℝ => (1 / 2) * Real.cos (b - a) * Real.cos (θ - c)) (by fun_prop) 0 (2 * Real.pi)
+  have hB : IntervalIntegrable (fun θ : ℝ => (1 / 4) * (Real.cos (θ - a - b + c) + Real.cos (3 * θ - a - b - c))) MeasureTheory.volume 0 (2 * Real.pi) := by exact @Continuous.intervalIntegrable ℝ _ MeasureTheory.volume _ (fun θ : ℝ => (1 / 4) * (Real.cos (θ - a - b + c) + Real.cos (3 * θ - a - b - c))) (by fun_prop) 0 (2 * Real.pi)
+  rw [intervalIntegral.integral_add hA hB]
+  rw [intervalIntegral.integral_const_mul ((1 / 2) * Real.cos (b - a)) (fun θ => Real.cos (θ - c))]
+  rw [integral_cos_sub_zero c]
+  rw [intervalIntegral.integral_const_mul (1 / 4 : ℝ) (fun θ => (Real.cos (θ - a - b + c) + Real.cos (3 * θ - a - b - c)))]
+  rw [intervalIntegral.integral_add (a := (0 : ℝ)) (b := 2 * Real.pi) (f := fun θ => Real.cos (θ - a - b + c)) (g := fun θ => Real.cos (3 * θ - a - b - c)) (by exact @Continuous.intervalIntegrable ℝ _ MeasureTheory.volume _ (fun θ : ℝ => Real.cos (θ - a - b + c)) (by fun_prop) 0 (2 * Real.pi)) (by exact @Continuous.intervalIntegrable ℝ _ MeasureTheory.volume _ (fun θ : ℝ => Real.cos (3 * θ - a - b - c)) (by fun_prop) 0 (2 * Real.pi))]
+  rw [show (fun θ : ℝ => Real.cos (θ - a - b + c)) = (fun θ => Real.cos (θ - (a + b - c))) by funext θ; ring]
+  rw [integral_cos_sub_zero (a + b - c)]
+  rw [show (fun θ : ℝ => Real.cos (3 * θ - a - b - c)) = (fun θ => Real.cos (3 * θ - (a + b + c))) by funext θ; ring]
+  rw [integral_cos_three_mul_sub_zero (a + b + c)]
+  ring
+
 end QM
