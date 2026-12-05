@@ -490,4 +490,31 @@ theorem su3_weyl_normalization :
           rw [intervalIntegral.integral_const]
           ring
 
+
+/-- **The 3θ-moment vanishes** — `∫₀^{2π} cos(3θ−d) = 0`, via the antiderivative `sin(3θ−d)/3`
+and the 2π-periodic reduction. The three-cos product seed for the general-N Selberg recursion. -/
+theorem integral_cos_three_mul_sub_zero (d : ℝ) :
+    (∫ θ in (0 : ℝ)..(2 * Real.pi), Real.cos (3 * θ - d)) = 0 := by
+  have hderiv : ∀ x ∈ Set.uIcc (0 : ℝ) (2 * Real.pi), HasDerivAt (fun θ => Real.sin (3 * θ - d) / 3) (Real.cos (3 * x - d)) x := by
+    intro x hx
+    have hd : HasDerivAt (fun θ => 3 * θ - d) 3 x := by
+      simpa [sub_eq_add_neg] using ((hasDerivAt_id x).const_mul 3).sub_const d
+    have hsin := Real.hasDerivAt_sin (3 * x - d)
+    have hcomp := HasDerivAt.comp x hsin hd
+    have hdiv := hcomp.div_const 3
+    simpa [mul_comm] using hdiv
+  have hint : IntervalIntegrable (fun θ => Real.cos (3 * θ - d)) MeasureTheory.volume 0 (2 * Real.pi) := by
+    exact @Continuous.intervalIntegrable ℝ _ MeasureTheory.volume _ (fun θ : ℝ => Real.cos (3 * θ - d)) (by fun_prop) 0 (2 * Real.pi)
+  rw [intervalIntegral.integral_eq_sub_of_hasDerivAt hderiv hint]
+  rw [show 3 * (2 * Real.pi) - d = 2 * Real.pi + (2 * Real.pi + (2 * Real.pi - d)) by ring]
+  rw [Real.sin_add]
+  rw [Real.sin_two_pi, Real.cos_two_pi]
+  rw [Real.sin_add]
+  rw [Real.sin_two_pi, Real.cos_two_pi]
+  rw [Real.sin_sub]
+  rw [Real.sin_two_pi, Real.cos_two_pi]
+  rw [show 3 * (0 : ℝ) - d = -d by ring]
+  rw [Real.sin_neg]
+  ring
+
 end QM
