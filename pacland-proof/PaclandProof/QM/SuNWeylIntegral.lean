@@ -1,4 +1,5 @@
 import Mathlib
+import PaclandProof.QM.Su2Character
 
 /-!
 # The SU(N) Weyl integration formula — rung 2 of the Weyl ladder
@@ -324,5 +325,33 @@ theorem integral_cos_sub_mul_cos_sub (a b : ℝ) :
   · exact (continuous_const (y := Real.cos (b - a))).intervalIntegrable (0 : ℝ) (2 * Real.pi)
   · exact (by fun_prop : Continuous (fun θ : ℝ => Real.cos (2 * θ - a - b))).intervalIntegrable (0 : ℝ) (2 * Real.pi)
 
+
+/-- **The torus Weyl-density orthonormality of the SU(2) characters** — the Weyl-density-weighted
+inner product `∫₀^π su2_weyl_density·χ_j·χ_k = δ_{jk}` (the `su2_character_orthonormal` in the Weyl-density
+notation). This is the torus-side statement the group convolution reduces to. -/
+theorem su2_character_weyl_orthonormal {j k : ℕ} :
+    (∫ θ in (0 : ℝ)..Real.pi, su2_weyl_density θ * su2_character j θ * su2_character k θ) = if j = k then 1 else 0 := by
+  have hpoint : ∀ᵐ θ ∂MeasureTheory.volume, θ ∈ Set.uIoc (0 : ℝ) Real.pi →
+      su2_weyl_density θ * su2_character j θ * su2_character k θ
+        = (2 / Real.pi) * Real.sin ((2 * (j : ℝ) + 1) * θ) * Real.sin ((2 * (k : ℝ) + 1) * θ) := by
+    filter_upwards with θ hθ
+    by_cases hπ : θ = Real.pi
+    · subst hπ
+      dsimp [su2_weyl_density, su2_character]
+      have hsinj : Real.sin ((2 * (j : ℝ) + 1) * Real.pi) = 0 := by
+        rw [show (2 * (j : ℝ) + 1) * Real.pi = ((2 * j + 1 : ℕ) : ℝ) * Real.pi by norm_num]
+        exact Real.sin_nat_mul_pi (2 * j + 1)
+      have hsink : Real.sin ((2 * (k : ℝ) + 1) * Real.pi) = 0 := by
+        rw [show (2 * (k : ℝ) + 1) * Real.pi = ((2 * k + 1 : ℕ) : ℝ) * Real.pi by norm_num]
+        exact Real.sin_nat_mul_pi (2 * k + 1)
+      simp [hsinj, hsink]
+    · dsimp [su2_weyl_density, su2_character]
+      have hIoo : θ ∈ Set.Ioo (0 : ℝ) Real.pi := ⟨by simpa [min_eq_left Real.pi_pos.le] using hθ.1, lt_of_le_of_ne (by simpa [max_eq_right Real.pi_pos.le] using hθ.2) hπ⟩
+      have hsin : Real.sin θ ≠ 0 := (Real.sin_pos_of_mem_Ioo hIoo).ne'
+      field_simp [hsin]
+  rw [intervalIntegral.integral_congr_ae hpoint]
+  rw [show (fun x : ℝ => 2 / Real.pi * Real.sin ((2 * (j : ℝ) + 1) * x) * Real.sin ((2 * (k : ℝ) + 1) * x)) = (fun x => (2 / Real.pi) * (Real.sin ((2 * (j : ℝ) + 1) * x) * Real.sin ((2 * (k : ℝ) + 1) * x))) by funext x; ring]
+  rw [intervalIntegral.integral_const_mul (2 / Real.pi) (fun x => Real.sin ((2 * (j : ℝ) + 1) * x) * Real.sin ((2 * (k : ℝ) + 1) * x))]
+  simpa [Nat.cast_add, Nat.cast_mul, Nat.cast_one] using su2_character_orthonormal (n := 2 * j) (m := 2 * k)
 
 end QM
