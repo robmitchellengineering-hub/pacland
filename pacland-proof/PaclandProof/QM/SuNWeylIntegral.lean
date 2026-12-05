@@ -217,4 +217,17 @@ theorem normSq_sum_exp_eq_sum_cos {N : ℕ} (θ : Fin N → ℝ) :
   simp [Finset.sum_mul_sum, Finset.sum_add_distrib, Real.cos_sub]
 
 
+/-- **The SU(2) full-torus Weyl normalization** — `∫₀^{2π} 4·sin²θ dθ = 4π = 2!·(2π)¹`, the `N=2` case
+of the general-N Selberg normalization `∫|Δ|² = N!·(2π)^{N−1}` (the squared-Vandermonde integral over
+the torus). -/
+theorem su2_weyl_normalization_full :
+    (∫ θ in (0 : ℝ)..(2 * Real.pi), 4 * (Real.sin θ) ^ 2) = 4 * Real.pi := by
+  rw [intervalIntegral.integral_const_mul]
+  rw [integral_sin_sq]
+  ring_nf
+  rw [show Real.sin (Real.pi * 2) = 0 by simpa [mul_comm] using Real.sin_nat_mul_pi 2]
+  rw [show Real.sin 0 = 0 by norm_num]
+  norm_num
+
+
 end QM
