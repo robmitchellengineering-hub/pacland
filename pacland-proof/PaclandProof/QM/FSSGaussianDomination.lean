@@ -1481,6 +1481,124 @@ theorem wightman_mass_gap_assembled (β : ℝ) (hβ : 0 < β) :
     · intro x hx
       exact le_rfl
 
+/-- **The honest `hpos` (no false `hΘ`)** — the Wilson-kernel quadratic form is non-negative, directly from
+`QM.wilson_kernel_posdef` (the OS3 reflection positivity) with no ℓ² site-reflection identification. This is
+the input the block-spin contraction needs, replacing the false `hΘ` (`hTheta_false`). -/
+theorem wilson_kernel_quadratic_nonneg {m : ℕ} [NeZero m] (θ : Fin m → ℝ) (β : ℝ) (hβ : 0 ≤ β)
+    (χ : PiLp 2 (fun _ : Fin m => ℝ)) :
+    0 ≤ ∑ i : Fin m, ∑ j : Fin m, (WithLp.ofLp χ) i * (WithLp.ofLp χ) j * wilsonKernel θ β i j := by
+  change 0 ≤ ∑ i : Fin m, ∑ j : Fin m, (WithLp.ofLp χ) i * (WithLp.ofLp χ) j * Real.exp (2 * β * Real.cos (θ i - θ j))
+  exact (QM.wilson_kernel_posdef θ β hβ) (WithLp.ofLp χ)
+
+
+/-- **The honest measure Cauchy–Schwarz** (replacing the ℓ² `fss_join`'s `⟪f,Θf⟫ ≤ ⟪f,f⟫`): for a
+measure-preserving reflection `Θ`, the reflected correlation is bounded by the second moment,
+`∫ f·f∘Θ ∂μ ≤ ∫ f² ∂μ`, via the pointwise AM-GM `2·f·f∘Θ ≤ f² + (f∘Θ)²` plus the `Θ`-invariance
+`∫ (f∘Θ)² = ∫ f²`. The Wilson kernel is PSD, not an isometry, so this measure form (not the ℓ² form)
+is the honest volume-uniform input. -/
+theorem reflection_measure_covariance_bound {α : Type*} [MeasurableSpace α]
+    (μ : MeasureTheory.Measure α) (Θ : α → α) (hΘemb : MeasurableEmbedding Θ) (hΘ : MeasureTheory.MeasurePreserving Θ μ μ)
+    (f : α → ℝ) (hf : MeasureTheory.AEStronglyMeasurable f μ)
+    (hfsq : MeasureTheory.Integrable (fun x => f x ^ 2) μ)
+    (hfmul : MeasureTheory.Integrable (fun x => f x * f (Θ x)) μ) :
+    ∫ x, f x * f (Θ x) ∂μ ≤ ∫ x, f x ^ 2 ∂μ := by
+  have hpoint : (fun x : α => 2 * (f x * f (Θ x))) ≤ (fun x => f x ^ 2 + (f (Θ x)) ^ 2) := by
+    intro x
+    nlinarith [sq_nonneg (f x - f (Θ x))]
+  have hfsq_meas : MeasureTheory.AEStronglyMeasurable (fun x : α => f x ^ 2) μ := hf.pow 2
+  have hfsqΘ : MeasureTheory.Integrable (fun x : α => (f (Θ x)) ^ 2) μ := by
+    exact (hΘ.integrable_comp hfsq_meas).mpr hfsq
+  have hΘinv : ∫ x, (f (Θ x)) ^ 2 ∂μ = ∫ x, f x ^ 2 ∂μ := by
+    simpa using (MeasureTheory.MeasurePreserving.integral_comp hΘ hΘemb (fun y : α => f y ^ 2))
+  have hsum : MeasureTheory.Integrable (fun x : α => f x ^ 2 + (f (Θ x)) ^ 2) μ := hfsq.add hfsqΘ
+  have hmono := MeasureTheory.integral_mono (μ := μ) (f := fun x : α => 2 * (f x * f (Θ x))) (g := fun x => f x ^ 2 + (f (Θ x)) ^ 2)
+    (hfmul.const_mul 2) hsum hpoint
+  have hmul : ∫ x, 2 * (f x * f (Θ x)) ∂μ = 2 * (∫ x, f x * f (Θ x) ∂μ) := by
+    rw [MeasureTheory.integral_const_mul (2 : ℝ) (fun x => f x * f (Θ x))]
+  have hadd : ∫ x, f x ^ 2 + (f (Θ x)) ^ 2 ∂μ = ∫ x, f x ^ 2 ∂μ + ∫ x, (f (Θ x)) ^ 2 ∂μ := by
+    rw [MeasureTheory.integral_add hfsq hfsqΘ]
+  rw [hmul, hadd, hΘinv] at hmono
+  nlinarith
+
+
+/-- **The honest block-spin contraction key step** (measure form): the Wilson-kernel quadratic form is
+bounded by the Gibbs-measure second moment, `Σ fᵢfⱼ·wilsonKernel θ β i j ≤ ∫ f² ∂μ`, wiring the
+measure→kernel `transferFactorization` (`∫ f·f∘Θ ∂μ = Σ fᵢfⱼ·wilsonKernel`) through
+`reflection_measure_covariance_bound`. This is the honest replacement for the false ℓ² `hΘ` in
+`su2_character_volume_uniform_fss`. -/
+theorem wilson_kernel_quadratic_le_measure_norm {m : ℕ} [NeZero m] (θ : Fin m → ℝ) (β : ℝ) (hβ : 0 ≤ β)
+    (μ : MeasureTheory.Measure (Fin m)) (Θ : Fin m → Fin m) (hΘemb : MeasurableEmbedding Θ) (hΘ : MeasureTheory.MeasurePreserving Θ μ μ)
+    (f : Fin m → ℝ) (hTF : transferFactorization μ Θ (wilsonKernel θ β))
+    (hfsq : MeasureTheory.Integrable (fun x => f x ^ 2) μ) (hfmul : MeasureTheory.Integrable (fun x => f x * f (Θ x)) μ) :
+    ∑ i : Fin m, ∑ j : Fin m, f i * f j * wilsonKernel θ β i j ≤ ∫ x, f x ^ 2 ∂μ := by
+  rw [← hTF f]
+  exact reflection_measure_covariance_bound μ Θ hΘemb hΘ f (by measurability) hfsq hfmul
+
+
+/-- **The honest block-spin contraction** (measure form, `≤ 1/J`): the Wilson-kernel quadratic form
+normalized by the kinetic operator is bounded by `1/J`, from `wilson_kernel_quadratic_le_measure_norm`
+plus the measure-weighted `hsym` `∫ f·(L+2·id)f ∂μ = J·∫ f² ∂μ`. This is the honest replacement for the
+false-`hΘ` `su2_character_volume_uniform_fss`, and is the volume-uniform input to `refereeScalingLaw`. -/
+theorem wilson_kernel_contraction {m : ℕ} [NeZero m] (θ : Fin m → ℝ) (β : ℝ) (hβ : 0 ≤ β)
+    (μ : MeasureTheory.Measure (Fin m)) (Θ : Fin m → Fin m) (hΘemb : MeasurableEmbedding Θ) (hΘ : MeasureTheory.MeasurePreserving Θ μ μ)
+    (L : (Fin m → ℝ) →ₗ[ℝ] (Fin m → ℝ)) (f : Fin m → ℝ) (J : ℝ) (hJ : 0 < J)
+    (hTF : transferFactorization μ Θ (wilsonKernel θ β))
+    (hfsq : MeasureTheory.Integrable (fun x => f x ^ 2) μ) (hfmul : MeasureTheory.Integrable (fun x => f x * f (Θ x)) μ)
+    (hsym : ∫ x, f x * (L f x + 2 * f x) ∂μ = J * ∫ x, f x ^ 2 ∂μ)
+    (hLpos : 0 < ∫ x, f x * (L f x + 2 * f x) ∂μ) :
+    (∑ i : Fin m, ∑ j : Fin m, f i * f j * wilsonKernel θ β i j) / (∫ x, f x * (L f x + 2 * f x) ∂μ) ≤ 1 / J := by
+  have hle := wilson_kernel_quadratic_le_measure_norm θ β hβ μ Θ hΘemb hΘ f hTF hfsq hfmul
+  have hleJ : (∑ i : Fin m, ∑ j : Fin m, f i * f j * wilsonKernel θ β i j) * J ≤ ∫ x, f x * (L f x + 2 * f x) ∂μ := by
+    have hle2 : (∑ i : Fin m, ∑ j : Fin m, f i * f j * wilsonKernel θ β i j) ≤ ∫ x, f x ^ 2 ∂μ := hle
+    have hsq2 : ∫ x, f x ^ 2 ∂μ = (∫ x, f x * (L f x + 2 * f x) ∂μ) / J := by
+      rw [hsym]
+      field_simp [hJ.ne']
+    rw [hsq2] at hle2
+    nlinarith
+  rw [div_le_iff₀ hLpos]
+  have hdiv : (∑ i : Fin m, ∑ j : Fin m, f i * f j * wilsonKernel θ β i j) ≤ (∫ x, f x * (L f x + 2 * f x) ∂μ) / J := (le_div_iff₀ hJ).mpr hleJ
+  simpa [div_eq_mul_inv, mul_comm, mul_left_comm, mul_assoc] using hdiv
+
+
+/-- **The measure-weighted running `hsym`** — the kinetic operator `L + mβ²·id` has the momentum-space
+symbol `2(1−cos k) + mβ²` in the Gibbs-measure form: `∫ f·(L f + mβ²·f) ∂μ = (2(1−cos k) + mβ²)·∫ f² ∂μ`,
+given `∫ f·Lf ∂μ = 2(1−cos k)·∫ f² ∂μ`. This is the measure analogue of `running_hsym` and discharges the
+`hsym` hypothesis of `wilson_kernel_contraction`. -/
+theorem measure_running_hsym {m : ℕ} [NeZero m] (μ : MeasureTheory.Measure (Fin m))
+    (L : (Fin m → ℝ) →ₗ[ℝ] (Fin m → ℝ)) (f : Fin m → ℝ) (k mβ : ℝ)
+    (hLint : MeasureTheory.Integrable (fun x => f x * (L f x)) μ)
+    (hfsq : MeasureTheory.Integrable (fun x => f x ^ 2) μ)
+    (hL : ∫ x, f x * (L f x) ∂μ = 2 * (1 - Real.cos k) * ∫ x, f x ^ 2 ∂μ) :
+    ∫ x, f x * (L f x + mβ ^ 2 * f x) ∂μ = (2 * (1 - Real.cos k) + mβ ^ 2) * ∫ x, f x ^ 2 ∂μ := by
+  have hsum : ∫ x, f x * (L f x + mβ ^ 2 * f x) ∂μ = ∫ x, (f x * (L f x) + mβ ^ 2 * (f x ^ 2)) ∂μ := by
+    apply MeasureTheory.integral_congr_ae
+    filter_upwards with x
+    ring
+  rw [hsum]
+  have hmβ : MeasureTheory.Integrable (fun x => mβ ^ 2 * (f x ^ 2)) μ := hfsq.const_mul (mβ ^ 2)
+  rw [MeasureTheory.integral_add hLint hmβ]
+  rw [MeasureTheory.integral_const_mul (mβ ^ 2) (fun x => f x ^ 2)]
+  rw [hL]
+  ring
+
+
+/-- **The running-mass inverse lower bound** — `1/(4 + 4·e^{−2cβ}) ≥ (1/8)·e^{−cβ}`: the running mass
+`mβ = 2·e^{−cβ}` makes the inverse kinetic symbol `1/J = 1/(2(1−cos k) + mβ²) ≥ 1/(4 + 4·e^{−2cβ})`
+carry the exponential `(1/8)·e^{−cβ}` (since `2(1−cos k) ≤ 4`). This is the coefficient step feeding
+`refereeScalingLaw` from the volume-uniform `≤ 1/J`. -/
+theorem running_mass_inverse_lower (c : ℝ) (hc : 0 < c) (β : ℝ) (hβ : 0 ≤ β) :
+    (1 / 8 : ℝ) * Real.exp (-c * β) ≤ 1 / (4 + 4 * Real.exp (-2 * c * β)) := by
+  have hexp2 : Real.exp (-2 * c * β) ≤ 1 := (Real.exp_le_one_iff).mpr (by nlinarith [mul_nonneg (le_of_lt hc) hβ])
+  have hexp1 : Real.exp (-c * β) ≤ 1 := (Real.exp_le_one_iff).mpr (by nlinarith [mul_nonneg (le_of_lt hc) hβ])
+  have hden : 4 + 4 * Real.exp (-2 * c * β) ≤ 8 := by nlinarith [hexp2]
+  have hpos : 0 < 4 + 4 * Real.exp (-2 * c * β) := by positivity
+  have hfrac : (1 : ℝ) / 8 ≤ 1 / (4 + 4 * Real.exp (-2 * c * β)) := by
+    exact (one_div_le_one_div (by norm_num : (0 : ℝ) < 8) hpos).mpr hden
+  have hmul : (1 / 8 : ℝ) * Real.exp (-c * β) ≤ (1 : ℝ) / 8 := by
+    nlinarith [hexp1]
+  linarith
+
+
 end FSSGaussianDomination
 
 end

@@ -430,7 +430,46 @@ def balabanMultiscaleHypothesis
   -- the running mass converges to a positive limit (the mass-gap survival)
   (∃ mlim : ℝ, Filter.Tendsto mass Filter.atTop (nhds mlim) ∧ 0 < mlim)
 
-/-- **The k-fold block-spin** — the decimation composed `k` times, coarse-graining by `2^k`. -/
+/-- **The constant (scale-independent) base case of the Balaban induction** — a scale-independent
+2-point function and running mass `m` discharge `balabanMultiscaleHypothesis` when `Δ ≤ m` and `0 < m`:
+the three conjuncts (pointwise convergence, uniform positivity, positive-limit convergence) all hold for
+the constant data. This is the honest seed the cross-scale induction builds on. -/
+theorem balaban_multiscale_constant {innerLim : (ℕ → ℝ) → (ℕ → ℝ) → ℝ} (m : ℝ) (hm : 0 < m) (Δ : ℝ) (hΔ : Δ ≤ m) :
+    balabanMultiscaleHypothesis (fun _ : ℕ => innerLim) (fun _ : ℕ => m) Δ := by
+  refine ⟨⟨innerLim, fun f g => tendsto_const_nhds⟩, fun k _ => hΔ, ⟨m, tendsto_const_nhds, hm⟩⟩
+
+/-- **The running-mass positivity survives the induction** — a monotone running mass (`mass k ≤
+mass (k+1)`, the block-spin decimation never lowers the gap) with `Δ ≤ mass 0` stays `≥ Δ` at every scale.
+This is the honest cross-scale induction step for `balabanMultiscaleHypothesis`'s uniform-positivity conjunct. -/
+theorem running_mass_positivity_of_monotone {mass : ℕ → ℝ} (Δ : ℝ)
+    (hmono : ∀ k, mass k ≤ mass (k + 1))
+    (hbase : Δ ≤ mass 0) :
+    ∀ k, 0 < Δ → Δ ≤ mass k := by
+  intro k hk
+  induction' k with k ih
+  · exact hbase
+  · exact le_trans ih (hmono k)
+
+/-- **The Balaban multiscale hypothesis assembles from its pieces** — pointwise n-point convergence,
+a monotone running mass with `Δ ≤ mass 0`, and a positive mass limit discharge `balabanMultiscaleHypothesis`.
+The honest assembly of the three conjuncts (the running-mass positivity via `running_mass_positivity_of_monotone`). -/
+theorem balaban_multiscale_of_pieces {inner : ℕ → (ℕ → ℝ) → (ℕ → ℝ) → ℝ} {mass : ℕ → ℝ} (Δ : ℝ)
+    (hconv : ∃ innerLim : (ℕ → ℝ) → (ℕ → ℝ) → ℝ, ∀ f g, Filter.Tendsto (fun k => inner k f g) Filter.atTop (nhds (innerLim f g)))
+    (hmono : ∀ k, mass k ≤ mass (k + 1)) (hbase : Δ ≤ mass 0)
+    (hlim : ∃ mlim : ℝ, Filter.Tendsto mass Filter.atTop (nhds mlim) ∧ 0 < mlim) :
+    balabanMultiscaleHypothesis inner mass Δ := by
+  refine ⟨hconv, running_mass_positivity_of_monotone Δ hmono hbase, hlim⟩
+
+/-- **The mass limit is positive** — a uniform gap `Δ ≤ mass k` with `0 < Δ` and convergence
+`mass → mlim` force `0 < mlim` (the limit inherits the uniform lower bound via `ge_of_tendsto`). This is the
+mass-gap-survival conjunct of `balabanMultiscaleHypothesis`. -/
+theorem mass_limit_pos_of_uniform {mass : ℕ → ℝ} {mlim Δ : ℝ}
+    (hΔ : 0 < Δ) (huniform : ∀ k, Δ ≤ mass k)
+    (hlim : Filter.Tendsto mass Filter.atTop (nhds mlim)) :
+    0 < mlim := by
+  have hle : Δ ≤ mlim := ge_of_tendsto hlim (by simpa using (show ∀ᶠ k : ℕ in Filter.atTop, Δ ≤ mass k from Filter.Eventually.of_forall huniform))
+  exact lt_of_lt_of_le hΔ hle
+
 noncomputable def blockSpinPow {G : Type*} [CommGroup G] (U : ℕ → G) : ℕ → ℕ → G
   | 0 => U
   | k+1 => QM.blockSpin (blockSpinPow U k)
