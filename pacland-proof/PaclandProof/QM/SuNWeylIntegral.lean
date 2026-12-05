@@ -856,4 +856,30 @@ theorem su4_theta1_sum (θ₁ : ℝ) :
           rw [su3_weyl_normalization_theta1, su3_weyl_normalization_with_cos_theta1, su3_weyl_normalization_with_cos_13_theta1, su3_weyl_normalization_with_cos_23_theta1]
           ring
 
+
+/-- **The SU(4) Selberg normalization** — the N=4 squared-Vandermonde integral `∫∏_{j<k≤4} 4·sin²((θⱼ−θₖ)/2) =
+384π⁴ = 4!·(2π)⁴`, via the three-factor inner `suN_three_factor_normalization` then the θ₁-level sum `su4_theta1_sum`.
+The N=4 rung of the general-N Selberg recursion. -/
+theorem su4_weyl_normalization :
+    (∫ θ₁ in (0 : ℝ)..(2 * Real.pi), ∫ θ₂ in (0 : ℝ)..(2 * Real.pi), ∫ θ₃ in (0 : ℝ)..(2 * Real.pi), ∫ θ₄ in (0 : ℝ)..(2 * Real.pi),
+      (4 * (Real.sin ((θ₁ - θ₂) / 2)) ^ 2) * (4 * (Real.sin ((θ₁ - θ₃) / 2)) ^ 2) * (4 * (Real.sin ((θ₁ - θ₄) / 2)) ^ 2) * (4 * (Real.sin ((θ₂ - θ₃) / 2)) ^ 2) * (4 * (Real.sin ((θ₂ - θ₄) / 2)) ^ 2) * (4 * (Real.sin ((θ₃ - θ₄) / 2)) ^ 2))
+      = 384 * Real.pi ^ 4 := by
+  have hinner : ∀ θ₁ θ₂ θ₃, (∫ θ₄ in (0 : ℝ)..(2 * Real.pi), (4 * (Real.sin ((θ₁ - θ₄) / 2)) ^ 2) * (4 * (Real.sin ((θ₂ - θ₄) / 2)) ^ 2) * (4 * (Real.sin ((θ₃ - θ₄) / 2)) ^ 2)) = 16 * Real.pi + 8 * Real.pi * (Real.cos (θ₁ - θ₂) + Real.cos (θ₁ - θ₃) + Real.cos (θ₂ - θ₃)) := by
+    intro θ₁ θ₂ θ₃
+    rw [show (fun θ₄ : ℝ => (4 * (Real.sin ((θ₁ - θ₄) / 2)) ^ 2) * (4 * (Real.sin ((θ₂ - θ₄) / 2)) ^ 2) * (4 * (Real.sin ((θ₃ - θ₄) / 2)) ^ 2)) = (fun θ₄ => (4 * (Real.sin ((θ₄ - θ₁) / 2)) ^ 2) * (4 * (Real.sin ((θ₄ - θ₂) / 2)) ^ 2) * (4 * (Real.sin ((θ₄ - θ₃) / 2)) ^ 2)) by funext θ₄; rw [show (θ₁ - θ₄) / 2 = -((θ₄ - θ₁) / 2) by ring]; rw [show (θ₂ - θ₄) / 2 = -((θ₄ - θ₂) / 2) by ring]; rw [show (θ₃ - θ₄) / 2 = -((θ₄ - θ₃) / 2) by ring]; simp only [Real.sin_neg, neg_sq]]
+    exact suN_three_factor_normalization θ₁ θ₂ θ₃
+  calc
+    (∫ θ₁ in (0 : ℝ)..(2 * Real.pi), ∫ θ₂ in (0 : ℝ)..(2 * Real.pi), ∫ θ₃ in (0 : ℝ)..(2 * Real.pi), ∫ θ₄ in (0 : ℝ)..(2 * Real.pi), (4 * (Real.sin ((θ₁ - θ₂) / 2)) ^ 2) * (4 * (Real.sin ((θ₁ - θ₃) / 2)) ^ 2) * (4 * (Real.sin ((θ₁ - θ₄) / 2)) ^ 2) * (4 * (Real.sin ((θ₂ - θ₃) / 2)) ^ 2) * (4 * (Real.sin ((θ₂ - θ₄) / 2)) ^ 2) * (4 * (Real.sin ((θ₃ - θ₄) / 2)) ^ 2))
+        = ∫ θ₁ in (0 : ℝ)..(2 * Real.pi), ∫ θ₂ in (0 : ℝ)..(2 * Real.pi), ∫ θ₃ in (0 : ℝ)..(2 * Real.pi), (4 * (Real.sin ((θ₁ - θ₂) / 2)) ^ 2) * (4 * (Real.sin ((θ₁ - θ₃) / 2)) ^ 2) * (4 * (Real.sin ((θ₂ - θ₃) / 2)) ^ 2) * (16 * Real.pi + 8 * Real.pi * (Real.cos (θ₁ - θ₂) + Real.cos (θ₁ - θ₃) + Real.cos (θ₂ - θ₃))) := by
+          congr 1; funext θ₁; congr 1; funext θ₂; congr 1; funext θ₃
+          rw [show (fun θ₄ : ℝ => (4 * (Real.sin ((θ₁ - θ₂) / 2)) ^ 2) * (4 * (Real.sin ((θ₁ - θ₃) / 2)) ^ 2) * (4 * (Real.sin ((θ₁ - θ₄) / 2)) ^ 2) * (4 * (Real.sin ((θ₂ - θ₃) / 2)) ^ 2) * (4 * (Real.sin ((θ₂ - θ₄) / 2)) ^ 2) * (4 * (Real.sin ((θ₃ - θ₄) / 2)) ^ 2)) = (fun θ₄ => (4 * (Real.sin ((θ₁ - θ₂) / 2)) ^ 2) * (4 * (Real.sin ((θ₁ - θ₃) / 2)) ^ 2) * (4 * (Real.sin ((θ₂ - θ₃) / 2)) ^ 2) * ((4 * (Real.sin ((θ₁ - θ₄) / 2)) ^ 2) * (4 * (Real.sin ((θ₂ - θ₄) / 2)) ^ 2) * (4 * (Real.sin ((θ₃ - θ₄) / 2)) ^ 2))) by funext θ₄; ring]
+          rw [intervalIntegral.integral_const_mul ((4 * (Real.sin ((θ₁ - θ₂) / 2)) ^ 2) * (4 * (Real.sin ((θ₁ - θ₃) / 2)) ^ 2) * (4 * (Real.sin ((θ₂ - θ₃) / 2)) ^ 2)) (fun θ₄ => (4 * (Real.sin ((θ₁ - θ₄) / 2)) ^ 2) * (4 * (Real.sin ((θ₂ - θ₄) / 2)) ^ 2) * (4 * (Real.sin ((θ₃ - θ₄) / 2)) ^ 2))]
+          rw [hinner θ₁ θ₂ θ₃]
+    _ = 384 * Real.pi ^ 4 := by
+          rw [show 384 * Real.pi ^ 4 = ∫ θ₁ in (0 : ℝ)..(2 * Real.pi), 192 * Real.pi ^ 3 by rw [intervalIntegral.integral_const]; ring]
+          apply intervalIntegral.integral_congr
+          intro θ₁ hθ₁
+          dsimp only
+          rw [su4_theta1_sum θ₁]
+
 end QM
