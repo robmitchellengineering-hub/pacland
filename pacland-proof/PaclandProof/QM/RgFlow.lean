@@ -450,6 +450,16 @@ theorem running_mass_positivity_of_monotone {mass : ℕ → ℝ} (Δ : ℝ)
   · exact hbase
   · exact le_trans ih (hmono k)
 
+/-- **The Balaban multiscale hypothesis assembles from its pieces** — pointwise n-point convergence,
+a monotone running mass with `Δ ≤ mass 0`, and a positive mass limit discharge `balabanMultiscaleHypothesis`.
+The honest assembly of the three conjuncts (the running-mass positivity via `running_mass_positivity_of_monotone`). -/
+theorem balaban_multiscale_of_pieces {inner : ℕ → (ℕ → ℝ) → (ℕ → ℝ) → ℝ} {mass : ℕ → ℝ} (Δ : ℝ)
+    (hconv : ∃ innerLim : (ℕ → ℝ) → (ℕ → ℝ) → ℝ, ∀ f g, Filter.Tendsto (fun k => inner k f g) Filter.atTop (nhds (innerLim f g)))
+    (hmono : ∀ k, mass k ≤ mass (k + 1)) (hbase : Δ ≤ mass 0)
+    (hlim : ∃ mlim : ℝ, Filter.Tendsto mass Filter.atTop (nhds mlim) ∧ 0 < mlim) :
+    balabanMultiscaleHypothesis inner mass Δ := by
+  refine ⟨hconv, running_mass_positivity_of_monotone Δ hmono hbase, hlim⟩
+
 noncomputable def blockSpinPow {G : Type*} [CommGroup G] (U : ℕ → G) : ℕ → ℕ → G
   | 0 => U
   | k+1 => QM.blockSpin (blockSpinPow U k)
