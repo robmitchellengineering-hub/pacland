@@ -882,4 +882,33 @@ theorem su4_weyl_normalization :
           dsimp only
           rw [su4_theta1_sum θ₁]
 
+
+/-- **The 4θ-moment vanishes** — `∫₀^{2π} cos(4θ−d) = 0`, via the antiderivative `sin(4θ−d)/4`
+and the 2π-periodic reduction. The four-cos product seed for the N=5 Selberg recursion. -/
+theorem integral_cos_four_mul_sub_zero (d : ℝ) :
+    (∫ θ in (0 : ℝ)..(2 * Real.pi), Real.cos (4 * θ - d)) = 0 := by
+  have hderiv : ∀ x ∈ Set.uIcc (0 : ℝ) (2 * Real.pi), HasDerivAt (fun θ => Real.sin (4 * θ - d) / 4) (Real.cos (4 * x - d)) x := by
+    intro x hx
+    have hd : HasDerivAt (fun θ => 4 * θ - d) 4 x := by
+      simpa [sub_eq_add_neg] using ((hasDerivAt_id x).const_mul 4).sub_const d
+    have hsin := Real.hasDerivAt_sin (4 * x - d)
+    have hcomp := HasDerivAt.comp x hsin hd
+    have hdiv := hcomp.div_const 4
+    simpa [mul_comm] using hdiv
+  have hint : IntervalIntegrable (fun θ => Real.cos (4 * θ - d)) MeasureTheory.volume 0 (2 * Real.pi) := by
+    exact @Continuous.intervalIntegrable ℝ _ MeasureTheory.volume _ (fun θ : ℝ => Real.cos (4 * θ - d)) (by fun_prop) 0 (2 * Real.pi)
+  rw [intervalIntegral.integral_eq_sub_of_hasDerivAt hderiv hint]
+  rw [show 4 * (2 * Real.pi) - d = 2 * Real.pi + (2 * Real.pi + (2 * Real.pi + (2 * Real.pi - d))) by ring]
+  rw [Real.sin_add]
+  rw [Real.sin_two_pi, Real.cos_two_pi]
+  rw [Real.sin_add]
+  rw [Real.sin_two_pi, Real.cos_two_pi]
+  rw [Real.sin_add]
+  rw [Real.sin_two_pi, Real.cos_two_pi]
+  rw [Real.sin_sub]
+  rw [Real.sin_two_pi, Real.cos_two_pi]
+  rw [show 4 * (0 : ℝ) - d = -d by ring]
+  rw [Real.sin_neg]
+  ring
+
 end QM
