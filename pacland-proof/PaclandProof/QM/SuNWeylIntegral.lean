@@ -150,4 +150,31 @@ theorem weyl_weight_eq_prod_normSq_sub {N : ℕ} (θ : Fin N → ℝ) :
   rw [four_sin_sq_eq_normSq_sub_exp (θ j) (θ i)]
 
 
+/-- **The SU(2) off-diagonal Weyl orthogonality** — `∫₀^{2π} cos(2θ)·4·sin²θ dθ = −2π`. This is the
+SU(2) seed of the general-N `∫ e^{i(θⱼ−θₖ)}·|Δ|² dθ = −N!·(2π)^{N−1}/N` (the off-diagonal term that
+cancels the diagonal `∫|Δ|² = N!·(2π)^{N−1}` to give `∫|Tr U|² dU = 1`). -/
+theorem su2_off_diagonal_orthogonality :
+    (∫ θ in (0 : ℝ)..(2 * Real.pi), Real.cos (2 * θ) * (4 * (Real.sin θ) ^ 2)) = -2 * Real.pi := by
+  rw [show (fun θ : ℝ => Real.cos (2 * θ) * (4 * (Real.sin θ) ^ 2)) = (fun θ => 8 * (Real.sin θ) ^ 2 * (Real.cos θ) ^ 2 - 4 * (Real.sin θ) ^ 2) by
+    funext θ
+    rw [Real.cos_two_mul']
+    nlinarith [Real.sin_sq_add_cos_sq θ]]
+  calc
+    (∫ θ in (0 : ℝ)..(2 * Real.pi), 8 * (Real.sin θ) ^ 2 * (Real.cos θ) ^ 2 - 4 * (Real.sin θ) ^ 2)
+        = -2 * Real.pi := by
+      rw [intervalIntegral.integral_sub]
+      · rw [show (fun θ : ℝ => 8 * (Real.sin θ) ^ 2 * (Real.cos θ) ^ 2) = (fun θ => 8 * ((Real.sin θ) ^ 2 * (Real.cos θ) ^ 2)) by funext θ; ring]
+        rw [intervalIntegral.integral_const_mul]
+        rw [show (fun θ : ℝ => 4 * (Real.sin θ) ^ 2) = (fun θ => 4 * ((Real.sin θ) ^ 2)) by funext θ; ring]
+        rw [intervalIntegral.integral_const_mul]
+        rw [integral_sin_sq_mul_cos_sq, integral_sin_sq]
+        ring_nf
+        rw [show Real.sin (Real.pi * 8) = 0 by simpa [mul_comm] using Real.sin_nat_mul_pi 8]
+        rw [show Real.cos (Real.pi * 2) = 1 by simpa [mul_comm] using Real.cos_nat_mul_pi 2]
+        rw [show Real.sin (Real.pi * 2) = 0 by simpa [mul_comm] using Real.sin_nat_mul_pi 2]
+        norm_num
+      · exact (by fun_prop : Continuous (fun θ : ℝ => 8 * (Real.sin θ) ^ 2 * (Real.cos θ) ^ 2)).intervalIntegrable _ _
+      · exact (by fun_prop : Continuous (fun θ : ℝ => 4 * (Real.sin θ) ^ 2)).intervalIntegrable _ _
+
+
 end QM
