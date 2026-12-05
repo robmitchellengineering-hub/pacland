@@ -1127,4 +1127,37 @@ theorem integral_cos_five_mul_sub_zero (d : ℝ) :
   rw [Real.sin_neg]
   ring
 
+
+/-- **The cos⁵ moment vanishes** — `∫₀^{2π} cos⁵(θ−a) = 0`, via `cos(5x)` + `cos(3x)` expansions and the 1θ/3θ/5θ-moments.
+The seed for the sin²·cos⁵ moment of the Selberg recursion. -/
+theorem suN_inner_cos_five_sub (a : ℝ) :
+    (∫ θ in (0 : ℝ)..(2 * Real.pi), (Real.cos (θ - a)) ^ 5) = 0 := by
+  rw [show (fun θ : ℝ => (Real.cos (θ - a)) ^ 5) = (fun θ => (10 / 16) * Real.cos (θ - a) + (5 / 16) * Real.cos (3 * (θ - a)) + (1 / 16) * Real.cos (5 * (θ - a))) by
+    funext θ
+    have h3 := Real.cos_three_mul (θ - a)
+    have h5 : Real.cos (5 * (θ - a)) = 16 * (Real.cos (θ - a)) ^ 5 - 20 * (Real.cos (θ - a)) ^ 3 + 5 * Real.cos (θ - a) := by
+      have h32 := Real.cos_add (3 * (θ - a)) (2 * (θ - a))
+      rw [show 3 * (θ - a) + 2 * (θ - a) = 5 * (θ - a) by ring] at h32
+      rw [h32, Real.cos_three_mul (θ - a), Real.cos_two_mul (θ - a), Real.sin_three_mul (θ - a), Real.sin_two_mul (θ - a)]
+      ring_nf
+      rw [show (Real.sin (θ - a)) ^ 4 = ((Real.sin (θ - a)) ^ 2) ^ 2 by ring]
+      rw [Real.sin_sq (θ - a)]
+      ring_nf
+    calc
+      (Real.cos (θ - a)) ^ 5 = 1 / 16 * (16 * (Real.cos (θ - a)) ^ 5) := by ring
+      _ = 1 / 16 * (Real.cos (5 * (θ - a)) + 20 * (Real.cos (θ - a)) ^ 3 - 5 * Real.cos (θ - a)) := by rw [h5]; ring
+      _ = 1 / 16 * (Real.cos (5 * (θ - a)) + 5 * (Real.cos (3 * (θ - a)) + 3 * Real.cos (θ - a)) - 5 * Real.cos (θ - a)) := by rw [h3]; ring
+      _ = 10 / 16 * Real.cos (θ - a) + 5 / 16 * Real.cos (3 * (θ - a)) + 1 / 16 * Real.cos (5 * (θ - a)) := by ring]
+  rw [intervalIntegral.integral_add (a := (0 : ℝ)) (b := 2 * Real.pi) (f := fun θ => (10 / 16) * Real.cos (θ - a) + (5 / 16) * Real.cos (3 * (θ - a))) (g := fun θ => (1 / 16) * Real.cos (5 * (θ - a))) (by exact @Continuous.intervalIntegrable ℝ _ MeasureTheory.volume _ (fun θ : ℝ => (10 / 16) * Real.cos (θ - a) + (5 / 16) * Real.cos (3 * (θ - a))) (by fun_prop) 0 (2 * Real.pi)) (by exact @Continuous.intervalIntegrable ℝ _ MeasureTheory.volume _ (fun θ : ℝ => (1 / 16) * Real.cos (5 * (θ - a))) (by fun_prop) 0 (2 * Real.pi))]
+  rw [intervalIntegral.integral_add (a := (0 : ℝ)) (b := 2 * Real.pi) (f := fun θ => (10 / 16) * Real.cos (θ - a)) (g := fun θ => (5 / 16) * Real.cos (3 * (θ - a))) (by exact @Continuous.intervalIntegrable ℝ _ MeasureTheory.volume _ (fun θ : ℝ => (10 / 16) * Real.cos (θ - a)) (by fun_prop) 0 (2 * Real.pi)) (by exact @Continuous.intervalIntegrable ℝ _ MeasureTheory.volume _ (fun θ : ℝ => (5 / 16) * Real.cos (3 * (θ - a))) (by fun_prop) 0 (2 * Real.pi))]
+  rw [intervalIntegral.integral_const_mul (10 / 16 : ℝ) (fun θ => Real.cos (θ - a))]
+  rw [integral_cos_sub_zero a]
+  rw [intervalIntegral.integral_const_mul (5 / 16 : ℝ) (fun θ => Real.cos (3 * (θ - a)))]
+  rw [show (fun θ : ℝ => Real.cos (3 * (θ - a))) = (fun θ => Real.cos (3 * θ - 3 * a)) by funext θ; ring]
+  rw [integral_cos_three_mul_sub_zero (3 * a)]
+  rw [intervalIntegral.integral_const_mul (1 / 16 : ℝ) (fun θ => Real.cos (5 * (θ - a)))]
+  rw [show (fun θ : ℝ => Real.cos (5 * (θ - a))) = (fun θ => Real.cos (5 * θ - 5 * a)) by funext θ; ring]
+  rw [integral_cos_five_mul_sub_zero (5 * a)]
+  ring
+
 end QM
