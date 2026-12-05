@@ -438,4 +438,19 @@ theorem integral_cos_sub_sq (a : ℝ) :
   rw [hcos2a]
   ring
 
+
+/-- **The SU(N) inner cos-moment** — `∫₀^{2π} 4·sin²((θ−a)/2)·cos(θ−a) = −2π` (the one-factor
+off-diagonal seed, `4·sin² = 2−2·cos`). The Selberg recursion's second-moment component. -/
+theorem suN_inner_cos_mul (a : ℝ) :
+    (∫ θ in (0 : ℝ)..(2 * Real.pi), 4 * (Real.sin ((θ - a) / 2)) ^ 2 * Real.cos (θ - a)) = -2 * Real.pi := by
+  rw [show (fun θ : ℝ => 4 * (Real.sin ((θ - a) / 2)) ^ 2 * Real.cos (θ - a)) = (fun θ => 2 * Real.cos (θ - a) - 2 * (Real.cos (θ - a)) ^ 2) by funext θ; rw [Real.sin_sq_eq_half_sub ((θ - a) / 2)]; ring]
+  have hA : IntervalIntegrable (fun θ : ℝ => 2 * Real.cos (θ - a)) MeasureTheory.volume 0 (2 * Real.pi) := by exact @Continuous.intervalIntegrable ℝ _ MeasureTheory.volume _ (fun θ : ℝ => 2 * Real.cos (θ - a)) (by fun_prop) 0 (2 * Real.pi)
+  have hB : IntervalIntegrable (fun θ : ℝ => 2 * (Real.cos (θ - a)) ^ 2) MeasureTheory.volume 0 (2 * Real.pi) := by exact @Continuous.intervalIntegrable ℝ _ MeasureTheory.volume _ (fun θ : ℝ => 2 * (Real.cos (θ - a)) ^ 2) (by fun_prop) 0 (2 * Real.pi)
+  rw [intervalIntegral.integral_sub hA hB]
+  rw [intervalIntegral.integral_const_mul (2 : ℝ) (fun θ => Real.cos (θ - a))]
+  rw [integral_cos_sub_zero]
+  rw [intervalIntegral.integral_const_mul (2 : ℝ) (fun θ => (Real.cos (θ - a)) ^ 2)]
+  rw [integral_cos_sub_sq]
+  ring
+
 end QM
