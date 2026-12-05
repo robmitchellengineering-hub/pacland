@@ -453,4 +453,41 @@ theorem suN_inner_cos_mul (a : ℝ) :
   rw [integral_cos_sub_sq]
   ring
 
+
+/-- **The SU(3) Selberg normalization** — the N=3 squared-Vandermonde integral `∫∏_{j<k} 4·sin²((θⱼ−θₖ)/2) = 48π³`,
+via the two-factor seed `suN_two_factor_normalization` (inner θ₃) then `suN_inner_normalization` + `suN_inner_cos_mul`
+(outer θ₁,θ₂). The N=3 rung of the general-N Selberg recursion `N!·(2π)ᴺ`. -/
+theorem su3_weyl_normalization :
+    (∫ θ₁ in (0 : ℝ)..(2 * Real.pi), ∫ θ₂ in (0 : ℝ)..(2 * Real.pi), ∫ θ₃ in (0 : ℝ)..(2 * Real.pi),
+      (4 * (Real.sin ((θ₁ - θ₂) / 2)) ^ 2) * (4 * (Real.sin ((θ₁ - θ₃) / 2)) ^ 2) * (4 * (Real.sin ((θ₂ - θ₃) / 2)) ^ 2))
+      = 48 * Real.pi ^ 3 := by
+  have hinner : ∀ θ₁ θ₂, (∫ θ₃ in (0 : ℝ)..(2 * Real.pi), (4 * (Real.sin ((θ₁ - θ₃) / 2)) ^ 2) * (4 * (Real.sin ((θ₂ - θ₃) / 2)) ^ 2)) = 8 * Real.pi + 4 * Real.pi * Real.cos (θ₁ - θ₂) := by
+    intro θ₁ θ₂
+    rw [show (fun θ₃ : ℝ => (4 * (Real.sin ((θ₁ - θ₃) / 2)) ^ 2) * (4 * (Real.sin ((θ₂ - θ₃) / 2)) ^ 2)) = (fun θ₃ => (4 * (Real.sin ((θ₃ - θ₁) / 2)) ^ 2) * (4 * (Real.sin ((θ₃ - θ₂) / 2)) ^ 2)) by
+      funext θ₃
+      rw [show (θ₁ - θ₃) / 2 = -((θ₃ - θ₁) / 2) by ring]
+      rw [show (θ₂ - θ₃) / 2 = -((θ₃ - θ₂) / 2) by ring]
+      simp [Real.sin_neg]]
+    exact suN_two_factor_normalization θ₁ θ₂
+  calc
+    (∫ θ₁ in (0 : ℝ)..(2 * Real.pi), ∫ θ₂ in (0 : ℝ)..(2 * Real.pi), ∫ θ₃ in (0 : ℝ)..(2 * Real.pi), (4 * (Real.sin ((θ₁ - θ₂) / 2)) ^ 2) * (4 * (Real.sin ((θ₁ - θ₃) / 2)) ^ 2) * (4 * (Real.sin ((θ₂ - θ₃) / 2)) ^ 2))
+        = ∫ θ₁ in (0 : ℝ)..(2 * Real.pi), ∫ θ₂ in (0 : ℝ)..(2 * Real.pi), (4 * (Real.sin ((θ₁ - θ₂) / 2)) ^ 2) * (8 * Real.pi + 4 * Real.pi * Real.cos (θ₁ - θ₂)) := by
+          congr 1; funext θ₁; congr 1; funext θ₂
+          rw [show (fun θ₃ : ℝ => (4 * (Real.sin ((θ₁ - θ₂) / 2)) ^ 2) * (4 * (Real.sin ((θ₁ - θ₃) / 2)) ^ 2) * (4 * (Real.sin ((θ₂ - θ₃) / 2)) ^ 2)) = (fun θ₃ => (4 * (Real.sin ((θ₁ - θ₂) / 2)) ^ 2) * ((4 * (Real.sin ((θ₁ - θ₃) / 2)) ^ 2) * (4 * (Real.sin ((θ₂ - θ₃) / 2)) ^ 2))) by funext θ₃; ring]
+          rw [intervalIntegral.integral_const_mul (4 * (Real.sin ((θ₁ - θ₂) / 2)) ^ 2) (fun θ₃ => (4 * (Real.sin ((θ₁ - θ₃) / 2)) ^ 2) * (4 * (Real.sin ((θ₂ - θ₃) / 2)) ^ 2))]
+          rw [hinner θ₁ θ₂]
+    _ = ∫ θ₁ in (0 : ℝ)..(2 * Real.pi), (8 * Real.pi * 4 * Real.pi + 4 * Real.pi * (-2 * Real.pi)) := by
+          congr 1; funext θ₁
+          rw [show (fun θ₂ : ℝ => (4 * (Real.sin ((θ₁ - θ₂) / 2)) ^ 2) * (8 * Real.pi + 4 * Real.pi * Real.cos (θ₁ - θ₂))) = (fun θ₂ => 8 * Real.pi * (4 * (Real.sin ((θ₁ - θ₂) / 2)) ^ 2) + 4 * Real.pi * ((4 * (Real.sin ((θ₁ - θ₂) / 2)) ^ 2) * Real.cos (θ₁ - θ₂))) by funext θ₂; ring]
+          rw [intervalIntegral.integral_add (a := (0 : ℝ)) (b := 2 * Real.pi) (f := fun θ₂ => 8 * Real.pi * (4 * (Real.sin ((θ₁ - θ₂) / 2)) ^ 2)) (g := fun θ₂ => 4 * Real.pi * ((4 * (Real.sin ((θ₁ - θ₂) / 2)) ^ 2) * Real.cos (θ₁ - θ₂))) (by exact @Continuous.intervalIntegrable ℝ _ MeasureTheory.volume _ (fun θ₂ : ℝ => 8 * Real.pi * (4 * (Real.sin ((θ₁ - θ₂) / 2)) ^ 2)) (by fun_prop) 0 (2 * Real.pi)) (by exact @Continuous.intervalIntegrable ℝ _ MeasureTheory.volume _ (fun θ₂ : ℝ => 4 * Real.pi * ((4 * (Real.sin ((θ₁ - θ₂) / 2)) ^ 2) * Real.cos (θ₁ - θ₂))) (by fun_prop) 0 (2 * Real.pi))]
+          rw [intervalIntegral.integral_const_mul (8 * Real.pi) (fun θ₂ => (4 * (Real.sin ((θ₁ - θ₂) / 2)) ^ 2))]
+          rw [intervalIntegral.integral_const_mul (4 * Real.pi) (fun θ₂ => (4 * (Real.sin ((θ₁ - θ₂) / 2)) ^ 2) * Real.cos (θ₁ - θ₂))]
+          rw [show (fun x : ℝ => 4 * (Real.sin ((θ₁ - x) / 2)) ^ 2) = (fun x => 4 * (Real.sin ((x - θ₁) / 2)) ^ 2) by funext x; rw [show (θ₁ - x) / 2 = -((x - θ₁) / 2) by ring]; simp [Real.sin_neg]]
+          rw [show (fun x : ℝ => (4 * (Real.sin ((θ₁ - x) / 2)) ^ 2) * Real.cos (θ₁ - x)) = (fun x => (4 * (Real.sin ((x - θ₁) / 2)) ^ 2) * Real.cos (x - θ₁)) by funext x; rw [show (θ₁ - x) / 2 = -((x - θ₁) / 2) by ring, show θ₁ - x = -(x - θ₁) by ring, Real.sin_neg, Real.cos_neg]; ring]
+          rw [suN_inner_normalization θ₁, suN_inner_cos_mul θ₁]
+          ring
+    _ = 48 * Real.pi ^ 3 := by
+          rw [intervalIntegral.integral_const]
+          ring
+
 end QM
