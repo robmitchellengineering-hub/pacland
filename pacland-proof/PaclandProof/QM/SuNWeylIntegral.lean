@@ -354,4 +354,54 @@ theorem su2_character_weyl_orthonormal {j k : ℕ} :
   rw [intervalIntegral.integral_const_mul (2 / Real.pi) (fun x => Real.sin ((2 * (j : ℝ) + 1) * x) * Real.sin ((2 * (k : ℝ) + 1) * x))]
   simpa [Nat.cast_add, Nat.cast_mul, Nat.cast_one] using su2_character_orthonormal (n := 2 * j) (m := 2 * k)
 
+theorem integral_cos_sub_zero (a : ℝ) :
+    (∫ θ in (0 : ℝ)..(2 * Real.pi), Real.cos (θ - a)) = 0 := by
+  rw [show (fun θ : ℝ => Real.cos (θ - a)) = (fun θ => Real.cos θ * Real.cos a + Real.sin θ * Real.sin a) by
+    funext θ
+    rw [Real.cos_sub]]
+  simp [intervalIntegral.integral_add, intervalIntegral.integral_mul_const, integral_cos, integral_sin, mul_comm]
+  rw [show Real.sin (Real.pi * 2) = 0 by simpa [mul_comm] using Real.sin_nat_mul_pi 2]
+  rw [show Real.cos (Real.pi * 2) = 1 by simpa [mul_comm] using Real.cos_nat_mul_pi 2]
+  norm_num
+
+theorem suN_two_factor_normalization (a b : ℝ) :
+    (∫ θ in (0 : ℝ)..(2 * Real.pi), (4 * (Real.sin ((θ - a) / 2)) ^ 2) * (4 * (Real.sin ((θ - b) / 2)) ^ 2)) = 8 * Real.pi + 4 * Real.pi * Real.cos (a - b) := by
+  rw [show (fun θ : ℝ => (4 * (Real.sin ((θ - a) / 2)) ^ 2) * (4 * (Real.sin ((θ - b) / 2)) ^ 2)) = (fun θ => 4 - 4 * Real.cos (θ - a) - 4 * Real.cos (θ - b) + 4 * Real.cos (θ - a) * Real.cos (θ - b)) by
+    funext θ
+    rw [Real.sin_sq_eq_half_sub ((θ - a) / 2), Real.sin_sq_eq_half_sub ((θ - b) / 2)]
+    ring]
+  have h1 : (∫ θ in (0 : ℝ)..(2 * Real.pi), (4 : ℝ)) = 8 * Real.pi := by
+    rw [intervalIntegral.integral_const (4 : ℝ)]
+    ring
+  have h2 : (∫ θ in (0 : ℝ)..(2 * Real.pi), 4 * Real.cos (θ - a)) = 0 := by
+    rw [intervalIntegral.integral_const_mul (4 : ℝ) (fun θ => Real.cos (θ - a))]
+    rw [integral_cos_sub_zero]
+    norm_num
+  have h3 : (∫ θ in (0 : ℝ)..(2 * Real.pi), 4 * Real.cos (θ - b)) = 0 := by
+    rw [intervalIntegral.integral_const_mul (4 : ℝ) (fun θ => Real.cos (θ - b))]
+    rw [integral_cos_sub_zero]
+    norm_num
+  have h4 : (∫ θ in (0 : ℝ)..(2 * Real.pi), 4 * Real.cos (θ - a) * Real.cos (θ - b)) = 4 * Real.pi * Real.cos (a - b) := by
+    rw [show (fun θ : ℝ => 4 * Real.cos (θ - a) * Real.cos (θ - b)) = (fun θ => 4 * (Real.cos (θ - a) * Real.cos (θ - b))) by funext θ; ring]
+    rw [intervalIntegral.integral_const_mul (4 : ℝ) (fun θ => Real.cos (θ - a) * Real.cos (θ - b))]
+    rw [integral_cos_sub_mul_cos_sub]
+    ring
+  have hA : IntervalIntegrable (fun θ : ℝ => 4 - 4 * Real.cos (θ - a) - 4 * Real.cos (θ - b)) MeasureTheory.volume 0 (2 * Real.pi) := by
+    exact @Continuous.intervalIntegrable ℝ _ MeasureTheory.volume _ (fun θ : ℝ => 4 - 4 * Real.cos (θ - a) - 4 * Real.cos (θ - b)) (by fun_prop) 0 (2 * Real.pi)
+  have hB : IntervalIntegrable (fun θ : ℝ => 4 * Real.cos (θ - a) * Real.cos (θ - b)) MeasureTheory.volume 0 (2 * Real.pi) := by
+    exact @Continuous.intervalIntegrable ℝ _ MeasureTheory.volume _ (fun θ : ℝ => 4 * Real.cos (θ - a) * Real.cos (θ - b)) (by fun_prop) 0 (2 * Real.pi)
+  have hC : IntervalIntegrable (fun θ : ℝ => 4 - 4 * Real.cos (θ - a)) MeasureTheory.volume 0 (2 * Real.pi) := by
+    exact @Continuous.intervalIntegrable ℝ _ MeasureTheory.volume _ (fun θ : ℝ => 4 - 4 * Real.cos (θ - a)) (by fun_prop) 0 (2 * Real.pi)
+  have hD : IntervalIntegrable (fun θ : ℝ => 4 * Real.cos (θ - b)) MeasureTheory.volume 0 (2 * Real.pi) := by
+    exact @Continuous.intervalIntegrable ℝ _ MeasureTheory.volume _ (fun θ : ℝ => 4 * Real.cos (θ - b)) (by fun_prop) 0 (2 * Real.pi)
+  have hE : IntervalIntegrable (fun θ : ℝ => (4 : ℝ)) MeasureTheory.volume 0 (2 * Real.pi) := by
+    exact @Continuous.intervalIntegrable ℝ _ MeasureTheory.volume _ (fun θ : ℝ => (4 : ℝ)) continuous_const 0 (2 * Real.pi)
+  have hF : IntervalIntegrable (fun θ : ℝ => 4 * Real.cos (θ - a)) MeasureTheory.volume 0 (2 * Real.pi) := by
+    exact @Continuous.intervalIntegrable ℝ _ MeasureTheory.volume _ (fun θ : ℝ => 4 * Real.cos (θ - a)) (by fun_prop) 0 (2 * Real.pi)
+  rw [intervalIntegral.integral_add (a := (0 : ℝ)) (b := 2 * Real.pi) hA hB]
+  rw [intervalIntegral.integral_sub (a := (0 : ℝ)) (b := 2 * Real.pi) hC hD]
+  rw [intervalIntegral.integral_sub (a := (0 : ℝ)) (b := 2 * Real.pi) hE hF]
+  rw [h1, h2, h3, h4]
+  ring
+
 end QM
