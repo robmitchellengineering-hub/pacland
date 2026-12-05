@@ -1491,6 +1491,36 @@ theorem wilson_kernel_quadratic_nonneg {m : ℕ} [NeZero m] (θ : Fin m → ℝ)
   exact (QM.wilson_kernel_posdef θ β hβ) (WithLp.ofLp χ)
 
 
+/-- **The honest measure Cauchy–Schwarz** (replacing the ℓ² `fss_join`'s `⟪f,Θf⟫ ≤ ⟪f,f⟫`): for a
+measure-preserving reflection `Θ`, the reflected correlation is bounded by the second moment,
+`∫ f·f∘Θ ∂μ ≤ ∫ f² ∂μ`, via the pointwise AM-GM `2·f·f∘Θ ≤ f² + (f∘Θ)²` plus the `Θ`-invariance
+`∫ (f∘Θ)² = ∫ f²`. The Wilson kernel is PSD, not an isometry, so this measure form (not the ℓ² form)
+is the honest volume-uniform input. -/
+theorem reflection_measure_covariance_bound {α : Type*} [MeasurableSpace α]
+    (μ : MeasureTheory.Measure α) (Θ : α → α) (hΘemb : MeasurableEmbedding Θ) (hΘ : MeasureTheory.MeasurePreserving Θ μ μ)
+    (f : α → ℝ) (hf : MeasureTheory.AEStronglyMeasurable f μ)
+    (hfsq : MeasureTheory.Integrable (fun x => f x ^ 2) μ)
+    (hfmul : MeasureTheory.Integrable (fun x => f x * f (Θ x)) μ) :
+    ∫ x, f x * f (Θ x) ∂μ ≤ ∫ x, f x ^ 2 ∂μ := by
+  have hpoint : (fun x : α => 2 * (f x * f (Θ x))) ≤ (fun x => f x ^ 2 + (f (Θ x)) ^ 2) := by
+    intro x
+    nlinarith [sq_nonneg (f x - f (Θ x))]
+  have hfsq_meas : MeasureTheory.AEStronglyMeasurable (fun x : α => f x ^ 2) μ := hf.pow 2
+  have hfsqΘ : MeasureTheory.Integrable (fun x : α => (f (Θ x)) ^ 2) μ := by
+    exact (hΘ.integrable_comp hfsq_meas).mpr hfsq
+  have hΘinv : ∫ x, (f (Θ x)) ^ 2 ∂μ = ∫ x, f x ^ 2 ∂μ := by
+    simpa using (MeasureTheory.MeasurePreserving.integral_comp hΘ hΘemb (fun y : α => f y ^ 2))
+  have hsum : MeasureTheory.Integrable (fun x : α => f x ^ 2 + (f (Θ x)) ^ 2) μ := hfsq.add hfsqΘ
+  have hmono := MeasureTheory.integral_mono (μ := μ) (f := fun x : α => 2 * (f x * f (Θ x))) (g := fun x => f x ^ 2 + (f (Θ x)) ^ 2)
+    (hfmul.const_mul 2) hsum hpoint
+  have hmul : ∫ x, 2 * (f x * f (Θ x)) ∂μ = 2 * (∫ x, f x * f (Θ x) ∂μ) := by
+    rw [MeasureTheory.integral_const_mul (2 : ℝ) (fun x => f x * f (Θ x))]
+  have hadd : ∫ x, f x ^ 2 + (f (Θ x)) ^ 2 ∂μ = ∫ x, f x ^ 2 ∂μ + ∫ x, (f (Θ x)) ^ 2 ∂μ := by
+    rw [MeasureTheory.integral_add hfsq hfsqΘ]
+  rw [hmul, hadd, hΘinv] at hmono
+  nlinarith
+
+
 end FSSGaussianDomination
 
 end
