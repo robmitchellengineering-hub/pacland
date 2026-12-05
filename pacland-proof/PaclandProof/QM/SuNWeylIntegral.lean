@@ -177,4 +177,16 @@ theorem su2_off_diagonal_orthogonality :
       · exact (by fun_prop : Continuous (fun θ : ℝ => 4 * (Real.sin θ) ^ 2)).intervalIntegrable _ _
 
 
+/-- **The N=3 `weyl_weight` is the product of the three pairwise factors** — `4·sin²((θ₁−θ₀)/2)·4·sin²((θ₂−θ₀)/2)·4·sin²((θ₂−θ₁)/2)`,
+the SU(3) squared-Vandermonde weight (the first general-N case). -/
+theorem weyl_weight_three (θ : Fin 3 → ℝ) :
+    weyl_weight θ = (4 * (Real.sin ((θ 1 - θ 0) / 2)) ^ 2) * (4 * (Real.sin ((θ 2 - θ 0) / 2)) ^ 2) * (4 * (Real.sin ((θ 2 - θ 1) / 2)) ^ 2) := by
+  unfold weyl_weight
+  rw [Fin.prod_univ_three]
+  rw [show Finset.Ioi (0 : Fin 3) = ({1, 2} : Finset (Fin 3)) by decide]
+  rw [show Finset.Ioi (1 : Fin 3) = ({2} : Finset (Fin 3)) by decide]
+  rw [show Finset.Ioi (2 : Fin 3) = (∅ : Finset (Fin 3)) by decide]
+  simp [mul_assoc, mul_left_comm, mul_comm]
+
+
 end QM
