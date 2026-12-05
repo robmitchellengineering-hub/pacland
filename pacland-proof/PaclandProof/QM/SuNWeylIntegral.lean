@@ -1082,4 +1082,18 @@ theorem suN_inner_cos_four_sub (a : ℝ) :
   rw [integral_cos_four_mul_sub_zero (4 * a)]
   ring
 
+
+/-- **The cos³ moment vanishes** — `∫₀^{2π} cos³(θ−a) = 0`, via `Real.cos_three_mul` + the 1θ/3θ-moments.
+The seed for the sin²·cos³ moment of the Selberg recursion. -/
+theorem suN_inner_cos_cub_sub (a : ℝ) :
+    (∫ θ in (0 : ℝ)..(2 * Real.pi), (Real.cos (θ - a)) ^ 3) = 0 := by
+  rw [show (fun θ : ℝ => (Real.cos (θ - a)) ^ 3) = (fun θ => (3 / 4) * Real.cos (θ - a) + (1 / 4) * Real.cos (3 * (θ - a))) by funext θ; have h := Real.cos_three_mul (θ - a); nlinarith]
+  rw [intervalIntegral.integral_add (a := (0 : ℝ)) (b := 2 * Real.pi) (f := fun θ => (3 / 4) * Real.cos (θ - a)) (g := fun θ => (1 / 4) * Real.cos (3 * (θ - a))) (by exact @Continuous.intervalIntegrable ℝ _ MeasureTheory.volume _ (fun θ : ℝ => (3 / 4) * Real.cos (θ - a)) (by fun_prop) 0 (2 * Real.pi)) (by exact @Continuous.intervalIntegrable ℝ _ MeasureTheory.volume _ (fun θ : ℝ => (1 / 4) * Real.cos (3 * (θ - a))) (by fun_prop) 0 (2 * Real.pi))]
+  rw [intervalIntegral.integral_const_mul (3 / 4 : ℝ) (fun θ => Real.cos (θ - a))]
+  rw [integral_cos_sub_zero a]
+  rw [intervalIntegral.integral_const_mul (1 / 4 : ℝ) (fun θ => Real.cos (3 * (θ - a)))]
+  rw [show (fun θ : ℝ => Real.cos (3 * (θ - a))) = (fun θ => Real.cos (3 * θ - 3 * a)) by funext θ; ring]
+  rw [integral_cos_three_mul_sub_zero (3 * a)]
+  ring
+
 end QM
