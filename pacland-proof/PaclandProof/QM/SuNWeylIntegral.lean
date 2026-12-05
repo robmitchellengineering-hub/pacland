@@ -643,4 +643,34 @@ theorem intervalIntegral_swap (f : ℝ → ℝ → ℝ)
   simp_rw [Prod.swap]
   rw [MeasureTheory.setIntegral_prod (fun z : ℝ × ℝ => f z.2 z.1) hf']
 
+
+/-- **The SU(3)-with-cos (1,3) moment** — `∫∏_{j<k≤3} 4·sin²((θⱼ−θₖ)/2)·cos(θ₁−θ₃) = −16π³`, via the
+`intervalIntegral_swap` θ₂↔θ₃ symmetry + `su3_weyl_normalization_with_cos`. -/
+theorem su3_weyl_normalization_with_cos_13 :
+    (∫ θ₁ in (0 : ℝ)..(2 * Real.pi), ∫ θ₂ in (0 : ℝ)..(2 * Real.pi), ∫ θ₃ in (0 : ℝ)..(2 * Real.pi),
+      (4 * (Real.sin ((θ₁ - θ₂) / 2)) ^ 2) * (4 * (Real.sin ((θ₁ - θ₃) / 2)) ^ 2) * (4 * (Real.sin ((θ₂ - θ₃) / 2)) ^ 2) * Real.cos (θ₁ - θ₃)) = -16 * Real.pi ^ 3 := by
+  have hswap : (∫ θ₁ in (0 : ℝ)..(2 * Real.pi), ∫ θ₂ in (0 : ℝ)..(2 * Real.pi), ∫ θ₃ in (0 : ℝ)..(2 * Real.pi), (4 * (Real.sin ((θ₁ - θ₂) / 2)) ^ 2) * (4 * (Real.sin ((θ₁ - θ₃) / 2)) ^ 2) * (4 * (Real.sin ((θ₂ - θ₃) / 2)) ^ 2) * Real.cos (θ₁ - θ₃)) = ∫ θ₁ in (0 : ℝ)..(2 * Real.pi), ∫ θ₂ in (0 : ℝ)..(2 * Real.pi), ∫ θ₃ in (0 : ℝ)..(2 * Real.pi), (4 * (Real.sin ((θ₁ - θ₂) / 2)) ^ 2) * (4 * (Real.sin ((θ₁ - θ₃) / 2)) ^ 2) * (4 * (Real.sin ((θ₂ - θ₃) / 2)) ^ 2) * Real.cos (θ₁ - θ₂) := by
+    apply intervalIntegral.integral_congr
+    intro θ₁ hθ₁
+    have hf : MeasureTheory.IntegrableOn (fun z : ℝ × ℝ => (4 * (Real.sin ((θ₁ - z.1) / 2)) ^ 2) * (4 * (Real.sin ((θ₁ - z.2) / 2)) ^ 2) * (4 * (Real.sin ((z.1 - z.2) / 2)) ^ 2) * Real.cos (θ₁ - z.2)) ((Set.Ioc (0 : ℝ) (2 * Real.pi)) ×ˢ (Set.Ioc (0 : ℝ) (2 * Real.pi))) (MeasureTheory.volume.prod MeasureTheory.volume) := by
+      have hcont : Continuous (fun z : ℝ × ℝ => (4 * (Real.sin ((θ₁ - z.1) / 2)) ^ 2) * (4 * (Real.sin ((θ₁ - z.2) / 2)) ^ 2) * (4 * (Real.sin ((z.1 - z.2) / 2)) ^ 2) * Real.cos (θ₁ - z.2)) := by fun_prop
+      have hIcc : MeasureTheory.IntegrableOn (fun z : ℝ × ℝ => (4 * (Real.sin ((θ₁ - z.1) / 2)) ^ 2) * (4 * (Real.sin ((θ₁ - z.2) / 2)) ^ 2) * (4 * (Real.sin ((z.1 - z.2) / 2)) ^ 2) * Real.cos (θ₁ - z.2)) (Set.Icc (0, 0) (2 * Real.pi, 2 * Real.pi)) (MeasureTheory.volume.prod MeasureTheory.volume) := hcont.integrableOn_Icc
+      exact hIcc.mono_set (by intro z hz; exact ⟨⟨le_of_lt hz.1.1, le_of_lt hz.2.1⟩, ⟨hz.1.2, hz.2.2⟩⟩)
+    have hf' : MeasureTheory.IntegrableOn (fun z : ℝ × ℝ => (4 * (Real.sin ((θ₁ - z.2) / 2)) ^ 2) * (4 * (Real.sin ((θ₁ - z.1) / 2)) ^ 2) * (4 * (Real.sin ((z.2 - z.1) / 2)) ^ 2) * Real.cos (θ₁ - z.1)) ((Set.Ioc (0 : ℝ) (2 * Real.pi)) ×ˢ (Set.Ioc (0 : ℝ) (2 * Real.pi))) (MeasureTheory.volume.prod MeasureTheory.volume) := by
+      have hcont : Continuous (fun z : ℝ × ℝ => (4 * (Real.sin ((θ₁ - z.2) / 2)) ^ 2) * (4 * (Real.sin ((θ₁ - z.1) / 2)) ^ 2) * (4 * (Real.sin ((z.2 - z.1) / 2)) ^ 2) * Real.cos (θ₁ - z.1)) := by fun_prop
+      have hIcc : MeasureTheory.IntegrableOn (fun z : ℝ × ℝ => (4 * (Real.sin ((θ₁ - z.2) / 2)) ^ 2) * (4 * (Real.sin ((θ₁ - z.1) / 2)) ^ 2) * (4 * (Real.sin ((z.2 - z.1) / 2)) ^ 2) * Real.cos (θ₁ - z.1)) (Set.Icc (0, 0) (2 * Real.pi, 2 * Real.pi)) (MeasureTheory.volume.prod MeasureTheory.volume) := hcont.integrableOn_Icc
+      exact hIcc.mono_set (by intro z hz; exact ⟨⟨le_of_lt hz.1.1, le_of_lt hz.2.1⟩, ⟨hz.1.2, hz.2.2⟩⟩)
+    change (∫ θ₂ in (0 : ℝ)..(2 * Real.pi), ∫ θ₃ in (0 : ℝ)..(2 * Real.pi), (4 * (Real.sin ((θ₁ - θ₂) / 2)) ^ 2) * (4 * (Real.sin ((θ₁ - θ₃) / 2)) ^ 2) * (4 * (Real.sin ((θ₂ - θ₃) / 2)) ^ 2) * Real.cos (θ₁ - θ₃)) = ∫ θ₂ in (0 : ℝ)..(2 * Real.pi), ∫ θ₃ in (0 : ℝ)..(2 * Real.pi), (4 * (Real.sin ((θ₁ - θ₂) / 2)) ^ 2) * (4 * (Real.sin ((θ₁ - θ₃) / 2)) ^ 2) * (4 * (Real.sin ((θ₂ - θ₃) / 2)) ^ 2) * Real.cos (θ₁ - θ₂)
+    rw [intervalIntegral_swap (fun θ₂ θ₃ => (4 * (Real.sin ((θ₁ - θ₂) / 2)) ^ 2) * (4 * (Real.sin ((θ₁ - θ₃) / 2)) ^ 2) * (4 * (Real.sin ((θ₂ - θ₃) / 2)) ^ 2) * Real.cos (θ₁ - θ₃)) hf hf']
+    apply intervalIntegral.integral_congr
+    intro θ₂ hθ₂
+    change (∫ x_1 in (0 : ℝ)..(2 * Real.pi), 4 * (Real.sin ((θ₁ - x_1) / 2)) ^ 2 * (4 * (Real.sin ((θ₁ - θ₂) / 2)) ^ 2) * (4 * (Real.sin ((x_1 - θ₂) / 2)) ^ 2) * Real.cos (θ₁ - θ₂)) = ∫ x_1 in (0 : ℝ)..(2 * Real.pi), 4 * (Real.sin ((θ₁ - θ₂) / 2)) ^ 2 * (4 * (Real.sin ((θ₁ - x_1) / 2)) ^ 2) * (4 * (Real.sin ((θ₂ - x_1) / 2)) ^ 2) * Real.cos (θ₁ - θ₂)
+    apply intervalIntegral.integral_congr
+    intro x_1 hx_1
+    dsimp only
+    rw [show (x_1 - θ₂) / 2 = -((θ₂ - x_1) / 2) by ring, Real.sin_neg]
+    ring
+  rw [hswap]
+  exact su3_weyl_normalization_with_cos
+
 end QM
