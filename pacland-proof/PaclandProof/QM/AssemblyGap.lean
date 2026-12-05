@@ -34,3 +34,27 @@ theorem assembly_gap_two_sides (n : ℕ) [NeZero n] (hn : 2 ≤ n) (c β : ℝ) 
   constructor
   · exact (suN_transfer_spectral_gap n hn β hβ).2
   · exact anyG_spectral_gap (GeneralG.G.su n) hn c β hc hβ
+
+/-- **The running mass's two-sided Taylor** — `x/2 ≤ 1 − e^(−x) ≤ x` for `0 ≤ x ≤ 1`.
+For the Casimir running mass `1 − e^(−h∨·e^(−cβ))` this sandwiches it between `h∨·e^(−cβ)/2` and
+`h∨·e^(−cβ)` (the weak-coupling/continuum-limit regime `h∨·e^(−cβ) ≤ 1`). A building block for the
+assembly-gap identification. -/
+theorem one_sub_exp_neg_le (x : ℝ) :
+    1 - Real.exp (-x) ≤ x := by
+  have h : 1 - x ≤ Real.exp (-x) := Real.one_sub_le_exp_neg x
+  linarith
+
+/-- The lower Taylor half `x/2 ≤ 1 − e^(−x)` for `0 ≤ x ≤ 1` (via `e^(−x) ≤ 1/(1+x) ≤ 1 − x/2`). -/
+theorem one_sub_exp_neg_ge_half (x : ℝ) (hx0 : 0 ≤ x) (hx1 : x ≤ 1) :
+    x / 2 ≤ 1 - Real.exp (-x) := by
+  have hpos : 0 < 1 + x := by nlinarith
+  have h_exp_le_inv : Real.exp (-x) ≤ (1 + x)⁻¹ := by
+    rw [Real.exp_neg]
+    exact (inv_le_inv₀ (Real.exp_pos x) hpos).mpr (by simpa [add_comm] using Real.add_one_le_exp x)
+  have h_inv_le : (1 + x)⁻¹ ≤ 1 - x / 2 := by
+    rw [inv_eq_one_div]
+    field_simp [hpos.ne']
+    nlinarith [sq_nonneg x, hx1]
+  have h_exp_le : Real.exp (-x) ≤ 1 - x / 2 := h_exp_le_inv.trans h_inv_le
+  linarith
+
