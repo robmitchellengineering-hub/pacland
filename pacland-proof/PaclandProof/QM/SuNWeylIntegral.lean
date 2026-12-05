@@ -1096,4 +1096,35 @@ theorem suN_inner_cos_cub_sub (a : ℝ) :
   rw [integral_cos_three_mul_sub_zero (3 * a)]
   ring
 
+
+/-- **The 5θ-moment vanishes** — `∫₀^{2π} cos(5θ−d) = 0`, via the antiderivative `sin(5θ−d)/5`
+and the 2π-periodic reduction. The seed for the cos⁵ moment. -/
+theorem integral_cos_five_mul_sub_zero (d : ℝ) :
+    (∫ θ in (0 : ℝ)..(2 * Real.pi), Real.cos (5 * θ - d)) = 0 := by
+  have hderiv : ∀ x ∈ Set.uIcc (0 : ℝ) (2 * Real.pi), HasDerivAt (fun θ => Real.sin (5 * θ - d) / 5) (Real.cos (5 * x - d)) x := by
+    intro x hx
+    have hd : HasDerivAt (fun θ => 5 * θ - d) 5 x := by
+      simpa [sub_eq_add_neg] using ((hasDerivAt_id x).const_mul 5).sub_const d
+    have hsin := Real.hasDerivAt_sin (5 * x - d)
+    have hcomp := HasDerivAt.comp x hsin hd
+    have hdiv := hcomp.div_const 5
+    simpa [mul_comm] using hdiv
+  have hint : IntervalIntegrable (fun θ => Real.cos (5 * θ - d)) MeasureTheory.volume 0 (2 * Real.pi) := by
+    exact @Continuous.intervalIntegrable ℝ _ MeasureTheory.volume _ (fun θ : ℝ => Real.cos (5 * θ - d)) (by fun_prop) 0 (2 * Real.pi)
+  rw [intervalIntegral.integral_eq_sub_of_hasDerivAt hderiv hint]
+  rw [show 5 * (2 * Real.pi) - d = 2 * Real.pi + (2 * Real.pi + (2 * Real.pi + (2 * Real.pi + (2 * Real.pi - d)))) by ring]
+  rw [Real.sin_add]
+  rw [Real.sin_two_pi, Real.cos_two_pi]
+  rw [Real.sin_add]
+  rw [Real.sin_two_pi, Real.cos_two_pi]
+  rw [Real.sin_add]
+  rw [Real.sin_two_pi, Real.cos_two_pi]
+  rw [Real.sin_add]
+  rw [Real.sin_two_pi, Real.cos_two_pi]
+  rw [Real.sin_sub]
+  rw [Real.sin_two_pi, Real.cos_two_pi]
+  rw [show 5 * (0 : ℝ) - d = -d by ring]
+  rw [Real.sin_neg]
+  ring
+
 end QM
