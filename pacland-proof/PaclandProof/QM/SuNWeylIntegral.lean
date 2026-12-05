@@ -280,4 +280,49 @@ theorem suN_inner_normalization (a : ℝ) :
   · exact (by fun_prop : Continuous (fun θ : ℝ => 2 * Real.cos (θ - a))).intervalIntegrable _ _
 
 
+/-- **The two-factor recursion seed** — `∫₀^{2π} cos(θ−a)·cos(θ−b) dθ = π·cos(a−b)`, via the
+product-to-sum identity. This is the key inner integral of the Selberg recursion toward
+`∫|Δ|² = N!·(2π)^{N−1}` and the off-diagonal orthogonality. -/
+theorem integral_cos_sub_mul_cos_sub (a b : ℝ) :
+    (∫ θ in (0 : ℝ)..(2 * Real.pi), Real.cos (θ - a) * Real.cos (θ - b)) = Real.pi * Real.cos (a - b) := by
+  rw [show (fun θ : ℝ => Real.cos (θ - a) * Real.cos (θ - b)) = (fun θ => (Real.cos (b - a) + Real.cos (2 * θ - a - b)) / 2) by
+    funext θ
+    have h1 : Real.cos ((θ - a) - (θ - b)) = Real.cos (θ - a) * Real.cos (θ - b) + Real.sin (θ - a) * Real.sin (θ - b) := Real.cos_sub (θ - a) (θ - b)
+    have h2 : Real.cos ((θ - a) + (θ - b)) = Real.cos (θ - a) * Real.cos (θ - b) - Real.sin (θ - a) * Real.sin (θ - b) := Real.cos_add (θ - a) (θ - b)
+    rw [show (θ - a) - (θ - b) = b - a by ring] at h1
+    rw [show (θ - a) + (θ - b) = 2 * θ - a - b by ring] at h2
+    nlinarith [h1, h2]]
+  rw [intervalIntegral.integral_div]
+  rw [intervalIntegral.integral_add]
+  · rw [intervalIntegral.integral_const]
+    have hc : (∫ θ in (0 : ℝ)..(2 * Real.pi), Real.cos (2 * θ - a - b)) = 0 := by
+      rw [intervalIntegral.integral_eq_sub_of_hasDerivAt (f := fun θ => Real.sin (2 * θ - a - b) / 2)
+        (by
+          intro θ hθ
+          have hd : HasDerivAt (fun θ : ℝ => 2 * θ - a - b) 2 θ := by
+            simpa [sub_eq_add_neg, mul_comm] using ((hasDerivAt_id θ).const_mul 2).sub_const (a + b)
+          simpa [div_eq_mul_inv, mul_assoc, mul_comm] using ((Real.hasDerivAt_sin (2 * θ - a - b)).comp θ hd).div_const 2)
+        (by exact (by fun_prop : Continuous (fun θ : ℝ => Real.cos (2 * θ - a - b))).intervalIntegrable _ _)]
+      have hsin4 : Real.sin (2 * (2 * Real.pi) - a - b) = -Real.sin (a + b) := by
+        rw [show 2 * (2 * Real.pi) - a - b = 2 * Real.pi + (2 * Real.pi - (a + b)) by ring]
+        rw [Real.sin_add]
+        rw [Real.sin_two_pi, Real.cos_two_pi]
+        rw [show Real.sin (2 * Real.pi - (a + b)) = -Real.sin (a + b) by
+          rw [Real.sin_sub]
+          rw [Real.sin_two_pi, Real.cos_two_pi]
+          norm_num]
+        norm_num
+      have hsin0 : Real.sin (2 * (0 : ℝ) - a - b) = -Real.sin (a + b) := by
+        rw [show 2 * (0 : ℝ) - a - b = -(a + b) by ring]
+        rw [Real.sin_neg]
+      rw [hsin4, hsin0]
+      ring
+    rw [hc]
+    norm_num
+    rw [show Real.cos (b - a) = Real.cos (a - b) by rw [← Real.cos_neg]; ring]
+    ring
+  · exact (continuous_const (y := Real.cos (b - a))).intervalIntegrable (0 : ℝ) (2 * Real.pi)
+  · exact (by fun_prop : Continuous (fun θ : ℝ => Real.cos (2 * θ - a - b))).intervalIntegrable (0 : ℝ) (2 * Real.pi)
+
+
 end QM
