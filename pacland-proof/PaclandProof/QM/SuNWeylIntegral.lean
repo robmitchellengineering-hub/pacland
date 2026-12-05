@@ -699,4 +699,38 @@ theorem suN_two_factor_cos_weighted (a b : ℝ) :
   rw [integral_cos_sub_mul_cos_sub_mul_cos_sub a a b]
   ring
 
+
+/-- **The SU(3)-with-cos (2,3) moment** — `∫∏_{j<k≤3} 4·sin²((θⱼ−θₖ)/2)·cos(θ₂−θ₃) = −16π³`, via the
+`suN_two_factor_cos_weighted` inner + `suN_inner_normalization`/`suN_inner_cos_mul` outer. The final seed for
+`su4_weyl_normalization`. -/
+theorem su3_weyl_normalization_with_cos_23 :
+    (∫ θ₁ in (0 : ℝ)..(2 * Real.pi), ∫ θ₂ in (0 : ℝ)..(2 * Real.pi), ∫ θ₃ in (0 : ℝ)..(2 * Real.pi),
+      (4 * (Real.sin ((θ₁ - θ₂) / 2)) ^ 2) * (4 * (Real.sin ((θ₁ - θ₃) / 2)) ^ 2) * (4 * (Real.sin ((θ₂ - θ₃) / 2)) ^ 2) * Real.cos (θ₂ - θ₃)) = -16 * Real.pi ^ 3 := by
+  have hinner : ∀ θ₁ θ₂, (∫ θ₃ in (0 : ℝ)..(2 * Real.pi), (4 * (Real.sin ((θ₁ - θ₃) / 2)) ^ 2) * (4 * (Real.sin ((θ₂ - θ₃) / 2)) ^ 2) * Real.cos (θ₂ - θ₃)) = -4 * Real.pi - 4 * Real.pi * Real.cos (θ₁ - θ₂) := by
+    intro θ₁ θ₂
+    rw [show (fun θ₃ : ℝ => (4 * (Real.sin ((θ₁ - θ₃) / 2)) ^ 2) * (4 * (Real.sin ((θ₂ - θ₃) / 2)) ^ 2) * Real.cos (θ₂ - θ₃)) = (fun θ₃ => (4 * (Real.sin ((θ₃ - θ₁) / 2)) ^ 2) * (4 * (Real.sin ((θ₃ - θ₂) / 2)) ^ 2) * Real.cos (θ₃ - θ₂)) by funext θ₃; rw [show (θ₁ - θ₃) / 2 = -((θ₃ - θ₁) / 2) by ring]; rw [show (θ₂ - θ₃) / 2 = -((θ₃ - θ₂) / 2) by ring]; rw [show θ₂ - θ₃ = -(θ₃ - θ₂) by ring]; simp only [Real.sin_neg, Real.cos_neg, neg_sq]]
+    rw [show (fun θ₃ : ℝ => (4 * (Real.sin ((θ₃ - θ₁) / 2)) ^ 2) * (4 * (Real.sin ((θ₃ - θ₂) / 2)) ^ 2) * Real.cos (θ₃ - θ₂)) = (fun θ₃ => (4 * (Real.sin ((θ₃ - θ₂) / 2)) ^ 2) * (4 * (Real.sin ((θ₃ - θ₁) / 2)) ^ 2) * Real.cos (θ₃ - θ₂)) by funext θ₃; ring]
+    rw [suN_two_factor_cos_weighted θ₂ θ₁]
+    rw [show θ₂ - θ₁ = -(θ₁ - θ₂) by ring, Real.cos_neg]
+  calc
+    (∫ θ₁ in (0 : ℝ)..(2 * Real.pi), ∫ θ₂ in (0 : ℝ)..(2 * Real.pi), ∫ θ₃ in (0 : ℝ)..(2 * Real.pi), (4 * (Real.sin ((θ₁ - θ₂) / 2)) ^ 2) * (4 * (Real.sin ((θ₁ - θ₃) / 2)) ^ 2) * (4 * (Real.sin ((θ₂ - θ₃) / 2)) ^ 2) * Real.cos (θ₂ - θ₃))
+        = ∫ θ₁ in (0 : ℝ)..(2 * Real.pi), ∫ θ₂ in (0 : ℝ)..(2 * Real.pi), (4 * (Real.sin ((θ₁ - θ₂) / 2)) ^ 2) * (-4 * Real.pi - 4 * Real.pi * Real.cos (θ₁ - θ₂)) := by
+          congr 1; funext θ₁; congr 1; funext θ₂
+          rw [show (fun θ₃ : ℝ => (4 * (Real.sin ((θ₁ - θ₂) / 2)) ^ 2) * (4 * (Real.sin ((θ₁ - θ₃) / 2)) ^ 2) * (4 * (Real.sin ((θ₂ - θ₃) / 2)) ^ 2) * Real.cos (θ₂ - θ₃)) = (fun θ₃ => (4 * (Real.sin ((θ₁ - θ₂) / 2)) ^ 2) * ((4 * (Real.sin ((θ₁ - θ₃) / 2)) ^ 2) * (4 * (Real.sin ((θ₂ - θ₃) / 2)) ^ 2) * Real.cos (θ₂ - θ₃))) by funext θ₃; ring]
+          rw [intervalIntegral.integral_const_mul (4 * (Real.sin ((θ₁ - θ₂) / 2)) ^ 2) (fun θ₃ => (4 * (Real.sin ((θ₁ - θ₃) / 2)) ^ 2) * (4 * (Real.sin ((θ₂ - θ₃) / 2)) ^ 2) * Real.cos (θ₂ - θ₃))]
+          rw [hinner θ₁ θ₂]
+    _ = ∫ θ₁ in (0 : ℝ)..(2 * Real.pi), (-4 * Real.pi * (4 * Real.pi) - 4 * Real.pi * (-2 * Real.pi)) := by
+          congr 1; funext θ₁
+          rw [show (fun θ₂ : ℝ => (4 * (Real.sin ((θ₁ - θ₂) / 2)) ^ 2) * (-4 * Real.pi - 4 * Real.pi * Real.cos (θ₁ - θ₂))) = (fun θ₂ => -4 * Real.pi * (4 * (Real.sin ((θ₁ - θ₂) / 2)) ^ 2) - 4 * Real.pi * ((4 * (Real.sin ((θ₁ - θ₂) / 2)) ^ 2) * Real.cos (θ₁ - θ₂))) by funext θ₂; ring]
+          rw [intervalIntegral.integral_sub (a := (0 : ℝ)) (b := 2 * Real.pi) (f := fun θ₂ => -4 * Real.pi * (4 * (Real.sin ((θ₁ - θ₂) / 2)) ^ 2)) (g := fun θ₂ => 4 * Real.pi * ((4 * (Real.sin ((θ₁ - θ₂) / 2)) ^ 2) * Real.cos (θ₁ - θ₂))) (by exact @Continuous.intervalIntegrable ℝ _ MeasureTheory.volume _ (fun θ₂ : ℝ => -4 * Real.pi * (4 * (Real.sin ((θ₁ - θ₂) / 2)) ^ 2)) (by fun_prop) 0 (2 * Real.pi)) (by exact @Continuous.intervalIntegrable ℝ _ MeasureTheory.volume _ (fun θ₂ : ℝ => 4 * Real.pi * ((4 * (Real.sin ((θ₁ - θ₂) / 2)) ^ 2) * Real.cos (θ₁ - θ₂))) (by fun_prop) 0 (2 * Real.pi))]
+          rw [intervalIntegral.integral_const_mul (-4 * Real.pi) (fun θ₂ => (4 * (Real.sin ((θ₁ - θ₂) / 2)) ^ 2))]
+          rw [intervalIntegral.integral_const_mul (4 * Real.pi) (fun θ₂ => (4 * (Real.sin ((θ₁ - θ₂) / 2)) ^ 2) * Real.cos (θ₁ - θ₂))]
+          rw [show (fun θ₂ : ℝ => 4 * (Real.sin ((θ₁ - θ₂) / 2)) ^ 2) = (fun θ₂ => 4 * (Real.sin ((θ₂ - θ₁) / 2)) ^ 2) by funext θ₂; rw [show (θ₁ - θ₂) / 2 = -((θ₂ - θ₁) / 2) by ring, Real.sin_neg]; ring]
+          rw [suN_inner_normalization θ₁]
+          rw [show (fun θ₂ : ℝ => (4 * (Real.sin ((θ₁ - θ₂) / 2)) ^ 2) * Real.cos (θ₁ - θ₂)) = (fun θ₂ => 4 * (Real.sin ((θ₂ - θ₁) / 2)) ^ 2 * Real.cos (θ₂ - θ₁)) by funext θ₂; rw [show (θ₁ - θ₂) / 2 = -((θ₂ - θ₁) / 2) by ring, show θ₁ - θ₂ = -(θ₂ - θ₁) by ring, Real.sin_neg, Real.cos_neg]; ring]
+          rw [suN_inner_cos_mul θ₁]
+    _ = -16 * Real.pi ^ 3 := by
+          rw [intervalIntegral.integral_const]
+          ring
+
 end QM
