@@ -430,7 +430,14 @@ def balabanMultiscaleHypothesis
   -- the running mass converges to a positive limit (the mass-gap survival)
   (∃ mlim : ℝ, Filter.Tendsto mass Filter.atTop (nhds mlim) ∧ 0 < mlim)
 
-/-- **The k-fold block-spin** — the decimation composed `k` times, coarse-graining by `2^k`. -/
+/-- **The constant (scale-independent) base case of the Balaban induction** — a scale-independent
+2-point function and running mass `m` discharge `balabanMultiscaleHypothesis` when `Δ ≤ m` and `0 < m`:
+the three conjuncts (pointwise convergence, uniform positivity, positive-limit convergence) all hold for
+the constant data. This is the honest seed the cross-scale induction builds on. -/
+theorem balaban_multiscale_constant {innerLim : (ℕ → ℝ) → (ℕ → ℝ) → ℝ} (m : ℝ) (hm : 0 < m) (Δ : ℝ) (hΔ : Δ ≤ m) :
+    balabanMultiscaleHypothesis (fun _ : ℕ => innerLim) (fun _ : ℕ => m) Δ := by
+  refine ⟨⟨innerLim, fun f g => tendsto_const_nhds⟩, fun k _ => hΔ, ⟨m, tendsto_const_nhds, hm⟩⟩
+
 noncomputable def blockSpinPow {G : Type*} [CommGroup G] (U : ℕ → G) : ℕ → ℕ → G
   | 0 => U
   | k+1 => QM.blockSpin (blockSpinPow U k)
