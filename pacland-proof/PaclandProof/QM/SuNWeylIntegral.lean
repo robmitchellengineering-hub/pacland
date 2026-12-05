@@ -756,4 +756,28 @@ theorem su3_weyl_normalization_theta1 (θ₁ : ℝ) :
           rw [suN_inner_normalization θ₁, suN_inner_cos_mul θ₁]
           ring
 
+
+/-- **The SU(3)-with-cos θ₁-level seed** — `∫ θ₂ ∫ θ₃ 4·sin²·4·sin²·4·sin²·cos(θ₁−θ₂) = −8π²`, the θ₁-fiber
+of the SU(3)-with-cos moment. The seed for `su4_weyl_normalization`'s outer decomposition. -/
+theorem su3_weyl_normalization_with_cos_theta1 (θ₁ : ℝ) :
+    (∫ θ₂ in (0 : ℝ)..(2 * Real.pi), ∫ θ₃ in (0 : ℝ)..(2 * Real.pi), (4 * (Real.sin ((θ₁ - θ₂) / 2)) ^ 2) * (4 * (Real.sin ((θ₁ - θ₃) / 2)) ^ 2) * (4 * (Real.sin ((θ₂ - θ₃) / 2)) ^ 2) * Real.cos (θ₁ - θ₂)) = -8 * Real.pi ^ 2 := by
+  calc
+    (∫ θ₂ in (0 : ℝ)..(2 * Real.pi), ∫ θ₃ in (0 : ℝ)..(2 * Real.pi), (4 * (Real.sin ((θ₁ - θ₂) / 2)) ^ 2) * (4 * (Real.sin ((θ₁ - θ₃) / 2)) ^ 2) * (4 * (Real.sin ((θ₂ - θ₃) / 2)) ^ 2) * Real.cos (θ₁ - θ₂))
+        = ∫ θ₂ in (0 : ℝ)..(2 * Real.pi), (4 * (Real.sin ((θ₁ - θ₂) / 2)) ^ 2) * Real.cos (θ₁ - θ₂) * (8 * Real.pi + 4 * Real.pi * Real.cos (θ₁ - θ₂)) := by
+          congr 1; funext θ₂
+          rw [show (fun θ₃ : ℝ => (4 * (Real.sin ((θ₁ - θ₂) / 2)) ^ 2) * (4 * (Real.sin ((θ₁ - θ₃) / 2)) ^ 2) * (4 * (Real.sin ((θ₂ - θ₃) / 2)) ^ 2) * Real.cos (θ₁ - θ₂)) = (fun θ₃ => (4 * (Real.sin ((θ₁ - θ₂) / 2)) ^ 2) * Real.cos (θ₁ - θ₂) * ((4 * (Real.sin ((θ₁ - θ₃) / 2)) ^ 2) * (4 * (Real.sin ((θ₂ - θ₃) / 2)) ^ 2))) by funext θ₃; ring]
+          rw [intervalIntegral.integral_const_mul ((4 * (Real.sin ((θ₁ - θ₂) / 2)) ^ 2) * Real.cos (θ₁ - θ₂)) (fun θ₃ => (4 * (Real.sin ((θ₁ - θ₃) / 2)) ^ 2) * (4 * (Real.sin ((θ₂ - θ₃) / 2)) ^ 2))]
+          rw [show (fun θ₃ : ℝ => (4 * (Real.sin ((θ₁ - θ₃) / 2)) ^ 2) * (4 * (Real.sin ((θ₂ - θ₃) / 2)) ^ 2)) = (fun θ₃ => (4 * (Real.sin ((θ₃ - θ₁) / 2)) ^ 2) * (4 * (Real.sin ((θ₃ - θ₂) / 2)) ^ 2)) by funext θ₃; rw [show (θ₁ - θ₃) / 2 = -((θ₃ - θ₁) / 2) by ring]; rw [show (θ₂ - θ₃) / 2 = -((θ₃ - θ₂) / 2) by ring]; simp only [Real.sin_neg, neg_sq]]
+          rw [suN_two_factor_normalization θ₁ θ₂]
+    _ = -8 * Real.pi ^ 2 := by
+          rw [intervalIntegral.integral_congr (μ := MeasureTheory.volume) (a := (0 : ℝ)) (b := 2 * Real.pi) (f := fun θ₂ => (4 * (Real.sin ((θ₁ - θ₂) / 2)) ^ 2) * Real.cos (θ₁ - θ₂) * (8 * Real.pi + 4 * Real.pi * Real.cos (θ₁ - θ₂))) (g := fun θ₂ => 8 * Real.pi * ((4 * (Real.sin ((θ₁ - θ₂) / 2)) ^ 2) * Real.cos (θ₁ - θ₂)) + 4 * Real.pi * ((4 * (Real.sin ((θ₁ - θ₂) / 2)) ^ 2) * (Real.cos (θ₁ - θ₂)) ^ 2)) (by intro θ₂ hθ₂; ring)]
+          rw [intervalIntegral.integral_add (a := (0 : ℝ)) (b := 2 * Real.pi) (f := fun θ₂ => 8 * Real.pi * ((4 * (Real.sin ((θ₁ - θ₂) / 2)) ^ 2) * Real.cos (θ₁ - θ₂))) (g := fun θ₂ => 4 * Real.pi * ((4 * (Real.sin ((θ₁ - θ₂) / 2)) ^ 2) * (Real.cos (θ₁ - θ₂)) ^ 2)) (by exact @Continuous.intervalIntegrable ℝ _ MeasureTheory.volume _ (fun θ₂ : ℝ => 8 * Real.pi * ((4 * (Real.sin ((θ₁ - θ₂) / 2)) ^ 2) * Real.cos (θ₁ - θ₂))) (by fun_prop) 0 (2 * Real.pi)) (by exact @Continuous.intervalIntegrable ℝ _ MeasureTheory.volume _ (fun θ₂ : ℝ => 4 * Real.pi * ((4 * (Real.sin ((θ₁ - θ₂) / 2)) ^ 2) * (Real.cos (θ₁ - θ₂)) ^ 2)) (by fun_prop) 0 (2 * Real.pi))]
+          rw [intervalIntegral.integral_const_mul (8 * Real.pi) (fun θ₂ => (4 * (Real.sin ((θ₁ - θ₂) / 2)) ^ 2) * Real.cos (θ₁ - θ₂))]
+          rw [intervalIntegral.integral_const_mul (4 * Real.pi) (fun θ₂ => (4 * (Real.sin ((θ₁ - θ₂) / 2)) ^ 2) * (Real.cos (θ₁ - θ₂)) ^ 2)]
+          rw [show (fun x : ℝ => (4 * (Real.sin ((θ₁ - x) / 2)) ^ 2) * Real.cos (θ₁ - x)) = (fun x => 4 * (Real.sin ((x - θ₁) / 2)) ^ 2 * Real.cos (x - θ₁)) by funext x; rw [show (θ₁ - x) / 2 = -((x - θ₁) / 2) by ring, show θ₁ - x = -(x - θ₁) by ring, Real.sin_neg, Real.cos_neg]; ring]
+          rw [suN_inner_cos_mul θ₁]
+          rw [show (fun x : ℝ => (4 * (Real.sin ((θ₁ - x) / 2)) ^ 2) * (Real.cos (θ₁ - x)) ^ 2) = (fun x => 4 * (Real.sin ((x - θ₁) / 2)) ^ 2 * (Real.cos (x - θ₁)) ^ 2) by funext x; rw [show (θ₁ - x) / 2 = -((x - θ₁) / 2) by ring, show θ₁ - x = -(x - θ₁) by ring, Real.sin_neg, Real.cos_neg]; ring]
+          rw [suN_inner_cos_sq_mul θ₁]
+          ring
+
 end QM
