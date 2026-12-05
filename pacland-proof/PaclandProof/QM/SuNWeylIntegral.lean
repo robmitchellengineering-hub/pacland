@@ -1309,4 +1309,24 @@ theorem suN_two_factor_cos_cos_weighted (a b : ℝ) :
   rw [h1, h2, h3, h4]
   ring
 
+
+/-- **The sin²·cos(2θ) moment vanishes** — `∫₀^{2π} 4·sin²((θ−a)/2)·cos(2θ−2a) = 0`, via `4·sin² = 2−2cos`
++ the cos(θ−a)·cos(2θ−2a) product. The seed for the cos₁₃·cos₂₃ θ₁-moment. -/
+theorem suN_inner_cos_two_mul (a : ℝ) :
+    (∫ θ in (0 : ℝ)..(2 * Real.pi), (4 * (Real.sin ((θ - a) / 2)) ^ 2) * Real.cos (2 * θ - 2 * a)) = 0 := by
+  rw [show (fun θ : ℝ => (4 * (Real.sin ((θ - a) / 2)) ^ 2) * Real.cos (2 * θ - 2 * a)) = (fun θ => 2 * Real.cos (2 * θ - 2 * a) - 2 * Real.cos (θ - a) * Real.cos (2 * θ - 2 * a)) by funext θ; rw [Real.sin_sq_eq_half_sub ((θ - a) / 2)]; ring]
+  rw [intervalIntegral.integral_sub (a := (0 : ℝ)) (b := 2 * Real.pi) (f := fun θ => 2 * Real.cos (2 * θ - 2 * a)) (g := fun θ => 2 * Real.cos (θ - a) * Real.cos (2 * θ - 2 * a)) (by exact @Continuous.intervalIntegrable ℝ _ MeasureTheory.volume _ (fun θ : ℝ => 2 * Real.cos (2 * θ - 2 * a)) (by fun_prop) 0 (2 * Real.pi)) (by exact @Continuous.intervalIntegrable ℝ _ MeasureTheory.volume _ (fun θ : ℝ => 2 * Real.cos (θ - a) * Real.cos (2 * θ - 2 * a)) (by fun_prop) 0 (2 * Real.pi))]
+  rw [intervalIntegral.integral_const_mul (2 : ℝ) (fun θ => Real.cos (2 * θ - 2 * a))]
+  rw [show (fun θ : ℝ => Real.cos (2 * θ - 2 * a)) = (fun θ => Real.cos (2 * θ - (2 * a))) by funext θ; ring]
+  rw [integral_cos_two_mul_sub_zero (2 * a)]
+  rw [show (fun θ : ℝ => 2 * Real.cos (θ - a) * Real.cos (2 * θ - 2 * a)) = (fun θ => 2 * (Real.cos (θ - a) * Real.cos (2 * θ - 2 * a))) by funext θ; ring]
+  rw [intervalIntegral.integral_const_mul (2 : ℝ) (fun θ => Real.cos (θ - a) * Real.cos (2 * θ - 2 * a))]
+  rw [show (fun θ : ℝ => Real.cos (θ - a) * Real.cos (2 * θ - 2 * a)) = (fun θ => (1 / 2) * (Real.cos (3 * θ - 3 * a) + Real.cos (θ - a))) by funext θ; have hs := Real.cos_sub (2 * θ - 2 * a) (θ - a); have ha := Real.cos_add (2 * θ - 2 * a) (θ - a); rw [show (2 * θ - 2 * a) - (θ - a) = θ - a by ring] at hs; rw [show (2 * θ - 2 * a) + (θ - a) = 3 * θ - 3 * a by ring] at ha; rw [show Real.cos (θ - a) * Real.cos (2 * θ - 2 * a) = Real.cos (2 * θ - 2 * a) * Real.cos (θ - a) by ring]; nlinarith [hs, ha]]
+  rw [intervalIntegral.integral_const_mul (1 / 2 : ℝ) (fun θ => Real.cos (3 * θ - 3 * a) + Real.cos (θ - a))]
+  rw [intervalIntegral.integral_add (a := (0 : ℝ)) (b := 2 * Real.pi) (f := fun θ => Real.cos (3 * θ - 3 * a)) (g := fun θ => Real.cos (θ - a)) (by exact @Continuous.intervalIntegrable ℝ _ MeasureTheory.volume _ (fun θ : ℝ => Real.cos (3 * θ - 3 * a)) (by fun_prop) 0 (2 * Real.pi)) (by exact @Continuous.intervalIntegrable ℝ _ MeasureTheory.volume _ (fun θ : ℝ => Real.cos (θ - a)) (by fun_prop) 0 (2 * Real.pi))]
+  rw [show (fun θ : ℝ => Real.cos (3 * θ - 3 * a)) = (fun θ => Real.cos (3 * θ - (3 * a))) by funext θ; ring]
+  rw [integral_cos_three_mul_sub_zero (3 * a)]
+  rw [integral_cos_sub_zero a]
+  ring
+
 end QM
