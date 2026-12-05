@@ -460,6 +460,16 @@ theorem balaban_multiscale_of_pieces {inner : ℕ → (ℕ → ℝ) → (ℕ →
     balabanMultiscaleHypothesis inner mass Δ := by
   refine ⟨hconv, running_mass_positivity_of_monotone Δ hmono hbase, hlim⟩
 
+/-- **The mass limit is positive** — a uniform gap `Δ ≤ mass k` with `0 < Δ` and convergence
+`mass → mlim` force `0 < mlim` (the limit inherits the uniform lower bound via `ge_of_tendsto`). This is the
+mass-gap-survival conjunct of `balabanMultiscaleHypothesis`. -/
+theorem mass_limit_pos_of_uniform {mass : ℕ → ℝ} {mlim Δ : ℝ}
+    (hΔ : 0 < Δ) (huniform : ∀ k, Δ ≤ mass k)
+    (hlim : Filter.Tendsto mass Filter.atTop (nhds mlim)) :
+    0 < mlim := by
+  have hle : Δ ≤ mlim := ge_of_tendsto hlim (by simpa using (show ∀ᶠ k : ℕ in Filter.atTop, Δ ≤ mass k from Filter.Eventually.of_forall huniform))
+  exact lt_of_lt_of_le hΔ hle
+
 noncomputable def blockSpinPow {G : Type*} [CommGroup G] (U : ℕ → G) : ℕ → ℕ → G
   | 0 => U
   | k+1 => QM.blockSpin (blockSpinPow U k)
