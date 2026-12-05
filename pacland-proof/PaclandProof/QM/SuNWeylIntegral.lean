@@ -629,4 +629,18 @@ theorem su3_weyl_normalization_with_cos :
           rw [intervalIntegral.integral_const]
           ring
 
+
+/-- **The interval Fubini swap** — `∫₀^{2π}∫₀^{2π} f = ∫₀^{2π}∫₀^{2π} (swap f)`, via
+`setIntegral_prod` + `setIntegral_prod_swap`. The bridge the SU(N) Selberg recursion needs for its cos-moment
+symmetries. -/
+theorem intervalIntegral_swap (f : ℝ → ℝ → ℝ)
+    (hf : MeasureTheory.IntegrableOn (fun z : ℝ × ℝ => f z.1 z.2) ((Set.Ioc (0 : ℝ) (2 * Real.pi)) ×ˢ (Set.Ioc (0 : ℝ) (2 * Real.pi))) (MeasureTheory.volume.prod MeasureTheory.volume))
+    (hf' : MeasureTheory.IntegrableOn (fun z : ℝ × ℝ => f z.2 z.1) ((Set.Ioc (0 : ℝ) (2 * Real.pi)) ×ˢ (Set.Ioc (0 : ℝ) (2 * Real.pi))) (MeasureTheory.volume.prod MeasureTheory.volume)) :
+    (∫ x in (0 : ℝ)..(2 * Real.pi), ∫ y in (0 : ℝ)..(2 * Real.pi), f x y) = ∫ y in (0 : ℝ)..(2 * Real.pi), ∫ x in (0 : ℝ)..(2 * Real.pi), f x y := by
+  simp_rw [intervalIntegral.integral_of_le (by positivity : (0 : ℝ) ≤ 2 * Real.pi)]
+  rw [← MeasureTheory.setIntegral_prod (fun z : ℝ × ℝ => f z.1 z.2) hf]
+  rw [← MeasureTheory.setIntegral_prod_swap (Set.Ioc (0 : ℝ) (2 * Real.pi)) (Set.Ioc (0 : ℝ) (2 * Real.pi)) (fun z : ℝ × ℝ => f z.1 z.2)]
+  simp_rw [Prod.swap]
+  rw [MeasureTheory.setIntegral_prod (fun z : ℝ × ℝ => f z.2 z.1) hf']
+
 end QM
