@@ -438,6 +438,18 @@ theorem balaban_multiscale_constant {innerLim : (ℕ → ℝ) → (ℕ → ℝ) 
     balabanMultiscaleHypothesis (fun _ : ℕ => innerLim) (fun _ : ℕ => m) Δ := by
   refine ⟨⟨innerLim, fun f g => tendsto_const_nhds⟩, fun k _ => hΔ, ⟨m, tendsto_const_nhds, hm⟩⟩
 
+/-- **The running-mass positivity survives the induction** — a monotone running mass (`mass k ≤
+mass (k+1)`, the block-spin decimation never lowers the gap) with `Δ ≤ mass 0` stays `≥ Δ` at every scale.
+This is the honest cross-scale induction step for `balabanMultiscaleHypothesis`'s uniform-positivity conjunct. -/
+theorem running_mass_positivity_of_monotone {mass : ℕ → ℝ} (Δ : ℝ)
+    (hmono : ∀ k, mass k ≤ mass (k + 1))
+    (hbase : Δ ≤ mass 0) :
+    ∀ k, 0 < Δ → Δ ≤ mass k := by
+  intro k hk
+  induction' k with k ih
+  · exact hbase
+  · exact le_trans ih (hmono k)
+
 noncomputable def blockSpinPow {G : Type*} [CommGroup G] (U : ℕ → G) : ℕ → ℕ → G
   | 0 => U
   | k+1 => QM.blockSpin (blockSpinPow U k)
