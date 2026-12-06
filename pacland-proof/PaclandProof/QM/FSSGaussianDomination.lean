@@ -177,6 +177,56 @@ lemma disagreementCount_eq_zero_iff {m : ℕ} [NeZero m] (h : Fin m → ℝ) :
     disagreementCount h = 0 ↔ ∀ i : Fin m, h i = h (i + 1) := by
   simp [disagreementCount]
 
+
+
+/-- **The cyclic side split for the negation reflection** (Biskup §5.2, in ℕ not cyclic order). For
+`Θ i = -i` on `Fin m`, the side of `i` is decided by `2·i.val` vs `m` — no wrap handling:
+`i < -i ↔ 2·i.val < m` (below), `-i < i ↔ m < 2·i.val` (above), `i = -i ↔ i = 0 ∨ 2·i.val = m` (fixed). -/
+lemma reflection_below_iff {m : ℕ} [NeZero m] (i : Fin m) (hi : i ≠ 0) :
+    i < (-i : Fin m) ↔ 2 * i.val < m := by
+  rw [Fin.lt_def, Fin.val_neg]
+  simp [hi]
+  omega
+
+lemma reflection_above_iff {m : ℕ} [NeZero m] (i : Fin m) (hi : i ≠ 0) :
+    (-i : Fin m) < i ↔ m < 2 * i.val := by
+  rw [Fin.lt_def, Fin.val_neg]
+  simp [hi]
+  omega
+
+lemma reflection_fixed_iff {m : ℕ} [NeZero m] (i : Fin m) :
+    i = -i ↔ i = 0 ∨ 2 * i.val = m := by
+  constructor
+  · intro h
+    have hval := congrArg Fin.val h
+    rw [Fin.val_neg] at hval
+    by_cases hi : i = 0
+    · exact Or.inl hi
+    · right
+      simp [hi] at hval
+      omega
+  · intro h
+    rcases h with h0 | h2
+    · subst h0; simp
+    · apply Fin.ext
+      rw [Fin.val_neg]
+      have hi0 : i ≠ 0 := by
+        intro h0
+        subst h0
+        have hval0 : (0 : Fin m).val = 0 := rfl
+        have : m = 0 := by omega
+        exact (NeZero.ne m) this
+      simp [hi0]
+      omega
+
+/-- The negation-reflection fold: `h` on the below+fixed side (`2·i.val ≤ m`), `h∘(−·)` on the above side. -/
+noncomputable def foldNegPlus {m : ℕ} [NeZero m] (h : Fin m → ℝ) : Fin m → ℝ :=
+  fun i => if 2 * i.val ≤ m then h i else h (-i)
+
+/-- The opposite negation-reflection fold. -/
+noncomputable def foldNegMinus {m : ℕ} [NeZero m] (h : Fin m → ℝ) : Fin m → ℝ :=
+  fun i => if 2 * i.val ≤ m then h (-i) else h i
+
 /-- **The FSS reflection-positivity estimate — the covariance bound.** The reflection Cauchy–Schwarz
 with `g = f` plus reflection positivity (`⟪f, Θf⟫ ≥ 0`) gives the covariance bound
 `⟪f, Θf⟫ ≤ ⟪f, f⟫` — the two-point function is dominated by the free inner product. This is exactly
