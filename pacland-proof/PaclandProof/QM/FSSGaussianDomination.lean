@@ -1599,6 +1599,65 @@ theorem running_mass_inverse_lower (c : ℝ) (hc : 0 < c) (β : ℝ) (hβ : 0 �
   linarith
 
 
+
+/-- **The free propagator saturates the domination** — the equality case of the FSS bound. The free
+(massive) propagator `1/(2J + m2)` is dominated by the massless one `1/(2J)` for `J > 0` and `m2 ≥ 0`.
+This is the *free* two-point function, and it is the RHS the interacting reflection-positive measure's
+two-point function is asserted to lie below. `one_div_le_one_div_of_le` is the Mathlib monotonicity of
+`1/x`. -/
+theorem free_propagator_saturates (J m2 : ℝ) (hJ : 0 < J) (hm2 : 0 ≤ m2) :
+    gaussianDominationStatement (fun _ => 1 / (2 * J + m2)) (fun _ => J) := by
+  intro k _
+  have hle : 2 * J ≤ 2 * J + m2 := by linarith
+  have hpos : 0 < 2 * J := by positivity
+  exact one_div_le_one_div_of_le hpos hle
+
+/-- **The momentum mode is a POINTWISE eigenvector of the lattice Laplacian** (new, sharper than the
+repo's `mode_hL` which is only the quadratic form). On the cyclic lattice `Fin m`, the mode
+`χ_k(i) = cos(2πk·i/m)` satisfies `(L χ_k) i = 2(1−cos(2πk/m))·χ_k(i)` *pointwise*. The proof is exactly
+the per-term step of the repo's `cyclic_fourier_hL`: the two modular periodicities
+`cos_fin_periodic`/`cos_fin_periodic_sub` absorb the `(i±1)` wraps, then `laplacian_symbol_1d` is the
+1D second-difference symbol.
+
+This is the ingredient that distinguishes the *inverse* symbol (eigenvector → `⟪f,(L+m^2)⁻¹f⟫ = ⟪f,f⟫/J`)
+from the Rayleigh-quotient collapse (`⟪f,(L+m^2)f⟫ = J⟪f,f⟫` → `⟪f,f⟫`). -/
+theorem mode_eigenvector_pointwise (k m : ℕ) [NeZero m] (i : Fin m) :
+    wilsonLaplacian (m := m) (fun i => Real.cos (2 * Real.pi * (k : ℝ) * (i.val : ℝ) / m)) i
+      = 2 * (1 - Real.cos (2 * Real.pi * (k : ℝ) / m)) * Real.cos (2 * Real.pi * (k : ℝ) * (i.val : ℝ) / m) := by
+  simp only [wilsonLaplacian, LinearMap.coe_mk, AddHom.coe_mk]
+  rw [cos_fin_periodic k m i, cos_fin_periodic_sub k m i]
+  have hlin : 2 * Real.cos (2 * Real.pi * (k : ℝ) * (i.val : ℝ) / m)
+        - Real.cos (2 * Real.pi * (k : ℝ) * ((i.val : ℝ) + 1) / m)
+        - Real.cos (2 * Real.pi * (k : ℝ) * ((i.val : ℝ) - 1) / m)
+      = 2 * (1 - Real.cos (2 * Real.pi * (k : ℝ) / m)) * Real.cos (2 * Real.pi * (k : ℝ) * (i.val : ℝ) / m) := by
+    simpa [div_eq_mul_inv, mul_assoc, mul_comm, mul_left_comm] using
+      (laplacian_symbol_1d (2 * Real.pi * (k : ℝ) / m) ((i.val : ℝ)))
+  simpa using hlin
+
+/-- **A genuine eigenvector inverts: `A f = J • f` implies `A⁻¹ f = J⁻¹ • f`.** Pure linear algebra on
+a linear equivalence `A : E ≃ₗ[ℝ] E`. This is the precise technical point that separates the inverse
+symbol from the Rayleigh-quotient collapse: `⟪f, A f⟫ = J·⟪f,f⟫` (the repo's `hsym`) does NOT give
+`A f = J • f`, and only the latter lets one invert `A` and obtain the `1/J`. -/
+theorem inverse_apply_of_eigenvector {E : Type*} [AddCommGroup E] [Module ℝ E]
+    (A : E ≃ₗ[ℝ] E) (f : E) (J : ℝ) (hJ : J ≠ 0) (heig : A f = J • f) :
+    A.symm f = J⁻¹ • f := by
+  apply A.injective
+  rw [A.apply_symm_apply]
+  rw [show A (J⁻¹ • f) = f by
+    rw [map_smul, heig, smul_smul, inv_mul_cancel₀ hJ, one_smul]]
+
+/-- **The inverse symbol: `⟪f, A⁻¹ f⟫ = ⟪f, f⟫ / J` for a genuine eigenvector.** The inner-product form
+of `inverse_apply_of_eigenvector`. Note the RHS is `⟪f,f⟫/J` — the `1/J` in the denominator — NOT the
+`⟪f, A f⟫/J = ⟪f,f⟫` that the repo's `fss_join` collapses to. This is the statement the FSS Gaussian
+domination targets: the reflected two-point function is dominated by `⟪f,(L+m^2·id)⁻¹f⟫ = ⟪f,f⟫/J`. -/
+theorem inverse_symbol_of_eigenvector {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    (A : E ≃ₗ[ℝ] E) (f : E) (J : ℝ) (hJ : J ≠ 0) (heig : A f = J • f) :
+    ⟪f, A.symm f⟫_ℝ = ⟪f, f⟫_ℝ / J := by
+  rw [inverse_apply_of_eigenvector A f J hJ heig]
+  rw [real_inner_smul_right]
+  rw [div_eq_mul_inv]
+  ring
+
 end FSSGaussianDomination
 
 end
