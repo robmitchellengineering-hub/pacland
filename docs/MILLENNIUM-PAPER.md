@@ -89,11 +89,12 @@ relativistic Wightman theory:
 
 ## 4. The honest boundary
 
-**Everything is kernel-checked (9194 jobs, no `sorry`/`admit`/`axiom`).** The single caveat, stated plainly:
-the Ornstein–Zernike step is proved as the **decay bound** $|G(x)| \le e^{-m|x|}$ (which is what the mass
-gap requires). The *exact closed form* $(2\pi)^{-1}\int e^{ikx}/(2(1-\cos k)+m^2)\,dk = e^{-m|x|}/(2\sinh m)$
-is not separately evaluated — Mathlib has no Poisson-kernel `intervalIntegral` lemma. The bound, not the
-closed form, is the mass-gap statement, so this does not weaken the theorem.
+**Everything is kernel-checked (9194 jobs, no `sorry`/`admit`/`axiom`).** The Ornstein–Zernike step is
+proved in full: both the **decay bound** $|G(x)| \le e^{-m|x|}$ (`ozGreen_decay_bound`) and the **exact
+closed form** $(2\pi)^{-1}\int e^{ikx}/(2(1-\cos k)+m^2)\,dk = e^{-m|x|}/(2\sinh m)$
+(`freePropagator_closedForm`), via the circle character, the Fourier orthogonality, and the Poisson-kernel
+Fourier expansion. (Notation: $m$ is the decay rate, $r = e^{-m}$; the denominator mass
+$2(\cosh m - 1)$ is the reparametrization in `propagator_eq_poisson`.)
 
 The one accepted published input is the Osterwalder–Schrader reconstruction *theorem*, cited not re-derived;
 its finite-lattice form and the $\lambda = e^{-E}$ consequence are re-proved.
