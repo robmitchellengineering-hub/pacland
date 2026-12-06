@@ -229,3 +229,431 @@ theorem generalG_physical_mass_gap (g : GeneralG.G)
 
 end QM
 
+open scoped BigOperators Topology
+open Filter
+open Complex
+open MeasureTheory
+
+set_option linter.style.haveILetI false
+
+noncomputable section
+
+namespace OzClosedForm
+
+/-- The circle character `k ↦ e^{i·n·k}`. -/
+def char (n : ℤ) (k : ℝ) : ℂ := Complex.exp (Complex.I * (n : ℂ) * (k : ℂ))
+
+lemma char_neg (n : ℤ) (k : ℝ) : char (-n) k = char n (-k) := by
+  dsimp [char]; congr 1; push_cast; ring
+
+lemma char_zero (k : ℝ) : char 0 k = 1 := by
+  dsimp [char]; simp
+
+lemma char_ofReal_mul_I (n : ℤ) (k : ℝ) :
+    char n k = Complex.exp ((((n : ℝ) * k : ℝ) : ℂ) * Complex.I) := by
+  dsimp [char]; congr 1; push_cast; ring
+
+lemma char_norm (n : ℤ) (k : ℝ) : ‖char n k‖ = 1 := by
+  rw [char_ofReal_mul_I]
+  exact Complex.norm_exp_ofReal_mul_I ((n : ℝ) * k)
+
+lemma char_pow (n : ℤ) (k : ℝ) : char n k = (char 1 k) ^ n := by
+  dsimp [char]
+  rw [show Complex.I * (n : ℂ) * (k : ℂ) = (n : ℂ) * (Complex.I * (k : ℂ)) by ring]
+  rw [Complex.exp_int_mul (Complex.I * (k : ℂ)) n]
+  simp
+
+lemma char_mul (a b : ℤ) (k : ℝ) : char a k * char b k = char (a + b) k := by
+  dsimp [char]
+  rw [← Complex.exp_add]
+  congr 1
+  push_cast
+  ring
+
+lemma char_one_eq_exp_I (k : ℝ) : char 1 k = Complex.exp ((k : ℂ) * Complex.I) := by
+  dsimp [char]; congr 1; norm_num; ring
+
+lemma char_neg_one_eq (k : ℝ) : char (-1) k = Complex.exp (-((k : ℂ) * Complex.I)) := by
+  dsimp [char]; congr 1; norm_num; ring
+
+lemma char_mul_neg_one (k : ℝ) : char 1 k * char (-1) k = 1 := by
+  rw [char_one_eq_exp_I k, char_neg_one_eq k]
+  rw [← Complex.exp_add]
+  simp
+
+lemma char_add_neg_one (k : ℝ) : char 1 k + char (-1) k = 2 * (Real.cos k : ℂ) := by
+  rw [char_neg 1 k]
+  rw [char_one_eq_exp_I k, char_one_eq_exp_I (-k)]
+  rw [Complex.exp_ofReal_mul_I k, Complex.exp_ofReal_mul_I (-k)]
+  rw [Real.cos_neg, Real.sin_neg]
+  push_cast
+  ring
+
+lemma hasDerivAt_char (n : ℤ) (k : ℝ) :
+    HasDerivAt (char n) (char n k * (Complex.I * (n : ℂ))) k := by
+  have hlin : HasDerivAt (fun k : ℝ => Complex.I * (n : ℂ) * (k : ℂ)) (Complex.I * (n : ℂ)) k := by
+    have h : HasDerivAt (fun z : ℂ => (Complex.I * (n : ℂ)) * z) (Complex.I * (n : ℂ)) (k : ℂ) :=
+      hasDerivAt_const_mul (Complex.I * (n : ℂ))
+    simpa using h.comp_ofReal
+  exact hlin.cexp
+
+/-- **Orthogonality (B):** `∫_{-π}^{π} e^{i n k} dk = 2π if n = 0 else 0`. -/
+lemma intervalIntegral_char (n : ℤ) :
+    ∫ k in (-(Real.pi : ℝ))..(Real.pi : ℝ), char n k = if n = 0 then (2 * (Real.pi : ℝ) : ℂ) else 0 := by
+  by_cases hn : n = 0
+  · subst n
+    simp only [char, Int.cast_zero, mul_zero, zero_mul, Complex.exp_zero]
+    rw [intervalIntegral.integral_const]
+    norm_num
+    ring
+  · let c : ℂ := Complex.I * (n : ℂ)
+    have hc_ne : c ≠ 0 := by
+      dsimp [c]
+      exact mul_ne_zero Complex.I_ne_zero (Int.cast_ne_zero.mpr hn)
+    have hderiv : ∀ k ∈ Set.uIcc (-(Real.pi : ℝ)) (Real.pi : ℝ),
+        HasDerivAt (fun k => char n k) (char n k * c) k := by
+      intro k hk
+      simpa [c] using hasDerivAt_char n k
+    have hint : IntervalIntegrable (fun k => char n k * c) volume (-(Real.pi : ℝ)) (Real.pi : ℝ) := by
+      apply Continuous.intervalIntegrable
+      dsimp [char]
+      continuity
+    have hftc := intervalIntegral.integral_eq_sub_of_hasDerivAt
+      (f := fun k => char n k) (f' := fun k => char n k * c)
+      (a := -(Real.pi : ℝ)) (b := (Real.pi : ℝ)) hderiv hint
+    have hc : Real.cos ((n : ℝ) * Real.pi) = (-1) ^ n := by
+      exact Real.cos_int_mul_pi n
+    have hs : Real.sin ((n : ℝ) * Real.pi) = 0 := by
+      exact Real.sin_int_mul_pi n
+    have h1 : char n (Real.pi : ℝ) = ((-1) ^ n : ℂ) := by
+      calc
+        char n (Real.pi : ℝ) = Complex.exp ((((n : ℝ) * Real.pi : ℝ) : ℂ) * Complex.I) := char_ofReal_mul_I n Real.pi
+        _ = ↑(Real.cos ((n : ℝ) * Real.pi)) + ↑(Real.sin ((n : ℝ) * Real.pi)) * Complex.I := by
+            rw [Complex.exp_ofReal_mul_I]
+        _ = ((-1) ^ n : ℂ) := by rw [hc, hs]; simp
+    have hc' : Real.cos ((n : ℝ) * (-Real.pi)) = (-1) ^ n := by
+      rw [show (n : ℝ) * (-Real.pi) = -((n : ℝ) * Real.pi) by ring, Real.cos_neg, hc]
+    have hs' : Real.sin ((n : ℝ) * (-Real.pi)) = 0 := by
+      rw [show (n : ℝ) * (-Real.pi) = -((n : ℝ) * Real.pi) by ring, Real.sin_neg, hs]; simp
+    have h2 : char n (-(Real.pi : ℝ)) = ((-1) ^ n : ℂ) := by
+      calc
+        char n (-(Real.pi : ℝ)) = Complex.exp ((((n : ℝ) * (-Real.pi) : ℝ) : ℂ) * Complex.I) := char_ofReal_mul_I n (-Real.pi)
+        _ = ↑(Real.cos ((n : ℝ) * (-Real.pi))) + ↑(Real.sin ((n : ℝ) * (-Real.pi))) * Complex.I := by
+            rw [Complex.exp_ofReal_mul_I]
+        _ = ((-1) ^ n : ℂ) := by rw [hc', hs']; simp
+    have hint_zero : ∫ k in (-(Real.pi : ℝ))..(Real.pi : ℝ), char n k * c = 0 := by
+      rw [hftc, h1, h2, sub_self]
+    have hmul : ∫ k in (-(Real.pi : ℝ))..(Real.pi : ℝ), c * char n k = 0 := by
+      convert hint_zero using 2 with k
+      ring
+    rw [intervalIntegral.integral_const_mul] at hmul
+    simpa [hn] using (mul_eq_zero.mp hmul).resolve_left hc_ne
+
+lemma tsum_pnat_geometric (z : ℂ) (hz : ‖z‖ < 1) :
+    (∑' n : ℕ+, z ^ (n : ℕ)) = z / (1 - z) := by
+  calc
+    (∑' n : ℕ+, z ^ (n : ℕ)) = ∑' n : ℕ, z ^ (n + 1) := by
+        rw [tsum_pnat_eq_tsum_succ (f := fun n : ℕ => z ^ n)]
+    _ = ∑' n : ℕ, z * z ^ n := by
+        apply tsum_congr; intro n; rw [pow_succ']
+    _ = z * ∑' n : ℕ, z ^ n := by rw [tsum_mul_left]
+    _ = z * (1 - z)⁻¹ := by rw [tsum_geometric_of_norm_lt_one hz]
+    _ = z / (1 - z) := by rw [div_eq_mul_inv]
+
+lemma poisson_algebra (z w : ℂ) (hz : 1 - z ≠ 0) (hw : 1 - w ≠ 0) :
+    1 + z / (1 - z) + w / (1 - w) = (1 - z * w) / (1 - (z + w) + z * w) := by
+  have hfac : 1 - (z + w) + z * w = (1 - z) * (1 - w) := by ring
+  have hzw : 1 - (z + w) + z * w ≠ 0 := by
+    rw [hfac]
+    exact mul_ne_zero hz hw
+  field_simp [hz, hw, hzw]
+  ring
+
+lemma summable_tsum_abs (r : ℝ) (hr0 : 0 ≤ r) (hr1 : r < 1) :
+    Summable (fun n : ℤ => r ^ n.natAbs) := by
+  have hnorm_r : ‖r‖ < 1 := by
+    rw [Real.norm_eq_abs, abs_of_nonneg hr0]
+    exact hr1
+  rw [summable_int_iff_summable_nat_and_neg]
+  constructor
+  · simpa using (summable_geometric_of_norm_lt_one hnorm_r : Summable (fun n : ℕ => r ^ n))
+  · simpa [Int.natAbs_neg] using (summable_geometric_of_norm_lt_one hnorm_r : Summable (fun n : ℕ => r ^ n))
+
+lemma summable_char_series (r : ℝ) (hr0 : 0 ≤ r) (hr1 : r < 1) (k : ℝ) :
+    Summable (fun n : ℤ => (r ^ n.natAbs : ℂ) * char n k) := by
+  apply Summable.of_norm
+  have hnorm_eq : (fun n : ℤ => ‖(r ^ n.natAbs : ℂ) * char n k‖) = fun n : ℤ => r ^ n.natAbs := by
+    funext n
+    rw [norm_mul, char_norm, mul_one]
+    rw [norm_pow, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg hr0]
+  rw [hnorm_eq]
+  exact summable_tsum_abs r hr0 hr1
+
+/-- **Poisson-kernel Fourier expansion (A):** the `tsum` equality over `ℤ`. -/
+lemma poissonKernel_tsum (r : ℝ) (hr0 : 0 ≤ r) (hr1 : r < 1) (k : ℝ) :
+    (∑' n : ℤ, (r ^ n.natAbs : ℂ) * char n k)
+      = ((1 - r ^ 2) / (1 - 2 * r * Real.cos k + r ^ 2 : ℝ) : ℂ) := by
+  let f : ℤ → ℂ := fun n => (r ^ n.natAbs : ℂ) * char n k
+  have hsumm : Summable f := by
+    apply Summable.of_norm
+    have hnorm_eq : (fun n : ℤ => ‖f n‖) = fun n : ℤ => r ^ n.natAbs := by
+      funext n
+      dsimp [f]
+      rw [norm_mul, char_norm, mul_one]
+      rw [norm_pow, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg hr0]
+    rw [hnorm_eq]
+    exact summable_tsum_abs r hr0 hr1
+  have hsplit := tsum_int_eq_zero_add_tsum_pnat (f := f) hsumm
+  let z : ℂ := (r : ℂ) * char 1 k
+  let w : ℂ := (r : ℂ) * char (-1) k
+  have hz_norm : ‖z‖ < 1 := by
+    dsimp [z]
+    rw [norm_mul, char_norm, mul_one, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg hr0]
+    exact hr1
+  have hw_norm : ‖w‖ < 1 := by
+    dsimp [w]
+    rw [norm_mul, char_norm, mul_one, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg hr0]
+    exact hr1
+  have hz_ne : 1 - z ≠ 0 := by
+    intro h
+    have hz1 : z = 1 := (sub_eq_zero.mp h).symm
+    have : ‖z‖ = 1 := by simp [hz1]
+    linarith
+  have hw_ne : 1 - w ≠ 0 := by
+    intro h
+    have hw1 : w = 1 := (sub_eq_zero.mp h).symm
+    have : ‖w‖ = 1 := by simp [hw1]
+    linarith
+  calc
+    (∑' n : ℤ, (r ^ n.natAbs : ℂ) * char n k)
+        = f 0 + ∑' n : ℕ+, f ↑↑n + ∑' n : ℕ+, f (-↑↑n) := by
+            simpa [f] using hsplit
+    _ = 1 + z / (1 - z) + w / (1 - w) := by
+            have hf0 : f 0 = 1 := by dsimp [f]; simp [char_zero]
+            have hfpos : (∑' n : ℕ+, f ↑↑n) = z / (1 - z) := by
+              have h1 : (∑' n : ℕ+, f ↑↑n) = ∑' n : ℕ+, z ^ (n : ℕ) := by
+                apply tsum_congr
+                intro n
+                dsimp [f, z]
+                rw [char_pow ((n : ℕ) : ℤ) k]
+                simp [mul_pow]
+              rw [h1, tsum_pnat_geometric z hz_norm]
+            have hfneg : (∑' n : ℕ+, f (-↑↑n)) = w / (1 - w) := by
+              have h1 : (∑' n : ℕ+, f (-↑↑n)) = ∑' n : ℕ+, w ^ (n : ℕ) := by
+                apply tsum_congr
+                intro n
+                dsimp [f, w]
+                rw [char_pow (-((n : ℕ) : ℤ)) k]
+                rw [char_pow (-1 : ℤ) k]
+                simp [mul_pow, Int.natAbs_neg]
+              rw [h1, tsum_pnat_geometric w hw_norm]
+            rw [hf0, hfpos, hfneg]
+    _ = (1 - z * w) / (1 - (z + w) + z * w) := by
+            exact poisson_algebra z w hz_ne hw_ne
+    _ = ((1 - r ^ 2) / (1 - 2 * r * Real.cos k + r ^ 2 : ℝ) : ℂ) := by
+            have hzw : z * w = (r : ℂ) ^ 2 := by
+              dsimp [z, w]
+              calc
+                ((r : ℂ) * char 1 k) * ((r : ℂ) * char (-1) k)
+                    = ((r : ℂ) * (r : ℂ)) * (char 1 k * char (-1) k) := by ring
+                _ = (r : ℂ) * (r : ℂ) := by rw [char_mul_neg_one, mul_one]
+                _ = (r : ℂ) ^ 2 := by ring
+            have hzaddw : z + w = 2 * (r : ℂ) * (Real.cos k : ℂ) := by
+              dsimp [z, w]
+              rw [← mul_add]
+              rw [char_add_neg_one]
+              ring
+            rw [hzw, hzaddw]
+            push_cast
+            rfl
+
+lemma denom_ne (r : ℝ) (hr0 : 0 ≤ r) (hr1 : r < 1) (k : ℝ) :
+    (1 - 2 * r * Real.cos k + r ^ 2 : ℝ) ≠ 0 := by
+  have hcos : 0 ≤ 1 - Real.cos k := sub_nonneg.mpr (Real.cos_le_one k)
+  have h2r : 0 ≤ 2 * r := mul_nonneg (by norm_num : (0 : ℝ) ≤ 2) hr0
+  have hpos : 0 ≤ 2 * r * (1 - Real.cos k) := mul_nonneg h2r hcos
+  have hge : (1 - r) ^ 2 ≤ 1 - 2 * r * Real.cos k + r ^ 2 := by nlinarith
+  have hgt : 0 < (1 - r) ^ 2 := sq_pos_of_ne_zero (ne_of_gt (sub_pos.mpr hr1))
+  nlinarith
+
+lemma one_sub_sq_ne_zero (r : ℝ) (hr0 : 0 ≤ r) (hr1 : r < 1) : (1 - r ^ 2 : ℝ) ≠ 0 := by
+  have hr2 : r ^ 2 < 1 := by
+    rw [sq_lt_one_iff_abs_lt_one]
+    rw [abs_of_nonneg hr0]
+    exact hr1
+  nlinarith
+
+lemma char_mul_tsum (r : ℝ) (x : ℤ) (k : ℝ) :
+    char x k * (∑' n : ℤ, (r ^ n.natAbs : ℂ) * char n k)
+      = ∑' n : ℤ, (r ^ n.natAbs : ℂ) * char (n + x) k := by
+  rw [← tsum_mul_left]
+  apply tsum_congr
+  intro n
+  calc
+    char x k * ((r ^ n.natAbs : ℂ) * char n k)
+        = (r ^ n.natAbs : ℂ) * (char x k * char n k) := by ring
+    _ = (r ^ n.natAbs : ℂ) * char (x + n) k := by rw [char_mul]
+    _ = (r ^ n.natAbs : ℂ) * char (n + x) k := by rw [show x + n = n + x by omega]
+
+lemma denom_inv_eq (r : ℝ) (hr0 : 0 ≤ r) (hr1 : r < 1) (k : ℝ) :
+    (((1 - 2 * r * Real.cos k + r ^ 2 : ℝ) : ℂ)⁻¹)
+      = (((1 - r ^ 2 : ℝ) : ℂ)⁻¹) * (∑' n : ℤ, (r ^ n.natAbs : ℂ) * char n k) := by
+  have hA := poissonKernel_tsum r hr0 hr1 k
+  have h1r2 : (1 - r ^ 2 : ℝ) ≠ 0 := one_sub_sq_ne_zero r hr0 hr1
+  have h1r2c : ((1 - r ^ 2 : ℝ) : ℂ) ≠ 0 := (Complex.ofReal_ne_zero).mpr h1r2
+  have hA' : (∑' n : ℤ, (r ^ n.natAbs : ℂ) * char n k)
+      = ((1 - r ^ 2 : ℝ) : ℂ) * (((1 - 2 * r * Real.cos k + r ^ 2 : ℝ) : ℂ)⁻¹) := by
+    rw [hA]
+    rw [div_eq_mul_inv]
+    push_cast
+    rfl
+  calc
+    (((1 - 2 * r * Real.cos k + r ^ 2 : ℝ) : ℂ)⁻¹)
+        = (((1 - r ^ 2 : ℝ) : ℂ)⁻¹) * (((1 - r ^ 2 : ℝ) : ℂ) * (((1 - 2 * r * Real.cos k + r ^ 2 : ℝ) : ℂ)⁻¹)) := by
+            rw [← mul_assoc, inv_mul_cancel₀ h1r2c, one_mul]
+    _ = (((1 - r ^ 2 : ℝ) : ℂ)⁻¹) * (∑' n : ℤ, (r ^ n.natAbs : ℂ) * char n k) := by
+            rw [hA']
+
+lemma integrand_eq (r : ℝ) (hr0 : 0 ≤ r) (hr1 : r < 1) (x : ℤ) (k : ℝ) :
+    char x k * ((r : ℂ) * (((1 - 2 * r * Real.cos k + r ^ 2 : ℝ) : ℂ)⁻¹))
+      = ((r / (1 - r ^ 2) : ℝ) : ℂ) * (∑' n : ℤ, (r ^ n.natAbs : ℂ) * char (n + x) k) := by
+  rw [denom_inv_eq r hr0 hr1 k]
+  calc
+    char x k * ((r : ℂ) * (((1 - r ^ 2 : ℝ) : ℂ)⁻¹ * (∑' n : ℤ, (r ^ n.natAbs : ℂ) * char n k)))
+        = ((r : ℂ) * (((1 - r ^ 2 : ℝ) : ℂ)⁻¹)) * (char x k * (∑' n : ℤ, (r ^ n.natAbs : ℂ) * char n k)) := by ring
+    _ = ((r : ℂ) * (((1 - r ^ 2 : ℝ) : ℂ)⁻¹)) * (∑' n : ℤ, (r ^ n.natAbs : ℂ) * char (n + x) k) := by
+          rw [char_mul_tsum r x k]
+    _ = ((r / (1 - r ^ 2) : ℝ) : ℂ) * (∑' n : ℤ, (r ^ n.natAbs : ℂ) * char (n + x) k) := by
+          congr 1
+          rw [Complex.ofReal_div]
+          rw [div_eq_mul_inv]
+
+/-- **Term-by-term integration (C):** integrating the `ℤ`-series selects the `x`-th coefficient. -/
+lemma intervalIntegral_tsum_char (r : ℝ) (hr0 : 0 ≤ r) (hr1 : r < 1) (x : ℤ) :
+    ∫ k in (-(Real.pi : ℝ))..(Real.pi : ℝ), (∑' n : ℤ, (r ^ n.natAbs : ℂ) * char (n + x) k)
+      = (r ^ x.natAbs : ℂ) * (2 * Real.pi : ℂ) := by
+  let f : ℤ → C(ℝ, ℂ) := fun n => ⟨fun k => (r ^ n.natAbs : ℂ) * char (n + x) k, by
+    dsimp [char]; continuity⟩
+  have hsum_abs : Summable (fun n : ℤ => r ^ n.natAbs) := summable_tsum_abs r hr0 hr1
+  let K : TopologicalSpace.Compacts ℝ := ⟨Set.uIcc (-(Real.pi : ℝ)) (Real.pi : ℝ), isCompact_uIcc⟩
+  haveI hK : Nonempty (K : Set ℝ) := by
+    dsimp [K]
+    exact Set.nonempty_coe_sort.mpr (Set.nonempty_uIcc (a := -Real.pi) (b := Real.pi))
+  have hf_sum : Summable (fun n : ℤ => ‖(f n).restrict (K : Set ℝ)‖) := by
+    refine Summable.of_nonneg_of_le (fun n => norm_nonneg _) (fun n => ?_) hsum_abs
+    rw [ContinuousMap.norm_le_of_nonempty]
+    intro t
+    rw [ContinuousMap.restrict_apply]
+    dsimp [f]
+    rw [norm_mul, char_norm, mul_one]
+    rw [norm_pow, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg hr0]
+  have hswap := (intervalIntegral.tsum_intervalIntegral_eq_of_summable_norm
+    (a := -(Real.pi : ℝ)) (b := (Real.pi : ℝ)) (f := f) hf_sum).symm
+  calc
+    ∫ k in (-(Real.pi : ℝ))..(Real.pi : ℝ), (∑' n : ℤ, (r ^ n.natAbs : ℂ) * char (n + x) k)
+        = ∫ k in (-(Real.pi : ℝ))..(Real.pi : ℝ), (∑' n : ℤ, (f n) k) := rfl
+    _ = ∑' n : ℤ, ∫ k in (-(Real.pi : ℝ))..(Real.pi : ℝ), (f n) k := hswap
+    _ = ∑' n : ℤ, (r ^ n.natAbs : ℂ) * (∫ k in (-(Real.pi : ℝ))..(Real.pi : ℝ), char (n + x) k) := by
+            congr 1; funext n
+            dsimp [f]
+            rw [intervalIntegral.integral_const_mul]
+    _ = ∑' n : ℤ, (r ^ n.natAbs : ℂ) * (if n + x = 0 then (2 * Real.pi : ℂ) else 0) := by
+            congr 1; funext n
+            rw [intervalIntegral_char (n + x)]
+    _ = (r ^ x.natAbs : ℂ) * (2 * Real.pi : ℂ) := by
+            have hfun : (fun n : ℤ => (r ^ n.natAbs : ℂ) * (if n + x = 0 then (2 * Real.pi : ℂ) else 0))
+                = fun n : ℤ => if n = -x then (r ^ x.natAbs : ℂ) * (2 * Real.pi : ℂ) else 0 := by
+              funext n
+              by_cases hn : n + x = 0
+              · have hn_eq : n = -x := add_eq_zero_iff_eq_neg.mp hn
+                rw [hn_eq]
+                simp [Int.natAbs_neg]
+              · have hn_ne : n ≠ -x := by
+                  intro h
+                  apply hn
+                  rw [h, neg_add_cancel]
+                simp [hn, hn_ne]
+            rw [hfun]
+            exact (hasSum_ite_eq (-x) ((r ^ x.natAbs : ℂ) * (2 * Real.pi : ℂ))).tsum_eq
+
+/-- **The closed form (Poisson form):** the `x`-th Fourier coefficient of the Poisson kernel. -/
+lemma poissonPropagator_integral (r : ℝ) (hr0 : 0 ≤ r) (hr1 : r < 1) (x : ℤ) :
+    (1 / (2 * Real.pi : ℝ) : ℂ) * ∫ k in (-(Real.pi : ℝ))..(Real.pi : ℝ),
+        char x k * ((r : ℂ) * (((1 - 2 * r * Real.cos k + r ^ 2 : ℝ) : ℂ)⁻¹))
+      = (r ^ (x.natAbs + 1) : ℂ) / (1 - r ^ 2) := by
+  have hcong : ∫ k in (-(Real.pi : ℝ))..(Real.pi : ℝ),
+        char x k * ((r : ℂ) * (((1 - 2 * r * Real.cos k + r ^ 2 : ℝ) : ℂ)⁻¹))
+      = ∫ k in (-(Real.pi : ℝ))..(Real.pi : ℝ),
+        ((r / (1 - r ^ 2) : ℝ) : ℂ) * (∑' n : ℤ, (r ^ n.natAbs : ℂ) * char (n + x) k) := by
+    apply intervalIntegral.integral_congr
+    intro k hk
+    exact integrand_eq r hr0 hr1 x k
+  rw [hcong]
+  rw [intervalIntegral.integral_const_mul]
+  rw [intervalIntegral_tsum_char r hr0 hr1 x]
+  have h1r2 : (1 - r ^ 2 : ℝ) ≠ 0 := one_sub_sq_ne_zero r hr0 hr1
+  have h2pi : (2 * Real.pi : ℝ) ≠ 0 := by positivity
+  norm_num
+  field_simp
+  ring
+
+/-- **The closed form (mass form):** the 1D free propagator equals the Ornstein–Zernike Green's
+function `e^{-m|x|}/(2 sinh m)`, for `m > 0` and `x : ℤ`. Here the mass-squared in the denominator
+is the reparametrized `r⁻¹ + r - 2 = 2(cosh m - 1)` with `r = e^{-m}` (the decay rate), matching
+`propagator_eq_poisson`. -/
+lemma denom2_inv_eq (r : ℝ) (hr_ne : r ≠ 0) (k : ℝ) :
+    (((2 * (1 - Real.cos k) + (r⁻¹ + r - 2) : ℝ) : ℂ)⁻¹)
+      = (r : ℂ) * (((1 - 2 * r * Real.cos k + r ^ 2 : ℝ) : ℂ)⁻¹) := by
+  have hden : (2 * (1 - Real.cos k) + (r⁻¹ + r - 2) : ℝ)
+      = r⁻¹ * (1 - 2 * r * Real.cos k + r ^ 2) := by
+    have h := OrnsteinZernike.propagator_eq_poisson r k hr_ne
+    calc
+      (2 * (1 - Real.cos k) + (r⁻¹ + r - 2) : ℝ)
+          = r⁻¹ * (r * (2 * (1 - Real.cos k) + (r⁻¹ + r - 2))) := by
+            field_simp [hr_ne]
+      _ = r⁻¹ * (1 - 2 * r * Real.cos k + r ^ 2) := by rw [h]
+  rw [hden]
+  rw [Complex.ofReal_mul, Complex.ofReal_inv]
+  rw [mul_inv_rev, inv_inv]
+  ring
+
+theorem freePropagator_closedForm (m : ℝ) (hm : 0 < m) (x : ℤ) :
+    (1 / (2 * Real.pi : ℝ) : ℂ) * ∫ k in (-(Real.pi : ℝ))..(Real.pi : ℝ),
+        char x k / (((2 * (1 - Real.cos k) + ((Real.exp m)⁻¹ + Real.exp m - 2) : ℝ) : ℂ))
+      = (OrnsteinZernike.ozGreen m x : ℂ) := by
+  let r : ℝ := Real.exp (-m)
+  have hr0 : 0 ≤ r := le_of_lt (Real.exp_pos (-m))
+  have hr1 : r < 1 := (Real.exp_lt_one_iff).2 (neg_lt_zero.mpr hm)
+  have hr_ne : r ≠ 0 := Real.exp_ne_zero (-m)
+  have hmass : ((Real.exp m)⁻¹ + Real.exp m - 2) = (r⁻¹ + r - 2) := by
+    dsimp [r]
+    rw [Real.exp_neg]
+    simp
+    ring
+  have hcong : ∫ k in (-(Real.pi : ℝ))..(Real.pi : ℝ),
+        char x k / (((2 * (1 - Real.cos k) + ((Real.exp m)⁻¹ + Real.exp m - 2) : ℝ) : ℂ))
+      = ∫ k in (-(Real.pi : ℝ))..(Real.pi : ℝ),
+        char x k * ((r : ℂ) * (((1 - 2 * r * Real.cos k + r ^ 2 : ℝ) : ℂ)⁻¹)) := by
+    apply intervalIntegral.integral_congr
+    intro k hk
+    dsimp
+    rw [div_eq_mul_inv]
+    congr 1
+    rw [hmass]
+    exact denom2_inv_eq r hr_ne k
+  rw [hcong]
+  rw [poissonPropagator_integral r hr0 hr1 x]
+  have hgreen_real : (r ^ (x.natAbs + 1)) / (1 - r ^ 2) = OrnsteinZernike.ozGreen m x := by
+    have hoz := OrnsteinZernike.ozGreen_eq_exp_neg_mul_poissonCoeff m hm x
+    have hpc := OrnsteinZernike.poissonCoeff_eq (Real.exp (-m)) hr0 hr1 x
+    dsimp [r]
+    rw [hoz, hpc]
+    field_simp
+    ring
+  rw [← Complex.ofReal_pow]
+  rw [← Complex.ofReal_pow]
+  norm_num
+  exact_mod_cast hgreen_real
+
+end OzClosedForm
+
