@@ -24,7 +24,12 @@ order. In the tower this is the currently-unproved `def`:
 3. **The reflection-plane sum** (the open step) — iterate the reflected Cauchy–Schwarz across the reflection hyperplanes and sum, to get the Gaussian domination `⟨e^{i(t,φ)}⟩ ≤ e^{−½(t, C₀ t)}` with `C₀ = (L+m²·id)⁻¹`.
 4. **Differentiate twice** (the "differentiate, don't integrate" method) — the second derivative of the log-characteristic function at `t=0` is the two-point, giving `Ŝ(k) ≤ 1/(2J(k)+m²)`.
 
-## What is already done (this session)
+## What is already done
+
+- **Reflected Cauchy–Schwarz (Falk–Bruch first step) — already proved** as `posdef_cauchy_schwarz`
+  (OSAnalyticContinuation.lean:68): `K i j² ≤ K i i · K j j` for a symmetric PSD kernel, by the
+  discriminant argument. This is the kernel form of `⟪f,Θg⟫² ≤ ⟪f,Θf⟫·⟪g,Θg⟫` with `K(i,j)=⟨eᵢ,Θeⱼ⟩`.
+- (this session)
 
 - `mode_eigenvector_pointwise` — the momentum mode is a POINTWISE Laplacian eigenvector (sharper than `mode_hL`).
 - `inverse_apply_of_eigenvector` / `inverse_symbol_of_eigenvector` — a genuine eigenvector inverts: `A f = J·f ⟹ ⟪f, A⁻¹ f⟫ = ⟪f,f⟫/J` (the `1/J` the inverse bound needs).
