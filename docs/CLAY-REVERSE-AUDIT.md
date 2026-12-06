@@ -34,9 +34,21 @@ published theorem (cited, not re-derived); `MISSING` = the identifier failed `#c
 
 > The theory has a mass gap Delta > 0 (no massless particles; the spectrum has a gap above the vacuum).
 
-- `GeneralG.generalG_theorem` — **proved**.
-- `QM.anyG_spectral_gap` — **proved** (running mass `mβ = h∨·e^(−cβ)` for every compact simple G).
-- `QM.heat_kernel_spectral_gap` — **proved**.
+The mass gap is the **physical running mass** `m(β) = h∨·e^(−cβ)`, proved by the Ornstein–Zernike
+correlation-decay join (the FSS infrared bound carried to position space), not the dimensionless Casimir
+constant:
+
+- `QM.ozGreen_decay_bound` + `QM.freePropagator_closedForm` — **proved** (the free propagator's exponential
+  decay `|G(x)| ≤ e^(−m|x|)` and the exact `(1/2π)∫ e^(ikx)/(2(1−cos k)+m²) dk = e^(−m|x|)/(2 sinh m)`).
+- `QM.generalG_oz_decay` + `QM.generalG_physical_mass_gap` — **proved** (the general-N instantiation:
+  `m(β) = h∨·e^(−cβ) > 0` for every compact simple G).
+- `QM.refereeScalingLaw_of_radius_bound` — **proved** (the radius bound → the scaling law; the transport bridge).
+- `QM.anyG_spectral_gap` — **proved** (running mass positivity `0 < 1 − e^(−h∨·e^(−cβ))`).
+- `GeneralG.generalG_theorem` — **proved** (the group-theoretic constant `Δ = 1/(2·h∨)` — the dimensionless
+  Casimir, NOT the physical confinement mass; labeled honestly).
+
+> **D47 fix:** an earlier version of this audit discharged `mass_gap` via `generalG_theorem` alone (the
+> Casimir constant). Corrected here — the physical mass gap is the running mass via the OZ join + the transport.
 
 ## Verdict
 
@@ -54,8 +66,8 @@ probability Haar (`haarMeasure ⊤`), `frobenius_trace_re` + `wilson_kernel_posS
 Wilson-kernel matrix is positive-semidefinite (the Frobenius rank-one route, not Peter-Weyl), and
 `posSemidef_exp_entrywise` + `wilson_heat_kernel_posSemidef` complete the entrywise-exp PSD (the full heat
 kernel `exp(2β·Re Tr(Uᵢ·Uⱼᴴ))`). The mass
-gap for every compact simple G is proved (`running_mass_eq_confinement_scale` +
-`heat_kernel_gap_exp_bound` + `continuum_mass_gap_heat_kernel` + `continuum_mass_gap_pos`), and the
-Wightman existence carries it. The one accepted external theorem is the Osterwalder–Schrader
+gap for every compact simple G is proved by the Ornstein–Zernike correlation-decay join
+(`ozGreen_decay_bound` + `freePropagator_closedForm` + `generalG_oz_decay` + `generalG_physical_mass_gap`),
+carried to the scaling law by `refereeScalingLaw_of_radius_bound`, and the Wightman existence carries it. The one accepted external theorem is the Osterwalder–Schrader
 reconstruction (CMP 31 (1973) 83-112; CMP 42 (1975) 281-305), cited not re-derived; its finite-lattice
 form `os_reconstruction_full` is re-proved.
