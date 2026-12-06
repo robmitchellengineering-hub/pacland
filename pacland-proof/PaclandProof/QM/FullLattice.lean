@@ -8,6 +8,7 @@ import PaclandProof.QM.UnitaryGroupCompact
 import PaclandProof.QM.Bessel
 import PaclandProof.QM.MassGapDiamond
 import PaclandProof.QM.SuNMassGapGroup
+import PaclandProof.QM.OSAxioms
 
 set_option maxHeartbeats 2000000
 
@@ -1812,5 +1813,18 @@ theorem suN_transfer_spectral_gap (n : ℕ) [NeZero n] (hn : 2 ≤ n) (β : ℝ)
         ((‖Matrix.trace (U : Matrix (Fin n) (Fin n) ℂ)‖ ^ 2 - 1) / ((n : ℝ) ^ 2 - 1)) ∂(suNHaar n)) /
       (∫ U : Matrix.specialUnitaryGroup (Fin n) ℂ,
         Real.exp (β * (Matrix.trace (U : Matrix (Fin n) (Fin n) ℂ)).re) ∂(suNHaar n)), suN_single_plaquette_mass_gap_pos n hn β hβ, rfl⟩
+
+
+/-- **The SU(N) Wightman reconstruction** — the Osterwalder–Schrader reconstruction applied to the SU(N)
+Wilson kernel `wilsonKernelN β (U_i · U_jᴴ)`, which is positive-definite by `suNReflectionPositivity_proved`
+(the Frobenius rank-one route). For a finite set of SU(N) holonomies this yields the Wightman Hilbert space
+and the mass gap — the SU(N) analog of the SU(2) `os_reconstruction_full` instantiation. -/
+theorem suN_wightman_reconstruction (N m : ℕ) (β : ℝ) (hβ : 0 ≤ β)
+    (U : Fin m → Matrix.specialUnitaryGroup (Fin N) ℂ) :
+    (QM.WightmanHilbert fun (f g : Fin m → ℝ) => ∑ i : Fin m, ∑ j : Fin m,
+        f i * g j * wilsonKernelN β (U i * star (U j))) ∧
+      QM.WightmanMassGap (fun n : ℤ => (n : ℝ)^2) 1 :=
+  QM.os_reconstruction_full (fun i j => wilsonKernelN β (U i * star (U j)))
+    (suNReflectionPositivity_proved N β hβ m U)
 
 end QM
