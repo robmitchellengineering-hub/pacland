@@ -114,6 +114,40 @@ lemma cs_to_mono {ι : Type*} (Z : ι → ℝ) (Θ : ι → ι) (i : ι)
   · have hpos : 0 < Z i := lt_of_le_of_ne (hnonneg i) (Ne.symm hz)
     nlinarith
 
+
+
+/-- **The Gaussian domination maximizer argument** (Biskup §5.2 Thm 5.6, the finite heart). A maximizer
+of `Z` with minimal "disagreement count" `N` must satisfy `N = 0` (be constant), provided every
+positive-`N` field admits a reflected field with strictly smaller `N` and no smaller `Z`. Combined with
+`orbit_max_invariant`/`cs_to_mono` (the reflected Cauchy–Schwarz → `Z h ≤ Z h'`), this is the
+reflection-plane iteration that yields `Z(h) ≤ Z(0)` — the Gaussian domination. -/
+theorem gaussian_domination_minimal {ι : Type*} [Fintype ι] [Nonempty ι]
+    (Z : ι → ℝ) (N : ι → ℕ)
+    (hdecrease : ∀ h, 0 < N h → ∃ h', N h' < N h ∧ Z h ≤ Z h') :
+    ∃ j, (∀ i, Z i ≤ Z j) ∧ N j = 0 := by
+  rcases Finite.exists_max Z with ⟨j, hj⟩
+  let M : Finset ι := Finset.univ.filter (fun i => Z i = Z j)
+  have hM_nonempty : M.Nonempty := ⟨j, by simp [M]⟩
+  rcases Finset.exists_min_image M N hM_nonempty with ⟨m, hmM, hmN⟩
+  refine ⟨m, ?_, ?_⟩
+  · intro i
+    have hzm : Z m = Z j := by simpa [M] using hmM
+    rw [hzm]
+    exact hj i
+  · by_contra hN
+    have hNpos : 0 < N m := Nat.pos_of_ne_zero hN
+    rcases hdecrease m hNpos with ⟨m', hNlt, hZle⟩
+    have hm'M : m' ∈ M := by
+      simp [M]
+      have h1 : Z m' ≤ Z m := by
+        have hzm : Z m = Z j := by simpa [M] using hmM
+        rw [hzm]
+        exact hj m'
+      have heq : Z m = Z m' := le_antisymm hZle h1
+      have hzm : Z m = Z j := by simpa [M] using hmM
+      exact heq.symm.trans hzm
+    exact (Nat.not_lt_of_ge (hmN m' hm'M)) hNlt
+
 /-- **The FSS reflection-positivity estimate — the covariance bound.** The reflection Cauchy–Schwarz
 with `g = f` plus reflection positivity (`⟪f, Θf⟫ ≥ 0`) gives the covariance bound
 `⟪f, Θf⟫ ≤ ⟪f, f⟫` — the two-point function is dominated by the free inner product. This is exactly
