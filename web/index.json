@@ -165,6 +165,13 @@
    "title": "The mass gap \u2014 the final plan (the combination)"
   },
   {
+   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/MASS-GAP-FINAL-STATE.md",
+   "kind": "doc",
+   "path": "docs/MASS-GAP-FINAL-STATE.md",
+   "summary": "This is the single authoritative map. It records the whole chain, the transport bridge, and the ONE remaining open input. Consult this first; do not re-derive it. (2026-12-06.)",
+   "title": "The Yang\u2013Mills mass gap \u2014 the FINAL wiring (how it all connects, and the one open input)"
+  },
+  {
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/MASS-GAP-HORIZON-PLAN.md",
    "kind": "doc",
    "path": "docs/MASS-GAP-HORIZON-PLAN.md",
