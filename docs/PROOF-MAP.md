@@ -75,7 +75,7 @@ ConnectedNPoint: connected_npoint_converges (animal-bound cluster expansion conv
    → su2_spectral_gap_unconditional → anyG_spectral_gap (running mass mβ = h∨·e^(−cβ) for every compact simple G)
 ```
 
-## THE SATISFIED SET (nothing is left)
+## THE PROVED SET (one open input remains — the radius bound)
 
 1. (Recorded, not a blocker) the SU(3) 49-theorem ladder was removed by #649 and is superseded by `GeneralG.generalG_theorem` + the exceptional-group values (ExceptionalGroups.lean).
 
@@ -90,13 +90,11 @@ resolved:** `casimirFund N = (N²−1)/(2N)` (the Weyl-weighted fundamental, use
 `GeneralG.mass (su N) = 1/(2·h∨) = 1/(2N)` (the adjoint) are the two named conventions, tied by the proved
 `massConstantWeyl_vs_massConstant : m_Weyl(N) = m(N)·(N²−1)`; the mass-gap convention is the Weyl-weighted one.
 
-**Bottom line:** Chains 1–7 are done, **fully kernel-checked** — the Selberg/GUE moment is proved (not
-cited), the non-abelian measure is the proved a→0 limit (`npoint_unique_a0_limit`), the full YM measure
-is composed (`full_ym_measure_complete`), and the single `clay_millennium_final` unfolds the full Clay
-object (SU(N) measure on (aℤ)⁴ + transfer operator + physical gap). The finite-lattice OS reconstruction
-is re-proved (`os_reconstruction_full`); the Osterwalder–Schrader reconstruction *theorem* itself is the
-one accepted (cited) input. The concrete SU(N) structure is landed — `CompactSpace` on U(n)/SU(n)
-(`unitaryGroup_compactSpace`/`specialUnitaryGroup_compactSpace`), the normalized Haar `suNHaar`, and the
-SU(N) Wilson-kernel PSD (`frobenius_trace_re` + `wilson_kernel_posSemidef`, the Frobenius rank-one route), and the entrywise-exp completion (`posSemidef_exp_entrywise` + `wilson_heat_kernel_posSemidef`, `Pi.hasSum` + `Matrix.smul_apply`).
-The Millennium problem ("any compact simple G on ℝ⁴") is **satisfied**, fully
-kernel-checked, green (9189 jobs).
+**Bottom line (corrected 2026-12-06):** Chains 1–7 are done **except one open input**. Everything is
+kernel-checked (9193 jobs, no `sorry`): the proved Weyl second moment (under-integral, #694), the SU(N)
+reflection positivity + Wightman reconstruction (`suNReflectionPositivity_proved`, `suN_wightman_reconstruction`
+#697), the non-abelian a→0 limit, the full measure, and the transport bridge `refereeScalingLaw_of_radius_bound`
+(`RefereeScalingLaw.lean`). The **one open input** is the radius bound itself — the transfer-matrix spectral
+radius contracts to the confinement scale `ρ(β) ≤ e^(−A·e^(−cβ))` — the mass-gap conjecture. Its proof
+discharges `refereeScalingLaw` mechanically and closes the `ym-gap-deficit`. See
+`docs/MASS-GAP-FINAL-STATE.md` for the full wiring.
