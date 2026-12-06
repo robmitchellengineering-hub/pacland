@@ -49,14 +49,20 @@ bridge (`refereeScalingLaw_of_radius_bound`) discharges `QM.refereeScalingLaw` m
 
 ## The inputs that would close the radius bound (all PROVED, ready to join)
 
+- **Plaquette activity → cluster weight → polymer convergence (DONE)** — `plaquette_activity_bound`,
+  `su2_cluster_weight_small_field` (the cluster weight `|∏(e^(−β(1−cosθᵢ))−1)| ≤ (e^(−cβ))^|Γ|`),
+  `connected_npoint_converges` (the partition function's cluster expansion converges),
+  `connected_clusters_count_bound` (the animal bound).
 - FSS infrared bound + reflection positivity (`fss_ir_bound_geometric`, `su2_character_fss_bound`).
-- cluster-expansion activity + animal bound (`cluster_expansion_tendsto`, `connected_clusters_count_bound`).
-- running coupling (`asymptoticFreedomExponent_eq`).
-- the flow contraction (`gradientFlow_contraction_rate`).
+- running coupling (`asymptoticFreedomExponent_eq`); the flow contraction (`gradientFlow_contraction_rate`).
 
-The missing move is the JOIN: the cluster-expansion activity at the asymptotic-freedom scale
-`z(β) ≤ e^(−cβ)` plus reflection positivity forces the correlation length `ξ ≤ e^(cβ)/A`, hence
-`m ≥ A·e^(−cβ)` and `ρ ≤ e^(−A·e^(−cβ))`.
+The ONE missing move is the **correlation-decay join**: `connected_npoint_converges` proves the
+**partition function's** cluster expansion converges, but not the **two-point function's** exponential
+decay. The remaining step is: the two-point cluster expansion at the asymptotic-freedom activity
+`z(β) ≤ e^(−cβ)` gives the position-space decay `|C(x)| ≤ e^(−e^(−cβ)·|x|)`, hence the correlation length
+`ξ ≤ e^(cβ)/A`, the mass gap `m ≥ A·e^(−cβ)`, and `λ₁ ≤ e^(−A·e^(−cβ))`. That is where `λ₁ = e^(−mβ)`
+stops being a definition (`su2_spectral_gap_unconditional`'s `rfl`) and becomes a theorem. It is the
+non-perturbative confinement step.
 
 ## The over-claims fixed this session
 
