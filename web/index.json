@@ -95,6 +95,13 @@
    "title": "The Yang\u2013Mills state \u2014 CLOSED (2026-12-01, final)"
   },
   {
+   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/FSS-GAUSSIAN-DOMINATION-GOAL.md",
+   "kind": "doc",
+   "path": "docs/FSS-GAUSSIAN-DOMINATION-GOAL.md",
+   "summary": "This is the single remaining hard step of the Yang\u2013Mills mass gap. Goal id goal-fd6f16cb-70f3-48c7-b22c-1ad9eaf5affa. Read this before working on it, and update it when a piece lands.",
+   "title": "The FSS Gaussian domination \u2014 the one open rung (multi-session goal)"
+  },
+  {
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/HTHE-PAIRING.md",
    "kind": "doc",
    "path": "docs/HTHE-PAIRING.md",
