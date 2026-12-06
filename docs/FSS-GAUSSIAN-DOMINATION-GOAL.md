@@ -1,4 +1,33 @@
 # The FSS Gaussian domination — the one open rung (multi-session goal)
+## PROGRESS (round 84-85) — the reflected Cauchy-Schwarz (step 1) is LANDED
+
+`weighted_cauchy_schwarz` (FSSGaussianDomination.lean): for self-adjoint S, `(RCLike.re ⟪f, S²g⟫)² ≤
+RCLike.re ⟪f, S²f⟫ · RCLike.re ⟪g, S²g⟫`, proved by `re_inner_le_norm` at the square root `(Sf, Sg)`.
+This IS the reflected Cauchy-Schwarz (the FSS argument's step 1, the Θ-weighted bound), with `Θ = S²`
+(the reflection). With `g = 1` it gives `(Re ⟨f⟩)² ≤ Re ⟨f, Θf⟩·μ.univ` — the reflected bound
+`|⟨e^{i(t,φ)}⟩|² ≤ ⟨e^{i(t,φ−Θφ)}⟩·μ.univ`'s real-part form (the user's round-71 point: the FSS argument
+needs the REAL-PART form, not the full-modulus form).
+
+REMAINING: steps 2-4 of the FSS argument — instantiate for the characteristic function and run the
+reflection-plane iteration (the chessboard estimate) → Gaussian domination → differentiate twice →
+S(k) ≤ 1/(2J(k)+m²). The seed (step 1) is now kernel-checked; the chessboard estimate is the open core.
+## UNBLOCKED (round 72-75) — the sharp Hermitian Cauchy-Schwarz is re_inner_le_norm
+
+The seed that was blocked for ~25 rounds is landed as `reflection_cauchy_schwarz_complex`
+(FSSGaussianDomination.lean, PR #711): `(RCLike.re ⟪f, Θg⟫)² ≤ RCLike.re ⟪f,f⟫ · RCLike.re ⟪g,g⟫`
+for a linear isometry Θ, proved by Mathlib's `re_inner_le_norm` (the tight, constant-1 REAL-PART
+Hermitian Cauchy-Schwarz `Re⟨x,y⟩ ≤ ‖x‖·‖y‖`) plus the isometry — no from-scratch complex-sesquilinear
+algebra. This is the COMPLEX CONTRACTION (the complex analogue of the existing real
+`reflection_cauchy_schwarz`/`falk_bruch` contraction `⟪f,Θg⟫² ≤ ⟪f,f⟫·⟪g,g⟫`), which is the FSS chain's
+first step.
+
+KEY CORRECTION: the FSS argument needs the REAL-PART form `Re⟨x,y⟩ ≤ ‖x‖·‖y‖` (re_inner_le_norm),
+NOT the full-modulus form `‖⟨x,y⟩‖ ≤ ‖x‖·‖y‖` (inner_mul_inner_self_le). The earlier "sharp complex
+Cauchy-Schwarz" detour was re-deriving the wrong (full-modulus) statement.
+
+NEXT STEP: the reflected bound for the characteristic function |⟨e^{i(t,φ)}⟩|² ≤ ⟨e^{i(t,φ−Θφ)}⟩·μ.univ
+(the Cauchy-Schwarz for the reflected form ⟨f,g⟩_Θ = ⟨f,Θg⟩, PSD via the OS3), then the reflection-plane
+iteration (the chessboard estimate) → Gaussian domination → S(k) ≤ 1/(2J(k)+m²).
 
 This is the single remaining hard step of the Yang–Mills mass gap. Goal id
 `goal-fd6f16cb-70f3-48c7-b22c-1ad9eaf5affa`. Read this before working on it, and update it when a piece lands.
@@ -16,6 +45,34 @@ order. In the tower this is the currently-unproved `def`:
 
 - `FSSGaussianDomination.gaussianDominationStatement` (the bare statement — note it is FALSE for arbitrary `g,J`; it needs `g` = the interacting two-point function and `J` = the kinetic symbol).
 - `FSSInfraredBound.fssInfraredBound` / `gaussianDomination` — the same, stated for the measure.
+
+## IMPORTANT correction (round 44 — supersedes round 34)
+
+The round-34 note ("complex Cauchy-Schwarz unneeded") was WRONG. The two-point function is real, but the
+Gaussian domination `⟨e^{i(t,φ)}⟩ ≤ e^{−½(t,C₀t)}` is about the COMPLEX characteristic function, and its
+reflected bound `|⟨e^{i(t,φ)}⟩|² ≤ ⟨e^{i(t,φ−Θφ)}⟩` uses the CONJUGATE, producing the DIFFERENCE `φ−Θφ`
+(the derivative) whose symbol `|1−e^{ik·δ}|² = 2(1−cos k·δ)` is exactly the kinetic term. So the SHARP
+complex Hermitian Cauchy–Schwarz `normSq(B x y) ≤ (B x x).re·(B y y).re` IS the key seed, and its
+formalisation (phase-minimization) is the concrete next sub-rung that has resisted ~8 attempts.
+
+
+
+The lattice YM two-point function is REAL (the Wilson kernel `exp(2β·Re Tr(U†V))` is real), so the
+mass-gap bound `S(k) ≤ 1/(2J(k)+m²)` needs only the REAL reflected Cauchy–Schwarz (`posdef_cauchy_schwarz`
++ `cauchy_schwarz_psd_form`, both landed) — NOT the sharp complex Hermitian Cauchy–Schwarz. The earlier
+"complex Cauchy–Schwarz seed" was a wrong turn; the complex version is for complex/quantum fields, which
+do not occur here. The remaining hard step is the chessboard/reflection-plane iteration applied to the
+REAL two-point function.
+
+## The route (Falk–Bruch / FSS 1976) — the CLASSICAL single step
+
+NOTE (self-correction): the Duhamel two-point function is a QUANTUM-spin-system object and does NOT apply
+here. Lattice gauge theory (the Wilson action) is a CLASSICAL reflection-positive measure, so the FSS
+infrared bound is the single **Gaussian-domination** step: reflection positivity ⟹
+`⟨e^{i(t,φ)}⟩ ≤ e^{−½(t, C₀ t)}` with `C₀ = (L+m²·id)⁻¹`, then differentiate twice to get
+`S(k) ≤ 1/(2J(k)+m²)`. The classical reference is Biskup's Prague notes / FSS 1976 (not the quantum
+Björnberg–Ueltschi Duhamel transfer). Its first move — the reflected Cauchy–Schwarz — is LANDED
+(`posdef_cauchy_schwarz`, `cauchy_schwarz_psd_form`).
 
 ## The route (Falk–Bruch / FSS 1976)
 
