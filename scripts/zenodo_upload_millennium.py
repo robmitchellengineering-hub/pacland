@@ -80,7 +80,7 @@ def main():
     import pathlib
     if pathlib.Path("docs/MILLENNIUM-PAPER.pdf").exists():
         files["MILLENNIUM-PAPER.pdf"] = open("docs/MILLENNIUM-PAPER.pdf", "rb").read()
-    for doc in ["MILLENNIUM-JOURNEY.md", "PROOF-MAP.md", "MASS-GAP-STATE.md", "MASS-GAP-FINAL-STATE.md", "CLAY-REVERSE-AUDIT.md"]:
+    for doc in ["MILLENNIUM-JOURNEY.md", "PROOF-MAP.md", "CLAY-REVERSE-AUDIT.md"]:
         dp = f"docs/{doc}"
         if pathlib.Path(dp).exists():
             files[doc] = open(dp, "rb").read()
