@@ -164,6 +164,19 @@ theorem gaussian_domination {ι : Type*} [Fintype ι] [Nonempty ι]
   intro h
   exact (hj h).trans hzj
 
+
+
+/-- **The cyclic disagreement count** `N(h) = #{i : Fin m | h i ≠ h (i+1)}` — the number of cyclic bonds
+where the field `h` differs. This is the `N` in the Gaussian domination's maximizer argument (Biskup §5.2):
+`N(h⋆) = 0` means `h⋆` is cyclically constant. -/
+noncomputable def disagreementCount {m : ℕ} [NeZero m] (h : Fin m → ℝ) : ℕ :=
+  (Finset.univ.filter (fun i : Fin m => h i ≠ h (i + 1))).card
+
+/-- `disagreementCount h = 0` iff `h` is cyclically constant (every adjacent pair agrees). -/
+lemma disagreementCount_eq_zero_iff {m : ℕ} [NeZero m] (h : Fin m → ℝ) :
+    disagreementCount h = 0 ↔ ∀ i : Fin m, h i = h (i + 1) := by
+  simp [disagreementCount]
+
 /-- **The FSS reflection-positivity estimate — the covariance bound.** The reflection Cauchy–Schwarz
 with `g = f` plus reflection positivity (`⟪f, Θf⟫ ≥ 0`) gives the covariance bound
 `⟪f, Θf⟫ ≤ ⟪f, f⟫` — the two-point function is dominated by the free inner product. This is exactly
