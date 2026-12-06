@@ -65,6 +65,30 @@ theorem reflection_cauchy_schwarz_complex {𝕜 E : Type*} [RCLike 𝕜]
   rw [← inner_self_eq_norm_sq (𝕜 := 𝕜) f, ← inner_self_eq_norm_sq (𝕜 := 𝕜) g] at hsq
   exact hsq
 
+
+
+/-- **The Θ-weighted (reflected) Cauchy–Schwarz** — the sharp reflected bound via the square root.
+For a self-adjoint `S` (so `Θ = S²` is PSD), `⟪f, S²g⟫ = ⟪Sf, Sg⟫`, and Mathlib's `re_inner_le_norm`
+at `(Sf, Sg)` gives `(RCLike.re ⟪f, S²g⟫)² ≤ RCLike.re ⟪f, S²f⟫ · RCLike.re ⟪g, S²g⟫`. This is the
+reflected two-point bound `⟪f,Θf⟫ ≤ ⟪f,f⟫/J`'s seed (via the inverse symbol of the eigenvector). -/
+theorem weighted_cauchy_schwarz {𝕜 E : Type*} [RCLike 𝕜]
+    [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
+    (S : E →ₗ[𝕜] E) (hself : ∀ u v, ⟪S u, v⟫_𝕜 = ⟪u, S v⟫_𝕜) (f g : E) :
+    (RCLike.re ⟪f, S (S g)⟫_𝕜) ^ 2 ≤ (RCLike.re ⟪f, S (S f)⟫_𝕜) * (RCLike.re ⟪g, S (S g)⟫_𝕜) := by
+  have hre : RCLike.re ⟪S f, S g⟫_𝕜 ≤ ‖S f‖ * ‖S g‖ := re_inner_le_norm (𝕜 := 𝕜) (S f) (S g)
+  have hre_neg : -(‖S f‖ * ‖S g‖) ≤ RCLike.re ⟪S f, S g⟫_𝕜 := by
+    have h := re_inner_le_norm (𝕜 := 𝕜) (-(S f)) (S g)
+    have h' : -RCLike.re ⟪S f, S g⟫_𝕜 ≤ ‖S f‖ * ‖S g‖ := by
+      simpa [map_neg, norm_neg] using h
+    exact neg_le.mp h'
+  have habs : |RCLike.re ⟪S f, S g⟫_𝕜| ≤ ‖S f‖ * ‖S g‖ := abs_le.mpr ⟨hre_neg, hre⟩
+  have hsq : (RCLike.re ⟪S f, S g⟫_𝕜) ^ 2 ≤ (‖S f‖ * ‖S g‖) ^ 2 := by
+    exact sq_le_sq.mpr (by
+      simpa [abs_of_nonneg (mul_nonneg (norm_nonneg (S f)) (norm_nonneg (S g)))] using habs)
+  rw [mul_pow] at hsq
+  rw [← inner_self_eq_norm_sq (𝕜 := 𝕜) (S f), ← inner_self_eq_norm_sq (𝕜 := 𝕜) (S g)] at hsq
+  rwa [hself f (S g), hself f (S f), hself g (S g)] at hsq
+
 /-- **The FSS reflection-positivity estimate — the covariance bound.** The reflection Cauchy–Schwarz
 with `g = f` plus reflection positivity (`⟪f, Θf⟫ ≥ 0`) gives the covariance bound
 `⟪f, Θf⟫ ≤ ⟪f, f⟫` — the two-point function is dominated by the free inner product. This is exactly
