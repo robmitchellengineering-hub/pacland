@@ -284,3 +284,57 @@ theorem transferHamiltonian_hermitian {m : ℕ} (K : Fin m → Fin m → ℝ)
   rw [Matrix.star_eq_conjTranspose (Matrix.diagonal f), hdiag]
 
 end QM
+
+theorem cauchy_schwarz_psd_form {E : Type*} [AddCommGroup E] [Module ℝ E]
+    (B : E → E → ℝ)
+    (hadd1 : ∀ x y z, B (x + y) z = B x z + B y z)
+    (hadd2 : ∀ x y z, B x (y + z) = B x y + B x z)
+    (hsmul1 : ∀ r x y, B (r • x) y = r * B x y)
+    (hsmul2 : ∀ r x y, B x (r • y) = r * B x y)
+    (hsymm : ∀ x y, B x y = B y x)
+    (hpos : ∀ x, 0 ≤ B x x)
+    (x y : E) :
+    (B x y) ^ 2 ≤ B x x * B y y := by
+  have hexp : ∀ t : ℝ, B (x + t • y) (x + t • y) = B x x + 2 * t * B x y + t ^ 2 * B y y := by
+    intro t
+    rw [hadd1 x (t • y) (x + t • y)]
+    rw [hadd2 x x (t • y), hadd2 (t • y) x (t • y)]
+    rw [hsmul2 t x y, hsmul1 t y x, hsmul1 t y (t • y), hsmul2 t y y]
+    rw [hsymm y x]
+    ring
+  have hquad : ∀ t : ℝ, 0 ≤ B x x + 2 * t * B x y + t ^ 2 * B y y := by
+    intro t
+    have hp := hpos (x + t • y)
+    simpa [hexp t] using hp
+  by_cases hyy : B y y = 0
+  · have hlin : ∀ t : ℝ, 0 ≤ B x x + 2 * t * B x y := by
+      intro t
+      have h := hquad t
+      rw [hyy] at h
+      nlinarith
+    have hb_nonneg : 0 ≤ B x y := by
+      by_contra h
+      have hbneg : B x y < 0 := lt_of_not_ge h
+      obtain ⟨n, hn⟩ := exists_nat_gt ((B x x + 1) / (2 * (-B x y)))
+      have hn' : B x x + 1 < 2 * (n : ℝ) * (-B x y) := by
+        rw [div_lt_iff₀ (by nlinarith : 0 < 2 * (-B x y))] at hn
+        nlinarith
+      have h := hlin ((n : ℝ))
+      nlinarith [h, hn', hbneg]
+    have hb_nonpos : B x y ≤ 0 := by
+      by_contra h
+      have hbpos : 0 < B x y := lt_of_not_ge h
+      obtain ⟨n, hn⟩ := exists_nat_gt ((B x x + 1) / (2 * B x y))
+      have hn' : B x x + 1 < 2 * (n : ℝ) * B x y := by
+        rw [div_lt_iff₀ (by nlinarith : 0 < 2 * B x y)] at hn
+        nlinarith
+      have h := hlin (-(n : ℝ))
+      nlinarith [h, hn', hbpos]
+    have hb : B x y = 0 := le_antisymm hb_nonpos hb_nonneg
+    rw [hb]
+    nlinarith [hpos x]
+  · have hcpos : 0 < B y y := lt_of_le_of_ne (hpos y) (Ne.symm hyy)
+    have hmin := hquad (-(B x y / B y y))
+    field_simp [hcpos.ne'] at hmin
+    nlinarith [hmin, hcpos]
+
