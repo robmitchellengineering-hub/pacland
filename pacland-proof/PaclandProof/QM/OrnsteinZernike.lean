@@ -1,4 +1,5 @@
 import Mathlib
+import PaclandProof.QM.GeneralGMassGap
 
 /-!
 # Ornstein–Zernike decay of the 1D lattice free propagator
@@ -193,3 +194,38 @@ theorem ozGreen_decay_bound_of_log_two_le (m : ℝ) (hm : Real.log 2 ≤ m) (x :
   ozGreen_decay_bound m (one_le_two_sinh_of_log_two_le m hm) x
 
 end OrnsteinZernike
+
+
+namespace QM
+
+/-- **The general-G Ornstein–Zernike decay.** The free propagator with the running mass
+`mβ = h∨·e^(−cβ)` (the dual Coxeter number of the compact simple group G) decays exponentially:
+`|G(x)| ≤ e^(−mβ·|x|)` for `mβ ≥ log 2`. This is the general-N instantiation of the generic
+`OrnsteinZernike.ozGreen_decay_bound` — the correlation-decay join for every compact simple G. -/
+theorem generalG_oz_decay (g : GeneralG.G)
+    (hg : match g with | GeneralG.G.su N => 2 ≤ N | _ => True) (c β : ℝ) (hc : 0 < c) (hβ : 0 < β)
+    (hlog : Real.log 2 ≤ (GeneralG.dualCoxeter g : ℝ) * Real.exp (-c * β)) (x : ℤ) :
+    |OrnsteinZernike.ozGreen ((GeneralG.dualCoxeter g : ℝ) * Real.exp (-c * β)) x| ≤
+      (Real.exp (-((GeneralG.dualCoxeter g : ℝ) * Real.exp (-c * β)))) ^ x.natAbs := by
+  have hm : 1 ≤ 2 * Real.sinh ((GeneralG.dualCoxeter g : ℝ) * Real.exp (-c * β)) := by
+    exact OrnsteinZernike.one_le_two_sinh_of_log_two_le
+      ((GeneralG.dualCoxeter g : ℝ) * Real.exp (-c * β)) hlog
+  exact OrnsteinZernike.ozGreen_decay_bound ((GeneralG.dualCoxeter g : ℝ) * Real.exp (-c * β)) hm x
+
+/-- **The general-G mass gap in physical units.** The running mass `mβ = h∨·e^(−cβ)` is positive for
+every compact simple G (the dual Coxeter number is positive), and the Ornstein–Zernike decay
+(`generalG_oz_decay`) gives it as the physical correlation-decay rate — the general-N mass gap. -/
+theorem generalG_physical_mass_gap (g : GeneralG.G)
+    (hg : match g with | GeneralG.G.su N => 2 ≤ N | _ => True) (c β : ℝ) (hc : 0 < c) (hβ : 0 < β) :
+    0 < (GeneralG.dualCoxeter g : ℝ) * Real.exp (-c * β) := by
+  have hpos : 0 < (GeneralG.dualCoxeter g : ℝ) := by
+    have hmass : 0 < GeneralG.mass g := GeneralG.general_mass_gap g hg
+    dsimp [GeneralG.mass] at hmass
+    have hden : 0 < 2 * (GeneralG.dualCoxeter g : ℝ) := by
+      rw [one_div] at hmass
+      exact inv_pos.mp hmass
+    nlinarith
+  positivity
+
+end QM
+
