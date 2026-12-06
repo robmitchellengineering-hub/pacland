@@ -203,8 +203,8 @@
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/MASS-GAP-STATE.md",
    "kind": "doc",
    "path": "docs/MASS-GAP-STATE.md",
-   "summary": "This is the honest, complete record of where the 4D Yang\u2013Mills mass-gap work stands. It separates, with exact names and files: (A) what is really proved (Lean, no sorry), (B) what is\u2026",
-   "title": "Mass gap \u2014 the definitive state (2026-11-23, for independent review)"
+   "summary": "lemmas (physicalmasstendstosharp, continuummasseqquarter) were reverted in PR #674 (100 drift errors) and are not part of the proof. This file now records the current state only.",
+   "title": "Mass-gap state \u2014 current (2026-12-06)"
   },
   {
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/MASTER-RESEARCH.md",
