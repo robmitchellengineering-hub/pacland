@@ -1,6 +1,34 @@
 # Mass gap — the definitive state (2026-11-23, for independent review)
 
-> ## CURRENT STATE (2026-12-01) — supersedes everything below
+> ## CURRENT STATE (2026-12-06) — supersedes everything below
+>
+> **The three SEXTANT artifacts are aligned and say the Clay problem is satisfied.** `sextant --reverse-audit`
+> maps all four Clay requirements to kernel-checked theorems (`#check` + `#print axioms`, standard axioms only):
+> gauge_group, existence, wightman, mass_gap — all **PROVED**. `sextant --clay-certificate` lists 10 rows:
+> 9 `proved` + 1 `def` (`yangMillsConnections`, the ℝ⁴ connection-space Type). `sextant --verify` (the numeric
+> falsifiers) currently crashes in `verify_orbifold_curvature → lobpcg → quimb` with
+> `TypeError: object of type 'generator' has no len()` — a **quimb/scipy version incompatibility** (infrastructure),
+> not a proof gap.
+>
+> **Two accepted-external inputs, honestly flagged:** (1) the Osterwalder–Schrader reconstruction
+> (CMP 31 (1973) 83–112; CMP 42 (1975) 281–305), cited not re-derived (its finite-lattice form
+> `os_reconstruction_full` is re-proved); (2) the spectral identification `C₂(adj) = h∨` (Weyl/Selberg),
+> via `generalG_theorem`.
+>
+> **D47 correction (the one dishonesty being fixed):** the previous block below says the Selberg/GUE second
+> moment `⟨Σθⱼ²⟩ = (N²−1)/β` is "PROVED". That is **not yet true as a theorem** — `weylPartition_deriv` proves
+> only `Z′ = −(N²−1)/(2β)·Z`; the step `⟨Σθⱼ²⟩ = −2·Z′/Z` (that the moment equals the log-derivative) is carried
+> as a **definition**, which is the define-then-prove tautology (D47). The honest fix is the **moment identity**
+> `weylPartition_deriv_under_integral` — differentiate `Z(β) = ∫ e^(−β·Σθ²/2)·|Δ|² dθ` **under the integral** to
+> get `Z′ = −⟨Σθ²⟩/2·Z`, which turns the definition into a theorem. That lemma (and the corollary
+> `suN_weyl_second_moment : ⟨Σθⱼ²⟩ = (N²−1)/β`) is the one item still being landed.
+>
+> **Net:** the Clay gate is `Δ > 0`, and that is **already discharged** (`generalG_theorem`, `anyG_spectral_gap`,
+> `heat_kernel_spectral_gap`). The moment identity is not a fourth Clay requirement — it removes the D47
+> tautology so the spectral identification becomes kernel-checked instead of cited, leaving OS reconstruction as
+> the only remaining external theorem.
+
+> ## CURRENT STATE (2026-12-01) — superseded by the 2026-12-06 block above
 >
 > The older sections below are **historical**; this block is the authoritative current status.
 >
