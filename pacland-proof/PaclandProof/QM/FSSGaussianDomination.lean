@@ -39,6 +39,32 @@ theorem reflection_cauchy_schwarz {E : Type*} [NormedAddCommGroup E] [InnerProdu
   have hisom : ⟪Θ g, Θ g⟫_ℝ = ⟪g, g⟫_ℝ := Θ.inner_map_map g g
   simpa [sq, hisom] using h
 
+
+
+/-- **The sharp Hermitian Cauchy–Schwarz in FSS form** — for a linear isometry `Θ`,
+`(RCLike.re ⟪f, Θg⟫)² ≤ RCLike.re ⟪f,f⟫ · RCLike.re ⟪g,g⟫`. This is Mathlib's `re_inner_le_norm`
+(the tight, constant-1 Hermitian Cauchy–Schwarz) plus the isometry, packaged so downstream code works
+entirely in ℝ via `RCLike.re`. -/
+theorem reflection_cauchy_schwarz_complex {𝕜 E : Type*} [RCLike 𝕜]
+    [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
+    (Θ : E →ₗᵢ[𝕜] E) (f g : E) :
+    (RCLike.re ⟪f, Θ g⟫_𝕜) ^ 2 ≤ (RCLike.re ⟪f, f⟫_𝕜) * (RCLike.re ⟪g, g⟫_𝕜) := by
+  have hre : RCLike.re ⟪f, Θ g⟫_𝕜 ≤ ‖f‖ * ‖g‖ := by
+    have h := re_inner_le_norm (𝕜 := 𝕜) f (Θ g)
+    simpa [Θ.norm_map g] using h
+  have hre_neg : -(‖f‖ * ‖g‖) ≤ RCLike.re ⟪f, Θ g⟫_𝕜 := by
+    have h := re_inner_le_norm (𝕜 := 𝕜) (-f) (Θ g)
+    have h' : -RCLike.re ⟪f, Θ g⟫_𝕜 ≤ ‖f‖ * ‖g‖ := by
+      simpa [map_neg, norm_neg, Θ.norm_map g] using h
+    exact neg_le.mp h'
+  have habs : |RCLike.re ⟪f, Θ g⟫_𝕜| ≤ ‖f‖ * ‖g‖ := abs_le.mpr ⟨hre_neg, hre⟩
+  have hsq : (RCLike.re ⟪f, Θ g⟫_𝕜) ^ 2 ≤ (‖f‖ * ‖g‖) ^ 2 := by
+    exact sq_le_sq.mpr (by
+      simpa [abs_of_nonneg (mul_nonneg (norm_nonneg f) (norm_nonneg g))] using habs)
+  rw [mul_pow] at hsq
+  rw [← inner_self_eq_norm_sq (𝕜 := 𝕜) f, ← inner_self_eq_norm_sq (𝕜 := 𝕜) g] at hsq
+  exact hsq
+
 /-- **The FSS reflection-positivity estimate — the covariance bound.** The reflection Cauchy–Schwarz
 with `g = f` plus reflection positivity (`⟪f, Θf⟫ ≥ 0`) gives the covariance bound
 `⟪f, Θf⟫ ≤ ⟪f, f⟫` — the two-point function is dominated by the free inner product. This is exactly
