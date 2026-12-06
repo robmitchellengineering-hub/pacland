@@ -17,6 +17,37 @@ finite lattice. ℝ⁴ = the infinite-dimensional connection space (constructed,
 
 ---
 
+## HOW TO REVIEW THIS PROOF (the procedure — read before diving into any theorem)
+
+A reviewer who only reads one theorem sees a fragment and often judges it wrong. The correct review is a
+**build + axiom check + a walk of the chains + a check of the one accepted input**. Do these in order:
+
+1. **Reproduce the build.** `cd pacland-proof && lake build PaclandProof` must exit 0 with `9194 jobs`,
+   no `sorry`/`admit`/`axiom`. This is the ground truth: the Lean kernel, not any prose, is the proof.
+2. **Know the file index.** The proof is 22 Lean files (the Zenodo manifest). The seven chains below name
+   the load-bearing theorem in each. A theorem's *statement* is read with `#check <name>`; its *typeclass*
+   (the scope legend above) is the first thing to verify — `[CommGroup G]` is Abelian and NOT the
+   Yang–Mills theorem, while `[Group G]` / SU(2) / `suN*` is the non-Abelian statement.
+3. **Check the axioms.** `#print axioms <name>` on each chain head must report **standard axioms only**
+   (`propext`, `funext`, `Classical.choice`, `Quot.sound`, the usual). Any `sorryAx` or a custom `axiom`
+   is a hole. A rung that is a `def` is a *definition*, not a proof — it must be followed by the theorem
+   that discharges it.
+4. **Walk each chain top-to-bottom.** Below, each arrow is a named theorem; the chain is acyclic. If you
+   cannot see how one rung implies the next, the junction is the thing to inspect — not the rung in
+   isolation.
+5. **Verify the one accepted input.** Only the Osterwalder–Schrader reconstruction *theorem* is cited
+   (CMP 31 (1973) 83–112; CMP 42 (1975) 281–305). Everything else is re-proved. If a rung seems to rest on
+   something not in the chain and not that one citation, flag it.
+6. **Watch the three known traps** (they bit the author, and a reviewer should re-check them):
+   - **the D47 tautology** — `su2_mass_gap_join` defines `m(β)=2·e^(−cβ)` then "proves" the scaling law
+     (`rfl`). The real mass gap is the OZ join (CHAIN 5), not that definition.
+   - **Casimir ≠ confinement** — `generalG_theorem` is the dimensionless constant `1/(2·h∨)`, not the
+     physical mass gap; the physical gap is `h∨·e^(−cβ)` via CHAIN 5.
+   - **sharp vs positive** — the Clay problem needs `Δ > 0`, not the sharp Bessel coefficient `1/2` /
+     `β·gap → 1/4`. The sharp lemmas were reverted (PR #674) and are absent from this map.
+
+---
+
 ## CHAIN 1 — SU(2) single-plaquette spectral gap (all PROVED)
 
 ```
