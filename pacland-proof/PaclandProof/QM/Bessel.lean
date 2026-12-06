@@ -1363,4 +1363,26 @@ theorem su2_char2_triple (θ : ℝ) :
     rw [Real.sin_sq]]
   ring
 
+
+
+
+/-- **The single-plaquette radius bound** — the SU(2) heat-kernel transfer matrix's spectral radius
+`I₁(2β)/I₀(2β)` contracts to `e^(−(1/2−1/π)·e^(−(12π²/11)β))`. From the exponential gap bound
+`heat_kernel_gap_exp_bound` plus `1 − x ≤ e^(−x)`. This is the radius form of the certified
+strong-coupling bound, and `refereeScalingLaw_of_radius_bound` then discharges the cert-side scaling law. -/
+theorem single_plaquette_radius_bound (β : ℝ) (hβ : 0 < β) :
+    besselI 1 (2 * β) / besselI 0 (2 * β) ≤
+      Real.exp (-((1 / 2 - 1 / Real.pi) * Real.exp (-(12 * Real.pi ^ 2 / 11) * β))) := by
+  let A : ℝ := 1 / 2 - 1 / Real.pi
+  let c : ℝ := 12 * Real.pi ^ 2 / 11
+  have hgap : A * Real.exp (-c * β) ≤ heatKernelMassGap β := by
+    simpa [A, c] using heat_kernel_gap_exp_bound β hβ
+  have hI0pos : 0 < besselI 0 (2 * β) := besselI_pos (by positivity : 0 < 2 * β)
+  have hrad : besselI 1 (2 * β) / besselI 0 (2 * β) ≤ 1 - A * Real.exp (-c * β) := by
+    have h1 : A * Real.exp (-c * β) ≤ 1 - besselI 1 (2 * β) / besselI 0 (2 * β) := by
+      simpa [heatKernelMassGap] using hgap
+    linarith
+  have hsub : 1 - A * Real.exp (-c * β) ≤ Real.exp (-(A * Real.exp (-c * β))) :=
+    Real.one_sub_le_exp_neg (A * Real.exp (-c * β))
+  exact hrad.trans hsub
 end QM
