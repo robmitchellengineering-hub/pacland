@@ -89,6 +89,31 @@ theorem weighted_cauchy_schwarz {𝕜 E : Type*} [RCLike 𝕜]
   rw [← inner_self_eq_norm_sq (𝕜 := 𝕜) (S f), ← inner_self_eq_norm_sq (𝕜 := 𝕜) (S g)] at hsq
   rwa [hself f (S g), hself f (S f), hself g (S g)] at hsq
 
+
+
+/-- **The finite maximizer heart of the Gaussian domination** (Biskup §5.2). For an involution `Θ`
+and a monotone map `Z i ≤ Z (Θ i)` (the reflected Cauchy–Schwarz in the maximizer form), a maximizer `j`
+of `Z` satisfies `Z j = Z (Θ j)` — the reflected image is again a maximizer. This is the "maximizer
+propagates" step of the reflection-plane iteration. -/
+theorem orbit_max_invariant {ι : Type*} [Fintype ι] [Nonempty ι]
+    (Z : ι → ℝ) (Θ : ι → ι) (hΘ : Function.Involutive Θ)
+    (hmono : ∀ i, Z i ≤ Z (Θ i)) :
+    ∃ j, (∀ i, Z i ≤ Z j) ∧ Z j = Z (Θ j) := by
+  rcases Finite.exists_max Z with ⟨j, hj⟩
+  refine ⟨j, hj, le_antisymm (hmono j) (hj (Θ j))⟩
+
+/-- **The reflected Cauchy–Schwarz in maximizer form**: `Z i² ≤ Z i·Z(Θ i)` and non-negativity of `Z`
+imply `Z i ≤ Z(Θ i)`. This is the "g = 1" specialisation of the reflected Cauchy–Schwarz that feeds the
+maximizer argument. -/
+lemma cs_to_mono {ι : Type*} (Z : ι → ℝ) (Θ : ι → ι) (i : ι)
+    (hnonneg : ∀ i, 0 ≤ Z i) (hcs : Z i ^ 2 ≤ Z i * Z (Θ i)) :
+    Z i ≤ Z (Θ i) := by
+  by_cases hz : Z i = 0
+  · rw [hz]
+    exact hnonneg (Θ i)
+  · have hpos : 0 < Z i := lt_of_le_of_ne (hnonneg i) (Ne.symm hz)
+    nlinarith
+
 /-- **The FSS reflection-positivity estimate — the covariance bound.** The reflection Cauchy–Schwarz
 with `g = f` plus reflection positivity (`⟪f, Θf⟫ ≥ 0`) gives the covariance bound
 `⟪f, Θf⟫ ≤ ⟪f, f⟫` — the two-point function is dominated by the free inner product. This is exactly

@@ -1,4 +1,24 @@
 # The FSS Gaussian domination — the one open rung (multi-session goal)
+## THE EXACT ARGUMENT (round 93, extracted from Biskup "Prague notes" §5.2-5.3)
+
+The "reflection-plane sum" is a MAXIMIZER argument, not a literal sum. Full classical FSS chain:
+
+**Gaussian domination (Thm 5.6):** for Z_L(h) = E exp{−β Σ_{x,y} J_xy |S_x−S_y + h_x−h_y|²}, we have Z_L(h) ≤ Z_L(0).
+
+- Step 1 (reflected Cauchy-Schwarz, Lemma 5.3): Z_L(h)² ≤ Z_L(h⁺)·Z_L(h⁻), where h⁺ = h on the + half
+  and ϑh on the − half (and h⁻ reversed). This is the reflected Cauchy-Schwarz for the inner product
+  (f,g) ↦ E(f·ϑg) — i.e. our landed `weighted_cauchy_schwarz` (Θ = S² = the reflection).
+- Step 2 (reflection-plane iteration / maximizer): let h⋆ maximise Z_L with MINIMAL N(h) = #{⟨x,y⟩ : h_x ≠ h_y}.
+  If N > 0, a reflection plane through bonds crosses a differing bond, so min(N(h⁺), N(h⁻)) < N(h⋆);
+  then Z(h⋆)² ≤ Z(h⋆⁺)Z(h⋆⁻) ≤ Z(h⋆⁺)Z(h⋆) ⟹ Z(h⋆) ≤ Z(h⋆⁺) ⟹ h⋆⁺ is a smaller-N maximizer, contradiction.
+  Hence N(h⋆) = 0 (h⋆ constant), and Z(h+c)=Z(h) ⟹ Z_L(h) ≤ Z_L(0).  [THIS is the open rung]
+- Step 3 (infrared bound): Z_L(h) = Z_L(0)·E e^{−2β⟨h,G⁻¹S⟩ − β⟨h,G⁻¹h⟩} ⟹ E e^{−2β⟨h,G⁻¹S⟩} ≤ e^{β⟨h,G⁻¹h⟩};
+  expand to quadratic order ⟹ E⟨h,S⟩² ≤ (1/2β)⟨h, G_L h⟩ ⟹ ĉ(k) ≤ (ν/2β)/(1−Ĵ(k))  = our S(k) ≤ 1/(2J(k)+m²).
+
+The tower already has Step 1 (`weighted_cauchy_schwarz`), Step 3's eigenvector/inverse-symbol machinery
+(`mode_eigenvector_pointwise`, `inverse_symbol_of_eigenvector`), and the OS3. The OPEN rung is **Step 2**:
+the finite maximizer/reflection-plane iteration `Z(h⋆) ≤ Z(h⋆⁺)` — a finite combinatorial argument (the
+N(h) minimality + the reflected Cauchy-Schwarz), NOT a measure-theoretic black box. This is formalisable.
 ## PROGRESS (round 84-85) — the reflected Cauchy-Schwarz (step 1) is LANDED
 
 `weighted_cauchy_schwarz` (FSSGaussianDomination.lean): for self-adjoint S, `(RCLike.re ⟪f, S²g⟫)² ≤
