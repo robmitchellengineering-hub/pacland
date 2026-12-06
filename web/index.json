@@ -144,6 +144,13 @@
    "title": "The mass gap \u2014 the complete mathematical accounting (2026-11-25)"
   },
   {
+   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/MASS-GAP-CONSOLIDATION-2026-12.md",
+   "kind": "doc",
+   "path": "docs/MASS-GAP-CONSOLIDATION-2026-12.md",
+   "summary": "This supersedes the older MASS-GAP-.md files. It was produced by auditing the Lean code itself (not the sextant catalog's prose), so it reflects what is actually proved, what is cited, and\u2026",
+   "title": "The Yang\u2013Mills mass gap \u2014 consolidated state (2026-12, from the full-tower audit)"
+  },
+  {
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/MASS-GAP-CONSOLIDATION.md",
    "kind": "doc",
    "path": "docs/MASS-GAP-CONSOLIDATION.md",
