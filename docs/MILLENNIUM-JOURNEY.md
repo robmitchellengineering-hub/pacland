@@ -7,7 +7,7 @@
 **Keywords:** machine-checked mathematics, Lean, formal proof, methodology, negative results,
 falsifiability, constraint-first, reproducibility, Yang–Mills
 
-**License:** CC-BY 4.0 · **Date:** 2026-11-30
+**License:** CC-BY 4.0 · **Date:** 2026-12-06
 
 ---
 
@@ -220,37 +220,30 @@ does not.
 
 ## 5. The live tower map
 
-The proof is not a single theorem; it is a tower of roughly a hundred Lean files whose rungs connect
-through a specific chain. That chain is recorded in `docs/TOWER-INDEX.md` — a **live map**, kept current
-with the tower rather than a stale document. The rule at its top — *"check this before proving anything"*
+The proof is a tower of roughly a hundred Lean files whose rungs connect through a specific chain. That
+chain is recorded here and in `docs/PROOF-MAP.md` — the connected map, kept current with the tower. The rule at its top — *"check this before proving anything"*
 — is part of the method: grep the theorem names in the map before writing a new one, so a rung is never
 re-derived or double-counted.
 
-**How to read it.** The map is a dependency chain, not a list. Read top to bottom:
+**How to read it.** The map is a dependency chain, not a list. Read top to bottom — the seven chains:
 
-1. **The transfer matrix + exact weight** — the honest "hΘ" form: `transfer_inner_eq_quadratic`,
-   `transferKernel_eq_heat_kernel`, `wilson_kernel_posdef`.
-2. **The continuum carry-through** — the conditional chain: `continuum_mass_gap` (needs a uniform +
-   convergence hypothesis), `clay_mass_gap_of_bounded_antitone_uniform`, `continuum_mass_gap_heat_kernel`.
-3. **The mass gap (lattice + continuum)** — `heat_kernel_gap_sharp` (the $(1/2)e^{-(12\pi^2/11)\beta}$
-   bound), `physical_mass_tendsto_sharp` ($\beta\cdot\mathrm{gap}\to 1/4$), `full_lattice_mass_gap_uniform`.
-4. **The field space and the YM measure** — `field_space_gauge_fixing_well_defined`,
-   `field_space_continuum_mass_gap`, `ym_measure_mass_gap` (the orbit space $\mathcal A/\mathcal G$ and
-   its positive mass gap).
-5. **The full Wightman assembly** — `ym_full_wightman_assembly` (W1 ∧ W3 ∧ W4 ∧ W5 ∧ mass gap) and
-   `millennium_anyG_wightman` (any compact simple $G$).
-6. **The two bridges** — the cross-scale induction (`npoint_unique_a0_limit`, `gibbs_moment_lift`) and the
-   PosDef↔Matrix bridge (`transferMatrix_posSemidef_matrix`, `posdef_hadamardPow`).
-7. **The measure→kernel chain** — `wilsonAction_gibbs_factorizes`/`_classified`,
-   `gibbs_expectation_eq_heat_kernel_quadratic`, and the full-S³ trace `su2_quaternion_trace_re`.
-8. **The single unfolded Clay theorem** — `clay_millennium_final`: the SU(N) Wilson measure on the (aℤ)⁴
-   lattice (`wilsonAction4`, `latticePlaquettes4`), its transfer operator (`wilsonKernelN`), and the gap in
-   physical units (`casimirFund N / a`), in ONE kernel-checked statement.
-9. **The (aℤ)⁴ lattice geometry** — `latticeLinks4`/`latticePlaquettes4` + `plaquetteBoundary` +
-   `plaquetteHolonomy` + `wilsonActionOnLinks` (the action on the links).
-10. **The S³↔SU(2) identification** — `euclideanS3` (the Euclidean sphere) + `su2SphereMatrixEuclidean`
-    with `det = 1` + `Uᴴ·U = 1`, discharging the gauge-group ↔ sphere correspondence (fixing the
-    sup-norm-box inconsistency in `su2Haar`).
+1. **SU(2) single-plaquette spectral gap** — `wilson_kernel_posdef` → `heat_kernel_spectral_gap`
+   (0 < 1 − I₁/I₀) → `heat_kernel_gap_exp_bound` ((1/2 − 1/π)·e^(−cβ)) → `single_plaquette_radius_bound`.
+2. **Existence** — `os_reconstruction_full` → `ym_full_wightman_assembly` →
+   `suNReflectionPositivity_proved` → `suN_wightman_reconstruction` → the ℝ⁴ connection space, the full
+   measure, and the a→0 limit.
+3. **Balaban multiscale induction** — `blockSpinSU2` → `effective_action_tendsto` → `npoint_unique_a0_limit`.
+4. **General-G mass constant** — `weylPartition_deriv_under_integral` (differentiate UNDER the integral)
+   → `suN_weyl_second_moment` (⟨Σθⱼ²⟩ = (N²−1)/β) → `suN_moment_eq_twoN_casimirFund` → `generalG_theorem`.
+5. **The mass gap: FSS → Ornstein–Zernike** (the closing step) — `su2_character_fss_bound` →
+   `fss_ir_bound_geometric` (momentum space), then `poissonKernel_tsum` + `intervalIntegral_char` →
+   `ozGreen_decay_bound` + `freePropagator_closedForm` (position space, `e^(−m|x|)/(2 sinh m)`), then
+   `generalG_oz_decay` + `generalG_physical_mass_gap` (the general-N instantiation), and the transport
+   `refereeScalingLaw_of_radius_bound`.
+6. **Cluster expansion + any-G spectral gap** — `su2_cluster_weight_small_field` →
+   `connected_npoint_converges` → `anyG_spectral_gap`.
+7. **The single Clay theorem** — `clay_millennium_final` (existence ∧ Casimir gap ∧ physical mass gap ∧
+   spectral gap, for every N ≥ 2).
 
 **What it shows.** The map makes visible what a single theorem cannot: the *shape* of the argument. The
 mass gap is not one step but a chain from the transfer matrix, through the sharp Bessel bound and the
