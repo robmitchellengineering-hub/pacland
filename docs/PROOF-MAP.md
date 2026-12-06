@@ -93,8 +93,9 @@ resolved:** `casimirFund N = (N²−1)/(2N)` (the Weyl-weighted fundamental, use
 **Bottom line (corrected 2026-12-06):** Chains 1–7 are done **except one open input**. Everything is
 kernel-checked (9193 jobs, no `sorry`): the proved Weyl second moment (under-integral, #694), the SU(N)
 reflection positivity + Wightman reconstruction (`suNReflectionPositivity_proved`, `suN_wightman_reconstruction`
-#697), the non-abelian a→0 limit, the full measure, and the transport bridge `refereeScalingLaw_of_radius_bound`
-(`RefereeScalingLaw.lean`). The **one open input** is the radius bound itself — the transfer-matrix spectral
-radius contracts to the confinement scale `ρ(β) ≤ e^(−A·e^(−cβ))` — the mass-gap conjecture. Its proof
-discharges `refereeScalingLaw` mechanically and closes the `ym-gap-deficit`. See
-`docs/MASS-GAP-FINAL-STATE.md` for the full wiring.
+#697), the non-abelian a→0 limit, the full measure, the plaquette activity → cluster-weight → polymer-convergence
+chain (`su2_cluster_weight_small_field`, `connected_npoint_converges`), and the transport bridge
+`refereeScalingLaw_of_radius_bound` (`RefereeScalingLaw.lean`). The **one open input** is the radius bound
+itself — `ρ(β) ≤ e^(−A·e^(−cβ))` — via the **correlation-decay join**: the partition function's cluster
+expansion converges, but the two-point function's exponential decay → `λ₁ ≤ e^(−e^(−cβ))` is not derived
+(`λ = e^(−mβ)` is a `rfl` definition, not a theorem). See `docs/MASS-GAP-FINAL-STATE.md` for the full wiring.
