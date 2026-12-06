@@ -148,6 +148,22 @@ theorem gaussian_domination_minimal {ι : Type*} [Fintype ι] [Nonempty ι]
       exact heq.symm.trans hzm
     exact (Nat.not_lt_of_ge (hmN m' hm'M)) hNlt
 
+
+
+/-- **The abstract Gaussian domination** `Z(h) ≤ Z(z0)` — the full Biskup §5.2 Thm 5.6 statement: the
+maximizer argument (`gaussian_domination_minimal`) plus "constant fields have `Z ≤ Z z0`" (the
+translation-invariance `Z(h+c)=Z(h)` makes the constant `z0` the maximum). This is `Z_L(h) ≤ Z_L(0)` at
+the abstract level. -/
+theorem gaussian_domination {ι : Type*} [Fintype ι] [Nonempty ι]
+    (Z : ι → ℝ) (N : ι → ℕ) (z0 : ι)
+    (hdecrease : ∀ h, 0 < N h → ∃ h', N h' < N h ∧ Z h ≤ Z h')
+    (hconst : ∀ h, N h = 0 → Z h ≤ Z z0) :
+    ∀ h, Z h ≤ Z z0 := by
+  rcases gaussian_domination_minimal Z N hdecrease with ⟨j, hj, hN⟩
+  have hzj : Z j ≤ Z z0 := hconst j hN
+  intro h
+  exact (hj h).trans hzj
+
 /-- **The FSS reflection-positivity estimate — the covariance bound.** The reflection Cauchy–Schwarz
 with `g = f` plus reflection positivity (`⟪f, Θf⟫ ≥ 0`) gives the covariance bound
 `⟪f, Θf⟫ ≤ ⟪f, f⟫` — the two-point function is dominated by the free inner product. This is exactly
