@@ -346,6 +346,20 @@ lemma mirror_not_below {m : ℕ} [NeZero m] (hm : 3 ≤ m) (i : Fin m)
   · have hlt : i < (-i : Fin m) := below_strict hm i hi0 hle hle1
     exact (not_le_of_gt hlt) hb'
 
+
+
+/-- **The mirror is below** (the complement direction): for `j` "above" (`-j ≤ j` and `-(j+1) ≤ j+1`),
+the mirror `φ j = -(j+1)` is below (`φ j ≤ -φ j` and `φ j + 1 ≤ -(φ j + 1)`), via `abel` + the `-j ≤ j` / `-(j+1) ≤ j+1`
+hypotheses. -/
+lemma mirror_below {m : ℕ} [NeZero m] (j : Fin m)
+    (hja : (-j : Fin m) ≤ j) (hja1 : (-(j + 1) : Fin m) ≤ (j + 1)) :
+    (-(j + 1) : Fin m) ≤ -(-(j + 1)) ∧ (-(j + 1) + 1) ≤ -(-(j + 1) + 1) := by
+  constructor
+  · simpa [neg_neg] using hja1
+  · have h3 : -(j + 1) + 1 = -j := by abel
+    have h4 : -(-(j + 1) + 1) = j := by abel
+    simpa [h3, h4] using hja
+
 /-- **The FSS reflection-positivity estimate — the covariance bound.** The reflection Cauchy–Schwarz
 with `g = f` plus reflection positivity (`⟪f, Θf⟫ ≥ 0`) gives the covariance bound
 `⟪f, Θf⟫ ≤ ⟪f, f⟫` — the two-point function is dominated by the free inner product. This is exactly
