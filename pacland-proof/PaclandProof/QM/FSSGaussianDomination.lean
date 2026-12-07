@@ -393,6 +393,54 @@ lemma cut_bond_antipode {m : ℕ} [NeZero m] (hm : 3 ≤ m) (j : Fin m) (hj : 2 
     simp [h0, hsucc]
     omega
 
+
+
+/-- **The cut bond is equal under the fold**: for `2·j.val + 1 = m`, `foldNegPlusOrder h j = foldNegPlusOrder h (j+1)`
+(the cut bond contributes 0 to the disagreement count). Uses `cut_bond_antipode` + `if_pos`/`if_neg`. -/
+lemma cut_bond_equal {m : ℕ} [NeZero m] (hm : 3 ≤ m) (h : Fin m → ℝ) (j : Fin m)
+    (hj : 2 * j.val + 1 = m) :
+    foldNegPlusOrder h j = foldNegPlusOrder h (j + 1) := by
+  have hantipode : -(j + 1) = j := cut_bond_antipode hm j hj
+  dsimp [foldNegPlusOrder]
+  have hj_below : j ≤ (-j : Fin m) := by
+    rw [Fin.le_def]
+    have hnegi : (-j).val = m - j.val := by
+      by_cases h0 : j = 0
+      · subst h0
+        exfalso
+        have hc : 2 * 0 + 1 = m := hj
+        omega
+      · rw [Fin.val_neg]; simp [h0]
+    rw [hnegi]; omega
+  have hj1_above : (-(j + 1) : Fin m) < (j + 1) := by
+    rw [Fin.lt_def]
+    have hj1_ne0 : j + 1 ≠ 0 := by
+      intro h0
+      have hsucc : (j + 1).val = j.val + 1 := by
+        have hlt : j.val + 1 < m := by omega
+        rw [Fin.val_add]
+        have h1 : (1 : Fin m).val = 1 := by
+          rw [Fin.coe_ofNat_eq_mod m 1]
+          exact Nat.mod_eq_of_lt (show (1 : ℕ) < m by omega)
+        rw [h1]
+        exact Nat.mod_eq_of_lt hlt
+      have hval : (j + 1).val = 0 := by rw [h0]; simp
+      rw [hsucc] at hval
+      omega
+    have hneg1 : (-(j + 1)).val = m - (j + 1).val := by
+      rw [Fin.val_neg]
+      simp [hj1_ne0]
+    have hsucc : (j + 1).val = j.val + 1 := by
+      have hlt : j.val + 1 < m := by omega
+      rw [Fin.val_add]
+      have h1 : (1 : Fin m).val = 1 := by
+        rw [Fin.coe_ofNat_eq_mod m 1]
+        exact Nat.mod_eq_of_lt (show (1 : ℕ) < m by omega)
+      rw [h1]
+      exact Nat.mod_eq_of_lt hlt
+    rw [hneg1, hsucc]; omega
+  rw [if_pos hj_below, if_neg (not_le_of_gt hj1_above), hantipode]
+
 /-- **The FSS reflection-positivity estimate — the covariance bound.** The reflection Cauchy–Schwarz
 with `g = f` plus reflection positivity (`⟪f, Θf⟫ ≥ 0`) gives the covariance bound
 `⟪f, Θf⟫ ≤ ⟪f, f⟫` — the two-point function is dominated by the free inner product. This is exactly
