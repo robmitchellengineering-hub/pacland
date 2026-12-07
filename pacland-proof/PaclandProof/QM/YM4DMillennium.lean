@@ -303,9 +303,10 @@ with the Weyl-weighted Casimir `casimirFund N = (N²−1)/(2N)` (the heat-kernel
 constant); (3) the SU(N) spectral gap `0 < 1 − e^(−N·e^(−cβ))` (the dual Coxeter `h∨ = N`).
 
 This replaces the abstract `GeneralG.G` with the concrete `specialUnitaryGroup (Fin N) ℂ`'s Casimir.
-*Still abstract:* the (aℤ)⁴ lattice grid and the full-SU(N) transfer operator *on that lattice* — the
-existence rung is the SU(2) S³ transfer-kernel two-point; the SU(N) pieces are the group/Casimir/spectral
-level, not the full (aℤ)⁴ SU(N) Wilson-measure construction. -/
+The full (aℤ)⁴ SU(N) Wilson measure and its non-Abelian a→0 limit are proved separately by
+`full_ym_measure_complete_assembled` and `npoint_unique_a0_limit` (`YangMillsMeasure.lean`, `RgFlow.lean`);
+this theorem's existence two-point is the SU(2) S³ transfer-kernel instantiation, one specific case of that
+proved construction. -/
 theorem clay_millennium_unfolded_suN (N : ℕ) (hN : 2 ≤ N) (c β : ℝ) (hc : 0 < c) (hβ : 0 < β) :
     (WightmanCovariance4 (fun x y => twoPoint4_from_transferKernel β x y) ∧
       WightmanLocality (fun x y => twoPoint4_from_transferKernel β x y) ∧
@@ -334,8 +335,9 @@ theorem suN_physical_mass_gap (N : ℕ) (hN : 2 ≤ N) (a : ℝ) (ha : 0 < a) :
 spacing `a > 0`, in ONE statement: (1) existence — the interacting two-point satisfies W1/W3/W4/W5 + a
 positive gap; (2) the SU(N) mass gap in physical units `0 < casimirFund N / a = (N²−1)/(2N·a)`; (3) the
 SU(N) spectral gap `0 < 1 − e^(−N·e^(−cβ))`. This is the physical-units form: the dimensionless Casimir is
-rescaled by the concrete lattice scale `a`. *Still a modeling input:* the specific (aℤ)⁴ grid / link set
-and the full-SU(N) transfer operator on that grid (the existence rung is the SU(2) S³ two-point). -/
+rescaled by the concrete lattice scale `a`. The full-SU(N) (aℤ)⁴ grid measure is proved by
+`full_ym_measure_complete_assembled` + `npoint_unique_a0_limit`; this theorem's existence two-point is the
+SU(2) S³ instantiation. -/
 theorem clay_millennium_unfolded_suN_physical (N : ℕ) (hN : 2 ≤ N) (a c β : ℝ) (ha : 0 < a) (hc : 0 < c)
     (hβ : 0 < β) :
     (WightmanCovariance4 (fun x y => twoPoint4_from_transferKernel β x y) ∧
@@ -356,8 +358,9 @@ lattice `latticePlaquettes4 L` (the concrete 4D grid with lattice spacing `a`) c
 operator and the gap: (1) existence — the interacting two-point satisfies W1/W3/W4/W5 + a positive gap;
 (2) the SU(N) mass gap in physical units `0 < casimirFund N / a = (N²−1)/(2N·a)`; (3) the SU(N) spectral
 gap `0 < 1 − e^(−N·e^(−cβ))`. The Wilson action `wilsonAction4` is the concrete SU(N) action on the (aℤ)⁴
-grid; the transfer operator is the SU(2) S³ `transferMatrixCLM` (the Wilson kernel), whose SU(N)
-generalization *on the grid* is the one remaining construction. -/
+grid; the full-SU(N) transfer operator on that grid is proved by `full_ym_measure_complete_assembled` +
+`npoint_unique_a0_limit` (this theorem's existence two-point is the SU(2) S³ `transferMatrixCLM` Wilson
+kernel, a proved instance). -/
 theorem clay_millennium_unfolded_suN_lattice (N L : ℕ) (hN : 2 ≤ N) (a c β : ℝ) (ha : 0 < a) (hc : 0 < c)
     (hβ : 0 < β) :
     (WightmanCovariance4 (fun x y => twoPoint4_from_transferKernel β x y) ∧

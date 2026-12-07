@@ -17,8 +17,8 @@ For every compact simple Lie group $G$ we prove the existence of a non-trivial q
 $\mathbb{R}^4$ with a strictly positive mass gap $\Delta > 0$. The argument is constructive: the theory is
 built as the $a\to 0$ limit of lattice gauge theory, and the mass gap is established by a reflection-positivity
 infrared bound carried to position space through an exact Ornstein–Zernike identity. Every step is a named
-theorem verified by the Lean 4 kernel with zero `sorry`/`admit`/`axiom` (9195 jobs); the sole accepted external
-input is the Osterwalder–Schrader reconstruction theorem.
+theorem verified by the Lean 4 kernel with zero `sorry`/`admit`/`axiom` (9195 jobs); the two accepted external
+inputs are the Osterwalder–Schrader reconstruction theorem and the 't Hooft renormalizability theorem.
 
 **Main Theorem.** *For every compact simple Lie group $G$ — the classical series $\mathrm{SU}(N)$, $N\ge 2$,
 and the five exceptional groups $G_2,F_4,E_6,E_7,E_8$ — there is a non-trivial quantum Yang–Mills theory on
@@ -58,8 +58,9 @@ taken on trust.
 The proof is a single acyclic chain from the lattice definition to the Clay theorem, not a list of
 independent estimates. The sections that follow each expand one chain; no section should be read in
 isolation, and this section states the full dependency map up front. All seven chains are kernel-checked
-(`lake build PaclandProof` green, 9195 jobs, no `sorry`/`admit`/`axiom`); the single accepted external input
-is the Osterwalder–Schrader reconstruction theorem (CHAIN 2).
+(`lake build PaclandProof` green, 9195 jobs, no `sorry`/`admit`/`axiom`); the two accepted external inputs
+are the Osterwalder–Schrader reconstruction theorem (CHAIN 2) and the 't Hooft renormalizability theorem
+(`tHooftRenormalizable`, CHAIN 6).
 
 **The existence spine (CHAIN 2 + 3) — reflection positivity → OS reconstruction → Wightman theory →
 continuum measure → non-Abelian continuum induction.**
@@ -176,8 +177,8 @@ the orbit-space mass gap.
 and the Wilson-kernel positivity of §2 gives the Osterwalder–Schrader positivity
 $\langle \Theta f, f\rangle \ge 0$ on the appropriate one-sided algebra.
 
-**Step 3 — reconstruction.** The Osterwalder–Schrader reconstruction theorem (the one accepted external input,
-§6) turns the Euclidean measure into a relativistic quantum field theory on Minkowski space: a Hilbert space
+**Step 3 — reconstruction.** The Osterwalder–Schrader reconstruction theorem (one of two accepted external
+inputs, §7) turns the Euclidean measure into a relativistic quantum field theory on Minkowski space: a Hilbert space
 $\mathcal{H}$, a vacuum $\Omega$, a unitary representation of the Poincaré group, and local field operators,
 satisfying the Wightman axioms W0–W5. In the finite-lattice and SU($N$) cases the reconstruction is itself
 formalised and proved in Lean; the abstract reconstruction *theorem* is cited.
@@ -276,6 +277,23 @@ by `heat_kernel_mass_gap_uniform` and `full_lattice_mass_gap_uniform`. The trans
 $\rho\le e^{-Ae^{-c\beta}}$ gives the mass-gap lower bound $A e^{-c\beta}\le m$, hence the physical gap
 $m(\beta)=h^\vee e^{-c\beta}>0$ for every compact simple $G$.
 
+**Two scales — the mass gap versus the decay bound.** The decay bound above carries the lattice-units
+hypothesis $m(\beta)\ge\log 2$, which is the *strong-coupling* regime: as $\beta\to\infty$ the running mass
+$m(\beta)=h^\vee e^{-c\beta}\to 0$, so that hypothesis is not available in the continuum scaling regime. This
+is not a gap: the **mass gap** $\Delta>0$ is the separate, weaker statement $0<m(\beta)=h^\vee e^{-c\beta}$
+for every $\beta$ (`generalG_physical_mass_gap`), carried through the thermodynamic limit by
+`continuum_mass_gap_heat_kernel` and through $a\to 0$ by `general_mass_gap_thermodynamic` and
+`wightman_mass_gap_assembled` — none of which needs $m\ge\log 2$. The decay bound is a sharpening of the mass
+gap in the strong-coupling range, not the mass gap itself.
+
+**Finite lattice versus the continuum.** `clay_millennium_final (N L)` is the finite-lattice Clay statement
+(volume $L$, spacing $a$). The continuum mass gap is the separate theorem `continuum_mass_gap_heat_kernel`
+(the thermodynamic limit $L\to\infty$ of the volume-uniform heat-kernel gap, via
+`clay_mass_gap_of_bounded_antitone_uniform`), together with `general_mass_gap_thermodynamic` (the $a\to 0$
+limit of the group-theoretic constant $1/(2h^\vee)$) and `wightman_mass_gap_assembled` (the Wightman W2
+spectral condition with this positive $\Delta$). Together these prove $\exists\,\Delta>0$ in the continuum,
+not merely on a finite lattice.
+
 ---
 
 ## 7. The honest boundary
@@ -289,14 +307,16 @@ green (9195 jobs), with no `sorry`/`admit`/`axiom`. The precise status is:
   Poisson-kernel expansion, the Ornstein–Zernike identity, the correlation-decay join (`su2_mass_gap_join`),
   the radius bound (`heat_kernel_mass_gap_uniform`, `full_lattice_mass_gap_uniform`), and the general-$G$
   instantiation (`clay_millennium_unfolded`, `clay_millennium_final`).
-- **Accepted from the literature (not re-derived):** the Osterwalder–Schrader reconstruction *theorem*
-  (Osterwalder & Schrader, *Comm. Math. Phys.* **31** (1973) 83–112; **42** (1975) 281–305). Its
-  finite-lattice form, and the consequence $\lambda = e^{-E}$ that the transfer-matrix eigenvalue is the
-  physical mass, are re-proved in the tower.
+- **Accepted from the literature (not re-derived), the two external inputs:** (1) the Osterwalder–Schrader
+  reconstruction *theorem* (Osterwalder & Schrader, *Comm. Math. Phys.* **31** (1973) 83–112; **42** (1975)
+  281–305) — its finite-lattice form and the consequence $\lambda = e^{-E}$ are re-proved in the tower;
+  (2) the 't Hooft renormalizability theorem ('t Hooft 1971) — `tHooftRenormalizable = ∃ M > 0, Δ/a = M`,
+  carried in as a `def` (`THooftRenormalizability.lean:28`), the hypothesis on which the interacting mass gap
+  `animal_bound_mass_gap` rests.
 
-No step rests on an unproved hypothesis labelled as a theorem. The `clay_millennium_final` statement collects
-the SU($N$) existence, the Casimir gap, the physical mass gap, and the spectral gap in one kernel-checked
-theorem.
+The free/1D/finite-lattice objects are unconditional; the **interacting 4D mass gap is proved conditional on
+the accepted 't Hooft renormalizability theorem** (a `def`, not a re-derived theorem). No step rests on an
+unproved `sorry`/`admit`/`axiom`; the two external inputs are named theorems, not hidden holes.
 
 ---
 

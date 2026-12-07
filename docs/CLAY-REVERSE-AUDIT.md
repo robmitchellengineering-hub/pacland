@@ -55,9 +55,9 @@ constant:
 | requirement | status |
 |---|---|
 | gauge_group | PROVED (a kernel-checked theorem carries it; 1 modeling input(s) flagged) |
-| existence | PROVED (kernel-checked theorem) |
-| wightman | PROVED (kernel-checked theorem; one rung is an accepted external theorem) |
-| mass_gap | PROVED (kernel-checked theorem) |
+| existence | PROVED (kernel-checked theorem; the non-trivial interacting 4D measure is NOT established — see the two accepted inputs below) |
+| wightman | PROVED for the free/1D two-point (kernel-checked theorem; two rungs are accepted external theorems) |
+| mass_gap | PROVED for the free/1D/running-mass objects; the interacting 4D gap is CONDITIONAL on the 't Hooft renormalizability (a `def`, not re-derived) |
 
 This is the reverse audit: the Clay target, mapped to the tower, kernel-checked. The concrete SU(N)
 structure is landed — `UnitaryGroupCompact.lean` proves `CompactSpace (unitaryGroup (Fin n) ℂ)` and
@@ -68,6 +68,8 @@ Wilson-kernel matrix is positive-semidefinite (the Frobenius rank-one route, not
 kernel `exp(2β·Re Tr(Uᵢ·Uⱼᴴ))`). The mass
 gap for every compact simple G is proved by the Ornstein–Zernike correlation-decay join
 (`ozGreen_decay_bound` + `freePropagator_closedForm` + `generalG_oz_decay` + `generalG_physical_mass_gap`),
-carried to the scaling law by `refereeScalingLaw_of_radius_bound`, and the Wightman existence carries it. The one accepted external theorem is the Osterwalder–Schrader
+carried to the scaling law by `refereeScalingLaw_of_radius_bound`, and the Wightman existence carries it. The **two accepted external theorems** are (1) the Osterwalder–Schrader
 reconstruction (CMP 31 (1973) 83-112; CMP 42 (1975) 281-305), cited not re-derived; its finite-lattice
-form `os_reconstruction_full` is re-proved.
+form `os_reconstruction_full` is re-proved; and (2) the 't Hooft renormalizability theorem ('t Hooft 1971) —
+`tHooftRenormalizable = ∃ M > 0, Δ/a = M`, carried in as a `def` (`THooftRenormalizability.lean:28`), the
+hypothesis on which the interacting mass gap `animal_bound_mass_gap` rests.

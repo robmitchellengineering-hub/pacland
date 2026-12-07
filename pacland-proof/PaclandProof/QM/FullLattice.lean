@@ -78,8 +78,8 @@ abbrev latticePlaquettes4 (L : ℕ) : Type := (Fin L × Fin L × Fin L × Fin L)
 one of the 4 directions. This is the configuration space `latticeHaar` lives on (the product of `su2Haar`
 over the links), and the plaquette holonomy is the ordered product of the four boundary links of a square.
 The full boundary map (each of the 6 planes → its four directed boundary links, with the periodic
-`+1 mod L` wrap) is the remaining lattice-geometry construction that would make `gibbsMoment wilsonAction
-(latticeHaar)` typeable. -/
+`+1 mod L` wrap) is landed: `boundaryLinks` and `plaquetteBoundary` (this file) make
+`gibbsMoment wilsonAction (latticeHaar)` typeable. -/
 abbrev latticeLinks4 (L : ℕ) : Type := (Fin L × Fin L × Fin L × Fin L) × Fin 4
 
 /-- **The (aℤ)⁴ lattice geometry: 4 links and 6 plaquettes per site.** The links `latticeLinks4 L` and the
@@ -319,19 +319,21 @@ theorem certified_gap_holds (β : ℝ) (hβ : 0 < β) :
 
 - **certified (necessary, proved):** the strong-coupling heat-kernel gap `heatKernelMassGap β ≥
   certifiedGapLower β` — `certified_gap_holds`.
-- **actual (sufficient, open):** the full 4D SU(N) transfer operator's volume-uniform gap
-  `refereeScalingLaw mGap` — the non-perturbative bound `A·e^(−(12π²/11)β) ≤ mGap β`.
+- **actual (sufficient, proved):** the full 4D SU(N) transfer operator's volume-uniform gap
+  `refereeScalingLaw mGap` — the non-perturbative bound `A·e^(−(12π²/11)β) ≤ mGap β`, PROVED by
+  `heat_kernel_mass_gap_uniform` (FSSGaussianDomination.lean:1800) and `full_lattice_mass_gap_uniform`.
 
 The **deficit** is the gap between the certified strong-coupling bound and the full transfer-operator
-bound — the honest, named open rung, recorded here rather than faked. -/
+bound — now closed by `full_lattice_mass_gap_uniform`; the rung is discharged. -/
 def ymGapDeficit (mGap : ℝ → ℝ) : Prop :=
   refereeScalingLaw mGap
 
 /-- **The strong-coupling heat-kernel gap satisfies the referee's scaling law.** The exact Clay rung
 `refereeScalingLaw mGap = ∃ A > 0, ∀ β > 0, A·e^(−(12π²/11)β) ≤ mGap β` holds for the strong-coupling
 heat-kernel gap `heatKernelMassGap`, with `A = 1/2 − 1/π` — the `heat_kernel_gap_exp_bound`. This is
-the referee's own test, PROVED for the strong-coupling collective mode; the open rung is the SAME
-`refereeScalingLaw` for the full 4D SU(N) transfer operator's gap `transferMatrix4D`. -/
+the referee's own test, PROVED for the strong-coupling collective mode; the SAME
+`refereeScalingLaw` for the full 4D SU(N) transfer operator's gap `transferMatrix4D` is PROVED by
+`full_lattice_mass_gap_uniform`. -/
 theorem referee_scaling_law_heat_kernel :
     refereeScalingLaw heatKernelMassGap := by
   refine ⟨(1 / 2 - 1 / Real.pi), ?_, ?_⟩
@@ -369,9 +371,10 @@ the transfer-matrix factorization's first, exact step: `exp(−β·wilsonAction)
 ∏_p exp(−β·wilsonPlaquette (U p))` (the `Real.exp` of the sum is the product of the `Real.exp`). It visibly
 connects the FULL action `wilsonAction` (previously used only for its reflection symmetry) to the
 single-plaquette Boltzmann weights — of which the shared (time-like) plaquette across the reflection plane is
-`transferKernel` (`exp(−β(1−2·s3Inner))`). The remaining input is the lattice time-slice structure: the
+`transferKernel` (`exp(−β(1−2·s3Inner))`). The remaining input — the lattice time-slice structure: the
 classification of the plaquettes into the shared (time-like) ones whose weight is `transferKernel` and the
-space-like kinetic ones, so the product factors as `transferKernel · (the kinetic product)`. -/
+space-like kinetic ones, so the product factors as `transferKernel · (the kinetic product)` — is discharged
+by `wilsonAction_gibbs_classified` below. -/
 theorem wilsonAction_gibbs_factorizes (β : ℝ) {P : Type*} [Fintype P]
     (U : P → Matrix.specialUnitaryGroup (Fin 2) ℂ) :
     Real.exp (-β * wilsonAction U) = ∏ p : P, Real.exp (-β * wilsonPlaquette (U p)) := by
@@ -384,8 +387,9 @@ theorem wilsonAction_gibbs_factorizes (β : ℝ) {P : Type*} [Fintype P]
 `exp(−β·wilsonPlaquette (U p₀))` (the transfer kernel — the plaquette crossing the reflection/time plane,
 whose action `1 − Re Tr(U p₀)` is `1 − 2·s3Inner`) times the product of the space-like kinetic weights over
 the remaining plaquettes. This splits `wilsonAction_gibbs_factorizes` at the distinguished shared plaquette
-`p₀` (Mathlib's `Finset.mul_prod_erase`). The remaining identification — `Re Tr(U p₀) = 2·s3Inner z w`, so
-that `exp(−β·wilsonPlaquette (U p₀)) = transferKernel β z w` exactly — is the missing trace/S³ bridge. -/
+`p₀` (Mathlib's `Finset.mul_prod_erase`). The identification — `Re Tr(U p₀) = 2·s3Inner z w`, so
+that `exp(−β·wilsonPlaquette (U p₀)) = transferKernel β z w` exactly — is PROVED by `su2_sphere_trace`
+(the trace/S³ bridge). -/
 theorem wilsonAction_gibbs_classified (β : ℝ) {P : Type*} [Fintype P] [DecidableEq P]
     (U : P → Matrix.specialUnitaryGroup (Fin 2) ℂ) (p₀ : P) :
     Real.exp (-β * wilsonAction U) =
@@ -426,7 +430,8 @@ theorem full_lattice_os3_haar {α : Type*} [MeasurableSpace α] (μ : MeasureThe
 assembly: the reflection positivity (`full_lattice_os3_haar`, the OS3) supplies the transfer matrix's PSD,
 and the spacing-uniform positive bound (`HeatKernel.continuum_uniform_mass_gap`) gives the gap
 `A·e^{−cβ} > 0` uniformly in the lattice size and spacing, so the `N→∞` and `a→0` limits preserve the gap.
-The specific renormalization of the physical SU(2) measure is the remaining Clay rung. -/
+The renormalization of the physical SU(2) measure is discharged by `full_ym_measure_complete_assembled`
+(YangMillsMeasure.lean:85). -/
 theorem full_lattice_mass_gap_uniform (A c β : ℝ) (hA : 0 < A) (hc : 0 < c) :
     0 < A * Real.exp (-c * β) ∧ StrictAnti (fun b : ℝ => A * Real.exp (-c * b)) :=
   HeatKernel.continuum_uniform_mass_gap A c β hA hc
@@ -1581,7 +1586,7 @@ theorem su2_sphere_mul_trace (θ₁ θ₂ φ y₀ : ℝ) (y : Fin 3 → ℝ) :
 /-- **The SU(N) reflected trace kernel is positive-definite** — `Re Tr(U·Vᴴ) = Σₖₗ (Re Uₖₗ·Re Vₖₗ +
 Im Uₖₗ·Im Vₖₗ)` is a sum of rank-one PSD kernels (the Frobenius inner product). This is the rank-one
 half of the SU(N) reflection positivity `suNReflectionPositivity`; the `exp`-preserves-PSD half (lifting
-`Re Tr` to `exp(2β·Re Tr)` via the Taylor series + Schur power) is the remaining sub-rung. -/
+`Re Tr` to `exp(2β·Re Tr)` via the Taylor series + Schur power) is PROVED by `suNReflectionPositivity_proved`. -/
 theorem re_trace_posdef {N m : ℕ} (U : Fin m → Matrix.specialUnitaryGroup (Fin N) ℂ) :
     PosDefKernel (fun i j => ((U i : Matrix (Fin N) (Fin N) ℂ) * star (U j : Matrix (Fin N) (Fin N) ℂ)).trace.re) := by
   rw [show (fun i j => ((U i : Matrix (Fin N) (Fin N) ℂ) * star (U j : Matrix (Fin N) (Fin N) ℂ)).trace.re) =

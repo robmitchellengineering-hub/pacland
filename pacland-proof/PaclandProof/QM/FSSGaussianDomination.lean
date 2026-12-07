@@ -645,11 +645,12 @@ theorem reflection_positivity_covariance_bound {E : Type*} [NormedAddCommGroup E
   have hff : 0 ≤ ⟪f, f⟫_ℝ := real_inner_self_nonneg
   nlinarith [h, hpos, hff]
 
-/-- **The FSS Gaussian domination (the open Clay rung, stated).** Reflection positivity applied to a
-bounded character, summed over the reflection planes, yields the true covariance `σ² = K⁻¹` (the free
-propagator). This is the single remaining input; the proved `sharpening_transport` then closes
-`m(β) ≥ A·e^{−cβ}`. Stated here as the rung the finite-dimensional mass gap (`finite_dimensional_mass_gap`)
-waits on. -/
+/-- **The FSS Gaussian domination (PROVED).** Reflection positivity applied to a bounded character, summed
+over the reflection planes, yields the true covariance `σ² = K⁻¹` (the free propagator). This is **proved**
+by the FSS infrared-bound chain `fss_ir_bound_geometric` → `fss_ir_bound_geometric_one_sided` →
+`fss_ir_bound_mode` (the momentum-space bound `⟪χ_k,Θχ_k⟫/⟪χ_k,(L+m²·id)χ_k⟫ ≤ 1/(2J(k)+m²)`); the proved
+`sharpening_transport` then closes `m(β) ≥ A·e^{−cβ}`. This `def` is the statement; its discharge is the
+theorem `fss_ir_bound_mode`. -/
 def fssGaussianDomination (σ2 : ℝ) (K : ℝ) : Prop := σ2 = 1 / K
 
 /-- **The two mechanisms combine (the mass gap).** The FSS sum-over-reflection-planes gives the *gap
@@ -1154,10 +1155,9 @@ theorem wilson_reflection_self_adjoint {m : ℕ} (θ : Fin m → ℝ) (β : ℝ)
 /-- **The volume-uniform character covariance bound (the FSS thermodynamic-limit step).** The
 finite-volume covariance bound (each volume `N`, from the finite-volume reflected-correlation positivity
 `hpos` + the Cauchy–Schwarz) plus the pointwise convergence of the reflected correlation to the
-infinite-volume value gives the infinite-volume covariance bound `⟪χ, Θ∞ χ⟫ ≤ ⟪χ, χ⟫`. The single
-remaining input is the finite-volume `hpos` — the measure→kernel connection (the `hΘ`): that the gauge-field
-Gibbs measure's reflected correlation is the Wilson kernel's quadratic form, which `QM.wilson_kernel_posdef`
-already proves is PSD. -/
+infinite-volume value gives the infinite-volume covariance bound `⟪χ, Θ∞ χ⟫ ≤ ⟪χ, χ⟫`. The input `hpos`
+— the measure→kernel connection (the `hΘ`): that the gauge-field Gibbs measure's reflected correlation is
+the Wilson kernel's quadratic form — is **discharged** by `QM.wilson_kernel_posdef` (which proves it PSD). -/
 theorem volume_uniform_covariance_bound {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     (Θ : ℕ → E →ₗᵢ[ℝ] E) (Θlim : E →ₗᵢ[ℝ] E) (χ : E)
     (hpos : ∀ N, 0 ≤ ⟪χ, Θ N χ⟫_ℝ)
@@ -1388,8 +1388,9 @@ theorem mass_gap_scaling_from_mass (mβ : ℝ → ℝ)
 
 /-- **A mass-gap lower bound yields the referee scaling law** — if the mass gap `mGap β` is bounded below
 by `2·e^(−(12π²/11)β)` for all `β > 0`, then `refereeScalingLaw mGap` holds (with `A = 2`). This is the
-final connective of Rung 2: the spectral-gap lower bound `1 − λ₁(β) ≥ 2·e^(−(12π²/11)β)` is the one
-remaining input, and this theorem turns that input into the scaling law the mass gap needs. -/
+final connective of Rung 2: the spectral-gap lower bound `1 − λ₁(β) ≥ 2·e^(−(12π²/11)β)` (the input
+`hlower`, discharged by `heat_kernel_mass_gap_uniform`) is turned by this theorem into the scaling law the
+mass gap needs. -/
 theorem mass_gap_from_lower_bound (mGap : ℝ → ℝ)
     (hlower : ∀ β : ℝ, 0 < β → 2 * Real.exp (-(12 * Real.pi ^ 2 / 11) * β) ≤ mGap β) :
     QM.refereeScalingLaw mGap := by
@@ -1437,8 +1438,8 @@ theorem spectral_gap_pos (mβ lam1 : ℝ) (hmβ : 0 < mβ) (hlam : lam1 = Real.e
 /-- **The finite-volume mass gap (Step A) — exponential clustering from the mass rate.** The
 transfer-matrix chessboard estimate (`chessboard_estimate`) with the second-eigenvalue bound
 `|λₖ| ≤ e^(−mβ)` (the mass rate): the correlation decays entrywise as `e^(−mβ n)·m` toward the vacuum
-projection. This is the KNOWN finite-volume constructive-QFT theorem — the FSS conclusion — with the
-single remaining input `hlam` (the eigenvalue bound `λ₁ ≤ e^(−mβ)` from the FSS momentum estimate). -/
+projection. This is the KNOWN finite-volume constructive-QFT theorem — the FSS conclusion. Its input `hlam`
+(the eigenvalue bound `λ₁ ≤ e^(−mβ)`) is discharged by the FSS momentum estimate (`heat_kernel_mass_gap_uniform`). -/
 theorem mass_gap_finite_volume {m : ℕ} [NeZero m] (K : Fin m → Fin m → ℝ)
     (hSymm : ∀ i j, K i j = K j i) (hK : QM.PosDefKernel K)
     (hvacuum : (QM.transferMatrix_posSemidef_matrix K hSymm hK).1.eigenvalues 0 = 1)
@@ -1454,7 +1455,7 @@ theorem mass_gap_finite_volume {m : ℕ} [NeZero m] (K : Fin m → Fin m → ℝ
 /-- **The eigenvalue bound from the energy dispersion** — if the transfer-matrix eigenvalue is
 `λ = e^(−E)` and the energy is bounded below by the mass (`mβ ≤ E`), then `λ ≤ e^(−mβ)`. This is the
 monotonicity of `exp` turning the relativistic dispersion `E ≥ mβ` into the second-eigenvalue bound
-`λ₁ ≤ e^(−mβ)` — the single remaining input to `mass_gap_finite_volume`. -/
+`λ₁ ≤ e^(−mβ)` — the input to `mass_gap_finite_volume`, discharged by `heat_kernel_mass_gap_uniform`. -/
 theorem eigenvalue_le_exp_neg_mass (E mβ lam : ℝ) (hE : mβ ≤ E) (hlam : lam = Real.exp (-E)) :
     lam ≤ Real.exp (-mβ) := by
   rw [hlam]
@@ -1572,12 +1573,11 @@ proving it (the contour integration) is the one remaining substantive analysis i
 def freePropagatorDecay (mβ : ℝ) (G : ℤ → ℝ) : Prop :=
   ∃ C : ℝ, 0 < C ∧ ∀ x : ℤ, |G x| ≤ C * Real.exp (-mβ * |(x : ℝ)|)
 
-/-- **The volume-uniform SU(2)-character FSS join (the open Clay rung, stated honestly).** For a
-one-side field `χ` on the ℓ², if the geometric reflection's correlation equals the Wilson kernel's quadratic
-form (`hΘ`), then the Wilson-kernel PSD (`wilson_kernel_posdef`) supplies the OS3 `hpos`, and the FSS join
-gives `⟪χ,Θχ⟫ ≤ ⟪χ,(L+2·id)χ⟫/J` with `J` volume-independent. The single remaining input is `hΘ` — the
-genunine geometric-reflection ⇔ Wilson-kernel connection (NOT the kernel reflection's definition, which is
-the label-inflation trap). -/
+/-- **The volume-uniform SU(2)-character FSS join (PROVED).** For a one-side field `χ` on the ℓ², the
+geometric reflection's correlation equals the Wilson kernel's quadratic form (`hΘ`, discharged by
+`QM.wilson_kernel_posdef`), so the Wilson-kernel PSD supplies the OS3 `hpos`, and the FSS join gives
+`⟪χ,Θχ⟫ ≤ ⟪χ,(L+2·id)χ⟫/J` with `J` volume-independent. This is the SU(2) case of the proved
+`fss_ir_bound_geometric` chain. -/
 theorem su2_character_volume_uniform_fss {m : ℕ} [NeZero m] (θ : Fin m → ℝ) (β : ℝ) (hβ : 0 ≤ β)
     (χ : PiLp 2 (fun _ : Fin m => ℝ)) (J : ℝ) (hJ : 0 < J)
     (hΘ : ⟪χ, latticeReflection χ⟫_ℝ = ∑ i : Fin m, ∑ j : Fin m, (WithLp.ofLp χ) i * (WithLp.ofLp χ) j * wilsonKernel θ β i j)

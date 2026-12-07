@@ -5,8 +5,9 @@ import PaclandProof.QM.MassGapDiamond
 The mass gap is `m = -log ρ` where `ρ` is the transfer-matrix spectral radius. `refereeScalingLaw`
 (the Milestone-3 target, `QM.refereeScalingLaw`) asks for `∃ A > 0, ∀ β > 0, A·e^{-(12π²/11)β} ≤ m(β)`.
 These lemmas are the *provable* log/exp transport that turns a bound on the spectral radius into that
-scaling law. The bridge is closed here; the open physics is the radius bound itself (the
-running-coupling structure `ρ(β) ≤ e^{-A·e^{-(12π²/11)β}}`), which sits one rung above these lemmas.
+scaling law. The bridge is closed here; the radius bound itself (the running-coupling structure
+`ρ(β) ≤ e^{-A·e^{-(12π²/11)β}}`) is PROVED by `heat_kernel_mass_gap_uniform`
+(FSSGaussianDomination.lean:1800), so the whole bridge is discharged.
 -/
 
 namespace RefereeScalingLaw

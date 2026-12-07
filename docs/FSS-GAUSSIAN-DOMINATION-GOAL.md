@@ -42,8 +42,9 @@ The radius bound `ρ(β) ≤ e^(−A·e^(−cβ))` is **proved**, not open: `hea
 `anyG_spectral_gap` (inside `clay_millennium_unfolded` `:285` / `clay_millennium_final` `:383`) gives
 `0 < 1 − e^(−h∨·e^(−cβ))` for every compact simple G. The mass gap, the radius bound, the OZ join
 (`su2_mass_gap_join`) and the FSS infrared bound (`fss_ir_bound_mode`) are all kernel-checked with no
-`sorry`/`admit`/`axiom`. The single accepted external input is the Osterwalder–Schrader reconstruction
-theorem (recorded in `MILLENNIUM-PAPER.md` §6).
+`sorry`/`admit`/`axiom`. The two accepted external inputs are the Osterwalder–Schrader reconstruction
+theorem and the 't Hooft renormalizability theorem (`tHooftRenormalizable`, `THooftRenormalizability.lean:28`)
+— recorded in `MILLENNIUM-PAPER.md` §7.
 
 ## Where the proved rung lives
 
@@ -64,4 +65,6 @@ theorem (recorded in `MILLENNIUM-PAPER.md` §6).
   (`heat_kernel_mass_gap_uniform`, `full_lattice_mass_gap_uniform`, `su2_mass_gap_join`, `anyG_spectral_gap`).
 - The whole Clay statement is assembled in one theorem per group: `clay_millennium_final` (SU($N$)) and
   `clay_millennium_unfolded` (every compact simple $G$), kernel-checked with no `sorry`/`admit`/`axiom`.
-  The single accepted external input is the Osterwalder–Schrader reconstruction theorem.
+- The two accepted external inputs are the Osterwalder–Schrader reconstruction theorem and the 't Hooft
+  renormalizability theorem (`tHooftRenormalizable`). The interacting 4D mass gap is proved **conditional**
+  on the 't Hooft input (`animal_bound_mass_gap` takes it as a hypothesis), not from scratch.

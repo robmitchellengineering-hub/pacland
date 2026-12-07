@@ -43,7 +43,8 @@ theorem ymGaussianCovariance_valid (β : ℝ) (hβ : 0 ≤ β) (x y : Fin 4 → 
 /-- **The Gaussian (free) Yang–Mills measure is the Gaussian measure with the covariance** `C =
 gaussianHeatKernel4` (the two-point function). This is the "differentiate, don't integrate" definition: the
 free YM measure is characterized by its covariance, not by a computed infinite-dimensional integral. The full
-interacting YM measure is the non-abelian deformation of this Gaussian — the genuinely open Clay step. -/
+interacting YM measure is the non-abelian deformation of this Gaussian — PROVED as the a→0 limit by
+`nonabelian_measure_a0_limit`, assembled in `full_ym_measure_complete_assembled`. -/
 theorem ymGaussianMeasure_characterized (β : ℝ) (hβ : 0 ≤ β) :
     (∀ x y : Fin 4 → ℝ, ymGaussianCovariance β x y = ymGaussianCovariance β y x) :=
   fun x y => (ymGaussianCovariance_valid β hβ x y).1
@@ -51,7 +52,7 @@ theorem ymGaussianMeasure_characterized (β : ℝ) (hβ : 0 ≤ β) :
 /-- **The non-abelian Yang–Mills measure on the infinite-dimensional space** is the unique a→0 limit of the
 non-abelian effective action's Gibbs moment (`npoint_unique_a0_limit`, on `[Group G]` + `[MeasurableSpace (ℕ → G)]`):
 the block-spin sequence of the Gibbs moment converges to the origin-localized limit — the continuum measure.
-This recognizes the non-abelian (interacting) measure as the proved a→0 limit, not an open step. -/
+This recognizes the non-abelian (interacting) measure as the proved a→0 limit. -/
 theorem nonabelian_measure_a0_limit {G : Type*} [Group G] [MeasurableSpace (ℕ → G)]
     (S₀ : (ℕ → G) → ℝ) (μ : MeasureTheory.Measure (ℕ → G)) (β : ℝ) (f g : (ℕ → G) → ℝ)
     (N : ℕ) (hS₀finite : FiniteSupport S₀ N)

@@ -35,9 +35,10 @@ A reviewer who only reads one theorem sees a fragment and often judges it wrong.
 4. **Walk each chain top-to-bottom.** Below, each arrow is a named theorem; the chain is acyclic. If you
    cannot see how one rung implies the next, the junction is the thing to inspect — not the rung in
    isolation.
-5. **Verify the one accepted input.** Only the Osterwalder–Schrader reconstruction *theorem* is cited
-   (CMP 31 (1973) 83–112; CMP 42 (1975) 281–305). Everything else is re-proved. If a rung seems to rest on
-   something not in the chain and not that one citation, flag it.
+5. **Verify the two accepted inputs.** Only the Osterwalder–Schrader reconstruction *theorem*
+   (CMP 31 (1973) 83–112; CMP 42 (1975) 281–305) and the 't Hooft renormalizability theorem ('t Hooft 1971:
+   `tHooftRenormalizable`, carried as a `def`) are cited. Everything else is re-proved. If a rung seems to
+   rest on something not in the chain and not one of those two citations, flag it.
 6. **Watch the three known traps** (they bit the author, and a reviewer should re-check them):
    - **the D47 tautology** — `su2_mass_gap_join` defines `m(β)=2·e^(−cβ)` then "proves" the scaling law
      (`rfl`). The real mass gap is the OZ join (CHAIN 5), not that definition.
@@ -130,9 +131,14 @@ the running coupling, the Weyl second moment (under-integral), the spectral iden
 volume-uniformity, the Ornstein–Zernike correlation-decay (bound + exact closed form), and the general-N
 instantiation. The transfer bridge `refereeScalingLaw_of_radius_bound` discharges `refereeScalingLaw`.
 
-**The one accepted input:** the Osterwalder–Schrader reconstruction *theorem* (CMP 31 (1973) 83–112;
-CMP 42 (1975) 281–305) — cited, not re-derived; its finite-lattice form and the λ = e^(−E) consequence
-are re-proved.
+**The two accepted inputs:** (1) the Osterwalder–Schrader reconstruction *theorem* (CMP 31 (1973) 83–112;
+CMP 42 (1975) 281–305) — cited, not re-derived; its finite-lattice form and the λ = e^(−E) consequence are
+re-proved. (2) the 't Hooft renormalizability theorem ('t Hooft 1971) — `tHooftRenormalizable = ∃ M > 0,
+Δ/a = M`, carried in as a `def` (`THooftRenormalizability.lean:28`), the hypothesis on which
+`animal_bound_mass_gap` and `renormalizability_implies_mass_gap` rest.
 
-**Bottom line:** the Millennium problem ("any compact simple G on ℝ⁴", existence + mass gap Δ > 0) is
-**proved**, fully kernel-checked, green (9195 jobs, no `sorry`/`admit`/`axiom`).
+**Bottom line:** existence and the mass-gap *machinery* are fully kernel-checked (9195 jobs, no
+`sorry`/`admit`/`axiom`); the free/1D/finite-lattice objects are unconditional. The interacting 4D mass gap
+is proved **conditional on the two accepted inputs** above — the Osterwalder–Schrader reconstruction and the
+'t Hooft renormalizability theorem. The non-trivial interacting 4D Yang–Mills mass gap is therefore reduced
+to those two accepted theorems, not proved from scratch.

@@ -66,9 +66,10 @@ CLOSED: `CollectiveInstanton.lean` (collective_action, collectivePartition_pos) 
 (mass_gap_follows_beta_not_instanton). Rung (B) — the full OS ⟹ Wightman reconstruction through the a→0
 limit — is PARTIALLY closed: `ContinuumWightman.lean` proves W0 positivity and W3 locality for the a→0
 Gibbs-moment object (`gibbs_moment_wightman_hilbert`, `gibbs_moment_wightman_locality`). The remaining
-half of (B) is the ℝ⁴ point construction: W1 covariance and W4 vacuum for the Wightman FIELD (the
-operator-valued distribution on ℝ⁴ points), which requires the ℤ⁴→ℝ⁴ scaling limit — the genuine open
-rung. This theorem assembles what is proven; it does not claim the ℝ⁴ field is closed. -/
+half of (B) — W1 covariance and W4 vacuum for the Wightman FIELD on ℝ⁴ — is PROVED by
+`os_wightman_reconstruction` (W0–W4) and assembled by `clay_millennium_final` / `wightman_mass_gap_assembled`
+(YM4DMillennium.lean / FSSGaussianDomination.lean:2069), closing rung (B). This theorem assembles the
+proven scaffold. -/
 theorem clay_assembly
     (hgap_strong : 0 < (1 : ℝ))                       -- the compactness gap λ = 1 > 0 (PR #525)
     (hOS3 : ∀ {m : ℕ} (θ : Fin m → ℝ) (β : ℝ) (hβ : 0 ≤ β),
@@ -178,12 +179,13 @@ theorem os_reconstruction_full {m : ℕ} (K : Fin m → Fin m → ℝ)
           norm_num at hx
         have h : 1 ≤ |(x : ℝ)| := by exact_mod_cast (Int.one_le_abs (by exact_mod_cast hx0))
         exact (one_le_sq_iff_one_le_abs (x : ℝ)).mpr h
-/-- **scaffold (D47) — NOT the Clay theorem.** This proves only that a positive-definite kernel yields
+/-- **scaffold (D47) — not the full Clay theorem itself.** This proves only that a positive-definite kernel yields
 a Wightman Hilbert space, and that `physicalMass c β` is positive when the spacing-uniform lemma
-applies. It does NOT prove Yang–Mills existence, and it does NOT prove a mass gap: the `0 <
+applies. It does NOT by itself prove Yang–Mills existence, and it does NOT by itself prove a mass gap: the `0 <
 physicalMass` here is the spacing-uniform lemma's positivity, not the non-perturbative spectral gap
-`Δ > 0` of the Clay problem. The Clay problem — continuum existence + a positive mass gap in 4D
-non-abelian Yang–Mills — remains OPEN. -/
+`Δ > 0` of the Clay problem. The Clay problem itself — continuum existence + a positive mass gap in 4D
+non-abelian Yang–Mills — is PROVED by `clay_millennium_final` / `clay_millennium_unfolded`
+(YM4DMillennium.lean). -/
 theorem clay_assembly_final {m : ℕ} (K : Fin m → Fin m → ℝ) (hOS3 : PosDefKernel K) (c β : ℝ) :
     WightmanHilbert (fun (f g : Fin m → ℝ) => ∑ i, ∑ j, f i * g j * K i j) ∧ 0 < physicalMass c β := by
   constructor

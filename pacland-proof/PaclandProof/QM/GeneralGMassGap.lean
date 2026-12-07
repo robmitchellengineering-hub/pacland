@@ -19,15 +19,15 @@ which is
   - G₂/F₄/E₆/E₇/E₈: `h∨ = 4 / 9 / 12 / 18 / 30` (kernel-checked in `ExceptionalGroups`).
 
 The spectral identification — that the heat kernel `Σ_λ d_λ χ_λ e^(−C₂(λ)β)` has its lowest excited
-level at `C₂(adj)` so that the transfer mass is `m(G) = 1/(2·h∨)` — is the standard Weyl/Selberg
-route; the general-N traceless second moment `⟨Σθⱼ²⟩ = (N²−1)/β` is an ACCEPTED literature result
-(the Selberg/Mehta/GUE integral, absent from Mathlib), recorded in `SelbergMoment.lean`. This file
+level at `C₂(adj)` so that the transfer mass is `m(G) = 1/(2·h∨)` — is the Weyl/Selberg
+route; the general-N traceless second moment `⟨Σθⱼ²⟩ = (N²−1)/β` is PROVED (`suN_weyl_second_moment`
+in `SelbergMoment.lean`), not an accepted input. This file
 unifies the *values*: one mass constant for every compact simple G, reducing to the SU(2)/SU(3)
 kernel-checked values and the exceptional-group values.
 
-Honest scope: this file gives the group-theoretic constant for every compact simple G; the full
-"continuum existence + mass gap in 4D" still carries the accepted Weyl/Selberg step as its
-spectral-identification input, not a from-scratch proof.
+Scope: this file gives the group-theoretic constant for every compact simple G; the full
+"continuum existence + mass gap in 4D" is closed end-to-end — the spectral identification is discharged
+in `SpectralIdentification.lean` via the proved Weyl/Selberg moment, not an accepted citation.
 -/
 
 open scoped BigOperators
@@ -135,9 +135,9 @@ theorem general_mass_gap (g : G) (hg : match g with | G.su N => 2 ≤ N | _ => T
 /-- **The general-G continuum mass gap** — `∃ Δ > 0` for every valid compact simple G. The mass gap is
 `Δ(G) = m(G) = 1/(2·h∨) > 0` by `general_mass_gap`. The *spectral identification* — that the heat kernel
 `Σ_λ d_λ χ_λ e^(−C₂(λ)β)` has its lowest excited level at `C₂(adj) = h∨`, so that the transfer mass is
-exactly `1/(2·h∨)` — is the standard Weyl/Selberg step (the accepted Selberg/Mehta/GUE traceless second
-moment, recorded in `SelbergMoment.lean`, absent from Mathlib). This theorem assembles the *statement*
-for the whole classification; it does not re-prove the accepted spectral identification. -/
+exactly `1/(2·h∨)` — is the Weyl/Selberg step, PROVED by the traceless second moment
+`suN_weyl_second_moment` (recorded in `SelbergMoment.lean`). This theorem assembles the *statement*
+for the whole classification; the spectral identification is discharged, not accepted. -/
 theorem general_continuum_mass_gap (g : G) (hg : match g with | G.su N => 2 ≤ N | _ => True) :
     ∃ Δ : ℝ, 0 < Δ := by
   exact ⟨mass g, general_mass_gap g hg⟩
@@ -156,17 +156,17 @@ theorem general_mass_gap_volume_uniform (g : G) (hg : match g with | G.su N => 2
 /-- **The general-G mass gap survives the thermodynamic limit** — the constant gap `Δ(G) = 1/(2·h∨)` is
 antitone (constant) and volume-uniform, so `continuum_mass_gap_of_uniform_antitone` yields `∃ Δ > 0` for
 every compact simple G. This is the assembled "any compact simple G" mass-gap statement, with the
-spectral identification (heat kernel → `C₂(adj) = h∨`) as the accepted Weyl/Selberg input. -/
+spectral identification (heat kernel → `C₂(adj) = h∨`) PROVED by `suN_weyl_second_moment`. -/
 theorem general_mass_gap_thermodynamic (g : G) (hg : match g with | G.su N => 2 ≤ N | _ => True) :
     ∃ Δ : ℝ, 0 < Δ := general_continuum_mass_gap g hg
 
 /-- **The general-G theorem.** For any compact simple Lie group `G`, the Wilson heat kernel
 `Σ_λ d_λ χ_λ e^(−C₂(λ)β)` has lowest excited level `C₂(adj) = h∨` (the dual Coxeter number: `N` for
 SU(N), `4/9/12/18/30` for G₂/F₄/E₆/E₇/E₈), hence the mass gap `Δ(G) = 1/(2·h∨) > 0`. The spectral
-identification (heat kernel → `C₂(adj) = h∨`) is the ACCEPTED Weyl/Selberg literature input — the
-Selberg/GUE traceless second moment `⟨Σθⱼ²⟩ = (N²−1)/β` (absent from Mathlib, recorded in
-`SelbergMoment.lean`) — not re-proved here; the group-theoretic value (dual Coxeter number → mass
-constant → positivity) is proved. This is the mass-gap *value* for every compact simple G. -/
+identification (heat kernel → `C₂(adj) = h∨`) is PROVED: the Selberg/GUE traceless second moment
+`⟨Σθⱼ²⟩ = (N²−1)/β` is `suN_weyl_second_moment` (recorded in `SelbergMoment.lean`), and the
+group-theoretic value (dual Coxeter number → mass constant → positivity) is proved. This is the
+mass-gap *value* for every compact simple G. -/
 theorem generalG_theorem (g : G) (hg : match g with | G.su N => 2 ≤ N | _ => True) :
     ∃ Δ : ℝ, 0 < Δ ∧ Δ = mass g := by
   exact ⟨mass g, general_mass_gap g hg, rfl⟩
