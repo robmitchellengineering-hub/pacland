@@ -441,6 +441,36 @@ lemma cut_bond_equal {m : ℕ} [NeZero m] (hm : 3 ≤ m) (h : Fin m → ℝ) (j 
     rw [hneg1, hsucc]; omega
   rw [if_pos hj_below, if_neg (not_le_of_gt hj1_above), hantipode]
 
+
+
+/-- `i ≤ -i ↔ 2·i.val ≤ m` — the below condition in val form. -/
+lemma le_neg_iff {m : ℕ} [NeZero m] (i : Fin m) : i ≤ (-i : Fin m) ↔ 2 * i.val ≤ m := by
+  by_cases h0 : i = 0
+  · subst h0; simp
+  · constructor
+    · intro hle
+      rw [Fin.le_def] at hle
+      have hnegi : (-i).val = m - i.val := by rw [Fin.val_neg]; simp [h0]
+      rw [hnegi] at hle
+      omega
+    · intro hle2
+      by_cases heq : 2 * i.val = m
+      · exact le_of_eq ((reflection_fixed_iff i).mpr (Or.inr heq))
+      · exact le_of_lt ((reflection_below_iff i h0).mpr (by omega))
+
+/-- `-i ≤ i ↔ m ≤ 2·i.val` — the above condition in val form (for `i ≠ 0`). -/
+lemma neg_le_iff {m : ℕ} [NeZero m] (i : Fin m) (hi : i ≠ 0) : (-i : Fin m) ≤ i ↔ m ≤ 2 * i.val := by
+  constructor
+  · intro hle
+    rw [Fin.le_def] at hle
+    have hnegi : (-i).val = m - i.val := by rw [Fin.val_neg]; simp [hi]
+    rw [hnegi] at hle
+    omega
+  · intro hle2
+    by_cases heq : 2 * i.val = m
+    · exact le_of_eq ((reflection_fixed_iff i).mpr (Or.inr heq)).symm
+    · exact le_of_lt ((reflection_above_iff i hi).mpr (by omega))
+
 /-- **The FSS reflection-positivity estimate — the covariance bound.** The reflection Cauchy–Schwarz
 with `g = f` plus reflection positivity (`⟪f, Θf⟫ ≥ 0`) gives the covariance bound
 `⟪f, Θf⟫ ≤ ⟪f, f⟫` — the two-point function is dominated by the free inner product. This is exactly
