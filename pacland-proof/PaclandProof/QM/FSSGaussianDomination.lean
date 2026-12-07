@@ -273,6 +273,38 @@ lemma foldNegPlusOrder_below {m : ℕ} [NeZero m] (h : Fin m → ℝ) (i : Fin m
   · dsimp [foldNegPlusOrder]; rw [if_pos hle]
   · dsimp [foldNegPlusOrder]; rw [if_pos hle1]
 
+
+
+/-- **Strict below** (the fold lemma's key): for `i ≠ 0`, `i ≤ -i`, `(i+1) ≤ -(i+1)` and `m ≥ 3`,
+`i < -i`. The no-wrap `(i+1).val = i.val + 1` uses `i.val ≤ m - i.val` (from `i ≤ -i`), closing with
+`omega` + `Fin.coe_ofNat_eq_mod`. -/
+lemma below_strict {m : ℕ} [NeZero m] (hm : 3 ≤ m) (i : Fin m) (hi0 : i ≠ 0) (hle : i ≤ (-i : Fin m)) (hle1 : (i + 1) ≤ -(i + 1)) :
+    i < (-i : Fin m) := by
+  rw [Fin.lt_def]
+  have hnegi : (-i).val = m - i.val := by rw [Fin.val_neg]; simp [hi0]
+  have hle_v : i.val ≤ (-i).val := Fin.le_def.mp hle
+  rw [hnegi] at hle_v
+  have hlt_nom : i.val + 1 < m := by omega
+  have hsucc : (i + 1).val = i.val + 1 := by
+    rw [Fin.val_add]
+    have h1 : (1 : Fin m).val = 1 := by
+      rw [Fin.coe_ofNat_eq_mod m 1]
+      exact Nat.mod_eq_of_lt (show (1 : ℕ) < m by omega)
+    rw [h1]
+    exact Nat.mod_eq_of_lt hlt_nom
+  have hneg1 : (-(i + 1)).val = m - (i + 1).val := by
+    rw [Fin.val_neg]
+    by_cases h1' : i + 1 = 0
+    · exfalso
+      have h1 : (i + 1).val = 0 := by rw [h1']; simp
+      have h2 : (i + 1).val = i.val + 1 := hsucc
+      rw [h2] at h1
+      omega
+    · simp [h1']
+  have hle1_v : (i + 1).val ≤ (-(i + 1)).val := Fin.le_def.mp hle1
+  rw [hsucc, hneg1] at hle1_v
+  omega
+
 /-- **The FSS reflection-positivity estimate — the covariance bound.** The reflection Cauchy–Schwarz
 with `g = f` plus reflection positivity (`⟪f, Θf⟫ ≥ 0`) gives the covariance bound
 `⟪f, Θf⟫ ≤ ⟪f, f⟫` — the two-point function is dominated by the free inner product. This is exactly
