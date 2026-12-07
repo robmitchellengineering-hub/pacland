@@ -227,6 +227,29 @@ noncomputable def foldNegPlus {m : ℕ} [NeZero m] (h : Fin m → ℝ) : Fin m �
 noncomputable def foldNegMinus {m : ℕ} [NeZero m] (h : Fin m → ℝ) : Fin m → ℝ :=
   fun i => if 2 * i.val ≤ m then h (-i) else h i
 
+
+/-- The negation-reflection fold in ORDER form: `h` on the `i ≤ -i` side, `h∘(-)` on the `-i < i` side
+(equivalent to the `2·i.val ≤ m` form by `reflection_below_iff`/`reflection_fixed_iff`). -/
+noncomputable def foldNegPlusOrder {m : ℕ} [NeZero m] (h : Fin m → ℝ) : Fin m → ℝ :=
+  fun i => if i ≤ (-i : Fin m) then h i else h (-i)
+
+
+
+/-- **The fold is negation-symmetric** (the key N-count input): `foldNegPlus h i = foldNegPlus h (-i)`,
+in the order form (the fold keeps `h` on the `i ≤ -i` side, `h∘(-)` on the `-i < i` side). This makes the
+differing bonds of the fold pair up under `i ↦ -(i+1)`, giving `N = 2·below`. -/
+lemma foldNegPlus_neg {m : ℕ} [NeZero m] (h : Fin m → ℝ) (i : Fin m) :
+    foldNegPlusOrder h i = foldNegPlusOrder h (-i) := by
+  dsimp [foldNegPlusOrder]
+  by_cases hle : i ≤ (-i : Fin m)
+  · by_cases hle2 : (-i : Fin m) ≤ i
+    · have heq : i = -i := le_antisymm hle hle2
+      rw [← heq]
+      simp [hle]
+    · simp [hle, hle2, neg_neg]
+  · have hle2 : (-i : Fin m) ≤ i := le_of_lt (lt_of_not_ge hle)
+    simp [hle, hle2]
+
 /-- **The FSS reflection-positivity estimate — the covariance bound.** The reflection Cauchy–Schwarz
 with `g = f` plus reflection positivity (`⟪f, Θf⟫ ≥ 0`) gives the covariance bound
 `⟪f, Θf⟫ ≤ ⟪f, f⟫` — the two-point function is dominated by the free inner product. This is exactly
