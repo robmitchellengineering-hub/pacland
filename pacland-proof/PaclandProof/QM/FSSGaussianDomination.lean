@@ -491,6 +491,61 @@ lemma succ_val_eq_add {m : ℕ} [NeZero m] (hm : 3 ≤ m) (j : Fin m) (h : (j + 
     · omega
   exact Nat.mod_eq_of_lt hlt
 
+
+
+/-- **Above-of-not-below**: for a differing bond `j` that is not below, the above condition holds:
+`-j ≤ j ∧ -(j+1) ≤ j+1`. Via `le_neg_iff`/`neg_le_iff` (the val form) + `succ_val_eq_add` (no-wrap) +
+`cut_bond_equal` (excludes the cut bond `2·j.val = m-1`). -/
+lemma above_of_not_below_of_diff {m : ℕ} [NeZero m] (hm : 3 ≤ m) (h : Fin m → ℝ) (j : Fin m)
+    (hjD : foldNegPlusOrder h j ≠ foldNegPlusOrder h (j + 1))
+    (hj_not_below : ¬(j ≤ (-j : Fin m) ∧ (j + 1) ≤ -(j + 1))) :
+    (-j : Fin m) ≤ j ∧ (-(j + 1) : Fin m) ≤ (j + 1) := by
+  have hnot_val : ¬(2 * j.val ≤ m ∧ 2 * (j + 1).val ≤ m) := by
+    intro hnot
+    rcases hnot with ⟨hj_le, hj1_le⟩
+    apply hj_not_below
+    constructor
+    · exact (le_neg_iff j).mpr hj_le
+    · exact (le_neg_iff (j + 1)).mpr hj1_le
+  have hor : m < 2 * j.val ∨ m < 2 * (j + 1).val := by
+    by_cases hA : m < 2 * j.val
+    · exact Or.inl hA
+    · right
+      by_cases hB : m < 2 * (j + 1).val
+      · exact hB
+      · exfalso
+        apply hnot_val
+        exact ⟨le_of_not_gt hA, le_of_not_gt hB⟩
+  constructor
+  · by_cases h0 : j = 0
+    · subst h0; simp
+    · rw [neg_le_iff j h0]
+      rcases hor with hA | hB
+      · omega
+      · have hj1_val_ne0 : (j + 1).val ≠ 0 := by
+          intro hval
+          have hpos : 0 < 2 * (j + 1).val := by omega
+          rw [hval] at hpos
+          norm_num at hpos
+        have hsucc := succ_val_eq_add hm j hj1_val_ne0
+        rw [hsucc] at hB
+        by_cases hcb : 2 * j.val + 1 = m
+        · have heq : foldNegPlusOrder h j = foldNegPlusOrder h (j + 1) := cut_bond_equal hm h j hcb
+          exfalso; exact hjD heq
+        · omega
+  · by_cases h1 : j + 1 = 0
+    · rw [h1]; simp
+    · rw [neg_le_iff (j + 1) h1]
+      rcases hor with hA | hB
+      · have h1_val : (j + 1).val ≠ 0 := by
+          intro hval
+          apply h1
+          exact Fin.ext (by simpa using hval)
+        have hsucc := succ_val_eq_add hm j h1_val
+        rw [hsucc]
+        omega
+      · omega
+
 /-- **The FSS reflection-positivity estimate — the covariance bound.** The reflection Cauchy–Schwarz
 with `g = f` plus reflection positivity (`⟪f, Θf⟫ ≥ 0`) gives the covariance bound
 `⟪f, Θf⟫ ≤ ⟪f, f⟫` — the two-point function is dominated by the free inner product. This is exactly
