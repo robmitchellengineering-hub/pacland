@@ -305,6 +305,47 @@ lemma below_strict {m : ℕ} [NeZero m] (hm : 3 ≤ m) (i : Fin m) (hi0 : i ≠ 
   rw [hsucc, hneg1] at hle1_v
   omega
 
+
+
+/-- `(1 : Fin m) ≠ 0` for `m ≥ 3` (the val is `1 % m = 1`). -/
+lemma fin_one_ne_zero {m : ℕ} [NeZero m] (hm : 3 ≤ m) : (1 : Fin m) ≠ 0 := by
+  intro h
+  have hv : (1 : Fin m).val = 0 := by rw [h]; simp
+  have hv1 : (1 : Fin m).val = 1 := by
+    rw [Fin.coe_ofNat_eq_mod m 1]
+    exact Nat.mod_eq_of_lt (show (1 : ℕ) < m by omega)
+  rw [hv1] at hv
+  norm_num at hv
+
+/-- **The mirror is not below**: for `i ≤ -i` and `(i+1) ≤ -(i+1)` and `m ≥ 3`, the mirror
+`φ i = -(i+1)` fails the below condition — at the second endpoint when `i ≠ 0` (strict below), and at the
+first endpoint when `i = 0` (`φ 0 = m-1 > 1`). -/
+lemma mirror_not_below {m : ℕ} [NeZero m] (hm : 3 ≤ m) (i : Fin m)
+    (hle : i ≤ (-i : Fin m)) (hle1 : (i + 1) ≤ -(i + 1)) :
+    ¬((-(i + 1) : Fin m) ≤ -(-(i + 1)) ∧ (-(i + 1) + 1) ≤ -(-(i + 1) + 1)) := by
+  intro h
+  rcases h with ⟨ha, hb⟩
+  have h3 : -(i + 1) + 1 = -i := by abel
+  have h4 : -(-(i + 1) + 1) = i := by abel
+  have hb' : (-i : Fin m) ≤ i := by simpa [h3, h4] using hb
+  by_cases hi0 : i = 0
+  · subst hi0
+    have hle' : (m - 1 : ℕ) ≤ 1 := by
+      have ha' : -(1 : Fin m) ≤ -(-(1 : Fin m)) := by simpa using ha
+      have hval : (-(1 : Fin m)).val ≤ (-(-(1 : Fin m))).val := Fin.le_def.mp ha'
+      have hv_neg1 : (-(1 : Fin m)).val = m - 1 := by
+        rw [Fin.val_neg]
+        simp only [fin_one_ne_zero hm, if_false]
+        rw [Fin.coe_ofNat_eq_mod m 1, Nat.mod_eq_of_lt (show (1 : ℕ) < m by omega)]
+      have hv_negneg : (-(-(1 : Fin m))).val = 1 := by
+        have hneg2 : -(-(1 : Fin m)) = (1 : Fin m) := by abel
+        rw [hneg2, Fin.coe_ofNat_eq_mod m 1, Nat.mod_eq_of_lt (show (1 : ℕ) < m by omega)]
+      rw [hv_neg1, hv_negneg] at hval
+      exact hval
+    omega
+  · have hlt : i < (-i : Fin m) := below_strict hm i hi0 hle hle1
+    exact (not_le_of_gt hlt) hb'
+
 /-- **The FSS reflection-positivity estimate — the covariance bound.** The reflection Cauchy–Schwarz
 with `g = f` plus reflection positivity (`⟪f, Θf⟫ ≥ 0`) gives the covariance bound
 `⟪f, Θf⟫ ≤ ⟪f, f⟫` — the two-point function is dominated by the free inner product. This is exactly
