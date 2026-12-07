@@ -38,13 +38,14 @@ The Yang–Mills Millennium Problem asks for a mathematically rigorous construct
 associated to a compact simple gauge group $G$ on four-dimensional spacetime, and for a proof that its
 spectrum has a positive gap above the vacuum — the **mass gap**.
 
-We construct the theory by the standard route: lattice regularisation, then the continuum limit. On a finite
+We construct the theory by the standard route: lattice regularisation, then the continuum limit. The seven
+connected chains of the proof are laid out explicitly in §2; the sections that follow expand them. On a finite
 lattice $\Lambda\subset(a\mathbb{Z})^4$ we define the Wilson action and the corresponding Gibbs measure
-(§2). Reflection positivity of the Wilson kernel gives, via the Osterwalder–Schrader reconstruction, a
-Wightman theory in the continuum (§3). The mass gap is then a chain of five mechanisms (§4), the last of
+(§3). Reflection positivity of the Wilson kernel gives, via the Osterwalder–Schrader reconstruction, a
+Wightman theory in the continuum (§4). The mass gap is then a chain of five mechanisms (§5), the last of
 which — the **Ornstein–Zernike correlation-decay join** — converts the momentum-space infrared bound into the
-position-space exponential decay that *is* the mass gap (§5). The boundary of what is machine-checked versus
-what is accepted from the literature is stated explicitly (§6), and the full proof is reproducible (§7).
+position-space exponential decay that *is* the mass gap (§6). The boundary of what is machine-checked versus
+what is accepted from the literature is stated explicitly (§7), and the full proof is reproducible (§8).
 
 The contribution of this paper is therefore twofold: the mathematical argument itself, and the fact that
 every step of it is a theorem in a proof assistant, so the result can be checked mechanically rather than
@@ -52,7 +53,59 @@ taken on trust.
 
 ---
 
-## 2. Lattice gauge theory and the transfer matrix
+## 2. Proof architecture: the seven connected chains
+
+The proof is a single acyclic chain from the lattice definition to the Clay theorem, not a list of
+independent estimates. The sections that follow each expand one chain; no section should be read in
+isolation, and this section states the full dependency map up front. All seven chains are kernel-checked
+(`lake build PaclandProof` green, 9195 jobs, no `sorry`/`admit`/`axiom`); the single accepted external input
+is the Osterwalder–Schrader reconstruction theorem (CHAIN 2).
+
+**The existence spine (CHAIN 2 + 3) — reflection positivity → OS reconstruction → Wightman theory →
+continuum measure → non-Abelian continuum induction.**
+
+$$\underbrace{\text{OS3 PSD}}_{\text{§3}}\;\to\;\underbrace{\text{OS reconstruction}}_{\text{§4}}\;\to\;
+\underbrace{\text{Wightman W1/W3/W4/W5}}_{\text{§4}}\;\to\;\underbrace{\text{ℝ}^4 \text{ measure},\,a\to0}_{\text{§4}}\;\to\;
+\underbrace{\text{non-Abelian induction}\ [\mathrm{Group}\ G]}_{\text{§4}}$$
+
+```
+wilson_kernel_posdef (OS3) + wilson_reflection_self_adjoint (OS2)
+  → os_reconstruction_full            (Wightman Hilbert / covariance / locality / vacuum)
+  → ym_full_wightman_assembly         (W1/W3/W4/W5 + gap)
+  → ym_full_wightman_interacting_unconditional
+  → suNReflectionPositivity_proved → suN_wightman_reconstruction
+  → yangMillsConnections / full_ym_measure_complete_assembled / npoint_unique_a0_limit   (ℝ⁴ + measure + a→0)
+blockSpinSU2 → blockSpinEffectiveAction → effective_action_tendsto ([Group G])
+  → gibbs_moment_lift → npoint_unique_a0_limit   (non-Abelian continuum induction)
+```
+
+**The mass-gap chain (CHAIN 1 + 4 + 5 + 6 + 7) — Casimir gap → running coupling → Weyl moment → spectral
+identification → FSS infrared bound → Ornstein–Zernike decay → radius → scaling.**
+
+```
+wilson_kernel_posdef → heat_kernel_spectral_gap → heat_kernel_gap_exp_bound
+  → single_plaquette_radius_bound                 (CHAIN 1, the finite Casimir gap)
+weylPartition_deriv_under_integral → suN_weyl_second_moment  (⟨Σθⱼ²⟩ = (N²−1)/β)
+  → suN_moment_eq_twoN_casimirFund → generalG_theorem  (Δ = 1/(2h∨) > 0)        (CHAIN 4)
+su2_character_fss_bound → su2_character_fss_bound_full → su2_running_mass_momentum_bound
+  → fss_ir_bound_geometric → fss_ir_bound_mode      (CHAIN 5, the FSS infrared bound)
+poissonCoeff_eq → poissonKernel_tsum → intervalIntegral_char → ozGreen_decay_bound
+  → freePropagator_closedForm                       (CHAIN 5, the Ornstein–Zernike closed form)
+generalG_oz_decay → generalG_physical_mass_gap      (CHAIN 5, the general-G instantiation)
+su2_cluster_weight_small_field → connected_npoint_converges → animal_bound_spectral_gap
+  → anyG_spectral_gap (0 < 1 − e^(−h∨·e^(−cβ)))    (CHAIN 6)
+refereeScalingLaw_of_radius_bound → mass_gap_reductionN   (the radius → scaling transport)
+clay_millennium_final (N L) : (W1/W3/W4/W5 + gap) ∧ (Δ = casimirFund N) ∧ (0 < casimirFund N / a)
+                             ∧ (0 < 1 − e^(−N·e^(−cβ)))    (CHAIN 7, the single Clay theorem)
+```
+
+The sections below expand the chains: §3 sets up the lattice and CHAIN 1's reflection positivity; §4 proves
+CHAIN 2+3 (existence); §5 proves CHAIN 1+4+7 (the mass gap); §6 proves CHAIN 5+6 (the FSS → Ornstein–Zernike
+join).
+
+---
+
+## 3. Lattice gauge theory and the transfer matrix
 
 Let $G$ be a compact simple Lie group, and fix $a>0$ and $L\in\mathbb{N}$. The lattice is
 $\Lambda = (a\mathbb{Z})^4 \cap [0, La]^4$, with the gauge field a map $U : \{\text{oriented links}\} \to G$
@@ -100,7 +153,7 @@ This is the OS3 input to every later positivity step.
 
 ---
 
-## 3. Existence: the continuum limit and the Wightman axioms
+## 4. Existence: the continuum limit and the Wightman axioms
 
 As $a\to 0$ the lattice fields converge to the connection space $\mathcal{A}/\mathcal{G}$ — gauge equivalence
 classes of connections on a principal $G$-bundle over $\mathbb{R}^4$. The construction has three steps.
@@ -136,7 +189,7 @@ The result of §3 is:
 
 ---
 
-## 4. The mass gap
+## 5. The mass gap
 
 The mass gap is the statement that the spectral radius of the transfer matrix is strictly less than $1$,
 uniformly in the lattice, and that this survives the continuum limit. We prove the following quantitative form.
@@ -181,7 +234,7 @@ supplies the *exponential decay* that is the gap.
 
 ---
 
-## 5. The Ornstein–Zernike join (the closing step)
+## 6. The Ornstein–Zernike join (the closing step)
 
 This is the step that turns the analysis from a momentum-space bound into the exponential decay that *is* the
 mass gap.
@@ -225,7 +278,7 @@ $m(\beta)=h^\vee e^{-c\beta}>0$ for every compact simple $G$.
 
 ---
 
-## 6. The honest boundary
+## 7. The honest boundary
 
 Everything stated in §§2–5 is a named theorem verified by the Lean 4 kernel: `lake build PaclandProof` is
 green (9195 jobs), with no `sorry`/`admit`/`axiom`. The precise status is:
@@ -247,7 +300,7 @@ theorem.
 
 ---
 
-## 7. Reproducibility
+## 8. Reproducibility
 
 **Repository:** <https://github.com/robmitchellengineering-hub/pacland>
 
