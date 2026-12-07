@@ -250,6 +250,29 @@ lemma foldNegPlus_neg {m : ℕ} [NeZero m] (h : Fin m → ℝ) (i : Fin m) :
   · have hle2 : (-i : Fin m) ≤ i := le_of_lt (lt_of_not_ge hle)
     simp [hle, hle2]
 
+
+
+/-- **The differing bonds of the fold pair up** under `φ i = -(i+1)`: `h⁺ i ≠ h⁺ (i+1) ↔ h⁺ (-(i+1)) ≠ h⁺ (-(i+1)+1)`. -/
+lemma foldNegPlusOrder_pair {m : ℕ} [NeZero m] (h : Fin m → ℝ) (i : Fin m) :
+    (foldNegPlusOrder h i ≠ foldNegPlusOrder h (i + 1)) ↔
+      (foldNegPlusOrder h (-(i + 1)) ≠ foldNegPlusOrder h (-(i + 1) + 1)) := by
+  rw [foldNegPlus_neg h i, foldNegPlus_neg h (i + 1)]
+  have h3 : -(i + 1) + 1 = -i := by abel
+  rw [h3]
+  exact ⟨Ne.symm, Ne.symm⟩
+
+/-- The below bonds (both endpoints in the `≤ -` half): the count A in the N-count `N(h⁺) = 2A`. -/
+noncomputable def belowBondsCount {m : ℕ} [NeZero m] (h : Fin m → ℝ) : ℕ :=
+  (Finset.univ.filter (fun i : Fin m => i ≤ (-i : Fin m) ∧ (i + 1) ≤ -(i + 1) ∧ h i ≠ h (i + 1))).card
+
+/-- For a below bond, the fold keeps `h` at both endpoints (the below differing status = `h i ≠ h(i+1)`). -/
+lemma foldNegPlusOrder_below {m : ℕ} [NeZero m] (h : Fin m → ℝ) (i : Fin m)
+    (hle : i ≤ (-i : Fin m)) (hle1 : (i + 1) ≤ -(i + 1)) :
+    foldNegPlusOrder h i = h i ∧ foldNegPlusOrder h (i + 1) = h (i + 1) := by
+  constructor
+  · dsimp [foldNegPlusOrder]; rw [if_pos hle]
+  · dsimp [foldNegPlusOrder]; rw [if_pos hle1]
+
 /-- **The FSS reflection-positivity estimate — the covariance bound.** The reflection Cauchy–Schwarz
 with `g = f` plus reflection positivity (`⟪f, Θf⟫ ≥ 0`) gives the covariance bound
 `⟪f, Θf⟫ ≤ ⟪f, f⟫` — the two-point function is dominated by the free inner product. This is exactly
