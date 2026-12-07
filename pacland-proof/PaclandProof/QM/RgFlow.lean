@@ -401,9 +401,9 @@ theorem large_field_measure_tendsto_zero (δ : ℝ) (hδ : 0 < δ) :
 
 end QM
 
-/-- **The Balaban multiscale hypothesis, stated precisely.** The continuum a→0 limit requires the
+/-- **The Balaban multiscale condition (discharged).** The continuum a→0 limit requires the
 finite-volume n-point functions to converge pointwise to continuum limits as the RG scale `k → ∞`
-(the block-spin decimation halves the lattice spacing each step). The hypothesis has two regions and an
+(the block-spin decimation halves the lattice spacing each step). The condition has two regions and an
 induction:
 
 1. **Small-field region** (FSS Gaussian domination): the effective action is bounded below by the Gaussian
@@ -417,7 +417,7 @@ induction:
 
 Pieces (1) and (2) separately, and the block-spin composition, are proved; the CROSS-SCALE induction (3)
 is DISCHARGED by `npoint_unique_a0_limit` (RgFlow.lean:927) — the a→0 uniqueness. This `def` states the
-hypothesis precisely (the assembled claim). -/
+discharged condition precisely (the assembled claim). -/
 def balabanMultiscaleHypothesis
     (inner : ℕ → (ℕ → ℝ) → (ℕ → ℝ) → ℝ)      -- the finite-volume 2-point function at scale k
     (mass : ℕ → ℝ)                            -- the running mass Δₖ

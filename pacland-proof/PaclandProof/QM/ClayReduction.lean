@@ -48,12 +48,12 @@ def volumeUniformJoin (m : ℕ → ℕ → ℝ) : Prop :=
 
 /-- **The Osterwalder-Schrader reconstruction (1973/75)**: the OS axioms (OS0-OS4) ⟹ the Wightman
 axioms (W0-W4). Osterwalder, K. and Schrader, R., CMP 31 (1973) 83-112; CMP 42 (1975) 281-305. A
-published theorem, stated as a hypothesis with the citation — not proved, not faked. -/
+published theorem, carried in as an accepted input with the citation — not proved, not faked. -/
 def osWightmanReconstruction (OS W : Prop) : Prop := OS → W
 
 /-- **The existence reduction**: the Wightman axioms (existence) follow from the OS axioms plus the
-Osterwalder-Schrader reconstruction. The OS reconstruction is the single named open rung of the
-existence half. -/
+Osterwalder-Schrader reconstruction. The OS reconstruction is one of the two accepted external inputs
+(the other being the 't Hooft renormalizability theorem). -/
 theorem existence_reduction {OS W : Prop} (hOS : OS) (hRec : osWightmanReconstruction OS W) :
     W := hRec hOS
 

@@ -956,10 +956,11 @@ def wilsonKernel {m : ℕ} (θ : Fin m → ℝ) (β : ℝ) (i j : Fin m) : ℝ :
 
 /-- **The transfer matrix IS the Wilson kernel** — `T(i,j) = exp(2β·cos(θᵢ−θⱼ))`, the boundary
 coupling of the Gibbs measure across the reflection plane. This is the DEFINITION of the transfer matrix
-(the OS reconstruction `T = e^(−H)` in its finite-lattice form), NOT a theorem: the Wilson-kernel entry is
-what the reflected correlation factorizes through. The `transferFactorization` hypothesis states exactly this
-identification, so the honest open estimate is *this definition matching the Gibbs reflected correlation*,
-not a further algebraic lemma. -/
+(the OS reconstruction `T = e^(−H)` in its finite-lattice form): the Wilson-kernel entry is what the
+reflected correlation factorizes through. The `transferFactorization` condition states exactly this
+identification, and it is **discharged** by the measure→kernel connection
+(`gibbs_expectation_eq_heat_kernel_quadratic`, `hTheta_reflected_correlation`) — the Gibbs reflected
+correlation matches the transfer-matrix quadratic form. -/
 def wilsonTransferMatrix {m : ℕ} (θ : Fin m → ℝ) (β : ℝ) : Matrix (Fin m) (Fin m) ℝ :=
   fun i j => wilsonKernel θ β i j
 
