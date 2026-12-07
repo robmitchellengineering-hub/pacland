@@ -546,6 +546,80 @@ lemma above_of_not_below_of_diff {m : ℕ} [NeZero m] (hm : 3 ≤ m) (h : Fin m 
         omega
       · omega
 
+
+
+/-- **The N-count**: `N(foldNegPlusOrder h) = 2 * belowBondsCount h` — the fold's differing bonds pair up
+under `φ i = -(i+1)` (the below bonds + their mirrors). The `Finset.card_bij` uses `mirror_not_below` /
+`mirror_below` / `above_of_not_below_of_diff` for the bijection, and `Finset.card_sdiff` for the disjointness. -/
+lemma disagreementCount_foldNegPlusOrder {m : ℕ} [NeZero m] (hm : 3 ≤ m) (h : Fin m → ℝ) :
+    disagreementCount (foldNegPlusOrder h) = 2 * belowBondsCount h := by
+  classical
+  dsimp [disagreementCount, belowBondsCount]
+  let D : Finset (Fin m) := Finset.univ.filter (fun i => foldNegPlusOrder h i ≠ foldNegPlusOrder h (i + 1))
+  let S : Finset (Fin m) := Finset.univ.filter (fun i => i ≤ (-i : Fin m) ∧ (i + 1) ≤ -(i + 1) ∧ h i ≠ h (i + 1))
+  have hSD : S ⊆ D := by
+    intro i hiS
+    rcases (Finset.mem_filter.mp hiS).2 with ⟨hle, hle1, hne⟩
+    dsimp [D]; rw [Finset.mem_filter]; constructor
+    · exact Finset.mem_univ i
+    · have h1 : foldNegPlusOrder h i = h i := by dsimp [foldNegPlusOrder]; rw [if_pos hle]
+      have h2 : foldNegPlusOrder h (i + 1) = h (i + 1) := by dsimp [foldNegPlusOrder]; rw [if_pos hle1]
+      rw [h1, h2]; exact hne
+  have hbij : S.card = (D \ S).card := by
+    refine Finset.card_bij (fun i hi => -(i + 1)) ?_ ?_ ?_
+    · intro i hiS
+      rw [Finset.mem_sdiff]; constructor
+      · dsimp [D]; rw [Finset.mem_filter]; constructor
+        · exact Finset.mem_univ _
+        · rcases (Finset.mem_filter.mp hiS).2 with ⟨hle, hle1, hne⟩
+          have h1 : foldNegPlusOrder h i = h i := by dsimp [foldNegPlusOrder]; rw [if_pos hle]
+          have h2 : foldNegPlusOrder h (i + 1) = h (i + 1) := by dsimp [foldNegPlusOrder]; rw [if_pos hle1]
+          rw [← h1, ← h2] at hne
+          exact (foldNegPlusOrder_pair h i).mp hne
+      · rw [Finset.mem_filter]
+        intro hSφ
+        rcases hSφ with ⟨_, hSφ2⟩
+        rcases hSφ2 with ⟨hleφ, hleφ1, hneφ⟩
+        rcases (Finset.mem_filter.mp hiS).2 with ⟨hle, hle1, hne⟩
+        exact mirror_not_below hm i hle hle1 ⟨hleφ, hleφ1⟩
+    · intro i₁ hi₁ i₂ hi₂ heq
+      exact add_right_cancel (neg_inj.mp heq)
+    · intro b hbDS
+      rcases (Finset.mem_sdiff.mp hbDS) with ⟨hbD, hbnotS⟩
+      have hbD' : foldNegPlusOrder h b ≠ foldNegPlusOrder h (b + 1) := (Finset.mem_filter.mp hbD).2
+      have hbnotbelow : ¬(b ≤ (-b : Fin m) ∧ (b + 1) ≤ -(b + 1)) := by
+        intro hbelow
+        rcases hbelow with ⟨hle, hle1⟩
+        have h1 : foldNegPlusOrder h b = h b := by dsimp [foldNegPlusOrder]; rw [if_pos hle]
+        have h2 : foldNegPlusOrder h (b + 1) = h (b + 1) := by dsimp [foldNegPlusOrder]; rw [if_pos hle1]
+        have hne : h b ≠ h (b + 1) := by
+          intro heq; apply hbD'; rw [h1, h2, heq]
+        exact hbnotS (Finset.mem_filter.mpr ⟨Finset.mem_univ b, ⟨hle, hle1, hne⟩⟩)
+      have habove := above_of_not_below_of_diff hm h b hbD' hbnotbelow
+      have hbelow := mirror_below b habove.1 habove.2
+      refine ⟨-(b + 1), ?_, ?_⟩
+      · rw [Finset.mem_filter]; constructor
+        · exact Finset.mem_univ _
+        · refine ⟨hbelow.1, ⟨hbelow.2, ?_⟩⟩
+          have hpair := (foldNegPlusOrder_pair h b).mp hbD'
+          have h1 : foldNegPlusOrder h (-(b + 1)) = h (-(b + 1)) := by dsimp [foldNegPlusOrder]; rw [if_pos hbelow.1]
+          have h2 : foldNegPlusOrder h (-(b + 1) + 1) = h (-(b + 1) + 1) := by dsimp [foldNegPlusOrder]; rw [if_pos hbelow.2]
+          intro heq; apply hpair; rw [h1, h2, heq]
+      · abel
+  have hcard : D.card = 2 * S.card := by
+    have hsdiff : (D \ S).card = D.card - S.card := by
+      have h := Finset.card_sdiff (s := S) (t := D)
+      have hDS : S ∩ D = S := by
+        ext x
+        constructor
+        · intro hx; exact (Finset.mem_inter.mp hx).1
+        · intro hxS; exact Finset.mem_inter.mpr ⟨hxS, hSD hxS⟩
+      rw [hDS] at h
+      exact h
+    have hbij' : S.card = D.card - S.card := hbij.trans hsdiff
+    omega
+  simpa [D, S] using hcard
+
 /-- **The FSS reflection-positivity estimate — the covariance bound.** The reflection Cauchy–Schwarz
 with `g = f` plus reflection positivity (`⟪f, Θf⟫ ≥ 0`) gives the covariance bound
 `⟪f, Θf⟫ ≤ ⟪f, f⟫` — the two-point function is dominated by the free inner product. This is exactly
