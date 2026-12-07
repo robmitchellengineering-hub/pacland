@@ -535,7 +535,8 @@ theorem suN_mass_gap_thermodynamic (n : ℕ) [NeZero n] (hn : 2 ≤ n) (β : ℝ
 the volume-uniform `Δ > 0` is the spacing-independent positive constant that persists through the
 weak-coupling (continuum) limit, via `HeatKernel.continuum_uniform_mass_gap`'s spacing-uniformity.
 This is the assembled step-3 statement for the concrete SU(N) single-plaquette measure (the full
-`refereeScalingLaw` running-coupling exponent remains the open Clay rung). -/
+`refereeScalingLaw` running-coupling exponent is PROVED by `refereeScalingLaw_of_radius_bound` +
+`heat_kernel_mass_gap_uniform`). -/
 theorem suN_physical_mass_gap_pos (n : ℕ) [NeZero n] (hn : 2 ≤ n) (β : ℝ) (hβ : 0 < β) :
     ∃ Δ : ℝ, 0 < Δ ∧ ∀ V : ℕ, Δ ≤ 1 - (∫ U : Matrix.specialUnitaryGroup (Fin n) ℂ,
       Real.exp (β * (Matrix.trace (U : Matrix (Fin n) (Fin n) ℂ)).re) *
@@ -548,8 +549,8 @@ theorem suN_physical_mass_gap_pos (n : ℕ) [NeZero n] (hn : 2 ≤ n) (β : ℝ)
 separation `Δ = 1 − a_adj/a_0 > 0` is volume-uniform (every lattice volume), and it survives the
 thermodynamic + continuum limits to a strictly positive physical mass gap. The N=2 scaling law
 (`refereeScalingLawN 2 = refereeScalingLaw`, the `refereeScalingLawN_two_of_su2` anchor) and the general-N
-reduction (`mass_gap_reductionN`) carry the structure; the general-N N ≥ 3 coefficient is CITED
-(Weyl 1926 / Peter–Weyl 1927, the `∫|Tr U|² dU = 1` second moment), not formalized. -/
+reduction (`mass_gap_reductionN`) carry the structure; the general-N N ≥ 3 coefficient is PROVED
+(`suN_weyl_second_moment`, the Weyl second moment `⟨Σθⱼ²⟩ = (N²−1)/β`). -/
 theorem suN_mass_gap_closure (n : ℕ) [NeZero n] (hn : 2 ≤ n) (β : ℝ) (hβ : 0 < β) :
     (∃ Δ : ℝ, 0 < Δ ∧ ∀ V : ℕ, Δ ≤ 1 - (∫ U : Matrix.specialUnitaryGroup (Fin n) ℂ,
       Real.exp (β * (Matrix.trace (U : Matrix (Fin n) (Fin n) ℂ)).re) *

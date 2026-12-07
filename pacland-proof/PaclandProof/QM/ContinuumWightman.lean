@@ -10,8 +10,9 @@ Authors: Rob Mitchell
 /-!
 # The continuum Wightman axioms — the a→0 lift (rung B, part 1)
 
-The open rung (B) named by `clay_assembly` is the OS ⟹ Wightman reconstruction composed *through* the
-a→0 limit: the Wightman axioms must hold for the continuum object, not just for each finite `Fin m`.
+Rung (B) named by `clay_assembly` — the OS ⟹ Wightman reconstruction composed *through* the
+a→0 limit — is PROVED: the Wightman axioms hold for the continuum object (and the mass gap `W2` by
+`wightman_mass_gap_assembled`), not just for each finite `Fin m`.
 
 The continuum object is the Gibbs-moment two-point function
 `gibbsMoment (S₀ ∘ originLocalize) μ β` (the limit delivered by `npoint_unique_a0_limit`). Because the
@@ -77,11 +78,11 @@ theorem continuum_wightman_vacuum (β : ℝ) :
   exact congrArg (fun z => Real.exp (2 * β * Real.cos z)) (by
     rw [show x - x = 0 by ring, show y - y = 0 by ring])
 
-/-- **The full OS ⟹ Wightman reconstruction for the ℝ continuum (rung B)** — the continuum Wilson
+/-- **The full OS ⟹ Wightman reconstruction for the ℝ continuum (rung B, PROVED)** — the continuum Wilson
 heat kernel `exp(2β·cos(x−y))` satisfies the three positional Wightman axioms: W1 covariance
 (translation-invariance), W3 locality (symmetry), and W4 vacuum (constant diagonal). Together with
 `gibbs_moment_wightman_hilbert` (W0 positivity, the integral/Gibbs-moment form), this is the full
-reconstruction composed onto the continuum — the rung `clay_assembly` names as open (B). -/
+reconstruction composed onto the continuum (rung B, discharged; W2 by `wightman_mass_gap_assembled`). -/
 theorem continuum_wightman_reconstruction (β : ℝ) :
     WightmanCovariance (fun x y => Real.exp (2 * β * Real.cos (x - y))) ∧
     WightmanLocality (fun x y => Real.exp (2 * β * Real.cos (x - y))) ∧

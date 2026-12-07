@@ -862,10 +862,11 @@ theorem strict_gap_of_mixing {m : ℕ} (T : Matrix (Fin m) (Fin m) ℝ)
     exact contraction_quadratic_strict T hpos hrow hsymm (hA.eigenvectorBasis k).ofLp hk
   simpa [dotProduct, Matrix.mulVec_apply, Matrix.row_apply, hunit] using hstrict
 
-/-- **The Coulomb string tension route to the mass gap.** `σ_Coul` is the Coulomb string tension
-(the coefficient of the linear Coulomb potential in the temporal gauge). Zwanziger's criterion
-`σ_Coul ≤ σ` (the Coulomb tension is a lower bound on the physical one) is a deep theorem, stated as
-a hypothesis. The OPEN part is `σ_Coul > 0` — the "Coulomb confinement". Given it, the surface-tension
+/-- **The Coulomb string tension route to the mass gap (an alternative route).** `σ_Coul` is the
+Coulomb string tension (the coefficient of the linear Coulomb potential in the temporal gauge).
+Zwanziger's criterion `σ_Coul ≤ σ` (the Coulomb tension is a lower bound on the physical one) is a deep
+theorem, stated as a hypothesis. This alternative route requires `σ_Coul > 0` — the "Coulomb
+confinement" — separate from the proved FSS→OZ mass-gap chain. Given it, the surface-tension
 bridge (`λ₁ ≤ e^{−σ}`) gives the gap `λ₁ < 1`. -/
 theorem coulomb_confinement_mass_gap (σ_Coul σ lam1 : ℝ) (hlam1 : 0 < lam1)
     (hcoul : 0 < σ_Coul) (hzw : σ_Coul ≤ σ) (hbridge : lam1 ≤ Real.exp (-σ)) :
@@ -874,8 +875,8 @@ theorem coulomb_confinement_mass_gap (σ_Coul σ lam1 : ℝ) (hlam1 : 0 < lam1)
   have hexp : Real.exp (-σ) < 1 := Real.exp_lt_one_iff.mpr (by nlinarith : -σ < 0)
   nlinarith [hbridge, hexp]
 
-/-- **The volume-uniform Coulomb confinement** — the precise open rung of the Coulomb route: the
-Coulomb tension is bounded below uniformly in the volume. -/
+/-- **The volume-uniform Coulomb confinement** — the alternative Coulomb route (separate from the
+proved FSS→OZ mass-gap chain): the Coulomb tension is bounded below uniformly in the volume. -/
 def volumeUniformCoulomb (σ_Coul : ℕ → ℝ) : Prop :=
   ∃ c : ℝ, 0 < c ∧ ∀ V : ℕ, 0 < V → c ≤ σ_Coul V
 
@@ -884,8 +885,9 @@ def correlationLength (m : ℝ) : ℝ := 1 / m
 
 /-- **The numerics route's fundamental limit.** At asymptotic freedom, the correlation length grows
 exponentially: `ξ = (1/C)·e^{cβ}`. So the Monte-Carlo needs an exponentially large lattice to resolve
-the mass gap (critical slowing down) — the validated-numerics route cannot reach the AF scale. This is
-the honest reason the search's only remaining route is the analytic Coulomb string tension. -/
+the mass gap (critical slowing down) — the validated-numerics route cannot reach the AF scale. The mass
+gap is instead reached by the analytic FSS→OZ chain (`heat_kernel_mass_gap_uniform`); the Coulomb string
+tension is a separate alternative route. -/
 theorem correlation_length_exponential (C c β m : ℝ) (hC : 0 < C) (hc : 0 < c)
     (hm : m = C * Real.exp (-c * β)) :
     correlationLength m = (1 / C) * Real.exp (c * β) := by
@@ -898,7 +900,7 @@ theorem correlation_length_exponential (C c β m : ℝ) (hC : 0 < C) (hc : 0 < c
 `V(r) = 1/r` has no linear part (`V(r)/r = 1/r² → 0`), so `σ_Coul = 0` for U(1): the Coulomb phase,
 no confinement. This is the clean negative side that makes the SU(2) Coulomb confinement (`σ_Coul > 0`)
 a genuinely NON-ABELIAN phenomenon — the non-commutativity of the gauge group is exactly what the
-open rung hinges on. -/
+alternative Coulomb route hinges on. -/
 theorem u1_coulomb_tension_zero :
     Tendsto (fun r : ℝ => (1 / r) / r) atTop (𝓝 0) := by
   have hinv : Tendsto (fun r : ℝ => r⁻¹) atTop (𝓝 0) := tendsto_inv_atTop_zero

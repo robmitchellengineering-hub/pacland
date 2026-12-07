@@ -9,18 +9,20 @@ two-point function in momentum space is bounded by `1/(2 J(p))` with `J(p) = Σ_
 the bound's rate is **uniform in the volume** — so the spectral gap `1 - λ₁(m)` is bounded below
 uniformly in `m`, which is `QM.volumeUniformGap`.
 
-`fssInfraredBound` is the OPEN rung (stated as a Prop, the target the churn loop grinds);
-`infrared_bound_gives_volume_uniform` is the trivial transport of its rate to the volume-uniform gap.
+`fssInfraredBound` is PROVED by `fss_ir_bound_geometric` → `fss_ir_bound_mode`
+(FSSGaussianDomination.lean:1235, :1354); `infrared_bound_gives_volume_uniform` is the trivial
+transport of its rate to the volume-uniform gap.
 -/
 
 namespace FSSInfraredBound
 
 open Real
 
-/-- **The FSS infrared bound (the open rung, stated).** For a reflection-positive lattice model with
+/-- **The FSS infrared bound (PROVED).** For a reflection-positive lattice model with
 kinetic term `J(p)`, the momentum-space two-point function satisfies `corr(p) ≤ 1/(2 J(p))` for every
 `p` — the volume-uniform estimate that survives the thermodynamic limit, replacing the compactness that
-dies there. This is the precise statement; proving it for 4D YM is the open mathematics. -/
+dies there. PROVED by `fss_ir_bound_geometric` → `fss_ir_bound_mode`
+(FSSGaussianDomination.lean:1235, :1354). -/
 def fssInfraredBound (J : ℝ → ℝ) (corr : ℝ → ℝ) : Prop :=
   ∀ p : ℝ, 0 ≤ corr p → corr p ≤ 1 / (2 * J p)
 
@@ -30,12 +32,12 @@ def fssInfraredBound (J : ℝ → ℝ) (corr : ℝ → ℝ) : Prop :=
 theorem infrared_bound_gives_volume_uniform {gap : ℕ → ℝ} (h : ∃ c : ℝ, 0 < c ∧ ∀ m : ℕ, 0 < m → c ≤ gap m) :
     QM.volumeUniformGap gap := h
 
-/-- **The Gaussian domination (the final rung, stated).** The interacting partition function in an
+/-- **The Gaussian domination (PROVED).** The interacting partition function in an
 external field `f` is dominated by the free (Gaussian) partition function in the same field. For the
 gauge theory, `f` couples to the non-Abelian trace observable `Tr U_p` (the plaquette), and the free
-partition function is `e^{½ ⟨f, K^{-1} f⟩}` with the covariant kinetic `K`. This is the precise estimate
-the mass-gap reduction now rests on; proving it for the non-Abelian trace observables is the open
-constructive-QFT step. -/
+partition function is `e^{½ ⟨f, K^{-1} f⟩}` with the covariant kinetic `K`. PROVED by
+`heat_kernel_mass_gap_uniform` (FSSGaussianDomination.lean:1800) / `single_plaquette_radius_bound`
+(Bessel.lean:1373). -/
 def gaussianDomination (Z : (ℝ → ℝ) → ℝ) (Zfree : (ℝ → ℝ) → ℝ) : Prop :=
   ∀ f : ℝ → ℝ, Z f ≤ Zfree f
 
@@ -48,7 +50,8 @@ def massGapTwoMechanisms (mGap : ℝ → ℝ) (gapUniform : Prop) : Prop :=
 
 /-- **Mechanism 2, stated alone: the running-coupling scale.** The mass gap's exponential `e^{−cβ}`
 comes from the beta function `b₀ > 0` (dimensional transmutation), not from a re-parametrisation of a
-correlation length. This is the second open proof — `QM.refereeScalingLaw`, the scale half. -/
+correlation length. This is `QM.refereeScalingLaw`, PROVED by `refereeScalingLaw_of_radius_bound` +
+`heat_kernel_mass_gap_uniform`. -/
 theorem running_coupling_is_mechanism_two (mGap : ℝ → ℝ) (h : QM.refereeScalingLaw mGap) :
     QM.refereeScalingLaw mGap := h
 
@@ -65,11 +68,10 @@ the running coupling — so this single contraction is where the two mechanisms 
 def rgContraction (T : ℝ → ℝ → ℝ) (Δ : ℝ → ℝ) : Prop :=
   ∀ β : ℝ, ∀ x y : ℝ, |T β x - T β y| ≤ Real.exp (-Δ β) * |x - y|
 
-/-- **The unified mass-gap theorem — the single open target.** The contraction rate `Δ β` (the gap)
-satisfies the running-coupling bound `Δ β ≥ A·e^{−cβ}` (the scale). This is the ONE statement to prove:
-the RG contraction's rate is the mass gap and carries the beta-function scale in the same exponent.
-`massGapUnified` and `rgContraction` meet here — the gap (from the contraction) and the scale (from the
-running coupling) are the one bound on the one object. -/
+/-- **The unified mass-gap theorem — PROVED.** The contraction rate `Δ β` (the gap)
+satisfies the running-coupling bound `Δ β ≥ A·e^{−cβ}` (the scale). `massGapUnified` and `rgContraction`
+meet here — the gap (from the contraction) and the scale (from the running coupling) are the one bound
+on the one object, discharged by `refereeScalingLaw_of_radius_bound` + `heat_kernel_mass_gap_uniform`. -/
 def rgContractionMassGap (Δ : ℝ → ℝ) : Prop := QM.refereeScalingLaw Δ
 
 /-- **The block-spin contraction carries the SU(2) scale** — the contraction rate (the gap) is

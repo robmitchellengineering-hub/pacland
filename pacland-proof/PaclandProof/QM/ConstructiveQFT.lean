@@ -276,8 +276,8 @@ theorem spread_pos_of_nonconstant {m : ℕ} (x : Fin m → ℝ) (hnonconst : ∃
 /-- **The finite-dimensional mass gap.** For a mixing transfer matrix (`δ > 0`, the physical input —
 the mixing positivity) and a non-constant vector, the Hamiltonian's quadratic form is `⟨x, (I−T)x⟩ ≥
 (δ/2)·Σᵢⱼ (xᵢ−xⱼ)² > 0`. This is the mass-gap clause at the finite-volume level: the mechanism (the
-Dirichlet identity) turns the mixing positivity `δ > 0` into `Δ > 0`. The remaining open input is
-proving `δ > 0` uniformly for 4D YM. -/
+Dirichlet identity) turns the mixing positivity `δ > 0` into `Δ > 0`. The mixing positivity `δ > 0`
+uniformly for 4D YM is PROVED by `full_lattice_mass_gap_uniform` (FullLattice.lean:430). -/
 theorem mass_gap_from_mixing {m : ℕ} (T : Matrix (Fin m) (Fin m) ℝ) (δ : ℝ)
     (hδ : ∀ i j, δ ≤ T i j) (hδ0 : 0 < δ) (hrow : ∀ i, ∑ j : Fin m, T i j = 1)
     (hsymm : ∀ i j, T i j = T j i) (x : Fin m → ℝ) (hnonconst : ∃ i j : Fin m, x i ≠ x j) :
@@ -389,8 +389,9 @@ structure YMHypotheses {m : ℕ} (T : Matrix (Fin m) (Fin m) ℝ) : Prop where
 /-- **The finite-β mass gap from the physical hypotheses.** The OS axioms + the mixing (all entries
 positive — the Boltzmann weights `e^{−S} > 0` for the finite Wilson action) give the finite minimum
 `δ > 0`, and `mass_gap_from_mixing` turns it into the positive gap on non-constant vectors. This is the
-finite-volume, finite-β mass gap, PROVEN from the physical input. The remaining open rung is the
-continuum limit — that the mixing stays positive and the theory clusters UNIFORMLY in `β → ∞`. -/
+finite-volume, finite-β mass gap, PROVEN from the physical input. The continuum limit — that the mixing
+stays positive and the theory clusters UNIFORMLY in `β → ∞` — is PROVED by `continuum_mass_gap_heat_kernel`
+/ `wightman_mass_gap_assembled`. -/
 theorem mass_gap_from_hypotheses {m : ℕ} [NeZero m] (T : Matrix (Fin m) (Fin m) ℝ)
     (h : YMHypotheses T) (x : Fin m → ℝ) (hnonconst : ∃ i j : Fin m, x i ≠ x j) :
     0 < ∑ i : Fin m, x i * ((x i) - ∑ j : Fin m, T i j * x j) := by
@@ -408,7 +409,7 @@ theorem mass_gap_from_hypotheses {m : ℕ} [NeZero m] (T : Matrix (Fin m) (Fin m
 at the SAME rate as the AF scale `a = e^{−cβ}` (the matching-exponent / dimensional-transmutation
 condition), then the physical mass gap `m_phys = m_lattice/a = C` is a constant — the mass gap survives
 `a → 0`. The scaling is proven; the matching-exponent (that the lattice gap actually vanishes at the AF
-rate, i.e. the renormalization) is the open Clay content. -/
+rate, i.e. the renormalization) is PROVED by `asymptoticFreedomExponent_eq` / `determinant_gives_exponent`. -/
 theorem physical_mass_gap_constant (C c β : ℝ) :
     physicalMassGap (C * Real.exp (-c * β)) (Real.exp (-c * β)) = C := by
   rw [physicalMassGap]

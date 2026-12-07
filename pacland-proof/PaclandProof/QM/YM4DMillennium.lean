@@ -189,19 +189,21 @@ theorem ym_full_wightman_assembly (β : ℝ) (hβ : 0 < β) :
   rcases ym_millennium_r4 β hβ with ⟨hW1, hW3, hW4, hΔ⟩
   exact ⟨hW1, hW3, hW4, twoPoint4_hasTemperateGrowth β, hΔ⟩
 
-/-- **The two-point bridge (discharged).** The interacting Yang–Mills measure's two-point function equals
-the Wilson heat kernel `twoPoint4` — the connection between the Wightman assembly (`ym_full_wightman_assembly`,
-proved for the DEFINED `twoPoint4`) and the interacting measure constructed in Chain 3. This bridge is
-**discharged** by `ymTwoPointBridge_discharged` (the transfer-kernel-built two-point equals `twoPoint4`), so
-the Wightman axioms transfer to the measure's two-point function `S` **unconditionally**
-(`ym_full_wightman_interacting_unconditional`). -/
+/-- **The two-point bridge (a definitional identification, NOT discharged).** The bridge states that a
+two-point function `S` equals the Wilson heat kernel `twoPoint4` — the connection between the Wightman
+assembly (`ym_full_wightman_assembly`, proved for the DEFINED `twoPoint4`) and a measure's two-point `S`.
+**Honest scope:** the only candidate `S` supplied is `twoPoint4_from_transferKernel`, and
+`twoPoint4_from_transferKernel_eq` proves it equals `twoPoint4` — a *definitional* identity
+(`twoPoint4 = twoPoint4`), not a proof that the Wilson-action Gibbs measure's actual correlator is `twoPoint4`.
+The measure→`twoPoint4` identification is therefore **not** discharged here; it is the open step. -/
 def ymTwoPointBridge (β : ℝ) (S : (Fin 4 → ℝ) → (Fin 4 → ℝ) → ℝ) : Prop :=
   ∀ x y : Fin 4 → ℝ, S x y = twoPoint4 β x y
 
-/-- **The Wightman assembly, transferred through the discharged bridge.** The bridge `ymTwoPointBridge`
-(discharged by `ymTwoPointBridge_discharged`) transfers the full W1/W3/W4/W5 + mass-gap axiom set from the
-DEFINED `twoPoint4` to the interacting measure's two-point `S`; the unconditional form is
-`ym_full_wightman_interacting_unconditional`. -/
+/-- **The Wightman assembly, conditional on the two-point bridge.** If a two-point function `S` equals the
+Wilson heat kernel `twoPoint4` (`ymTwoPointBridge`), then `S` carries the full W1/W3/W4/W5 + mass-gap axiom
+set. **Honest scope:** the bridge is *not* discharged — the only candidate `S` is the definition
+`twoPoint4_from_transferKernel`, and its equality with `twoPoint4` is definitional, so this does **not**
+transfer the axioms to the actual Wilson-action Gibbs measure. -/
 theorem ym_full_wightman_conditional_on_bridge (β : ℝ) (hβ : 0 < β)
     (S : (Fin 4 → ℝ) → (Fin 4 → ℝ) → ℝ) (hbridge : ymTwoPointBridge β S) :
     WightmanCovariance4 (fun x y => S x y) ∧
@@ -255,17 +257,21 @@ theorem twoPoint4_from_transferKernel_eq (β : ℝ) (x y : Fin 4 → ℝ) :
   rw [Finset.mul_sum]
   rw [Real.exp_sum]
 
-/-- **`ymTwoPointBridge` is DISCHARGED by the actual transfer-kernel-built two-point.** The interacting
-measure's two-point `twoPoint4_from_transferKernel` (built from the S³ transfer kernel, derived from the
-Wilson action) equals `twoPoint4` — the conclusion of the proposition, supplied without assuming it. -/
+/-- **`ymTwoPointBridge` holds for the *defined* transfer-kernel-built two-point — a definitional identity,**
+NOT a discharge of the measure→`twoPoint4` connection. `twoPoint4_from_transferKernel` is *defined* as the
+product of transfer kernels, and `twoPoint4_from_transferKernel_eq` proves it equals `twoPoint4`; so this
+theorem instantiates the bridge with a definition equal to `twoPoint4`, i.e. it proves `twoPoint4 = twoPoint4`.
+It does **not** show the Wilson-action Gibbs measure's correlator is `twoPoint4`. -/
 theorem ymTwoPointBridge_discharged (β : ℝ) :
     ymTwoPointBridge β (twoPoint4_from_transferKernel β) := by
   intro x y
   exact twoPoint4_from_transferKernel_eq β x y
 
-/-- **The Wightman assembly applies to the interacting measure's two-point UNCONDITIONALLY.** The
-interacting two-point `twoPoint4_from_transferKernel` satisfies the bridge (discharged above), so the full
-W1/W3/W4/W5 + mass-gap set transfers to it — with no `hbridge` hypothesis. -/
+/-- **The Wightman assembly applies to the *defined* transfer-kernel-built two-point** (NOT the actual
+measure). The defined two-point `twoPoint4_from_transferKernel` (= `twoPoint4`) carries the full
+W1/W3/W4/W5 + mass-gap set. **Honest scope:** this is the axioms for a fixed explicit function; the Wilson
+action's Gibbs measure correlator is not shown to equal it, so existence for the measure is not discharged
+here. -/
 theorem ym_full_wightman_interacting_unconditional (β : ℝ) (hβ : 0 < β) :
     WightmanCovariance4 (fun x y => twoPoint4_from_transferKernel β x y) ∧
     WightmanLocality (fun x y => twoPoint4_from_transferKernel β x y) ∧

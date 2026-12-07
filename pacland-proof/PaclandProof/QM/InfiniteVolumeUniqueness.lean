@@ -11,7 +11,8 @@ Authors: Rob Mitchell
 
 The external OpenAI-YM repo (SEXTANT `ym-existence-openai-external`) proves the continuum EXISTENCE
 half of the Clay problem but leaves a falsifier: "subsequential-limit ambiguity — uniqueness of the
-infinite-volume limit NOT proved". This file supplies that uniqueness for two regimes:
+infinite-volume limit left unproved in that repo". This file SUPPLIES that uniqueness (PROVED here) for
+two regimes:
 
 - the **antitone** regime (the mass gap): already kernel-checked in `FSSGaussianDomination` as
   `unique_limit_of_antitone_subseq` (a subsequential limit of an antitone sequence forces the full
