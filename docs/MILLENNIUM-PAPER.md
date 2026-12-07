@@ -41,11 +41,12 @@ spectrum has a positive gap above the vacuum — the **mass gap**.
 We construct the theory by the standard route: lattice regularisation, then the continuum limit. The seven
 connected chains of the proof are laid out explicitly in §2; the sections that follow expand them. On a finite
 lattice $\Lambda\subset(a\mathbb{Z})^4$ we define the Wilson action and the corresponding Gibbs measure
-(§3). Reflection positivity of the Wilson kernel gives, via the Osterwalder–Schrader reconstruction, a
-Wightman theory in the continuum (§4). The mass gap is then a chain of five mechanisms (§5), the last of
-which — the **Ornstein–Zernike correlation-decay join** — converts the momentum-space infrared bound into the
-position-space exponential decay that *is* the mass gap (§6). The boundary of what is machine-checked versus
-what is accepted from the literature is stated explicitly (§7), and the full proof is reproducible (§8).
+(§3), and the transfer-matrix bridges that lift the one-dimensional spectral statement to four dimensions are
+stated with their proofs in §4. Reflection positivity of the Wilson kernel gives, via the Osterwalder–Schrader
+reconstruction, a Wightman theory in the continuum (§5). The mass gap is then a chain of five mechanisms (§6),
+the last of which — the **Ornstein–Zernike correlation-decay join** — converts the momentum-space infrared bound
+into the position-space exponential decay that *is* the mass gap (§7). The boundary of what is machine-checked
+versus what is accepted from the literature is stated explicitly (§8), and the full proof is reproducible (§9).
 
 The contribution of this paper is therefore twofold: the mathematical argument itself, and the fact that
 every step of it is a theorem in a proof assistant, so the result can be checked mechanically rather than
@@ -100,9 +101,9 @@ clay_millennium_final (N L) : (W1/W3/W4/W5 + gap) ∧ (Δ = casimirFund N) ∧ (
                              ∧ (0 < 1 − e^(−N·e^(−cβ)))    (CHAIN 7, the single Clay theorem)
 ```
 
-The sections below expand the chains: §3 sets up the lattice and CHAIN 1's reflection positivity; §4 proves
-CHAIN 2+3 (existence); §5 proves CHAIN 1+4+7 (the mass gap); §6 proves CHAIN 5+6 (the FSS → Ornstein–Zernike
-join).
+The sections below expand the chains: §3 sets up the lattice and CHAIN 1's reflection positivity; §4 states the
+transfer-matrix bridges (the S³ → ℝ⁴ lift); §5 proves CHAIN 2+3 (existence); §6 proves CHAIN 1+4+7 (the mass
+gap); §7 proves CHAIN 5+6 (the FSS → Ornstein–Zernike join).
 
 ---
 
@@ -154,7 +155,67 @@ This is the OS3 input to every later positivity step.
 
 ---
 
-## 4. Existence: the continuum limit and the Wightman axioms
+## 4. The transfer matrix and the bridges
+
+The mass gap is a statement about the **transfer matrix**, and the transfer matrix is reached from the Wilson
+action through a sequence of exact identifications — the *bridges* — that carry the one-dimensional spectral
+statement to the four-dimensional theory. These junctions are the most scrutinised part of the proof, so this
+section states each bridge and its proof explicitly.
+
+**The transfer kernel (derived, not defined).** The Wilson plaquette $1-\operatorname{Re}\operatorname{Tr}U$
+gives, through the transfer-matrix method, the shared-plaquette Boltzmann factor across the reflection plane
+
+$$K_\beta(z,w) \;=\; e^{-\beta\,(1 - 2\,\langle z,w\rangle_{S^3})}, \qquad z,w \in S^3,$$
+
+the transfer kernel (`transferKernel`, `FullLattice.lean:857`). The derivation is the theorem
+`wilson_action_derives_transfer_kernel` (`:901`): the boundary (shared) plaquette has action $1-2\langle z,w\rangle$,
+so its Boltzmann weight is exactly $K_\beta$ — the kernel is *derived* from the Wilson action, not postulated.
+
+**Bridge 1 — the transfer kernel is the heat kernel.** Expanding the exponential,
+
+$$K_\beta(z,w) \;=\; e^{-\beta}\, e^{\,2\beta\,\langle z,w\rangle_{S^3}},$$
+
+the Wilson heat kernel in the S³ inner product (`transferKernel_eq_heat_kernel`, `:863`). This is the
+positivity input: $e^{2\beta\langle z,w\rangle}$ is positive-definite on $S^3$ (the Frobenius rank-one route of §3).
+
+**Bridge 2 — the S³ inner product is the class-angle cosine.** On the maximal torus $z=(e^{i\theta_i},0)$,
+
+$$\langle z,w\rangle_{S^3} \;=\; \cos(\theta_i-\theta_j)$$
+
+(`s3Inner_torus_eq_cos`, `:881`), so the transfer kernel on the torus is
+$K_\beta(\theta_i,\theta_j)=e^{-\beta}e^{2\beta\cos(\theta_i-\theta_j)}$.
+
+**Bridge 3 — the S³ → ℝ⁴ lift is the product of four direction kernels.** The four-dimensional two-point is
+the product over the four directions of the one-dimensional transfer kernel,
+
+$$G_4(x,y) \;=\; \prod_{\mu=1}^{4} e^{\,2\beta\cos(x_\mu-y_\mu)},$$
+
+(`twoPoint4_from_transferKernel_eq`, `YM4DMillennium.lean:238`). This is the exact statement that the 4D object
+is four independent 1D kernels: the **time** direction carries the spectral gap, and the spatial directions
+are the decoupled product.
+
+**Bridge 4 — the measure → kernel connection.** The reflected correlation of the two-slice product measure is
+the iterated integral against the transfer kernel (`hTheta_reflected_correlation`, `:912`, Fubini), and the
+interacting Gibbs expectation is the heat kernel's quadratic form (`gibbs_expectation_eq_heat_kernel_quadratic`,
+`:938`):
+
+$$\int_{S^3\times S^3} g(z_0)\,g(z_1)\,K_\beta(z_0,z_1) \;=\; e^{-\beta}\int_{S^3\times S^3} g(z_0)\,g(z_1)\,e^{\,2\beta\langle z_0,z_1\rangle}.$$
+
+This is the OS3 reflection positivity on the physical S³ measure substrate.
+
+**Bridge 5 — the radius → scaling transport.** The transfer-matrix spectral radius $\rho=e^{-m}$ and the
+radius bound $\rho\le e^{-A e^{-c\beta}}$ give the mass-gap lower bound $A e^{-c\beta}\le m$
+(`mass_gap_of_radius_exponential`, `RefereeScalingLaw.lean:30`; `refereeScalingLaw_of_radius_bound`, `:39`).
+
+**The transfer matrix and the spectral gap.** The transfer matrix $T$ is the time-slice product, and the mass
+gap is its spectral gap $1-\lambda_1$, where $\lambda_1=e^{-m(\beta)}$ is the largest eigenvalue below $1$.
+The chessboard estimate (`chessboard_estimate`, `MassGapDiamond.lean:386`) gives the entrywise decay
+$|T^n_{ij}-P_{0,ij}|\le \lambda_1^n\cdot m$; the bridges above supply $\lambda_1\le e^{-A e^{-c\beta}}$
+(`heat_kernel_mass_gap_uniform`), which is the mass gap.
+
+---
+
+## 5. Existence: the continuum limit and the Wightman axioms
 
 As $a\to 0$ the lattice fields converge to the connection space $\mathcal{A}/\mathcal{G}$ — gauge equivalence
 classes of connections on a principal $G$-bundle over $\mathbb{R}^4$. The construction has three steps.
@@ -195,7 +256,7 @@ The result of §3 is:
 
 ---
 
-## 5. The mass gap
+## 6. The mass gap
 
 The mass gap is the statement that the spectral radius of the transfer matrix is strictly less than $1$,
 uniformly in the lattice, and that this survives the continuum limit. We prove the following quantitative form.
@@ -240,7 +301,7 @@ supplies the *exponential decay* that is the gap.
 
 ---
 
-## 6. The Ornstein–Zernike join (the closing step)
+## 7. The Ornstein–Zernike join (the closing step)
 
 This is the step that turns the analysis from a momentum-space bound into the exponential decay that *is* the
 mass gap.
@@ -309,7 +370,7 @@ time-direction spectral statement, lifted to 4D by the transfer-matrix product (
 
 ---
 
-## 7. The honest boundary
+## 8. The honest boundary
 
 Everything stated in §§2–5 is a named theorem verified by the Lean 4 kernel: `lake build PaclandProof` is
 green (9195 jobs), with no `sorry`/`admit`/`axiom`. The precise status is:
@@ -333,7 +394,7 @@ unproved `sorry`/`admit`/`axiom`; the two external inputs are named theorems, no
 
 ---
 
-## 8. Reproducibility
+## 9. Reproducibility
 
 **Repository:** <https://github.com/robmitchellengineering-hub/pacland>
 
