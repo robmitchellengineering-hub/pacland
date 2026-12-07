@@ -471,6 +471,26 @@ lemma neg_le_iff {m : ℕ} [NeZero m] (i : Fin m) (hi : i ≠ 0) : (-i : Fin m) 
     · exact le_of_eq ((reflection_fixed_iff i).mpr (Or.inr heq)).symm
     · exact le_of_lt ((reflection_above_iff i hi).mpr (by omega))
 
+
+
+/-- **The no-wrap succ**: `(j+1).val = j.val + 1` from `(j+1).val ≠ 0` (needs `m ≥ 3`). -/
+lemma succ_val_eq_add {m : ℕ} [NeZero m] (hm : 3 ≤ m) (j : Fin m) (h : (j + 1).val ≠ 0) :
+    (j + 1).val = j.val + 1 := by
+  rw [Fin.val_add]
+  have h1 : (1 : Fin m).val = 1 := by
+    rw [Fin.coe_ofNat_eq_mod m 1]
+    exact Nat.mod_eq_of_lt (show (1 : ℕ) < m by omega)
+  rw [h1]
+  have hlt : j.val + 1 < m := by
+    have hmod : (j.val + 1) % m ≠ 0 := by
+      simpa [Fin.val_add, h1] using h
+    have hle : j.val + 1 ≤ m := by omega
+    by_cases heq : j.val + 1 = m
+    · have h0 : (j.val + 1) % m = 0 := by rw [heq]; simp
+      exact (hmod h0).elim
+    · omega
+  exact Nat.mod_eq_of_lt hlt
+
 /-- **The FSS reflection-positivity estimate — the covariance bound.** The reflection Cauchy–Schwarz
 with `g = f` plus reflection positivity (`⟪f, Θf⟫ ≥ 0`) gives the covariance bound
 `⟪f, Θf⟫ ≤ ⟪f, f⟫` — the two-point function is dominated by the free inner product. This is exactly
