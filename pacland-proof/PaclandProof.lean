@@ -118,3 +118,4 @@ import PaclandProof.QM.GaussianHeatKernel4
 import PaclandProof.QM.YangMillsMeasure
 import PaclandProof.QM.OrnsteinZernike
 import PaclandProof.QM.YMTwoPoint
+import PaclandProof.QM.YMCoupledTwoPoint
