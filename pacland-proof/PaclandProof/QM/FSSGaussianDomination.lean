@@ -360,6 +360,39 @@ lemma mirror_below {m : ℕ} [NeZero m] (j : Fin m)
     have h4 : -(-(j + 1) + 1) = j := by abel
     simpa [h3, h4] using hja
 
+
+
+/-- **The cut-bond antipode**: for `2·j.val + 1 = m` (the odd-m cut bond), `-(j+1) = j`, so the fold is
+equal at the cut bond (it contributes 0 to the disagreement count). Proved via `Fin.ext` + `Fin.val_neg` +
+the no-wrap `(j+1).val = j.val + 1` (needs `m ≥ 3`). -/
+lemma cut_bond_antipode {m : ℕ} [NeZero m] (hm : 3 ≤ m) (j : Fin m) (hj : 2 * j.val + 1 = m) :
+    -(j + 1) = j := by
+  apply Fin.ext
+  rw [Fin.val_neg]
+  by_cases h0 : j + 1 = 0
+  · exfalso
+    have h1 : (j + 1).val = 0 := by rw [h0]; simp
+    have hsucc : (j + 1).val = j.val + 1 := by
+      have hlt : j.val + 1 < m := by omega
+      rw [Fin.val_add]
+      have h1' : (1 : Fin m).val = 1 := by
+        rw [Fin.coe_ofNat_eq_mod m 1]
+        exact Nat.mod_eq_of_lt (show (1 : ℕ) < m by omega)
+      rw [h1']
+      exact Nat.mod_eq_of_lt hlt
+    rw [hsucc] at h1
+    omega
+  · have hsucc : (j + 1).val = j.val + 1 := by
+      have hlt : j.val + 1 < m := by omega
+      rw [Fin.val_add]
+      have h1' : (1 : Fin m).val = 1 := by
+        rw [Fin.coe_ofNat_eq_mod m 1]
+        exact Nat.mod_eq_of_lt (show (1 : ℕ) < m by omega)
+      rw [h1']
+      exact Nat.mod_eq_of_lt hlt
+    simp [h0, hsucc]
+    omega
+
 /-- **The FSS reflection-positivity estimate — the covariance bound.** The reflection Cauchy–Schwarz
 with `g = f` plus reflection positivity (`⟪f, Θf⟫ ≥ 0`) gives the covariance bound
 `⟪f, Θf⟫ ≤ ⟪f, f⟫` — the two-point function is dominated by the free inner product. This is exactly
