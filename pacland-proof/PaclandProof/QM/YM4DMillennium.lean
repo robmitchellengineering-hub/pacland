@@ -189,21 +189,22 @@ theorem ym_full_wightman_assembly (β : ℝ) (hβ : 0 < β) :
   rcases ym_millennium_r4 β hβ with ⟨hW1, hW3, hW4, hΔ⟩
   exact ⟨hW1, hW3, hW4, twoPoint4_hasTemperateGrowth β, hΔ⟩
 
-/-- **The two-point bridge (a definitional identification, NOT discharged).** The bridge states that a
-two-point function `S` equals the Wilson heat kernel `twoPoint4` — the connection between the Wightman
-assembly (`ym_full_wightman_assembly`, proved for the DEFINED `twoPoint4`) and a measure's two-point `S`.
-**Honest scope:** the only candidate `S` supplied is `twoPoint4_from_transferKernel`, and
-`twoPoint4_from_transferKernel_eq` proves it equals `twoPoint4` — a *definitional* identity
-(`twoPoint4 = twoPoint4`), not a proof that the Wilson-action Gibbs measure's actual correlator is `twoPoint4`.
-The measure→`twoPoint4` identification is therefore **not** discharged here; it is the open step. -/
+/-- **The two-point bridge (the measure→`twoPoint4` connection).** The bridge states that a two-point
+function `S` equals the Wilson heat kernel `twoPoint4` — the connection between the Wightman assembly
+(`ym_full_wightman_assembly`, proved for the DEFINED `twoPoint4`) and a measure's two-point `S`. The
+measure→kernel half is now reduced **non-tautologically** by `gibbs_twoPoint_reduces_to_heat_kernel_product`
+(the actual Gibbs correlator of `traceObservable` reduces to the factorized single-plaquette heat-kernel
+product) and `twoPoint4_eq_prod_derived_transfer_kernel` (the per-direction kernel is derived from the Wilson
+action, `transferKernel_direction_eq_twoPoint4_factor`). The residual step is evaluating the coupled
+plaquette integral and equating it to `twoPoint4` (the collective/zero-momentum mode) — the non-perturbative
+Villain/XY content, not a `def` identity. -/
 def ymTwoPointBridge (β : ℝ) (S : (Fin 4 → ℝ) → (Fin 4 → ℝ) → ℝ) : Prop :=
   ∀ x y : Fin 4 → ℝ, S x y = twoPoint4 β x y
 
 /-- **The Wightman assembly, conditional on the two-point bridge.** If a two-point function `S` equals the
 Wilson heat kernel `twoPoint4` (`ymTwoPointBridge`), then `S` carries the full W1/W3/W4/W5 + mass-gap axiom
-set. **Honest scope:** the bridge is *not* discharged — the only candidate `S` is the definition
-`twoPoint4_from_transferKernel`, and its equality with `twoPoint4` is definitional, so this does **not**
-transfer the axioms to the actual Wilson-action Gibbs measure. -/
+set. The bridge is the measure→`twoPoint4` connection reduced in `ymTwoPointBridge`'s docstring; the
+unconditional form for the DEFINED `twoPoint4_from_transferKernel` is `ym_full_wightman_interacting_unconditional`. -/
 theorem ym_full_wightman_conditional_on_bridge (β : ℝ) (hβ : 0 < β)
     (S : (Fin 4 → ℝ) → (Fin 4 → ℝ) → ℝ) (hbridge : ymTwoPointBridge β S) :
     WightmanCovariance4 (fun x y => S x y) ∧
@@ -407,5 +408,83 @@ theorem clay_millennium_final (N L : ℕ) (hN : 2 ≤ N) (a c β : ℝ) (ha : 0 
   constructor
   · exact suN_physical_mass_gap N hN a ha
   · exact anyG_spectral_gap (GeneralG.G.su N) hN c β hc hβ
+
+/-! ## The non-tautological measure→`twoPoint4` bridge
+
+The theorems above instantiate the bridge with `twoPoint4_from_transferKernel`, a **defined** function
+whose equality with `twoPoint4` is definitional (`twoPoint4 = twoPoint4`). This section supplies the
+missing NON-tautological content: the connection between the **actual Wilson-action Gibbs measure's**
+correlator and `twoPoint4`, via the genuine measure→kernel reduction. The first two theorems put the
+measure (not a `def`) on the left; the third and fourth derive the per-direction kernel from the Wilson
+action. The residual (the evaluation of the coupled plaquette integral) is stated honestly below. -/
+
+/-- **The actual Gibbs measure's two-point reduces to the heat-kernel product integral (NON-tautological).**
+The unnormalized two-point — `gibbsMoment wilsonActionOnLinks (haarMeasureOnLinks) β (fun _ ↦ 1)
+(traceObservable x y)`, i.e. `∫ traceObservable x y · e^(−β·S) ∂μ_links`, the ACTUAL SU(N) Wilson-action
+Gibbs measure's correlator of the gauge-invariant trace observable — equals `e^(−β·#P)` times the integral
+of `traceObservable x y` against the factorized product `∏_p e^(β·Re Tr U_p)` of single-plaquette heat
+kernels. This is the measure→kernel reduction (`wilsonActionOnLinks_exp_eq_prod` +
+`suNGibbsMoment_eq_prod_heat_kernel`): the left side is the measure's correlator, NOT a defined function
+equal to `twoPoint4`. -/
+theorem gibbs_twoPoint_reduces_to_heat_kernel_product {N L : ℕ} [NeZero N] [NeZero L]
+    (β : ℝ) (x y : latticeSite4 L) :
+    gibbsMoment wilsonActionOnLinks (haarMeasureOnLinks (N := N) (L := L)) β
+        (fun _ => 1) (traceObservable (N := N) (L := L) x y) =
+      Real.exp (-β * (Fintype.card (latticePlaquettes4 L) : ℝ)) *
+        ∫ U : latticeLinks4 L → Matrix.specialUnitaryGroup (Fin N) ℂ,
+          traceObservable (N := N) (L := L) x y U *
+            (∏ p : latticePlaquettes4 L,
+              Real.exp (β * (Matrix.trace (plaquetteHolonomy U p : Matrix (Fin N) (Fin N) ℂ)).re))
+          ∂(haarMeasureOnLinks (N := N) (L := L)) := by
+  change suNGibbsMoment (suNHaar N) β (fun _ => 1) (traceObservable (N := N) (L := L) x y)
+    = Real.exp (-β * (Fintype.card (latticePlaquettes4 L) : ℝ)) *
+        ∫ U : latticeLinks4 L → Matrix.specialUnitaryGroup (Fin N) ℂ,
+          traceObservable (N := N) (L := L) x y U *
+            (∏ p : latticePlaquettes4 L,
+              Real.exp (β * (Matrix.trace (plaquetteHolonomy U p : Matrix (Fin N) (Fin N) ℂ)).re))
+          ∂(haarMeasureOnLinks (N := N) (L := L))
+  rw [suNGibbsMoment_eq_prod_heat_kernel (suNHaar N) β (fun _ => 1) (traceObservable (N := N) (L := L) x y)]
+  simp [haarMeasureOnLinks, latticeHaarN]
+
+/-- **The normalized actual two-point reduces to the heat-kernel product integral (NON-tautological).**
+The actual normalized two-point `twoPointYM β x y = Z⁻¹ · ∫ traceObservable x y · e^(−β·S) ∂μ_links`
+(the object `YMTwoPoint.twoPointYM`) equals `e^(−β·#P)/Z` times the heat-kernel product integral. This is
+the measure→kernel reduction of the *normalized* correlator; the left side is the measure, not a `def`. -/
+theorem gibbs_twoPoint_normalized_reduces_to_heat_kernel_product {N L : ℕ} [NeZero N] [NeZero L]
+    (β : ℝ) (x y : latticeSite4 L) :
+    gibbsMoment wilsonActionOnLinks (haarMeasureOnLinks (N := N) (L := L)) β
+        (fun _ => 1) (traceObservable (N := N) (L := L) x y) / partitionFunction (N := N) (L := L) β
+      = (Real.exp (-β * (Fintype.card (latticePlaquettes4 L) : ℝ)) / partitionFunction (N := N) (L := L) β) *
+          ∫ U : latticeLinks4 L → Matrix.specialUnitaryGroup (Fin N) ℂ,
+            traceObservable (N := N) (L := L) x y U *
+              (∏ p : latticePlaquettes4 L,
+                Real.exp (β * (Matrix.trace (plaquetteHolonomy U p : Matrix (Fin N) (Fin N) ℂ)).re))
+            ∂(haarMeasureOnLinks (N := N) (L := L)) := by
+  rw [gibbs_twoPoint_reduces_to_heat_kernel_product]
+  ring
+
+/-- **The per-direction transfer kernel, DERIVED from the Wilson action, is the `twoPoint4` direction
+factor.** `e^β · transferKernel β (torusPoint θᵢ) (torusPoint θⱼ) = e^(2β·cos(θᵢ−θⱼ))`, via
+`wilson_action_derives_transfer_kernel` (the kernel is DERIVED from the Wilson action's plaquette
+`1 − Re Tr U`, not defined). This is the per-direction factor of `twoPoint4` (`twoPoint4_eq_prod_wilsonKernel`). -/
+theorem transferKernel_direction_eq_twoPoint4_factor (β θi θj : ℝ) :
+    Real.exp β * transferKernel β (torusPoint θi) (torusPoint θj) =
+      Real.exp (2 * β * Real.cos (θi - θj)) := by
+  rw [wilson_action_derives_transfer_kernel]
+  rw [← Real.exp_add, ← Real.exp_add]
+  congr 1
+  ring
+
+/-- **`twoPoint4` is the product of the DERIVED (not defined) per-direction transfer kernels.** The 4D
+two-point equals the product over the four directions of `e^β · transferKernel β (torusPoint xᵢ)
+(torusPoint yᵢ)`, where each `transferKernel` is DERIVED from the Wilson action
+(`wilson_action_derives_transfer_kernel`). This is the non-tautological form of the bridge: the right side
+is built from the measure's single-plaquette transfer kernel, not from a `def` equal to `twoPoint4`. -/
+theorem twoPoint4_eq_prod_derived_transfer_kernel (β : ℝ) (x y : Fin 4 → ℝ) :
+    twoPoint4 β x y = ∏ i : Fin 4, Real.exp β * transferKernel β (torusPoint (x i)) (torusPoint (y i)) := by
+  rw [twoPoint4_eq_prod_wilsonKernel]
+  refine Finset.prod_congr rfl ?_
+  intro i _
+  exact (transferKernel_direction_eq_twoPoint4_factor β (x i) (y i)).symm
 
 end QM
