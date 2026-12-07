@@ -620,6 +620,20 @@ lemma disagreementCount_foldNegPlusOrder {m : ℕ} [NeZero m] (hm : 3 ≤ m) (h 
     omega
   simpa [D, S] using hcard
 
+
+
+/-- **The bond reflection in ZMod** (the fold lemma's correct reflection, across a differing bond's midpoint).
+`Θ j = 2i+1−j` is an involution and maps `i+1 ↦ i`. Worked in `ZMod m` (a ring) so `ring` closes the arithmetic. -/
+noncomputable def bondReflZ {m : ℕ} (i j : ZMod m) : ZMod m := 2 * i + 1 - j
+
+lemma bondReflZ_invol {m : ℕ} (i j : ZMod m) : bondReflZ i (bondReflZ i j) = j := by
+  dsimp [bondReflZ]
+  ring
+
+lemma bondReflZ_succ {m : ℕ} (i : ZMod m) : bondReflZ i (i + 1) = i := by
+  dsimp [bondReflZ]
+  ring
+
 /-- **The FSS reflection-positivity estimate — the covariance bound.** The reflection Cauchy–Schwarz
 with `g = f` plus reflection positivity (`⟪f, Θf⟫ ≥ 0`) gives the covariance bound
 `⟪f, Θf⟫ ≤ ⟪f, f⟫` — the two-point function is dominated by the free inner product. This is exactly
