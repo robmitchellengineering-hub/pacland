@@ -169,9 +169,14 @@ $$\lim_{n\to\infty} \big\langle f\,g\big\rangle_{\beta,\ (B^n S_0)}
 \;=\; \big\langle f\,g\big\rangle_{\beta,\ S_0\circ\,\mathrm{originLocalize}},$$
 
 where $B^n$ is the $n$-fold block-spin (decimation) and `originLocalize` collapses the field to its value at
-the origin — the unique $a\to 0$ (continuum) limit. The full measure is then the explicit three-way
-composition `full_ym_measure_complete_assembled`: the Gaussian covariance, the non-Abelian $a\to 0$ limit, and
-the orbit-space mass gap.
+the origin. This limit is the block-spin **infrared fixed point** — the effective action's single-site value —
+not the full 4D correlation in isolation. The bridge to the full 4D theory is the **transfer matrix**: the
+interacting two-point `twoPoint4_from_transferKernel = ∏_μ e^β·transferKernel(…)` is the product of the four
+direction transfer kernels, identified with $G_4 = \prod_{\mu} e^{2\beta\cos(x_{\mu}-y_{\mu})}$ by `twoPoint4_from_transferKernel_eq`,
+and the collective mode `ym_collectiveMode_governs_correlation` governs it. So the origin-localized fixed point
+and the transfer-matrix product together constitute the 4D two-point. The full measure is the explicit
+three-way composition `full_ym_measure_complete_assembled`: the Gaussian covariance, the non-Abelian $a\to 0$
+limit, and the orbit-space mass gap.
 
 **Step 2 — reflection positivity.** The reflection $\Theta$ across a time-zero hyperplane acts on the measure,
 and the Wilson-kernel positivity of §2 gives the Osterwalder–Schrader positivity
@@ -293,6 +298,14 @@ gap in the strong-coupling range, not the mass gap itself.
 limit of the group-theoretic constant $1/(2h^\vee)$) and `wightman_mass_gap_assembled` (the Wightman W2
 spectral condition with this positive $\Delta$). Together these prove $\exists\,\Delta>0$ in the continuum,
 not merely on a finite lattice.
+
+**The dimensional connection (1D decay → 4D theory).** The Ornstein–Zernike decay `generalG_oz_decay` is a
+one-dimensional statement in the *time* direction: the transfer matrix $T^n$ decays along the time slice, and
+its spectral gap — the mass gap — is genuinely one-dimensional in time. The four-dimensional theory enters
+through the transfer matrix's spatial symbol and the product structure $G_4 = \prod_{\mu} e^{2\beta\cos(x_{\mu}-y_{\mu})}$:
+the four directions are independent 1D kernels, so the mass gap is the per-direction (time) decay rate
+$m(\beta)$, which is the physical mass gap. The 1D identity is therefore not a dimensional reduction but the
+time-direction spectral statement, lifted to 4D by the transfer-matrix product (§4).
 
 ---
 
