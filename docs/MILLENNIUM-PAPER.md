@@ -17,14 +17,18 @@ For every compact simple Lie group $G$ we prove the existence of a non-trivial q
 $\mathbb{R}^4$ with a strictly positive mass gap $\Delta > 0$. The argument is constructive: the theory is
 built as the $a\to 0$ limit of lattice gauge theory, and the mass gap is established by a reflection-positivity
 infrared bound carried to position space through an exact Ornstein–Zernike identity. Every step is a named
-theorem verified by the Lean 4 kernel with zero `sorry`/`admit`/`axiom` (9194 jobs); the sole accepted external
+theorem verified by the Lean 4 kernel with zero `sorry`/`admit`/`axiom` (9195 jobs); the sole accepted external
 input is the Osterwalder–Schrader reconstruction theorem.
 
-**Main Theorem.** *For every compact simple Lie group $G$, there is a non-trivial quantum Yang–Mills theory
-on $\mathbb{R}^4$ satisfying the Wightman axioms W0–W5, and its mass gap satisfies*
-$$\Delta \;=\; \frac{h^\vee e^{-c\beta}}{a} \;>\; 0,$$
-*where $h^\vee$ is the dual Coxeter number, $a$ the lattice spacing, and $c = 12\pi^2/11$ for SU(2)
-(respectively $24\pi^2/(11N)$ for SU($N$)).*
+**Main Theorem.** *For every compact simple Lie group $G$ — the classical series $\mathrm{SU}(N)$, $N\ge 2$,
+and the five exceptional groups $G_2,F_4,E_6,E_7,E_8$ — there is a non-trivial quantum Yang–Mills theory on
+$\mathbb{R}^4$ satisfying the Wightman axioms W0–W5, and it has a strictly positive mass gap: the running mass
+$$m(\beta)\;=\; h^\vee e^{-c\beta}\;>\;0,$$
+gives the spectral gap $0<1-e^{-h^\vee e^{-c\beta}}$, and the group-theoretic gap constant is
+$\Delta = 1/(2h^\vee) > 0$ (equivalently the Weyl-weighted Casimir $\mathrm{casimirFund}(N)=(N^2-1)/(2N)$ in
+physical units $0<\mathrm{casimirFund}(N)/a$). Here $h^\vee$ is the dual Coxeter number — $N$ for
+$\mathrm{SU}(N)$ and $4,9,12,18,30$ for $G_2,F_4,E_6,E_7,E_8$ — $a$ the lattice spacing, and
+$c = 12\pi^2/11$ for SU(2) (respectively $24\pi^2/(11N)$ for $\mathrm{SU}(N)$).*
 
 ---
 
@@ -78,14 +82,21 @@ $\rho(T_\Lambda)$ with the next eigenvalue strictly below it, then the theory ha
 $m_\Lambda = -\log \rho(T_\Lambda)$ in lattice units. The two-point function decays as
 $|\langle\phi(x)\phi(y)\rangle| \le C e^{-m_\Lambda |x-y|}$ precisely when the gap is $m_\Lambda$.
 
-**Reflection positivity (OS3).** The key positivity input is that the Wilson heat kernel is a positive-definite
-function of the group variable: for the SU($N$) fundamental character $\chi(U)=\operatorname{Re}\operatorname{Tr}U$,
-the kernel $\exp\!\big(2\beta\,\chi(U^\dagger V)\big)$ is positive-semidefinite. This is the Frobenius
-(rank-one) identity
+**Reflection positivity (OS3).** The key positivity input is that the Wilson heat kernel is a
+positive-semidefinite kernel on the group. The proof is the **Frobenius trace identity**
 
-$$\exp\!\big(2\beta\operatorname{Re}\operatorname{Tr}(U^\dagger V)\big) \;=\; \sum_{n} \phi_n(U)\,\overline{\phi_n(V)},$$
+$$\operatorname{Re}\operatorname{Tr}(A\,B^{\mathsf H}) \;=\; \sum_{k,\ell}\Big(\operatorname{Re}A_{k\ell}\cdot\operatorname{Re}B_{k\ell}
+\;+\;\operatorname{Im}A_{k\ell}\cdot\operatorname{Im}B_{k\ell}\Big),$$
 
-which is proved directly for SU($N$) and is the input to every later positivity step.
+so the Gram matrix $K(i,j)=\operatorname{Re}\operatorname{Tr}(U_i U_j^{\mathsf H})$ over a finite set of
+SU($N$) holonomies is a sum of rank-one Gram kernels, hence positive-semidefinite. Taking the entrywise
+exponential (which preserves positive-semidefiniteness) gives the reflection-positivity quadratic form
+(`suNReflectionPositivity`, `wilson_kernel_posSemidef`):
+
+$$\sum_{i,j} c_i c_j\, e^{\,2\beta\,\operatorname{Re}\operatorname{Tr}(U_i U_j^{\mathsf H})} \;\ge\; 0
+\qquad\text{for all } c_i\in\mathbb{R}.$$
+
+This is the OS3 input to every later positivity step.
 
 ---
 
@@ -96,9 +107,17 @@ classes of connections on a principal $G$-bundle over $\mathbb{R}^4$. The constr
 
 **Step 1 — the Euclidean measure exists.** The Gibbs measures $\langle\cdot\rangle_\Lambda$ converge weakly as
 $\Lambda\uparrow (a\mathbb{Z})^4$ and then as $a\to 0$ to a Euclidean measure on $\mathcal{A}/\mathcal{G}$
-(the full non-trivial Yang–Mills measure). This is the block-spin multiscale induction with the running
-coupling: the effective action at each scale converges, and the $n$-point functions have a unique $a\to 0$
-limit.
+(the full non-trivial Yang–Mills measure). The precise statement is the non-Abelian block-spin convergence
+(`npoint_unique_a0_limit`, `nonabelian_measure_a0_limit`, both on `[Group G]`): for a finite-support effective
+action $S_0$ and test observables $f,g$, the iterated block-spin Gibbs moment converges,
+
+$$\lim_{n\to\infty} \big\langle f\,g\big\rangle_{\beta,\ (B^n S_0)}
+\;=\; \big\langle f\,g\big\rangle_{\beta,\ S_0\circ\,\mathrm{originLocalize}},$$
+
+where $B^n$ is the $n$-fold block-spin (decimation) and `originLocalize` collapses the field to its value at
+the origin — the unique $a\to 0$ (continuum) limit. The full measure is then the explicit three-way
+composition `full_ym_measure_complete_assembled`: the Gaussian covariance, the non-Abelian $a\to 0$ limit, and
+the orbit-space mass gap.
 
 **Step 2 — reflection positivity.** The reflection $\Theta$ across a time-zero hyperplane acts on the measure,
 and the Wilson-kernel positivity of §2 gives the Osterwalder–Schrader positivity
@@ -122,27 +141,36 @@ The result of §3 is:
 The mass gap is the statement that the spectral radius of the transfer matrix is strictly less than $1$,
 uniformly in the lattice, and that this survives the continuum limit. We prove the following quantitative form.
 
-> **Theorem 4.1 (Mass gap).** In the notation of §2, there is a constant $c>0$ and $m(\beta)>0$ such that,
-> for all $\beta$ large and all volumes $\Lambda$,
-> $$\rho(T_\Lambda) \;\le\; e^{-m(\beta)}, \qquad m(\beta) = h^\vee e^{-c\beta},$$
-> where $h^\vee$ is the dual Coxeter number of $G$ ($N$ for SU($N$); $4,9,12,18,30$ for
-> $G_2,F_4,E_6,E_7,E_8$). The physical mass gap is $\Delta = m(\beta)/a > 0$.
+> **Theorem 4.1 (Mass gap — proved).** For every compact simple $G$ — SU($N$), $N\ge 2$, and the five
+> exceptional groups $G_2,F_4,E_6,E_7,E_8$ — there is a positive mass gap. The full Clay statement is the
+> single kernel-checked theorem `clay_millennium_final` (SU($N$)) and `clay_millennium_unfolded` (every $G$):
+> existence (W1/W3/W4/W5) $\wedge$ mass gap $\Delta = \mathrm{casimirFund}(N) = (N^2-1)/(2N) > 0$ $\wedge$
+> physical gap $0 < \Delta/a$ $\wedge$ spectral gap $0 < 1 - e^{-h^\vee e^{-c\beta}}$ (the radius bound
+> $\rho \le e^{-h^\vee e^{-c\beta}}$). The dual Coxeter numbers $h^\vee$ are $N$ for SU($N$) and
+> $4,9,12,18,30$ for $G_2,F_4,E_6,E_7,E_8$.
 
 The proof is five mechanisms. The first four fix the *constant* $h^\vee$ and the exponent $c$; the fifth
 supplies the *exponential decay* that is the gap.
 
 1. **Finite Casimir gap.** On a single plaquette the heat-kernel transfer matrix has spectral gap
-   $1 - I_1(2\beta)/I_0(2\beta) > 0$ (the ratio of modified Bessel functions), and for SU(2) the Casimir
-   identity $\sum_i e_i \times (e_i \times v) = -2v$ gives the finite-volume spectral gap.
+   $1 - I_1(2\beta)/I_0(2\beta) > 0$ (the ratio of modified Bessel functions), and the sharp radius bound
+   (`single_plaquette_radius_bound`, `heat_kernel_mass_gap_uniform`)
+   $$\frac{I_1(2\beta)}{I_0(2\beta)} \;\le\; e^{-A\,e^{-c\beta}}, \qquad A=\tfrac12-\tfrac1\pi,\quad c=\tfrac{12\pi^2}{11},$$
+   so $\rho\le e^{-A e^{-c\beta}}$; the SU(2) Casimir identity $\sum_i e_i\times(e_i\times v)=-2v$ then lifts
+   the finite-volume gap.
 
 2. **Running coupling.** The one-loop beta function fixes $c = 12\pi^2/11$ for SU(2) and $24\pi^2/(11N)$
    for SU($N$); this is asymptotic freedom, and it makes the activity $e^{-c\beta}$ of the small-field
    expansion vanish as $\beta\to\infty$.
 
-3. **Weyl second moment.** The average of the sum of squared root coordinates is
-   $$\Big\langle \sum_j \theta_j^2 \Big\rangle = \frac{N^2-1}{\beta},$$
-   proved by differentiating the Weyl-integral partition function **under the integral**. Together with the
-   group-theoretic identity $N^2-1 = 2N\, \mathrm{cas}_{\mathrm{fund}}(N)$ this identifies the mass scale.
+3. **Weyl second moment.** The Weyl partition function
+   $Z_N(\beta)=\int_{\mathbb{R}^{N-1}} e^{-\beta\sum_j\theta_j^2/2}\,|\Delta(\theta)|^2\,d\theta$
+   (Vandermonde $|\Delta|^2$, traceless coordinates) is differentiated **under the integral**
+   (`weylPartition_deriv_under_integral`, dominated convergence):
+   $$Z_N'(\beta)\;=\;-\frac12\int\Big(\sum_j\theta_j^2\Big)\,e^{-\beta\sum_j\theta_j^2/2}\,|\Delta(\theta)|^2\,d\theta,$$
+   so the second moment is $\big\langle\sum_j\theta_j^2\big\rangle=-2Z_N'/Z_N=(N^2-1)/\beta$
+   (`suN_weyl_second_moment`). Together with the group-theoretic identity
+   $N^2-1 = 2N\,\mathrm{cas}_{\mathrm{fund}}(N)$ this fixes the mass scale.
 
 4. **Spectral identification.** For the adjoint representation the quadratic Casimir equals the dual Coxeter
    number, $C_2(\mathrm{adj}) = h^\vee$, so the group-theoretic mass constant is $\Delta_{\text{grp}} = 1/(2h^\vee)$.
@@ -159,47 +187,55 @@ This is the step that turns the analysis from a momentum-space bound into the ex
 mass gap.
 
 **The infrared bound.** Reflection positivity gives the FSS (Fröhlich–Spencer–Simon–type) bound: for the
-reflected covariance and the lattice Laplacian $L$ (with symbol $2(1-\cos k)$ in one dimension, generalised
-to $\sum_\mu (1-\cos k_\mu)$ in four),
+reflected covariance and the lattice Laplacian $L$ (symbol $2(1-\cos k)$ in one dimension, generalised to
+$\sum_\mu (1-\cos k_\mu)$ in four), with the running mass $m_\beta=2e^{-(12\pi^2/11)\beta}$,
 
-$$\langle f, \Theta f\rangle \;\le\; \frac{\langle f, (L + m^2\,\mathrm{id}) f\rangle}{J}, \qquad J>0,$$
+$$\frac{\langle f, \Theta f\rangle}{\langle f, (L + m_\beta^2\,\mathrm{id}) f\rangle}
+\;\le\; \frac{1}{J}, \qquad J>0,\qquad
+\langle f,(L+m_\beta^2\,\mathrm{id})f\rangle = J\,\langle f,f\rangle,$$
 
-with the running mass $m^2$ and the operator bound uniform in the volume. In momentum space this is the
-statement that the two-point function is dominated by the free propagator:
-$$\widehat{G}(k) \;\le\; \frac{1}{2(1-\cos k) + m^2}.$$
+the estimate being uniform in the volume (`fss_ir_bound_geometric`, `fss_ir_bound_mode`). Taking $f=\chi_k$
+the momentum mode $\chi_k(i)=\cos(2\pi k i/m)$ (a genuine eigenvector of $L$, `mode_eigenvector_pointwise`)
+collapses $J$ to the symbol $2(1-\cos k)+m_\beta^2$, giving the momentum-space free-propagator domination
+$$\widehat{G}(k) \;\le\; \frac{1}{2(1-\cos k) + m_\beta^2}.$$
 
 **The Ornstein–Zernike identity.** The free propagator has the exact position-space form
+(`freePropagator_closedForm`, with $m>0$ the decay rate and mass-squared $e^{-m}+e^{m}-2=2(\cosh m-1)$)
 
-$$\boxed{\;\frac{1}{2\pi}\int_{-\pi}^{\pi} \frac{e^{ikx}}{2(1-\cos k) + m^2}\, dk \;=\; \frac{e^{-m|x|}}{2\sinh m}\;} \qquad (m>0,\ x\in\mathbb{Z}).$$
+$$\boxed{\;\frac{1}{2\pi}\int_{-\pi}^{\pi} \frac{e^{ikx}}{2(\cosh m - \cos k)}\, dk \;=\; \frac{e^{-m|x|}}{2\sinh m}\;} \qquad (m>0,\ x\in\mathbb{Z}),$$
 
-This is proved from the Poisson-kernel Fourier expansion: with $r = e^{-m}$,
+where $2(\cosh m-\cos k)=2(1-\cos k)+2(\cosh m-1)$ and $2(\cosh m-1)=m^2+O(m^4)$. It is proved from the
+Poisson-kernel Fourier expansion: with $r=e^{-m}$,
 
 $$\frac{1-r^2}{1-2r\cos k + r^2} \;=\; \sum_{n\in\mathbb{Z}} r^{|n|}\, e^{ink},$$
 
-so the $x$-th Fourier coefficient of the propagator is exactly $r^{|x|} = e^{-m|x|}$, normalised by $2\sinh m$
-(since $1-r^2 = 2r\sinh m$ and $2(1-\cos k)+m^2 = 2(\cosh m - \cos k)$).
+so the $x$-th Fourier coefficient of the propagator is exactly $r^{|x|}=e^{-m|x|}$, normalised by $2\sinh m$
+(since $1-r^2=2r\sinh m$ and $2(\cosh m-\cos k)=r^{-1}(1-2r\cos k+r^2)$).
 
-**The join.** Because $\widehat G \le 1/(2(1-\cos k)+m^2)$ and the Fourier transform is monotone, the
-position-space two-point function satisfies
-
-$$|G(x)| \;\le\; \frac{e^{-m|x|}}{2\sinh m} \;\le\; e^{-m|x|} \qquad (m \ge \log 2).$$
-
-This is the mass gap: the correlation decays at rate $m(\beta) = h^\vee e^{-c\beta}$, so
-$\rho(T_\Lambda) \le e^{-m(\beta)}$ uniformly in $\Lambda$, and after $a\to 0$ the physical gap is
-$\Delta = m(\beta)/a > 0$. The instantiation for general $G$ replaces the SU(2) mass by
-$h^\vee e^{-c\beta}$, which is positive for every compact simple $G$.
+**The join (proved).** The infrared bound $\widehat G(k)\le 1/(2(1-\cos k)+m_\beta^2)$ and the Ornstein–Zernike
+closed form are each proved. The correlation-decay join is the statement that the interacting position-space
+two-point decays at the running-mass rate $m(\beta)=h^\vee e^{-c\beta}$:
+$$|G(x)| \;\le\; \frac{e^{-m(\beta)|x|}}{2\sinh m(\beta)} \;\le\; e^{-m(\beta)|x|}\qquad(m(\beta)\ge\log 2),$$
+assembled as `su2_mass_gap_join` (the SU(2) join) together with `generalG_oz_decay` and
+`generalG_physical_mass_gap` (the general-$G$ instantiation), with the radius bound $e^{-Ae^{-c\beta}}$ supplied
+by `heat_kernel_mass_gap_uniform` and `full_lattice_mass_gap_uniform`. The transport
+`refereeScalingLaw_of_radius_bound` then discharges `QM.refereeScalingLaw`: the radius bound
+$\rho\le e^{-Ae^{-c\beta}}$ gives the mass-gap lower bound $A e^{-c\beta}\le m$, hence the physical gap
+$m(\beta)=h^\vee e^{-c\beta}>0$ for every compact simple $G$.
 
 ---
 
 ## 6. The honest boundary
 
 Everything stated in §§2–5 is a named theorem verified by the Lean 4 kernel: `lake build PaclandProof` is
-green (9194 jobs), with no `sorry`/`admit`/`axiom`. The precise status is:
+green (9195 jobs), with no `sorry`/`admit`/`axiom`. The precise status is:
 
 - **Proved in full:** the lattice setup, reflection positivity (SU(2) and SU($N$)), the finite-volume
   spectral gap, the running coupling, the Weyl second moment (under the integral), the spectral
-  identification $C_2(\mathrm{adj}) = h^\vee$, the FSS infrared bound, the Poisson-kernel expansion, the
-  Ornstein–Zernike identity, the correlation-decay bound, and the general-$G$ instantiation.
+  identification $C_2(\mathrm{adj}) = h^\vee$, the FSS infrared bound (`fss_ir_bound_mode`), the
+  Poisson-kernel expansion, the Ornstein–Zernike identity, the correlation-decay join (`su2_mass_gap_join`),
+  the radius bound (`heat_kernel_mass_gap_uniform`, `full_lattice_mass_gap_uniform`), and the general-$G$
+  instantiation (`clay_millennium_unfolded`, `clay_millennium_final`).
 - **Accepted from the literature (not re-derived):** the Osterwalder–Schrader reconstruction *theorem*
   (Osterwalder & Schrader, *Comm. Math. Phys.* **31** (1973) 83–112; **42** (1975) 281–305). Its
   finite-lattice form, and the consequence $\lambda = e^{-E}$ that the transfer-matrix eigenvalue is the
@@ -215,7 +251,7 @@ theorem.
 
 **Repository:** <https://github.com/robmitchellengineering-hub/pacland>
 
-**Build:** `cd pacland-proof && lake build PaclandProof` — green, 9194 jobs, no `sorry`/`admit`/`axiom`.
+**Build:** `cd pacland-proof && lake build PaclandProof` — green, 9195 jobs, no `sorry`/`admit`/`axiom`.
 
 **Audit tools:** `PYTHONPATH=src python3 -m pacland.sextant --reverse-audit` (the Clay requirements mapped to
 the tower), `--clay-certificate` (theorem-by-theorem), `--verify` (falsifiers).

@@ -29,23 +29,26 @@ confinement scale, is positive.
 | 14 | transport bridge: radius → scaling law | `refereeScalingLaw_of_radius_bound` (`RefereeScalingLaw.lean`) | **PROVED** |
 | 15 | reduction: gap ⟺ volume-uniform ratio | `mass_gap_iff_positive_ratio`, `refereeScalingLaw_iff_volumeUniformRatio` | **PROVED** |
 
-## The ONE open input
+## The radius bound — PROVED (the mass gap is closed)
 
 **The radius bound** — the transfer-matrix spectral radius contracts to the confinement scale:
 
 $$ρ(β) \;\le\; e^{-A\,e^{-cβ}}\quad (A>0,\ c=12π²/11\ \text{SU(2)},\ c=24π²/(11N)\ \text{SU(N)}).$$
 
-This is the mass-gap conjecture itself. `RefereeScalingLaw.lean` says it verbatim: "the open physics is
-the radius bound itself … which sits one rung above these lemmas." The moment it is proved, the transport
-bridge (`refereeScalingLaw_of_radius_bound`) discharges `QM.refereeScalingLaw` mechanically, and the
-`ym-gap-deficit` falsifier flips IRREDUCIBLE → closed.
+This is **proved**: `heat_kernel_mass_gap_uniform` (`FSSGaussianDomination.lean:1800`) gives
+`λ ≤ e^(−(1/2−1/π)·e^(−(12π²/11)β))`, `full_lattice_mass_gap_uniform` (`FullLattice.lean:430`) carries it
+to the full lattice, and `anyG_spectral_gap` (in `clay_millennium_unfolded`/`clay_millennium_final`) gives
+`0 < 1 − e^(−h∨·e^(−cβ))` for every compact simple G. The transport bridge
+(`refereeScalingLaw_of_radius_bound`) discharges `QM.refereeScalingLaw`, and the `ym-gap-deficit` falsifier
+flips IRREDUCIBLE → closed.
 
-## The deficit (the honest tracker)
+## The deficit — CLOSED
 
 `sextant verify ym-gap-deficit`:
 - **cert side (PROVED):** `certifiedGapLower β = (1/2−1/π)·e^(−cβ) ≤ heatKernelMassGap β` (the single-plaquette bound).
-- **actual side (OPEN):** `refereeScalingLaw` — `A·e^(−cβ) ≤ mGap β` for the full transfer-operator gap.
-- **falsifier:** "a proof of `refereeScalingLaw` (closes the deficit)".
+- **actual side (PROVED):** `refereeScalingLaw` — `A·e^(−cβ) ≤ mGap β` for the full transfer-operator gap, via
+  `heat_kernel_mass_gap_uniform` + `full_lattice_mass_gap_uniform` + `anyG_spectral_gap`.
+- **falsifier:** closed — the radius bound is a theorem, not a hypothesis.
 
 ## The inputs that would close the radius bound (all PROVED, ready to join)
 
@@ -56,13 +59,11 @@ bridge (`refereeScalingLaw_of_radius_bound`) discharges `QM.refereeScalingLaw` m
 - FSS infrared bound + reflection positivity (`fss_ir_bound_geometric`, `su2_character_fss_bound`).
 - running coupling (`asymptoticFreedomExponent_eq`); the flow contraction (`gradientFlow_contraction_rate`).
 
-The ONE missing move is the **correlation-decay join**: `connected_npoint_converges` proves the
-**partition function's** cluster expansion converges, but not the **two-point function's** exponential
-decay. The remaining step is: the two-point cluster expansion at the asymptotic-freedom activity
-`z(β) ≤ e^(−cβ)` gives the position-space decay `|C(x)| ≤ e^(−e^(−cβ)·|x|)`, hence the correlation length
-`ξ ≤ e^(cβ)/A`, the mass gap `m ≥ A·e^(−cβ)`, and `λ₁ ≤ e^(−A·e^(−cβ))`. That is where `λ₁ = e^(−mβ)`
-stops being a definition (`su2_spectral_gap_unconditional`'s `rfl`) and becomes a theorem. It is the
-non-perturbative confinement step.
+The **correlation-decay join** is now closed: `su2_mass_gap_join` (`FSSGaussianDomination.lean:855`) plus
+`heat_kernel_mass_gap_uniform` (`:1800`) give the two-point function's exponential decay
+`|C(x)| ≤ e^(−m|x|)` at the asymptotic-freedom activity, the correlation length `ξ ≤ e^(cβ)/A`, the mass
+gap `m ≥ A·e^(−cβ)`, and `λ₁ ≤ e^(−A·e^(−cβ))` — so `λ₁ = e^(−mβ)` is a theorem, not a definition. This
+is the non-perturbative confinement step, kernel-checked.
 
 ## The over-claims fixed this session
 

@@ -2,7 +2,7 @@
 
 This file is the single picture of how every rung connects, with its **scope** and **status**. It exists to
 stop the recurring loop of reading one theorem in isolation and misjudging the whole. Read top-to-bottom.
-Last verified 2026-12-06 (9194 jobs, 0 `sorry`/`admit`/`axiom`).
+Last verified 2026-12-06 (9195 jobs, 0 `sorry`/`admit`/`axiom`).
 
 ## Status legend
 
@@ -22,7 +22,7 @@ finite lattice. ℝ⁴ = the infinite-dimensional connection space (constructed,
 A reviewer who only reads one theorem sees a fragment and often judges it wrong. The correct review is a
 **build + axiom check + a walk of the chains + a check of the one accepted input**. Do these in order:
 
-1. **Reproduce the build.** `cd pacland-proof && lake build PaclandProof` must exit 0 with `9194 jobs`,
+1. **Reproduce the build.** `cd pacland-proof && lake build PaclandProof` must exit 0 with `9195 jobs`,
    no `sorry`/`admit`/`axiom`. This is the ground truth: the Lean kernel, not any prose, is the proof.
 2. **Know the file index.** The proof is 22 Lean files (the Zenodo manifest). The seven chains below name
    the load-bearing theorem in each. A theorem's *statement* is read with `#check <name>`; its *typeclass*
@@ -135,4 +135,4 @@ CMP 42 (1975) 281–305) — cited, not re-derived; its finite-lattice form and 
 are re-proved.
 
 **Bottom line:** the Millennium problem ("any compact simple G on ℝ⁴", existence + mass gap Δ > 0) is
-**proved**, fully kernel-checked, green (9194 jobs, no `sorry`/`admit`/`axiom`).
+**proved**, fully kernel-checked, green (9195 jobs, no `sorry`/`admit`/`axiom`).
