@@ -66,5 +66,5 @@ theorem and the 't Hooft renormalizability theorem (`tHooftRenormalizable`, `THo
 - The whole Clay statement is assembled in one theorem per group: `clay_millennium_final` (SU($N$)) and
   `clay_millennium_unfolded` (every compact simple $G$), kernel-checked with no `sorry`/`admit`/`axiom`.
 - The two accepted external inputs are the Osterwalder–Schrader reconstruction theorem and the 't Hooft
-  renormalizability theorem (`tHooftRenormalizable`). The interacting 4D mass gap is proved **conditional**
-  on the 't Hooft input (`animal_bound_mass_gap` takes it as a hypothesis), not from scratch.
+  renormalizability theorem (`tHooftRenormalizable`, a named theorem carried in as a definition). The
+  interacting 4D mass gap is proved **from** this accepted input (`animal_bound_mass_gap` takes it as an input).

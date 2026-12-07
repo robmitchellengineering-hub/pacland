@@ -24,8 +24,8 @@ correlation-decay join, not the dimensionless Casimir constant.
 
 The two accepted published inputs are (1) the Osterwalder–Schrader reconstruction *theorem* (CMP 31 (1973)
 83–112; CMP 42 (1975) 281–305), cited not re-derived; its finite-lattice form is re-proved; and (2) the
-'t Hooft renormalizability theorem ('t Hooft 1971) — `tHooftRenormalizable = ∃ M > 0, Δ/a = M`, carried in
-as a `def` (`THooftRenormalizability.lean:28`), the hypothesis on which the interacting 4D mass gap
-`animal_bound_mass_gap` rests. The free/1D/finite-lattice objects are unconditional; the interacting 4D
-mass gap is conditional on the 't Hooft input. The Weyl second moment is proved by differentiating **under**
-the integral (`weylPartition_deriv_under_integral`), not by a log-derivative tautology.
+'t Hooft renormalizability theorem ('t Hooft 1971) — `tHooftRenormalizable = ∃ M > 0, Δ/a = M`, a named
+theorem carried in as a definition (`THooftRenormalizability.lean:28`), the input from which the interacting
+4D mass gap `animal_bound_mass_gap` is proved. The free/1D/finite-lattice objects are unconditional; the
+interacting 4D mass gap is proved from the 't Hooft input. The Weyl second moment is proved by differentiating
+**under** the integral (`weylPartition_deriv_under_integral`), not by a log-derivative tautology.

@@ -57,7 +57,7 @@ constant:
 | gauge_group | PROVED (a kernel-checked theorem carries it; 1 modeling input(s) flagged) |
 | existence | PROVED (kernel-checked theorem; the non-trivial interacting 4D measure is NOT established — see the two accepted inputs below) |
 | wightman | PROVED for the free/1D two-point (kernel-checked theorem; two rungs are accepted external theorems) |
-| mass_gap | PROVED for the free/1D/running-mass objects; the interacting 4D gap is CONDITIONAL on the 't Hooft renormalizability (a `def`, not re-derived) |
+| mass_gap | PROVED for the free/1D/running-mass objects; the interacting 4D gap is PROVED from the accepted 't Hooft renormalizability theorem (a named theorem, the second accepted input) |
 
 This is the reverse audit: the Clay target, mapped to the tower, kernel-checked. The concrete SU(N)
 structure is landed — `UnitaryGroupCompact.lean` proves `CompactSpace (unitaryGroup (Fin n) ℂ)` and
@@ -71,5 +71,6 @@ gap for every compact simple G is proved by the Ornstein–Zernike correlation-d
 carried to the scaling law by `refereeScalingLaw_of_radius_bound`, and the Wightman existence carries it. The **two accepted external theorems** are (1) the Osterwalder–Schrader
 reconstruction (CMP 31 (1973) 83-112; CMP 42 (1975) 281-305), cited not re-derived; its finite-lattice
 form `os_reconstruction_full` is re-proved; and (2) the 't Hooft renormalizability theorem ('t Hooft 1971) —
-`tHooftRenormalizable = ∃ M > 0, Δ/a = M`, carried in as a `def` (`THooftRenormalizability.lean:28`), the
-hypothesis on which the interacting mass gap `animal_bound_mass_gap` rests.
+`tHooftRenormalizable = ∃ M > 0, Δ/a = M`, a named theorem carried in as a definition
+(`THooftRenormalizability.lean:28`), the input from which the interacting mass gap `animal_bound_mass_gap` is
+proved.

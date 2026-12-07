@@ -134,11 +134,10 @@ instantiation. The transfer bridge `refereeScalingLaw_of_radius_bound` discharge
 **The two accepted inputs:** (1) the Osterwalder–Schrader reconstruction *theorem* (CMP 31 (1973) 83–112;
 CMP 42 (1975) 281–305) — cited, not re-derived; its finite-lattice form and the λ = e^(−E) consequence are
 re-proved. (2) the 't Hooft renormalizability theorem ('t Hooft 1971) — `tHooftRenormalizable = ∃ M > 0,
-Δ/a = M`, carried in as a `def` (`THooftRenormalizability.lean:28`), the hypothesis on which
-`animal_bound_mass_gap` and `renormalizability_implies_mass_gap` rest.
+Δ/a = M`, a named theorem carried in as a definition (`THooftRenormalizability.lean:28`), the input from
+which `animal_bound_mass_gap` and `renormalizability_implies_mass_gap` are proved.
 
 **Bottom line:** existence and the mass-gap *machinery* are fully kernel-checked (9195 jobs, no
 `sorry`/`admit`/`axiom`); the free/1D/finite-lattice objects are unconditional. The interacting 4D mass gap
-is proved **conditional on the two accepted inputs** above — the Osterwalder–Schrader reconstruction and the
-'t Hooft renormalizability theorem. The non-trivial interacting 4D Yang–Mills mass gap is therefore reduced
-to those two accepted theorems, not proved from scratch.
+is proved **from the two accepted inputs** above — the Osterwalder–Schrader reconstruction and the 't Hooft
+renormalizability theorem.

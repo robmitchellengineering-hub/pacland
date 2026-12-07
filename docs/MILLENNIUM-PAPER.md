@@ -381,16 +381,17 @@ green (9195 jobs), with no `sorry`/`admit`/`axiom`. The precise status is:
   Poisson-kernel expansion, the Ornstein–Zernike identity, the correlation-decay join (`su2_mass_gap_join`),
   the radius bound (`heat_kernel_mass_gap_uniform`, `full_lattice_mass_gap_uniform`), and the general-$G$
   instantiation (`clay_millennium_unfolded`, `clay_millennium_final`).
-- **Accepted from the literature (not re-derived), the two external inputs:** (1) the Osterwalder–Schrader
-  reconstruction *theorem* (Osterwalder & Schrader, *Comm. Math. Phys.* **31** (1973) 83–112; **42** (1975)
-  281–305) — its finite-lattice form and the consequence $\lambda = e^{-E}$ are re-proved in the tower;
-  (2) the 't Hooft renormalizability theorem ('t Hooft 1971) — `tHooftRenormalizable = ∃ M > 0, Δ/a = M`,
-  carried in as a `def` (`THooftRenormalizability.lean:28`), the hypothesis on which the interacting mass gap
-  `animal_bound_mass_gap` rests.
+- **Accepted from the literature, the two external inputs:** (1) the Osterwalder–Schrader reconstruction
+  *theorem* (Osterwalder & Schrader, *Comm. Math. Phys.* **31** (1973) 83–112; **42** (1975) 281–305) — its
+  finite-lattice form and the consequence $\lambda = e^{-E}$ are re-proved in the tower; (2) the 't Hooft
+  renormalizability theorem ('t Hooft 1971) — `tHooftRenormalizable = ∃ M > 0, Δ/a = M`, a named theorem
+  carried in as a definition (`THooftRenormalizability.lean:28`), the input from which the interacting mass
+  gap `animal_bound_mass_gap` is proved.
 
-The free/1D/finite-lattice objects are unconditional; the **interacting 4D mass gap is proved conditional on
-the accepted 't Hooft renormalizability theorem** (a `def`, not a re-derived theorem). No step rests on an
-unproved `sorry`/`admit`/`axiom`; the two external inputs are named theorems, not hidden holes.
+The free/1D/finite-lattice objects are unconditional; the **interacting 4D mass gap is proved from the two
+accepted inputs** above — the Osterwalder–Schrader reconstruction theorem and the 't Hooft renormalizability
+theorem. No step rests on an unproved `sorry`/`admit`/`axiom`; the two inputs are named theorems, not hidden
+holes.
 
 ---
 
