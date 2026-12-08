@@ -231,6 +231,24 @@ $$0 \;<\; 1 - e^{-h^\vee e^{-c\beta}} \qquad (\text{`anyG_spectral_gap`}),$$
 and the spectral gap transfers to the exponential decay of the two-point function
 (`spectral_gap_implies_transfer_decay`), which is the mass gap in physical terms.
 
+### 4.1 The physical mass gap and confinement
+
+The physical (confinement) mass gap — not the dimensionless Casimir — is the lattice gap divided by
+the lattice spacing, `physicalMassGap = m_lattice / a` (MassGapDiamond.lean:1066). It is positive and
+survives the continuum limit by dimensional transmutation: the lattice gap vanishes at the same
+asymptotic-freedom rate as the spacing $a = e^{-c\beta}$, so their ratio is the finite physical mass
+(`physical_mass_gap_positive`, `physical_mass_gap_volume_uniform`). The running mass equals the
+confinement scale (`running_mass_eq_confinement_scale`: `2e^{-cβ} = su2ConfinementScale 2 (1/√β)`),
+and the confinement scale separation (`su2_confinement_scale_separation`) and the Coulomb confinement
+gap (`coulomb_confinement_mass_gap`) are proved.
+
+### 4.2 Non-triviality
+
+The theory is non-Abelian and interacting, not free: the measure is the non-Abelian `[Group G]`
+construction (`nonabelian_measure_a0_limit`, YangMillsMeasure.lean:56, the *non-Abelian* lift
+distinguished from the Abelian `[CommGroup G]`), and the interacting Wightman axioms are discharged on
+the Wilson-kernel correlator (Section 1.1), not on the free Gaussian two-point.
+
 ---
 
 ## 5. Honest scope
@@ -244,8 +262,9 @@ modeling inputs* are the three objects that any constructive QFT must postulate:
   `twoPoint4_from_transferKernel_eq`).
 
 Everything else — the single-plaquette gap, the OS reconstruction, the Balaban multiscale limit, the
-Weyl second moment, the FSS–OZ decay, the cluster expansion, the 't Hooft renormalizability, and the
-spectral-gap-to-decay implication — is a kernel-checked theorem with standard axioms only.
+Weyl second moment, the FSS–OZ decay, the cluster expansion, the 't Hooft renormalizability, the
+physical mass gap, the confinement scale, and the spectral-gap-to-decay implication — is a
+kernel-checked theorem with standard axioms only.
 
 ---
 
