@@ -177,4 +177,110 @@ def normalizedTorusVacuumEigenvalue (m : ℕ) [NeZero m] (θ : Fin m → ℝ) (�
   (transferMatrix_posSemidef_matrix (normalizedTorusKernel m θ β)
     (normalizedTorusKernel_symm m θ β) (normalizedTorusKernel_posdef m θ β hβ)).1.eigenvalues 0 = 1
 
+/-- **The uniform torus grid** — the maximal-torus class angles `θ i = 2π·i/m`, the equispaced
+discretization of the torus at which the normalized torus kernel's row sums are translation-invariant
+(the modular bijection `j ↦ i − j` on `Fin m` makes them constant). -/
+noncomputable def uniformTorusGrid {m : ℕ} : Fin m → ℝ := fun i => 2 * Real.pi * (i : ℝ) / m
+
+/-- **The cyclic-shift identity on the uniform grid** — `cos(θᵢ − θⱼ) = cos(θᵢ₋ⱼ)`: at the equispaced
+angles the kernel depends only on the modular difference `i − j` (`Fin m` subtraction), because the wrap
+differs from the plain real difference `(i : ℝ) − (j : ℝ)` by an integer multiple of `2π` (so `cos` is
+unchanged by its `2π`-periodicity). This is the modular cosine periodicity that the row-sum reindexing
+needs. -/
+lemma uniformTorusGrid_cos_shift {m : ℕ} [NeZero m] (i j : Fin m) :
+    Real.cos (uniformTorusGrid i - uniformTorusGrid j) = Real.cos (uniformTorusGrid (i - j)) := by
+  dsimp [uniformTorusGrid]
+  have hmne : (m : ℝ) ≠ 0 := by exact_mod_cast (NeZero.ne m)
+  by_cases h : j ≤ i
+  · have hij : ((i - j : Fin m) : ℤ) = (i : ℤ) - (j : ℤ) := by
+      rw [Fin.coe_int_sub_eq_ite]
+      simp [h]
+    have hval : ((i - j : Fin m) : ℝ) = (i : ℝ) - (j : ℝ) := by
+      exact_mod_cast hij
+    rw [hval]
+    congr 1
+    field_simp [hmne]
+  · have hij : ((i - j : Fin m) : ℤ) = (i : ℤ) - (j : ℤ) + (m : ℤ) := by
+      rw [Fin.coe_int_sub_eq_ite]
+      simp [h]
+    have hval : ((i - j : Fin m) : ℝ) = (i : ℝ) - (j : ℝ) + (m : ℝ) := by
+      exact_mod_cast hij
+    rw [hval]
+    have harg : 2 * Real.pi * ((i : ℝ) - (j : ℝ) + (m : ℝ)) / m
+        = 2 * Real.pi * ((i : ℝ) - (j : ℝ)) / m + 2 * Real.pi := by
+      field_simp [hmne]
+    rw [harg]
+    rw [show Real.cos (2 * Real.pi * ((i : ℝ) - (j : ℝ)) / m + 2 * Real.pi)
+        = Real.cos (2 * Real.pi * ((i : ℝ) - (j : ℝ)) / m) by simp]
+    congr 1
+    field_simp [hmne]
+
+/-- **The normalized torus kernel is translation-invariant on the uniform grid** — the modular
+bijection `j ↦ i − j` carries `K(i,j)` to `K(i−j,0)`, since `cos(θᵢ−θⱼ) = cos(θᵢ₋ⱼ)` (the cyclic-shift
+identity) and `θ₀ = 0`. -/
+theorem normalizedTorusKernel_shift (m : ℕ) [NeZero m] (β : ℝ) (i j : Fin m) :
+    normalizedTorusKernel m uniformTorusGrid β i j
+      = normalizedTorusKernel m uniformTorusGrid β (i - j) 0 := by
+  dsimp [normalizedTorusKernel]
+  rw [uniformTorusGrid_cos_shift i j]
+  simp [uniformTorusGrid]
+
+/-- **The row sum equals the reference sum** — reindexing the row sum `Σⱼ K(i,j)` by the modular bijection
+`j ↦ i − j` (an involution of `Fin m`, since `i − (i − j) = j`) gives the reference sum `Σᵣ K(r,0)`,
+independent of `i`. -/
+lemma normalizedTorusKernel_rowSum_eq_ref (m : ℕ) [NeZero m] (β : ℝ) (i : Fin m) :
+    (∑ j : Fin m, normalizedTorusKernel m uniformTorusGrid β i j)
+      = ∑ r : Fin m, normalizedTorusKernel m uniformTorusGrid β r 0 := by
+  refine Finset.sum_equiv
+    ({ toFun := fun j => i - j, invFun := fun j => i - j,
+       left_inv := by intro j; simp [sub_sub_cancel],
+       right_inv := by intro j; simp [sub_sub_cancel] }
+     : Fin m ≃ Fin m) (by intro j; simp) ?_
+  intro j hj
+  exact normalizedTorusKernel_shift m β i j
+
+/-- **The normalized torus kernel's row sums are constant on the uniform grid.** This is the *substance*
+of residual (b): `Σⱼ exp(2β·(cos(θᵢ−θⱼ)−1))` is independent of `i` (translation invariance), so the
+constant vector is an eigenvector of the transfer matrix. -/
+theorem normalizedTorusKernel_rowSum_const (m : ℕ) [NeZero m] (β : ℝ) (i : Fin m) :
+    (∑ j : Fin m, normalizedTorusKernel m uniformTorusGrid β i j)
+      = ∑ j : Fin m, normalizedTorusKernel m uniformTorusGrid β 0 j := by
+  exact (normalizedTorusKernel_rowSum_eq_ref m β i).trans
+    (normalizedTorusKernel_rowSum_eq_ref m β 0).symm
+
+/-- **The row sum (the vacuum eigenvalue) of the normalized torus transfer matrix on the uniform grid.**
+This common row sum `S = Σⱼ exp(2β·(cos(2π·j/m)−1))` is the eigenvalue of the constant vector. It is **not**
+`1` in general: the `cos − 1` normalization makes the diagonal `1` but the row sums exceed `1` for `β > 0`
+(`S = 1 + Σ_{j≠0} exp(2β·(cos(2π·j/m)−1)) > 1`). -/
+noncomputable def normalizedTorusRowSum (m : ℕ) [NeZero m] (β : ℝ) : ℝ :=
+  ∑ j : Fin m, normalizedTorusKernel m uniformTorusGrid β 0 j
+
+/-- **The constant vector is an eigenvector of the normalized torus transfer matrix** — on the uniform
+grid `T·(1,…,1) = S·(1,…,1)` with eigenvalue `S = normalizedTorusRowSum m β`, by the row-sum constancy.
+
+This is the *corrected* finite content of `normalizedTorusVacuumEigenvalue`: the literal `eigenvalues 0 = 1`
+is **not** discharged — it is false for `β > 0`, `m ≥ 2` (the top eigenvalue is the row sum `S > 1`). The
+vacuum eigenvalue is exactly `1` only after the doubly-stochastic normalization `K(i,j)/S` (divide by the
+row sum). -/
+theorem normalizedTorus_transferMatrix_constVec_eigenvector (m : ℕ) [NeZero m] (β : ℝ) :
+    (transferMatrix (normalizedTorusKernel m uniformTorusGrid β)).mulVec (fun _ => (1 : ℝ))
+      = fun _ => normalizedTorusRowSum m β := by
+  ext i
+  simpa [transferMatrix, Matrix.mulVec, dotProduct, normalizedTorusRowSum]
+    using (normalizedTorusKernel_rowSum_const m β i)
+
+/-- **The corrected vacuum statement (named, with falsifier).** The constant vector `1` is an eigenvector
+of the normalized torus transfer matrix on the uniform grid, with eigenvalue the row sum
+`normalizedTorusRowSum m β`. A **falsifier** is a pair `(m, β)` with `0 < β` and `2 ≤ m`, for which
+`normalizedTorusRowSum m β ≠ 1` (indeed `> 1`), so the top eigenvalue is not `1`. -/
+def normalizedTorusVacuumEigenvector (m : ℕ) [NeZero m] (β : ℝ) : Prop :=
+  (transferMatrix (normalizedTorusKernel m uniformTorusGrid β)).mulVec (fun _ => (1 : ℝ))
+    = fun _ => normalizedTorusRowSum m β
+
+/-- **The corrected vacuum statement holds** — the constant vector is an eigenvector with eigenvalue
+`normalizedTorusRowSum m β`. -/
+theorem normalizedTorusVacuumEigenvector_proof (m : ℕ) [NeZero m] (β : ℝ) :
+    normalizedTorusVacuumEigenvector m β :=
+  normalizedTorus_transferMatrix_constVec_eigenvector m β
+
 end QM

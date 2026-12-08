@@ -121,3 +121,5 @@ import PaclandProof.QM.YMTwoPoint
 import PaclandProof.QM.YMCoupledTwoPoint
 import PaclandProof.QM.YMOffDiagonalMassGap
 import PaclandProof.QM.YMOffDiagonalOSIteration
+import PaclandProof.QM.Su2TorusTruncation
+import PaclandProof.QM.TransferFactorization

@@ -1780,6 +1780,49 @@ theorem suNGibbsMoment_eq_prod_heat_kernel {N L : ℕ} [NeZero N] [NeZero L]
   ring
 
 
+/-- **The Pi-type product-Haar Fubini over the link space (per-LINK factors).** For a product of
+per-link factors, the Pi-integral factors over the link index:
+`∫ U, ∏_l φ_l (U l) ∂(Measure.pi suNHaar) = ∏_l ∫ φ_l ∂suNHaar`. This is the SU(N) link-space instance of
+Mathlib's `MeasureTheory.integral_fintype_prod_eq_prod` (Fubini for a finite product of measures,
+`Mathlib/MeasureTheory/Integral/Pi.lean`), instantiated at `ι = latticeLinks4 L`, `μ = fun _ ↦ suNHaar N`.
+
+It factors integrands that are genuine products **over the link index** — it does NOT apply to the
+plaquette product `∏_p exp(β·Re Tr U_p)` appearing in `suNGibbsMoment_eq_prod_heat_kernel`, because a
+plaquette holonomy `plaquetteHolonomy U p` depends on FOUR links and distinct plaquettes SHARE links
+(the separate residual `plaquetteProductPiFubini` below). -/
+theorem integral_pi_links_eq_prod {N L : ℕ} [NeZero N] [NeZero L]
+    (φ : latticeLinks4 L → Matrix.specialUnitaryGroup (Fin N) ℂ → ℝ) :
+    ∫ U : latticeLinks4 L → Matrix.specialUnitaryGroup (Fin N) ℂ,
+        (∏ l : latticeLinks4 L, φ l (U l)) ∂(haarMeasureOnLinks (N := N) (L := L))
+      = ∏ l : latticeLinks4 L, ∫ x, φ l x ∂(suNHaar N) := by
+  haveI : ∀ l : latticeLinks4 L, MeasureTheory.SigmaFinite (suNHaar N) := by
+    intro l
+    haveI : MeasureTheory.IsProbabilityMeasure (suNHaar N) := by
+      constructor
+      simpa [suNHaar] using (MeasureTheory.Measure.haarMeasure_self
+        (K₀ := (⊤ : TopologicalSpace.PositiveCompacts (Matrix.specialUnitaryGroup (Fin N) ℂ))))
+    infer_instance
+  rw [haarMeasureOnLinks]
+  exact MeasureTheory.integral_fintype_prod_eq_prod φ
+
+/-- **The plaquette-product Pi-Fubini residual.** The claim that the link-space Pi-integral of a product of
+per-PLAQUETTE factors factors over the plaquettes:
+`∫ U, ∏_p φ_p (plaquetteHolonomy U p) ∂(haarMeasureOnLinks) = ∏_p ∫ φ_p ∂suNHaar`.
+
+This is **not** discharged here, and it is **false in general**: the plaquette holonomy
+`plaquetteHolonomy U p` is the ordered product of the four boundary links of `p`, so `φ_p` is a function
+of up to four different link variables, and distinct plaquettes of the (aℤ)⁴ torus share links — hence
+`∏_p φ_p (plaquetteHolonomy U p)` is not a product over the link index and `integral_pi_links_eq_prod`
+does not apply. This is exactly why the coupled two-point `suNGibbsMoment_eq_prod_heat_kernel` remains a
+single (non-factorized) Pi-integral. A **falsifier** is a tuple `(N, L, φ)` whose two sides differ. -/
+def plaquetteProductPiFubini (N L : ℕ) [NeZero N] [NeZero L] : Prop :=
+  ∀ (φ : latticePlaquettes4 L → Matrix.specialUnitaryGroup (Fin N) ℂ → ℝ),
+    ∫ U : latticeLinks4 L → Matrix.specialUnitaryGroup (Fin N) ℂ,
+        (∏ p : latticePlaquettes4 L, φ p (plaquetteHolonomy U p))
+          ∂(haarMeasureOnLinks (N := N) (L := L))
+      = ∏ p : latticePlaquettes4 L, ∫ x, φ p x ∂(suNHaar N)
+
+
 /-- **The SU(N) transfer quadratic form is non-negative** — the transfer operator's quadratic form
 `⟪T f, f⟫ = ∫ f²·e^(−β·S)` is ≥ 0 (the integrand `f²·e^(−β·S) ≥ 0` pointwise). This is the transfer-operator
 half of the reflection positivity: the positivity of the quadratic form, the input to the spectral-gap
