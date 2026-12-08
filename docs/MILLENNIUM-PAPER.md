@@ -55,10 +55,12 @@ each, then give the architecture that connects them.
 
 ### 1.1 The four requirements and their discharge
 
-- **gauge group** — $G$ is any compact simple Lie group; discharged by `GeneralG.general_mass_gap`.
-- **existence** — a non-trivial measure/theory on $\mathbb{R}^4$; discharged by `nonabelian_measure_a0_limit` and `full_ym_measure_complete_assembled`.
-- **Wightman** — the theory satisfies W0–W6; discharged by `suN_wightman_reconstruction` and `coupledTransfer_wightman_reconstruction`.
-- **mass gap** — $\Delta > 0$ above the vacuum; discharged by `generalG_theorem`, `anyG_spectral_gap`, and `physical_mass_gap_positive`.
+- **gauge group** — $G$ is any compact simple Lie group (discharged in §3, Chain 4).
+- **existence** — a non-trivial measure/theory on $\mathbb{R}^4$ (discharged in §3, Chain 2).
+- **Wightman** — the theory satisfies W0–W6 (discharged in §3, Chain 2).
+- **mass gap** — $\Delta > 0$ above the vacuum (discharged in §3, Chains 1, 4, 5, 6).
+
+The exact theorem carrying each requirement is named in the chains of §3 and assembled in §7.1.
 
 Every theorem in the right-hand column is kernel-checked with **standard axioms only**
 (`propext`, `Classical.choice`, `Quot.sound`). The OS reconstruction and the 't Hooft
