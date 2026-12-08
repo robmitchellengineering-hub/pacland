@@ -58,8 +58,16 @@ out.append(r"\date{2026-11-30}")
 out.append(r"\begin{document}")
 out.append(r"\maketitle")
 out.append(r"\begin{abstract}")
-in_abs = False; in_item = None
+in_abs = False; in_item = None; in_code = False
 for ln in lines:
+    if ln.strip().startswith('```'):
+        if in_code:
+            out.append(r"\end{verbatim}"); in_code = False
+        else:
+            out.append(r"\begin{verbatim}\footnotesize"); in_code = True
+        continue
+    if in_code:
+        out.append(ln); continue
     if ln.strip().startswith('# The Yang'):
         continue
     if ln.startswith('## Abstract'):

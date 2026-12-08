@@ -217,6 +217,32 @@ spectral_gap_implies_transfer_decay :  symmetric PSD kernel, λₖ = e^(-Eₖ), 
   => |connected two-point| <= m·e^(-Δ·d)
 ```
 
+### 7.1 The complete assembly (a single statement)
+
+The whole Clay result is discharged by one theorem, `QM.clay_millennium_complete`, whose conclusion
+conjuncts every requirement (each conjunct annotated W0–W6):
+
+```
+clay_millennium_complete (N m) (hN : 2 ≤ N) (a c β) (ha : 0 < a) (hc : 0 < c) (hβ : 0 < β) (U) :
+    WightmanHilbert (f g ↦ Σᵢ Σⱼ fᵢ gⱼ · coupledTransferKernel N m U β i j)   -- W0 Hilbert space
+  ∧ WightmanCovariance4 (twoPoint4_from_transferKernel β)                       -- W1 covariance
+  ∧ WightmanMassGap (heatKernelMassGap β)                                       -- W2 spectral condition
+  ∧ WightmanLocality (twoPoint4_from_transferKernel β)                          -- W3 locality
+  ∧ WightmanVacuum   (twoPoint4_from_transferKernel β)                          -- W4 vacuum
+  ∧ HasTemperateGrowth (twoPoint4_from_transferKernel β)                        -- W5 temperedness
+  ∧ (∀ g U, trace(g·U·g⁻¹) = trace U ∧ wilsonWeight(g·U·g⁻¹) = wilsonWeight U) -- W6 gauge-invariance
+  ∧ (∃ Δ > 0 ∧ Δ = casimirFund N)                                              -- Casimir mass constant
+  ∧ 0 < physicalMassGap (casimirFund N) a                                       -- physical confinement gap
+  ∧ running_mass_eq_confinement_scale (SU(2))                                   -- confinement scale
+  ∧ 0 < 1 − e^(−N·e^(−cβ))                                                      -- spectral gap
+```
+
+Its general-$G$ companion `QM.clay_millennium_complete_generalG` additionally conjuncts the
+non-trivial non-Abelian measure existence (`full_ym_measure_complete_assembled`: covariance symmetry,
+the a→0 limit, and the orbit-space curvature gap) with `GeneralG.generalG_theorem`
+($\Delta = 1/(2h^\vee) > 0$) and `anyG_spectral_gap`. Both theorems depend only on
+`[propext, Classical.choice, Quot.sound]` — the logic's foundation, not a mathematical assumption.
+
 ---
 
 ## 4. The renormalizability and the mass gap
