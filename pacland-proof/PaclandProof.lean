@@ -119,3 +119,5 @@ import PaclandProof.QM.YangMillsMeasure
 import PaclandProof.QM.OrnsteinZernike
 import PaclandProof.QM.YMTwoPoint
 import PaclandProof.QM.YMCoupledTwoPoint
+import PaclandProof.QM.YMOffDiagonalMassGap
+import PaclandProof.QM.YMOffDiagonalOSIteration

@@ -132,6 +132,19 @@ theorem general_mass_gap (g : G) (hg : match g with | G.su N => 2 ≤ N | _ => T
   | e7 => exact mass_pos_exceptional.2.2.2.1
   | e8 => exact mass_pos_exceptional.2.2.2.2
 
+/-- **The dual Coxeter number is positive** — `0 < h∨` for every valid compact simple G (SU(N), N ≥ 2, plus
+the five exceptional groups). This is the group-theoretic positivity input to the 't Hooft renormalizability
+discharge (`tHooftRenormalizable_generalG`): the running mass `Δ(β) = h∨·e^(−cβ)` is non-vanishing, so the
+continuum-scaling spacing `a(β) = Δ(β)/M` is a genuine positive lattice scale. -/
+theorem dualCoxeter_pos (g : G) (hg : match g with | G.su N => 2 ≤ N | _ => True) :
+    0 < (dualCoxeter g : ℝ) := by
+  have hmass : 0 < mass g := general_mass_gap g hg
+  dsimp [mass] at hmass
+  have hden : 0 < 2 * (dualCoxeter g : ℝ) := by
+    rw [one_div] at hmass
+    exact inv_pos.mp hmass
+  nlinarith
+
 /-- **The general-G continuum mass gap** — `∃ Δ > 0` for every valid compact simple G. The mass gap is
 `Δ(G) = m(G) = 1/(2·h∨) > 0` by `general_mass_gap`. The *spectral identification* — that the heat kernel
 `Σ_λ d_λ χ_λ e^(−C₂(λ)β)` has its lowest excited level at `C₂(adj) = h∨`, so that the transfer mass is
