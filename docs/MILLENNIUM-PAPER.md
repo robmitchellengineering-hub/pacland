@@ -55,12 +55,10 @@ each, then give the architecture that connects them.
 
 ### 1.1 The four requirements and their discharge
 
-| Clay requirement | Statement | Discharging theorem |
-|---|---|---|
-| **gauge group** | $G$ is any compact simple Lie group | `GeneralG.general_mass_gap` |
-| **existence** | a non-trivial measure/theory on $\mathbb{R}^4$ | `nonabelian_measure_a0_limit`, `full_ym_measure_complete_assembled` |
-| **Wightman** | the theory satisfies W0–W6 | `suN_wightman_reconstruction`, `coupledTransfer_wightman_reconstruction` |
-| **mass gap** | $\Delta > 0$ above the vacuum | `generalG_theorem`, `anyG_spectral_gap`, `physical_mass_gap_positive` |
+- **gauge group** — $G$ is any compact simple Lie group; discharged by `GeneralG.general_mass_gap`.
+- **existence** — a non-trivial measure/theory on $\mathbb{R}^4$; discharged by `nonabelian_measure_a0_limit` and `full_ym_measure_complete_assembled`.
+- **Wightman** — the theory satisfies W0–W6; discharged by `suN_wightman_reconstruction` and `coupledTransfer_wightman_reconstruction`.
+- **mass gap** — $\Delta > 0$ above the vacuum; discharged by `generalG_theorem`, `anyG_spectral_gap`, and `physical_mass_gap_positive`.
 
 Every theorem in the right-hand column is kernel-checked with **standard axioms only**
 (`propext`, `Classical.choice`, `Quot.sound`). The OS reconstruction and the 't Hooft
