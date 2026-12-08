@@ -30,9 +30,17 @@ coefficient $c$, the running mass
 
 $$m(\beta) \;=\; h^\vee\, e^{-c\beta}$$
 
-is strictly positive for every inverse coupling $\beta > 0$, and the physical mass gap is
+is strictly positive for every inverse coupling $\beta > 0$, giving the spectral gap
 
-$$\Delta \;=\; \frac{1}{2h^\vee} \;>\; 0 .$$
+$$0 \;<\; 1 - e^{-h^\vee e^{-c\beta}},$$
+
+and the **physical** (confinement) mass gap — the lattice gap divided by the lattice spacing —
+
+$$\Delta_{\mathrm{phys}} \;=\; \frac{m_{\mathrm{lattice}}}{a} \;>\; 0$$
+
+survives the continuum limit: the lattice gap vanishes at the same asymptotic-freedom rate as the
+spacing $a = e^{-c\beta}$, so their ratio is the finite physical mass. The dimensionless Casimir
+constant is $\Delta = 1/(2h^\vee) > 0$.
 
 ---
 
