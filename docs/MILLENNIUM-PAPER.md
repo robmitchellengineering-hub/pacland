@@ -57,10 +57,10 @@ each, then give the architecture that connects them.
 
 | Clay requirement | Statement | Discharging theorem |
 |---|---|---|
-| **gauge group** | $G$ is any compact simple Lie group (SU$(N)$, $N\ge 2$, or $G_2,F_4,E_6,E_7,E_8$) | `GeneralG.general_mass_gap` : $0 < \mathrm{mass}\,g$ |
-| **existence** | a non-trivial measure/theory on $\mathbb{R}^4$ | `QM.nonabelian_measure_a0_limit`, `QM.full_ym_measure_complete_assembled` |
-| **Wightman** | the theory satisfies W0–W6 | `QM.suN_wightman_reconstruction`, `QM.coupledTransfer_wightman_reconstruction`, `QM.os_reconstruction_full`, `QM.ym_full_wightman_interacting_unconditional` |
-| **mass gap** | $\Delta > 0$ above the vacuum | `GeneralG.generalG_theorem`, `QM.anyG_spectral_gap`, `QM.heat_kernel_spectral_gap`, `QM.tHooftRenormalizable_running_mass`, `QM.spectral_gap_implies_transfer_decay` |
+| **gauge group** | $G$ is any compact simple Lie group | `GeneralG.general_mass_gap` |
+| **existence** | a non-trivial measure/theory on $\mathbb{R}^4$ | `nonabelian_measure_a0_limit`, `full_ym_measure_complete_assembled` |
+| **Wightman** | the theory satisfies W0–W6 | `suN_wightman_reconstruction`, `coupledTransfer_wightman_reconstruction` |
+| **mass gap** | $\Delta > 0$ above the vacuum | `generalG_theorem`, `anyG_spectral_gap`, `physical_mass_gap_positive` |
 
 Every theorem in the right-hand column is kernel-checked with **standard axioms only**
 (`propext`, `Classical.choice`, `Quot.sound`). The OS reconstruction and the 't Hooft
