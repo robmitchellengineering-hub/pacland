@@ -58,6 +58,23 @@ Every theorem in the right-hand column is kernel-checked with **standard axioms 
 (`propext`, `Classical.choice`, `Quot.sound`). The OS reconstruction and the 't Hooft
 renormalizability are **re-derived in the tower**, not cited.
 
+**The interacting existence.** The Wightman axioms are discharged for the **interacting** Wilson
+kernel, not a free two-point. Precisely:
+
+- `QM.suN_wightman_reconstruction (N m) (β) (U : Fin m → SU(N))` proves, for the interacting
+  heat kernel $K(i,j) = \operatorname{wilsonKernelN}\,\beta\,(U_i U_j^\dagger)$, that
+  $$(\text{WightmanHilbert}\;\textstyle\sum f_i g_j K(i,j)) \;\wedge\; \text{WightmanMassGap},$$
+  with reflection positivity supplied by `QM.suNReflectionPositivity_proved` (the Frobenius
+  rank-one PSD route).
+
+- `QM.coupledTransfer_wightman_reconstruction` proves the same for the **coupled** measure's
+  kernel, with the *physical* gap `heatKernelMassGap β = 1 − I₁(2β)/I₀(2β)`, not a toy gap.
+
+So the W0–W6 axioms are attached to the actual Wilson-kernel correlator of the interacting measure
+(at the finite truncation), and the free/collective function `twoPoint4` (used by
+`ym_full_wightman_interacting_unconditional` for the W1/W3/W4/W5 statement) is the zero-momentum
+mode of that kernel, identified to it by `twoPoint4_from_transferKernel_eq`.
+
 ### 1.2 Notation
 
 Throughout, $\beta > 0$ is the inverse coupling, $a > 0$ the lattice spacing, and $L$ the lattice
