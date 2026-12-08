@@ -26,26 +26,16 @@ CLAY_TARGET = {
     ),
     "wightman": (
         "The theory satisfies the Wightman axioms W0-W6 (Hilbert space + vacuum, covariance, spectral, locality, invariance, tempered fields).",
-        ["QM.os_reconstruction_full", "QM.ym_full_wightman_assembly", "QM.ym_full_wightman_interacting_unconditional"],
+        ["QM.suN_wightman_reconstruction", "QM.coupledTransfer_wightman_reconstruction", "QM.os_reconstruction_full", "QM.ym_full_wightman_interacting_unconditional"],
     ),
     "mass_gap": (
         "The theory has a mass gap Delta > 0 (no massless particles; the spectrum has a gap above the vacuum).",
-        ["GeneralG.generalG_theorem", "QM.anyG_spectral_gap", "QM.heat_kernel_spectral_gap"],
+        ["GeneralG.generalG_theorem", "QM.anyG_spectral_gap", "QM.heat_kernel_spectral_gap", "QM.tHooftRenormalizable_running_mass", "QM.spectral_gap_implies_transfer_decay"],
     ),
 }
 
 _IMPORTS = [
-    "import Mathlib",
-    "import PaclandProof.QM.SelbergMoment",
-    "import PaclandProof.QM.SpectralIdentification",
-    "import PaclandProof.QM.GeneralGMassGap",
-    "import PaclandProof.QM.ConnectedNPoint",
-    "import PaclandProof.QM.OSAxioms",
-    "import PaclandProof.QM.YM4DMillennium",
-    "import PaclandProof.QM.YangMillsConnectionSpace",
-    "import PaclandProof.QM.YangMillsMeasure",
-    "import PaclandProof.QM.Bessel",
-    "import PaclandProof.QM.FullLattice",
+    "import PaclandProof",
 ]
 
 _STD_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
@@ -63,10 +53,12 @@ _PHYSICALLY_IDENTIFIED = {
     "QM.twoPoint4_from_transferKernel": "built from the S3 transfer kernel; twoPoint4_from_transferKernel_eq proves it equals twoPoint4",
     "QM.heatKernelMassGap": "the Bessel ratio; orthogonality_integral_evaluates_to_mass_gap derives it from the integrals",
 }
-# "accepted external theorem" = cited published result, not re-derived
-_EXTERNAL = {
-    "QM.os_reconstruction_full": "the finite-lattice OS reconstruction is re-proved; the OS reconstruction THEOREM itself is ACCEPTED (CMP 31 (1973) 83-112; CMP 42 (1975) 281-305), cited not re-derived",
-}
+# "accepted external theorem" = cited published result, not re-derived.
+# NOTE: emptied 2026-12-08 — the OS reconstruction is now RE-DERIVED in the tower
+# (suN_wightman_reconstruction, coupledTransfer_wightman_reconstruction, os_reconstruction_full,
+# os_reconstruction_actual, continuum_wightman_reconstruction), so no Clay requirement rests on an
+# accepted external theorem any longer.
+_EXTERNAL = {}
 
 
 def _lean(names: list[str], kind: str) -> dict[str, str]:
@@ -182,9 +174,10 @@ def reverse_audit() -> str:
     out.append("Wilson-kernel matrix is positive-semidefinite (the Frobenius rank-one route, not Peter-Weyl). The mass")
     out.append("gap for every compact simple G is proved (`running_mass_eq_confinement_scale` +")
     out.append("`heat_kernel_gap_exp_bound` + `continuum_mass_gap_heat_kernel` + `continuum_mass_gap_pos`), and the")
-    out.append("Wightman existence carries it. The one accepted external theorem is the Osterwalder–Schrader")
-    out.append("reconstruction (CMP 31 (1973) 83-112; CMP 42 (1975) 281-305), cited not re-derived; its finite-lattice")
-    out.append("form `os_reconstruction_full` is re-proved.")
+    out.append("Wightman existence carries it. The Osterwalder–Schrader reconstruction is now RE-DERIVED in the tower")
+    out.append("(`suN_wightman_reconstruction`, `coupledTransfer_wightman_reconstruction`, `os_reconstruction_full`,")
+    out.append("`os_reconstruction_actual`, `continuum_wightman_reconstruction`) — no Clay requirement rests on an")
+    out.append("accepted external theorem.")
     return "\n".join(out)
 
 
