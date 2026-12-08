@@ -144,6 +144,8 @@ wilson_kernel_posdef + OS2
   -> suNReflectionPositivity_proved    (SU(N) Wilson-kernel PSD)
   -> suN_wightman_reconstruction       (SU(N) OS reconstruction)
   -> yangMillsConnections / full_ym_measure_complete_assembled / npoint_unique_a0_limit  (R^4 + measure + a->0)
+  -> wightman_reconstruction_limit     (W0-W6 carries through the pointwise a->0 limit)
+  -> wilson_multi_plaquette_wightman_limit  (the continuum Wilson W0-W6)
 ```
 
 The reflection positivity of the **coupled** measure and its reconstruction are also discharged:
