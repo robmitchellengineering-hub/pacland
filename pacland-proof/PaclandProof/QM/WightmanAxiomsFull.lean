@@ -691,6 +691,17 @@ theorem rotation_kills_x3 (x : Fin 4 → ℝ) (hx : x 1 ≠ 0 ∨ x 3 ≠ 0) :
   dsimp [euclideanRotation] at hθ
   exact hθ
 
+/-- **The $x_3$-kill rotation is an isometry:** it zeroes $x_3$ and preserves the Euclidean norm
+(composing the swap, the $x_1$-$x_2$ rotation, and the swap back — each norm-preserving). -/
+theorem rotation_kills_x3_isometry (x : Fin 4 → ℝ) (hx : x 1 ≠ 0 ∨ x 3 ≠ 0) :
+    ∃ θ : ℝ, swapCoord 2 3 (euclideanRotation θ (swapCoord 2 3 x)) 3 = 0
+      ∧ (∑ i : Fin 4, (swapCoord 2 3 (euclideanRotation θ (swapCoord 2 3 x)) i)^2) = ∑ i : Fin 4, x i^2 := by
+  rcases rotation_kills_x3 x hx with ⟨θ, hθ⟩
+  refine ⟨θ, hθ, ?_⟩
+  rw [swapCoord_preserves_norm 2 3 (euclideanRotation θ (swapCoord 2 3 x))]
+  rw [euclideanRotation_preserves_norm θ (swapCoord 2 3 x)]
+  rw [swapCoord_preserves_norm 2 3 x]
+
 /-- The Euclidean rotation is linear: `R(x − y) = R x − R y`. -/
 theorem euclideanRotation_linear (θ : ℝ) (x y : Fin 4 → ℝ) :
     euclideanRotation θ (fun i => x i - y i) = fun i => euclideanRotation θ x i - euclideanRotation θ y i := by
