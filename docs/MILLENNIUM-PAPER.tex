@@ -317,7 +317,7 @@ Each of these tools carried a distinct part of the argument to its conclusion:
     truth: every theorem in the seven chains is a term the kernel accepts, so a step is correct
     exactly when it compiles. The claim ``existence and a mass gap'' reduces to the single term
     \texttt{clay\_millennium\_complete}, whose 9205-job build the kernel verifies.
-  \item \textbf{\textsc{Sextant}} is the verification harness that turned the Lean files into a
+  \item \textbf{Sextant} is the verification harness that turned the Lean files into a
     \emph{discharge} of the four Clay requirements. Its reverse audit maps each requirement to the
     theorem that proves it, pulls the exact statement with \texttt{\#check} and the axioms with
     \texttt{\#print axioms} from the kernel, and flags any \texttt{sorry}/\texttt{admit}/\texttt{axiom}.
