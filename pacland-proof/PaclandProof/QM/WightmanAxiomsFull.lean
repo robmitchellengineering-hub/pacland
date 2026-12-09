@@ -1,4 +1,5 @@
 import PaclandProof.QM.OSAxioms
+import PaclandProof.QM.ContinuumWightman
 import PaclandProof.QM.MassGapDiamond
 import PaclandProof.QM.GaugeOrbit
 import PaclandProof.QM.YM4DMillennium
@@ -80,5 +81,32 @@ def fullPoincareCovariance (φ : (Fin 4 → ℝ) → α → α → ℝ) : Prop :
 finite transfer matrix and the defined constant `GeneralG.mass`. -/
 def continuumSpectralGap (Δ : ℝ) : Prop :=
   0 < Δ
+
+/-! ## Phase 2 — the axioms the machinery proves -/
+
+/-- **W1 (proved for the transfer Hamiltonian).** The Hamiltonian `1 − T` (the OS output) satisfies
+the spectral condition: its quadratic form is non-negative, because the transfer matrix is a
+contraction. Chains `hamiltonian_spectral_condition` (MassGapDiamond.lean:1046). -/
+theorem spectralCondition_transfer {m : ℕ} (T : Matrix (Fin m) (Fin m) ℝ)
+    (hcontr : ∀ f : Fin m → ℝ, ∑ i, f i * ((T.mulVec f) i) ≤ ∑ i, (f i)^2) :
+    spectralCondition (fun f g : Fin m → ℝ => ∑ i, f i * (((hamiltonian T).mulVec g) i)) := by
+  intro f
+  exact hamiltonian_spectral_condition T hcontr f
+
+/-- **W1+ (mass-gap positivity, proved).** The spectral gap `1 − λ₁ > 0` follows from the strict
+second eigenvalue `λ₁ < 1`. Chains `hamiltonian_mass_gap` (MassGapDiamond.lean:1060). The full
+`∀ ψ ≠ vacuum, Δ ≤ H ψ ψ` (the gap for every non-vacuum state) is the residual `massGapAxiom`. -/
+theorem massGap_positivity (lam1 : ℝ) (hlam1 : lam1 < 1) :
+    0 < 1 - lam1 :=
+  hamiltonian_mass_gap lam1 hlam1
+
+/-- **W2 (translation covariance, proved for the Wilson heat kernel).** The two-point
+`twoPoint4 = exp(2β Σ cos)` is translation-invariant; this is the existing
+`continuum_wightman_covariance4`. -/
+theorem wilsonTwoPoint_translationCovariant (β : ℝ) :
+    ∀ x y : Fin 4 → ℝ, ∀ t : Fin 4 → ℝ,
+      twoPoint4 β (fun i => x i + t i) (fun i => y i + t i) = twoPoint4 β x y := by
+  intro x y t
+  exact continuum_wightman_covariance4 β x y t
 
 end QM
