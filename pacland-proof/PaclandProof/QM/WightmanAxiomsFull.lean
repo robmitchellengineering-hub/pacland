@@ -534,6 +534,19 @@ theorem euclideanRotation_kills_x2_isometry (a b : ℝ) (hab : a ≠ 0 ∨ b ≠
   rw [euclideanRotation_preserves_norm θ (fun i => if i = 1 then a else if i = 2 then b else 0)]
   norm_num [Fin.sum_univ_four]
 
+/-- **The rotation is transitive on the unit circle.** Every unit vector in the $x_1$-$x_2$ plane is
+the rotation of $e_2 = (0, 1, 0, 0)$: given `(a, b)` with `a² + b² = 1`, the polar parametrization
+gives `(a, b) = (cos θ, sin θ)`, which is exactly `euclideanRotation θ e₂`. -/
+theorem rotation_transitive_unitCircle (a b : ℝ) (h : a^2 + b^2 = 1) :
+    ∃ θ : ℝ, euclideanRotation θ (fun i => if i = 1 then (1 : ℝ) else 0) 1 = a
+      ∧ euclideanRotation θ (fun i => if i = 1 then (1 : ℝ) else 0) 2 = b := by
+  rcases unitCircle_parametrized a b h with ⟨θ, hcos, hsin⟩
+  refine ⟨θ, ?_, ?_⟩
+  · rw [euclideanRotation_e2 θ]
+    simp [hcos]
+  · rw [euclideanRotation_e2 θ]
+    simp [hsin]
+
 /-- The Euclidean rotation is linear: `R(x − y) = R x − R y`. -/
 theorem euclideanRotation_linear (θ : ℝ) (x y : Fin 4 → ℝ) :
     euclideanRotation θ (fun i => x i - y i) = fun i => euclideanRotation θ x i - euclideanRotation θ y i := by
