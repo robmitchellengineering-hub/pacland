@@ -523,6 +523,17 @@ theorem euclideanRotation_kills_x2 (a b : ℝ) (hab : a ≠ 0 ∨ b ≠ 0) :
   dsimp [euclideanRotation]
   simp [hθ]
 
+/-- **A transitivity step is an isometry that kills a component.** The rotation from
+`euclideanRotation_kills_x2` both zeroes the $x_2$ component and preserves the Euclidean norm — so
+each step of the SO(4) transitivity chain is a norm-preserving collapse of one coordinate. -/
+theorem euclideanRotation_kills_x2_isometry (a b : ℝ) (hab : a ≠ 0 ∨ b ≠ 0) :
+    ∃ θ : ℝ, euclideanRotation θ (fun i => if i = 1 then a else if i = 2 then b else 0) 2 = 0
+      ∧ (∑ i : Fin 4, (euclideanRotation θ (fun i => if i = 1 then a else if i = 2 then b else 0) i)^2) = a^2 + b^2 := by
+  rcases euclideanRotation_kills_x2 a b hab with ⟨θ, hθ⟩
+  refine ⟨θ, hθ, ?_⟩
+  rw [euclideanRotation_preserves_norm θ (fun i => if i = 1 then a else if i = 2 then b else 0)]
+  norm_num [Fin.sum_univ_four]
+
 /-- The Euclidean rotation is linear: `R(x − y) = R x − R y`. -/
 theorem euclideanRotation_linear (θ : ℝ) (x y : Fin 4 → ℝ) :
     euclideanRotation θ (fun i => x i - y i) = fun i => euclideanRotation θ x i - euclideanRotation θ y i := by
