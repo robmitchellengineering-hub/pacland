@@ -3,6 +3,7 @@ import PaclandProof.QM.ContinuumWightman
 import PaclandProof.QM.MassGapDiamond
 import PaclandProof.QM.GaugeOrbit
 import PaclandProof.QM.YM4DMillennium
+import PaclandProof.QM.YMOffDiagonalMassGap
 
 /-!
 # The full Wightman axioms W0-W6
@@ -881,6 +882,22 @@ theorem fullRotationInvariant_eq_norm (f : (Fin 4 → ℝ) → ℝ)
       _ = f (fun i => if i = 0 then y' 0 else 0) := hflip
       _ = f y' := hy'std.symm
       _ = f y := hfy.symm
+
+/-! ## The RG-flow volume-consistency (object 2's deep input)
+
+The tower's own residual (documented in `YMOffDiagonalMassGap.lean`) is: (a) the multi-slice OS
+iteration, and (b) the finite truncation of the continuous time-slice Hilbert space. This section
+attacks the *provable* half of (b) — the restriction-consistency of the finite torus kernel across
+volumes — the compatibility that assembles the finite transfer matrices into a `compatibleFamily`. -/
+
+/-- **The torus transfer kernel restricts consistently across volumes.** For a nested family of
+angles, the kernel at volume `m+1` restricted to the first `m` angles equals the kernel at `m`. This
+is the finite-truncation consistency — the "volume-consistency" of the transfer matrices, stated for
+the torus kernel the tower derives (`wilson_action_derives_transfer_kernel`). -/
+theorem torusTransferKernel_restrict (m : ℕ) (θ : Fin (m + 1) → ℝ) (β : ℝ) (i j : Fin m) :
+    torusTransferKernel (m + 1) θ β (Fin.castSucc i) (Fin.castSucc j)
+      = torusTransferKernel m (fun k : Fin m => θ (Fin.castSucc k)) β i j := by
+  simp [torusTransferKernel]
 
 
 /-- The Euclidean rotation is linear: `R(x − y) = R x − R y`. -/
