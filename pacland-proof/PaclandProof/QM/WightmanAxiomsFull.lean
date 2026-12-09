@@ -610,6 +610,38 @@ theorem rotation_transitive_circle (a b c d : ℝ) (h : a^2 + b^2 = c^2 + d^2) (
       _ = r * Real.sin θ₂ * 1 := by rw [Real.cos_sq_add_sin_sq θ₁]
       _ = r * Real.sin θ₂ := by ring
 
+/-- **A rotation-invariant function is a function of the invariant distance.** If `f` is invariant
+under the $x_1$-$x_2$ rotation, then `f` agrees on any two vectors with the same `x₁² + x₂²` (and
+vanishing other coordinates). This is the "invariant ⟺ function of the distance" conclusion: the
+rotational average is a function of the invariant distance. -/
+theorem rotationInvariant_eq_normFunction (f : (Fin 4 → ℝ) → ℝ)
+    (hfinv : ∀ θ x, f (euclideanRotation θ x) = f x) :
+    ∀ a b c d : ℝ, a^2 + b^2 = c^2 + d^2 →
+      f (fun i => if i = 1 then a else if i = 2 then b else 0)
+        = f (fun i => if i = 1 then c else if i = 2 then d else 0) := by
+  intro a b c d h
+  by_cases hz : a^2 + b^2 = 0
+  · have ha : a = 0 := by nlinarith [sq_nonneg a, hz]
+    have hb : b = 0 := by nlinarith [sq_nonneg b, hz]
+    have hcd0 : c^2 + d^2 = 0 := by rw [← h, hz]
+    have hc : c = 0 := by nlinarith [sq_nonneg c, hcd0]
+    have hd : d = 0 := by nlinarith [sq_nonneg d, hcd0]
+    simp [ha, hb, hc, hd]
+  · rcases rotation_transitive_circle a b c d h hz with ⟨θ, hθ1, hθ2⟩
+    have hvec : euclideanRotation θ (fun i => if i = 1 then a else if i = 2 then b else 0)
+        = fun i => if i = 1 then c else if i = 2 then d else 0 := by
+      funext i
+      by_cases hi1 : i = 1
+      · simp [hi1, hθ1]
+      · by_cases hi2 : i = 2
+        · simp [hi1, hi2, hθ2]
+        · simp [hi1, hi2, euclideanRotation]
+    calc
+      f (fun i => if i = 1 then a else if i = 2 then b else 0)
+          = f (euclideanRotation θ (fun i => if i = 1 then a else if i = 2 then b else 0)) := by
+            exact (hfinv θ (fun i => if i = 1 then a else if i = 2 then b else 0)).symm
+      _ = f (fun i => if i = 1 then c else if i = 2 then d else 0) := by rw [hvec]
+
 
 /-- The Euclidean rotation is linear: `R(x − y) = R x − R y`. -/
 theorem euclideanRotation_linear (θ : ℝ) (x y : Fin 4 → ℝ) :
