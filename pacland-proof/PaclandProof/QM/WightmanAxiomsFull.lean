@@ -190,6 +190,31 @@ theorem thermodynamicHamiltonian_gap_positive (H : ThermodynamicHamiltonian) :
     ∃ c : ℝ, 0 < c ∧ ∀ V : ℕ, 0 < V → c ≤ H.gap V :=
   H.gap_uniform
 
+/-! ## The direct-limit Hilbert space (object 2's operator domain) -/
+
+/-- The direct-limit Hilbert space: finitely-supported real sequences (the direct limit of the
+finite spaces `Fin m → ℝ` as `m → ∞`). This is the space on which the infinite-dimensional
+continuum Hamiltonian acts. -/
+def finitelySupported (f : ℕ → ℝ) : Prop := ∃ m : ℕ, ∀ n : ℕ, m ≤ n → f n = 0
+
+/-- The zero sequence is finitely supported. -/
+theorem finitelySupported_zero : finitelySupported (fun _ : ℕ => 0) := by
+  refine ⟨0, ?_⟩
+  intro n _
+  rfl
+
+/-- Finitely-supported sequences are closed under pointwise addition (the direct-limit space is a
+vector space). -/
+theorem finitelySupported_add {f g : ℕ → ℝ} (hf : finitelySupported f) (hg : finitelySupported g) :
+    finitelySupported (fun n => f n + g n) := by
+  rcases hf with ⟨mf, hmf⟩
+  rcases hg with ⟨mg, hmg⟩
+  refine ⟨max mf mg, ?_⟩
+  intro n hn
+  have hnf : mf ≤ n := le_trans (le_max_left _ _) hn
+  have hng : mg ≤ n := le_trans (le_max_right _ _) hn
+  rw [hmf n hnf, hmg n hng, add_zero]
+
 /-! ## The Minkowski distance two-point (translation- and Lorentz-invariant) -/
 
 /-- The Minkowski distance two-point: a function of the Minkowski distance squared
