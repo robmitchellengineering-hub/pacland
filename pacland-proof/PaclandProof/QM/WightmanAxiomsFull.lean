@@ -213,7 +213,7 @@ theorem finitelySupported_add {f g : ℕ → ℝ} (hf : finitelySupported f) (hg
   intro n hn
   have hnf : mf ≤ n := le_trans (le_max_left _ _) hn
   have hng : mg ≤ n := le_trans (le_max_right _ _) hn
-  rw [hmf n hnf, hmg n hng, add_zero]
+  simp [hmf n hnf, hmg n hng]
 
 /-! ## The Minkowski distance two-point (translation- and Lorentz-invariant) -/
 
