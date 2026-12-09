@@ -255,6 +255,32 @@ theorem euclideanRotation_preserves_norm (θ : ℝ) (x : Fin 4 → ℝ) :
   have h : Real.cos θ ^ 2 + Real.sin θ ^ 2 = 1 := Real.cos_sq_add_sin_sq θ
   nlinarith [h]
 
+/-- The Euclidean rotation is linear: `R(x − y) = R x − R y`. -/
+theorem euclideanRotation_linear (θ : ℝ) (x y : Fin 4 → ℝ) :
+    euclideanRotation θ (fun i => x i - y i) = fun i => euclideanRotation θ x i - euclideanRotation θ y i := by
+  funext i
+  dsimp [euclideanRotation]
+  split
+  · ring
+  · split <;> ring
+
+/-- The Euclidean distance two-point: a function of the Euclidean distance squared. -/
+def euclideanTwoPoint (f : ℝ → ℝ) (x y : Fin 4 → ℝ) : ℝ :=
+  f (∑ i : Fin 4, (x i - y i)^2)
+
+/-- **The Euclidean distance two-point is rotation-invariant.** The rotation is linear and preserves
+the Euclidean norm, so the distance `R(x−y)` has the same square as `x−y`. This is the rotational
+invariance that the continuum limit inherits — the Euclidean analogue of `minkowskiTwoPoint_boostCovariant`. -/
+theorem euclideanTwoPoint_rotationInvariant (f : ℝ → ℝ) :
+    ∀ x y : Fin 4 → ℝ, ∀ θ : ℝ,
+      euclideanTwoPoint f (euclideanRotation θ x) (euclideanRotation θ y) = euclideanTwoPoint f x y := by
+  intro x y θ
+  dsimp [euclideanTwoPoint, euclideanRotation]
+  congr 1
+  norm_num [Fin.sum_univ_four]
+  have h : Real.cos θ ^ 2 + Real.sin θ ^ 2 = 1 := Real.cos_sq_add_sin_sq θ
+  nlinarith [h]
+
 /-! ## The Wick rotation of cosine (the first analytic-continuation step) -/
 
 /-- **The Wick rotation of cosine**: `cos (i t) = cosh t`. The imaginary-time substitution turns the
