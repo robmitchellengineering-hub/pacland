@@ -82,6 +82,14 @@ finite transfer matrix and the defined constant `GeneralG.mass`. -/
 def continuumSpectralGap (Δ : ℝ) : Prop :=
   0 < Δ
 
+/-- **Continuum gap positivity (proved).** The heat-kernel gap is positive, so the continuum gap
+`0 < heatKernelMassGap β` holds — the finite transfer gap carried to the continuum. Chains
+`heat_kernel_spectral_gap` (Bessel.lean). -/
+theorem continuumSpectralGap_heatKernel (β : ℝ) (hβ : 0 < β) :
+    continuumSpectralGap (heatKernelMassGap β) := by
+  dsimp [continuumSpectralGap]
+  exact heat_kernel_spectral_gap β hβ
+
 /-! ## Phase 2 — the axioms the machinery proves -/
 
 /-- **W1 (proved for the transfer Hamiltonian).** The Hamiltonian `1 − T` (the OS output) satisfies
