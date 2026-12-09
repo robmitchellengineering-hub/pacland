@@ -133,6 +133,21 @@ theorem minkowskiInnerTwoPoint_boostCovariant (f : ℝ → ℝ) :
   dsimp [twoPoint_boostCovariant, minkowskiInnerTwoPoint]
   rw [lorentzBoost_minkowski ρ x y]
 
+/-! ## The scalar symmetry underlying W3 -/
+
+/-- The Minkowski inner product is symmetric. -/
+theorem minkowskiInner_symm (x y : Fin 4 → ℝ) : minkowskiInner x y = minkowskiInner y x := by
+  dsimp [minkowskiInner]
+  ring
+
+/-- A Minkowski two-point is symmetric — the scalar-level analogue of W3 (the two-point is the same
+in both orders). The full operator-level microcausality would need the operator-valued field, but
+the two-point symmetry is the part that is provable from the Minkowski structure. -/
+theorem minkowskiInnerTwoPoint_symm (f : ℝ → ℝ) (x y : Fin 4 → ℝ) :
+    minkowskiInnerTwoPoint f x y = minkowskiInnerTwoPoint f y x := by
+  dsimp [minkowskiInnerTwoPoint]
+  rw [minkowskiInner_symm x y]
+
 /-- **W3 (spacelike commutativity)** — RESIDUAL. The full operator commutator; the tower proves
 only two-point symmetry. Falsifier: a symmetric but non-commuting field. -/
 def spacelikeCommutative (φ : (Fin 4 → ℝ) → α → α → ℝ) : Prop :=

@@ -35,5 +35,12 @@ new objects (a Lorentz-group representation, operator-valued fields, a thermodyn
 not in the tower and are open in the literature. This is the Millennium problem itself; the tower
 does not fake it.
 
+**Key linkage:** W2 (Lorentz covariance) and W3 (microcausality) share the *same* open step — the
+analytic continuation (Wick rotation) to a Minkowski Wightman two-point. Both are now delimited by
+proved facts: the boost is a Minkowski isometry (`lorentzBoost_minkowski`), a Minkowski two-point is
+boost-covariant and symmetric (`minkowskiInnerTwoPoint_boostCovariant`, `minkowskiInnerTwoPoint_symm`),
+and the Euclidean `twoPoint4` fails boost covariance. So the remaining W2+W3 work is one object: the
+Minkowski two-point.
+
 The paper (`docs/MILLENNIUM-PAPER.tex`), the reverse audit (`clay_reverse_audit.py`), and
 `docs/PROOF-MAP.md` all state this same boundary.
