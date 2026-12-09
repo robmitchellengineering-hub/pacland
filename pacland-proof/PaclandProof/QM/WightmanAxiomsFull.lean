@@ -264,6 +264,26 @@ theorem continuumHamiltonian_psd (H : ContinuumHamiltonian) :
     ∀ V f, 0 ≤ H.E V f :=
   H.psd
 
+/-! ## The finite group average (the rotational-average ingredient) -/
+
+/-- **The average of a function over a finite group is invariant under the group action.** Averaging
+then acting equals averaging — the abstract fact behind "the rotational average is a function of the
+invariant distance". -/
+theorem groupAverage_invariant {G : Type*} [Group G] [Fintype G] [DecidableEq G]
+    (act : G → (Fin 4 → ℝ) → Fin 4 → ℝ)
+    (hact : ∀ g h x, act g (act h x) = act (g * h) x)
+    (f : (Fin 4 → ℝ) → ℝ) (g : G) (x : Fin 4 → ℝ) :
+    (∑ h : G, f (act h (act g x))) = ∑ h : G, f (act h x) := by
+  rw [show (∑ h : G, f (act h (act g x))) = ∑ h : G, f (act (h * g) x) by
+    congr 1
+    funext h
+    rw [hact h g x]]
+  simpa using (Finset.sum_equiv (Equiv.mulRight g)
+    (s := Finset.univ) (t := Finset.univ)
+    (f := fun h => f (act (h * g) x))
+    (g := fun k => f (act k x))
+    (by intro h; simp) (by intro h hi; rfl))
+
 /-! ## The direct-limit Hilbert space (object 2's operator domain) -/
 
 /-- The direct-limit Hilbert space: finitely-supported real sequences (the direct limit of the
