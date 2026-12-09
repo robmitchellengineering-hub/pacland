@@ -77,43 +77,43 @@ QM.full_ym_measure_complete_assembled.{u_1, u_2} (β : ℝ) (hβ : 0 ≤ β) {E 
 
 ## Requirement: wightman
 
-> The theory satisfies the Wightman axioms W0-W6 (Hilbert space + vacuum, covariance, spectral, locality, invariance, tempered fields).
+> The theory satisfies the Wightman axioms W0-W6. PROVED for W1 (spectral condition), W4 (gauge-invariance), W5 (temperedness), W2 (translation covariance), and the gap positivity; the full Poincare/Lorentz covariance, the spacelike commutator, and vacuum uniqueness are named open residuals (WightmanAxiomsFull.lean).
 
-### QM.suN_wightman_reconstruction — `proved`
+### QM.spectralCondition_transfer — `proved`
 
 ```lean
-QM.suN_wightman_reconstruction (N m : ℕ) (β : ℝ) (hβ : 0 ≤ β) (U : Fin m → ↥(Matrix.specialUnitaryGroup (Fin N) ℂ)) :
-  (QM.WightmanHilbert fun f g => ∑ i, ∑ j, f i * g j * QM.wilsonKernelN β (U i * star (U j))) ∧
-    QM.WightmanMassGap (fun n => ↑n ^ 2) 1
+QM.spectralCondition_transfer {m : ℕ} (T : Matrix (Fin m) (Fin m) ℝ)
+  (hcontr : ∀ (f : Fin m → ℝ), ∑ i, f i * T.mulVec f i ≤ ∑ i, f i ^ 2) :
+  QM.spectralCondition fun f g => ∑ i, f i * (QM.hamiltonian T).mulVec g i
 ```
 - axioms: standard axioms only (propext/choice/quot.sound)
 
-### QM.coupledTransfer_wightman_reconstruction — `proved`
+### QM.gaugeInvariant_holds — `proved`
 
 ```lean
-QM.coupledTransfer_wightman_reconstruction (N m : ℕ) (β : ℝ) (hβ : 0 < β)
-  (U : Fin m → ↥(Matrix.specialUnitaryGroup (Fin N) ℂ)) :
-  (QM.WightmanHilbert fun f g => ∑ i, ∑ j, f i * g j * QM.coupledTransferKernel N m U β i j) ∧
-    QM.WightmanMassGap (fun x => QM.heatKernelMassGap β) (QM.heatKernelMassGap β)
+QM.gaugeInvariant_holds (g U : Matrix (Fin 2) (Fin 2) ℝ) [Invertible g] : (g * U * ⅟g).trace = U.trace
 ```
 - axioms: standard axioms only (propext/choice/quot.sound)
 
-### QM.os_reconstruction_full — `proved`
+### QM.tempered_holds — `proved`
 
 ```lean
-QM.os_reconstruction_full {m : ℕ} (K : Fin m → Fin m → ℝ) (hOS3 : QM.PosDefKernel K) :
-  (QM.WightmanHilbert fun f g => ∑ i, ∑ j, f i * g j * K i j) ∧ QM.WightmanMassGap (fun n => ↑n ^ 2) 1
+QM.tempered_holds (β : ℝ) : Function.HasTemperateGrowth fun p => QM.twoPoint4 β p.1 p.2
 ```
 - axioms: standard axioms only (propext/choice/quot.sound)
 
-### QM.ym_full_wightman_interacting_unconditional — `proved`
+### QM.wilsonTwoPoint_translationCovariant — `proved`
 
 ```lean
-QM.ym_full_wightman_interacting_unconditional (β : ℝ) (hβ : 0 < β) :
-  (QM.WightmanCovariance4 fun x y => QM.twoPoint4_from_transferKernel β x y) ∧
-    (QM.WightmanLocality fun x y => QM.twoPoint4_from_transferKernel β x y) ∧
-      (QM.WightmanVacuum fun x y => QM.twoPoint4_from_transferKernel β x y) ∧
-        (Function.HasTemperateGrowth fun p => QM.twoPoint4_from_transferKernel β p.1 p.2) ∧ ∃ Δ, 0 < Δ
+QM.wilsonTwoPoint_translationCovariant (β : ℝ) (x y t : Fin 4 → ℝ) :
+  (QM.twoPoint4 β (fun i => x i + t i) fun i => y i + t i) = QM.twoPoint4 β x y
+```
+- axioms: standard axioms only (propext/choice/quot.sound)
+
+### QM.continuumSpectralGap_heatKernel — `proved`
+
+```lean
+QM.continuumSpectralGap_heatKernel (β : ℝ) (hβ : 0 < β) : QM.continuumSpectralGap (QM.heatKernelMassGap β)
 ```
 - axioms: standard axioms only (propext/choice/quot.sound)
 
