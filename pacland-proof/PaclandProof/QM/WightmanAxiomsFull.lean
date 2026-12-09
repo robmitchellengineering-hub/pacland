@@ -77,6 +77,22 @@ as a named claim (not `sorry`), to be proved as a negative result. -/
 def twoPoint4_not_boostCovariant (β : ℝ) : Prop :=
   ¬ twoPoint_boostCovariant (fun x y => twoPoint4 β x y)
 
+/-! ## The boost is a genuine Minkowski (not Euclidean) transformation -/
+
+/-- **The boost changes the Euclidean norm.** A Lorentz boost preserves the Minkowski inner product,
+not the Euclidean one: it maps the unit time vector `(1,0,0,0)` to `(cosh ρ, sinh ρ, 0, 0)`, whose
+Euclidean square is `cosh² ρ + sinh² ρ = 1 + 2 sinh² ρ ≠ 1` for `ρ ≠ 0`. So the boost is not a
+Euclidean rotation — which is why the Euclidean two-point is not boost-covariant. -/
+theorem lorentzBoost_changes_euclidean_norm (ρ : ℝ) (hρ : ρ ≠ 0) :
+    ∃ x : Fin 4 → ℝ, (∑ i : Fin 4, (lorentzBoost ρ x i)^2) ≠ (∑ i : Fin 4, (x i)^2) := by
+  refine ⟨fun i => if i = 0 then (1 : ℝ) else 0, ?_⟩
+  dsimp [lorentzBoost]
+  norm_num [Fin.sum_univ_four]
+  have hsinh : Real.sinh ρ ≠ 0 := (Real.sinh_ne_zero).mpr hρ
+  have hpos : 0 < Real.sinh ρ ^ 2 := sq_pos_of_ne_zero hsinh
+  have hcosh : Real.cosh ρ ^ 2 - Real.sinh ρ ^ 2 = 1 := Real.cosh_sq_sub_sinh_sq ρ
+  nlinarith
+
 /-- **W3 (spacelike commutativity)** — RESIDUAL. The full operator commutator; the tower proves
 only two-point symmetry. Falsifier: a symmetric but non-commuting field. -/
 def spacelikeCommutative (φ : (Fin 4 → ℝ) → α → α → ℝ) : Prop :=
