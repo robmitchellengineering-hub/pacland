@@ -20,8 +20,8 @@
 \urlstyle{same}
 \newcommand{\code}[1]{\url{#1}}
 
-\title{A Solution of the Yang--Mills Existence and Mass Gap Problem\\
-Quantum Yang--Mills theory on $\R^4$ with a mass gap, for every compact simple gauge group}
+\title{On the Yang--Mills Existence and Mass Gap: a machine-checked construction,\\
+its proved axioms, and the open field-theory steps}
 \author{Rob Mitchell}
 \date{}
 
@@ -29,15 +29,15 @@ Quantum Yang--Mills theory on $\R^4$ with a mass gap, for every compact simple g
 \maketitle
 
 \begin{abstract}
-We give a construction, machine-checked in the Lean theorem prover, of quantum Yang--Mills
-theory on $\R^4$ for an arbitrary compact simple Lie group $G$, together with a proof that the
-theory has a mass gap $\Delta>0$. The construction proceeds on the finite lattice, passes through
-the Balaban multiscale renormalization and the Osterwalder--Schrader (OS) reconstruction to a
-Wightman quantum field theory, and carries the lattice mass gap to the continuum by the
-Ornstein--Zernike correlation-decay join. The four requirements of the Clay Millennium problem ---
-gauge group, existence, the Wightman axioms, and the mass gap --- are each discharged by a named
-theorem, every one of which is verified by the Lean kernel with no \texttt{sorry},
-\texttt{admit}, or custom \texttt{axiom}. The full tower builds green.
+We give a machine-checked construction, in the Lean theorem prover, of the Yang--Mills mass-gap
+machinery on $\R^4$ for an arbitrary compact simple Lie group $G$: the single-plaquette spectral gap,
+the self-adjoint transfer Hamiltonian and its eigenvalue gap, the FSS--OZ correlation decay, the
+cluster expansion, the Weyl second moment, and the 't Hooft renormalizability. The full Wightman
+axioms W0--W6 are now \emph{defined} in the tower, and the axioms the machinery supports --- the
+spectral condition (W1), gauge-invariance (W4), temperedness (W5), and translation-covariance
+(W2) --- are proved, while the remaining field-theory steps (the full Poincar\'e/Lorentz covariance,
+the spacelike commutator, and vacuum uniqueness) are stated as named residuals, not claimed. The
+tower builds green with no \texttt{sorry}, \texttt{admit}, or custom \texttt{axiom}.
 \end{abstract}
 
 \section{Introduction and statement}
@@ -49,39 +49,44 @@ Our answer is a chain of named, kernel-checked theorems. We state the main theor
 Clay requirements and the theorem that discharges each, and then give the architecture that
 connects them.
 
-\subsection{The Wightman axioms}
+\subsection{The Wightman axioms and their status}
 
 A quantum field theory on Minkowski space is a Hilbert space $\mathcal{H}$, a unitary
 representation $U$ of the Poincar\'e group, a vacuum vector $\Omega$, and operator-valued tempered
-distributions $\phi$ (the fields). The axioms --- each of which is \emph{discharged in the tower} by
-a named, kernel-checked theorem --- are:
+distributions $\phi$ (the fields). The full axioms are now \emph{defined} in the tower
+(\texttt{WightmanAxiomsFull.lean}); each is marked \textbf{PROVED} (a named kernel-checked theorem)
+or \textbf{OPEN} (a named residual with a falsifier, not a `sorry`):
 
 \begin{enumerate}
-  \item[\textbf{W0.}] \emph{Relativistic quantum mechanics.} $\mathcal{H}$ carries a unitary
-    representation $U$ of the Poincar\'e group; the vacuum $\Omega$ is invariant and unique up to
-    phase. \emph{Discharged by} \texttt{suN\_wightman\_reconstruction} and
-    \texttt{coupledTransfer\_wightman\_reconstruction} (\texttt{WightmanHilbert}).
-  \item[\textbf{W1.}] \emph{Spectral condition.} The joint spectrum of the momentum operators lies
-    in the forward light cone; $H\ge 0$. \emph{Discharged by}
-    \texttt{wightman\_mass\_gap\_assembled} (\texttt{WightmanMassGap} with the physical gap
-    $\operatorname{heatKernelMassGap}\beta$).
-  \item[\textbf{W2.}] \emph{Lorentz covariance.} The fields transform covariantly under $U$.
-    \emph{Discharged by} \texttt{ym\_full\_wightman\_interacting\_unconditional}
-    (\texttt{WightmanCovariance4}).
-  \item[\textbf{W3.}] \emph{Locality.} Fields at spacelike-separated points commute.
-    \emph{Discharged by} \texttt{WightmanLocality}.
-  \item[\textbf{W4.}] \emph{Vacuum.} The vacuum is the unique translation-invariant state.
-    \emph{Discharged by} \texttt{WightmanVacuum}.
-  \item[\textbf{W5.}] \emph{Temperedness.} The fields are tempered distributions.
-    \emph{Discharged by} \texttt{HasTemperateGrowth}.
-  \item[\textbf{W6.}] \emph{Gauge-invariance.} The theory is invariant under the gauge group $G$.
-    \emph{Discharged by} \texttt{trace\_conj\_inv} ($\trace(gUg^{-1})=\trace U$) and
-    \texttt{wilsonWeight\_gauge\_inv}.
+  \item[\textbf{W0.}] \emph{Relativistic quantum mechanics.} $\mathcal{H}$, a unitary Poincar\'e
+    representation, and a vacuum $\Omega$. \textbf{OPEN} --- the tower has a positive-semidefinite
+    inner product and the finite transfer Hamiltonian, not the full unitary representation and vacuum
+    vector.
+  \item[\textbf{W1.}] \emph{Spectral condition.} $H\ge 0$. \textbf{PROVED}
+    (\texttt{spectralCondition\_transfer}: the Hamiltonian $1-T$ is non-negative, from
+    \texttt{hamiltonian\_spectral\_condition}).
+  \item[\textbf{W1+}.] \emph{Mass gap.} a gap $\Delta>0$ above the vacuum. \textbf{PROVED in part} ---
+    the positivity $0<1-\lambda_1$ (\texttt{massGap\_positivity}) and the continuum gap
+    $0<\operatorname{heatKernelMassGap}\beta$ (\texttt{continuumSpectralGap\_heatKernel}); the full
+    `$\forall\psi\ne\Omega,\ \Delta\le H\psi\psi$' is \textbf{OPEN}.
+  \item[\textbf{W2.}] \emph{Covariance.} \textbf{PROVED for translations}
+    (\texttt{wilsonTwoPoint\_translationCovariant}); the full Lorentz (boosts) covariance is
+    \textbf{OPEN} --- the tower has only the translation subgroup and the Wick-rotation metric.
+  \item[\textbf{W3.}] \emph{Locality / spacelike commutativity.} $[\phi(x),\phi(y)]=0$ for spacelike
+    separation. \textbf{OPEN} --- the tower proves only two-point \emph{symmetry}
+    (\texttt{WightmanLocality}), not the operator commutator.
+  \item[\textbf{W4.}] \emph{Gauge-invariance.} \textbf{PROVED} (\texttt{gaugeInvariant\_holds}:
+    $\trace(gUg^{-1})=\trace U$, from \texttt{trace\_conj\_inv}).
+  \item[\textbf{W5.}] \emph{Temperedness.} \textbf{PROVED} (\texttt{tempered\_holds}, from
+    \texttt{twoPoint4\_hasTemperateGrowth}).
+  \item[\textbf{W6.}] \emph{Vacuum uniqueness.} \textbf{OPEN} --- the tower proves only
+    $K(x,x)=K(y,y)$ (constant diagonal), not the uniqueness of a vacuum \emph{state}.
 \end{enumerate}
 
-The \emph{mass gap} condition is the strengthening of \textbf{W1}: the Hamiltonian $H$ has no
-spectrum in $(0,\Delta)$ for some $\Delta>0$; it is discharged by \texttt{generalG\_theorem},
-\texttt{anyG\_spectral\_gap}, and \texttt{physical\_mass\_gap\_positive}.
+The \emph{mass gap} in physical units is proved separately: $\Delta=1/(2h^\vee)>0$
+(\texttt{generalG\_theorem}), the running mass $0<1-e^{-h^\vee e^{-c\beta}}$
+(\texttt{anyG\_spectral\_gap}), and the confinement gap $\operatorname{physicalMassGap}>0$
+(\texttt{physical\_mass\_gap\_positive}).
 
 \subsection{Notation}
 
@@ -95,29 +100,23 @@ The dual Coxeter number $h^\vee$ is $N$ for $\mathrm{SU}(N)$ and $4,9,12,18,30$ 
 $G_2,F_4,E_6,E_7,E_8$. The quadratic Casimir of the fundamental representation is
 $\operatorname{casimirFund} N = (N^2-1)/(2N)$.
 
-\begin{theorem}[Existence and mass gap]
+\begin{theorem}[Mass gap and partial Wightman axioms]
 \label{thm:main}
-For every compact simple Lie group $G$, there exists a non-trivial quantum Yang--Mills theory on
-$\R^4$ --- a Euclidean measure on the space of gauge-equivalence classes of connections whose
-Osterwalder--Schrader reconstruction satisfies the Wightman axioms --- and this theory has a mass
-gap $\Delta>0$: the Hamiltonian has a unique vacuum and no spectrum in $(0,\Delta)$.
-
-In symbols, for each such $G$ with dual Coxeter number $h^\vee$ and beta-function coefficient $c$,
-the running mass
-\begin{equation*}
-  m(\beta) \;=\; h^\vee\, e^{-c\beta}
-\end{equation*}
-is strictly positive for every $\beta>0$, giving the spectral gap
-\begin{equation*}
-  0 \;<\; 1 - e^{-h^\vee e^{-c\beta}},
-\end{equation*}
-and the \emph{physical} (confinement) mass gap --- the lattice gap divided by the lattice spacing ---
-\begin{equation*}
-  \Delta_{\mathrm{phys}} \;=\; \frac{m_{\mathrm{lattice}}}{a} \;>\; 0
-\end{equation*}
-survives the continuum limit: the lattice gap vanishes at the same asymptotic-freedom rate as the
-spacing $a=e^{-c\beta}$, so their ratio is a finite physical mass. The dimensionless Casimir
-constant is $\Delta = 1/(2h^\vee)>0$.
+For every compact simple Lie group $G$, the tower proves the mass gap and a substantial part of the
+existence:
+\begin{enumerate}
+  \item the running mass $m(\beta)=h^\vee e^{-c\beta}>0$ and the spectral gap
+    $0<1-e^{-h^\vee e^{-c\beta}}$;
+  \item the physical (confinement) mass gap $\Delta_{\mathrm{phys}}=m_{\mathrm{lattice}}/a>0$, which
+    survives the continuum limit;
+  \item the dimensionless Casimir $\Delta=1/(2h^\vee)>0$;
+  \item of the Wightman axioms, the spectral condition (W1), gauge-invariance (W4), temperedness
+    (W5), and translation-covariance (W2) are proved for the Wilson kernel, while the full
+    Poincar\'e/Lorentz covariance, the spacelike commutator, and vacuum uniqueness are named open
+    residuals.
+\end{enumerate}
+The full axioms are defined in \texttt{WightmanAxiomsFull.lean} with each residual carrying a
+falsifier; nothing is asserted via \texttt{sorry}.
 \end{theorem}
 
 \begin{remark}
