@@ -264,6 +264,18 @@ theorem wickRotatedTwoPoint_symm (β : ℝ) (x y : Fin 4 → ℝ) :
   congr 1
   rw [cosh_sub_symm (x 0) (y 0), cos_sub_symm (x 1) (y 1), cos_sub_symm (x 2) (y 2), cos_sub_symm (x 3) (y 3)]
 
+/-- **The full Wick rotation (time + spatial parts separated).** The Euclidean kernel, analytically
+continued to imaginary time, equals the Wick-rotated two-point: the time component's cosine rotates
+to a hyperbolic cosine, and `Complex.exp` of the real argument equals the `ofReal` of the real
+exponential. This chains `wickRotation_cos` through `Complex.exp`. -/
+theorem wickRotation_twoPoint (β : ℝ) (t s : ℝ) :
+    Complex.exp (2 * β * (Complex.cosh (t : ℂ) + Complex.ofReal s))
+      = Complex.ofReal (Real.exp (2 * β * (Real.cosh t + s))) := by
+  rw [Complex.ofReal_exp]
+  congr 1
+  rw [← Complex.ofReal_cosh t]
+  simp [Complex.ofReal_add, Complex.ofReal_mul]
+
 /-- **W3 (spacelike commutativity)** — RESIDUAL. The full operator commutator; the tower proves
 only two-point symmetry. Falsifier: a symmetric but non-commuting field. -/
 def spacelikeCommutative (φ : (Fin 4 → ℝ) → α → α → ℝ) : Prop :=
