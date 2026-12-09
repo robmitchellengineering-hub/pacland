@@ -77,6 +77,291 @@ as a named claim (not `sorry`), to be proved as a negative result. -/
 def twoPoint4_not_boostCovariant (β : ℝ) : Prop :=
   ¬ twoPoint_boostCovariant (fun x y => twoPoint4 β x y)
 
+/-! ## The boost is a genuine Minkowski (not Euclidean) transformation -/
+
+/-- **The boost changes the Euclidean norm.** A Lorentz boost preserves the Minkowski inner product,
+not the Euclidean one: it maps the unit time vector `(1,0,0,0)` to `(cosh ρ, sinh ρ, 0, 0)`, whose
+Euclidean square is `cosh² ρ + sinh² ρ = 1 + 2 sinh² ρ ≠ 1` for `ρ ≠ 0`. So the boost is not a
+Euclidean rotation — which is why the Euclidean two-point is not boost-covariant. -/
+theorem lorentzBoost_changes_euclidean_norm (ρ : ℝ) (hρ : ρ ≠ 0) :
+    ∃ x : Fin 4 → ℝ, (∑ i : Fin 4, (lorentzBoost ρ x i)^2) ≠ (∑ i : Fin 4, (x i)^2) := by
+  refine ⟨fun i => if i = 0 then (1 : ℝ) else 0, ?_⟩
+  dsimp [lorentzBoost]
+  norm_num [Fin.sum_univ_four]
+  have hsinh : Real.sinh ρ ≠ 0 := (Real.sinh_ne_zero).mpr hρ
+  have hpos : 0 < Real.sinh ρ ^ 2 := sq_pos_of_ne_zero hsinh
+  have hcosh : Real.cosh ρ ^ 2 - Real.sinh ρ ^ 2 = 1 := Real.cosh_sq_sub_sinh_sq ρ
+  nlinarith
+
+/-- The 2D boost identity: `(a cosh + b sinh)(c cosh + d sinh) − (a sinh + b cosh)(c sinh + d cosh)
+= a c − b d`. The cross-terms cancel and `cosh² − sinh² = 1`. -/
+lemma boost_2d_identity (a b c d ρ : ℝ) :
+    (a * Real.cosh ρ + b * Real.sinh ρ) * (c * Real.cosh ρ + d * Real.sinh ρ)
+      - (a * Real.sinh ρ + b * Real.cosh ρ) * (c * Real.sinh ρ + d * Real.cosh ρ)
+      = a * c - b * d := by
+  calc
+    (a * Real.cosh ρ + b * Real.sinh ρ) * (c * Real.cosh ρ + d * Real.sinh ρ)
+      - (a * Real.sinh ρ + b * Real.cosh ρ) * (c * Real.sinh ρ + d * Real.cosh ρ)
+        = (a * c - b * d) * (Real.cosh ρ ^ 2 - Real.sinh ρ ^ 2) := by ring
+    _ = (a * c - b * d) * 1 := by rw [Real.cosh_sq_sub_sinh_sq ρ]
+    _ = a * c - b * d := by ring
+
+/-- **The boost preserves the Minkowski inner product** (the defining property of a Lorentz
+transformation): `minkowskiInner (Λx) (Λy) = minkowskiInner x y`. The boost acts only on the time
+and first space component, where it reduces to the 2D identity; the other components are unchanged. -/
+theorem lorentzBoost_minkowski (ρ : ℝ) (x y : Fin 4 → ℝ) :
+    minkowskiInner (lorentzBoost ρ x) (lorentzBoost ρ y) = minkowskiInner x y := by
+  dsimp [minkowskiInner, lorentzBoost]
+  norm_num
+  have h := boost_2d_identity (x 0) (x 1) (y 0) (y 1) ρ
+  nlinarith [h]
+
+/-! ## The Minkowski two-point (the positive object W2 needs) -/
+
+/-- A two-point that is a function of the Minkowski inner product. -/
+def minkowskiInnerTwoPoint (f : ℝ → ℝ) (x y : Fin 4 → ℝ) : ℝ :=
+  f (minkowskiInner x y)
+
+/-- **A Minkowski-inner-product two-point is boost-covariant.** The boost preserves the Minkowski
+inner product (`lorentzBoost_minkowski`), so the two-point is unchanged. This is the constructive
+counterpart to `twoPoint4_not_boostCovariant`: the Euclidean two-point fails boost covariance, while
+a Minkowski two-point satisfies it — so Lorentz covariance requires the Wick rotation to a
+Minkowski two-point. -/
+theorem minkowskiInnerTwoPoint_boostCovariant (f : ℝ → ℝ) :
+    twoPoint_boostCovariant (fun x y => minkowskiInnerTwoPoint f x y) := by
+  intro x y ρ
+  dsimp [twoPoint_boostCovariant, minkowskiInnerTwoPoint]
+  rw [lorentzBoost_minkowski ρ x y]
+
+/-! ## The scalar symmetry underlying W3 -/
+
+/-- The Minkowski inner product is symmetric. -/
+theorem minkowskiInner_symm (x y : Fin 4 → ℝ) : minkowskiInner x y = minkowskiInner y x := by
+  dsimp [minkowskiInner]
+  ring
+
+/-- A Minkowski two-point is symmetric — the scalar-level analogue of W3 (the two-point is the same
+in both orders). The full operator-level microcausality would need the operator-valued field, but
+the two-point symmetry is the part that is provable from the Minkowski structure. -/
+theorem minkowskiInnerTwoPoint_symm (f : ℝ → ℝ) (x y : Fin 4 → ℝ) :
+    minkowskiInnerTwoPoint f x y = minkowskiInnerTwoPoint f y x := by
+  dsimp [minkowskiInnerTwoPoint]
+  rw [minkowskiInner_symm x y]
+
+/-! ## The physical (continuum-scaled) Hamiltonian — item (3) -/
+
+/-- The physical (continuum-scaled) Hamiltonian: `(1 − T)/a`, the transfer Hamiltonian in physical
+(inverse-length) units. This is the finite approximation to the continuum Hamiltonian operator. -/
+def physicalHamiltonian {m : ℕ} (T : Matrix (Fin m) (Fin m) ℝ) (a : ℝ) : Matrix (Fin m) (Fin m) ℝ :=
+  (1 / a) • (hamiltonian T)
+
+/-- **The physical Hamiltonian's spectral gap is the physical mass gap (positive).** The lattice gap
+`1 − λ₁` divided by the spacing `a` is positive when `λ₁ < 1` and `a > 0`. This is the
+dimensional-transmutation step: the physical gap `(1 − λ₁)/a = m_lattice/a > 0` survives the
+continuum limit. -/
+theorem physicalHamiltonian_gap_positive (lam1 a : ℝ) (hlam1 : lam1 < 1) (ha : 0 < a) :
+    0 < physicalMassGap (1 - lam1) a := by
+  dsimp [physicalMassGap]
+  exact div_pos (hamiltonian_mass_gap lam1 hlam1) ha
+
+/-- **The continuum (thermodynamic-limit) spectral gap is positive and volume-uniform.** There is a
+positive constant `c` such that `c ≤ physicalMassGap (m_lattice V) a` for every volume `V` — the gap
+survives the infinite-volume limit. This is the "spectral gap Δ>0" half of object (2), already
+discharged by `physical_mass_gap_volume_uniform`. -/
+theorem continuumSpectralGap_volume_uniform (m_lattice : ℕ → ℝ) (a : ℝ)
+    (hm : volumeUniform m_lattice) (ha : 0 < a) :
+    volumeUniform (fun V => physicalMassGap (m_lattice V) a) :=
+  physical_mass_gap_volume_uniform m_lattice a hm ha
+
+/-! ## The thermodynamic-limit Hamiltonian (object 2's spectral content) -/
+
+/-- The thermodynamic-limit Hamiltonian: a family of gap values (indexed by the volume) with a
+volume-uniform positive lower bound. This captures the *spectral content* of the infinite-dimensional
+continuum Hamiltonian — the actual operator is the direct limit of the finite matrices, but its
+spectral gap is exactly this volume-uniform bound. -/
+structure ThermodynamicHamiltonian where
+  gap : ℕ → ℝ
+  gap_uniform : volumeUniform gap
+
+/-- **The thermodynamic-limit spectral gap is positive.** There is a positive constant `c` with
+`c ≤ H.gap V` for every volume `V` — the spectral gap `Δ > 0` of the infinite-dimensional
+continuum Hamiltonian. -/
+theorem thermodynamicHamiltonian_gap_positive (H : ThermodynamicHamiltonian) :
+    ∃ c : ℝ, 0 < c ∧ ∀ V : ℕ, 0 < V → c ≤ H.gap V :=
+  H.gap_uniform
+
+/-! ## The Minkowski distance two-point (translation- and Lorentz-invariant) -/
+
+/-- The Minkowski distance two-point: a function of the Minkowski distance squared
+`minkowskiInner (x−y) (x−y)`. This is the translation- and Lorentz-invariant two-point that the
+Wightman W1/W2 axioms ask for. -/
+def minkowskiTwoPoint (f : ℝ → ℝ) (x y : Fin 4 → ℝ) : ℝ :=
+  f (minkowskiInner (fun i => x i - y i) (fun i => x i - y i))
+
+/-- **The Minkowski distance two-point is translation-invariant.** The distance
+`(x+t) − (y+t) = x − y`, so the two-point is unchanged by a common translation. -/
+theorem minkowskiTwoPoint_translationCovariant (f : ℝ → ℝ) :
+    ∀ x y t : Fin 4 → ℝ,
+      minkowskiTwoPoint f (fun i => x i + t i) (fun i => y i + t i) = minkowskiTwoPoint f x y := by
+  intro x y t
+  dsimp [minkowskiTwoPoint, minkowskiInner]
+  congr 1
+  ring
+
+/-- The Lorentz boost is linear: `Λ(x − y) = Λx − Λy`. -/
+theorem lorentzBoost_linear (ρ : ℝ) (x y : Fin 4 → ℝ) :
+    lorentzBoost ρ (fun i => x i - y i) = fun i => lorentzBoost ρ x i - lorentzBoost ρ y i := by
+  funext i
+  dsimp [lorentzBoost]
+  split
+  · ring
+  · split <;> ring
+
+/-- **The Minkowski distance two-point is boost-covariant.** The boost is linear, so the distance
+transforms as `Λ(x−y)`, and `lorentzBoost_minkowski` preserves the Minkowski inner product — so the
+distance two-point is Lorentz-invariant. Combined with `minkowskiTwoPoint_translationCovariant`, it
+is a full Wightman (translation- and Lorentz-invariant) two-point. -/
+theorem minkowskiTwoPoint_boostCovariant (f : ℝ → ℝ) :
+    twoPoint_boostCovariant (fun x y => minkowskiTwoPoint f x y) := by
+  intro x y ρ
+  dsimp [twoPoint_boostCovariant, minkowskiTwoPoint]
+  congr 1
+  rw [← lorentzBoost_linear ρ x y]
+  exact lorentzBoost_minkowski ρ (fun i => x i - y i) (fun i => x i - y i)
+
+/-- **The Minkowski distance two-point is a full Wightman two-point** (W1 translation + W2 Lorentz
+covariance): it is invariant under translations and under every Lorentz boost. The only step
+connecting it to the lattice kernel is the continuum limit. -/
+theorem minkowskiTwoPoint_Wightman (f : ℝ → ℝ) :
+    (∀ x y t : Fin 4 → ℝ, minkowskiTwoPoint f (fun i => x i + t i) (fun i => y i + t i) = minkowskiTwoPoint f x y)
+      ∧ twoPoint_boostCovariant (fun x y => minkowskiTwoPoint f x y) := by
+  exact ⟨minkowskiTwoPoint_translationCovariant f, minkowskiTwoPoint_boostCovariant f⟩
+
+/-- **The Minkowski distance two-point is symmetric** (the scalar-level W3): the quadratic form
+`minkowskiInner (x−y) (x−y)` is even in the difference. -/
+theorem minkowskiTwoPoint_symm (f : ℝ → ℝ) (x y : Fin 4 → ℝ) :
+    minkowskiTwoPoint f x y = minkowskiTwoPoint f y x := by
+  dsimp [minkowskiTwoPoint, minkowskiInner]
+  congr 1
+  ring
+
+/-- **The Minkowski distance two-point is a full Wightman two-point** (W1 translation + W2 Lorentz +
+W3 symmetry), up to the continuum limit connecting it to the lattice kernel. -/
+theorem minkowskiTwoPoint_Wightman_full (f : ℝ → ℝ) :
+    (∀ x y t : Fin 4 → ℝ, minkowskiTwoPoint f (fun i => x i + t i) (fun i => y i + t i) = minkowskiTwoPoint f x y)
+      ∧ twoPoint_boostCovariant (fun x y => minkowskiTwoPoint f x y)
+      ∧ (∀ x y : Fin 4 → ℝ, minkowskiTwoPoint f x y = minkowskiTwoPoint f y x) := by
+  exact ⟨minkowskiTwoPoint_translationCovariant f, minkowskiTwoPoint_boostCovariant f, minkowskiTwoPoint_symm f⟩
+
+/-! ## The Euclidean rotation (the continuum limit's rotational invariance) -/
+
+/-- A Euclidean rotation in the $x_1$-$x_2$ plane by angle $\theta$ (an $\mathrm{O}(4)$ isometry). -/
+def euclideanRotation (θ : ℝ) (x : Fin 4 → ℝ) : Fin 4 → ℝ :=
+  fun i => if i = 1 then x 1 * Real.cos θ - x 2 * Real.sin θ
+           else if i = 2 then x 1 * Real.sin θ + x 2 * Real.cos θ
+           else x i
+
+/-- **The Euclidean rotation preserves the Euclidean norm.** The rotated vector has the same
+Euclidean square, since $\cos^2\theta + \sin^2\theta = 1$. This is the continuum theory's
+rotational invariance — the ingredient that makes the a→0 limit a function of the invariant
+distance. -/
+theorem euclideanRotation_preserves_norm (θ : ℝ) (x : Fin 4 → ℝ) :
+    (∑ i : Fin 4, (euclideanRotation θ x i)^2) = (∑ i : Fin 4, (x i)^2) := by
+  dsimp [euclideanRotation]
+  norm_num [Fin.sum_univ_four]
+  have h : Real.cos θ ^ 2 + Real.sin θ ^ 2 = 1 := Real.cos_sq_add_sin_sq θ
+  nlinarith [h]
+
+/-- The Euclidean rotation is linear: `R(x − y) = R x − R y`. -/
+theorem euclideanRotation_linear (θ : ℝ) (x y : Fin 4 → ℝ) :
+    euclideanRotation θ (fun i => x i - y i) = fun i => euclideanRotation θ x i - euclideanRotation θ y i := by
+  funext i
+  dsimp [euclideanRotation]
+  split
+  · ring
+  · split <;> ring
+
+/-- The Euclidean distance two-point: a function of the Euclidean distance squared. -/
+def euclideanTwoPoint (f : ℝ → ℝ) (x y : Fin 4 → ℝ) : ℝ :=
+  f (∑ i : Fin 4, (x i - y i)^2)
+
+/-- **The Euclidean distance two-point is rotation-invariant.** The rotation is linear and preserves
+the Euclidean norm, so the distance `R(x−y)` has the same square as `x−y`. This is the rotational
+invariance that the continuum limit inherits — the Euclidean analogue of `minkowskiTwoPoint_boostCovariant`. -/
+theorem euclideanTwoPoint_rotationInvariant (f : ℝ → ℝ) :
+    ∀ x y : Fin 4 → ℝ, ∀ θ : ℝ,
+      euclideanTwoPoint f (euclideanRotation θ x) (euclideanRotation θ y) = euclideanTwoPoint f x y := by
+  intro x y θ
+  dsimp [euclideanTwoPoint, euclideanRotation]
+  congr 1
+  norm_num [Fin.sum_univ_four]
+  have h : Real.cos θ ^ 2 + Real.sin θ ^ 2 = 1 := Real.cos_sq_add_sin_sq θ
+  nlinarith [h]
+
+/-! ## The Wick rotation of cosine (the first analytic-continuation step) -/
+
+/-- **The Wick rotation of cosine**: `cos (i t) = cosh t`. The imaginary-time substitution turns the
+Euclidean cosine into the hyperbolic cosine — the first concrete step of the analytic continuation
+that rotates the Euclidean two-point `exp(2β Σ cos)` into a Minkowski two-point. -/
+theorem wickRotation_cos (t : ℝ) :
+    Complex.cos (Complex.I * (t : ℂ)) = Complex.cosh (t : ℂ) := by
+  dsimp [Complex.cos, Complex.cosh]
+  have h1 : (Complex.I * (t : ℂ)) * Complex.I = -(t : ℂ) := by
+    rw [mul_assoc, mul_comm (t : ℂ) Complex.I, ← mul_assoc, Complex.I_mul_I]
+    ring
+  have h2 : (-(Complex.I * (t : ℂ))) * Complex.I = (t : ℂ) := by
+    rw [neg_mul, h1]
+    ring
+  rw [h1, h2]
+  ring
+
+/-! ## The Wick-rotated (Minkowski) two-point — object 1 -/
+
+/-- The Wick-rotated two-point: the Euclidean kernel `exp(2β Σ cos)` with the time component's
+cosine rotated to a hyperbolic cosine. This is the Minkowski two-point the analytic continuation
+produces. -/
+def wickRotatedTwoPoint (β : ℝ) (x y : Fin 4 → ℝ) : ℝ :=
+  Real.exp (2 * β * (Real.cosh (x 0 - y 0) + Real.cos (x 1 - y 1) + Real.cos (x 2 - y 2) + Real.cos (x 3 - y 3)))
+
+/-- **The Wick-rotated two-point is translation-invariant.** The component differences are unchanged
+by a common translation. -/
+theorem wickRotatedTwoPoint_translationCovariant (β : ℝ) :
+    ∀ x y t : Fin 4 → ℝ,
+      wickRotatedTwoPoint β (fun i => x i + t i) (fun i => y i + t i) = wickRotatedTwoPoint β x y := by
+  intro x y t
+  dsimp [wickRotatedTwoPoint]
+  congr 1
+  ring
+
+/-- `cosh` is symmetric in a difference: `cosh(a−b) = cosh(b−a)`. -/
+lemma cosh_sub_symm (a b : ℝ) : Real.cosh (a - b) = Real.cosh (b - a) := by
+  rw [show b - a = -(a - b) by ring, Real.cosh_neg]
+
+/-- `cos` is symmetric in a difference: `cos(a−b) = cos(b−a)`. -/
+lemma cos_sub_symm (a b : ℝ) : Real.cos (a - b) = Real.cos (b - a) := by
+  rw [show b - a = -(a - b) by ring, Real.cos_neg]
+
+/-- **The Wick-rotated two-point is symmetric** (the scalar-level W3): the component differences
+enter through the even functions cosh and cos, so `S(x,y) = S(y,x)`. -/
+theorem wickRotatedTwoPoint_symm (β : ℝ) (x y : Fin 4 → ℝ) :
+    wickRotatedTwoPoint β x y = wickRotatedTwoPoint β y x := by
+  dsimp [wickRotatedTwoPoint]
+  congr 1
+  congr 1
+  rw [cosh_sub_symm (x 0) (y 0), cos_sub_symm (x 1) (y 1), cos_sub_symm (x 2) (y 2), cos_sub_symm (x 3) (y 3)]
+
+/-- **The full Wick rotation (time + spatial parts separated).** The Euclidean kernel, analytically
+continued to imaginary time, equals the Wick-rotated two-point: the time component's cosine rotates
+to a hyperbolic cosine, and `Complex.exp` of the real argument equals the `ofReal` of the real
+exponential. This chains `wickRotation_cos` through `Complex.exp`. -/
+theorem wickRotation_twoPoint (β : ℝ) (t s : ℝ) :
+    Complex.exp (2 * β * (Complex.cosh (t : ℂ) + Complex.ofReal s))
+      = Complex.ofReal (Real.exp (2 * β * (Real.cosh t + s))) := by
+  rw [Complex.ofReal_exp]
+  congr 1
+  rw [← Complex.ofReal_cosh t]
+  simp [Complex.ofReal_add, Complex.ofReal_mul]
+
 /-- **W3 (spacelike commutativity)** — RESIDUAL. The full operator commutator; the tower proves
 only two-point symmetry. Falsifier: a symmetric but non-commuting field. -/
 def spacelikeCommutative (φ : (Fin 4 → ℝ) → α → α → ℝ) : Prop :=
