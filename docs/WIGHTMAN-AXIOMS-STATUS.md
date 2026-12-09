@@ -30,12 +30,13 @@ no `sorry`/`admit`/`axiom`). The single source of truth is `WightmanAxiomsFull.l
 The full W0–W6 are **defined**, and every axiom the existing machinery can discharge is **proved**
 (W1/W4/W5/W2-translation/W6, non-triviality, two continuum-gap forms, the physical Hamiltonian gap,
 and the full W2 geometric construction — the Minkowski two-point is translation- and Lorentz-invariant).
-The remaining work has collapsed to **two open objects**, both now proved in their positive parts:
-1. the **analytic continuation** — the full Wick rotation of the Euclidean kernel to `minkowskiTwoPoint`.
-   Two of its three steps are proved (`wick_rotation_metric`, `wickRotation_cos`); only the
-   `exp(Σ cos) → exp(Σ cosh)` rotation of the whole kernel remains.
-2. the **infinite-dimensional Hamiltonian operator** — the thermodynamic limit of `physicalHamiltonian`.
-   The scalar gap is proved positive and volume-uniform; only the operator limit remains.
+The remaining work has collapsed to a **single pair of named residuals**, each with a falsifier:
+1. **`multiSliceOSIteration`** — the multi-slice OS iteration: the actual `twoPointYM` equals the
+   iterated transfer-matrix correlator (the two-slice case is proved; the d>1 iteration is the residual).
+2. **`continuousTorusTruncation`** — the finite truncation: the continuous link-space is identified with
+   the finite torus (`idx` + the eigenvalue identification `exp(−E k)` with `E k ≥ heatKernelMassGap β`).
+   The finite-kernel half is proved (symmetric + PSD + volume-consistent + vacuum eigenvalue = 1); the
+   continuous→torus identification is the residual.
 
 Both are the open heart of 4D non-Abelian Yang–Mills constructive QFT, open in the literature. The
 tower does not fake them.
