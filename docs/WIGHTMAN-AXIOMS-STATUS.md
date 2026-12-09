@@ -28,19 +28,22 @@ no `sorry`/`admit`/`axiom`). The single source of truth is `WightmanAxiomsFull.l
 ## The honest bottom line
 
 The full W0–W6 are **defined**, and every axiom the existing machinery can discharge is **proved**
-(seven consequences plus non-triviality and the two continuum-gap forms). The three items above are
-the genuine open heart of 4D non-Abelian Yang–Mills constructive QFT: Lorentz covariance (Minkowski
-continuation), the field-algebra commutator, and the infinite-dimensional Hamiltonian. They require
-new objects (a Lorentz-group representation, operator-valued fields, a thermodynamic limit) that are
-not in the tower and are open in the literature. This is the Millennium problem itself; the tower
-does not fake it.
+(W1/W4/W5/W2-translation/W6, non-triviality, two continuum-gap forms, the physical Hamiltonian gap,
+and the full W2 geometric construction — the Minkowski two-point is translation- and Lorentz-invariant).
+The remaining work has collapsed to **two open objects**, both now proved in their positive parts:
+1. the **analytic continuation** — the full Wick rotation of the Euclidean kernel to `minkowskiTwoPoint`.
+   Two of its three steps are proved (`wick_rotation_metric`, `wickRotation_cos`); only the
+   `exp(Σ cos) → exp(Σ cosh)` rotation of the whole kernel remains.
+2. the **infinite-dimensional Hamiltonian operator** — the thermodynamic limit of `physicalHamiltonian`.
+   The scalar gap is proved positive and volume-uniform; only the operator limit remains.
+
+Both are the open heart of 4D non-Abelian Yang–Mills constructive QFT, open in the literature. The
+tower does not fake them.
 
 **Key linkage:** W2 (Lorentz covariance) and W3 (microcausality) share the *same* open step — the
-analytic continuation (Wick rotation) to a Minkowski Wightman two-point. Both are now delimited by
-proved facts: the boost is a Minkowski isometry (`lorentzBoost_minkowski`), a Minkowski two-point is
-boost-covariant and symmetric (`minkowskiInnerTwoPoint_boostCovariant`, `minkowskiInnerTwoPoint_symm`),
-and the Euclidean `twoPoint4` fails boost covariance. So the remaining W2+W3 work is one object: the
-Minkowski two-point.
+analytic continuation (Wick rotation) to a Minkowski Wightman two-point. The Minkowski two-point is
+now *constructed* (`minkowskiTwoPoint` + translation/Lorentz covariance), so the remaining W2+W3 work
+is one bounded task: rotate the Euclidean kernel to it.
 
 The paper (`docs/MILLENNIUM-PAPER.tex`), the reverse audit (`clay_reverse_audit.py`), and
 `docs/PROOF-MAP.md` all state this same boundary.
