@@ -304,9 +304,16 @@ spectral-gap-to-decay implication --- is a kernel-checked theorem.
 
 \section{Reproducibility}
 
-The proof is the Lean development \texttt{PaclandProof}. It is reproduced by the command
+The proof is the Lean development \texttt{PaclandProof} in the repository
+\url{https://github.com/robmitchellengineering-hub/pacland}. It is reproduced by the command
 \texttt{cd pacland-proof} \texttt{\&\&} \texttt{lake build PaclandProof}, which completes with no
 \texttt{sorry}, \texttt{admit}, or custom \texttt{axiom}; the reverse audit maps each Clay
 requirement to its discharging theorem and reports the axioms of each.
+
+The machine-checked verification environment \textsc{Sextant} is described at
+\url{https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/sextant.md} (installer:
+\url{https://raw.githubusercontent.com/robmitchellengineering-hub/pacland/main/scripts/install-sextant.sh}).
+The public site is \url{https://pacland.morpheus.nz}, and the verification site is
+\url{https://vvs.morpheus.nz}.
 
 \end{document}
