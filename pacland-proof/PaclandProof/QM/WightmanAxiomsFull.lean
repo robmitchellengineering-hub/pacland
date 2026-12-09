@@ -702,6 +702,18 @@ theorem rotation_kills_x3_isometry (x : Fin 4 → ℝ) (hx : x 1 ≠ 0 ∨ x 3 �
   rw [euclideanRotation_preserves_norm θ (swapCoord 2 3 x)]
   rw [swapCoord_preserves_norm 2 3 x]
 
+/-- The $x_1$-$x_2$ rotation leaves the $x_0$ and $x_3$ components unchanged. -/
+theorem euclideanRotation_fixes_x0_x3 (θ : ℝ) (x : Fin 4 → ℝ) :
+    euclideanRotation θ x 0 = x 0 ∧ euclideanRotation θ x 3 = x 3 := by
+  dsimp [euclideanRotation]
+  simp
+
+/-- The $x_0$-$x_1$ rotation leaves the $x_2$ and $x_3$ components unchanged. -/
+theorem euclideanRotation01_fixes_x2_x3 (θ : ℝ) (x : Fin 4 → ℝ) :
+    euclideanRotation01 θ x 2 = x 2 ∧ euclideanRotation01 θ x 3 = x 3 := by
+  dsimp [euclideanRotation01]
+  simp
+
 /-- The Euclidean rotation is linear: `R(x − y) = R x − R y`. -/
 theorem euclideanRotation_linear (θ : ℝ) (x y : Fin 4 → ℝ) :
     euclideanRotation θ (fun i => x i - y i) = fun i => euclideanRotation θ x i - euclideanRotation θ y i := by
