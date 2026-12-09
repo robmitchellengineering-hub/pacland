@@ -815,6 +815,73 @@ theorem reduce_to_x0_axis_invariant (f : (Fin 4 → ℝ) → ℝ)
       · by_contra h; exact h2 (Or.inr h)
       · by_contra h; exact h3 (Or.inr h)
 
+/-- A vector supported on the $x_0$ axis equals its standard form $(x_0, 0, 0, 0)$. -/
+theorem x0_axis_eq_standard (x : Fin 4 → ℝ) (h1 : x 1 = 0) (h2 : x 2 = 0) (h3 : x 3 = 0) :
+    x = fun i => if i = 0 then x 0 else 0 := by
+  funext i
+  fin_cases i <;> simp [h1, h2, h3]
+
+/-- The $\pi$ rotation in the $x_0$-$x_1$ plane flips the sign of an $x_0$-axis vector. -/
+theorem pi_flips_x0 (r : ℝ) :
+    euclideanRotation01 Real.pi (fun i => if i = 0 then r else 0) = fun i => if i = 0 then -r else 0 := by
+  funext i
+  fin_cases i <;> simp [euclideanRotation01, Real.cos_pi, Real.sin_pi]
+
+/-- **The full "invariant = function of the distance" theorem:** a function invariant under the full
+Euclidean rotation group is a function of the full Euclidean norm — so the rotational average is a
+function of the invariant distance. -/
+theorem fullRotationInvariant_eq_norm (f : (Fin 4 → ℝ) → ℝ)
+    (hrot : ∀ θ x, f (euclideanRotation θ x) = f x)
+    (hrot01 : ∀ θ x, f (euclideanRotation01 θ x) = f x)
+    (hswap : ∀ i j x, f (swapCoord i j x) = f x) :
+    ∀ x y : Fin 4 → ℝ, (∑ i : Fin 4, x i^2) = ∑ i : Fin 4, y i^2 → f x = f y := by
+  intro x y hxy
+  rcases reduce_to_x0_axis_invariant f hrot hrot01 hswap x with ⟨x', hx1, hx2, hx3, hfx, hxi⟩
+  rcases reduce_to_x0_axis_invariant f hrot hrot01 hswap y with ⟨y', hy1, hy2, hy3, hfy, hyi⟩
+  have hx0_sq : x' 0 ^ 2 = ∑ i : Fin 4, x i^2 := by
+    have hsum_eq : (∑ i : Fin 4, x' i^2) = x' 0 ^ 2 := by
+      rw [Fin.sum_univ_four]
+      simp [hx1, hx2, hx3]
+    exact hsum_eq.symm.trans hxi
+  have hy0_sq : y' 0 ^ 2 = ∑ i : Fin 4, y i^2 := by
+    have hsum_eq : (∑ i : Fin 4, y' i^2) = y' 0 ^ 2 := by
+      rw [Fin.sum_univ_four]
+      simp [hy1, hy2, hy3]
+    exact hsum_eq.symm.trans hyi
+  have hx0y0 : x' 0 ^ 2 = y' 0 ^ 2 := by rw [hx0_sq, hy0_sq, hxy]
+  rcases (sq_eq_sq_iff_eq_or_eq_neg.mp hx0y0) with h | h
+  · have hstd : (fun i : Fin 4 => if i = 0 then x' 0 else 0) = (fun i : Fin 4 => if i = 0 then y' 0 else 0) := by
+      funext i; simp [h]
+    have hx'std : f x' = f (fun i => if i = 0 then x' 0 else 0) := by
+      exact congrArg f (x0_axis_eq_standard x' hx1 hx2 hx3)
+    have hy'std : f y' = f (fun i => if i = 0 then y' 0 else 0) := by
+      exact congrArg f (x0_axis_eq_standard y' hy1 hy2 hy3)
+    calc
+      f x = f x' := hfx
+      _ = f (fun i => if i = 0 then x' 0 else 0) := hx'std
+      _ = f (fun i => if i = 0 then y' 0 else 0) := congrArg f hstd
+      _ = f y' := hy'std.symm
+      _ = f y := hfy.symm
+  · have hflip : f (fun i => if i = 0 then x' 0 else 0) = f (fun i => if i = 0 then y' 0 else 0) := by
+      have hrotpi : f (euclideanRotation01 Real.pi (fun i => if i = 0 then x' 0 else 0))
+          = f (fun i => if i = 0 then x' 0 else 0) := hrot01 Real.pi (fun i => if i = 0 then x' 0 else 0)
+      have hvec : euclideanRotation01 Real.pi (fun i => if i = 0 then x' 0 else 0)
+          = fun i => if i = 0 then y' 0 else 0 := by
+        rw [pi_flips_x0 (x' 0)]
+        funext i; simp [h]
+      rw [hvec] at hrotpi
+      exact hrotpi.symm
+    have hx'std : f x' = f (fun i => if i = 0 then x' 0 else 0) := by
+      exact congrArg f (x0_axis_eq_standard x' hx1 hx2 hx3)
+    have hy'std : f y' = f (fun i => if i = 0 then y' 0 else 0) := by
+      exact congrArg f (x0_axis_eq_standard y' hy1 hy2 hy3)
+    calc
+      f x = f x' := hfx
+      _ = f (fun i => if i = 0 then x' 0 else 0) := hx'std
+      _ = f (fun i => if i = 0 then y' 0 else 0) := hflip
+      _ = f y' := hy'std.symm
+      _ = f y := hfy.symm
+
 
 /-- The Euclidean rotation is linear: `R(x − y) = R x − R y`. -/
 theorem euclideanRotation_linear (θ : ℝ) (x y : Fin 4 → ℝ) :
