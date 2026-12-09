@@ -70,13 +70,13 @@ or \textbf{OPEN} (a named residual with a falsifier, not a `sorry`):
     $0<\operatorname{heatKernelMassGap}\beta$ (\texttt{continuumSpectralGap\_heatKernel}); the full
     `$\forall\psi\ne\Omega,\ \Delta\le H\psi\psi$' is \textbf{OPEN}.
   \item[\textbf{W2.}] \emph{Covariance.} \textbf{PROVED for translations}
-    (\texttt{wilsonTwoPoint\_translationCovariant}). The Lorentz-boost structure is now fully
-    characterized: the boost is a Minkowski isometry, not a Euclidean symmetry
-    (\texttt{lorentzBoost\_minkowski}, \texttt{lorentzBoost\_changes\_euclidean\_norm}), a Minkowski
-    two-point satisfies boost covariance (\texttt{minkowskiInnerTwoPoint\_boostCovariant}), and the
-    Euclidean \texttt{twoPoint4} fails it (\texttt{twoPoint4\_not\_boostCovariant}). The full boost
-    covariance is \textbf{OPEN} only for the analytic continuation (the Wick rotation to an actual
-    Minkowski two-point).
+    (\texttt{wilsonTwoPoint\_translationCovariant}) and \textbf{constructed for boosts}: the tower
+    builds a full translation- and Lorentz-invariant two-point \texttt{minkowskiTwoPoint}
+    (\texttt{minkowskiTwoPoint\_translationCovariant}, \texttt{minkowskiTwoPoint\_boostCovariant}),
+    proves the boost is a Minkowski isometry (\texttt{lorentzBoost\_minkowski}) not a Euclidean
+    symmetry (\texttt{lorentzBoost\_changes\_euclidean\_norm}), and proves the Euclidean
+    \texttt{twoPoint4} fails boost covariance. The only open step is the analytic continuation (the
+    Wick rotation of the actual YM kernel to \texttt{minkowskiTwoPoint}).
   \item[\textbf{W3.}] \emph{Locality / spacelike commutativity.} $[\phi(x),\phi(y)]=0$ for spacelike
     separation. \textbf{OPEN} --- the tower proves only two-point \emph{symmetry}
     (\texttt{WightmanLocality}), not the operator commutator.
