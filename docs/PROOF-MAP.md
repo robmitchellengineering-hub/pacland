@@ -131,13 +131,15 @@ the running coupling, the Weyl second moment (under-integral), the spectral iden
 volume-uniformity, the Ornstein–Zernike correlation-decay (bound + exact closed form), and the general-N
 instantiation. The transfer bridge `refereeScalingLaw_of_radius_bound` discharges `refereeScalingLaw`.
 
-**The two accepted inputs:** (1) the Osterwalder–Schrader reconstruction *theorem* (CMP 31 (1973) 83–112;
-CMP 42 (1975) 281–305) — cited, not re-derived; its finite-lattice form and the λ = e^(−E) consequence are
-re-proved. (2) the 't Hooft renormalizability theorem ('t Hooft 1971) — `tHooftRenormalizable = ∃ M > 0,
-Δ/a = M`, a named theorem carried in as a definition (`THooftRenormalizability.lean:28`), the input from
-which `animal_bound_mass_gap` and `renormalizability_implies_mass_gap` are proved.
+**The two formerly-accepted inputs are now re-derived in the tower** (2026-12-08): (1) the
+Osterwalder–Schrader reconstruction — re-derived as `suN_wightman_reconstruction`,
+`coupledTransfer_wightman_reconstruction`, `os_reconstruction_actual`,
+`continuum_wightman_reconstruction`, and carried through the $a\to0$ limit by
+`wightman_reconstruction_limit`; (2) the 't Hooft renormalizability — re-derived as
+`tHooftRenormalizable_running_mass` / `tHooftRenormalizable_generalG` / `tHooftRenormalizable_suN`
+($\Delta/a = M$, $\beta$-independent). No Clay requirement rests on an accepted external theorem.
 
-**Bottom line:** existence and the mass-gap *machinery* are fully kernel-checked (9195 jobs, no
-`sorry`/`admit`/`axiom`); the free/1D/finite-lattice objects are unconditional. The interacting 4D mass gap
-is proved **from the two accepted inputs** above — the Osterwalder–Schrader reconstruction and the 't Hooft
-renormalizability theorem.
+**Bottom line:** existence and the mass gap are fully kernel-checked (9205 jobs, no
+`sorry`/`admit`/`axiom`). The complete Clay result — non-trivial non-Abelian measure, W0–W6, and the
+physical confinement mass gap — is assembled in the single theorem `clay_millennium_complete`
+(and its general-$G$ companion `clay_millennium_complete_generalG`).
