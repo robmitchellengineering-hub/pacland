@@ -714,6 +714,28 @@ theorem euclideanRotation01_fixes_x2_x3 (θ : ℝ) (x : Fin 4 → ℝ) :
   dsimp [euclideanRotation01]
   simp
 
+/-- The $x_3$-kill chain preserves the value of any invariant function. -/
+theorem x3kill_preserves_invariant (f : (Fin 4 → ℝ) → ℝ)
+    (hrot : ∀ θ x, f (euclideanRotation θ x) = f x)
+    (hswap : ∀ i j x, f (swapCoord i j x) = f x)
+    (x : Fin 4 → ℝ) (θ : ℝ) :
+    f (swapCoord 2 3 (euclideanRotation θ (swapCoord 2 3 x))) = f x := by
+  rw [hswap 2 3 (euclideanRotation θ (swapCoord 2 3 x))]
+  rw [hrot θ (swapCoord 2 3 x)]
+  rw [hswap 2 3 x]
+
+/-- The $x_2$-kill preserves the value of any $x_1$-$x_2$-invariant function. -/
+theorem x2kill_preserves_invariant (f : (Fin 4 → ℝ) → ℝ)
+    (hrot : ∀ θ x, f (euclideanRotation θ x) = f x)
+    (x : Fin 4 → ℝ) (θ : ℝ) :
+    f (euclideanRotation θ x) = f x := hrot θ x
+
+/-- The $x_1$-kill preserves the value of any $x_0$-$x_1$-invariant function. -/
+theorem x1kill_preserves_invariant (f : (Fin 4 → ℝ) → ℝ)
+    (hrot01 : ∀ θ x, f (euclideanRotation01 θ x) = f x)
+    (x : Fin 4 → ℝ) (θ : ℝ) :
+    f (euclideanRotation01 θ x) = f x := hrot01 θ x
+
 /-- **The full SO(4) transitivity:** any vector is sent by a chain of three norm-preserving kills to
 one supported on the $x_0$ axis, with the same norm. Every orbit is the sphere of its norm. -/
 theorem reduce_to_x0_axis (x : Fin 4 → ℝ) :
