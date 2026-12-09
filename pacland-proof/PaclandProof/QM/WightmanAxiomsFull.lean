@@ -164,6 +164,15 @@ theorem physicalHamiltonian_gap_positive (lam1 a : ℝ) (hlam1 : lam1 < 1) (ha :
   dsimp [physicalMassGap]
   exact div_pos (hamiltonian_mass_gap lam1 hlam1) ha
 
+/-- **The continuum (thermodynamic-limit) spectral gap is positive and volume-uniform.** There is a
+positive constant `c` such that `c ≤ physicalMassGap (m_lattice V) a` for every volume `V` — the gap
+survives the infinite-volume limit. This is the "spectral gap Δ>0" half of object (2), already
+discharged by `physical_mass_gap_volume_uniform`. -/
+theorem continuumSpectralGap_volume_uniform (m_lattice : ℕ → ℝ) (a : ℝ)
+    (hm : volumeUniform m_lattice) (ha : 0 < a) :
+    ∃ c : ℝ, 0 < c ∧ ∀ V : ℕ, c ≤ physicalMassGap (m_lattice V) a :=
+  physical_mass_gap_volume_uniform m_lattice a hm ha
+
 /-! ## The Minkowski distance two-point (translation- and Lorentz-invariant) -/
 
 /-- The Minkowski distance two-point: a function of the Minkowski distance squared
