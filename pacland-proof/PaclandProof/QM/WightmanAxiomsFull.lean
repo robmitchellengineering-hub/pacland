@@ -284,6 +284,24 @@ theorem groupAverage_invariant {G : Type*} [Group G] [Fintype G] [DecidableEq G]
     (g := fun k => f (act k x))
     (by intro h; simp) (by intro h hi; rfl))
 
+/-- The rotational average of a function over a finite group of rotations: the normalized group
+average. This is the finite version of the SO(4) rotational average. -/
+def rotationalAverage {G : Type*} [Group G] [Fintype G] (act : G → (Fin 4 → ℝ) → Fin 4 → ℝ)
+    (f : (Fin 4 → ℝ) → ℝ) (x : Fin 4 → ℝ) : ℝ :=
+  (∑ h : G, f (act h x)) / (Fintype.card G : ℝ)
+
+/-- **The rotational average is invariant under the group action.** Averaging then rotating equals
+averaging — so the rotational average is constant on each orbit, i.e. a function of the invariant
+distance. This is the finite version of "the rotational average is a function of the invariant
+distance". -/
+theorem rotationalAverage_invariant {G : Type*} [Group G] [Fintype G] [DecidableEq G]
+    (act : G → (Fin 4 → ℝ) → Fin 4 → ℝ)
+    (hact : ∀ g h x, act g (act h x) = act (g * h) x)
+    (f : (Fin 4 → ℝ) → ℝ) (g : G) (x : Fin 4 → ℝ) :
+    rotationalAverage act f (act g x) = rotationalAverage act f x := by
+  dsimp [rotationalAverage]
+  rw [groupAverage_invariant act hact f g x]
+
 /-! ## The direct-limit Hilbert space (object 2's operator domain) -/
 
 /-- The direct-limit Hilbert space: finitely-supported real sequences (the direct limit of the
