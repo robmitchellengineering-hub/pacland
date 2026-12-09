@@ -899,6 +899,37 @@ theorem torusTransferKernel_restrict (m : ℕ) (θ : Fin (m + 1) → ℝ) (β : 
       = torusTransferKernel m (fun k : Fin m => θ (Fin.castSucc k)) β i j := by
   simp [torusTransferKernel]
 
+/-- The energy (transfer-matrix quadratic form) of the torus kernel at volume `m`. -/
+noncomputable def torusEnergy (θ : (m : ℕ) → Fin m → ℝ) (β : ℝ) (m : ℕ) (f : ℕ → ℝ) : ℝ :=
+  ∑ i : Fin m, ∑ j : Fin m, f i * torusTransferKernel m (θ m) β i j * f j
+
+/-- **The torus energies form a compatible family.** For a nested angle family, the energy at `m+1`
+restricted to vectors supported in `Fin m` equals the energy at `m` — the volume-consistency that
+assembles the finite torus transfer matrices into a `compatibleFamily`. -/
+theorem torusEnergy_compatible (θ : (m : ℕ) → Fin m → ℝ)
+    (hnest : ∀ m : ℕ, ∀ k : Fin m, θ (m + 1) (Fin.castSucc k) = θ m k)
+    (β : ℝ) :
+    compatibleFamily (torusEnergy θ β) := by
+  intro m f hsupp
+  dsimp [torusEnergy]
+  have hfm : f m = 0 := hsupp m (Nat.le_refl m)
+  have hlast : (∑ j : Fin (m + 1),
+      f (Fin.last m) * torusTransferKernel (m + 1) (θ (m + 1)) β (Fin.last m) j * f j) = 0 := by
+    rw [Fin.sum_univ_castSucc]
+    simp [hfm]
+  rw [Fin.sum_univ_castSucc]
+  rw [hlast, add_zero]
+  congr 1
+  funext i
+  rw [Fin.sum_univ_castSucc]
+  have hcol : f (Fin.castSucc i) * torusTransferKernel (m + 1) (θ (m + 1)) β (Fin.castSucc i)
+      (Fin.last m) * f (Fin.last m) = 0 := by simp [hfm]
+  rw [hcol, add_zero]
+  congr 1
+  funext j
+  simpa [torusTransferKernel_restrict m (θ (m + 1)) β i j, hnest m]
+
+
 
 /-- The Euclidean rotation is linear: `R(x − y) = R x − R y`. -/
 theorem euclideanRotation_linear (θ : ℝ) (x y : Fin 4 → ℝ) :
