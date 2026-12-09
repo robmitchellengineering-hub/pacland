@@ -164,6 +164,24 @@ theorem physicalHamiltonian_gap_positive (lam1 a : ℝ) (hlam1 : lam1 < 1) (ha :
   dsimp [physicalMassGap]
   exact div_pos (hamiltonian_mass_gap lam1 hlam1) ha
 
+/-! ## The Minkowski distance two-point (translation- and Lorentz-invariant) -/
+
+/-- The Minkowski distance two-point: a function of the Minkowski distance squared
+`minkowskiInner (x−y) (x−y)`. This is the translation- and Lorentz-invariant two-point that the
+Wightman W1/W2 axioms ask for. -/
+def minkowskiTwoPoint (f : ℝ → ℝ) (x y : Fin 4 → ℝ) : ℝ :=
+  f (minkowskiInner (fun i => x i - y i) (fun i => x i - y i))
+
+/-- **The Minkowski distance two-point is translation-invariant.** The distance
+`(x+t) − (y+t) = x − y`, so the two-point is unchanged by a common translation. -/
+theorem minkowskiTwoPoint_translationCovariant (f : ℝ → ℝ) :
+    ∀ x y t : Fin 4 → ℝ,
+      minkowskiTwoPoint f (fun i => x i + t i) (fun i => y i + t i) = minkowskiTwoPoint f x y := by
+  intro x y t
+  dsimp [minkowskiTwoPoint, minkowskiInner]
+  congr 1
+  ring
+
 /-- **W3 (spacelike commutativity)** — RESIDUAL. The full operator commutator; the tower proves
 only two-point symmetry. Falsifier: a symmetric but non-commuting field. -/
 def spacelikeCommutative (φ : (Fin 4 → ℝ) → α → α → ℝ) : Prop :=
