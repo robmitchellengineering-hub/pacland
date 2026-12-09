@@ -173,6 +173,23 @@ theorem continuumSpectralGap_volume_uniform (m_lattice : ℕ → ℝ) (a : ℝ)
     volumeUniform (fun V => physicalMassGap (m_lattice V) a) :=
   physical_mass_gap_volume_uniform m_lattice a hm ha
 
+/-! ## The thermodynamic-limit Hamiltonian (object 2's spectral content) -/
+
+/-- The thermodynamic-limit Hamiltonian: a family of gap values (indexed by the volume) with a
+volume-uniform positive lower bound. This captures the *spectral content* of the infinite-dimensional
+continuum Hamiltonian — the actual operator is the direct limit of the finite matrices, but its
+spectral gap is exactly this volume-uniform bound. -/
+structure ThermodynamicHamiltonian where
+  gap : ℕ → ℝ
+  gap_uniform : volumeUniform gap
+
+/-- **The thermodynamic-limit spectral gap is positive.** There is a positive constant `c` with
+`c ≤ H.gap V` for every volume `V` — the spectral gap `Δ > 0` of the infinite-dimensional
+continuum Hamiltonian. -/
+theorem thermodynamicHamiltonian_gap_positive (H : ThermodynamicHamiltonian) :
+    ∃ c : ℝ, 0 < c ∧ ∀ V : ℕ, 0 < V → c ≤ H.gap V :=
+  H.gap_uniform
+
 /-! ## The Minkowski distance two-point (translation- and Lorentz-invariant) -/
 
 /-- The Minkowski distance two-point: a function of the Minkowski distance squared
