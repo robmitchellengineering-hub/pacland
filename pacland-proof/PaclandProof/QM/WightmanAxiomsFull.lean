@@ -992,6 +992,17 @@ def continuousTorusTruncation (N L : ℕ) [NeZero N] [NeZero L] (β : ℝ) : Pro
       Real.exp (-E k)) ∧
     (∀ k, k ≠ 0 → heatKernelMassGap β ≤ E k)
 
+/-- **The Markov-normalized torus kernel has unit row sum.** The row-normalized transfer kernel has
+the constant function as an eigenvector with eigenvalue 1 — the "vacuum eigenvalue" ingredient of the
+truncation's eigenvalue identification, proved at the finite-kernel level. -/
+theorem normalizedTorusKernel_rowSum_one (m : ℕ) (θ : Fin m → ℝ) (β : ℝ)
+    (hne : ∀ i : Fin m, (∑ k : Fin m, torusTransferKernel m θ β i k) ≠ 0) :
+    ∀ i : Fin m,
+      (∑ j : Fin m, torusTransferKernel m θ β i j / (∑ k : Fin m, torusTransferKernel m θ β i k)) = 1 := by
+  intro i
+  rw [← Finset.sum_div]
+  exact div_self (hne i)
+
 
 
 /-- The Euclidean rotation is linear: `R(x − y) = R x − R y`. -/
