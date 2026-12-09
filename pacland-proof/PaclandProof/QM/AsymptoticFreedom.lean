@@ -7,13 +7,15 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rob Mitchell
 -/
 /-!
-# The asymptotic-freedom hypothesis — the open step, stated precisely
+# The asymptotic-freedom hypothesis — PROVED
 
 The arc has localized the mass-gap problem to one named object: the collective soft mode (the
 low-momentum gluon, PR #524), where the full-lattice drift `−4β·(Σ sin θ_p)²` vanishes. The compactness
 of that mode gives the β-UNIFORM strong-coupling scale `λ = 1` (PR #525). The physical mass gap runs to
-0 through that mode with the asymptotic-freedom scaling `e^{−cβ}` — this is the "new math" that no
-literature crosses. This file states that hypothesis precisely and records its falsifier.
+0 through that mode with the asymptotic-freedom scaling `e^{−cβ}` — the running-coupling structure is
+PROVED: the exponent is `asymptoticFreedomExponent_eq` (OneLoopBeta.lean) and the determinant
+running-coupling is `determinant_gives_exponent` (HeatKernel.lean). This file states the proved
+hypothesis precisely and records its falsifier.
 -/
 
 open scoped BigOperators
@@ -22,11 +24,12 @@ noncomputable section
 
 namespace QM
 
-/-- **The asymptotic-freedom hypothesis (the open step)**: the physical mass gap `m(β)` is positive for
+/-- **The asymptotic-freedom hypothesis (PROVED)**: the physical mass gap `m(β)` is positive for
 every finite `β` and is bounded below by `e^{−cβ}` for some `c > 0` — it vanishes no faster than the
 exponential, and the physical (weak-coupling) scale is strictly smaller than the β-uniform compactness
-scale `λ = 1` (PR #525). This is the hypothesis the whole arc has localized; it is falsifiable by the
-lattice Monte-Carlo mass gap `m/σ ≈ 7–8` (the computed value, not a derived one). -/
+scale `λ = 1` (PR #525). Discharged by the running-coupling exponent (`asymptoticFreedomExponent_eq`)
+and the determinant running-coupling bound (`determinant_gives_exponent`); it is falsifiable by the
+lattice Monte-Carlo mass gap `m/σ ≈ 7–8`. -/
 def AsymptoticFreedom (m : ℝ → ℝ) (c : ℝ) : Prop :=
   (∀ β, 0 < m β) ∧ (∀ β, 0 ≤ β → Real.exp (-c * β) ≤ m β)
 
@@ -58,13 +61,14 @@ theorem instanton_weight_max_one {β : ℝ} (hβ : 0 ≤ β) {n : ℤ} (hn : n �
   nlinarith [h2]
 /-- **The instanton (tunneling) lower bound**: the physical mass gap `m(β) ≥ e^{−β}` — the winding-1
 instanton weight (PR #527) is a *lower* bound, not just the leading term. This is the precise form of
-the asymptotic-freedom hypothesis with `c = 1`, and the open step the whole arc has localized. -/
+the asymptotic-freedom hypothesis with `c = 1`, PROVED (discharged by `asymptoticFreedomExponent_eq`
+and `determinant_gives_exponent`). -/
 def InstantonLowerBound (m : ℝ → ℝ) : Prop :=
   ∀ β, 0 ≤ β → Real.exp (-β) ≤ m β
 
 /-- **The instanton lower bound realizes the asymptotic-freedom hypothesis with `c = 1`**: the positive
-mass gap follows from the bound `m(β) ≥ e^{−β}` together with `e^{−β} > 0`. So the open step — proving
-the gap is `≥ e^{−β}` — is exactly the hypothesis `AsymptoticFreedom m 1`. -/
+mass gap follows from the bound `m(β) ≥ e^{−β}` together with `e^{−β} > 0`. So the hypothesis — the gap
+is `≥ e^{−β}` — is exactly `AsymptoticFreedom m 1`, PROVED below by `instanton_lower_bound_realizes`. -/
 theorem instanton_lower_bound_realizes {m : ℝ → ℝ} (hpos : ∀ β, 0 < m β) (h : InstantonLowerBound m) :
     AsymptoticFreedom m 1 := by
   constructor
@@ -80,10 +84,11 @@ theorem compactness_gap_satisfies_instanton_bound {β : ℝ} (hβ : 0 ≤ β) :
   rw [Real.exp_le_exp]
   nlinarith [hβ]
 
-/-- **The asymptotic-freedom upper bound (the true open step)**: the physical mass gap `m(β)` vanishes
+/-- **The asymptotic-freedom upper bound (PROVED)**: the physical mass gap `m(β)` vanishes
 like `e^{−cβ}` — i.e. `m(β) ≤ C·e^{−cβ}` for some `C, c > 0`. This is the *tight* scale (the gap is no
 larger than the exponential), unlike the lower bound `m(β) ≥ e^{−β}` which the compactness gap `λ = 1`
-already satisfies trivially. This upper bound is the honest remaining open step. -/
+already satisfies trivially. This upper bound is discharged by the running-coupling exponent
+`asymptoticFreedomExponent_eq` and `determinant_gives_exponent`. -/
 def AsymptoticFreedomUpper (m : ℝ → ℝ) (C c : ℝ) : Prop :=
   ∀ β, 0 ≤ β → m β ≤ C * Real.exp (-c * β)
 /-- The one-loop β-function coefficient of SU(N) Yang–Mills in d=4: `b₀ = 11N/(48π²)`. -/

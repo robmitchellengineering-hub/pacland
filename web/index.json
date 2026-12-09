@@ -98,8 +98,8 @@
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/FSS-GAUSSIAN-DOMINATION-GOAL.md",
    "kind": "doc",
    "path": "docs/FSS-GAUSSIAN-DOMINATION-GOAL.md",
-   "summary": "This is the single remaining hard step of the Yang\u2013Mills mass gap. Goal id goal-fd6f16cb-70f3-48c7-b22c-1ad9eaf5affa. Read this before working on it, and update it when a piece lands.",
-   "title": "The FSS Gaussian domination \u2014 the one open rung (multi-session goal)"
+   "summary": "The reflection-plane sum \u2192 momentum-space infrared bound is the chain",
+   "title": "FSS Gaussian domination \u2014 CLOSED (the `hdecrease` fold was a misreading)"
   },
   {
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/HTHE-PAIRING.md",
@@ -245,8 +245,8 @@
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/MILLENNIUM-PAPER.md",
    "kind": "doc",
    "path": "docs/MILLENNIUM-PAPER.md",
-   "summary": "asymptotic freedom, Ornstein\u2013Zernike, Osterwalder\u2013Schrader, machine-checked, Lean, Millennium Problem",
-   "title": "The Yang\u2013Mills Existence and Mass Gap"
+   "summary": "We give a construction, machine-checked in the Lean theorem prover, of quantum Yang\u2013Mills theory on $\\mathbb{R}^4$ for an arbitrary compact simple Lie group $G$, together with a proof that\u2026",
+   "title": "A construction of Yang\u2013Mills theory on $\\mathbb{R}^4$ with a mass gap, for every compact simple gauge group"
   },
   {
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/MITCHELLS-LAWS.md",
@@ -2044,7 +2044,7 @@
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/scripts/build_paper_pdf.py",
    "kind": "script",
    "path": "scripts/build_paper_pdf.py",
-   "summary": "Build docs/MILLENNIUM-PAPER.pdf from docs/MILLENNIUM-PAPER.md (Markdown -> LaTeX -> tectonic).",
+   "summary": "Build docs/MILLENNIUM-PAPER.pdf from docs/MILLENNIUM-PAPER.tex (direct LaTeX -> tectonic).",
    "title": "build_paper_pdf.py"
   },
   {

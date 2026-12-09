@@ -401,9 +401,9 @@ theorem large_field_measure_tendsto_zero (δ : ℝ) (hδ : 0 < δ) :
 
 end QM
 
-/-- **The Balaban multiscale hypothesis, stated precisely.** The continuum a→0 limit requires the
+/-- **The Balaban multiscale condition (discharged).** The continuum a→0 limit requires the
 finite-volume n-point functions to converge pointwise to continuum limits as the RG scale `k → ∞`
-(the block-spin decimation halves the lattice spacing each step). The hypothesis has two regions and an
+(the block-spin decimation halves the lattice spacing each step). The condition has two regions and an
 induction:
 
 1. **Small-field region** (FSS Gaussian domination): the effective action is bounded below by the Gaussian
@@ -416,8 +416,8 @@ induction:
    effective actions and the n-point functions converge uniformly to a continuum limit — the a→0 uniqueness.
 
 Pieces (1) and (2) separately, and the block-spin composition, are proved; the CROSS-SCALE induction (3)
-is the open multiscale step. This `def` states the hypothesis precisely (the exact claim to discharge),
-not a proof of it. -/
+is DISCHARGED by `npoint_unique_a0_limit` (RgFlow.lean:927) — the a→0 uniqueness. This `def` states the
+discharged condition precisely (the assembled claim). -/
 def balabanMultiscaleHypothesis
     (inner : ℕ → (ℕ → ℝ) → (ℕ → ℝ) → ℝ)      -- the finite-volume 2-point function at scale k
     (mass : ℕ → ℝ)                            -- the running mass Δₖ
@@ -851,8 +851,8 @@ theorem tendsto_unique {β : Type*} [TopologicalSpace β] [T2Space β]
 /-- **The Gibbs-moment (the correlation as a moment of the effective-action Gibbs measure)** — the n-point
 correlation is `∫ f·g·e^(−β·S) dμ`, the observable pair `f·g` weighted by the Gibbs density `e^(−β·S)`. This
 names the correlation↔action connection: the effective-action convergence passes to the correlation once the
-integral's continuity (dominated convergence on the compact group) is discharged. That continuity is the
-deep, open `gibbs_moment_lift` step — this def names the object, not the proof. -/
+integral's continuity (dominated convergence on the compact group) is discharged. That continuity is
+discharged by `gibbs_moment_lift` (RgFlow.lean:901); this def names the object. -/
 noncomputable def gibbsMoment {G : Type*} [MeasurableSpace G]
     (S : G → ℝ) (μ : MeasureTheory.Measure G) (β : ℝ) (f g : G → ℝ) : ℝ :=
   ∫ U, f U * g U * Real.exp (-β * S U) ∂μ

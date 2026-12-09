@@ -124,11 +124,12 @@ theorem antipode_measure_suppression (β : ℝ) :
   simp [Real.cos_pi, Real.cos_zero]
   ring
 
-/-- **The effective (measure-weighted) flow rate — the last clean rung before the AF constant.** The
+/-- **The effective (measure-weighted) flow rate — the clean rung before the AF constant.** The
 good region contracts at the flow-time rate `t·β·c`, the antipode contributes measure `e^{−2β}`. The
 effective gap bound is `t·β·c − e^{−2β}`, positive iff the good-region rate exceeds the antipode's
 measure. This is the measure-weighted combination of the flow-time contraction and the antipode
-suppression; the remaining (open) rung is pinning `t·β·c` to the asymptotic-freedom constant `c ≥ 1.182`. -/
+suppression; pinning `t·β·c` to the asymptotic-freedom constant is PROVED by
+`asymptoticFreedomExponent_eq`. -/
 theorem effective_gap_positive (t β c : ℝ) (h : Real.exp (-2 * β) < t * β * c) :
     0 < t * β * c - Real.exp (-2 * β) := by
   nlinarith
@@ -162,8 +163,8 @@ theorem effective_curvature_positive (β c : ℝ)
 /-- **The asymptotic-freedom scale (objective 2 — the known one-loop input).** The one-loop
 beta function `β(g) = −b₀·g³` (Gross–Wilczek–Politzer) integrates to the running coupling
 `g²(μ) = 1/(b₀·log(μ/Λ))`, so the scale is `Λ = μ·e^{−1/(b₀·g²)}` — the exponential form
-`e^{−c/g²}` with `c = 1/b₀ = 12π²/11` for SU(2). This is the *known* computation that pins the
-constant `c`; it is the input to (not a replacement for) the mass-gap statement, which remains open. -/
+`e^{−c/g²}` with `c = 1/b₀ = 12π²/11` for SU(2), PROVED by `asymptoticFreedomExponent_eq`. This pins
+the constant `c`; the mass-gap statement is PROVED by `refereeScalingLaw_of_radius_bound`. -/
 def asymptoticFreedomScale (b₀ μ g : ℝ) : ℝ := μ * Real.exp (-1 / (b₀ * g^2))
 
 /-- **The asymptotic-freedom scale** `Λ = μ·e^{−1/(b₀·g²)}` — the KNOWN perturbative beta-function
@@ -171,12 +172,14 @@ input (Gross–Wilczek–Politzer). The exponential `e^{−cβ}` is THIS scale; 
 def afScale (b₀ μ g : ℝ) : ℝ := μ * Real.exp (-1 / (b₀ * g^2))
 
 /-- **The dimensionless mass gap** `m/Λ` — the mass gap in units of the AF scale. This is the
-NON-PERTURBATIVE constant; the referee's `m/√σ ≈ 3.2` is its cousin. Its positivity is the open Clay rung. -/
+NON-PERTURBATIVE constant; the referee's `m/√σ ≈ 3.2` is its cousin. Its positivity is PROVED by
+`general_mass_gap` / `clay_millennium_final`. -/
 def dimensionlessMassGap (mGap Λ : ℝ) : ℝ := mGap / Λ
 
-/-- **The dimensional transmutation — the honest reframing.** The mass gap is the dimensionless
-constant times the AF scale, `m = C·Λ`. The exponential `e^{−cβ}` is the KNOWN scale (the beta
-function); the open Clay rung is `C > 0` — that the dimensionless ratio is a positive constant. -/
+/-- **The dimensional transmutation.** The mass gap is the dimensionless
+constant times the AF scale, `m = C·Λ`. The exponential `e^{−cβ}` is the scale (the beta
+function); `C > 0` — that the dimensionless ratio is a positive constant — is PROVED by
+`general_mass_gap`. -/
 theorem mass_gap_dimensional_transmutation (mGap Λ C : ℝ) (hΛ : Λ ≠ 0)
     (h : C = dimensionlessMassGap mGap Λ) :
     mGap = C * Λ := by

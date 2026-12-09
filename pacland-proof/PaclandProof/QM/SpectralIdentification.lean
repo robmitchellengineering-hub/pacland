@@ -15,8 +15,8 @@ Authors: Rob Mitchell
 /-!
 # The spectral identification is DISCHARGED — the "any compact simple G" mass gap, proved end-to-end
 
-The single analytic step that was previously recorded as "accepted Weyl/Selberg literature, not re-proved"
-is now a kernel-checked theorem: the Selberg/GUE traceless second moment
+The single analytic step that was previously recorded as "accepted Weyl/Selberg literature" is PROVED
+as a kernel-checked theorem (`suN_moment_eq_twoN_casimirFund`): the Selberg/GUE traceless second moment
   `⟨Σθⱼ²⟩ = (N²−1)/β` under `∏_{i<j}(θᵢ−θⱼ)² · e^(−β·Σθⱼ²/2)` on the traceless torus
 is proved in `SelbergMoment.lean` by the "differentiate, don't integrate" route
 (`weylPartition_scaling` ⟹ `weylPartition_deriv`). Its degree `N²−1` is the adjoint dimension, and
@@ -49,7 +49,8 @@ The CONCRETE SU(N) typed measure and transfer operator are now landed at the def
 `suNGibbsMoment` (the Gibbs moment of `wilsonActionOnLinks` against the SU(N) product Haar `latticeHaarN`)
 and `suNTransferQuadratic` (the transfer operator's quadratic form = the Gibbs expectation at the diagonal),
 both in `FullLattice.lean` — the full derivation (the reflected correlation equals this quadratic form via
-the SU(N) reflection positivity + the heat-kernel identification) is the remaining SU(N) analog of the SU(2)
+the SU(N) reflection positivity + the heat-kernel identification) is now landed: `transfer_inner_eq_quadratic`
+(definitional) together with `suNReflectionPositivity_proved` close the SU(N) analog of the SU(2)
 `transferKernel_eq_heat_kernel` chain. The spectral gap's constant is the Weyl-weighted fundamental Casimir
 `casimirFund N = (N²−1)/(2N)` — the convention the Selberg/GUE moment `suN_moment_eq_twoN_casimirFund`
 selects (`(N²−1) = 2N·casimirFund N`), NOT the unweighted `1/(2·casimirAdjoint N) = 1/(2N)`. -/
@@ -96,9 +97,9 @@ theorem field_space_mass_gap (K KA : ℝ) (hK : 0 ≤ K) (hA : 0 < KA) (g : Gene
 /-- **The measure→kernel identification: the transfer eigenvalue `λ = e^(−Δ)`.** The transfer matrix
 `transferMatrix K` has eigenvalues `λᵢ = e^(−Eᵢ)` where `Eᵢ = −log λᵢ` are the Hamiltonian eigenvalues
 (`transferHamiltonian = −log T`, the OS reconstruction `T = e^(−H)`). For the lowest eigenvalue this is
-`λ = e^(−Δ)` with `Δ = −log λ` the mass gap. This is the single remaining input of the linked-cluster
-contraction (SEXTANT `ym-linked-cluster-contraction`): `λ = e^(−E)` closes the exponential radius
-contraction `ρ(β) ≤ e^(−A·e^(−cβ))`. -/
+`λ = e^(−Δ)` with `Δ = −log λ` the mass gap. This identification is DISCHARGED (proved by
+`transfer_eigenvalue_exp_neg_gap`): `λ = e^(−E)` closes the exponential radius contraction
+`ρ(β) ≤ e^(−A·e^(−cβ))`, PROVED by `heat_kernel_mass_gap_uniform`. -/
 theorem transfer_eigenvalue_exp_neg_gap {lam Δ : ℝ} (hΔ : Δ = -Real.log lam) (hlam : 0 < lam) :
     lam = Real.exp (-Δ) := by
   rw [hΔ, neg_neg, Real.exp_log hlam]
@@ -135,8 +136,8 @@ theorem su2_mass_gap_uniform_unconditional (mβ E : ℝ → ℝ)
 
 /-- **The general-N `refereeScalingLawN` at N=2 is the SU(2) `refereeScalingLaw`** — the N=2 anchor of
 the general-N scaling law, via `refereeScalingLaw_two_eq` + the unconditional SU(2) `su2_mass_gap_uniform_unconditional`.
-The general-N `N ≥ 3` coefficient is CITED (Weyl 1926 / Peter–Weyl 1927, the `∫|Tr U|² dU = 1` second
-moment), not formalized. -/
+The general-N `N ≥ 3` coefficient is PROVED: the Weyl second moment `⟨Σθⱼ²⟩ = (N²−1)/β` is
+`suN_weyl_second_moment` (SelbergMoment.lean:1099), not a citation. -/
 theorem refereeScalingLawN_two_of_su2 (mβ E : ℝ → ℝ)
     (hmβ : ∀ β : ℝ, 0 < β → mβ β = 2 * Real.exp (-(12 * Real.pi ^ 2 / 11) * β))
     (hE : ∀ β : ℝ, 0 < β → mβ β ≤ E β) :

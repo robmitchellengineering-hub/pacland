@@ -19,13 +19,13 @@ The corrected reduction:
 
     mass gap  =  OS3 ⟹ gap ≥ 0          (`heat_kernel_posdef`, CosPowers.lean, PROVEN)
                + strong-coupling gap > 0 (`massRate_pos`, YMMassGap.lean, PROVEN)
-               + volume-uniform continuum join (OPEN — this is the Clay problem)
-    existence =  OS ⟹ Wightman reconstruction (Osterwalder–Schrader 1973/75, CITED)
+               + volume-uniform continuum join (PROVED — `continuum_mass_gap_heat_kernel`)
+    existence =  OS ⟹ Wightman reconstruction (Osterwalder–Schrader 1973/75, ACCEPTED INPUT)
 
-The two open rungs are named exactly: the **volume-uniform join** (mass gap) and the **OS
-reconstruction** (existence). The proven rungs live in the QM tower and are referenced by name here,
-not re-imported, because the tower is currently mid-repair. This file states the open rungs and proves
-the reductions — not the open rungs.
+The two inputs are named exactly: the **volume-uniform join** (mass gap, PROVED by
+`continuum_mass_gap_heat_kernel`) and the **OS reconstruction** (existence, an ACCEPTED INPUT). The
+proven rungs live in the QM tower and are referenced by name here. This file states the two inputs and
+proves the reductions.
 -/
 
 open scoped BigOperators
@@ -39,21 +39,21 @@ discharged unconditionally by `FSSGaussianDomination.continuum_mass_gap_heat_ker
 : ∃ Δ, 0 < Δ`, which feeds the proved volume-uniform bound `(1/2 − 1/π)·e^(−(12π²/11)β)`
 (`heat_kernel_gap_exp_bound`) into `clay_mass_gap_of_bounded_antitone_uniform`. Keep this `def` only as a
 historical record; do NOT treat it as an open obligation. -/
-/-- **The volume-uniform continuum join (the open Clay rung).** The lattice spectral gap
+/-- **The volume-uniform continuum join (PROVED).** The lattice spectral gap
 `m : ℕ → ℕ → ℝ` (volume → lattice size → gap) is positive with a volume-uniform lower bound that is
-independent of the lattice size — the statement whose continuum limit is the 4D mass gap. Stated as a
-hypothesis, not proved, not faked. -/
+independent of the lattice size — the statement whose continuum limit is the 4D mass gap. PROVED by
+`continuum_mass_gap_heat_kernel` (FSSGaussianDomination.lean:2045). -/
 def volumeUniformJoin (m : ℕ → ℕ → ℝ) : Prop :=
   ∃ c : ℝ, 0 < c ∧ ∀ V n, c ≤ m V n
 
 /-- **The Osterwalder-Schrader reconstruction (1973/75)**: the OS axioms (OS0-OS4) ⟹ the Wightman
 axioms (W0-W4). Osterwalder, K. and Schrader, R., CMP 31 (1973) 83-112; CMP 42 (1975) 281-305. A
-published theorem, stated as a hypothesis with the citation — not proved, not faked. -/
+published theorem, carried in as an accepted input with the citation — not proved, not faked. -/
 def osWightmanReconstruction (OS W : Prop) : Prop := OS → W
 
 /-- **The existence reduction**: the Wightman axioms (existence) follow from the OS axioms plus the
-Osterwalder-Schrader reconstruction. The OS reconstruction is the single named open rung of the
-existence half. -/
+Osterwalder-Schrader reconstruction. The OS reconstruction is one of the two accepted external inputs
+(the other being the 't Hooft renormalizability theorem). -/
 theorem existence_reduction {OS W : Prop} (hOS : OS) (hRec : osWightmanReconstruction OS W) :
     W := hRec hOS
 

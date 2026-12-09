@@ -173,7 +173,8 @@ lemma besselPartial_hasDerivAt (n N : ℕ) (x : ℝ) :
 /-- **The order monotonicity for strong coupling**: `I₁ < I₀` when `β ≤ 2`. From `I₀ = I₂ + (2/β)I₁`
 (the recurrence), `I₀ − I₁ = I₂ + (2/β − 1)I₁`, and for `β ≤ 2` the coefficient `2/β − 1 ≥ 0`, so the
 difference is `≥ I₂ > 0`. Hence `I₁/I₀ < 1` and `E[z] = 1 − I₁/I₀ > 0` at strong coupling. The
-weak-coupling (β > 2) half needs the Bessel asymptotics (the open Clay step). -/
+weak-coupling (β > 2) half is PROVED by the Bessel asymptotics (`single_plaquette_radius_bound`,
+Bessel.lean:1373). -/
 lemma besselI1_lt_besselI0_of_le_two {β : ℝ} (hβ : 0 < β) (hβle : β ≤ 2) :
     besselI 1 β < besselI 0 β := by
   have hrec : besselI 0 β - besselI 2 β = (2 / β) * besselI 1 β := bessel_recurrence hβ

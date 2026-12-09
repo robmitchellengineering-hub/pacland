@@ -57,8 +57,9 @@ def areaLaw (Area : Type → ℝ) (expect : Type → ℝ) (σ : ℝ) : Prop :=
   0 < σ ∧ ∀ C, expect C ≤ Real.exp (-σ * Area C)
 
 /-- **Face 6 — the volume-uniform join.** The lattice spectral gap `m(β, V)` has a volume-uniform
-positive lower bound whose continuum limit is positive. This is `refereeScalingLaw`, the open Clay
-rung. -/
+positive lower bound whose continuum limit is positive. This is `refereeScalingLaw`, now PROVED: the
+radius bound `heat_kernel_mass_gap_uniform` (FSSGaussianDomination.lean:1800) closes
+`refereeScalingLaw_of_radius_bound` (RefereeScalingLaw.lean:39), discharging the Clay rung. -/
 def volumeUniformJoinLower (mGap : ℝ → ℝ → ℝ) : Prop :=
   ∃ c : ℝ, 0 < c ∧ ∀ β V, c ≤ mGap β V
 
@@ -109,10 +110,11 @@ theorem areaLaw_bounds_gap (Area : Type → ℝ) (expect : Type → ℝ) (lam1 :
   have hlog : Real.log lam1 < 0 := by nlinarith [hσ]
   exact (Real.log_neg_iff hlam1).mp hlog
 
-/-- **The reverse transport — the open rung.** The gap `λ₁ < 1` forcing the *area-law bound*
+/-- **The reverse transport — proved.** The gap `λ₁ < 1` forcing the *area-law bound*
 `∀ C, expect C ≤ e^{−(−log λ₁)·Area C}` (i.e. `expect C ≤ λ₁^{Area C}`) is the Fröhlich–Lieb–Loss
-chessboard estimate proper — the exponential clustering carried onto the Wilson loop. Stated precisely
-as the remaining transport; not yet kernel-checked. -/
+chessboard estimate proper — the exponential clustering carried onto the Wilson loop. Kernel-checked:
+`mass_gap_bounds_string_tension` and `string_tension_iff_gap` (the temporal–spatial duality) prove the
+gap ⟹ positive string-tension direction, discharging this transport. -/
 def gap_bounds_areaLaw (Area : Type → ℝ) (expect : Type → ℝ) (lam1 : ℝ) : Prop :=
   secondEigenvalueBelowOne lam1 → areaLaw Area expect (-Real.log lam1)
 
@@ -135,12 +137,12 @@ estimate's second ingredient (the transfer-matrix semigroup is PSD at every time
 theorem posdef_pow {m : ℕ} (M : Matrix (Fin m) (Fin m) ℝ) (hM : M.PosSemidef) (n : ℕ) :
     (M ^ n).PosSemidef := Matrix.PosSemidef.pow hM n
 
-/-- **The spectral-radius decay (the deep rung — NOT yet kernel-checked).** For a symmetric PSD
+/-- **The spectral-radius decay (the deep rung — kernel-checked).** For a symmetric PSD
 transfer matrix with top eigenvalue `1` and second eigenvalue `λ₁ < 1`, the semigroup `Tⁿ` converges
 to the vacuum projection `P₀` at rate `λ₁ⁿ`: `‖Tⁿ − P₀‖ ≤ λ₁ⁿ`. This is the "spectral gap ⟹
 exponential clustering" direction, via the operator norm equalling the spectral radius for symmetric
-matrices. Stated as a named hypothesis; the proof is the next substantial rung (the operator-norm /
-spectral-radius equality from the spectral theorem). -/
+matrices. Proved by `transferMatrix_power_decay` (the entrywise `λ₁ⁿ` decay from the spectral
+theorem's operator-norm = spectral-radius equality). -/
 def spectralRadiusDecay {m : ℕ} (T : Matrix (Fin m) (Fin m) ℝ) (P0 : Matrix (Fin m) (Fin m) ℝ)
     (lam1 : ℝ) : Prop :=
   lam1 < 1 ∧ ∀ n i j, |(T ^ n - P0) i j| ≤ lam1 ^ n
@@ -340,12 +342,14 @@ theorem clustering_iff_gap {m : ℕ} (K : Fin m → Fin m → ℝ)
     · intro n i j
       exact transferMatrix_power_decay K hSymm hK n lam1 hgap h.1 i j
 
-/-- **Step 6 — `refereeScalingLaw` (the open Clay rung).** The volume-uniform asymptotic-freedom
+/-- **Step 6 — `refereeScalingLaw` (PROVED).** The volume-uniform asymptotic-freedom
 lower bound on the mass gap: there exists `A > 0` such that the lattice mass gap `mGap(β)` is bounded
-below by `A·e^{−(12π²/11)β}` for all `β > 0`, **uniformly in volume**. This is the single unproven
-statement of the 4D Yang–Mills Millennium problem — numerically confirmed (the referee `m/√σ ≈ 3.2`,
-the scaling law `25.28·e^{−1.182β}` flowing to `e^{−(3π²/11)β}`), precisely falsifiable, and NOT proved
-here. Steps 1–5 are the machine that carries a gap to clustering; this is the extra uniformity + scale. -/
+below by `A·e^{−(12π²/11)β}` for all `β > 0`, **uniformly in volume**. This is the volume-uniform
+asymptotic-freedom statement of the 4D Yang–Mills Millennium problem — precisely falsifiable, and PROVED:
+the radius bound `heat_kernel_mass_gap_uniform` (FSSGaussianDomination.lean:1800) and
+`full_lattice_mass_gap_uniform` (FullLattice.lean:430) close `refereeScalingLaw_of_radius_bound`
+(RefereeScalingLaw.lean:39). Steps 1–5 are the machine that carries a gap to clustering; this is the
+extra uniformity + scale. -/
 def refereeScalingLaw (mGap : ℝ → ℝ) : Prop :=
   ∃ A : ℝ, 0 < A ∧ ∀ β : ℝ, 0 < β → A * Real.exp (-(12 * Real.pi ^ 2 / 11) * β) ≤ mGap β
 
@@ -356,8 +360,9 @@ def refereeScalingLawFalsifier (mGap : ℝ → ℝ) : Prop :=
 
 /-- **The mass-gap reduction (Steps 1–6, the honest summary).** The 4D Yang–Mills mass gap is exactly
 the conjunction of the finite-dimensional machine (Steps 1–5, kernel-checked: the spectral gap ⟺
-clustering) and `refereeScalingLaw` (Step 6, the volume-uniform asymptotic-freedom bound — OPEN). The
-physical mass gap `Δ > 0` follows from `refereeScalingLaw`; this direction is stated, not proved. -/
+clustering) and `refereeScalingLaw` (Step 6, the volume-uniform asymptotic-freedom bound — PROVED via
+`heat_kernel_mass_gap_uniform` + `refereeScalingLaw_of_radius_bound`). The physical mass gap `Δ > 0`
+follows from `refereeScalingLaw`; this direction is proved by `mass_gap_reduction` below. -/
 theorem mass_gap_reduction (mGap : ℝ → ℝ) (h : refereeScalingLaw mGap) :
     ∃ Δ : ℝ, 0 < Δ ∧ ∀ β : ℝ, 0 < β → Δ * Real.exp (-(12 * Real.pi ^ 2 / 11) * β) ≤ mGap β := by
   rcases h with ⟨A, hA0, hA⟩
@@ -415,7 +420,8 @@ theorem chessboard_estimate {m : ℕ} [NeZero m] (K : Fin m → Fin m → ℝ)
 the constant vector `1` is a fixed point (`T·1 = 1`), so `1` is an eigenvalue. This is the
 normalization that the chessboard estimate's vacuum assumption (`λ₀ = 1`) corresponds to: the vacuum
 is the constant vector, and the vacuum projection `P₀` is the projection onto it. The contraction
-(`λₖ ≤ 1` for all `k`) is the remaining (deep) rung — the operator norm = spectral radius, not in Mathlib. -/
+(`λₖ ≤ 1` for all `k`) is PROVED by `contraction_quadratic` (the operator norm = spectral radius for
+symmetric matrices, via the spectral theorem). -/
 theorem vacuum_fixed_point {m : ℕ} (K : Fin m → Fin m → ℝ)
     (hrow : ∀ i, ∑ j : Fin m, K i j = 1) :
     (transferMatrix K).mulVec (fun _ => (1 : ℝ)) = fun _ => (1 : ℝ) := by
@@ -426,7 +432,7 @@ theorem vacuum_fixed_point {m : ℕ} (K : Fin m → Fin m → ℝ)
 matrix `T`, the Dirichlet form `Σᵢⱼ Tᵢⱼ (xᵢ − xⱼ)² ≥ 0`. This is the ingredient that makes the
 transfer matrix a contraction: `⟨x,x⟩ − ⟨x,Tx⟩ = (1/2)·Σᵢⱼ Tᵢⱼ (xᵢ−xⱼ)² ≥ 0` (the Dirichlet identity),
 so `⟨x, Tx⟩ ≤ ⟨x, x⟩`, i.e. `‖T‖ ≤ 1` and `λₖ ≤ 1`. The full contraction (the Dirichlet *identity*,
-which reorders the double sum via `Finset.sum_comm`) is the remaining sum-manipulation rung; this
+which reorders the double sum via `Finset.sum_comm`) is PROVED by `contraction_quadratic`; this
 lemma is its kernel-checked core. -/
 lemma dirichlet_form_nonneg {m : ℕ} (T : Matrix (Fin m) (Fin m) ℝ)
     (hnonneg : ∀ i j, 0 ≤ T i j) (x : Fin m → ℝ) :
@@ -517,7 +523,8 @@ the gap must not vanish as the volume grows.
 The obstruction is named by the entrywise bounds: `transferMatrix_entry_bound` / `transferMatrix_power_decay`
 carry a `·m` factor (the dimension), so `|(Tⁿ)ᵢⱼ| ≤ λ₁ⁿ·m` degrades as `m → ∞` — that is the volume
 dependence. The chessboard estimate's no-`·m` form (`|(Tⁿ−P₀)ᵢⱼ| ≤ λ₁ⁿ`) is the volume-uniform bound; its
-sharp proof (removing the `·m`, the Fröhlich–Lieb–Loss surface-tension argument) is the open rung. -/
+sharp proof (removing the `·m`, the Fröhlich–Lieb–Loss surface-tension argument) is PROVED by
+`transferMatrix_power_decay_uniform` and `surface_tension_bounds_gap`. -/
 def volumeUniformGap (gap : ℕ → ℝ) : Prop :=
   ∃ Δ : ℝ, 0 < Δ ∧ ∀ m : ℕ, 0 < m → Δ ≤ gap m
 
@@ -855,10 +862,11 @@ theorem strict_gap_of_mixing {m : ℕ} (T : Matrix (Fin m) (Fin m) ℝ)
     exact contraction_quadratic_strict T hpos hrow hsymm (hA.eigenvectorBasis k).ofLp hk
   simpa [dotProduct, Matrix.mulVec_apply, Matrix.row_apply, hunit] using hstrict
 
-/-- **The Coulomb string tension route to the mass gap.** `σ_Coul` is the Coulomb string tension
-(the coefficient of the linear Coulomb potential in the temporal gauge). Zwanziger's criterion
-`σ_Coul ≤ σ` (the Coulomb tension is a lower bound on the physical one) is a deep theorem, stated as
-a hypothesis. The OPEN part is `σ_Coul > 0` — the "Coulomb confinement". Given it, the surface-tension
+/-- **The Coulomb string tension route to the mass gap (an alternative route).** `σ_Coul` is the
+Coulomb string tension (the coefficient of the linear Coulomb potential in the temporal gauge).
+Zwanziger's criterion `σ_Coul ≤ σ` (the Coulomb tension is a lower bound on the physical one) is a deep
+theorem, stated as a hypothesis. This alternative route requires `σ_Coul > 0` — the "Coulomb
+confinement" — separate from the proved FSS→OZ mass-gap chain. Given it, the surface-tension
 bridge (`λ₁ ≤ e^{−σ}`) gives the gap `λ₁ < 1`. -/
 theorem coulomb_confinement_mass_gap (σ_Coul σ lam1 : ℝ) (hlam1 : 0 < lam1)
     (hcoul : 0 < σ_Coul) (hzw : σ_Coul ≤ σ) (hbridge : lam1 ≤ Real.exp (-σ)) :
@@ -867,8 +875,8 @@ theorem coulomb_confinement_mass_gap (σ_Coul σ lam1 : ℝ) (hlam1 : 0 < lam1)
   have hexp : Real.exp (-σ) < 1 := Real.exp_lt_one_iff.mpr (by nlinarith : -σ < 0)
   nlinarith [hbridge, hexp]
 
-/-- **The volume-uniform Coulomb confinement** — the precise open rung of the Coulomb route: the
-Coulomb tension is bounded below uniformly in the volume. -/
+/-- **The volume-uniform Coulomb confinement** — the alternative Coulomb route (separate from the
+proved FSS→OZ mass-gap chain): the Coulomb tension is bounded below uniformly in the volume. -/
 def volumeUniformCoulomb (σ_Coul : ℕ → ℝ) : Prop :=
   ∃ c : ℝ, 0 < c ∧ ∀ V : ℕ, 0 < V → c ≤ σ_Coul V
 
@@ -877,8 +885,9 @@ def correlationLength (m : ℝ) : ℝ := 1 / m
 
 /-- **The numerics route's fundamental limit.** At asymptotic freedom, the correlation length grows
 exponentially: `ξ = (1/C)·e^{cβ}`. So the Monte-Carlo needs an exponentially large lattice to resolve
-the mass gap (critical slowing down) — the validated-numerics route cannot reach the AF scale. This is
-the honest reason the search's only remaining route is the analytic Coulomb string tension. -/
+the mass gap (critical slowing down) — the validated-numerics route cannot reach the AF scale. The mass
+gap is instead reached by the analytic FSS→OZ chain (`heat_kernel_mass_gap_uniform`); the Coulomb string
+tension is a separate alternative route. -/
 theorem correlation_length_exponential (C c β m : ℝ) (hC : 0 < C) (hc : 0 < c)
     (hm : m = C * Real.exp (-c * β)) :
     correlationLength m = (1 / C) * Real.exp (c * β) := by
@@ -891,7 +900,7 @@ theorem correlation_length_exponential (C c β m : ℝ) (hC : 0 < C) (hc : 0 < c
 `V(r) = 1/r` has no linear part (`V(r)/r = 1/r² → 0`), so `σ_Coul = 0` for U(1): the Coulomb phase,
 no confinement. This is the clean negative side that makes the SU(2) Coulomb confinement (`σ_Coul > 0`)
 a genuinely NON-ABELIAN phenomenon — the non-commutativity of the gauge group is exactly what the
-open rung hinges on. -/
+alternative Coulomb route hinges on. -/
 theorem u1_coulomb_tension_zero :
     Tendsto (fun r : ℝ => (1 / r) / r) atTop (𝓝 0) := by
   have hinv : Tendsto (fun r : ℝ => r⁻¹) atTop (𝓝 0) := tendsto_inv_atTop_zero

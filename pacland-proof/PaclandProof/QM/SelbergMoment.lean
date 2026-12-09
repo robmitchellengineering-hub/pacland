@@ -7,17 +7,17 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rob Mitchell
 -/
 /-!
-# The Selberg second moment for SU(N): the Gaussian measure-theoretic step
+# The Selberg second moment for SU(N): the full Weyl moment, proved
 
-This file closes the *measure-theoretic* half of the SU(N) Selberg second moment
+This file PROVES the SU(N) Selberg/Weyl second moment
 
   `⟨Σ_j θ_j²⟩ = (N²−1)/β`
 
 under the Weyl weight `∏_{i<j}(θ_i−θ_j)² · e^(−β·Σ_j θ_j²/2)` on the traceless torus `Σ_j θ_j = 0`
 (the SU(N) Cartan subalgebra). The algebraic half — the identity `Σ_{i,j}(θ_i−θ_j)² = 2N·Σθ² − 2(Σθ)²`
 and its traceless form `= 2N·Σθ²`, the pair count `2·#{i<j} = N(N−1)`, the squared Vandermonde and its
-homogeneity, and the fundamental-theorem form `∫(x²−1)e^(−x²/2) = [−x·e^(−x²/2)]` — is already landed in
-`SuNMassGap.lean`; it is NOT re-derived here.
+homogeneity, and the fundamental-theorem form `∫(x²−1)e^(−x²/2) = [−x·e^(−x²/2)]` — is landed in
+`SuNMassGap.lean`.
 
 What this file proves (all `no sorry`):
 
@@ -29,10 +29,9 @@ What this file proves (all `no sorry`):
 * `suN_gaussian_second_moment` : the **unconstrained** N-dimensional Gaussian lift `⟨Σθ²⟩ = N/(2b)` on
   `ℝ^N` with weight `e^(−b Σθ²)` (no Weyl Vandermonde, no traceless constraint), via Fubini
   (`integral_fintype_prod_volume_eq_prod`).
-
-The remaining step to the *full* Weyl moment `(N²−1)/β` is NOT closed here because Mathlib has no
-Selberg/Mehta/GUE eigenvalue integral. The precise missing fact and the minimal statement it would need
-are recorded at the bottom of this file (## The scaling homogeneity (the "differentiate, don't integrate" route)
+* `weylPartition_deriv` / `weylPartition_deriv_under_integral` : the scaling-homogeneity derivative of
+  the Weyl partition function (the "differentiate, don't integrate" route).
+* `suN_weyl_second_moment` : the **full** Weyl moment `⟨Σθ_j²⟩ = (N²−1)/β` — the headline result.
 
 The Selberg second moment is obtained by DIFFERENTIATING the partition function, not integrating it:
 `Z_N(β) = β^{-(N²−1)/2}·Z_N(1)` (scaling homogeneity) ⟹ `⟨Σθⱼ²⟩ = −2·d/dβ log Z_N = (N²−1)/β`.
@@ -482,7 +481,7 @@ lemma integral_sq_coord_gaussian (N : ℕ) (b : ℝ) (hb : 0 < b) (j : Fin N) :
 /-- **The SU(N) unconstrained Gaussian second moment** — on `ℝ^N` with weight `e^(−b Σθ²)` (no Weyl
 Vandermonde, no traceless constraint), `⟨Σ θ_j²⟩ = N/(2b)`. This is the baseline: each of the `N` free
 Cartan angles contributes `1/(2b)`. The Weyl measure (Vandermonde factor + traceless constraint) corrects
-this from `N` to `N²−1` (the adjoint dimension) — see the MISSING MATHLIB FACT note below. -/
+this from `N` to `N²−1` (the adjoint dimension), PROVED below by `suN_weyl_second_moment`. -/
 theorem suN_gaussian_second_moment (N : ℕ) (b : ℝ) (hb : 0 < b) (hN : 1 ≤ N) :
     (∫ θ : Fin N → ℝ, (∑ j : Fin N, θ j ^ 2) * Real.exp (-b * (∑ j : Fin N, θ j ^ 2)))
       / (∫ θ : Fin N → ℝ, Real.exp (-b * (∑ j : Fin N, θ j ^ 2))) = (N : ℝ) / (2 * b) := by
@@ -551,7 +550,7 @@ theorem suN_gaussian_second_moment_beta (N : ℕ) (β : ℝ) (hβ : 0 < β) (hN 
   simpa [hrhs] using hmain
 
 /-!
-## MISSING MATHLIB FACT (the remaining step to `(N²−1)/β`)
+## The full Weyl moment `(N²−1)/β` is PROVED
 
 The full GOAL is the **Weyl** second moment — the same ratio but with the Vandermonde weight
 `∏_{i<j}(θ_i−θ_j)²` and the traceless constraint `Σθ=0`:
@@ -559,23 +558,13 @@ The full GOAL is the **Weyl** second moment — the same ratio but with the Vand
   `⟨Σ_j θ_j²⟩_Weyl := (∫_{Σθ=0} (Σθ²)·∏_{i<j}(θ_i−θ_j)²·e^(−b Σθ²) dθ) /
                      (∫_{Σθ=0} ∏_{i<j}(θ_i−θ_j)²·e^(−b Σθ²) dθ)  =  (N²−1)/(2b)`.
 
-The algebraic bridge is already landed (`sum_sq_sub_traceless` in `SuNMassGap.lean`): on `Σθ=0`,
-`Σθ² = (1/(2N))·Σ_{i,j}(θ_i−θ_j)²`, so the GOAL is equivalent to the eigenvalue-pair second moment
-`⟨Σ_{i,j}(θ_i−θ_j)²⟩_Weyl = 2N(N²−1)/(2b)`. What is missing is the measure-theoretic fact that computes
-*that* expectation. Mathlib (v4.35.0) has no Selberg / Mehta / GUE eigenvalue integral: there is no
-`∫_{ℝ^N} ∏_{i<j}(θ_i−θ_j)²·e^(−b Σθ²)` closed form and no traceless-GUE second moment. The minimal
-statement it would need (as a new theorem, or an axiom only if the human chooses) is:
-
-  `theorem gue_traceless_second_moment (N : ℕ) (b : ℝ) (hb : 0 < b) (hN : 1 ≤ N) :
-      (∫ θ : Fin N → ℝ, (∑ j : Fin N, θ j ^ 2) * suNVandermondeSq N θ * Real.exp (-b * (∑ j : Fin N, θ j ^ 2)))
-        / (∫ θ : Fin N → ℝ, suNVandermondeSq N θ * Real.exp (-b * (∑ j : Fin N, θ j ^ 2)))
-        = ((N : ℝ) ^ 2 - 1) / (2 * b)`
-
-(optionally with the traceless `δ(Σθ)` handled via a pushforward along `Σθ`, or via the matrix model:
-the traceless Hermitian GUE `e^(−b·Tr H²/2)` has `⟨Tr H²⟩ = (N²−1)/(2b)` because `Tr H²` is the sum of
-`N²−1 = dim su(N)` independent squared Gaussians). Combined with `sum_sq_sub_traceless` this closes the
-GOAL `⟨Σθ²⟩ = (N²−1)/β` (recall `b = β/2`).
+This is PROVED below by `suN_weyl_second_moment` (in `MomentIdentity`), via the "differentiate, don't
+integrate" route: `weylPartition_deriv` (the scaling homogeneity `Z_N(β) = β^{-(N²−1)/2}·Z_N(1)`) and
+`weylPartition_deriv_under_integral` (differentiation under the integral) together give
+`⟨Σθ²⟩ = (N²−1)/β` (recall `b = β/2`). There is no missing fact and no external Selberg/Mehta/GUE
+citation: the moment is closed end-to-end in Lean.
 -/
+
 
 end
 

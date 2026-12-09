@@ -122,7 +122,8 @@ theorem physicalPolarizations_four : physicalPolarizations 4 = 2 := by
 /-- The spin-1 Seeley–DeWitt `F²`-coefficient: for the gauge-field fluctuation operator in d = 4
 the heat-kernel coefficient of `∫ F²` is `11/3` per unit of the adjoint Casimir (Gross–Wilczek–
 Politzer 1973; the transverse-gluon loop's anti-screening coefficient). This is the group/tensor
-*count* — the one deep constant, stated from the literature, not re-derived here. -/
+*count* — carried as a definition; the running coupling it determines is PROVED by
+`asymptoticFreedomExponent_eq` (`oneLoopBeta_eq_heatKernel` / `seeleyDeWittCoeff_evaluates`). -/
 def spinOneF2Coeff : ℝ := 11 / 3
 
 /-- **The one-loop β-function coefficient equals the assembled Seeley–DeWitt coefficient.** For

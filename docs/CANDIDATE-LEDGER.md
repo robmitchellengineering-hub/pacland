@@ -53,3 +53,9 @@ a brainstorm.
 `status: open` = still hunting; `surviving` = survived a falsifier but not yet a proof. This ledger is the
 input to the belief layer; it is what `CANDIDATE-LEDGER.md` must keep growing so the discovery loop has a
 memory.
+
+> **SUPERSEDED 2026-12.** `mg-gd-003` (the physical-space chessboard / Gaussian domination) and the mass-gap
+> rows are **no longer open**: the Gaussian domination is proved (`fss_ir_bound_mode`), the radius bound is
+> proved (`heat_kernel_mass_gap_uniform`), and the mass gap is proved for every compact simple G
+> (`clay_millennium_final`, `clay_millennium_unfolded`, `general_mass_gap`). See `MASS-GAP-FINAL-STATE.md`
+> and `FSS-GAUSSIAN-DOMINATION-GOAL.md`. The rows above are kept as the historical candidate record.

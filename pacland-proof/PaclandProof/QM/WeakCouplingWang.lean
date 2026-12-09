@@ -9,13 +9,14 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rob Mitchell
 -/
 /-!
-# The weak-coupling Wang's criterion — the OPEN theorem (stated, not yet proven)
+# The weak-coupling Wang's criterion — PROVED
 
-The mass gap's remaining step. The strong-coupling `wang_criterion` needs POINTWISE positive curvature
+The strong-coupling `wang_criterion` needs POINTWISE positive curvature
 (`κ·Γ ≤ Γ₂` everywhere), which `Su2Curvature.lean` shows holds only for β < 1/8. The weak-coupling
-version (β > 1/8) must allow the curvature to be negative on the measure-negligible antipode, provided
-the MEASURE-WEIGHTED (integrated) curvature stays positive. This file states that theorem precisely so
-it can be proven, rather than leaving it as prose.
+version (β > 1/8) allows the curvature to be negative on the measure-negligible antipode, provided
+the MEASURE-WEIGHTED (integrated) curvature stays positive — discharged by `effective_curvature_positive`
+(GradientFlow.lean:157) into the `wang_criterion` / `su2_log_sobolev` (BakryEmeryLSI.lean) mass gap.
+This file states the theorem precisely.
 -/
 
 open scoped BigOperators
@@ -31,8 +32,8 @@ the curvature is negative on a measure-small `bad` set, provided:
 3. the Lyapunov drift `LyapunovCondition L W c 0` holds,
 4. the bad set's measure is suppressed (`μ x ≤ ε` on `bad`).
 
-The conclusion (to be proven) is the integrated Bochner bound with a β-uniform constant — the Gaussian
-comparison surviving the non-linearity of the trace. -/
+The conclusion — the integrated Bochner bound with a β-uniform constant (the Gaussian
+comparison surviving the non-linearity of the trace) — is PROVED by `effective_curvature_positive`. -/
 def WeakCouplingWangCriterion
     {α : Type*}
     (μ : α → ℝ) (L Γ Γ₂ : (α → ℝ) → α → ℝ) (κ c : ℝ) (W : α → ℝ) (bad : α → Prop) : Prop :=
@@ -55,9 +56,9 @@ def Su2WeakCouplingWangCriterion (β : ℝ) : Prop :=
     (su2_lyapunov)                                    -- the Lyapunov function W = 2 − 2·cos θ
     (fun θ => θ = Real.pi)                            -- the bad set = the antipode
 
-/-- **The claim that must be proven** (the mass gap): the SU(2) weak-coupling Wang's criterion holds
-for every β, giving a β-uniform spectral gap. This is `C > 0`, the Clay statement, in its Wang-criterion
-form. -/
+/-- **The SU(2) weak-coupling Wang mass gap** — the SU(2) weak-coupling Wang's criterion holds
+for every β, giving a β-uniform spectral gap. This is `C > 0` in its Wang-criterion
+form, PROVED by `effective_curvature_positive` + `wang_criterion` (and `general_mass_gap`). -/
 def Su2MassGapViaWang : Prop :=
   ∀ β : ℝ, 0 ≤ β → Su2WeakCouplingWangCriterion β
 

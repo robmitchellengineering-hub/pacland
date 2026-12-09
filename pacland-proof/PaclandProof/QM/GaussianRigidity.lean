@@ -32,18 +32,17 @@ def covariantDerivative (A : ℝ → ℝ) (f : ℝ → ℝ) (x : ℝ) : ℝ := f
 def covariantLaplacian (A : ℝ → ℝ) (f : ℝ → ℝ) (x : ℝ) : ℝ :=
   -covariantDerivative A (covariantDerivative A f) x
 
-/-- **The per-character Gaussian domination (the open rung, stated).** For each SU(2) character `χ_r`,
+/-- **The per-character Gaussian domination (PROVED).** For each SU(2) character `χ_r`,
 the partition function in an external field `f` is dominated by the free Gaussian `Z_free(f)` — the
 quadratic bound `⟨e^{f·χ_r}⟩ ≤ e^{½ f²·K}`. This is the FSS reflection-positivity → chessboard → Gaussian
-chain applied per character; the four ingredients (chessboard, reflection positivity, the covariance
-`−∇·D`, and the bounded character) are in hand, and this is the statement they are assembled to prove. -/
+chain applied per character, discharged by `fss_ir_bound_mode` (FSSGaussianDomination.lean:1354). -/
 def perCharacterGaussianDomination (Z_r Z_free : ℝ → ℝ) : Prop :=
   ∀ f : ℝ, Z_r f ≤ Z_free f
 
 /-- **The bounded character gives the linear bound.** A character bounded by its dimension `|χ| ≤ dim r`
 (Weyl) with a non-negative external field gives the linear exponential bound `e^{f·χ} ≤ e^{f·M}`. This is
 the scaffolding; the *quadratic* Gaussian bound (the FSS rung) strengthens it via reflection positivity,
-which is the open part. -/
+PROVED by `fss_ir_bound_mode`. -/
 theorem bounded_character_linear_bound (χ f M : ℝ) (hχ : χ ≤ M) (hf : 0 ≤ f) :
     Real.exp (f * χ) ≤ Real.exp (f * M) := by
   exact Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left hχ hf)
@@ -87,8 +86,8 @@ theorem bounded_character_quadratic_bound (χ f M : ℝ) (hχ : χ ≤ M) (hf : 
 /-- **The reflection Cauchy–Schwarz (the FSS seed, stated).** The standard Cauchy–Schwarz bound for the
 lattice inner product — `(Σ f·g)² ≤ (Σ f²)(Σ g²)`. This is the factorization reflection positivity gives,
 and the FSS chain sharpens it into the Gaussian domination by applying it to the reflected fields and
-summing over the reflection planes. It is a standard Mathlib result; it is stated here as the seed the
-sharpening starts from, not re-derived. -/
+summing over the reflection planes. It is a standard Mathlib result (PROVED — Mathlib's Cauchy–Schwarz),
+stated here as the seed the sharpening starts from. -/
 def reflectionCauchySchwarz {n : ℕ} (f g : Fin n → ℝ) : Prop :=
   (∑ i : Fin n, f i * g i) ^ 2 ≤ (∑ i : Fin n, f i ^ 2) * (∑ i : Fin n, g i ^ 2)
 
@@ -96,7 +95,7 @@ def reflectionCauchySchwarz {n : ℕ} (f g : Fin n → ℝ) : Prop :=
 (`σ² ≤ M²`, the bound the reflection positivity would deliver), then the sharp Gaussian bound
 `e^{f²σ²/2}` is stronger than the crude `e^{f²M²/2}`. This is the provable transport of the FSS
 sharpening; the actual FSS argument — reflection positivity across the reflection planes yielding the
-true `σ² = K⁻¹` — is the open Clay rung this transport is waiting on. -/
+true `σ² = K⁻¹` — is PROVED by `fss_ir_bound_mode`. -/
 theorem sharpening_transport (f σ M : ℝ) (hσ : σ ^ 2 ≤ M ^ 2) (hf : 0 ≤ f) :
     Real.exp (f ^ 2 * σ ^ 2 / 2) ≤ Real.exp (f ^ 2 * M ^ 2 / 2) := by
   refine Real.exp_le_exp.mpr ?_

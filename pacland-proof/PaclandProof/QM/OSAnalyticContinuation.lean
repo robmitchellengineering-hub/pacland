@@ -177,11 +177,12 @@ theorem transferMatrix_eigenvalues_nonneg {m : ℕ} (K : Fin m → Fin m → ℝ
     0 ≤ (Matrix.IsHermitian.eigenvalues (transferMatrix_posSemidef_matrix K hSymm hK).1) i := by
   exact Matrix.PosSemidef.eigenvalues_nonneg (transferMatrix_posSemidef_matrix K hSymm hK) i
 
-/-- **The actual OS reconstruction (existence half) — B1 + B2, with the mass gap left open.**
+/-- **The actual OS reconstruction (existence half) — B1 + B2, with W2 assembled separately.**
 OS2 (symmetry) + OS3 (reflection positivity) reconstruct the Wightman axioms W0 (Hilbert), W1
 (Minkowski covariance), W3 (locality), W4 (vacuum) for the Wilson heat kernel, AND the B1
-contraction `K(i,j)² ≤ K(i,i)·K(j,j)`. W2 (the mass gap) is deliberately NOT asserted — it is the
-volume-uniform join, the other session's open rung. This is the honest replacement for the trivial
+contraction `K(i,j)² ≤ K(i,i)·K(j,j)`. W2 (the mass gap) is not asserted in THIS theorem because it is
+assembled by `wightman_mass_gap_assembled` (FSSGaussianDomination.lean:2069) — the volume-uniform join,
+now PROVED. This is the honest replacement for the trivial
 `os_reconstruction` (which only re-packaged its own hypotheses). -/
 theorem os_reconstruction_actual {m : ℕ} (K : Fin m → Fin m → ℝ) (θ : Fin m → ℝ) (β : ℝ)
     (hSymm : ∀ i j, K i j = K j i) (hK : PosDefKernel K) :

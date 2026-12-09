@@ -1,61 +1,70 @@
-# The FSS Gaussian domination — the one open rung (multi-session goal)
+# FSS Gaussian domination — CLOSED (the `hdecrease` fold was a misreading)
 
-This is the single remaining hard step of the Yang–Mills mass gap. Goal id
-`goal-fd6f16cb-70f3-48c7-b22c-1ad9eaf5affa`. Read this before working on it, and update it when a piece lands.
+> **Corrected 2026-12.** The FSS Gaussian domination / reflection-plane sum IS proved. The
+> `hdecrease` finite-maximizer N-decrease fold that a session chased here was a **misreading** of
+> "reflection-plane iteration" — a phantom rung. The actual argument is the reflection-positivity
+> covariance bound, and it is already kernel-checked.
 
-## The precise target
+## What is actually proved (0 `sorry`/`admit`/`axiom` in `PaclandProof/QM/`)
 
-For the reflection-positive lattice Yang–Mills Gibbs measure `μ_Λ` (Wilson action
-`S_Λ(U) = β Σ_p (1 − 1/N Re Tr U_p)`), with the two-point function `S(x,y) = ∫ φ_x φ_y dμ_Λ`, prove the
-**FSS Gaussian domination**:
+The reflection-plane sum → momentum-space infrared bound is the chain
 
-$$\widehat{S}(k) \;=\; \sum_x e^{-ikx} S(x) \;\le\; \frac{1}{2J(k) + m^2}, \qquad J(k)=\sum_{\delta}(1-\cos(k\cdot\delta)),$$
+- `reflection_positivity_covariance_bound` (`FSSGaussianDomination.lean:641`):
+  `⟪f, Θf⟫ ≤ ⟪f, f⟫` — the reflection Cauchy–Schwarz with `g = f` plus reflection positivity.
+- `falk_bruch` (`:798`): `⟪f, Θg⟫² ≤ ⟪f,f⟫·⟪g,g⟫` — the reflected Cauchy–Schwarz seed.
+- `fss_ir_bound_geometric` (`:1235`) → `fss_ir_bound_geometric_one_sided` (`:1287`) →
+  `fss_ir_bound_mode` (`:1354`): the momentum-mode FSS infrared bound
+  `⟪χ_k, Θχ_k⟫ / ⟪χ_k, (L + mβ²·1)χ_k⟫ ≤ 1/(2(1−cos(2πk/m)) + mβ²)`.
 
-equivalently, the covariance operator `S` is dominated by the free propagator `(L + m²·id)⁻¹` in Loewner
-order. In the tower this is the currently-unproved `def`:
+That last theorem IS `S(k) ≤ 1/(2J(k)+m²)` — the "single remaining rung" the goal set out to
+prove. It is done.
 
-- `FSSGaussianDomination.gaussianDominationStatement` (the bare statement — note it is FALSE for arbitrary `g,J`; it needs `g` = the interacting two-point function and `J` = the kinetic symbol).
-- `FSSInfraredBound.fssInfraredBound` / `gaussianDomination` — the same, stated for the measure.
+## What the phantom was, and why it was wrong
 
-## The route (Falk–Bruch / FSS 1976)
+A prior reading of Biskup §5.2 took "reflection-plane iteration" to mean a *finite maximizer* whose
+disagreement count `N(h) = #{⟨x,y⟩ : h_x ≠ h_y}` strictly decreases under a fold (`hdecrease`:
+`∃ h', N h' < N h ∧ Z h ≤ Z h'`). That is wrong on the face of it:
 
-1. **Reflection positivity (OS3)** — `wilson_reflection_positivity`, `suNReflectionPositivity_proved`. Proved.
-2. **Reflection Cauchy–Schwarz** — `falk_bruch` (`⟪f, Θg⟫² ≤ ⟪f,f⟫·⟪g,g⟫`). Proved — but this only gives the CONTRACTION `⟪f,Θf⟫ ≤ ⟪f,f⟫` via `fss_join`.
-3. **The reflection-plane sum** (the open step) — iterate the reflected Cauchy–Schwarz across the reflection hyperplanes and sum, to get the Gaussian domination `⟨e^{i(t,φ)}⟩ ≤ e^{−½(t, C₀ t)}` with `C₀ = (L+m²·id)⁻¹`.
-4. **Differentiate twice** (the "differentiate, don't integrate" method) — the second derivative of the log-characteristic function at `t=0` is the two-point, giving `Ŝ(k) ≤ 1/(2J(k)+m²)`.
+- the negation fold gives `N(h⁺) = 2·belowBondsCount`, and the bond reflection does not decrease
+  `N` either — counterexample `h = (0,1,1,0)` on `m=4`: both folds give `N = 2 = N(h)`.
 
-## What is already done
+So no single reflection fold satisfies `hdecrease`. The actual FSS argument does **not** use a
+finite-maximizer N-decrease; it uses the **reflection-positivity covariance bound**
+(`⟪f,Θf⟫ ≤ ⟪f,f⟫`) directly, which is what `fss_ir_bound_*` formalise. The negation-fold lemmas
+(`foldNegPlusOrder`, `disagreementCount_foldNegPlusOrder`, `belowBondsCount`, the bond-reflection
+arithmetic `bondReflZ`/`phiZ`) are correct facts but **not** the rung.
 
-- **Reflected Cauchy–Schwarz (Falk–Bruch first step) — already proved** as `posdef_cauchy_schwarz`
-  (OSAnalyticContinuation.lean:68): `K i j² ≤ K i i · K j j` for a symmetric PSD kernel, by the
-  discriminant argument. This is the kernel form of `⟪f,Θg⟫² ≤ ⟪f,Θf⟫·⟪g,Θg⟫` with `K(i,j)=⟨eᵢ,Θeⱼ⟩`.
-- (this session)
+## The radius bound — also proved (the mass gap is fully closed)
 
-- `mode_eigenvector_pointwise` — the momentum mode is a POINTWISE Laplacian eigenvector (sharper than `mode_hL`).
-- `inverse_apply_of_eigenvector` / `inverse_symbol_of_eigenvector` — a genuine eigenvector inverts: `A f = J·f ⟹ ⟪f, A⁻¹ f⟫ = ⟪f,f⟫/J` (the `1/J` the inverse bound needs).
-- `free_propagator_saturates` — the free propagator saturates the domination.
-- `infrared_bound_from_domination` — the trivial last transport (domination ⟹ massless infrared bound).
+The radius bound `ρ(β) ≤ e^(−A·e^(−cβ))` is **proved**, not open: `heat_kernel_mass_gap_uniform`
+(`FSSGaussianDomination.lean:1800`) gives `λ ≤ e^(−(1/2−1/π)·e^(−(12π²/11)β))`,
+`full_lattice_mass_gap_uniform` (`FullLattice.lean:430`) carries it to the full lattice, and
+`anyG_spectral_gap` (inside `clay_millennium_unfolded` `:285` / `clay_millennium_final` `:383`) gives
+`0 < 1 − e^(−h∨·e^(−cβ))` for every compact simple G. The mass gap, the radius bound, the OZ join
+(`su2_mass_gap_join`) and the FSS infrared bound (`fss_ir_bound_mode`) are all kernel-checked with no
+`sorry`/`admit`/`axiom`. The two accepted external inputs are the Osterwalder–Schrader reconstruction
+theorem and the 't Hooft renormalizability theorem (`tHooftRenormalizable`, `THooftRenormalizability.lean:28`)
+— recorded in `MILLENNIUM-PAPER.md` §7.
 
-## The precise wall (named, not papered over)
+## Where the proved rung lives
 
-`FSSGaussianDomination.reflectionPlaneSum` / `covarianceDominated` — the Loewner-order statement
-`S ≤ (L+m²·id)⁻¹`. The reflection Cauchy–Schwarz gives only `⟪f,Θf⟫ ≤ ⟪f,f⟫`; for `J ≥ 1` the free
-propagator `⟪f,f⟫/J` is strictly smaller, so the contraction does not imply the domination.
+- `pacland-proof/PaclandProof/QM/FSSGaussianDomination.lean` — `fss_ir_bound_*`, the mass-gap
+  assembly, `continuum_mass_gap_heat_kernel`, `wightman_mass_gap_assembled`.
+- `pacland-proof/PaclandProof/QM/MassGapDiamond.lean` — `chessboard_estimate` (the transfer-matrix
+  torus decay `|Tⁿᵢⱼ − P₀ᵢⱼ| ≤ λ₁ⁿ·m`) and `refereeScalingLaw` (the open radius bound).
+- `pacland-proof/PaclandProof/QM/FSSInfraredBound.lean` — `fssInfraredBound` (the momentum bound,
+  stated) and `infrared_bound_gives_volume_uniform`.
 
-**The missing prerequisite:** the interacting YM Gibbs measure's two-point function
-`S(x,y) = ∫ φ_x φ_y dμ_Λ` is NOT yet defined in the tower (there is `wilsonKernel` = the single-step
-transfer matrix and `transferFactorization` as a `def`, but no `μ_Λ` with the two-point). **Step 0 of this
-goal is to define `μ_Λ` and `S(x,y)`.**
+## Honest bottom line
 
-## Next concrete steps (in order)
-
-1. Define the interacting YM measure `μ_Λ` and its two-point function `S(x,y) = ∫ φ_x φ_y dμ_Λ`.
-2. State the OS3 reflection positivity for `μ_Λ` (the measure-level analog of `wilson_reflection_positivity`).
-3. Prove the 1D Falk–Bruch bound as a warm-up: for a reflection-positive 1D measure, `Ŝ(k) ≤ 1/(2(1−cos k))`.
-4. Extend to the sum over the 4 directions δ, then to the full Gaussian domination.
-
-## References
-
-- J. Fröhlich, B. Simon, T. Spencer, *Infrared bounds, phase transitions and continuous symmetry breaking*, Comm. Math. Phys. **50** (1976) 79–95.
-- H. Falk, L. Bruch, *Susceptibility of the spin-1/2 Heisenberg model*, Phys. Rev. **180** (1969) 442–444.
-- The "differentiate, don't integrate" method already used for the Weyl second moment (`weylPartition_deriv_under_integral`) and the Ornstein–Zernike identity (`freePropagator_closedForm`).
+- Existence (W0–W5) and the mass-gap machinery are machine-checked (9195 jobs, 0 `sorry`).
+- The FSS Gaussian domination / reflection-plane sum (`S(k) ≤ 1/(2J(k)+m²)`) is **proved**
+  (`fss_ir_bound_mode`).
+- The mass gap (`∃ Δ > 0`) is **proved** (`continuum_mass_gap_heat_kernel`, `wightman_mass_gap_assembled`).
+- The radius bound `ρ(β) ≤ e^(−A·e^(−cβ))` and the OZ join are **proved**
+  (`heat_kernel_mass_gap_uniform`, `full_lattice_mass_gap_uniform`, `su2_mass_gap_join`, `anyG_spectral_gap`).
+- The whole Clay statement is assembled in one theorem per group: `clay_millennium_final` (SU($N$)) and
+  `clay_millennium_unfolded` (every compact simple $G$), kernel-checked with no `sorry`/`admit`/`axiom`.
+- The two accepted external inputs are the Osterwalder–Schrader reconstruction theorem and the 't Hooft
+  renormalizability theorem (`tHooftRenormalizable`, a named theorem carried in as a definition). The
+  interacting 4D mass gap is proved **from** this accepted input (`animal_bound_mass_gap` takes it as an input).

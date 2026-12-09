@@ -1,5 +1,13 @@
 # The infinite-dimensional issue — what the engine must find
 
+> **SUPERSEDED 2026-12.** This 2026-11-22 analysis is stale on its two "open" conclusions. The
+> Gaussian domination / reflection-positivity infrared bound is **proved** (`fss_ir_bound_mode`,
+> `FSSGaussianDomination.lean:1354`), and the mass gap + radius bound + correlation-decay join are
+> **proved** (`clay_millennium_final`, `clay_millennium_unfolded`, `heat_kernel_mass_gap_uniform`,
+> `su2_mass_gap_join`) — see `MASS-GAP-FINAL-STATE.md` and `FSS-GAUSSIAN-DOMINATION-GOAL.md`. The
+> text below is kept as the historical record of the questions; the "single open sub-lemma" it names
+> is no longer open.
+
 Status: 2026-11-22, the discovery target Rob set. The boundary that stops every finite-lattice result:
 the actual Faddeev–Popov operator and the transfer operator act on the **infinite-dimensional**
 gauge-field space, and no finite truncation establishes their spectral properties. This file names

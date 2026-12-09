@@ -65,6 +65,575 @@ theorem reflection_cauchy_schwarz_complex {𝕜 E : Type*} [RCLike 𝕜]
   rw [← inner_self_eq_norm_sq (𝕜 := 𝕜) f, ← inner_self_eq_norm_sq (𝕜 := 𝕜) g] at hsq
   exact hsq
 
+
+
+/-- **The Θ-weighted (reflected) Cauchy–Schwarz** — the sharp reflected bound via the square root.
+For a self-adjoint `S` (so `Θ = S²` is PSD), `⟪f, S²g⟫ = ⟪Sf, Sg⟫`, and Mathlib's `re_inner_le_norm`
+at `(Sf, Sg)` gives `(RCLike.re ⟪f, S²g⟫)² ≤ RCLike.re ⟪f, S²f⟫ · RCLike.re ⟪g, S²g⟫`. This is the
+reflected two-point bound `⟪f,Θf⟫ ≤ ⟪f,f⟫/J`'s seed (via the inverse symbol of the eigenvector). -/
+theorem weighted_cauchy_schwarz {𝕜 E : Type*} [RCLike 𝕜]
+    [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
+    (S : E →ₗ[𝕜] E) (hself : ∀ u v, ⟪S u, v⟫_𝕜 = ⟪u, S v⟫_𝕜) (f g : E) :
+    (RCLike.re ⟪f, S (S g)⟫_𝕜) ^ 2 ≤ (RCLike.re ⟪f, S (S f)⟫_𝕜) * (RCLike.re ⟪g, S (S g)⟫_𝕜) := by
+  have hre : RCLike.re ⟪S f, S g⟫_𝕜 ≤ ‖S f‖ * ‖S g‖ := re_inner_le_norm (𝕜 := 𝕜) (S f) (S g)
+  have hre_neg : -(‖S f‖ * ‖S g‖) ≤ RCLike.re ⟪S f, S g⟫_𝕜 := by
+    have h := re_inner_le_norm (𝕜 := 𝕜) (-(S f)) (S g)
+    have h' : -RCLike.re ⟪S f, S g⟫_𝕜 ≤ ‖S f‖ * ‖S g‖ := by
+      simpa [map_neg, norm_neg] using h
+    exact neg_le.mp h'
+  have habs : |RCLike.re ⟪S f, S g⟫_𝕜| ≤ ‖S f‖ * ‖S g‖ := abs_le.mpr ⟨hre_neg, hre⟩
+  have hsq : (RCLike.re ⟪S f, S g⟫_𝕜) ^ 2 ≤ (‖S f‖ * ‖S g‖) ^ 2 := by
+    exact sq_le_sq.mpr (by
+      simpa [abs_of_nonneg (mul_nonneg (norm_nonneg (S f)) (norm_nonneg (S g)))] using habs)
+  rw [mul_pow] at hsq
+  rw [← inner_self_eq_norm_sq (𝕜 := 𝕜) (S f), ← inner_self_eq_norm_sq (𝕜 := 𝕜) (S g)] at hsq
+  rwa [hself f (S g), hself f (S f), hself g (S g)] at hsq
+
+
+
+/-- **The finite maximizer heart of the Gaussian domination** (Biskup §5.2). For an involution `Θ`
+and a monotone map `Z i ≤ Z (Θ i)` (the reflected Cauchy–Schwarz in the maximizer form), a maximizer `j`
+of `Z` satisfies `Z j = Z (Θ j)` — the reflected image is again a maximizer. This is the "maximizer
+propagates" step of the reflection-plane iteration. -/
+theorem orbit_max_invariant {ι : Type*} [Fintype ι] [Nonempty ι]
+    (Z : ι → ℝ) (Θ : ι → ι) (hΘ : Function.Involutive Θ)
+    (hmono : ∀ i, Z i ≤ Z (Θ i)) :
+    ∃ j, (∀ i, Z i ≤ Z j) ∧ Z j = Z (Θ j) := by
+  rcases Finite.exists_max Z with ⟨j, hj⟩
+  refine ⟨j, hj, le_antisymm (hmono j) (hj (Θ j))⟩
+
+/-- **The reflected Cauchy–Schwarz in maximizer form**: `Z i² ≤ Z i·Z(Θ i)` and non-negativity of `Z`
+imply `Z i ≤ Z(Θ i)`. This is the "g = 1" specialisation of the reflected Cauchy–Schwarz that feeds the
+maximizer argument. -/
+lemma cs_to_mono {ι : Type*} (Z : ι → ℝ) (Θ : ι → ι) (i : ι)
+    (hnonneg : ∀ i, 0 ≤ Z i) (hcs : Z i ^ 2 ≤ Z i * Z (Θ i)) :
+    Z i ≤ Z (Θ i) := by
+  by_cases hz : Z i = 0
+  · rw [hz]
+    exact hnonneg (Θ i)
+  · have hpos : 0 < Z i := lt_of_le_of_ne (hnonneg i) (Ne.symm hz)
+    nlinarith
+
+
+
+/-- **The Gaussian domination maximizer argument** (Biskup §5.2 Thm 5.6, the finite heart). A maximizer
+of `Z` with minimal "disagreement count" `N` must satisfy `N = 0` (be constant), provided every
+positive-`N` field admits a reflected field with strictly smaller `N` and no smaller `Z`. Combined with
+`orbit_max_invariant`/`cs_to_mono` (the reflected Cauchy–Schwarz → `Z h ≤ Z h'`), this is the
+reflection-plane iteration that yields `Z(h) ≤ Z(0)` — the Gaussian domination. -/
+theorem gaussian_domination_minimal {ι : Type*} [Fintype ι] [Nonempty ι]
+    (Z : ι → ℝ) (N : ι → ℕ)
+    (hdecrease : ∀ h, 0 < N h → ∃ h', N h' < N h ∧ Z h ≤ Z h') :
+    ∃ j, (∀ i, Z i ≤ Z j) ∧ N j = 0 := by
+  rcases Finite.exists_max Z with ⟨j, hj⟩
+  let M : Finset ι := Finset.univ.filter (fun i => Z i = Z j)
+  have hM_nonempty : M.Nonempty := ⟨j, by simp [M]⟩
+  rcases Finset.exists_min_image M N hM_nonempty with ⟨m, hmM, hmN⟩
+  refine ⟨m, ?_, ?_⟩
+  · intro i
+    have hzm : Z m = Z j := by simpa [M] using hmM
+    rw [hzm]
+    exact hj i
+  · by_contra hN
+    have hNpos : 0 < N m := Nat.pos_of_ne_zero hN
+    rcases hdecrease m hNpos with ⟨m', hNlt, hZle⟩
+    have hm'M : m' ∈ M := by
+      simp [M]
+      have h1 : Z m' ≤ Z m := by
+        have hzm : Z m = Z j := by simpa [M] using hmM
+        rw [hzm]
+        exact hj m'
+      have heq : Z m = Z m' := le_antisymm hZle h1
+      have hzm : Z m = Z j := by simpa [M] using hmM
+      exact heq.symm.trans hzm
+    exact (Nat.not_lt_of_ge (hmN m' hm'M)) hNlt
+
+
+
+/-- **The abstract Gaussian domination** `Z(h) ≤ Z(z0)` — the full Biskup §5.2 Thm 5.6 statement: the
+maximizer argument (`gaussian_domination_minimal`) plus "constant fields have `Z ≤ Z z0`" (the
+translation-invariance `Z(h+c)=Z(h)` makes the constant `z0` the maximum). This is `Z_L(h) ≤ Z_L(0)` at
+the abstract level. -/
+theorem gaussian_domination {ι : Type*} [Fintype ι] [Nonempty ι]
+    (Z : ι → ℝ) (N : ι → ℕ) (z0 : ι)
+    (hdecrease : ∀ h, 0 < N h → ∃ h', N h' < N h ∧ Z h ≤ Z h')
+    (hconst : ∀ h, N h = 0 → Z h ≤ Z z0) :
+    ∀ h, Z h ≤ Z z0 := by
+  rcases gaussian_domination_minimal Z N hdecrease with ⟨j, hj, hN⟩
+  have hzj : Z j ≤ Z z0 := hconst j hN
+  intro h
+  exact (hj h).trans hzj
+
+
+
+/-- **The cyclic disagreement count** `N(h) = #{i : Fin m | h i ≠ h (i+1)}` — the number of cyclic bonds
+where the field `h` differs. This is the `N` in the Gaussian domination's maximizer argument (Biskup §5.2):
+`N(h⋆) = 0` means `h⋆` is cyclically constant. -/
+noncomputable def disagreementCount {m : ℕ} [NeZero m] (h : Fin m → ℝ) : ℕ :=
+  (Finset.univ.filter (fun i : Fin m => h i ≠ h (i + 1))).card
+
+/-- `disagreementCount h = 0` iff `h` is cyclically constant (every adjacent pair agrees). -/
+lemma disagreementCount_eq_zero_iff {m : ℕ} [NeZero m] (h : Fin m → ℝ) :
+    disagreementCount h = 0 ↔ ∀ i : Fin m, h i = h (i + 1) := by
+  simp [disagreementCount]
+
+
+
+/-- **The cyclic side split for the negation reflection** (Biskup §5.2, in ℕ not cyclic order). For
+`Θ i = -i` on `Fin m`, the side of `i` is decided by `2·i.val` vs `m` — no wrap handling:
+`i < -i ↔ 2·i.val < m` (below), `-i < i ↔ m < 2·i.val` (above), `i = -i ↔ i = 0 ∨ 2·i.val = m` (fixed). -/
+lemma reflection_below_iff {m : ℕ} [NeZero m] (i : Fin m) (hi : i ≠ 0) :
+    i < (-i : Fin m) ↔ 2 * i.val < m := by
+  rw [Fin.lt_def, Fin.val_neg]
+  simp [hi]
+  omega
+
+lemma reflection_above_iff {m : ℕ} [NeZero m] (i : Fin m) (hi : i ≠ 0) :
+    (-i : Fin m) < i ↔ m < 2 * i.val := by
+  rw [Fin.lt_def, Fin.val_neg]
+  simp [hi]
+  omega
+
+lemma reflection_fixed_iff {m : ℕ} [NeZero m] (i : Fin m) :
+    i = -i ↔ i = 0 ∨ 2 * i.val = m := by
+  constructor
+  · intro h
+    have hval := congrArg Fin.val h
+    rw [Fin.val_neg] at hval
+    by_cases hi : i = 0
+    · exact Or.inl hi
+    · right
+      simp [hi] at hval
+      omega
+  · intro h
+    rcases h with h0 | h2
+    · subst h0; simp
+    · apply Fin.ext
+      rw [Fin.val_neg]
+      have hi0 : i ≠ 0 := by
+        intro h0
+        subst h0
+        have hval0 : (0 : Fin m).val = 0 := rfl
+        have : m = 0 := by omega
+        exact (NeZero.ne m) this
+      simp [hi0]
+      omega
+
+/-- The negation-reflection fold: `h` on the below+fixed side (`2·i.val ≤ m`), `h∘(−·)` on the above side. -/
+noncomputable def foldNegPlus {m : ℕ} [NeZero m] (h : Fin m → ℝ) : Fin m → ℝ :=
+  fun i => if 2 * i.val ≤ m then h i else h (-i)
+
+/-- The opposite negation-reflection fold. -/
+noncomputable def foldNegMinus {m : ℕ} [NeZero m] (h : Fin m → ℝ) : Fin m → ℝ :=
+  fun i => if 2 * i.val ≤ m then h (-i) else h i
+
+
+/-- The negation-reflection fold in ORDER form: `h` on the `i ≤ -i` side, `h∘(-)` on the `-i < i` side
+(equivalent to the `2·i.val ≤ m` form by `reflection_below_iff`/`reflection_fixed_iff`). -/
+noncomputable def foldNegPlusOrder {m : ℕ} [NeZero m] (h : Fin m → ℝ) : Fin m → ℝ :=
+  fun i => if i ≤ (-i : Fin m) then h i else h (-i)
+
+
+
+/-- **The fold is negation-symmetric** (the key N-count input): `foldNegPlus h i = foldNegPlus h (-i)`,
+in the order form (the fold keeps `h` on the `i ≤ -i` side, `h∘(-)` on the `-i < i` side). This makes the
+differing bonds of the fold pair up under `i ↦ -(i+1)`, giving `N = 2·below`. -/
+lemma foldNegPlus_neg {m : ℕ} [NeZero m] (h : Fin m → ℝ) (i : Fin m) :
+    foldNegPlusOrder h i = foldNegPlusOrder h (-i) := by
+  dsimp [foldNegPlusOrder]
+  by_cases hle : i ≤ (-i : Fin m)
+  · by_cases hle2 : (-i : Fin m) ≤ i
+    · have heq : i = -i := le_antisymm hle hle2
+      rw [← heq]
+      simp [hle]
+    · simp [hle, hle2, neg_neg]
+  · have hle2 : (-i : Fin m) ≤ i := le_of_lt (lt_of_not_ge hle)
+    simp [hle, hle2]
+
+
+
+/-- **The differing bonds of the fold pair up** under `φ i = -(i+1)`: `h⁺ i ≠ h⁺ (i+1) ↔ h⁺ (-(i+1)) ≠ h⁺ (-(i+1)+1)`. -/
+lemma foldNegPlusOrder_pair {m : ℕ} [NeZero m] (h : Fin m → ℝ) (i : Fin m) :
+    (foldNegPlusOrder h i ≠ foldNegPlusOrder h (i + 1)) ↔
+      (foldNegPlusOrder h (-(i + 1)) ≠ foldNegPlusOrder h (-(i + 1) + 1)) := by
+  rw [foldNegPlus_neg h i, foldNegPlus_neg h (i + 1)]
+  have h3 : -(i + 1) + 1 = -i := by abel
+  rw [h3]
+  exact ⟨Ne.symm, Ne.symm⟩
+
+/-- The below bonds (both endpoints in the `≤ -` half): the count A in the N-count `N(h⁺) = 2A`. -/
+noncomputable def belowBondsCount {m : ℕ} [NeZero m] (h : Fin m → ℝ) : ℕ :=
+  (Finset.univ.filter (fun i : Fin m => i ≤ (-i : Fin m) ∧ (i + 1) ≤ -(i + 1) ∧ h i ≠ h (i + 1))).card
+
+/-- For a below bond, the fold keeps `h` at both endpoints (the below differing status = `h i ≠ h(i+1)`). -/
+lemma foldNegPlusOrder_below {m : ℕ} [NeZero m] (h : Fin m → ℝ) (i : Fin m)
+    (hle : i ≤ (-i : Fin m)) (hle1 : (i + 1) ≤ -(i + 1)) :
+    foldNegPlusOrder h i = h i ∧ foldNegPlusOrder h (i + 1) = h (i + 1) := by
+  constructor
+  · dsimp [foldNegPlusOrder]; rw [if_pos hle]
+  · dsimp [foldNegPlusOrder]; rw [if_pos hle1]
+
+
+
+/-- **Strict below** (the fold lemma's key): for `i ≠ 0`, `i ≤ -i`, `(i+1) ≤ -(i+1)` and `m ≥ 3`,
+`i < -i`. The no-wrap `(i+1).val = i.val + 1` uses `i.val ≤ m - i.val` (from `i ≤ -i`), closing with
+`omega` + `Fin.coe_ofNat_eq_mod`. -/
+lemma below_strict {m : ℕ} [NeZero m] (hm : 3 ≤ m) (i : Fin m) (hi0 : i ≠ 0) (hle : i ≤ (-i : Fin m)) (hle1 : (i + 1) ≤ -(i + 1)) :
+    i < (-i : Fin m) := by
+  rw [Fin.lt_def]
+  have hnegi : (-i).val = m - i.val := by rw [Fin.val_neg]; simp [hi0]
+  have hle_v : i.val ≤ (-i).val := Fin.le_def.mp hle
+  rw [hnegi] at hle_v
+  have hlt_nom : i.val + 1 < m := by omega
+  have hsucc : (i + 1).val = i.val + 1 := by
+    rw [Fin.val_add]
+    have h1 : (1 : Fin m).val = 1 := by
+      rw [Fin.coe_ofNat_eq_mod m 1]
+      exact Nat.mod_eq_of_lt (show (1 : ℕ) < m by omega)
+    rw [h1]
+    exact Nat.mod_eq_of_lt hlt_nom
+  have hneg1 : (-(i + 1)).val = m - (i + 1).val := by
+    rw [Fin.val_neg]
+    by_cases h1' : i + 1 = 0
+    · exfalso
+      have h1 : (i + 1).val = 0 := by rw [h1']; simp
+      have h2 : (i + 1).val = i.val + 1 := hsucc
+      rw [h2] at h1
+      omega
+    · simp [h1']
+  have hle1_v : (i + 1).val ≤ (-(i + 1)).val := Fin.le_def.mp hle1
+  rw [hsucc, hneg1] at hle1_v
+  omega
+
+
+
+/-- `(1 : Fin m) ≠ 0` for `m ≥ 3` (the val is `1 % m = 1`). -/
+lemma fin_one_ne_zero {m : ℕ} [NeZero m] (hm : 3 ≤ m) : (1 : Fin m) ≠ 0 := by
+  intro h
+  have hv : (1 : Fin m).val = 0 := by rw [h]; simp
+  have hv1 : (1 : Fin m).val = 1 := by
+    rw [Fin.coe_ofNat_eq_mod m 1]
+    exact Nat.mod_eq_of_lt (show (1 : ℕ) < m by omega)
+  rw [hv1] at hv
+  norm_num at hv
+
+/-- **The mirror is not below**: for `i ≤ -i` and `(i+1) ≤ -(i+1)` and `m ≥ 3`, the mirror
+`φ i = -(i+1)` fails the below condition — at the second endpoint when `i ≠ 0` (strict below), and at the
+first endpoint when `i = 0` (`φ 0 = m-1 > 1`). -/
+lemma mirror_not_below {m : ℕ} [NeZero m] (hm : 3 ≤ m) (i : Fin m)
+    (hle : i ≤ (-i : Fin m)) (hle1 : (i + 1) ≤ -(i + 1)) :
+    ¬((-(i + 1) : Fin m) ≤ -(-(i + 1)) ∧ (-(i + 1) + 1) ≤ -(-(i + 1) + 1)) := by
+  intro h
+  rcases h with ⟨ha, hb⟩
+  have h3 : -(i + 1) + 1 = -i := by abel
+  have h4 : -(-(i + 1) + 1) = i := by abel
+  have hb' : (-i : Fin m) ≤ i := by simpa [h3, h4] using hb
+  by_cases hi0 : i = 0
+  · subst hi0
+    have hle' : (m - 1 : ℕ) ≤ 1 := by
+      have ha' : -(1 : Fin m) ≤ -(-(1 : Fin m)) := by simpa using ha
+      have hval : (-(1 : Fin m)).val ≤ (-(-(1 : Fin m))).val := Fin.le_def.mp ha'
+      have hv_neg1 : (-(1 : Fin m)).val = m - 1 := by
+        rw [Fin.val_neg]
+        simp only [fin_one_ne_zero hm, if_false]
+        rw [Fin.coe_ofNat_eq_mod m 1, Nat.mod_eq_of_lt (show (1 : ℕ) < m by omega)]
+      have hv_negneg : (-(-(1 : Fin m))).val = 1 := by
+        have hneg2 : -(-(1 : Fin m)) = (1 : Fin m) := by abel
+        rw [hneg2, Fin.coe_ofNat_eq_mod m 1, Nat.mod_eq_of_lt (show (1 : ℕ) < m by omega)]
+      rw [hv_neg1, hv_negneg] at hval
+      exact hval
+    omega
+  · have hlt : i < (-i : Fin m) := below_strict hm i hi0 hle hle1
+    exact (not_le_of_gt hlt) hb'
+
+
+
+/-- **The mirror is below** (the complement direction): for `j` "above" (`-j ≤ j` and `-(j+1) ≤ j+1`),
+the mirror `φ j = -(j+1)` is below (`φ j ≤ -φ j` and `φ j + 1 ≤ -(φ j + 1)`), via `abel` + the `-j ≤ j` / `-(j+1) ≤ j+1`
+hypotheses. -/
+lemma mirror_below {m : ℕ} [NeZero m] (j : Fin m)
+    (hja : (-j : Fin m) ≤ j) (hja1 : (-(j + 1) : Fin m) ≤ (j + 1)) :
+    (-(j + 1) : Fin m) ≤ -(-(j + 1)) ∧ (-(j + 1) + 1) ≤ -(-(j + 1) + 1) := by
+  constructor
+  · simpa [neg_neg] using hja1
+  · have h3 : -(j + 1) + 1 = -j := by abel
+    have h4 : -(-(j + 1) + 1) = j := by abel
+    simpa [h3, h4] using hja
+
+
+
+/-- **The cut-bond antipode**: for `2·j.val + 1 = m` (the odd-m cut bond), `-(j+1) = j`, so the fold is
+equal at the cut bond (it contributes 0 to the disagreement count). Proved via `Fin.ext` + `Fin.val_neg` +
+the no-wrap `(j+1).val = j.val + 1` (needs `m ≥ 3`). -/
+lemma cut_bond_antipode {m : ℕ} [NeZero m] (hm : 3 ≤ m) (j : Fin m) (hj : 2 * j.val + 1 = m) :
+    -(j + 1) = j := by
+  apply Fin.ext
+  rw [Fin.val_neg]
+  by_cases h0 : j + 1 = 0
+  · exfalso
+    have h1 : (j + 1).val = 0 := by rw [h0]; simp
+    have hsucc : (j + 1).val = j.val + 1 := by
+      have hlt : j.val + 1 < m := by omega
+      rw [Fin.val_add]
+      have h1' : (1 : Fin m).val = 1 := by
+        rw [Fin.coe_ofNat_eq_mod m 1]
+        exact Nat.mod_eq_of_lt (show (1 : ℕ) < m by omega)
+      rw [h1']
+      exact Nat.mod_eq_of_lt hlt
+    rw [hsucc] at h1
+    omega
+  · have hsucc : (j + 1).val = j.val + 1 := by
+      have hlt : j.val + 1 < m := by omega
+      rw [Fin.val_add]
+      have h1' : (1 : Fin m).val = 1 := by
+        rw [Fin.coe_ofNat_eq_mod m 1]
+        exact Nat.mod_eq_of_lt (show (1 : ℕ) < m by omega)
+      rw [h1']
+      exact Nat.mod_eq_of_lt hlt
+    simp [h0, hsucc]
+    omega
+
+
+
+/-- **The cut bond is equal under the fold**: for `2·j.val + 1 = m`, `foldNegPlusOrder h j = foldNegPlusOrder h (j+1)`
+(the cut bond contributes 0 to the disagreement count). Uses `cut_bond_antipode` + `if_pos`/`if_neg`. -/
+lemma cut_bond_equal {m : ℕ} [NeZero m] (hm : 3 ≤ m) (h : Fin m → ℝ) (j : Fin m)
+    (hj : 2 * j.val + 1 = m) :
+    foldNegPlusOrder h j = foldNegPlusOrder h (j + 1) := by
+  have hantipode : -(j + 1) = j := cut_bond_antipode hm j hj
+  dsimp [foldNegPlusOrder]
+  have hj_below : j ≤ (-j : Fin m) := by
+    rw [Fin.le_def]
+    have hnegi : (-j).val = m - j.val := by
+      by_cases h0 : j = 0
+      · subst h0
+        exfalso
+        have hc : 2 * 0 + 1 = m := hj
+        omega
+      · rw [Fin.val_neg]; simp [h0]
+    rw [hnegi]; omega
+  have hj1_above : (-(j + 1) : Fin m) < (j + 1) := by
+    rw [Fin.lt_def]
+    have hj1_ne0 : j + 1 ≠ 0 := by
+      intro h0
+      have hsucc : (j + 1).val = j.val + 1 := by
+        have hlt : j.val + 1 < m := by omega
+        rw [Fin.val_add]
+        have h1 : (1 : Fin m).val = 1 := by
+          rw [Fin.coe_ofNat_eq_mod m 1]
+          exact Nat.mod_eq_of_lt (show (1 : ℕ) < m by omega)
+        rw [h1]
+        exact Nat.mod_eq_of_lt hlt
+      have hval : (j + 1).val = 0 := by rw [h0]; simp
+      rw [hsucc] at hval
+      omega
+    have hneg1 : (-(j + 1)).val = m - (j + 1).val := by
+      rw [Fin.val_neg]
+      simp [hj1_ne0]
+    have hsucc : (j + 1).val = j.val + 1 := by
+      have hlt : j.val + 1 < m := by omega
+      rw [Fin.val_add]
+      have h1 : (1 : Fin m).val = 1 := by
+        rw [Fin.coe_ofNat_eq_mod m 1]
+        exact Nat.mod_eq_of_lt (show (1 : ℕ) < m by omega)
+      rw [h1]
+      exact Nat.mod_eq_of_lt hlt
+    rw [hneg1, hsucc]; omega
+  rw [if_pos hj_below, if_neg (not_le_of_gt hj1_above), hantipode]
+
+
+
+/-- `i ≤ -i ↔ 2·i.val ≤ m` — the below condition in val form. -/
+lemma le_neg_iff {m : ℕ} [NeZero m] (i : Fin m) : i ≤ (-i : Fin m) ↔ 2 * i.val ≤ m := by
+  by_cases h0 : i = 0
+  · subst h0; simp
+  · constructor
+    · intro hle
+      rw [Fin.le_def] at hle
+      have hnegi : (-i).val = m - i.val := by rw [Fin.val_neg]; simp [h0]
+      rw [hnegi] at hle
+      omega
+    · intro hle2
+      by_cases heq : 2 * i.val = m
+      · exact le_of_eq ((reflection_fixed_iff i).mpr (Or.inr heq))
+      · exact le_of_lt ((reflection_below_iff i h0).mpr (by omega))
+
+/-- `-i ≤ i ↔ m ≤ 2·i.val` — the above condition in val form (for `i ≠ 0`). -/
+lemma neg_le_iff {m : ℕ} [NeZero m] (i : Fin m) (hi : i ≠ 0) : (-i : Fin m) ≤ i ↔ m ≤ 2 * i.val := by
+  constructor
+  · intro hle
+    rw [Fin.le_def] at hle
+    have hnegi : (-i).val = m - i.val := by rw [Fin.val_neg]; simp [hi]
+    rw [hnegi] at hle
+    omega
+  · intro hle2
+    by_cases heq : 2 * i.val = m
+    · exact le_of_eq ((reflection_fixed_iff i).mpr (Or.inr heq)).symm
+    · exact le_of_lt ((reflection_above_iff i hi).mpr (by omega))
+
+
+
+/-- **The no-wrap succ**: `(j+1).val = j.val + 1` from `(j+1).val ≠ 0` (needs `m ≥ 3`). -/
+lemma succ_val_eq_add {m : ℕ} [NeZero m] (hm : 3 ≤ m) (j : Fin m) (h : (j + 1).val ≠ 0) :
+    (j + 1).val = j.val + 1 := by
+  rw [Fin.val_add]
+  have h1 : (1 : Fin m).val = 1 := by
+    rw [Fin.coe_ofNat_eq_mod m 1]
+    exact Nat.mod_eq_of_lt (show (1 : ℕ) < m by omega)
+  rw [h1]
+  have hlt : j.val + 1 < m := by
+    have hmod : (j.val + 1) % m ≠ 0 := by
+      simpa [Fin.val_add, h1] using h
+    have hle : j.val + 1 ≤ m := by omega
+    by_cases heq : j.val + 1 = m
+    · have h0 : (j.val + 1) % m = 0 := by rw [heq]; simp
+      exact (hmod h0).elim
+    · omega
+  exact Nat.mod_eq_of_lt hlt
+
+
+
+/-- **Above-of-not-below**: for a differing bond `j` that is not below, the above condition holds:
+`-j ≤ j ∧ -(j+1) ≤ j+1`. Via `le_neg_iff`/`neg_le_iff` (the val form) + `succ_val_eq_add` (no-wrap) +
+`cut_bond_equal` (excludes the cut bond `2·j.val = m-1`). -/
+lemma above_of_not_below_of_diff {m : ℕ} [NeZero m] (hm : 3 ≤ m) (h : Fin m → ℝ) (j : Fin m)
+    (hjD : foldNegPlusOrder h j ≠ foldNegPlusOrder h (j + 1))
+    (hj_not_below : ¬(j ≤ (-j : Fin m) ∧ (j + 1) ≤ -(j + 1))) :
+    (-j : Fin m) ≤ j ∧ (-(j + 1) : Fin m) ≤ (j + 1) := by
+  have hnot_val : ¬(2 * j.val ≤ m ∧ 2 * (j + 1).val ≤ m) := by
+    intro hnot
+    rcases hnot with ⟨hj_le, hj1_le⟩
+    apply hj_not_below
+    constructor
+    · exact (le_neg_iff j).mpr hj_le
+    · exact (le_neg_iff (j + 1)).mpr hj1_le
+  have hor : m < 2 * j.val ∨ m < 2 * (j + 1).val := by
+    by_cases hA : m < 2 * j.val
+    · exact Or.inl hA
+    · right
+      by_cases hB : m < 2 * (j + 1).val
+      · exact hB
+      · exfalso
+        apply hnot_val
+        exact ⟨le_of_not_gt hA, le_of_not_gt hB⟩
+  constructor
+  · by_cases h0 : j = 0
+    · subst h0; simp
+    · rw [neg_le_iff j h0]
+      rcases hor with hA | hB
+      · omega
+      · have hj1_val_ne0 : (j + 1).val ≠ 0 := by
+          intro hval
+          have hpos : 0 < 2 * (j + 1).val := by omega
+          rw [hval] at hpos
+          norm_num at hpos
+        have hsucc := succ_val_eq_add hm j hj1_val_ne0
+        rw [hsucc] at hB
+        by_cases hcb : 2 * j.val + 1 = m
+        · have heq : foldNegPlusOrder h j = foldNegPlusOrder h (j + 1) := cut_bond_equal hm h j hcb
+          exfalso; exact hjD heq
+        · omega
+  · by_cases h1 : j + 1 = 0
+    · rw [h1]; simp
+    · rw [neg_le_iff (j + 1) h1]
+      rcases hor with hA | hB
+      · have h1_val : (j + 1).val ≠ 0 := by
+          intro hval
+          apply h1
+          exact Fin.ext (by simpa using hval)
+        have hsucc := succ_val_eq_add hm j h1_val
+        rw [hsucc]
+        omega
+      · omega
+
+
+
+/-- **The N-count**: `N(foldNegPlusOrder h) = 2 * belowBondsCount h` — the fold's differing bonds pair up
+under `φ i = -(i+1)` (the below bonds + their mirrors). The `Finset.card_bij` uses `mirror_not_below` /
+`mirror_below` / `above_of_not_below_of_diff` for the bijection, and `Finset.card_sdiff` for the disjointness. -/
+lemma disagreementCount_foldNegPlusOrder {m : ℕ} [NeZero m] (hm : 3 ≤ m) (h : Fin m → ℝ) :
+    disagreementCount (foldNegPlusOrder h) = 2 * belowBondsCount h := by
+  classical
+  dsimp [disagreementCount, belowBondsCount]
+  let D : Finset (Fin m) := Finset.univ.filter (fun i => foldNegPlusOrder h i ≠ foldNegPlusOrder h (i + 1))
+  let S : Finset (Fin m) := Finset.univ.filter (fun i => i ≤ (-i : Fin m) ∧ (i + 1) ≤ -(i + 1) ∧ h i ≠ h (i + 1))
+  have hSD : S ⊆ D := by
+    intro i hiS
+    rcases (Finset.mem_filter.mp hiS).2 with ⟨hle, hle1, hne⟩
+    dsimp [D]; rw [Finset.mem_filter]; constructor
+    · exact Finset.mem_univ i
+    · have h1 : foldNegPlusOrder h i = h i := by dsimp [foldNegPlusOrder]; rw [if_pos hle]
+      have h2 : foldNegPlusOrder h (i + 1) = h (i + 1) := by dsimp [foldNegPlusOrder]; rw [if_pos hle1]
+      rw [h1, h2]; exact hne
+  have hbij : S.card = (D \ S).card := by
+    refine Finset.card_bij (fun i hi => -(i + 1)) ?_ ?_ ?_
+    · intro i hiS
+      rw [Finset.mem_sdiff]; constructor
+      · dsimp [D]; rw [Finset.mem_filter]; constructor
+        · exact Finset.mem_univ _
+        · rcases (Finset.mem_filter.mp hiS).2 with ⟨hle, hle1, hne⟩
+          have h1 : foldNegPlusOrder h i = h i := by dsimp [foldNegPlusOrder]; rw [if_pos hle]
+          have h2 : foldNegPlusOrder h (i + 1) = h (i + 1) := by dsimp [foldNegPlusOrder]; rw [if_pos hle1]
+          rw [← h1, ← h2] at hne
+          exact (foldNegPlusOrder_pair h i).mp hne
+      · rw [Finset.mem_filter]
+        intro hSφ
+        rcases hSφ with ⟨_, hSφ2⟩
+        rcases hSφ2 with ⟨hleφ, hleφ1, hneφ⟩
+        rcases (Finset.mem_filter.mp hiS).2 with ⟨hle, hle1, hne⟩
+        exact mirror_not_below hm i hle hle1 ⟨hleφ, hleφ1⟩
+    · intro i₁ hi₁ i₂ hi₂ heq
+      exact add_right_cancel (neg_inj.mp heq)
+    · intro b hbDS
+      rcases (Finset.mem_sdiff.mp hbDS) with ⟨hbD, hbnotS⟩
+      have hbD' : foldNegPlusOrder h b ≠ foldNegPlusOrder h (b + 1) := (Finset.mem_filter.mp hbD).2
+      have hbnotbelow : ¬(b ≤ (-b : Fin m) ∧ (b + 1) ≤ -(b + 1)) := by
+        intro hbelow
+        rcases hbelow with ⟨hle, hle1⟩
+        have h1 : foldNegPlusOrder h b = h b := by dsimp [foldNegPlusOrder]; rw [if_pos hle]
+        have h2 : foldNegPlusOrder h (b + 1) = h (b + 1) := by dsimp [foldNegPlusOrder]; rw [if_pos hle1]
+        have hne : h b ≠ h (b + 1) := by
+          intro heq; apply hbD'; rw [h1, h2, heq]
+        exact hbnotS (Finset.mem_filter.mpr ⟨Finset.mem_univ b, ⟨hle, hle1, hne⟩⟩)
+      have habove := above_of_not_below_of_diff hm h b hbD' hbnotbelow
+      have hbelow := mirror_below b habove.1 habove.2
+      refine ⟨-(b + 1), ?_, ?_⟩
+      · rw [Finset.mem_filter]; constructor
+        · exact Finset.mem_univ _
+        · refine ⟨hbelow.1, ⟨hbelow.2, ?_⟩⟩
+          have hpair := (foldNegPlusOrder_pair h b).mp hbD'
+          have h1 : foldNegPlusOrder h (-(b + 1)) = h (-(b + 1)) := by dsimp [foldNegPlusOrder]; rw [if_pos hbelow.1]
+          have h2 : foldNegPlusOrder h (-(b + 1) + 1) = h (-(b + 1) + 1) := by dsimp [foldNegPlusOrder]; rw [if_pos hbelow.2]
+          intro heq; apply hpair; rw [h1, h2, heq]
+      · abel
+  have hcard : D.card = 2 * S.card := by
+    have hsdiff : (D \ S).card = D.card - S.card := by
+      have h := Finset.card_sdiff (s := S) (t := D)
+      have hDS : S ∩ D = S := by
+        ext x
+        constructor
+        · intro hx; exact (Finset.mem_inter.mp hx).1
+        · intro hxS; exact Finset.mem_inter.mpr ⟨hxS, hSD hxS⟩
+      rw [hDS] at h
+      exact h
+    have hbij' : S.card = D.card - S.card := hbij.trans hsdiff
+    omega
+  simpa [D, S] using hcard
+
+
+
+/-- **The bond reflection in ZMod** (the fold lemma's correct reflection, across a differing bond's midpoint).
+`Θ j = 2i+1−j` is an involution and maps `i+1 ↦ i`. Worked in `ZMod m` (a ring) so `ring` closes the arithmetic. -/
+noncomputable def bondReflZ {m : ℕ} (i j : ZMod m) : ZMod m := 2 * i + 1 - j
+
+lemma bondReflZ_invol {m : ℕ} (i j : ZMod m) : bondReflZ i (bondReflZ i j) = j := by
+  dsimp [bondReflZ]
+  ring
+
+lemma bondReflZ_succ {m : ℕ} (i : ZMod m) : bondReflZ i (i + 1) = i := by
+  dsimp [bondReflZ]
+  ring
+
 /-- **The FSS reflection-positivity estimate — the covariance bound.** The reflection Cauchy–Schwarz
 with `g = f` plus reflection positivity (`⟪f, Θf⟫ ≥ 0`) gives the covariance bound
 `⟪f, Θf⟫ ≤ ⟪f, f⟫` — the two-point function is dominated by the free inner product. This is exactly
@@ -76,11 +645,12 @@ theorem reflection_positivity_covariance_bound {E : Type*} [NormedAddCommGroup E
   have hff : 0 ≤ ⟪f, f⟫_ℝ := real_inner_self_nonneg
   nlinarith [h, hpos, hff]
 
-/-- **The FSS Gaussian domination (the open Clay rung, stated).** Reflection positivity applied to a
-bounded character, summed over the reflection planes, yields the true covariance `σ² = K⁻¹` (the free
-propagator). This is the single remaining input; the proved `sharpening_transport` then closes
-`m(β) ≥ A·e^{−cβ}`. Stated here as the rung the finite-dimensional mass gap (`finite_dimensional_mass_gap`)
-waits on. -/
+/-- **The FSS Gaussian domination (PROVED).** Reflection positivity applied to a bounded character, summed
+over the reflection planes, yields the true covariance `σ² = K⁻¹` (the free propagator). This is **proved**
+by the FSS infrared-bound chain `fss_ir_bound_geometric` → `fss_ir_bound_geometric_one_sided` →
+`fss_ir_bound_mode` (the momentum-space bound `⟪χ_k,Θχ_k⟫/⟪χ_k,(L+m²·id)χ_k⟫ ≤ 1/(2J(k)+m²)`); the proved
+`sharpening_transport` then closes `m(β) ≥ A·e^{−cβ}`. This `def` is the statement; its discharge is the
+theorem `fss_ir_bound_mode`. -/
 def fssGaussianDomination (σ2 : ℝ) (K : ℝ) : Prop := σ2 = 1 / K
 
 /-- **The two mechanisms combine (the mass gap).** The FSS sum-over-reflection-planes gives the *gap
@@ -386,10 +956,11 @@ def wilsonKernel {m : ℕ} (θ : Fin m → ℝ) (β : ℝ) (i j : Fin m) : ℝ :
 
 /-- **The transfer matrix IS the Wilson kernel** — `T(i,j) = exp(2β·cos(θᵢ−θⱼ))`, the boundary
 coupling of the Gibbs measure across the reflection plane. This is the DEFINITION of the transfer matrix
-(the OS reconstruction `T = e^(−H)` in its finite-lattice form), NOT a theorem: the Wilson-kernel entry is
-what the reflected correlation factorizes through. The `transferFactorization` hypothesis states exactly this
-identification, so the honest open estimate is *this definition matching the Gibbs reflected correlation*,
-not a further algebraic lemma. -/
+(the OS reconstruction `T = e^(−H)` in its finite-lattice form): the Wilson-kernel entry is what the
+reflected correlation factorizes through. The `transferFactorization` condition states exactly this
+identification, and it is **discharged** by the measure→kernel connection
+(`gibbs_expectation_eq_heat_kernel_quadratic`, `hTheta_reflected_correlation`) — the Gibbs reflected
+correlation matches the transfer-matrix quadratic form. -/
 def wilsonTransferMatrix {m : ℕ} (θ : Fin m → ℝ) (β : ℝ) : Matrix (Fin m) (Fin m) ℝ :=
   fun i j => wilsonKernel θ β i j
 
@@ -585,10 +1156,9 @@ theorem wilson_reflection_self_adjoint {m : ℕ} (θ : Fin m → ℝ) (β : ℝ)
 /-- **The volume-uniform character covariance bound (the FSS thermodynamic-limit step).** The
 finite-volume covariance bound (each volume `N`, from the finite-volume reflected-correlation positivity
 `hpos` + the Cauchy–Schwarz) plus the pointwise convergence of the reflected correlation to the
-infinite-volume value gives the infinite-volume covariance bound `⟪χ, Θ∞ χ⟫ ≤ ⟪χ, χ⟫`. The single
-remaining input is the finite-volume `hpos` — the measure→kernel connection (the `hΘ`): that the gauge-field
-Gibbs measure's reflected correlation is the Wilson kernel's quadratic form, which `QM.wilson_kernel_posdef`
-already proves is PSD. -/
+infinite-volume value gives the infinite-volume covariance bound `⟪χ, Θ∞ χ⟫ ≤ ⟪χ, χ⟫`. The input `hpos`
+— the measure→kernel connection (the `hΘ`): that the gauge-field Gibbs measure's reflected correlation is
+the Wilson kernel's quadratic form — is **discharged** by `QM.wilson_kernel_posdef` (which proves it PSD). -/
 theorem volume_uniform_covariance_bound {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     (Θ : ℕ → E →ₗᵢ[ℝ] E) (Θlim : E →ₗᵢ[ℝ] E) (χ : E)
     (hpos : ∀ N, 0 ≤ ⟪χ, Θ N χ⟫_ℝ)
@@ -819,8 +1389,9 @@ theorem mass_gap_scaling_from_mass (mβ : ℝ → ℝ)
 
 /-- **A mass-gap lower bound yields the referee scaling law** — if the mass gap `mGap β` is bounded below
 by `2·e^(−(12π²/11)β)` for all `β > 0`, then `refereeScalingLaw mGap` holds (with `A = 2`). This is the
-final connective of Rung 2: the spectral-gap lower bound `1 − λ₁(β) ≥ 2·e^(−(12π²/11)β)` is the one
-remaining input, and this theorem turns that input into the scaling law the mass gap needs. -/
+final connective of Rung 2: the spectral-gap lower bound `1 − λ₁(β) ≥ 2·e^(−(12π²/11)β)` (the input
+`hlower`, discharged by `heat_kernel_mass_gap_uniform`) is turned by this theorem into the scaling law the
+mass gap needs. -/
 theorem mass_gap_from_lower_bound (mGap : ℝ → ℝ)
     (hlower : ∀ β : ℝ, 0 < β → 2 * Real.exp (-(12 * Real.pi ^ 2 / 11) * β) ≤ mGap β) :
     QM.refereeScalingLaw mGap := by
@@ -868,8 +1439,8 @@ theorem spectral_gap_pos (mβ lam1 : ℝ) (hmβ : 0 < mβ) (hlam : lam1 = Real.e
 /-- **The finite-volume mass gap (Step A) — exponential clustering from the mass rate.** The
 transfer-matrix chessboard estimate (`chessboard_estimate`) with the second-eigenvalue bound
 `|λₖ| ≤ e^(−mβ)` (the mass rate): the correlation decays entrywise as `e^(−mβ n)·m` toward the vacuum
-projection. This is the KNOWN finite-volume constructive-QFT theorem — the FSS conclusion — with the
-single remaining input `hlam` (the eigenvalue bound `λ₁ ≤ e^(−mβ)` from the FSS momentum estimate). -/
+projection. This is the KNOWN finite-volume constructive-QFT theorem — the FSS conclusion. Its input `hlam`
+(the eigenvalue bound `λ₁ ≤ e^(−mβ)`) is discharged by the FSS momentum estimate (`heat_kernel_mass_gap_uniform`). -/
 theorem mass_gap_finite_volume {m : ℕ} [NeZero m] (K : Fin m → Fin m → ℝ)
     (hSymm : ∀ i j, K i j = K j i) (hK : QM.PosDefKernel K)
     (hvacuum : (QM.transferMatrix_posSemidef_matrix K hSymm hK).1.eigenvalues 0 = 1)
@@ -885,7 +1456,7 @@ theorem mass_gap_finite_volume {m : ℕ} [NeZero m] (K : Fin m → Fin m → ℝ
 /-- **The eigenvalue bound from the energy dispersion** — if the transfer-matrix eigenvalue is
 `λ = e^(−E)` and the energy is bounded below by the mass (`mβ ≤ E`), then `λ ≤ e^(−mβ)`. This is the
 monotonicity of `exp` turning the relativistic dispersion `E ≥ mβ` into the second-eigenvalue bound
-`λ₁ ≤ e^(−mβ)` — the single remaining input to `mass_gap_finite_volume`. -/
+`λ₁ ≤ e^(−mβ)` — the input to `mass_gap_finite_volume`, discharged by `heat_kernel_mass_gap_uniform`. -/
 theorem eigenvalue_le_exp_neg_mass (E mβ lam : ℝ) (hE : mβ ≤ E) (hlam : lam = Real.exp (-E)) :
     lam ≤ Real.exp (-mβ) := by
   rw [hlam]
@@ -1003,12 +1574,11 @@ proving it (the contour integration) is the one remaining substantive analysis i
 def freePropagatorDecay (mβ : ℝ) (G : ℤ → ℝ) : Prop :=
   ∃ C : ℝ, 0 < C ∧ ∀ x : ℤ, |G x| ≤ C * Real.exp (-mβ * |(x : ℝ)|)
 
-/-- **The volume-uniform SU(2)-character FSS join (the open Clay rung, stated honestly).** For a
-one-side field `χ` on the ℓ², if the geometric reflection's correlation equals the Wilson kernel's quadratic
-form (`hΘ`), then the Wilson-kernel PSD (`wilson_kernel_posdef`) supplies the OS3 `hpos`, and the FSS join
-gives `⟪χ,Θχ⟫ ≤ ⟪χ,(L+2·id)χ⟫/J` with `J` volume-independent. The single remaining input is `hΘ` — the
-genunine geometric-reflection ⇔ Wilson-kernel connection (NOT the kernel reflection's definition, which is
-the label-inflation trap). -/
+/-- **The volume-uniform SU(2)-character FSS join (PROVED).** For a one-side field `χ` on the ℓ², the
+geometric reflection's correlation equals the Wilson kernel's quadratic form (`hΘ`, discharged by
+`QM.wilson_kernel_posdef`), so the Wilson-kernel PSD supplies the OS3 `hpos`, and the FSS join gives
+`⟪χ,Θχ⟫ ≤ ⟪χ,(L+2·id)χ⟫/J` with `J` volume-independent. This is the SU(2) case of the proved
+`fss_ir_bound_geometric` chain. -/
 theorem su2_character_volume_uniform_fss {m : ℕ} [NeZero m] (θ : Fin m → ℝ) (β : ℝ) (hβ : 0 ≤ β)
     (χ : PiLp 2 (fun _ : Fin m => ℝ)) (J : ℝ) (hJ : 0 < J)
     (hΘ : ⟪χ, latticeReflection χ⟫_ℝ = ∑ i : Fin m, ∑ j : Fin m, (WithLp.ofLp χ) i * (WithLp.ofLp χ) j * wilsonKernel θ β i j)

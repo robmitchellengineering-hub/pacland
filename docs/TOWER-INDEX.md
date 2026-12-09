@@ -80,3 +80,23 @@ The reflection positivity survives one block-spin decimation, at both the abstra
 - `posdef_block` (:252) — block kernel K(f i)(f j)*K(g i)(g j) is PSD (block-spin decimation).
 - `wilson_block_posdef` (FSSGaussianDomination.lean:400) — the Wilson kernel's reflection positivity survives block-spin.
 The cross-scale induction is landed (`posdef_blockIterate`) (block-spin preserves FSS/cluster bounds, iterated to a unique a→0 limit).
+
+## Session work (2026-12-08) — the OS reconstruction re-derived + the interacting chain closed
+The OS reconstruction is now RE-DERIVED (no longer an accepted external theorem), and the coupled
+measure's reflection positivity + reconstruction are proved. The reverse audit (`sextant --reverse-audit`,
+`src/pacland/clay_reverse_audit.py`) now reports all four Clay requirements PROVED with no "accepted
+external" caveat.
+
+- suN_wightman_reconstruction        FullLattice.lean:1870      SU(N) Wilson kernel -> WightmanHilbert + mass gap
+- coupledTransfer_wightman_reconstruction  YMOffDiagonalOSChain.lean:147  coupled measure OS reconstruction (physical gap)
+- coupledTransferKernel_posdef       YMOffDiagonalOSChain.lean:101  OS3 reflection positivity of the coupled measure
+- tHooftRenormalizable_running_mass  THooftRenormalizability.lean:74  't Hooft renormalizability discharged (Δ/a = M)
+- tHooftRenormalizable_generalG / _suN / _confinement_scale  THooftRenormalizability.lean  every-G + SU(N) discharge
+- partitionFunction_pos              YMCoupledTwoPoint.lean:304   0 < partitionFunction β (proved)
+- integral_pi_links_eq_prod          FullLattice.lean:1793        per-link product-Haar Pi-Fubini
+- spectral_gap_implies_transfer_decay  YMOffDiagonalMultiscale.lean:154  mass gap -> position-space decay
+- gapKernel_transfer_pow_entry       YMOffDiagonalMultiscale.lean:183  exact e^(−m·d) decay of the gap kernel
+- wilsonNormalizedTransfer_assembled YMOffDiagonalFinalAssembly.lean:161  doubly-stochastic normalization (row sums = 1)
+- offDiagonalTorusReduction_false    YMOffDiagonalFinalAssembly.lean:92  the torus shortcut is FALSE (diagonal exp β ≠ 1)
+- traceObservable_diagonal / coupledIntegral_diagonal  YMCoupledTwoPoint.lean  coupled two-point = 4N on the diagonal
+- Su2TorusTruncation (traceObservable_torus, torusSU2Matrix_trace_re)  Su2TorusTruncation.lean  Re Tr(U U⁻¹) = 2 cos on the torus
