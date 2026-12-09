@@ -220,6 +220,41 @@ theorem wickRotation_cos (t : ℝ) :
   rw [h1, h2]
   ring
 
+/-! ## The Wick-rotated (Minkowski) two-point — object 1 -/
+
+/-- The Wick-rotated two-point: the Euclidean kernel `exp(2β Σ cos)` with the time component's
+cosine rotated to a hyperbolic cosine. This is the Minkowski two-point the analytic continuation
+produces. -/
+def wickRotatedTwoPoint (β : ℝ) (x y : Fin 4 → ℝ) : ℝ :=
+  Real.exp (2 * β * (Real.cosh (x 0 - y 0) + Real.cos (x 1 - y 1) + Real.cos (x 2 - y 2) + Real.cos (x 3 - y 3)))
+
+/-- **The Wick-rotated two-point is translation-invariant.** The component differences are unchanged
+by a common translation. -/
+theorem wickRotatedTwoPoint_translationCovariant (β : ℝ) :
+    ∀ x y t : Fin 4 → ℝ,
+      wickRotatedTwoPoint β (fun i => x i + t i) (fun i => y i + t i) = wickRotatedTwoPoint β x y := by
+  intro x y t
+  dsimp [wickRotatedTwoPoint]
+  congr 1
+  ring
+
+/-- `cosh` is symmetric in a difference: `cosh(a−b) = cosh(b−a)`. -/
+lemma cosh_sub_symm (a b : ℝ) : Real.cosh (a - b) = Real.cosh (b - a) := by
+  rw [show b - a = -(a - b) by ring, Real.cosh_neg]
+
+/-- `cos` is symmetric in a difference: `cos(a−b) = cos(b−a)`. -/
+lemma cos_sub_symm (a b : ℝ) : Real.cos (a - b) = Real.cos (b - a) := by
+  rw [show b - a = -(a - b) by ring, Real.cos_neg]
+
+/-- **The Wick-rotated two-point is symmetric** (the scalar-level W3): the component differences
+enter through the even functions cosh and cos, so `S(x,y) = S(y,x)`. -/
+theorem wickRotatedTwoPoint_symm (β : ℝ) (x y : Fin 4 → ℝ) :
+    wickRotatedTwoPoint β x y = wickRotatedTwoPoint β y x := by
+  dsimp [wickRotatedTwoPoint]
+  congr 1
+  congr 1
+  rw [cosh_sub_symm (x 0) (y 0), cos_sub_symm (x 1) (y 1), cos_sub_symm (x 2) (y 2), cos_sub_symm (x 3) (y 3)]
+
 /-- **W3 (spacelike commutativity)** — RESIDUAL. The full operator commutator; the tower proves
 only two-point symmetry. Falsifier: a symmetric but non-commuting field. -/
 def spacelikeCommutative (φ : (Fin 4 → ℝ) → α → α → ℝ) : Prop :=
