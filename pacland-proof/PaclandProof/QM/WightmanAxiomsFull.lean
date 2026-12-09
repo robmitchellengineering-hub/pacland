@@ -678,6 +678,19 @@ theorem euclideanRotation01_kills_x1 (x : Fin 4 → ℝ) (hx : x 0 ≠ 0 ∨ x 1
   dsimp [euclideanRotation01]
   simp [hθ]
 
+/-- **A rotation kills the $x_3$ component** (via the swap $x_2 \leftrightarrow x_3$ and the
+$x_1$-$x_2$ kill): the third "kill" generator, completing the three needed for the full chain. -/
+theorem rotation_kills_x3 (x : Fin 4 → ℝ) (hx : x 1 ≠ 0 ∨ x 3 ≠ 0) :
+    ∃ θ : ℝ, swapCoord 2 3 (euclideanRotation θ (swapCoord 2 3 x)) 3 = 0 := by
+  have h1 : (swapCoord 2 3 x) 1 = x 1 := by dsimp [swapCoord]
+  have h2 : (swapCoord 2 3 x) 2 = x 3 := by dsimp [swapCoord]
+  have hx' : (swapCoord 2 3 x) 1 ≠ 0 ∨ (swapCoord 2 3 x) 2 ≠ 0 := by simpa [h1, h2] using hx
+  rcases euclideanRotation_kills_x2 (swapCoord 2 3 x 1) (swapCoord 2 3 x 2) hx' with ⟨θ, hθ⟩
+  refine ⟨θ, ?_⟩
+  dsimp [swapCoord]
+  dsimp [euclideanRotation] at hθ
+  exact hθ
+
 /-- The Euclidean rotation is linear: `R(x − y) = R x − R y`. -/
 theorem euclideanRotation_linear (θ : ℝ) (x y : Fin 4 → ℝ) :
     euclideanRotation θ (fun i => x i - y i) = fun i => euclideanRotation θ x i - euclideanRotation θ y i := by
