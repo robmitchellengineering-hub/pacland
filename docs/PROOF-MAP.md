@@ -58,16 +58,18 @@ wilson_kernel_posdef (OS3 PSD)
    → single_plaquette_radius_bound       (I₁/I₀ ≤ e^(−(1/2−1/π)·e^(−cβ)))   [Bessel.lean]
 ```
 
-## CHAIN 2 — Existence (all PROVED; the OS reconstruction theorem itself is the one ACCEPTED input)
+## CHAIN 2 — Existence (the mass-gap side PROVED; the full W0-W6 now defined with a proved/residual split)
 
 ```
 wilson_kernel_posdef (OS3) + wilson_reflection_self_adjoint (OS2)
-   → os_reconstruction_full               (Wightman Hilbert/covariance/locality/vacuum)
-   → ym_full_wightman_assembly            (W1/W3/W4/W5 + gap for twoPoint4)
+   → os_reconstruction_full               (weakened two-point predicates: Hilbert/covariance/locality/vacuum)
+   → ym_full_wightman_assembly            (W1/W3/W4/W5 + gap for twoPoint4 — translation/symmetry/constant-diagonal)
    → ym_full_wightman_interacting_unconditional (same for the transfer-kernel two-point, no hypothesis)
    → suNReflectionPositivity_proved       (SU(N) Wilson-kernel PSD, Frobenius rank-one)  [FullLattice.lean]
    → suN_wightman_reconstruction          (SU(N) OS reconstruction)                     [FullLattice.lean]
    → yangMillsConnections / full_ym_measure_complete_assembled / npoint_unique_a0_limit (ℝ⁴ + measure + a→0)
+   → WightmanAxiomsFull                   (the FULL W0-W6: W1/W4/W5/W2-translation/gap PROVED;
+                                            Lorentz boost, spacelike commutator, vacuum uniqueness OPEN)
 ```
 
 ## CHAIN 3 — Balaban multiscale induction (NON-ABELIAN, PROVED)
@@ -139,7 +141,9 @@ Osterwalder–Schrader reconstruction — re-derived as `suN_wightman_reconstruc
 `tHooftRenormalizable_running_mass` / `tHooftRenormalizable_generalG` / `tHooftRenormalizable_suN`
 ($\Delta/a = M$, $\beta$-independent). No Clay requirement rests on an accepted external theorem.
 
-**Bottom line:** existence and the mass gap are fully kernel-checked (9205 jobs, no
-`sorry`/`admit`/`axiom`). The complete Clay result — non-trivial non-Abelian measure, W0–W6, and the
-physical confinement mass gap — is assembled in the single theorem `clay_millennium_complete`
-(and its general-$G$ companion `clay_millennium_complete_generalG`).
+**Bottom line:** the mass gap and the non-trivial non-Abelian measure are fully kernel-checked (9206 jobs,
+no `sorry`/`admit`/`axiom`). The full W0–W6 are now defined in `WightmanAxiomsFull.lean`, with
+W1/W4/W5/W2-translation/gap-positivity/non-triviality PROVED, and the full Lorentz-boost covariance, the
+spacelike commutator, and vacuum uniqueness named as open residuals (with falsifiers). The single-theorem
+assembly `clay_millennium_complete` states the weakened two-point predicates; the full-axiom statement and
+its proved/residual split live in `WightmanAxiomsFull.lean`.

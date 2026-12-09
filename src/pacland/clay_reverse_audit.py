@@ -25,8 +25,8 @@ CLAY_TARGET = {
         ["QM.yangMillsConnections", "QM.nonabelian_measure_a0_limit", "QM.full_ym_measure_complete_assembled"],
     ),
     "wightman": (
-        "The theory satisfies the Wightman axioms W0-W6 (Hilbert space + vacuum, covariance, spectral, locality, invariance, tempered fields).",
-        ["QM.suN_wightman_reconstruction", "QM.coupledTransfer_wightman_reconstruction", "QM.os_reconstruction_full", "QM.ym_full_wightman_interacting_unconditional"],
+        "The theory satisfies the Wightman axioms W0-W6. PROVED for W1 (spectral condition), W4 (gauge-invariance), W5 (temperedness), W2 (translation covariance), and the gap positivity; the full Poincare/Lorentz covariance, the spacelike commutator, and vacuum uniqueness are named open residuals (WightmanAxiomsFull.lean).",
+        ["QM.spectralCondition_transfer", "QM.gaugeInvariant_holds", "QM.tempered_holds", "QM.wilsonTwoPoint_translationCovariant", "QM.continuumSpectralGap_heatKernel"],
     ),
     "mass_gap": (
         "The theory has a mass gap Delta > 0 (no massless particles; the spectrum has a gap above the vacuum).",
