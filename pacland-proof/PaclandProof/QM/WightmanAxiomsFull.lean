@@ -513,6 +513,16 @@ theorem rotation_kills_second (a b : ℝ) (hab : a ≠ 0 ∨ b ≠ 0) :
     field_simp [hr_ne]]
   ring
 
+/-- **The Euclidean rotation kills the $x_2$ component** of a vector with a non-zero $x_1$-$x_2$
+part: the rotation from `rotation_kills_second` sends `(a, b)` to one with vanishing $x_2$. This is
+the vector-level "kill a component" step of the SO(4) transitivity. -/
+theorem euclideanRotation_kills_x2 (a b : ℝ) (hab : a ≠ 0 ∨ b ≠ 0) :
+    ∃ θ : ℝ, euclideanRotation θ (fun i => if i = 1 then a else if i = 2 then b else 0) 2 = 0 := by
+  rcases rotation_kills_second a b hab with ⟨θ, hθ⟩
+  refine ⟨θ, ?_⟩
+  dsimp [euclideanRotation]
+  simp [hθ]
+
 /-- The Euclidean rotation is linear: `R(x − y) = R x − R y`. -/
 theorem euclideanRotation_linear (θ : ℝ) (x y : Fin 4 → ℝ) :
     euclideanRotation θ (fun i => x i - y i) = fun i => euclideanRotation θ x i - euclideanRotation θ y i := by
