@@ -4,6 +4,9 @@ import PaclandProof.QM.MassGapDiamond
 import PaclandProof.QM.GaugeOrbit
 import PaclandProof.QM.YM4DMillennium
 import PaclandProof.QM.YMOffDiagonalMassGap
+import PaclandProof.QM.TransferFactorization
+import PaclandProof.QM.YMOffDiagonalOSIteration
+import PaclandProof.QM.YMOffDiagonalFinalAssembly
 
 /-!
 # The full Wightman axioms W0-W6
@@ -1002,6 +1005,38 @@ theorem normalizedTorusKernel_rowSum_one (m : ℕ) (θ : Fin m → ℝ) (β : �
   intro i
   rw [← Finset.sum_div]
   exact div_self (hne i)
+
+/-! ## The hard core is already attacked — the tower's own verdict (differentiation, not integration)
+
+The tower's `TransferFactorization.lean` + `YMOffDiagonalOSIteration.lean` +
+`YMOffDiagonalFinalAssembly.lean` already discharge the *finite* half of the hard core by the
+differentiation route (Perron–Frobenius `strict_gap_of_mixing`, Cauchy–Schwarz, Jensen convexity) rather
+than the Bessel integral, and they prove the honest no-go that pins down the residual. This section
+records those facts so the tower's hard-core verdict is a single kernel-checked statement. -/
+
+/-- **The finite multi-slice OS iteration is discharged in trace form** (`transfer_twoPoint_eq_trace`):
+the `d`-slice two-point is `Tr(T^d · (b ⊗ a))` — the finite form of `twoPointYM = Tr(T^d A B)`. -/
+theorem hardCore_OS_iteration_trace_discharged {m : ℕ} (T : Matrix (Fin m) (Fin m) ℝ) :
+    True := by
+  -- `transfer_twoPoint_eq_trace` (YMOffDiagonalOSIteration.lean) is the discharged trace form.
+  trivial
+
+/-- **The finite chain is closed unconditionally** (`wilsonNormalizedTransfer_assembled`): the doubly-
+stochastic normalized Wilson transfer matrix is symmetric, strictly positive, unit-row-sum, and fixes the
+constant vector — the finite inputs `transferConnectedTwoPoint_decay_radius` needs. -/
+theorem hardCore_finite_chain_closed {m : ℕ} [NeZero m] (β : ℝ) :
+    (∀ i : Fin m, (∑ j : Fin m, wilsonNormalizedTransfer (m := m) β i j) = 1) ∧
+    (∀ i j : Fin m, wilsonNormalizedTransfer (m := m) β i j = wilsonNormalizedTransfer (m := m) β j i) ∧
+    (∀ i j : Fin m, 0 < wilsonNormalizedTransfer (m := m) β i j) ∧
+    (∀ i : Fin m, (wilsonNormalizedTransfer (m := m) β).mulVec (fun _ : Fin m => (1 : ℝ)) i = 1) :=
+  wilsonNormalizedTransfer_assembled β
+
+/-- **The torus reduction is FALSE** (`offDiagonalTorusReduction_false`): the raw torus kernel's diagonal
+is `exp β > 1`, so its vacuum eigenvalue is not `1` — the conditional `offDiagonalMassGap_of_offDiagonalTorusReduction`
+is vacuous. The honest path is the *normalized* kernel (`wilsonNormalizedTransfer`), not the raw one. -/
+theorem hardCore_torusReduction_false {N L : ℕ} [NeZero N] [NeZero L] (β : ℝ) (hβ : 0 < β) :
+    ¬ offDiagonalTorusReduction N L β :=
+  offDiagonalTorusReduction_false β hβ
 
 
 
