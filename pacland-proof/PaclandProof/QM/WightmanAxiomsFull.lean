@@ -302,6 +302,18 @@ theorem rotationalAverage_invariant {G : Type*} [Group G] [Fintype G] [Decidable
   dsimp [rotationalAverage]
   rw [groupAverage_invariant act hact f g x]
 
+/-- **The rotational average of a rotation-invariant function is the function itself.** The
+invariant-distance two-point is the fixed point of the rotational average — this is the connection
+between the average and the invariant functions. -/
+theorem rotationalAverage_of_invariant {G : Type*} [Group G] [Fintype G]
+    (act : G → (Fin 4 → ℝ) → Fin 4 → ℝ)
+    (f : (Fin 4 → ℝ) → ℝ)
+    (hfinv : ∀ g x, f (act g x) = f x)
+    (x : Fin 4 → ℝ) :
+    rotationalAverage act f x = f x := by
+  dsimp [rotationalAverage]
+  simp [hfinv]
+
 /-! ## The direct-limit Hilbert space (object 2's operator domain) -/
 
 /-- The direct-limit Hilbert space: finitely-supported real sequences (the direct limit of the
