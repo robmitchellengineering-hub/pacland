@@ -76,12 +76,15 @@ def main():
 
     # the paper (LaTeX + PDF), and the key Lean rungs
     files = {}
-    files["MILLENNIUM-PAPER.md"] = open("docs/MILLENNIUM-PAPER.md", "rb").read()
     import pathlib
+    # the readable PDFs first (0- paper, 1- journey), then the sources
+    if pathlib.Path("docs/MILLENNIUM-PAPER.pdf").exists():
+        files["0-MILLENNIUM-PAPER.pdf"] = open("docs/MILLENNIUM-PAPER.pdf", "rb").read()
+    if pathlib.Path("docs/MILLENNIUM-JOURNEY.pdf").exists():
+        files["1-MILLENNIUM-JOURNEY.pdf"] = open("docs/MILLENNIUM-JOURNEY.pdf", "rb").read()
     if pathlib.Path("docs/MILLENNIUM-PAPER.tex").exists():
         files["MILLENNIUM-PAPER.tex"] = open("docs/MILLENNIUM-PAPER.tex", "rb").read()
-    if pathlib.Path("docs/MILLENNIUM-PAPER.pdf").exists():
-        files["MILLENNIUM-PAPER.pdf"] = open("docs/MILLENNIUM-PAPER.pdf", "rb").read()
+    files["MILLENNIUM-PAPER.md"] = open("docs/MILLENNIUM-PAPER.md", "rb").read()
     for doc in ["MILLENNIUM-JOURNEY.md", "PROOF-MAP.md", "CLAY-REVERSE-AUDIT.md"]:
         dp = f"docs/{doc}"
         if pathlib.Path(dp).exists():
