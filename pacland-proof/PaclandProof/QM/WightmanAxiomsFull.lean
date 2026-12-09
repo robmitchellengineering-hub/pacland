@@ -929,6 +929,35 @@ theorem torusEnergy_compatible (θ : (m : ℕ) → Fin m → ℝ)
   funext j
   simpa [torusTransferKernel_restrict m (θ (m + 1)) β i j, hnest m]
 
+/-- **The continuum Hamiltonian for the torus reduction.** The compatible family of torus energies
+(with the torus kernel's proved PSD and a volume-uniform gap) instantiates `ContinuumHamiltonian` —
+the infinite-dimensional continuum Hamiltonian with spectral gap Δ>0, assembled from the tower's
+derived torus transfer kernel. -/
+noncomputable def torusContinuumHamiltonian (θ : (m : ℕ) → Fin m → ℝ)
+    (hnest : ∀ m : ℕ, ∀ k : Fin m, θ (m + 1) (Fin.castSucc k) = θ m k) (β : ℝ) (hβ : 0 ≤ β)
+    (hgap : ℕ → ℝ) (hgap_uniform : volumeUniform hgap)
+    (hgap_lower : ∀ V f, hgap V ≤ torusEnergy θ β V f) :
+    ContinuumHamiltonian :=
+  { E := torusEnergy θ β
+    compatible := torusEnergy_compatible θ hnest β
+    psd := by
+      intro V f
+      dsimp [torusEnergy]
+      simpa [mul_assoc, mul_comm, mul_left_comm] using
+        (torusTransferKernel_posdef V (θ V) β hβ (fun i : Fin V => f i))
+    gap := hgap
+    gap_uniform := hgap_uniform
+    gap_lower := hgap_lower }
+
+/-- **The torus continuum Hamiltonian has a positive spectral gap** Δ>0 (from the volume-uniform
+gap of the assembled `ContinuumHamiltonian`). -/
+theorem torusContinuumHamiltonian_gap_positive (θ : (m : ℕ) → Fin m → ℝ)
+    (hnest : ∀ m : ℕ, ∀ k : Fin m, θ (m + 1) (Fin.castSucc k) = θ m k) (β : ℝ) (hβ : 0 ≤ β)
+    (hgap : ℕ → ℝ) (hgap_uniform : volumeUniform hgap)
+    (hgap_lower : ∀ V f, hgap V ≤ torusEnergy θ β V f) :
+    ∃ c : ℝ, 0 < c ∧ ∀ V : ℕ, 0 < V → c ≤ hgap V :=
+  continuumHamiltonian_gap_positive (torusContinuumHamiltonian θ hnest β hβ hgap hgap_uniform hgap_lower)
+
 
 
 /-- The Euclidean rotation is linear: `R(x − y) = R x − R y`. -/
