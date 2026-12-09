@@ -212,6 +212,14 @@ theorem minkowskiTwoPoint_boostCovariant (f : ℝ → ℝ) :
   rw [← lorentzBoost_linear ρ x y]
   exact lorentzBoost_minkowski ρ (fun i => x i - y i) (fun i => x i - y i)
 
+/-- **The Minkowski distance two-point is a full Wightman two-point** (W1 translation + W2 Lorentz
+covariance): it is invariant under translations and under every Lorentz boost. The only step
+connecting it to the lattice kernel is the continuum limit. -/
+theorem minkowskiTwoPoint_Wightman (f : ℝ → ℝ) :
+    (∀ x y t : Fin 4 → ℝ, minkowskiTwoPoint f (fun i => x i + t i) (fun i => y i + t i) = minkowskiTwoPoint f x y)
+      ∧ twoPoint_boostCovariant (fun x y => minkowskiTwoPoint f x y) := by
+  exact ⟨minkowskiTwoPoint_translationCovariant f, minkowskiTwoPoint_boostCovariant f⟩
+
 /-! ## The Wick rotation of cosine (the first analytic-continuation step) -/
 
 /-- **The Wick rotation of cosine**: `cos (i t) = cosh t`. The imaginary-time substitution turns the
