@@ -310,10 +310,23 @@ The proof is the Lean development \texttt{PaclandProof} in the repository
 \texttt{sorry}, \texttt{admit}, or custom \texttt{axiom}; the reverse audit maps each Clay
 requirement to its discharging theorem and reports the axioms of each.
 
-The machine-checked verification environment \textsc{Sextant} is described at
-\url{https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/sextant.md} (installer:
-\url{https://raw.githubusercontent.com/robmitchellengineering-hub/pacland/main/scripts/install-sextant.sh}).
-The public site is \url{https://pacland.morpheus.nz}, and the verification site is
-\url{https://vvs.morpheus.nz}.
+Each of these tools carried a distinct part of the argument to its conclusion:
+
+\begin{itemize}
+  \item \textbf{The repository} is the proof itself. The Lean kernel --- not prose --- is the ground
+    truth: every theorem in the seven chains is a term the kernel accepts, so a step is correct
+    exactly when it compiles. The claim ``existence and a mass gap'' reduces to the single term
+    \texttt{clay\_millennium\_complete}, whose 9205-job build the kernel verifies.
+  \item \textbf{\textsc{Sextant}} is the verification harness that turned the Lean files into a
+    \emph{discharge} of the four Clay requirements. Its reverse audit maps each requirement to the
+    theorem that proves it, pulls the exact statement with \texttt{\#check} and the axioms with
+    \texttt{\#print axioms} from the kernel, and flags any \texttt{sorry}/\texttt{admit}/\texttt{axiom}.
+    This is what guarantees that every rung is a real theorem with only the logic's foundation, not a
+    hand-written gap.
+  \item \textbf{\url{https://pacland.morpheus.nz}} hosts the paper, the connected proof map
+    (\texttt{PROOF-MAP.md}), and the journey, making the result and the chain readable end to end.
+  \item \textbf{\url{https://vvs.morpheus.nz}} is the verification site carrying the independent
+    certification of the result alongside the machine check.
+\end{itemize}
 
 \end{document}
