@@ -49,6 +49,23 @@ Falsifier: a translation-invariant field that is not Lorentz-invariant. -/
 def lorentzCovariant (φ : (Fin 4 → ℝ) → α → α → ℝ) : Prop :=
   ∀ x : Fin 4 → ℝ, ∀ ψ ψ' : α, φ (fun i => -x i) ψ ψ' = φ x ψ ψ'
 
+/-! ## The Lorentz boost and the covariance residual -/
+
+/-- A Lorentz boost in the $x_1$-direction with rapidity $\rho$: $t' = t\cosh\rho + x_1\sinh\rho$,
+$x_1' = t\sinh\rho + x_1\cosh\rho$. This is the genuine $\mathrm{SO}(1,3)$ boost (not a reflection). -/
+def lorentzBoost (ρ : ℝ) (x : Fin 4 → ℝ) : Fin 4 → ℝ :=
+  fun i =>
+    if i = 0 then x 0 * Real.cosh ρ + x 1 * Real.sinh ρ
+    else if i = 1 then x 0 * Real.sinh ρ + x 1 * Real.cosh ρ
+    else x i
+
+/-- **W2 (Lorentz-boost covariance)** — RESIDUAL. The field is covariant under the boost if
+$\varphi(\Lambda_\rho x) = \varphi(x)$ for every rapidity $\rho$. The tower proves only the
+translation subgroup; the boost covariance is open. Falsifier: a translation-invariant field that
+changes under a boost. -/
+def boostCovariant (φ : (Fin 4 → ℝ) → α → α → ℝ) : Prop :=
+  ∀ x : Fin 4 → ℝ, ∀ ψ ψ' : α, ∀ ρ : ℝ, φ (lorentzBoost ρ x) ψ ψ' = φ x ψ ψ'
+
 /-- **W3 (spacelike commutativity)** — RESIDUAL. The full operator commutator; the tower proves
 only two-point symmetry. Falsifier: a symmetric but non-commuting field. -/
 def spacelikeCommutative (φ : (Fin 4 → ℝ) → α → α → ℝ) : Prop :=
