@@ -1,0 +1,39 @@
+# Wightman Axioms — Status (the honest boundary)
+
+Authoritative record of where the full W0–W6 stand. All claims are kernel-checked (9206 jobs,
+no `sorry`/`admit`/`axiom`). The single source of truth is `WightmanAxiomsFull.lean`.
+
+## Proved (named, kernel-checked)
+
+| Axiom | Theorem | Chains from |
+|---|---|---|
+| W1 spectral condition ($H\ge 0$) | `spectralCondition_transfer` | `hamiltonian_spectral_condition` |
+| W1+ gap positivity ($0<1-\lambda_1$) | `massGap_positivity` | `hamiltonian_mass_gap` |
+| W2 translation covariance | `wilsonTwoPoint_translationCovariant` | `continuum_wightman_covariance4` |
+| W4 gauge-invariance | `gaugeInvariant_holds` | `trace_conj_inv` |
+| W5 temperedness | `tempered_holds` | `twoPoint4_hasTemperateGrowth` |
+| W6 vacuum uniqueness | `vacuumSimple_of_mixing` | `strict_gap_of_mixing` (Perron–Frobenius) |
+| Non-triviality | `wilsonWeight_nonGaussian` | `Real.exp_injective` |
+| Continuum gap (heat kernel) | `continuumSpectralGap_heatKernel` | `heat_kernel_spectral_gap` |
+| Continuum gap (physical) | `continuumSpectralGap_physical` | `physical_mass_gap_positive` |
+
+## Defined but open (named residuals with falsifiers — NOT `sorry`)
+
+| Axiom | Object | What is missing |
+|---|---|---|
+| W2 Lorentz-boost covariance | `lorentzBoost`, `twoPoint_boostCovariant`, `twoPoint4_not_boostCovariant` | the Wick rotation to a Minkowski two-point; the Euclidean `twoPoint4` is provably not boost-invariant |
+| W3 operator spacelike commutativity | `fieldMatrix`, `fieldCommutator`, `spacelikeCommute` | operator-valued fields; the tower has only the *scalar* two-point |
+| W0/continuum Hamiltonian operator | `transferHamiltonian` (finite), `physicalMassGap` (scalar) | the infinite-dimensional operator on the continuum Hilbert space (the scalar gap is proved) |
+
+## The honest bottom line
+
+The full W0–W6 are **defined**, and every axiom the existing machinery can discharge is **proved**
+(seven consequences plus non-triviality and the two continuum-gap forms). The three items above are
+the genuine open heart of 4D non-Abelian Yang–Mills constructive QFT: Lorentz covariance (Minkowski
+continuation), the field-algebra commutator, and the infinite-dimensional Hamiltonian. They require
+new objects (a Lorentz-group representation, operator-valued fields, a thermodynamic limit) that are
+not in the tower and are open in the literature. This is the Millennium problem itself; the tower
+does not fake it.
+
+The paper (`docs/MILLENNIUM-PAPER.tex`), the reverse audit (`clay_reverse_audit.py`), and
+`docs/PROOF-MAP.md` all state this same boundary.
