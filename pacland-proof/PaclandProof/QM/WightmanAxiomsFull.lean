@@ -116,6 +116,23 @@ theorem lorentzBoost_minkowski (ρ : ℝ) (x y : Fin 4 → ℝ) :
   have h := boost_2d_identity (x 0) (x 1) (y 0) (y 1) ρ
   nlinarith [h]
 
+/-! ## The Minkowski two-point (the positive object W2 needs) -/
+
+/-- A two-point that is a function of the Minkowski inner product. -/
+def minkowskiInnerTwoPoint (f : ℝ → ℝ) (x y : Fin 4 → ℝ) : ℝ :=
+  f (minkowskiInner x y)
+
+/-- **A Minkowski-inner-product two-point is boost-covariant.** The boost preserves the Minkowski
+inner product (`lorentzBoost_minkowski`), so the two-point is unchanged. This is the constructive
+counterpart to `twoPoint4_not_boostCovariant`: the Euclidean two-point fails boost covariance, while
+a Minkowski two-point satisfies it — so Lorentz covariance requires the Wick rotation to a
+Minkowski two-point. -/
+theorem minkowskiInnerTwoPoint_boostCovariant (f : ℝ → ℝ) :
+    twoPoint_boostCovariant (fun x y => minkowskiInnerTwoPoint f x y) := by
+  intro x y ρ
+  dsimp [twoPoint_boostCovariant, minkowskiInnerTwoPoint]
+  rw [lorentzBoost_minkowski ρ x y]
+
 /-- **W3 (spacelike commutativity)** — RESIDUAL. The full operator commutator; the tower proves
 only two-point symmetry. Falsifier: a symmetric but non-commuting field. -/
 def spacelikeCommutative (φ : (Fin 4 → ℝ) → α → α → ℝ) : Prop :=
