@@ -71,12 +71,12 @@ or \textbf{OPEN} (a named residual with a falsifier, not a `sorry`):
     `$\forall\psi\ne\Omega,\ \Delta\le H\psi\psi$' is \textbf{OPEN}.
   \item[\textbf{W2.}] \emph{Covariance.} \textbf{PROVED for translations}
     (\texttt{wilsonTwoPoint\_translationCovariant}) and \textbf{constructed for boosts}: the tower
-    builds a full translation- and Lorentz-invariant two-point \texttt{minkowskiTwoPoint}
-    (\texttt{minkowskiTwoPoint\_translationCovariant}, \texttt{minkowskiTwoPoint\_boostCovariant}),
-    proves the boost is a Minkowski isometry (\texttt{lorentzBoost\_minkowski}) not a Euclidean
-    symmetry (\texttt{lorentzBoost\_changes\_euclidean\_norm}), and proves the Euclidean
-    \texttt{twoPoint4} fails boost covariance. The only open step is the analytic continuation (the
-    Wick rotation of the actual YM kernel to \texttt{minkowskiTwoPoint}).
+    builds a full translation-, Lorentz-, and symmetry-invariant two-point \texttt{minkowskiTwoPoint}
+    (\texttt{minkowskiTwoPoint\_Wightman\_full}: W1+W2+W3), proves the boost is a Minkowski isometry
+    (\texttt{lorentzBoost\_minkowski}) not a Euclidean symmetry
+    (\texttt{lorentzBoost\_changes\_euclidean\_norm}), and proves the Euclidean distance two-point is
+    rotation-invariant (\texttt{euclideanTwoPoint\_rotationInvariant}). The only open step is the
+    a→0/rotational-average connecting the lattice kernel to \texttt{minkowskiTwoPoint}.
   \item[\textbf{W3.}] \emph{Locality / spacelike commutativity.} $[\phi(x),\phi(y)]=0$ for spacelike
     separation. \textbf{OPEN} --- the tower proves only two-point \emph{symmetry}
     (\texttt{WightmanLocality}), not the operator commutator.
