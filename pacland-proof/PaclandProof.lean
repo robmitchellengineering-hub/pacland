@@ -127,4 +127,5 @@ import PaclandProof.QM.YMOffDiagonalFinalAssembly
 import PaclandProof.QM.YMOffDiagonalMultiscale
 import PaclandProof.QM.YMOffDiagonalOSChain
 import PaclandProof.QM.YMElitzur
+import PaclandProof.QM.WightmanAxiomsFull
 import PaclandProof.QM.YMClayComplete
