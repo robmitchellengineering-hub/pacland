@@ -228,6 +228,16 @@ theorem compatibleFamily_stabilizes {E : ℕ → (ℕ → ℝ) → ℝ} (hcomp :
       rw [← hcomp W f hsupp]
       exact ih
 
+/-- **The direct-limit energy is well-defined** (independent of the volume, as long as it is above
+the support). This assembles the compatible family of finite physical Hamiltonians into a single
+infinite-dimensional continuum Hamiltonian. -/
+theorem directLimitEnergy_wellDefined {E : ℕ → (ℕ → ℝ) → ℝ} (hcomp : compatibleFamily E)
+    (f : ℕ → ℝ) (V W : ℕ) (hV : ∀ n : ℕ, V ≤ n → f n = 0) (hW : ∀ n : ℕ, W ≤ n → f n = 0) :
+    E V f = E W f := by
+  rcases le_total V W with hVW | hWV
+  · exact (compatibleFamily_stabilizes hcomp f V hV W hVW).symm
+  · exact compatibleFamily_stabilizes hcomp f W hW V hWV
+
 /-! ## The direct-limit Hilbert space (object 2's operator domain) -/
 
 /-- The direct-limit Hilbert space: finitely-supported real sequences (the direct limit of the
