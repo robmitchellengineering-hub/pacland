@@ -54,9 +54,15 @@ translation- + Lorentz- + symmetry-covariant (`minkowskiTwoPoint_Wightman_full`)
 is rotation-invariant (`euclideanTwoPoint_rotationInvariant`). The rotational-average machinery is
 proved in finite form: `groupAverage_invariant`, `rotationalAverage_invariant`,
 `rotationalAverage_of_invariant`, two rotation generators (`euclideanRotation`, `euclideanRotation01`)
-with norm preservation, and `euclideanRotation_e2` (transitivity on the circle). The two genuinely open
-inputs are (1) the **full SO(4) transitivity** (the polar-decomposition/Euler-angle chain — "invariant ⟺
-function of the distance") and (2) the **RG-flow volume-consistency** of the actual transfer matrices
+with norm preservation, and `euclideanRotation_e2` (transitivity on the circle). The **full SO(4)
+transitivity is now CLOSED end-to-end**: `unitCircle_parametrized` (polar decomposition) →
+`rotation_transitive_unitCircle` → `rotation_transitive_circle` → `rotationInvariant_eq_normFunction`
+(the 2-plane "invariant ⟺ function of the distance") → the three kills + isometries
+(`euclideanRotation_kills_x2`, `euclideanRotation01_kills_x1`, `rotation_kills_x3` + their isometry
+forms) → `reduce_to_x0_axis` (full-sphere transitivity) → `reduce_to_x0_axis_invariant` →
+**`fullRotationInvariant_eq_norm`** (a function invariant under the full rotation group is a function
+of the Euclidean norm — the rotational average is a function of the invariant distance). The one
+genuinely open input is the **RG-flow volume-consistency** of the actual transfer matrices
 (instantiate `ContinuumHamiltonian` for the tower's matrices).
 
 The paper (`docs/MILLENNIUM-PAPER.tex`), the reverse audit (`clay_reverse_audit.py`), and
