@@ -108,7 +108,7 @@ def main():
         req("POST", f"/deposit/depositions/{dep_id}/files", files={"file": (name, data)})
         print(f"uploaded {name}")
 
-    print(f"DRAFT ready for review: https://zenodo.org/records/{dep_id}")
+    print(f"DRAFT ready for review: https://zenodo.org/deposit/{dep_id}")
     print("NOT published — publish from the Zenodo web UI after review.")
 
 
