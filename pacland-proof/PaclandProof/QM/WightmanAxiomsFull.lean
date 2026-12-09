@@ -93,6 +93,19 @@ theorem lorentzBoost_changes_euclidean_norm (ρ : ℝ) (hρ : ρ ≠ 0) :
   have hcosh : Real.cosh ρ ^ 2 - Real.sinh ρ ^ 2 = 1 := Real.cosh_sq_sub_sinh_sq ρ
   nlinarith
 
+/-- The 2D boost identity: `(a cosh + b sinh)(c cosh + d sinh) − (a sinh + b cosh)(c sinh + d cosh)
+= a c − b d`. The cross-terms cancel and `cosh² − sinh² = 1`. -/
+lemma boost_2d_identity (a b c d ρ : ℝ) :
+    (a * Real.cosh ρ + b * Real.sinh ρ) * (c * Real.cosh ρ + d * Real.sinh ρ)
+      - (a * Real.sinh ρ + b * Real.cosh ρ) * (c * Real.sinh ρ + d * Real.cosh ρ)
+      = a * c - b * d := by
+  calc
+    (a * Real.cosh ρ + b * Real.sinh ρ) * (c * Real.cosh ρ + d * Real.sinh ρ)
+      - (a * Real.sinh ρ + b * Real.cosh ρ) * (c * Real.sinh ρ + d * Real.cosh ρ)
+        = (a * c - b * d) * (Real.cosh ρ ^ 2 - Real.sinh ρ ^ 2) := by ring
+    _ = (a * c - b * d) * 1 := by rw [Real.cosh_sq_sub_sinh_sq ρ]
+    _ = a * c - b * d := by ring
+
 /-- **W3 (spacelike commutativity)** — RESIDUAL. The full operator commutator; the tower proves
 only two-point symmetry. Falsifier: a symmetric but non-commuting field. -/
 def spacelikeCommutative (φ : (Fin 4 → ℝ) → α → α → ℝ) : Prop :=
