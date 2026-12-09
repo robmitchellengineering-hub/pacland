@@ -48,12 +48,13 @@ is one bounded task: rotate the Euclidean kernel to it.
 **Object-1 progress (the analytic continuation):** the rotation is now *complete* — `wickRotation_cos`
 (the component step) and `wickRotation_twoPoint` (the full `exp(Σ cos) → exp(Σ cosh)` through
 `Complex.exp`) are proved, and the rotated kernel `wickRotatedTwoPoint` satisfies W1 (translation,
-`wickRotatedTwoPoint_translationCovariant`) and W3 (symmetry, `wickRotatedTwoPoint_symm`). The rotated
-kernel is a function of the *component differences*, not the Minkowski invariant, so W2 (boost)
-covariance requires the **continuum/a→0 limit** — where the lattice two-point's directional dependence
-averages to the invariant-distance `minkowskiTwoPoint` (which is already proved boost-covariant via
-`minkowskiTwoPoint_boostCovariant`). The one remaining W2 step is connecting the lattice kernel to the
-invariant-distance kernel through that limit.
+`wickRotatedTwoPoint_translationCovariant`) and W3 (symmetry, `wickRotatedTwoPoint_symm`). The full
+**Wightman two-point is constructed and proved on both signatures**: `minkowskiTwoPoint` is
+translation- + Lorentz- + symmetry-covariant (`minkowskiTwoPoint_Wightman_full`), and `euclideanTwoPoint`
+is rotation-invariant (`euclideanTwoPoint_rotationInvariant`). The isometries themselves are
+characterized (`lorentzBoost_minkowski`, `euclideanRotation_preserves_norm`). The one remaining step is
+the **a→0/rotational-average** that connects the lattice kernel `twoPoint4` to these invariant-distance
+two-points — the continuum limit.
 
 The paper (`docs/MILLENNIUM-PAPER.tex`), the reverse audit (`clay_reverse_audit.py`), and
 `docs/PROOF-MAP.md` all state this same boundary.
