@@ -642,6 +642,32 @@ theorem rotationInvariant_eq_normFunction (f : (Fin 4 → ℝ) → ℝ)
             exact (hfinv θ (fun i => if i = 1 then a else if i = 2 then b else 0)).symm
       _ = f (fun i => if i = 1 then c else if i = 2 then d else 0) := by rw [hvec]
 
+/-- The swap of coordinates `i` and `j` (a coordinate permutation). This is the missing generator of
+the full Euclidean rotation group: it moves any 2-plane to the $x_1$-$x_2$ position. -/
+def swapCoord (i j : Fin 4) (x : Fin 4 → ℝ) : Fin 4 → ℝ :=
+  fun k => if k = i then x j else if k = j then x i else x k
+
+/-- The coordinate swap equals the composition with the index swap. -/
+theorem swapCoord_eq (i j : Fin 4) (x : Fin 4 → ℝ) (k : Fin 4) :
+    swapCoord i j x k = x (Equiv.swap i j k) := by
+  dsimp [swapCoord]
+  rw [Equiv.swap_apply_def]
+  by_cases h1 : k = i
+  · subst h1; simp
+  · by_cases h2 : k = j
+    · subst h2; simp [h1]
+    · simp [h1, h2]
+
+/-- **The coordinate swap preserves the Euclidean norm.** -/
+theorem swapCoord_preserves_norm (i j : Fin 4) (x : Fin 4 → ℝ) :
+    (∑ k : Fin 4, (swapCoord i j x k)^2) = ∑ k : Fin 4, (x k)^2 := by
+  rw [show (fun k : Fin 4 => (swapCoord i j x k)^2) = fun k => (x (Equiv.swap i j k))^2 by
+    funext k; rw [swapCoord_eq i j x k]]
+  simpa using (Finset.sum_equiv (Equiv.swap i j)
+    (s := Finset.univ) (t := Finset.univ)
+    (f := fun k => (x (Equiv.swap i j k))^2)
+    (g := fun k => (x k)^2)
+    (by intro k; simp) (by intro k hk; rfl))
 
 /-- The Euclidean rotation is linear: `R(x − y) = R x − R y`. -/
 theorem euclideanRotation_linear (θ : ℝ) (x y : Fin 4 → ℝ) :
