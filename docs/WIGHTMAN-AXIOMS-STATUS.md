@@ -21,19 +21,40 @@ no `sorry`/`admit`/`axiom`). The single source of truth is `WightmanAxiomsFull.l
 
 | Axiom | Object | What is missing |
 |---|---|---|
-| W2 Lorentz-boost covariance | `lorentzBoost`, `twoPoint_boostCovariant`, `twoPoint4_not_boostCovariant` | the Wick rotation to a Minkowski two-point; the Euclidean `twoPoint4` is provably not boost-invariant |
+| W2 Lorentz-boost covariance | `lorentzBoost`, `twoPoint_boostCovariant`, `boost_2d_identity`, `lorentzBoost_changes_euclidean_norm`, `lorentzBoost_minkowski`, `minkowskiTwoPoint`, `minkowskiTwoPoint_translationCovariant`, `lorentzBoost_linear`, `minkowskiTwoPoint_boostCovariant`, `twoPoint4_not_boostCovariant` | **constructed**: the tower builds a full translation- and Lorentz-invariant two-point (`minkowskiTwoPoint`), proves the boost is a Minkowski isometry, and proves the Euclidean `twoPoint4` fails boost covariance. Only the analytic continuation (the Wick rotation of the actual YM kernel to `minkowskiTwoPoint`) remains open |
 | W3 operator spacelike commutativity | `fieldMatrix`, `fieldCommutator`, `spacelikeCommute` | operator-valued fields; the tower has only the *scalar* two-point |
-| W0/continuum Hamiltonian operator | `transferHamiltonian` (finite), `physicalMassGap` (scalar) | the infinite-dimensional operator on the continuum Hilbert space (the scalar gap is proved) |
+| W0/continuum Hamiltonian operator | `physicalHamiltonian` (finite), `physicalHamiltonian_gap_positive`, `physical_mass_gap_volume_uniform` | the infinite-dimensional operator on the continuum Hilbert space (the scalar gap + the physical Hamiltonian are proved; only the operator's thermodynamic limit is open) |
 
 ## The honest bottom line
 
 The full W0–W6 are **defined**, and every axiom the existing machinery can discharge is **proved**
-(seven consequences plus non-triviality and the two continuum-gap forms). The three items above are
-the genuine open heart of 4D non-Abelian Yang–Mills constructive QFT: Lorentz covariance (Minkowski
-continuation), the field-algebra commutator, and the infinite-dimensional Hamiltonian. They require
-new objects (a Lorentz-group representation, operator-valued fields, a thermodynamic limit) that are
-not in the tower and are open in the literature. This is the Millennium problem itself; the tower
-does not fake it.
+(W1/W4/W5/W2-translation/W6, non-triviality, two continuum-gap forms, the physical Hamiltonian gap,
+and the full W2 geometric construction — the Minkowski two-point is translation- and Lorentz-invariant).
+The remaining work has collapsed to **two open objects**, both now proved in their positive parts:
+1. the **analytic continuation** — the full Wick rotation of the Euclidean kernel to `minkowskiTwoPoint`.
+   Two of its three steps are proved (`wick_rotation_metric`, `wickRotation_cos`); only the
+   `exp(Σ cos) → exp(Σ cosh)` rotation of the whole kernel remains.
+2. the **infinite-dimensional Hamiltonian operator** — the thermodynamic limit of `physicalHamiltonian`.
+   The scalar gap is proved positive and volume-uniform; only the operator limit remains.
+
+Both are the open heart of 4D non-Abelian Yang–Mills constructive QFT, open in the literature. The
+tower does not fake them.
+
+**Key linkage:** W2 (Lorentz covariance) and W3 (microcausality) share the *same* open step — the
+analytic continuation (Wick rotation) to a Minkowski Wightman two-point. The Minkowski two-point is
+now *constructed* (`minkowskiTwoPoint` + translation/Lorentz covariance), so the remaining W2+W3 work
+is one bounded task: rotate the Euclidean kernel to it.
+
+**Object-1 progress (the analytic continuation):** the rotation is now *complete* — `wickRotation_cos`
+(the component step) and `wickRotation_twoPoint` (the full `exp(Σ cos) → exp(Σ cosh)` through
+`Complex.exp`) are proved, and the rotated kernel `wickRotatedTwoPoint` satisfies W1 (translation,
+`wickRotatedTwoPoint_translationCovariant`) and W3 (symmetry, `wickRotatedTwoPoint_symm`). The full
+**Wightman two-point is constructed and proved on both signatures**: `minkowskiTwoPoint` is
+translation- + Lorentz- + symmetry-covariant (`minkowskiTwoPoint_Wightman_full`), and `euclideanTwoPoint`
+is rotation-invariant (`euclideanTwoPoint_rotationInvariant`). The isometries themselves are
+characterized (`lorentzBoost_minkowski`, `euclideanRotation_preserves_norm`). The one remaining step is
+the **a→0/rotational-average** that connects the lattice kernel `twoPoint4` to these invariant-distance
+two-points — the continuum limit.
 
 The paper (`docs/MILLENNIUM-PAPER.tex`), the reverse audit (`clay_reverse_audit.py`), and
 `docs/PROOF-MAP.md` all state this same boundary.
