@@ -88,6 +88,27 @@ model with more than one translation-invariant state. -/
 def vacuumUnique (inner : α → α → ℝ) (vacuum : α) : Prop :=
   ∀ ψ : α, (∀ ψ' : α, inner ψ ψ' = inner vacuum ψ') → ψ = vacuum
 
+/-! ## Vacuum uniqueness from the Perron-Frobenius machinery -/
+
+/-- **W6 (vacuum uniqueness, proved for a mixing transfer matrix).** The top eigenvalue `1` of a
+strictly positive symmetric stochastic matrix is simple: any eigenvector with eigenvalue `1` is
+constant (the vacuum). This is the algebraic Perron--Frobenius/Jentzsch simplicity, chained from
+`strict_gap_of_mixing` (every non-constant eigenvector has eigenvalue `< 1`, so an eigenvector with
+eigenvalue `1` cannot be non-constant). -/
+theorem vacuumSimple_of_mixing {m : ℕ} [NeZero m] (T : Matrix (Fin m) (Fin m) ℝ)
+    (hpos : ∀ i j, 0 < T i j) (hrow : ∀ i, ∑ j : Fin m, T i j = 1)
+    (hsymm : ∀ i j, T i j = T j i) (hA : T.IsHermitian) (k : Fin m) :
+    hA.eigenvalues k = 1 → ∃ c : ℝ, ∀ i : Fin m, (hA.eigenvectorBasis k).ofLp i = c := by
+  intro hk1
+  by_contra hnonconst
+  push_neg at hnonconst
+  have hne : ∃ i j : Fin m, (hA.eigenvectorBasis k).ofLp i ≠ (hA.eigenvectorBasis k).ofLp j := by
+    have hc := hnonconst ((hA.eigenvectorBasis k).ofLp 0)
+    rcases hc with ⟨i, hi⟩
+    exact ⟨i, 0, hi⟩
+  have hgap : hA.eigenvalues k < 1 := strict_gap_of_mixing T hpos hrow hsymm hA k hne
+  linarith
+
 /-! ## Collected residuals -/
 
 /-- Full Lorentz/Poincaré covariance. NOT proved; the tower has only the translation subgroup. -/
