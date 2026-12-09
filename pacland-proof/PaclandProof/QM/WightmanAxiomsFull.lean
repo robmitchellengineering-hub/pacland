@@ -203,6 +203,23 @@ theorem minkowskiTwoPoint_boostCovariant (f : ℝ → ℝ) :
   rw [← lorentzBoost_linear ρ x y]
   exact lorentzBoost_minkowski ρ (fun i => x i - y i) (fun i => x i - y i)
 
+/-! ## The Wick rotation of cosine (the first analytic-continuation step) -/
+
+/-- **The Wick rotation of cosine**: `cos (i t) = cosh t`. The imaginary-time substitution turns the
+Euclidean cosine into the hyperbolic cosine — the first concrete step of the analytic continuation
+that rotates the Euclidean two-point `exp(2β Σ cos)` into a Minkowski two-point. -/
+theorem wickRotation_cos (t : ℝ) :
+    Complex.cos (Complex.I * (t : ℂ)) = Complex.cosh (t : ℂ) := by
+  dsimp [Complex.cos, Complex.cosh]
+  have h1 : (Complex.I * (t : ℂ)) * Complex.I = -(t : ℂ) := by
+    rw [mul_assoc, mul_comm (t : ℂ) Complex.I, ← mul_assoc, Complex.I_mul_I]
+    ring
+  have h2 : (-(Complex.I * (t : ℂ))) * Complex.I = (t : ℂ) := by
+    rw [neg_mul, h1]
+    ring
+  rw [h1, h2]
+  ring
+
 /-- **W3 (spacelike commutativity)** — RESIDUAL. The full operator commutator; the tower proves
 only two-point symmetry. Falsifier: a symmetric but non-commuting field. -/
 def spacelikeCommutative (φ : (Fin 4 → ℝ) → α → α → ℝ) : Prop :=
