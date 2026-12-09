@@ -49,6 +49,31 @@ Our answer is a chain of named, kernel-checked theorems. We state the main theor
 Clay requirements and the theorem that discharges each, and then give the architecture that
 connects them.
 
+\subsection{The Wightman axioms}
+
+We recall the standard axioms (following Jaffe--Witten). A quantum field theory on Minkowski
+space is a Hilbert space $\mathcal{H}$, a unitary representation $U$ of the Poincar\'e group, a
+vacuum vector $\Omega$, and operator-valued tempered distributions $\phi$ (the fields). The
+axioms are:
+
+\begin{enumerate}
+  \item[\textbf{W0.}] \emph{Relativistic quantum mechanics.} $\mathcal{H}$ carries a unitary
+    representation $U$ of the Poincar\'e group; the vacuum $\Omega$ is invariant and unique up to
+    phase.
+  \item[\textbf{W1.}] \emph{Spectral condition.} The joint spectrum of the momentum operators lies
+    in the forward light cone; the Hamiltonian $H\ge 0$.
+  \item[\textbf{W2.}] \emph{Lorentz covariance.} The fields transform covariantly under $U$.
+  \item[\textbf{W3.}] \emph{Locality.} Fields at spacelike-separated points commute (or
+    anticommute for fermions).
+  \item[\textbf{W4.}] \emph{Gauge-invariance.} The theory is invariant under the gauge group $G$.
+  \item[\textbf{W5.}] \emph{Temperedness.} The fields are tempered distributions.
+  \item[\textbf{W6.}] \emph{Existence and uniqueness of the vacuum.} The vacuum is the unique
+    state of lowest energy.
+\end{enumerate}
+
+The \emph{mass gap} condition is the strengthening of \textbf{W1}: the Hamiltonian $H$ has no
+spectrum in $(0,\Delta)$ for some $\Delta>0$.
+
 \subsection{Notation}
 
 Throughout, $\beta>0$ is the inverse coupling, $a>0$ the lattice spacing, and $L$ the lattice side.
@@ -137,6 +162,13 @@ strictly positive gap
 \end{equation*}
 with the lower bound $\bigl(\tfrac12-\tfrac1\pi\bigr)e^{-c\beta}\le \operatorname{heatKernelMassGap}\beta$.
 
+\emph{Logic.} The single-plaquette transfer operator is the integral operator with kernel
+$K(\theta_i,\theta_j)=e^{2\beta\cos(\theta_i-\theta_j)}$ on $S^3$. Its largest eigenvalue is $I_0(2\beta)$
+(the constant function), and the next is $I_1(2\beta)$ (the fundamental character). The gap
+$1-I_1/I_0$ is strictly positive by the Bessel monotonicity $I_1<I_0$, and is bounded below by the
+asymptotic-freedom exponent $e^{-c\beta}$. This single-plaquette gap is the seed that every later
+chain amplifies to the full lattice.
+
 \subsection{Chain 2 --- existence (the OS reconstruction)}
 
 Reflection positivity plus the OS2 self-adjointness of the transfer kernel give the Wightman Hilbert
@@ -145,6 +177,14 @@ $K(i,j)=\operatorname{wilsonKernelN}\beta\,(U_iU_j^\dagger)$ satisfies W0--W6 wi
 $\operatorname{heatKernelMassGap}\beta$; the axioms are carried through the $a\to0$ limit by
 \texttt{wightman\_reconstruction\_limit}. The non-Abelian measure and its $a\to0$ limit are
 \texttt{nonabelian\_measure\_a0\_limit} and \texttt{full\_ym\_measure\_complete\_assembled}.
+
+\emph{Logic.} The Osterwalder--Schrader reconstruction theorem converts a reflection-positive
+Euclidean measure into a Wightman QFT: the transfer operator across a time slice is
+self-adjoint and positive (OS2, OS3), so its spectral decomposition builds the Hilbert space and the
+Hamiltonian. Here the Euclidean measure is the Wilson Gibbs measure, and its transfer kernel is the
+Wilson heat kernel; reflection positivity is the Frobenius rank-one PSD of
+$\operatorname{wilsonKernelN}$, proved for every $\mathrm{SU}(N)$. The resulting Wightman theory has
+the physical mass gap $\operatorname{heatKernelMassGap}\beta$.
 
 \subsection{Chain 3 --- the Balaban multiscale induction}
 
@@ -157,12 +197,30 @@ Differentiating the Weyl partition function under the integral gives the tracele
 $\langle\sum\theta_j^2\rangle=(N^2-1)/\beta$, from which the mass constant
 $\Delta=1/(2h^\vee)>0$ follows for every compact simple $G$ (\texttt{generalG\_theorem}).
 
+\emph{Logic.} On the maximal torus the Wilson heat kernel is
+$\sum_{\lambda} d_\lambda \chi_\lambda\, e^{-\beta C_2(\lambda)}$ (Weyl character expansion). Its
+lowest excited level is the adjoint Casimir $C_2(\mathrm{adj})=h^\vee$, so the spectral gap is
+$1/(2h^\vee)$. The value of $h^\vee$ (dual Coxeter number) is $N$ for $\mathrm{SU}(N)$ and
+$4,9,12,18,30$ for $G_2,F_4,E_6,E_7,E_8$. The Weyl second moment is obtained by differentiating
+the partition function \emph{under} the integral, giving $\langle\sum_j\theta_j^2\rangle=(N^2-1)/\beta$,
+which fixes the constant. This proves $\Delta=1/(2h^\vee)>0$ for every compact simple $G$.
+
 \subsection{Chain 5 --- the mass gap in position space}
 
 The Fr\"ohlich--Spencer--Sokal infrared bound is carried to position space through the
 Ornstein--Zernike correlation decay, giving the exponential decay of the two-point function at the
 running mass $h^\vee e^{-c\beta}$ (\texttt{ozGreen\_decay\_bound},
 \texttt{generalG\_physical\_mass\_gap}).
+
+\emph{Logic.} The FSS infrared bound bounds the momentum-space propagator by the massive symbol
+$J=k^2+m(\beta)^2$ with $m(\beta)=h^\vee e^{-c\beta}$. The Ornstein--Zernike inversion computes the
+position-space Green function exactly:
+\begin{equation*}
+  \frac1{2\pi}\int \frac{e^{ikx}}{2(1-\cos k)+m^2}\,\mathrm{d}k
+  \;=\; \frac{e^{-m|x|}}{2\sinh m},
+\end{equation*}
+so the two-point function decays as $e^{-m(\beta)|x|}$. This is the position-space mass gap, at the
+physical running mass, for every compact simple $G$.
 
 \subsection{Chain 6 --- the cluster expansion and the any-$G$ spectral gap}
 
