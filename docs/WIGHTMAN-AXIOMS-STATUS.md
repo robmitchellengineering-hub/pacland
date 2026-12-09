@@ -45,5 +45,13 @@ analytic continuation (Wick rotation) to a Minkowski Wightman two-point. The Min
 now *constructed* (`minkowskiTwoPoint` + translation/Lorentz covariance), so the remaining W2+W3 work
 is one bounded task: rotate the Euclidean kernel to it.
 
+**Object-1 progress (the analytic continuation):** the Wick-rotated kernel is now *defined*
+(`wickRotatedTwoPoint = exp(2β(cosh(x₀−y₀) + Σ_{i≥1} cos(xᵢ−yᵢ)))`) and satisfies W1 (translation,
+`wickRotatedTwoPoint_translationCovariant`) and W3 (symmetry, `wickRotatedTwoPoint_symm`). Its W2
+(boost) covariance is **not** automatic: the rotated kernel is a function of the component
+differences, not the Minkowski distance, so boost covariance requires the **continuum/a→0 limit**
+(the kernel becomes a function of the invariant distance) — the same deep content as object 2's
+operator limit. The two remaining objects therefore both reduce to the continuum limit.
+
 The paper (`docs/MILLENNIUM-PAPER.tex`), the reverse audit (`clay_reverse_audit.py`), and
 `docs/PROOF-MAP.md` all state this same boundary.
