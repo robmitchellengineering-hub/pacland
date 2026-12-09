@@ -220,6 +220,22 @@ theorem minkowskiTwoPoint_Wightman (f : ℝ → ℝ) :
       ∧ twoPoint_boostCovariant (fun x y => minkowskiTwoPoint f x y) := by
   exact ⟨minkowskiTwoPoint_translationCovariant f, minkowskiTwoPoint_boostCovariant f⟩
 
+/-- **The Minkowski distance two-point is symmetric** (the scalar-level W3): the quadratic form
+`minkowskiInner (x−y) (x−y)` is even in the difference. -/
+theorem minkowskiTwoPoint_symm (f : ℝ → ℝ) (x y : Fin 4 → ℝ) :
+    minkowskiTwoPoint f x y = minkowskiTwoPoint f y x := by
+  dsimp [minkowskiTwoPoint, minkowskiInner]
+  congr 1
+  ring
+
+/-- **The Minkowski distance two-point is a full Wightman two-point** (W1 translation + W2 Lorentz +
+W3 symmetry), up to the continuum limit connecting it to the lattice kernel. -/
+theorem minkowskiTwoPoint_Wightman_full (f : ℝ → ℝ) :
+    (∀ x y t : Fin 4 → ℝ, minkowskiTwoPoint f (fun i => x i + t i) (fun i => y i + t i) = minkowskiTwoPoint f x y)
+      ∧ twoPoint_boostCovariant (fun x y => minkowskiTwoPoint f x y)
+      ∧ (∀ x y : Fin 4 → ℝ, minkowskiTwoPoint f x y = minkowskiTwoPoint f y x) := by
+  exact ⟨minkowskiTwoPoint_translationCovariant f, minkowskiTwoPoint_boostCovariant f, minkowskiTwoPoint_symm f⟩
+
 /-! ## The Wick rotation of cosine (the first analytic-continuation step) -/
 
 /-- **The Wick rotation of cosine**: `cos (i t) = cosh t`. The imaginary-time substitution turns the
