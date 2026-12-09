@@ -236,6 +236,25 @@ theorem minkowskiTwoPoint_Wightman_full (f : ℝ → ℝ) :
       ∧ (∀ x y : Fin 4 → ℝ, minkowskiTwoPoint f x y = minkowskiTwoPoint f y x) := by
   exact ⟨minkowskiTwoPoint_translationCovariant f, minkowskiTwoPoint_boostCovariant f, minkowskiTwoPoint_symm f⟩
 
+/-! ## The Euclidean rotation (the continuum limit's rotational invariance) -/
+
+/-- A Euclidean rotation in the $x_1$-$x_2$ plane by angle $\theta$ (an $\mathrm{O}(4)$ isometry). -/
+def euclideanRotation (θ : ℝ) (x : Fin 4 → ℝ) : Fin 4 → ℝ :=
+  fun i => if i = 1 then x 1 * Real.cos θ - x 2 * Real.sin θ
+           else if i = 2 then x 1 * Real.sin θ + x 2 * Real.cos θ
+           else x i
+
+/-- **The Euclidean rotation preserves the Euclidean norm.** The rotated vector has the same
+Euclidean square, since $\cos^2\theta + \sin^2\theta = 1$. This is the continuum theory's
+rotational invariance — the ingredient that makes the a→0 limit a function of the invariant
+distance. -/
+theorem euclideanRotation_preserves_norm (θ : ℝ) (x : Fin 4 → ℝ) :
+    (∑ i : Fin 4, (euclideanRotation θ x i)^2) = (∑ i : Fin 4, (x i)^2) := by
+  dsimp [euclideanRotation]
+  norm_num [Fin.sum_univ_four]
+  have h : Real.cos θ ^ 2 + Real.sin θ ^ 2 = 1 := Real.cos_sq_add_sin_sq θ
+  nlinarith [h]
+
 /-! ## The Wick rotation of cosine (the first analytic-continuation step) -/
 
 /-- **The Wick rotation of cosine**: `cos (i t) = cosh t`. The imaginary-time substitution turns the
