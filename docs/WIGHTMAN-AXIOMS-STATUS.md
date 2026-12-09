@@ -23,7 +23,7 @@ no `sorry`/`admit`/`axiom`). The single source of truth is `WightmanAxiomsFull.l
 |---|---|---|
 | W2 Lorentz-boost covariance | `lorentzBoost`, `twoPoint_boostCovariant`, `boost_2d_identity`, `lorentzBoost_changes_euclidean_norm`, `lorentzBoost_minkowski`, `minkowskiInnerTwoPoint_boostCovariant`, `twoPoint4_not_boostCovariant` | **now precisely delimited**: the boost is a Minkowski isometry (proved), a Minkowski two-point satisfies boost covariance (proved), and the Euclidean `twoPoint4` fails it (proved negative). Only the Wick rotation to an actual Minkowski two-point remains open |
 | W3 operator spacelike commutativity | `fieldMatrix`, `fieldCommutator`, `spacelikeCommute` | operator-valued fields; the tower has only the *scalar* two-point |
-| W0/continuum Hamiltonian operator | `transferHamiltonian` (finite), `physicalMassGap` (scalar) | the infinite-dimensional operator on the continuum Hilbert space (the scalar gap is proved) |
+| W0/continuum Hamiltonian operator | `physicalHamiltonian` (finite), `physicalHamiltonian_gap_positive`, `physical_mass_gap_volume_uniform` | the infinite-dimensional operator on the continuum Hilbert space (the scalar gap + the physical Hamiltonian are proved; only the operator's thermodynamic limit is open) |
 
 ## The honest bottom line
 
