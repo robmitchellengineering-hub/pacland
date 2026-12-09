@@ -51,10 +51,13 @@ is one bounded task: rotate the Euclidean kernel to it.
 `wickRotatedTwoPoint_translationCovariant`) and W3 (symmetry, `wickRotatedTwoPoint_symm`). The full
 **Wightman two-point is constructed and proved on both signatures**: `minkowskiTwoPoint` is
 translation- + Lorentz- + symmetry-covariant (`minkowskiTwoPoint_Wightman_full`), and `euclideanTwoPoint`
-is rotation-invariant (`euclideanTwoPoint_rotationInvariant`). The isometries themselves are
-characterized (`lorentzBoost_minkowski`, `euclideanRotation_preserves_norm`). The one remaining step is
-the **a→0/rotational-average** that connects the lattice kernel `twoPoint4` to these invariant-distance
-two-points — the continuum limit.
+is rotation-invariant (`euclideanTwoPoint_rotationInvariant`). The rotational-average machinery is
+proved in finite form: `groupAverage_invariant`, `rotationalAverage_invariant`,
+`rotationalAverage_of_invariant`, two rotation generators (`euclideanRotation`, `euclideanRotation01`)
+with norm preservation, and `euclideanRotation_e2` (transitivity on the circle). The two genuinely open
+inputs are (1) the **full SO(4) transitivity** (the polar-decomposition/Euler-angle chain — "invariant ⟺
+function of the distance") and (2) the **RG-flow volume-consistency** of the actual transfer matrices
+(instantiate `ContinuumHamiltonian` for the tower's matrices).
 
 The paper (`docs/MILLENNIUM-PAPER.tex`), the reverse audit (`clay_reverse_audit.py`), and
 `docs/PROOF-MAP.md` all state this same boundary.
