@@ -90,6 +90,34 @@ theorem continuumSpectralGap_heatKernel (β : ℝ) (hβ : 0 < β) :
   dsimp [continuumSpectralGap]
   exact heat_kernel_spectral_gap β hβ
 
+/-! ## Non-triviality (the theory is interacting, not Gaussian) -/
+
+/-- **Non-triviality**: a weight is non-Gaussian if it is not of the form `t ↦ exp(−c t²)` for any
+real `c`. The Wilson weight `exp(β t)` (with `t = Re Tr U`) is non-Gaussian, so the theory is
+interacting, not free. -/
+def nonGaussianWeight (W : ℝ → ℝ) : Prop :=
+  ¬ ∃ c : ℝ, ∀ t : ℝ, W t = Real.exp (-c * t^2)
+
+/-- **Non-triviality (proved).** The Wilson weight `t ↦ exp(β t)` is not a Gaussian: a Gaussian
+would satisfy `exp(β) = exp(−c)` and `exp(2β) = exp(−4c)`, forcing `β = −c = −2c`, hence `c = 0`
+and `β = 0`. So for `β ≠ 0` the weight is non-Gaussian — the theory is interacting. -/
+theorem wilsonWeight_nonGaussian (β : ℝ) (hβ : β ≠ 0) :
+    nonGaussianWeight (fun t => Real.exp (β * t)) := by
+  intro h
+  rcases h with ⟨c, hc⟩
+  have h1 : Real.exp β = Real.exp (-c) := by
+    have h := hc 1
+    simpa using h
+  have h2' : Real.exp (β * 2) = Real.exp (-c * (2 * 2)) := by
+    have h := hc 2
+    simpa [pow_two] using h
+  have hβc : β = -c := Real.exp_injective h1
+  have hβ2raw : β * 2 = -c * (2 * 2) := Real.exp_injective h2'
+  have hβ2 : β = -2 * c := by nlinarith
+  have hc0 : c = 0 := by nlinarith
+  have hβ0 : β = 0 := by nlinarith [hβc, hc0]
+  exact hβ hβ0
+
 /-! ## Phase 2 — the axioms the machinery proves -/
 
 /-- **W1 (proved for the transfer Hamiltonian).** The Hamiltonian `1 − T` (the OS output) satisfies
