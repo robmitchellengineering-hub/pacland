@@ -669,6 +669,15 @@ theorem swapCoord_preserves_norm (i j : Fin 4) (x : Fin 4 → ℝ) :
     (g := fun k => (x k)^2)
     (by intro k; simp) (by intro k hk; rfl))
 
+/-- **A rotation in the $x_0$-$x_1$ plane kills the $x_1$ component** of any vector with a non-zero
+$x_0$-$x_1$ part — the second "kill" generator, analogous to `euclideanRotation_kills_x2`. -/
+theorem euclideanRotation01_kills_x1 (x : Fin 4 → ℝ) (hx : x 0 ≠ 0 ∨ x 1 ≠ 0) :
+    ∃ θ : ℝ, euclideanRotation01 θ x 1 = 0 := by
+  rcases rotation_kills_second (x 0) (x 1) hx with ⟨θ, hθ⟩
+  refine ⟨θ, ?_⟩
+  dsimp [euclideanRotation01]
+  simp [hθ]
+
 /-- The Euclidean rotation is linear: `R(x − y) = R x − R y`. -/
 theorem euclideanRotation_linear (θ : ℝ) (x y : Fin 4 → ℝ) :
     euclideanRotation θ (fun i => x i - y i) = fun i => euclideanRotation θ x i - euclideanRotation θ y i := by
