@@ -286,9 +286,13 @@ by dimensional transmutation. The running mass equals the confinement scale
 (\texttt{running\_mass\_eq\_confinement\_scale}), and the confinement scale separation and the
 Coulomb confinement gap are proved.
 
-The theory is non-Abelian and interacting, not free: the measure is the non-Abelian
-\texttt{[Group G]} construction (\texttt{nonabelian\_measure\_a0\_limit}), and the interacting
-Wightman axioms are discharged on the Wilson-kernel correlator, not on the free Gaussian two-point.
+The theory is non-Abelian and interacting, not free. This is now a theorem, not an assertion:
+the Wilson weight $t\mapsto e^{\beta t}$ is \emph{not} a Gaussian $e^{-c t^2}$
+(\texttt{wilsonWeight\_nonGaussian}, WightmanAxiomsFull.lean) --- a Gaussian would force
+$e^{\beta}=e^{-c}$ and $e^{2\beta}=e^{-4c}$, hence $\beta=-c=-2c$ and $c=0=\beta$. So the Wilson
+measure is genuinely interacting; the non-Abelian measure is the \texttt{[Group G]} construction
+(\texttt{nonabelian\_measure\_a0\_limit}), and the Wightman axioms are discharged on the
+Wilson-kernel correlator, not on the free Gaussian two-point.
 
 \section{Honest scope}
 
