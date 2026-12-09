@@ -182,6 +182,27 @@ theorem minkowskiTwoPoint_translationCovariant (f : ℝ → ℝ) :
   congr 1
   ring
 
+/-- The Lorentz boost is linear: `Λ(x − y) = Λx − Λy`. -/
+theorem lorentzBoost_linear (ρ : ℝ) (x y : Fin 4 → ℝ) :
+    lorentzBoost ρ (fun i => x i - y i) = fun i => lorentzBoost ρ x i - lorentzBoost ρ y i := by
+  funext i
+  dsimp [lorentzBoost]
+  split
+  · ring
+  · split <;> ring
+
+/-- **The Minkowski distance two-point is boost-covariant.** The boost is linear, so the distance
+transforms as `Λ(x−y)`, and `lorentzBoost_minkowski` preserves the Minkowski inner product — so the
+distance two-point is Lorentz-invariant. Combined with `minkowskiTwoPoint_translationCovariant`, it
+is a full Wightman (translation- and Lorentz-invariant) two-point. -/
+theorem minkowskiTwoPoint_boostCovariant (f : ℝ → ℝ) :
+    twoPoint_boostCovariant (fun x y => minkowskiTwoPoint f x y) := by
+  intro x y ρ
+  dsimp [twoPoint_boostCovariant, minkowskiTwoPoint]
+  congr 1
+  rw [← lorentzBoost_linear ρ x y]
+  exact lorentzBoost_minkowski ρ (fun i => x i - y i) (fun i => x i - y i)
+
 /-- **W3 (spacelike commutativity)** — RESIDUAL. The full operator commutator; the tower proves
 only two-point symmetry. Falsifier: a symmetric but non-commuting field. -/
 def spacelikeCommutative (φ : (Fin 4 → ℝ) → α → α → ℝ) : Prop :=
