@@ -202,6 +202,32 @@ theorem physicalHamiltonian_psd {m : ℕ} (T : Matrix (Fin m) (Fin m) ℝ) (a : 
   rw [Matrix.smul_mulVec]
   simpa [Pi.smul_apply, Finset.mul_sum, smul_eq_mul, mul_assoc, mul_comm, mul_left_comm] using mul_nonneg hscalar hpsd
 
+/-! ## The compatible family (the direct-limit consistency) -/
+
+/-- A compatible family of energies (the direct-limit consistency): the energy at volume `V` agrees
+with the energy at volume `V+1` on every vector supported in `Fin V`. This is the condition that lets
+the finite physical Hamiltonians assemble into a single infinite-dimensional continuum Hamiltonian. -/
+def compatibleFamily (E : ℕ → (ℕ → ℝ) → ℝ) : Prop :=
+  ∀ V : ℕ, ∀ f : ℕ → ℝ, (∀ n : ℕ, V ≤ n → f n = 0) → E V f = E (V + 1) f
+
+/-- **The direct-limit energy is well-defined on a compatible family.** If the family is compatible
+and `f` is finitely supported, then its energy stabilizes: `E V f` is constant for all `V` above the
+support. This is the direct-limit well-definedness — the step that assembles the finite Hamiltonians
+into the infinite-dimensional operator. -/
+theorem compatibleFamily_stabilizes {E : ℕ → (ℕ → ℝ) → ℝ} (hcomp : compatibleFamily E)
+    (f : ℕ → ℝ) (V : ℕ) (hV : ∀ n : ℕ, V ≤ n → f n = 0) :
+    ∀ W : ℕ, V ≤ W → E W f = E V f := by
+  intro W hVW
+  induction W, hVW using Nat.le_induction with
+  | base => rfl
+  | succ W hVW ih =>
+      -- E (W+1) f = E W f (compatibility, since f supported above V ≤ W)
+      have hsupp : ∀ n : ℕ, W ≤ n → f n = 0 := by
+        intro n hWn
+        exact hV n (le_trans hVW hWn)
+      rw [← hcomp W f hsupp]
+      exact ih
+
 /-! ## The direct-limit Hilbert space (object 2's operator domain) -/
 
 /-- The direct-limit Hilbert space: finitely-supported real sequences (the direct limit of the
