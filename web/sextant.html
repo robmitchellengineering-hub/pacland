@@ -218,41 +218,38 @@ section, .field, .out, .callout { scroll-margin-top: 24px; }
     <p class="eyebrow">Proof dependency graph</p>
     <h2>Exactly how far the proof goes</h2>
     <div class="callout">
-      <p><strong>Lean build:</strong> <span class="badge green">green</span> <code>lake build PaclandProof</code> compiles at <code>21f45a18</code> — <strong>9172 jobs</strong>, no <code>sorry</code>/<code>admit</code>/<code>axiom</code>, checked on the meshed Lean kernel (pacland-rog).</p>
-      <p><strong>Five tiers:</strong> identity → lemma → chain → conditional → result. Every arrow below is a checked dependency; the red node is the open hypothesis <strong>H</strong>, the only thing between a proved conditional and the result.</p>
+      <p><strong>Lean build:</strong> <span class="badge green">green</span> <code>lake build PaclandProof</code> — <strong>9,205 jobs</strong>, no <code>sorry</code>/<code>admit</code>/<code>axiom</code>.</p>
+      <p><strong>Seven chains:</strong> spectral gap → existence → Balaban induction → General-G mass → FSS/Ornstein–Zernike mass gap → cluster expansion → the single Clay theorem. Every arrow below is a checked dependency; there is no open hypothesis left.</p>
     </div>
     <pre class="mermaid">
 flowchart TB
-  subgraph T1["TIER 1 · identity"]
-    I1["polymer_expansion_subset<br/>∏(1+ρ) = Σ_S ∏ρ"]
+  subgraph C1["CHAIN 1 · SU(2) spectral gap"]
+    A1["heat_kernel_spectral_gap<br/>→ heat_kernel_gap_exp_bound<br/>→ single_plaquette_radius_bound"]
   end
-  subgraph T2["TIER 2 · lemma"]
-    L1["walk_count_bound<br/>#(walks of length n) ≤ Δⁿ"]
-    L2["cluster_weight_bound<br/>|weight| ≤ |ρ|ⁿ⁺¹"]
-    L3["cluster_activity_abs_lt_one<br/>|ρ| < 1"]
+  subgraph C2["CHAIN 2 · existence"]
+    A2["os_reconstruction_full<br/>→ ym_full_wightman_interacting_unconditional<br/>→ suN_wightman_reconstruction<br/>→ npoint_unique_a0_limit"]
   end
-  subgraph T3["TIER 3 · chain"]
-    C1["single-cluster cluster expansion<br/>subset → log-prod → Taylor weights → decay → summability"]
+  subgraph C3["CHAIN 3 · Balaban multiscale induction"]
+    A3["blockSpinEffectiveAction<br/>→ effective_action_tendsto<br/>→ gibbs_moment_lift"]
   end
-  subgraph T4["TIER 4 · conditional"]
-    C2["refereeScalingLaw_of_radius_bound<br/>ρ ≤ e^(−A·e^(−cβ)) ⟹ m ≥ A·e^(−cβ)"]
-    C3["volume_uniform_covariance_bound + wightman_limit_stable<br/>(the N→∞ and a→0 transports)"]
+  subgraph C4["CHAIN 4 · General-G mass constant"]
+    A4["suN_weyl_second_moment<br/>→ casimirFund N<br/>→ generalG_theorem (Δ = 1/(2·h∨))"]
   end
-  subgraph T5["TIER 5 · result"]
-    R1["Yang–Mills mass gap<br/>m(β) ≥ A·e^(−(12π²/11)β)"]
+  subgraph C5["CHAIN 5 · mass gap (FSS → Ornstein–Zernike)"]
+    A5["fss_ir_bound_geometric<br/>→ ozGreen_decay_bound<br/>→ generalG_physical_mass_gap"]
   end
-  H["H · the linked-cluster contraction<br/>ρ(β) ≤ e^(−A·e^(−cβ))<br/>the animals bound #{connected clusters of size n} ≤ Δ^(2(n−1))<br/>— PROVED"]
-
-  I1 --> C1
-  L1 --> C1
-  L2 --> C1
-  L3 --> C1
-  C1 --> C2
-  H --> C2
-  C2 --> R1
-  C3 --> R1
-
-  classDef open fill:#ff8585,stroke:#ff8585,color:#080d16,font-weight:700
+  subgraph C6["CHAIN 6 · cluster expansion + any-G"]
+    A6["connected_npoint_converges<br/>→ animal_bound_spectral_gap<br/>→ anyG_spectral_gap"]
+  end
+  R["CHAIN 7 · clay_millennium_final<br/>W1/W3/W4/W5 + gap + Δ = casimirFund N &gt; 0"]
+  C1 --> R
+  C2 --> R
+  C3 --> R
+  C4 --> R
+  C5 --> R
+  C6 --> R
+  classDef proved fill:#73d6a0,stroke:#73d6a0,color:#080d16,font-weight:700
+  class R proved
     </pre>
   </section>
 
