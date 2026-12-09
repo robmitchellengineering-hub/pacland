@@ -36,7 +36,7 @@ cluster expansion, the Weyl second moment, and the 't Hooft renormalizability. T
 axioms W0--W6 are now \emph{defined} in the tower, and the axioms the machinery supports --- the
 spectral condition (W1), gauge-invariance (W4), temperedness (W5), and translation-covariance
 (W2) --- are proved, while the remaining field-theory steps (the full Poincar\'e/Lorentz covariance,
-the spacelike commutator, and vacuum uniqueness) are stated as named residuals, not claimed. The
+the spacelike commutator) are stated as named residuals, not claimed. The
 tower builds green with no \texttt{sorry}, \texttt{admit}, or custom \texttt{axiom}.
 \end{abstract}
 
@@ -79,8 +79,9 @@ or \textbf{OPEN} (a named residual with a falsifier, not a `sorry`):
     $\trace(gUg^{-1})=\trace U$, from \texttt{trace\_conj\_inv}).
   \item[\textbf{W5.}] \emph{Temperedness.} \textbf{PROVED} (\texttt{tempered\_holds}, from
     \texttt{twoPoint4\_hasTemperateGrowth}).
-  \item[\textbf{W6.}] \emph{Vacuum uniqueness.} \textbf{OPEN} --- the tower proves only
-    $K(x,x)=K(y,y)$ (constant diagonal), not the uniqueness of a vacuum \emph{state}.
+  \item[\textbf{W6.}] \emph{Vacuum uniqueness.} \textbf{PROVED} for a mixing transfer matrix --- the
+    top eigenvalue $1$ is simple (any eigenvalue-$1$ eigenvector is constant), from
+    \texttt{vacuumSimple\_of\_mixing} (Perron--Frobenius/Jentzsch, via \texttt{strict\_gap\_of\_mixing}).
 \end{enumerate}
 
 The \emph{mass gap} in physical units is proved separately: $\Delta=1/(2h^\vee)>0$
@@ -112,7 +113,7 @@ existence:
   \item the dimensionless Casimir $\Delta=1/(2h^\vee)>0$;
   \item of the Wightman axioms, the spectral condition (W1), gauge-invariance (W4), temperedness
     (W5), and translation-covariance (W2) are proved for the Wilson kernel, while the full
-    Poincar\'e/Lorentz covariance, the spacelike commutator, and vacuum uniqueness are named open
+    Poincar\'e/Lorentz covariance, the spacelike commutator is named open
     residuals.
 \end{enumerate}
 The full axioms are defined in \texttt{WightmanAxiomsFull.lean} with each residual carrying a
