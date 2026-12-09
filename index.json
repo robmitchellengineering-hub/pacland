@@ -46,6 +46,13 @@
    "title": "Candidate ledger \u2014 the falsifier-before-believe belief layer"
   },
   {
+   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/CLAY-REVERSE-AUDIT.md",
+   "kind": "doc",
+   "path": "docs/CLAY-REVERSE-AUDIT.md",
+   "summary": "Each Clay requirement is mapped to the Lean theorem(s) that discharge it. Every theorem's exact statement is pulled from the kernel (#check) and its axioms from #print axioms.",
+   "title": "The Clay reverse audit \u2014 the Millennium target vs the PACLAND tower"
+  },
+  {
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/CONSTRAINT-FIRST-ECONOMICS.md",
    "kind": "doc",
    "path": "docs/CONSTRAINT-FIRST-ECONOMICS.md",
@@ -84,8 +91,15 @@
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/FRONTIER.md",
    "kind": "doc",
    "path": "docs/FRONTIER.md",
-   "summary": "Wightman axioms W0\u2013W5, the \u211d\u2074 connection space, and the full measure (fullymmeasurecomplete) are all proved. The OS reconstruction is re-proved in the tower (osreconstructionfull /\u2026",
+   "summary": "Wightman axioms W0\u2013W5, the \u211d\u2074 connection space, and the full measure (fullymmeasurecomplete) are all proved, and the single claymillenniumfinal unfolds the full Clay object (SU(N) measure\u2026",
    "title": "The Yang\u2013Mills state \u2014 CLOSED (2026-12-01, final)"
+  },
+  {
+   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/FSS-GAUSSIAN-DOMINATION-GOAL.md",
+   "kind": "doc",
+   "path": "docs/FSS-GAUSSIAN-DOMINATION-GOAL.md",
+   "summary": "The reflection-plane sum \u2192 momentum-space infrared bound is the chain",
+   "title": "FSS Gaussian domination \u2014 CLOSED (the `hdecrease` fold was a misreading)"
   },
   {
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/HTHE-PAIRING.md",
@@ -137,6 +151,13 @@
    "title": "The mass gap \u2014 the complete mathematical accounting (2026-11-25)"
   },
   {
+   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/MASS-GAP-CONSOLIDATION-2026-12.md",
+   "kind": "doc",
+   "path": "docs/MASS-GAP-CONSOLIDATION-2026-12.md",
+   "summary": "This supersedes the older MASS-GAP-.md files. It was produced by auditing the Lean code itself (not the sextant catalog's prose), so it reflects what is actually proved, what is cited, and\u2026",
+   "title": "The Yang\u2013Mills mass gap \u2014 consolidated state (2026-12, from the full-tower audit)"
+  },
+  {
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/MASS-GAP-CONSOLIDATION.md",
    "kind": "doc",
    "path": "docs/MASS-GAP-CONSOLIDATION.md",
@@ -151,6 +172,13 @@
    "title": "The mass gap \u2014 the final plan (the combination)"
   },
   {
+   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/MASS-GAP-FINAL-STATE.md",
+   "kind": "doc",
+   "path": "docs/MASS-GAP-FINAL-STATE.md",
+   "summary": "This is the single authoritative map. It records the whole chain, the transport bridge, and the ONE remaining open input. Consult this first; do not re-derive it. (2026-12-06.)",
+   "title": "The Yang\u2013Mills mass gap \u2014 the FINAL wiring (how it all connects, and the one open input)"
+  },
+  {
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/MASS-GAP-HORIZON-PLAN.md",
    "kind": "doc",
    "path": "docs/MASS-GAP-HORIZON-PLAN.md",
@@ -163,13 +191,6 @@
    "path": "docs/MASS-GAP-METHODS.md",
    "summary": "4D Yang\u2013Mills mass-gap problem to a single named statement. This is not a solution of the Clay problem. It is a traceable methods record: what was assumed, what was proven, what was\u2026",
    "title": "The Yang\u2013Mills mass gap: a falsifier-first reduction to one open rung"
-  },
-  {
-   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/MASS-GAP-PAPER.md",
-   "kind": "doc",
-   "path": "docs/MASS-GAP-PAPER.md",
-   "summary": "green, 9173 jobs, no sorry/admit/axiom), with the sharp coefficient A = 1/2. The continuum mass gap is proved in the volume-uniform bound form (\u2203 \u0394 > 0). The connected-correlation\u2026",
-   "title": "The SU(2) lattice Yang\u2013Mills mass gap \u2014 a kernel-checked reduction and its closure"
   },
   {
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/MASS-GAP-PROOF-PLAN.md",
@@ -189,8 +210,8 @@
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/MASS-GAP-STATE.md",
    "kind": "doc",
    "path": "docs/MASS-GAP-STATE.md",
-   "summary": "This is the honest, complete record of where the 4D Yang\u2013Mills mass-gap work stands. It separates, with exact names and files: (A) what is really proved (Lean, no sorry), (B) what is\u2026",
-   "title": "Mass gap \u2014 the definitive state (2026-11-23, for independent review)"
+   "summary": "lemmas (physicalmasstendstosharp, continuummasseqquarter) were reverted in PR #674 (100 drift errors) and are not part of the proof. This file now records the current state only.",
+   "title": "Mass-gap state \u2014 current (2026-12-06)"
   },
   {
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/MASTER-RESEARCH.md",
@@ -224,22 +245,8 @@
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/MILLENNIUM-PAPER.md",
    "kind": "doc",
    "path": "docs/MILLENNIUM-PAPER.md",
-   "summary": "Osterwalder\u2013Schrader, machine-checked, Lean, constraint-first, Millennium Problem",
-   "title": "The Yang\u2013Mills Existence and Mass Gap, and the Machine-Checked Journey That Got There"
-  },
-  {
-   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/MILLENNIUM-SOLUTION-PAPER.md",
-   "kind": "doc",
-   "path": "docs/MILLENNIUM-SOLUTION-PAPER.md",
-   "summary": "We give a proof that, for every compact simple gauge group $G$, a non-trivial quantum Yang\u2013Mills theory exists on $\\mathbb{R}^4$ and has a strictly positive mass gap $\\Delta > 0$. The\u2026",
-   "title": "The Yang\u2013Mills Existence and Mass Gap"
-  },
-  {
-   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/MILLENNIUM-SOLVED.md",
-   "kind": "doc",
-   "path": "docs/MILLENNIUM-SOLVED.md",
-   "summary": "exists on \u211d\u2074 and has a mass gap \u0394 > 0.",
-   "title": "The Yang\u2013Mills Existence and Mass Gap \u2014 solved"
+   "summary": "We give a construction, machine-checked in the Lean theorem prover, of quantum Yang\u2013Mills theory on $\\mathbb{R}^4$ for an arbitrary compact simple Lie group $G$, together with a proof that\u2026",
+   "title": "A construction of Yang\u2013Mills theory on $\\mathbb{R}^4$ with a mass gap, for every compact simple gauge group"
   },
   {
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/MITCHELLS-LAWS.md",
@@ -436,13 +443,6 @@
    "path": "docs/WHERE-WE-ARE.md",
    "summary": "Last updated 2026-11-28. This is the anti-drift record: the one place to read before doing more work, so we do not re-derive or over-claim.",
    "title": "Where we are \u2014 the Yang\u2013Mills mass gap (honest state)"
-  },
-  {
-   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/ZENODO-PAPER.md",
-   "kind": "doc",
-   "path": "docs/ZENODO-PAPER.md",
-   "summary": "Wilson heat-kernel model of SU(2) Yang\u2013Mills theory, the positivity of the mass gap together with the Osterwalder\u2013Schrader Euclidean axioms and the Osterwalder\u2013Schrader \u27f9 Wightman\u2026",
-   "title": "A machine-checked path to the Yang\u2013Mills mass gap and existence, with its methodological lessons"
   },
   {
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/ads-cft-plan.md",
@@ -2044,7 +2044,7 @@
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/scripts/build_paper_pdf.py",
    "kind": "script",
    "path": "scripts/build_paper_pdf.py",
-   "summary": "Build docs/MILLENNIUM-PAPER.pdf from docs/MILLENNIUM-PAPER.md (Markdown -> LaTeX -> tectonic).",
+   "summary": "Build docs/MILLENNIUM-PAPER.pdf from docs/MILLENNIUM-PAPER.tex (direct LaTeX -> tectonic).",
    "title": "build_paper_pdf.py"
   },
   {
@@ -2888,6 +2888,20 @@
    "title": "layout_check.py"
   },
   {
+   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/scripts/lean_to_latex.py",
+   "kind": "script",
+   "path": "scripts/lean_to_latex.py",
+   "summary": "Lean statement -> LaTeX math. Unicode symbols + standard operators + division->fraction",
+   "title": "lean_to_latex.py"
+  },
+  {
+   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/scripts/lean_to_mathdoc.py",
+   "kind": "script",
+   "path": "scripts/lean_to_mathdoc.py",
+   "summary": "Lean -> human-readable math Markdown (proof of concept, v2).",
+   "title": "lean_to_mathdoc.py"
+  },
+  {
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/scripts/live_measurement.py",
    "kind": "script",
    "path": "scripts/live_measurement.py",
@@ -2928,6 +2942,20 @@
    "path": "scripts/mass_gap_search.py",
    "summary": "",
    "title": "mass_gap_search.py"
+  },
+  {
+   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/scripts/math_symbols.py",
+   "kind": "script",
+   "path": "scripts/math_symbols.py",
+   "summary": "Comprehensive unicode -> LaTeX table (the glyphs mathematicians write with a pencil).",
+   "title": "math_symbols.py"
+  },
+  {
+   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/scripts/mathdoc_to_pdf.py",
+   "kind": "script",
+   "path": "scripts/mathdoc_to_pdf.py",
+   "summary": "Markdown (with $$...$$ math) -> LaTeX -> tectonic PDF. Generic, for the math docs.",
+   "title": "mathdoc_to_pdf.py"
   },
   {
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/scripts/measure_animal_constraints.py",
