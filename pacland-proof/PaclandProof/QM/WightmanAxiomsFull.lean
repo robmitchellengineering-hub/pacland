@@ -128,6 +128,14 @@ theorem continuumSpectralGap_heatKernel (β : ℝ) (hβ : 0 < β) :
   dsimp [continuumSpectralGap]
   exact heat_kernel_spectral_gap β hβ
 
+/-- **Continuum gap in physical units (proved).** The physical mass gap `m_lattice/a` is the
+continuum spectral gap: it is positive when the lattice gap and the spacing are positive. Chains
+`physical_mass_gap_positive` (MassGapDiamond.lean:1071). -/
+theorem continuumSpectralGap_physical (m_lattice a : ℝ) (hm : 0 < m_lattice) (ha : 0 < a) :
+    continuumSpectralGap (physicalMassGap m_lattice a) := by
+  dsimp [continuumSpectralGap]
+  exact physical_mass_gap_positive m_lattice a hm ha
+
 /-! ## Non-triviality (the theory is interacting, not Gaussian) -/
 
 /-- **Non-triviality**: a weight is non-Gaussian if it is not of the form `t ↦ exp(−c t²)` for any
