@@ -215,6 +215,15 @@ theorem finitelySupported_add {f g : ℕ → ℝ} (hf : finitelySupported f) (hg
   have hng : mg ≤ n := le_trans (le_max_right _ _) hn
   simp [hmf n hnf, hmg n hng]
 
+/-- Finitely-supported sequences are closed under scalar multiplication (completing the
+direct-limit vector-space structure). -/
+theorem finitelySupported_smul (c : ℝ) {f : ℕ → ℝ} (hf : finitelySupported f) :
+    finitelySupported (fun n => c * f n) := by
+  rcases hf with ⟨m, hm⟩
+  refine ⟨m, ?_⟩
+  intro n hn
+  rw [hm n hn, mul_zero]
+
 /-! ## The Minkowski distance two-point (translation- and Lorentz-invariant) -/
 
 /-- The Minkowski distance two-point: a function of the Minkowski distance squared
