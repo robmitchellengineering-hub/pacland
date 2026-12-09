@@ -430,6 +430,16 @@ theorem euclideanRotation_preserves_norm (θ : ℝ) (x : Fin 4 → ℝ) :
   have h : Real.cos θ ^ 2 + Real.sin θ ^ 2 = 1 := Real.cos_sq_add_sin_sq θ
   nlinarith [h]
 
+/-- **The Euclidean rotation maps the unit vector e₂ to the unit circle** in the $x_1$-$x_2$ plane:
+`(0, 1, 0, 0) ↦ (0, cos θ, sin θ, 0)`. This is the transitivity of the rotation group on the plane —
+the first concrete step toward "the orbits are the invariant-distance spheres". -/
+theorem euclideanRotation_e2 (θ : ℝ) :
+    euclideanRotation θ (fun i => if i = 1 then (1 : ℝ) else 0)
+      = fun i => if i = 1 then Real.cos θ else if i = 2 then Real.sin θ else 0 := by
+  funext i
+  dsimp [euclideanRotation]
+  split <;> simp
+
 /-- The Euclidean rotation is linear: `R(x − y) = R x − R y`. -/
 theorem euclideanRotation_linear (θ : ℝ) (x y : Fin 4 → ℝ) :
     euclideanRotation θ (fun i => x i - y i) = fun i => euclideanRotation θ x i - euclideanRotation θ y i := by
