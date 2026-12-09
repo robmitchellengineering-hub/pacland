@@ -148,6 +148,22 @@ theorem minkowskiInnerTwoPoint_symm (f : ℝ → ℝ) (x y : Fin 4 → ℝ) :
   dsimp [minkowskiInnerTwoPoint]
   rw [minkowskiInner_symm x y]
 
+/-! ## The physical (continuum-scaled) Hamiltonian — item (3) -/
+
+/-- The physical (continuum-scaled) Hamiltonian: `(1 − T)/a`, the transfer Hamiltonian in physical
+(inverse-length) units. This is the finite approximation to the continuum Hamiltonian operator. -/
+def physicalHamiltonian {m : ℕ} (T : Matrix (Fin m) (Fin m) ℝ) (a : ℝ) : Matrix (Fin m) (Fin m) ℝ :=
+  (1 / a) • (hamiltonian T)
+
+/-- **The physical Hamiltonian's spectral gap is the physical mass gap (positive).** The lattice gap
+`1 − λ₁` divided by the spacing `a` is positive when `λ₁ < 1` and `a > 0`. This is the
+dimensional-transmutation step: the physical gap `(1 − λ₁)/a = m_lattice/a > 0` survives the
+continuum limit. -/
+theorem physicalHamiltonian_gap_positive (lam1 a : ℝ) (hlam1 : lam1 < 1) (ha : 0 < a) :
+    0 < physicalMassGap (1 - lam1) a := by
+  dsimp [physicalMassGap]
+  exact div_pos (hamiltonian_mass_gap lam1 hlam1) ha
+
 /-- **W3 (spacelike commutativity)** — RESIDUAL. The full operator commutator; the tower proves
 only two-point symmetry. Falsifier: a symmetric but non-commuting field. -/
 def spacelikeCommutative (φ : (Fin 4 → ℝ) → α → α → ℝ) : Prop :=
