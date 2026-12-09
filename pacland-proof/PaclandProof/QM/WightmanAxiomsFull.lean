@@ -560,6 +560,57 @@ theorem euclideanRotation_comp (θ₁ θ₂ : ℝ) (x : Fin 4 → ℝ) :
       ring
     · rfl
 
+/-- **The rotation is transitive on each circle.** Two vectors in the $x_1$-$x_2$ plane with the same
+non-zero norm are related by a rotation: normalize to the unit circle, apply
+`rotation_transitive_unitCircle` to both, and rotate by the angle difference. This is the full
+2-plane transitivity — the orbit of any non-zero vector is the whole circle of its norm. -/
+theorem rotation_transitive_circle (a b c d : ℝ) (h : a^2 + b^2 = c^2 + d^2) (hne : a^2 + b^2 ≠ 0) :
+    ∃ θ : ℝ, euclideanRotation θ (fun i => if i = 1 then a else if i = 2 then b else 0) 1 = c
+      ∧ euclideanRotation θ (fun i => if i = 1 then a else if i = 2 then b else 0) 2 = d := by
+  let r : ℝ := Real.sqrt (a^2 + b^2)
+  have hpos : 0 < a^2 + b^2 := by
+    rcases (lt_or_gt_of_ne hne) with hlt | hgt
+    · nlinarith [sq_nonneg a, sq_nonneg b]
+    · exact hgt
+  have hr_ne : r ≠ 0 := ne_of_gt (Real.sqrt_pos.2 hpos)
+  have hsq : Real.sqrt (a^2 + b^2) ^ 2 = a^2 + b^2 := Real.sq_sqrt (le_of_lt hpos)
+  have hunit1 : (a / r)^2 + (b / r)^2 = 1 := by
+    rw [div_pow, div_pow, ← add_div, hsq]
+    exact div_self (ne_of_gt hpos)
+  have hunit2 : (c / r)^2 + (d / r)^2 = 1 := by
+    rw [div_pow, div_pow, ← add_div, ← h, hsq]
+    exact div_self (ne_of_gt hpos)
+  rcases rotation_transitive_unitCircle (a / r) (b / r) hunit1 with ⟨θ₁, hcos₁, hsin₁⟩
+  rcases rotation_transitive_unitCircle (c / r) (d / r) hunit2 with ⟨θ₂, hcos₂, hsin₂⟩
+  have hcos₁' : Real.cos θ₁ = a / r := by simpa [euclideanRotation_e2 θ₁] using hcos₁
+  have hsin₁' : Real.sin θ₁ = b / r := by simpa [euclideanRotation_e2 θ₁] using hsin₁
+  have hcos₂' : Real.cos θ₂ = c / r := by simpa [euclideanRotation_e2 θ₂] using hcos₂
+  have hsin₂' : Real.sin θ₂ = d / r := by simpa [euclideanRotation_e2 θ₂] using hsin₂
+  have ha : a = r * Real.cos θ₁ := by rw [hcos₁']; field_simp [hr_ne]
+  have hb : b = r * Real.sin θ₁ := by rw [hsin₁']; field_simp [hr_ne]
+  have hc : c = r * Real.cos θ₂ := by rw [hcos₂']; field_simp [hr_ne]
+  have hd : d = r * Real.sin θ₂ := by rw [hsin₂']; field_simp [hr_ne]
+  refine ⟨θ₂ - θ₁, ?_, ?_⟩
+  · simp only [euclideanRotation, Fin.isValue, if_true, if_false]
+    rw [ha, hb, hc]
+    rw [Real.cos_sub, Real.sin_sub]
+    calc
+      r * Real.cos θ₁ * (Real.cos θ₂ * Real.cos θ₁ + Real.sin θ₂ * Real.sin θ₁)
+        - r * Real.sin θ₁ * (Real.sin θ₂ * Real.cos θ₁ - Real.cos θ₂ * Real.sin θ₁)
+          = r * Real.cos θ₂ * (Real.cos θ₁ ^ 2 + Real.sin θ₁ ^ 2) := by ring
+      _ = r * Real.cos θ₂ * 1 := by rw [Real.cos_sq_add_sin_sq θ₁]
+      _ = r * Real.cos θ₂ := by ring
+  · simp only [euclideanRotation, Fin.isValue, if_true, if_false]
+    rw [ha, hb, hd]
+    rw [Real.sin_sub, Real.cos_sub]
+    calc
+      r * Real.cos θ₁ * (Real.sin θ₂ * Real.cos θ₁ - Real.cos θ₂ * Real.sin θ₁)
+        + r * Real.sin θ₁ * (Real.cos θ₂ * Real.cos θ₁ + Real.sin θ₂ * Real.sin θ₁)
+          = r * Real.sin θ₂ * (Real.cos θ₁ ^ 2 + Real.sin θ₁ ^ 2) := by ring
+      _ = r * Real.sin θ₂ * 1 := by rw [Real.cos_sq_add_sin_sq θ₁]
+      _ = r * Real.sin θ₂ := by ring
+
+
 /-- The Euclidean rotation is linear: `R(x − y) = R x − R y`. -/
 theorem euclideanRotation_linear (θ : ℝ) (x y : Fin 4 → ℝ) :
     euclideanRotation θ (fun i => x i - y i) = fun i => euclideanRotation θ x i - euclideanRotation θ y i := by
