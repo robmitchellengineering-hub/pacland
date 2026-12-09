@@ -106,6 +106,16 @@ lemma boost_2d_identity (a b c d ρ : ℝ) :
     _ = (a * c - b * d) * 1 := by rw [Real.cosh_sq_sub_sinh_sq ρ]
     _ = a * c - b * d := by ring
 
+/-- **The boost preserves the Minkowski inner product** (the defining property of a Lorentz
+transformation): `minkowskiInner (Λx) (Λy) = minkowskiInner x y`. The boost acts only on the time
+and first space component, where it reduces to the 2D identity; the other components are unchanged. -/
+theorem lorentzBoost_minkowski (ρ : ℝ) (x y : Fin 4 → ℝ) :
+    minkowskiInner (lorentzBoost ρ x) (lorentzBoost ρ y) = minkowskiInner x y := by
+  dsimp [minkowskiInner, lorentzBoost]
+  norm_num
+  have h := boost_2d_identity (x 0) (x 1) (y 0) (y 1) ρ
+  nlinarith [h]
+
 /-- **W3 (spacelike commutativity)** — RESIDUAL. The full operator commutator; the tower proves
 only two-point symmetry. Falsifier: a symmetric but non-commuting field. -/
 def spacelikeCommutative (φ : (Fin 4 → ℝ) → α → α → ℝ) : Prop :=
