@@ -481,6 +481,38 @@ theorem unitCircle_parametrized (a b : ℝ) (h : a^2 + b^2 = 1) :
         (fun he => by nlinarith [hsin_nonneg, hb_neg, he]) (fun he => he)
     exact ⟨-θ₀, by rw [Real.cos_neg, hcos], by rw [Real.sin_neg, hsin]; ring⟩
 
+/-- **A rotation kills the second component of any non-zero vector** `(a, b)`: there is a `θ` with
+`a sin θ + b cos θ = 0`. This is the "kill a component" step of the SO(4) transitivity — together
+with `unitCircle_parametrized` it shows the rotation group sends any vector to one with a vanishing
+coordinate. -/
+theorem rotation_kills_second (a b : ℝ) (hab : a ≠ 0 ∨ b ≠ 0) :
+    ∃ θ : ℝ, a * Real.sin θ + b * Real.cos θ = 0 := by
+  let r : ℝ := Real.sqrt (a^2 + b^2)
+  have hr_pos : 0 < r := by
+    dsimp [r]
+    apply Real.sqrt_pos.2
+    rcases hab with ha0 | hb0
+    · have : 0 < a^2 := sq_pos_of_ne_zero ha0
+      nlinarith [this, sq_nonneg b]
+    · have : 0 < b^2 := sq_pos_of_ne_zero hb0
+      nlinarith [this, sq_nonneg a]
+  have hr_ne : r ≠ 0 := ne_of_gt hr_pos
+  have hunit : (a / r)^2 + (b / r)^2 = 1 := by
+    dsimp [r]
+    rw [div_pow, div_pow]
+    rw [← add_div]
+    rw [Real.sq_sqrt (by nlinarith [sq_nonneg a, sq_nonneg b])]
+    exact div_self (ne_of_gt (Real.sqrt_pos.mp hr_pos))
+  rcases unitCircle_parametrized (a / r) (b / r) hunit with ⟨φ, hcos, hsin⟩
+  refine ⟨-φ, ?_⟩
+  rw [Real.sin_neg, Real.cos_neg]
+  rw [show a = r * Real.cos φ by
+    rw [hcos]
+    field_simp [hr_ne], show b = r * Real.sin φ by
+    rw [hsin]
+    field_simp [hr_ne]]
+  ring
+
 /-- The Euclidean rotation is linear: `R(x − y) = R x − R y`. -/
 theorem euclideanRotation_linear (θ : ℝ) (x y : Fin 4 → ℝ) :
     euclideanRotation θ (fun i => x i - y i) = fun i => euclideanRotation θ x i - euclideanRotation θ y i := by
