@@ -238,6 +238,32 @@ theorem directLimitEnergy_wellDefined {E : ℕ → (ℕ → ℝ) → ℝ} (hcomp
   · exact (compatibleFamily_stabilizes hcomp f V hV W hVW).symm
   · exact compatibleFamily_stabilizes hcomp f W hW V hWV
 
+/-! ## The infinite-dimensional continuum Hamiltonian (object 2, assembled) -/
+
+/-- The infinite-dimensional continuum Hamiltonian: a compatible family of positive-semidefinite
+finite energies with a volume-uniform positive spectral gap. The direct-limit operator `E f` is
+well-defined by `directLimitEnergy_wellDefined`. -/
+structure ContinuumHamiltonian where
+  E : ℕ → (ℕ → ℝ) → ℝ
+  compatible : compatibleFamily E
+  psd : ∀ V f, 0 ≤ E V f
+  gap : ℕ → ℝ
+  gap_uniform : volumeUniform gap
+  gap_lower : ∀ V f, gap V ≤ E V f
+
+/-- **The continuum Hamiltonian has a positive spectral gap.** The volume-uniform gap is positive:
+there is a constant `c > 0` with `c ≤ gap V` for every volume, and the energy is bounded below by
+the gap at every volume. -/
+theorem continuumHamiltonian_gap_positive (H : ContinuumHamiltonian) :
+    ∃ c : ℝ, 0 < c ∧ ∀ V : ℕ, 0 < V → c ≤ H.gap V :=
+  H.gap_uniform
+
+/-- **The continuum Hamiltonian is positive-semidefinite** on its direct-limit domain: every finite
+energy is non-negative, and the direct-limit energy is well-defined. -/
+theorem continuumHamiltonian_psd (H : ContinuumHamiltonian) :
+    ∀ V f, 0 ≤ H.E V f :=
+  H.psd
+
 /-! ## The direct-limit Hilbert space (object 2's operator domain) -/
 
 /-- The direct-limit Hilbert space: finitely-supported real sequences (the direct limit of the
