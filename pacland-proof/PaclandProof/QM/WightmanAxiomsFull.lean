@@ -440,6 +440,21 @@ theorem euclideanRotation_e2 (θ : ℝ) :
   dsimp [euclideanRotation]
   split <;> simp
 
+/-- The Euclidean rotation in the $x_0$-$x_1$ plane (the time–first-space rotation) — a second
+generator of the rotation group, needed to reach the full transitivity on the sphere. -/
+def euclideanRotation01 (θ : ℝ) (x : Fin 4 → ℝ) : Fin 4 → ℝ :=
+  fun i => if i = 0 then x 0 * Real.cos θ - x 1 * Real.sin θ
+           else if i = 1 then x 0 * Real.sin θ + x 1 * Real.cos θ
+           else x i
+
+/-- **The $x_0$-$x_1$ rotation preserves the Euclidean norm.** -/
+theorem euclideanRotation01_preserves_norm (θ : ℝ) (x : Fin 4 → ℝ) :
+    (∑ i : Fin 4, (euclideanRotation01 θ x i)^2) = (∑ i : Fin 4, (x i)^2) := by
+  dsimp [euclideanRotation01]
+  norm_num [Fin.sum_univ_four]
+  have h : Real.cos θ ^ 2 + Real.sin θ ^ 2 = 1 := Real.cos_sq_add_sin_sq θ
+  nlinarith [h]
+
 /-- The Euclidean rotation is linear: `R(x − y) = R x − R y`. -/
 theorem euclideanRotation_linear (θ : ℝ) (x y : Fin 4 → ℝ) :
     euclideanRotation θ (fun i => x i - y i) = fun i => euclideanRotation θ x i - euclideanRotation θ y i := by
