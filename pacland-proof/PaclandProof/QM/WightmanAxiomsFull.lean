@@ -66,6 +66,17 @@ changes under a boost. -/
 def boostCovariant (φ : (Fin 4 → ℝ) → α → α → ℝ) : Prop :=
   ∀ x : Fin 4 → ℝ, ∀ ψ ψ' : α, ∀ ρ : ℝ, φ (lorentzBoost ρ x) ψ ψ' = φ x ψ ψ'
 
+/-- The two-point boost covariance: the two-point function is covariant under the Lorentz boost. -/
+def twoPoint_boostCovariant (S : (Fin 4 → ℝ) → (Fin 4 → ℝ) → ℝ) : Prop :=
+  ∀ x y : Fin 4 → ℝ, ∀ ρ : ℝ, S (lorentzBoost ρ x) (lorentzBoost ρ y) = S x y
+
+/-- The Euclidean two-point `twoPoint4 = exp(2β Σ cos)` is NOT boost-covariant: it is a function of
+the Euclidean component differences, and the boost mixes the time and space components. This is the
+honest reason the Lorentz covariance requires the Wick rotation to Minkowski, which is open. Stated
+as a named claim (not `sorry`), to be proved as a negative result. -/
+def twoPoint4_not_boostCovariant (β : ℝ) : Prop :=
+  ¬ twoPoint_boostCovariant (fun x y => twoPoint4 β x y)
+
 /-- **W3 (spacelike commutativity)** — RESIDUAL. The full operator commutator; the tower proves
 only two-point symmetry. Falsifier: a symmetric but non-commuting field. -/
 def spacelikeCommutative (φ : (Fin 4 → ℝ) → α → α → ℝ) : Prop :=
