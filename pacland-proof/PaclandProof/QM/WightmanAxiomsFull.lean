@@ -82,6 +82,25 @@ only two-point symmetry. Falsifier: a symmetric but non-commuting field. -/
 def spacelikeCommutative (φ : (Fin 4 → ℝ) → α → α → ℝ) : Prop :=
   ∀ x y : Fin 4 → ℝ, ∀ ψ ψ' : α, spacelikeSeparated x y → φ x ψ ψ' = φ y ψ ψ'
 
+/-! ## The field algebra (the operator-level W3) -/
+
+/-- The field as a matrix: the operator $\phi(x)$ in the standard basis of the finite state space
+$\alpha = \mathrm{Fin}\,m \to \mathbb{R}$. -/
+def fieldMatrix {m : ℕ} (φ : (Fin 4 → ℝ) → (Fin m → ℝ) → (Fin m → ℝ) → ℝ) (x : Fin 4 → ℝ) :
+    Matrix (Fin m) (Fin m) ℝ :=
+  fun i j => φ x (fun k => if k = i then 1 else 0) (fun k => if k = j then 1 else 0)
+
+/-- The field commutator $[\phi(x), \phi(y)] = \phi(x)\phi(y) - \phi(y)\phi(x)$ (matrix commutator). -/
+def fieldCommutator {m : ℕ} (φ : (Fin 4 → ℝ) → (Fin m → ℝ) → (Fin m → ℝ) → ℝ) (x y : Fin 4 → ℝ) :
+    Matrix (Fin m) (Fin m) ℝ :=
+  (fieldMatrix φ x) * (fieldMatrix φ y) - (fieldMatrix φ y) * (fieldMatrix φ x)
+
+/-- **W3 (spacelike commutativity, operator-level)** — RESIDUAL. The field commutator vanishes at
+spacelike separation. The tower has only the *scalar* two-point, not the operator-valued field, so
+this is open: it needs the operator fields $\phi(x)$, not the two-point. -/
+def spacelikeCommute {m : ℕ} (φ : (Fin 4 → ℝ) → (Fin m → ℝ) → (Fin m → ℝ) → ℝ) : Prop :=
+  ∀ x y : Fin 4 → ℝ, spacelikeSeparated x y → fieldCommutator φ x y = 0
+
 /-- **W4 (gauge-invariance)** — the trace is conjugacy-invariant. PROVED. -/
 theorem gaugeInvariant_holds (g U : Matrix (Fin 2) (Fin 2) ℝ) [Invertible g] :
     (g * U * ⅟g).trace = U.trace := by
