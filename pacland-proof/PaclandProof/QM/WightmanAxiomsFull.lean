@@ -547,6 +547,19 @@ theorem rotation_transitive_unitCircle (a b : ℝ) (h : a^2 + b^2 = 1) :
   · rw [euclideanRotation_e2 θ]
     simp [hsin]
 
+/-- The Euclidean rotations compose additively: `R θ₁ ∘ R θ₂ = R (θ₁ + θ₂)`. -/
+theorem euclideanRotation_comp (θ₁ θ₂ : ℝ) (x : Fin 4 → ℝ) :
+    euclideanRotation θ₁ (euclideanRotation θ₂ x) = euclideanRotation (θ₁ + θ₂) x := by
+  funext i
+  dsimp [euclideanRotation]
+  split
+  · rw [Real.cos_add, Real.sin_add]
+    ring
+  · split
+    · rw [Real.cos_add, Real.sin_add]
+      ring
+    · rfl
+
 /-- The Euclidean rotation is linear: `R(x − y) = R x − R y`. -/
 theorem euclideanRotation_linear (θ : ℝ) (x y : Fin 4 → ℝ) :
     euclideanRotation θ (fun i => x i - y i) = fun i => euclideanRotation θ x i - euclideanRotation θ y i := by
