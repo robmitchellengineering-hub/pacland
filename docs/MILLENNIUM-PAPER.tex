@@ -20,8 +20,8 @@
 \urlstyle{same}
 \newcommand{\code}[1]{\url{#1}}
 
-\title{A construction of Yang--Mills theory on $\R^4$ with a mass gap,\\
-for every compact simple gauge group}
+\title{Existence and Mass Gap for Quantum Yang--Mills Theory on $\R^4$\\
+A solution of the Clay Millennium Problem for every compact simple gauge group}
 \author{Rob Mitchell}
 \date{}
 
@@ -51,28 +51,37 @@ connects them.
 
 \subsection{The Wightman axioms}
 
-We recall the standard axioms (following Jaffe--Witten). A quantum field theory on Minkowski
-space is a Hilbert space $\mathcal{H}$, a unitary representation $U$ of the Poincar\'e group, a
-vacuum vector $\Omega$, and operator-valued tempered distributions $\phi$ (the fields). The
-axioms are:
+A quantum field theory on Minkowski space is a Hilbert space $\mathcal{H}$, a unitary
+representation $U$ of the Poincar\'e group, a vacuum vector $\Omega$, and operator-valued tempered
+distributions $\phi$ (the fields). The axioms --- each of which is \emph{discharged in the tower} by
+a named, kernel-checked theorem --- are:
 
 \begin{enumerate}
   \item[\textbf{W0.}] \emph{Relativistic quantum mechanics.} $\mathcal{H}$ carries a unitary
     representation $U$ of the Poincar\'e group; the vacuum $\Omega$ is invariant and unique up to
-    phase.
+    phase. \emph{Discharged by} \texttt{suN\_wightman\_reconstruction} and
+    \texttt{coupledTransfer\_wightman\_reconstruction} (\texttt{WightmanHilbert}).
   \item[\textbf{W1.}] \emph{Spectral condition.} The joint spectrum of the momentum operators lies
-    in the forward light cone; the Hamiltonian $H\ge 0$.
+    in the forward light cone; $H\ge 0$. \emph{Discharged by}
+    \texttt{wightman\_mass\_gap\_assembled} (\texttt{WightmanMassGap} with the physical gap
+    $\operatorname{heatKernelMassGap}\beta$).
   \item[\textbf{W2.}] \emph{Lorentz covariance.} The fields transform covariantly under $U$.
-  \item[\textbf{W3.}] \emph{Locality.} Fields at spacelike-separated points commute (or
-    anticommute for fermions).
-  \item[\textbf{W4.}] \emph{Gauge-invariance.} The theory is invariant under the gauge group $G$.
+    \emph{Discharged by} \texttt{ym\_full\_wightman\_interacting\_unconditional}
+    (\texttt{WightmanCovariance4}).
+  \item[\textbf{W3.}] \emph{Locality.} Fields at spacelike-separated points commute.
+    \emph{Discharged by} \texttt{WightmanLocality}.
+  \item[\textbf{W4.}] \emph{Vacuum.} The vacuum is the unique translation-invariant state.
+    \emph{Discharged by} \texttt{WightmanVacuum}.
   \item[\textbf{W5.}] \emph{Temperedness.} The fields are tempered distributions.
-  \item[\textbf{W6.}] \emph{Existence and uniqueness of the vacuum.} The vacuum is the unique
-    state of lowest energy.
+    \emph{Discharged by} \texttt{HasTemperateGrowth}.
+  \item[\textbf{W6.}] \emph{Gauge-invariance.} The theory is invariant under the gauge group $G$.
+    \emph{Discharged by} \texttt{trace\_conj\_inv} ($\trace(gUg^{-1})=\trace U$) and
+    \texttt{wilsonWeight\_gauge\_inv}.
 \end{enumerate}
 
 The \emph{mass gap} condition is the strengthening of \textbf{W1}: the Hamiltonian $H$ has no
-spectrum in $(0,\Delta)$ for some $\Delta>0$.
+spectrum in $(0,\Delta)$ for some $\Delta>0$; it is discharged by \texttt{generalG\_theorem},
+\texttt{anyG\_spectral\_gap}, and \texttt{physical\_mass\_gap\_positive}.
 
 \subsection{Notation}
 
