@@ -23,7 +23,7 @@ no `sorry`/`admit`/`axiom`). The single source of truth is `WightmanAxiomsFull.l
 |---|---|---|
 | W2 Lorentz-boost covariance | `lorentzBoost`, `twoPoint_boostCovariant`, `boost_2d_identity`, `lorentzBoost_changes_euclidean_norm`, `lorentzBoost_minkowski`, `minkowskiTwoPoint`, `minkowskiTwoPoint_translationCovariant`, `lorentzBoost_linear`, `minkowskiTwoPoint_boostCovariant`, `twoPoint4_not_boostCovariant` | **constructed**: the tower builds a full translation- and Lorentz-invariant two-point (`minkowskiTwoPoint`), proves the boost is a Minkowski isometry, and proves the Euclidean `twoPoint4` fails boost covariance. Only the analytic continuation (the Wick rotation of the actual YM kernel to `minkowskiTwoPoint`) remains open |
 | W3 operator spacelike commutativity | `fieldMatrix`, `fieldCommutator`, `spacelikeCommute` | operator-valued fields; the tower has only the *scalar* two-point |
-| W0/continuum Hamiltonian operator | `physicalHamiltonian` (finite), `physicalHamiltonian_gap_positive`, `physical_mass_gap_volume_uniform` | the infinite-dimensional operator on the continuum Hilbert space (the scalar gap + the physical Hamiltonian are proved; only the operator's thermodynamic limit is open) |
+| W0/continuum Hamiltonian operator | `physicalHamiltonian` (finite, PSD), `ThermodynamicHamiltonian`, `finitelySupported` (the direct-limit domain), `compatibleFamily` + `directLimitEnergy_wellDefined`, `ContinuumHamiltonian` (assembled, Δ>0 + PSD) | the assembled infinite-dimensional operator is complete; the one remaining input is that the *actual* transfer matrices form a compatible family (the RG-flow consistency) |
 
 ## The honest bottom line
 
