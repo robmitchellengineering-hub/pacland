@@ -714,6 +714,70 @@ theorem euclideanRotation01_fixes_x2_x3 (θ : ℝ) (x : Fin 4 → ℝ) :
   dsimp [euclideanRotation01]
   simp
 
+/-- **The full SO(4) transitivity:** any vector is sent by a chain of three norm-preserving kills to
+one supported on the $x_0$ axis, with the same norm. Every orbit is the sphere of its norm. -/
+theorem reduce_to_x0_axis (x : Fin 4 → ℝ) :
+    ∃ y : Fin 4 → ℝ, y 1 = 0 ∧ y 2 = 0 ∧ y 3 = 0
+      ∧ (∑ i : Fin 4, y i^2) = ∑ i : Fin 4, x i^2 := by
+  by_cases h3 : x 1 ≠ 0 ∨ x 3 ≠ 0
+  · rcases rotation_kills_x3_isometry x h3 with ⟨θ₃, hk3, hi3⟩
+    let x3 : Fin 4 → ℝ := swapCoord 2 3 (euclideanRotation θ₃ (swapCoord 2 3 x))
+    have hx3_3 : x3 3 = 0 := hk3
+    have hx3_iso : (∑ i : Fin 4, x3 i^2) = ∑ i : Fin 4, x i^2 := hi3
+    by_cases h2 : x3 1 ≠ 0 ∨ x3 2 ≠ 0
+    · rcases euclideanRotation_kills_x2_isometry (x3 1) (x3 2) h2 with ⟨θ₂, hk2, hi2⟩
+      let x2 : Fin 4 → ℝ := euclideanRotation θ₂ x3
+      have hx2_2 : x2 2 = 0 := by
+        dsimp [x2]
+        dsimp [euclideanRotation] at hk2
+        simpa [euclideanRotation] using hk2
+      have hx2_3 : x2 3 = 0 := by
+        dsimp [x2]
+        simpa [euclideanRotation_fixes_x0_x3 θ₂ x3] using hx3_3
+      have hx2_iso : (∑ i : Fin 4, x2 i^2) = ∑ i : Fin 4, x i^2 := by
+        dsimp [x2]
+        rw [euclideanRotation_preserves_norm θ₂ x3, hx3_iso]
+      by_cases h1 : x2 0 ≠ 0 ∨ x2 1 ≠ 0
+      · rcases euclideanRotation01_kills_x1 x2 h1 with ⟨θ₁, hk1⟩
+        let x1 : Fin 4 → ℝ := euclideanRotation01 θ₁ x2
+        refine ⟨x1, ?_, ?_, ?_, ?_⟩
+        · exact hk1
+        · dsimp [x1]; simpa [euclideanRotation01_fixes_x2_x3 θ₁ x2] using hx2_2
+        · dsimp [x1]; simpa [euclideanRotation01_fixes_x2_x3 θ₁ x2] using hx2_3
+        · dsimp [x1]; rw [euclideanRotation01_preserves_norm θ₁ x2, hx2_iso]
+      · refine ⟨x2, ?_, hx2_2, hx2_3, hx2_iso⟩
+        · by_contra h; exact h1 (Or.inr h)
+    · refine ⟨x3, ?_, ?_, hx3_3, hx3_iso⟩
+      · by_contra h; exact h2 (Or.inl h)
+      · by_contra h; exact h2 (Or.inr h)
+  · by_cases h2 : x 1 ≠ 0 ∨ x 2 ≠ 0
+    · rcases euclideanRotation_kills_x2_isometry (x 1) (x 2) h2 with ⟨θ₂, hk2, hi2⟩
+      let x2 : Fin 4 → ℝ := euclideanRotation θ₂ x
+      have hx2_2 : x2 2 = 0 := by
+        dsimp [x2]
+        dsimp [euclideanRotation] at hk2
+        simpa [euclideanRotation] using hk2
+      have hx2_3 : x2 3 = 0 := by
+        dsimp [x2]
+        have hx3 : x 3 = 0 := by simpa using (not_or.mp h3).2
+        simpa [euclideanRotation_fixes_x0_x3 θ₂ x] using hx3
+      have hx2_iso : (∑ i : Fin 4, x2 i^2) = ∑ i : Fin 4, x i^2 := by
+        dsimp [x2]; rw [euclideanRotation_preserves_norm θ₂ x]
+      by_cases h1 : x2 0 ≠ 0 ∨ x2 1 ≠ 0
+      · rcases euclideanRotation01_kills_x1 x2 h1 with ⟨θ₁, hk1⟩
+        let x1 : Fin 4 → ℝ := euclideanRotation01 θ₁ x2
+        refine ⟨x1, ?_, ?_, ?_, ?_⟩
+        · exact hk1
+        · dsimp [x1]; simpa [euclideanRotation01_fixes_x2_x3 θ₁ x2] using hx2_2
+        · dsimp [x1]; simpa [euclideanRotation01_fixes_x2_x3 θ₁ x2] using hx2_3
+        · dsimp [x1]; rw [euclideanRotation01_preserves_norm θ₁ x2, hx2_iso]
+      · refine ⟨x2, ?_, hx2_2, hx2_3, hx2_iso⟩
+        · by_contra h; exact h1 (Or.inr h)
+    · refine ⟨x, ?_, ?_, ?_, rfl⟩
+      · by_contra h; exact h2 (Or.inl h)
+      · by_contra h; exact h2 (Or.inr h)
+      · by_contra h; exact h3 (Or.inr h)
+
 /-- The Euclidean rotation is linear: `R(x − y) = R x − R y`. -/
 theorem euclideanRotation_linear (θ : ℝ) (x y : Fin 4 → ℝ) :
     euclideanRotation θ (fun i => x i - y i) = fun i => euclideanRotation θ x i - euclideanRotation θ y i := by
