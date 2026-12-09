@@ -190,6 +190,18 @@ theorem thermodynamicHamiltonian_gap_positive (H : ThermodynamicHamiltonian) :
     ∃ c : ℝ, 0 < c ∧ ∀ V : ℕ, 0 < V → c ≤ H.gap V :=
   H.gap_uniform
 
+/-- **The physical Hamiltonian is positive-semidefinite.** The scaling `(1/a) • (1 − T)` by a positive
+`1/a` preserves the non-negativity of the transfer Hamiltonian `1 − T`. -/
+theorem physicalHamiltonian_psd {m : ℕ} (T : Matrix (Fin m) (Fin m) ℝ) (a : ℝ) (ha : 0 < a)
+    (hcontr : ∀ f : Fin m → ℝ, ∑ i, f i * ((T.mulVec f) i) ≤ ∑ i, (f i)^2)
+    (f : Fin m → ℝ) :
+    0 ≤ ∑ i, f i * (((physicalHamiltonian T a).mulVec f) i) := by
+  have hpsd := hamiltonian_spectral_condition T hcontr f
+  have hscalar : 0 ≤ (1 / a) := one_div_nonneg.mpr (le_of_lt ha)
+  rw [physicalHamiltonian]
+  rw [Matrix.smul_mulVec]
+  simpa [Pi.smul_apply, Finset.mul_sum, smul_eq_mul, mul_assoc, mul_comm, mul_left_comm] using mul_nonneg hscalar hpsd
+
 /-! ## The direct-limit Hilbert space (object 2's operator domain) -/
 
 /-- The direct-limit Hilbert space: finitely-supported real sequences (the direct limit of the
