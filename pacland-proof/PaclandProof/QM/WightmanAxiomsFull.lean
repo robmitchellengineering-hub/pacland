@@ -455,6 +455,32 @@ theorem euclideanRotation01_preserves_norm (θ : ℝ) (x : Fin 4 → ℝ) :
   have h : Real.cos θ ^ 2 + Real.sin θ ^ 2 = 1 := Real.cos_sq_add_sin_sq θ
   nlinarith [h]
 
+/-- **The polar parametrization of the unit circle:** every point `(a, b)` with `a² + b² = 1` is
+`(cos θ, sin θ)` for some `θ`. This is the transitivity ingredient: the rotation group reaches the
+whole circle, so its orbits are the circles (and hence the invariant-distance spheres). -/
+theorem unitCircle_parametrized (a b : ℝ) (h : a^2 + b^2 = 1) :
+    ∃ θ : ℝ, Real.cos θ = a ∧ Real.sin θ = b := by
+  have ha_mem : a ∈ Set.Icc (-1 : ℝ) 1 := by
+    have ha2le1 : a^2 ≤ 1 := by nlinarith [sq_nonneg b, h]
+    have habs := (sq_le_one_iff_abs_le_one a).mp ha2le1
+    exact abs_le.mp habs
+  rcases (Real.surjOn_cos ha_mem) with ⟨θ₀, hθ₀mem, hcos⟩
+  have hsin_nonneg : 0 ≤ Real.sin θ₀ := Real.sin_nonneg_of_mem_Icc hθ₀mem
+  have hsin_sq : Real.sin θ₀ ^ 2 = b^2 := by
+    have hsq := Real.sin_sq_add_cos_sq θ₀
+    rw [hcos] at hsq
+    nlinarith [hsq, h]
+  by_cases hb : 0 ≤ b
+  · have hsin : Real.sin θ₀ = b := by
+      exact (sq_eq_sq_iff_eq_or_eq_neg.mp hsin_sq).elim (fun he => he)
+        (fun he => by nlinarith [hsin_nonneg, hb, he])
+    exact ⟨θ₀, hcos, hsin⟩
+  · have hb_neg : b < 0 := lt_of_not_ge hb
+    have hsin : Real.sin θ₀ = -b := by
+      exact (sq_eq_sq_iff_eq_or_eq_neg.mp hsin_sq).elim
+        (fun he => by nlinarith [hsin_nonneg, hb_neg, he]) (fun he => he)
+    exact ⟨-θ₀, by rw [Real.cos_neg, hcos], by rw [Real.sin_neg, hsin]; ring⟩
+
 /-- The Euclidean rotation is linear: `R(x − y) = R x − R y`. -/
 theorem euclideanRotation_linear (θ : ℝ) (x y : Fin 4 → ℝ) :
     euclideanRotation θ (fun i => x i - y i) = fun i => euclideanRotation θ x i - euclideanRotation θ y i := by
