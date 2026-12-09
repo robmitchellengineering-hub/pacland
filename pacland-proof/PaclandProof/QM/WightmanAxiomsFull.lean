@@ -222,7 +222,7 @@ theorem finitelySupported_smul (c : ℝ) {f : ℕ → ℝ} (hf : finitelySupport
   rcases hf with ⟨m, hm⟩
   refine ⟨m, ?_⟩
   intro n hn
-  rw [hm n hn, mul_zero]
+  simp [hm n hn]
 
 /-! ## The Minkowski distance two-point (translation- and Lorentz-invariant) -/
 
