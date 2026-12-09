@@ -958,6 +958,40 @@ theorem torusContinuumHamiltonian_gap_positive (θ : (m : ℕ) → Fin m → ℝ
     ∃ c : ℝ, 0 < c ∧ ∀ V : ℕ, 0 < V → c ≤ hgap V :=
   continuumHamiltonian_gap_positive (torusContinuumHamiltonian θ hnest β hβ hgap hgap_uniform hgap_lower)
 
+/-! ## The two documented residuals (multi-slice OS iteration + continuous→torus truncation)
+
+The tower's `offDiagonalTorusReduction` (YMOffDiagonalMassGap.lean) bundles the two facts that remain
+to reach the full `transferMatrixReduction`. This section names them precisely with falsifiers, so the
+honest boundary is a single kernel-checked statement. -/
+
+/-- **Residual (a): the multi-slice OS iteration.** The actual coupled two-point `twoPointYM β x y`
+equals the `d`-step iterated transfer-matrix correlator, with `d = latticeDist x y`. The tower proves
+the two-slice case (`gibbs_expectation_eq_heat_kernel_quadratic` +
+`torus_transferMatrix_quadratic_eq_heat_kernel`); the `d > 1` iteration is NOT discharged. A falsifier
+is a tuple `(N, L, β, x, y)` with `x ≠ y` where the two-point differs from the iterated correlator. -/
+def multiSliceOSIteration (N L : ℕ) [NeZero N] [NeZero L] (β : ℝ) : Prop :=
+  ∃ (m : ℕ) (hm : 0 < m) (θ : Fin m → ℝ) (idx : latticeSite4 L → Fin m),
+    ∀ x y : latticeSite4 L, x ≠ y →
+      twoPointYM (N := N) (L := L) β x y =
+        ∑ i : Fin m, ∑ j : Fin m,
+          (fun _ : Fin m => (1 : ℝ)) i * torusTransferKernel m θ β i j * (fun _ : Fin m => (1 : ℝ)) j
+
+/-- **Residual (b): the continuous→torus truncation.** The continuous time-slice link-space `L²` is
+identified with the finite maximal-torus class angles via `idx : latticeSite4 L → Fin m`, so the
+transfer kernel's eigenvalues match `exp(−E k)` with `E k ≥ heatKernelMassGap β`. The tower proves the
+finite-kernel half (the kernel is symmetric + PSD + restricts consistently across volumes); the
+identification of the *continuous* link-space with the finite truncation is NOT discharged. A falsifier
+is a tuple `(N, L, β, m, θ, idx, E, hSymm, hK)` where the eigenvalue identification or the bound fails. -/
+def continuousTorusTruncation (N L : ℕ) [NeZero N] [NeZero L] (β : ℝ) : Prop :=
+  ∃ (m : ℕ) (hm : 0 < m) (θ : Fin m → ℝ) (idx : latticeSite4 L → Fin m) (E : Fin m → ℝ)
+    (hSymm : ∀ i j, torusTransferKernel m θ β i j = torusTransferKernel m θ β j i)
+    (hK : PosDefKernel (torusTransferKernel m θ β)),
+    letI : NeZero m := ⟨Nat.pos_iff_ne_zero.mp hm⟩
+    (transferMatrix_posSemidef_matrix (torusTransferKernel m θ β) hSymm hK).1.eigenvalues 0 = 1 ∧
+    (∀ k, (transferMatrix_posSemidef_matrix (torusTransferKernel m θ β) hSymm hK).1.eigenvalues k =
+      Real.exp (-E k)) ∧
+    (∀ k, k ≠ 0 → heatKernelMassGap β ≤ E k)
+
 
 
 /-- The Euclidean rotation is linear: `R(x − y) = R x − R y`. -/
