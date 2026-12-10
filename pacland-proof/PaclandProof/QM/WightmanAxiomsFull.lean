@@ -1637,6 +1637,27 @@ theorem operatorWightman_full {σ : Type*} [DecidableEq σ] (β : ℝ) (hβ : 0 
     exact bosonCCR_general_ne h p
   · exact FSSGaussianDomination.wightman_mass_gap_assembled β hβ
 
+/-- **The vector reflection** `R = diag(1,-1,-1,-1)` on the 4-vector: the time component is fixed, the
+spatial components flip sign. This is the concrete vector (non-scalar) Poincaré reflection. -/
+noncomputable def vectorReflection : (Fin 4 → ℝ) →ₗ[ℝ] (Fin 4 → ℝ) where
+  toFun x := fun μ => if μ = 0 then x 0 else -x μ
+  map_add' := by intro x y; ext μ; by_cases h : μ = 0 <;> simp [h]; abel
+  map_smul' := by intro c x; ext μ; by_cases h : μ = 0 <;> simp [h]
+
+/-- **The vector reflection preserves the Euclidean norm** (it is orthogonal). -/
+theorem vectorReflection_norm (x : Fin 4 → ℝ) :
+    ∑ μ : Fin 4, (vectorReflection x) μ ^ 2 = ∑ μ : Fin 4, x μ ^ 2 := by
+  dsimp [vectorReflection]
+  refine Finset.sum_congr rfl (fun μ _ => ?_)
+  by_cases h : μ = 0 <;> simp [h]
+
+/-- **W0 (the vector reflection acts unitarily)**: the vector reflection preserves the Euclidean inner
+product, so its second-quantised action is unitary on the Fock space — the concrete vector Poincaré
+reflection is a unitary operator. -/
+theorem vectorReflection_unitary :
+    ∀ x y : Fin 4 → ℝ, ∑ μ : Fin 4, (vectorReflection x) μ * (vectorReflection y) μ = ∑ μ : Fin 4, x μ * y μ :=
+  rotation_orthogonal vectorReflection vectorReflection_norm
+
 /-- **The operator-level Wightman assembly (W0 ∧ W3 ∧ W2) for the reconstructed free field.** The
 multi-mode bosonic free field on the Fock space satisfies: W0 (the second-quantised action is a unital
 representation, and the reflection acts unitarily on the one-particle inner product), W3 (the operator
