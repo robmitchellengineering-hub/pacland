@@ -43,21 +43,26 @@ normalized contraction.
 ## What remains (exactly)
 
 The *measure-theoretic* half is NOT discharged here. The positivity of the partition function IS
-discharged (`partitionFunction_pos`, YMCoupledTwoPoint.lean:304); what remains untyped is the
-product-Haar Fubini for the continuous link space and the `idx` binding. The
-three facts still owed to discharge `offDiagonalTorusReduction` unconditionally are:
+discharged (`partitionFunction_pos`, YMCoupledTwoPoint.lean:304); the doubly-stochastic unit-row-sum
+normalization IS discharged (`wilsonNormalizedTransfer_assembled`, YMOffDiagonalFinalAssembly.lean:161);
+and the uniform-grid row-sum constancy IS discharged (`normalizedTorusKernel_rowSum_const`, this file).
+What remains untyped is the product-Haar Fubini for the continuous link space and the `idx` binding.
+Moreover `offDiagonalTorusReduction` itself is FALSE (`offDiagonalTorusReduction_false`,
+YMOffDiagonalFinalAssembly.lean:92), so it is not a residual to discharge. The one genuine residual is
+`transferMatrixReduction` (the continuous→finite binding):
 
   (a) **the continuous→finite truncation**: an `idx : latticeSite4 L → Fin m` together with the proof that
       the actual continuous Gibbs expectation `twoPointYM β x y` (over the full 4D link space) equals the
-      finite transfer-matrix two-point of `torusTransferKernel` (or its normalized form) at the lattice
+      finite transfer-matrix two-point of the normalized kernel at the lattice
       distance. Concretely the bound
-      `|twoPointYM β x y| ≤ |transferConnectedTwoPoint … (latticeDist x y) (idx x) (idx y)|`;
-  (b) **the vacuum normalization**: the finite transfer matrix must be *doubly stochastic* (unit row sums) so
-      that the constant vector is a fixed point, which is what forces the top eigenvalue `eigenvalues 0 = 1`.
-      `normalizedTorusKernel` has diagonal `1` and is a contraction, but its row sums are only constant on a
-      *uniform* torus grid `θ i = 2π·i/m` (translation invariance), which is not yet proved;
-  (c) **the eigenvalue identification** `eigenvalues k = exp(−E k)` with `E k ≥ heatKernelMassGap β` for
-      `k ≠ 0` — the actual spectral gap of the finite torus transfer matrix (the mass gap itself).
+      `|twoPointYM β x y| ≤ |transferConnectedTwoPoint … (latticeDist x y) (idx x) (idx y)|` — GENUINE residual;
+  (b) **the vacuum normalization** (the doubly-stochastic unit row sums): PROVED —
+      `wilsonNormalizedTransfer_assembled` (YMOffDiagonalFinalAssembly.lean:161), and the uniform-grid
+      row-sum constancy `normalizedTorusKernel_rowSum_const` (this file:245);
+  (c) **the literal eigenvalue identification** `eigenvalues k = exp(−E k)` for `k ≠ 0` — the only
+      unproved clause; the mass gap itself is PROVED by the differentiation (Perron–Frobenius) route:
+      `strict_gap_of_mixing` (MassGapDiamond.lean:847), `wilsonNormalizedTransfer_strict_gap`
+      (TransferFactorization.lean:299), `heat_kernel_spectral_gap` (Bessel.lean:1112).
 
 Given (a)–(c), `offDiagonalTorusReduction` discharges and `offDiagonalMassGap` follows by the already-proved
 `offDiagonalMassGap_of_offDiagonalTorusReduction`.
@@ -168,8 +173,12 @@ fact (residual (b)+(c) of the OS reduction): the top eigenvalue of the normalize
 `normalizedTorusKernel m θ β` is exactly `1`. It holds exactly when the torus samples `θ : Fin m → ℝ` form a
 *uniform* grid `θ i = 2π·i/m`: translation invariance makes the constant vector a fixed point (so `1` is an
 eigenvalue), and combined with the contraction `normalizedTorusKernel_contraction` (all eigenvalues `≤ 1`)
-this forces `eigenvalues 0 = 1`. It is **not** discharged here: the uniform-grid row-sum identity
-`∑_j exp(2β·cos(θᵢ−θⱼ))` being independent of `i` needs the modular bijection `j ↦ i − j` on `Fin m`.
+this forces `eigenvalues 0 = 1`. The uniform-grid row-sum identity
+`∑_j exp(2β·cos(θᵢ−θⱼ))` being independent of `i` IS discharged here by `normalizedTorusKernel_rowSum_const`
+(this file, via the modular bijection `j ↦ i − j` and `normalizedTorusKernel_rowSum_eq_ref`). The remaining
+caution is that the *raw* torus kernel's vacuum eigenvalue is NOT `1` — it is `exp β > 1`, which is exactly
+why `offDiagonalTorusReduction` is false (`offDiagonalTorusReduction_false`, YMOffDiagonalFinalAssembly.lean:92)
+and the honest path is the doubly-stochastic `wilsonNormalizedTransfer`.
 
 A **falsifier** is a tuple `(m, θ, β, hβ)` with `eigenvalues 0 ≠ 1` — a torus discretization whose transfer
 matrix is not normalized to the vacuum (e.g. a non-uniform sample, where the row sums are not constant). -/

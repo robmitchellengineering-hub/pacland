@@ -354,9 +354,9 @@ def twoPointYM_diagonal {N L : ℕ} [NeZero N] [NeZero L] (β : ℝ) (x : lattic
 
 /-- **The normalised-diagonal evaluation, conditional on the partition function being non-zero.** Given
 `partitionFunction β ≠ 0`, `twoPointYM β x x = 4N`: from `gibbsMoment_diagonal` the numerator is
-`4N · Z`, so `(4N·Z)/Z = 4N` (`field_simp`). This is the *proved* (conditional) form of
-`twoPointYM_diagonal` — the only un-proved input is the true measure-positivity fact
-`partitionFunction_pos`. -/
+`4N · Z`, so `(4N·Z)/Z = 4N` (`field_simp`). The hypothesis is DISCHARGED by `partitionFunction_pos`
+(this file:304), so `twoPointYM_diagonal_holds` (WightmanAxiomsFull.lean) makes the diagonal evaluation
+unconditional. -/
 theorem twoPointYM_diagonal_of_partitionFunction_ne_zero {N L : ℕ} [NeZero N] [NeZero L] (β : ℝ)
     (x : latticeSite4 L) (hZ : partitionFunction (N := N) (L := L) β ≠ 0) :
     twoPointYM (N := N) (L := L) β x x = 4 * (N : ℝ) := by

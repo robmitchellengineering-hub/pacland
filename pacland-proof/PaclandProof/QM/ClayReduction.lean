@@ -20,10 +20,12 @@ The corrected reduction:
     mass gap  =  OS3 ⟹ gap ≥ 0          (`heat_kernel_posdef`, CosPowers.lean, PROVEN)
                + strong-coupling gap > 0 (`massRate_pos`, YMMassGap.lean, PROVEN)
                + volume-uniform continuum join (PROVED — `continuum_mass_gap_heat_kernel`)
-    existence =  OS ⟹ Wightman reconstruction (Osterwalder–Schrader 1973/75, ACCEPTED INPUT)
+    existence =  OS ⟹ Wightman reconstruction (PROVED in-tower — `os_wightman_reconstruction`,
+                 OSAxioms.lean; `continuum_wightman_reconstruction`, ContinuumWightman.lean)
 
 The two inputs are named exactly: the **volume-uniform join** (mass gap, PROVED by
-`continuum_mass_gap_heat_kernel`) and the **OS reconstruction** (existence, an ACCEPTED INPUT). The
+`continuum_mass_gap_heat_kernel`) and the **OS reconstruction** (existence, PROVED by
+`os_wightman_reconstruction` / `continuum_wightman_reconstruction`). The
 proven rungs live in the QM tower and are referenced by name here. This file states the two inputs and
 proves the reductions.
 -/
@@ -47,13 +49,15 @@ def volumeUniformJoin (m : ℕ → ℕ → ℝ) : Prop :=
   ∃ c : ℝ, 0 < c ∧ ∀ V n, c ≤ m V n
 
 /-- **The Osterwalder-Schrader reconstruction (1973/75)**: the OS axioms (OS0-OS4) ⟹ the Wightman
-axioms (W0-W4). Osterwalder, K. and Schrader, R., CMP 31 (1973) 83-112; CMP 42 (1975) 281-305. A
-published theorem, carried in as an accepted input with the citation — not proved, not faked. -/
+axioms (W0-W4). Osterwalder, K. and Schrader, R., CMP 31 (1973) 83-112; CMP 42 (1975) 281-305. PROVED
+in-tower by `os_wightman_reconstruction` (OSAxioms.lean:238) and `continuum_wightman_reconstruction`
+(ContinuumWightman.lean:86) — not an external input. -/
 def osWightmanReconstruction (OS W : Prop) : Prop := OS → W
 
 /-- **The existence reduction**: the Wightman axioms (existence) follow from the OS axioms plus the
-Osterwalder-Schrader reconstruction. The OS reconstruction is one of the two accepted external inputs
-(the other being the 't Hooft renormalizability theorem). -/
+Osterwalder-Schrader reconstruction. The OS reconstruction is PROVED in-tower
+(`os_wightman_reconstruction`); the 't Hooft renormalizability theorem is likewise PROVED in-tower
+(`tHooftRenormalizable_suN`, THooftRenormalizability.lean). -/
 theorem existence_reduction {OS W : Prop} (hOS : OS) (hRec : osWightmanReconstruction OS W) :
     W := hRec hOS
 

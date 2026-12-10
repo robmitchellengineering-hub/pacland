@@ -9,12 +9,14 @@ Authors: Rob Mitchell
 /-!
 # The SU(2) (N=2) continuous→finite torus truncation — the pointwise trace reduction
 
-This file discharges the **torus half** of the N=2 (SU(2)) continuous→finite truncation named by
-`offDiagonalTorusReduction` (YMOffDiagonalMassGap.lean:296). The bridge that is NOT typeable here — and
-which `offDiagonalTorusReduction` still quantifies over — is the *measure* lift: the full 4D Gibbs
+This file discharges the **torus half** of the N=2 (SU(2)) continuous→finite truncation. Note
+`offDiagonalTorusReduction` (YMOffDiagonalMassGap.lean:296) is itself REFUTED
+(`offDiagonalTorusReduction_false`, YMOffDiagonalFinalAssembly.lean:92), so it is not a residual to
+discharge. The bridge that is NOT typeable here is the *measure* lift: the full 4D Gibbs
 expectation `twoPointYM β x y` (an integral over the continuous link space
 `latticeLinks4 L → specialUnitaryGroup (Fin N) ℂ`) to the finite transfer-matrix correlator, which needs
-the SU(2) Weyl density (`su2_weyl_density`), Pi-Fubini over the product Haar, and `partitionFunction_pos`.
+the SU(2) Weyl density (`su2_weyl_density`) and Pi-Fubini over the product Haar. (`partitionFunction_pos`,
+the measure-positivity input, IS discharged — YMCoupledTwoPoint.lean:304.)
 
 What **is** typeable, and is proved here with no `sorry`/`admit`/`axiom`, is the pointwise content that
 feeds that lift: on the SU(2) S³ maximal torus the link-trace observable

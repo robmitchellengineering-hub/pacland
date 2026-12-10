@@ -280,19 +280,20 @@ theorem torus_transferMatrix_quadratic_eq_heat_kernel (m : ℕ) (θ : Fin m → 
   simp [transferMatrix, torusTransferKernel_eq_wilsonKernel]
   ring
 
-/-- **The off-diagonal torus reduction — the precise residual.** The actual normalised two-point
-`twoPointYM β x y` is bounded, off the diagonal, by the connected two-point of the finite torus transfer
-matrix `torusTransferKernel m θ β` at the lattice distance `latticeDist x y`. This is the torus/one-axis
-instance of `transferMatrixReduction` (with `K = torusTransferKernel m θ β`, whose symmetry
-`torusTransferKernel_symm` and reflection positivity `torusTransferKernel_posdef` are PROVED above).
+/-- **The off-diagonal torus reduction — REFUTED, not a live residual.** The actual normalised two-point
+`twoPointYM β x y` bounded, off the diagonal, by the connected two-point of the finite torus transfer
+matrix `torusTransferKernel m θ β` at the lattice distance `latticeDist x y` — the torus/one-axis
+instance of `transferMatrixReduction` (with `K = torusTransferKernel m θ β`).
 
-It is **not** discharged: it bundles the two remaining facts — (a) the multi-slice OS iteration
-`twoPointYM β x y ↦ Tr(T^d A B)` and (b) the finite truncation of the continuous link space to the maximal
-torus (the `idx` map). A **falsifier** is a tuple `(N, L, β, m, θ, idx, E, hSymm, hK)` for which the
+This reduction is **FALSE** for every `β > 0`: `offDiagonalTorusReduction_false`
+(YMOffDiagonalFinalAssembly.lean:92) proves `¬ offDiagonalTorusReduction N L β`, because the raw torus
+kernel's diagonal is `exp β > 1` (`torusTransferKernel_diagonal`), so its vacuum eigenvalue is not `1`.
+Consequently `offDiagonalMassGap_of_offDiagonalTorusReduction` is **vacuous**, and the honest residual is
+the continuous→finite `transferMatrixReduction` on the *normalized* kernel, not this raw-torus form. A
+**falsifier** is a tuple `(N, L, β, m, θ, idx, E, hSymm, hK)` for which the
 eigenvalue identification or the bound is violated: some `x ≠ y` with
 `|twoPointYM β x y| > |transferConnectedTwoPoint (torusTransferKernel m θ β) hSymm hK (latticeDist x y) (idx x) (idx y)|`
-(or `eigenvalues 0 ≠ 1`, or `eigenvalues k ≠ exp(−E k)`, or `E k < heatKernelMassGap β` for some `k ≠ 0`).
-Given this residual, `offDiagonalMassGap` holds (proved below). -/
+(or `eigenvalues 0 ≠ 1`, or `eigenvalues k ≠ exp(−E k)`, or `E k < heatKernelMassGap β` for some `k ≠ 0`). -/
 def offDiagonalTorusReduction (N L : ℕ) [NeZero N] [NeZero L] (β : ℝ) : Prop :=
   ∃ (m : ℕ) (hm : 0 < m) (θ : Fin m → ℝ) (idx : latticeSite4 L → Fin m) (E : Fin m → ℝ)
     (hSymm : ∀ i j, torusTransferKernel m θ β i j = torusTransferKernel m θ β j i)
