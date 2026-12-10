@@ -342,8 +342,9 @@ theorem partitionFunction_pos {N L : ℕ} [NeZero N] [NeZero L] (β : ℝ) :
 /-- **The normalised two-point on the diagonal is exactly `4N` (normalised-diagonal residual).**
 `twoPointYM β x x = 4N`, independent of `β` and `L`. This follows **immediately** from
 `gibbsMoment_diagonal` (proved above) together with `partitionFunction_pos` (the measure-positivity
-residual above): `twoPointYM β x x = (4N·Z)/Z = 4N`. Stated here as a precise `Prop` rather than a
-`theorem` because it is conditional on the not-yet-discharged `partitionFunction_pos`. A **falsifier**
+residual above): `twoPointYM β x x = (4N·Z)/Z = 4N`. Stated here as a precise `Prop` (now discharged by
+`twoPointYM_diagonal_holds` in `WightmanAxiomsFull.lean`, using the proved `partitionFunction_pos`). A
+**falsifier**
 is a tuple `(N, L, β, x)` with `twoPointYM β x x ≠ 4N` — ruled out by `traceObservable_diagonal`
 (the observable is the constant `4N`) once the normalisation is non-zero. This is the *exact*
 evaluation of the actual normalised coupled two-point at coincident sites — **not** the collective mode

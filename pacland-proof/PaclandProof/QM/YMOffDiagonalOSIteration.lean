@@ -42,9 +42,9 @@ normalized contraction.
 
 ## What remains (exactly)
 
-The *measure-theoretic* half is NOT discharged here, and is NOT typeable with the existing lemmas (the
-continuous link space `latticeLinks4 L → specialUnitaryGroup (Fin N) ℂ` has no proved product-Haar
-Fubini / `partitionFunction_pos` plumbing — `partitionFunction_pos` is itself an unproved `Prop`). The
+The *measure-theoretic* half is NOT discharged here. The positivity of the partition function IS
+discharged (`partitionFunction_pos`, YMCoupledTwoPoint.lean:304); what remains untyped is the
+product-Haar Fubini for the continuous link space and the `idx` binding. The
 three facts still owed to discharge `offDiagonalTorusReduction` unconditionally are:
 
   (a) **the continuous→finite truncation**: an `idx : latticeSite4 L → Fin m` together with the proof that

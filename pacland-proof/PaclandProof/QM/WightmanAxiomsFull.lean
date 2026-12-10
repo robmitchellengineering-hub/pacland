@@ -1038,6 +1038,16 @@ theorem hardCore_torusReduction_false {N L : ℕ} [NeZero N] [NeZero L] (β : �
     ¬ offDiagonalTorusReduction N L β :=
   offDiagonalTorusReduction_false β hβ
 
+/-- **The normalised two-point on the diagonal is exactly `4N`, unconditionally.** The positivity of the
+partition function (`partitionFunction_pos`, proved in `YMCoupledTwoPoint.lean`) discharges the
+normalisation in `twoPointYM_diagonal_of_partitionFunction_ne_zero`, so `twoPointYM β x x = 4N` holds with
+no hypothesis. This is the wall `partitionFunction_pos` — already climbed — turned into an unconditional
+evaluation. -/
+theorem twoPointYM_diagonal_holds {N L : ℕ} [NeZero N] [NeZero L] (β : ℝ) (x : latticeSite4 L) :
+    twoPointYM (N := N) (L := L) β x x = 4 * (N : ℝ) :=
+  twoPointYM_diagonal_of_partitionFunction_ne_zero (N := N) (L := L) β x
+    (ne_of_gt (partitionFunction_pos (N := N) (L := L) β))
+
 
 
 /-- The Euclidean rotation is linear: `R(x − y) = R x − R y`. -/
