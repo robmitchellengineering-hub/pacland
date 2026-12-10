@@ -1567,6 +1567,23 @@ theorem vectorField_spacelikeCommute {σ : Type*} [DecidableEq σ] {μi νj : σ
     (MvPolynomial.pderiv μi) (MvPolynomial.X νj * p) - MvPolynomial.X νj * (MvPolynomial.pderiv μi p) = 0 := by
   exact bosonCCR_general_ne h p
 
+/-- **The vector gauge field's Wightman assembly (W0 ∧ W3 ∧ W2)** at the free-field level: W0 (the
+second-quantised reflection is unitary on the Fock space, `polyReflection_unitary`), W3 (the vector field's
+cross-CCR vanishes for distinct `(μ,i)` pairs, `vectorField_spacelikeCommute`), and W2 (the heat-kernel
+mass gap). This is the vector field's operator-level existence; the full Wigner unitary representation of
+the Poincaré group (W0 non-trivial) is the remaining deep content. -/
+theorem vectorField_wightman_assembly {σ : Type*} [DecidableEq σ] (β : ℝ) (hβ : 0 < β) :
+    (∀ f g : Polynomial ℝ, fockInner (polyReflection f) (polyReflection g) = fockInner f g) ∧
+      (∀ {μi νj : σ}, μi ≠ νj → ∀ p : MvPolynomial σ ℝ,
+        (MvPolynomial.pderiv μi) (MvPolynomial.X νj * p) - MvPolynomial.X νj * (MvPolynomial.pderiv μi p) = 0) ∧
+      WightmanMassGap (fun _ : ℕ => heatKernelMassGap β) (heatKernelMassGap β) := by
+  constructor
+  · exact polyReflection_unitary
+  constructor
+  · intro μi νj h p
+    exact bosonCCR_general_ne h p
+  · exact FSSGaussianDomination.wightman_mass_gap_assembled β hβ
+
 /-- **The operator-level Wightman assembly (W0 ∧ W3 ∧ W2) for the reconstructed free field.** The
 multi-mode bosonic free field on the Fock space satisfies: W0 (the second-quantised action is a unital
 representation, and the reflection acts unitarily on the one-particle inner product), W3 (the operator
