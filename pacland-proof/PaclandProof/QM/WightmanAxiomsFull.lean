@@ -1446,6 +1446,38 @@ theorem polyReflection_coeff (f : Polynomial ℝ) (n : ℕ) :
       · subst hnk; simp; ring
       · simp [hnk, eq_comm]
 
+/-- **The Fock inner product** on the polynomial Fock space: the L²-coefficient inner
+`⟨f, g⟩ = Σₙ f.coeff n · g.coeff n` (the monomials `X^n` are orthogonal). -/
+noncomputable def fockInner (f g : Polynomial ℝ) : ℝ :=
+  f.sum (fun n a => a * g.coeff n)
+
+/-- **W0 (the reflection is unitary on the Fock space)**: the one-mode reflection preserves the Fock
+inner product — each monomial `X^n` is an eigenvector with eigenvalue `(-1)^n`, whose square is `1`, so
+the inner product is preserved. This is the unitary half of the second-quantised Poincaré representation. -/
+theorem polyReflection_unitary (f g : Polynomial ℝ) :
+    fockInner (polyReflection f) (polyReflection g) = fockInner f g := by
+  dsimp [fockInner]
+  rw [Polynomial.sum_def, Polynomial.sum_def]
+  refine Finset.sum_congr ?_ ?_
+  · ext n
+    rw [Polynomial.mem_support_iff, Polynomial.mem_support_iff, polyReflection_coeff]
+    constructor
+    · intro h hf
+      apply h
+      rw [hf, mul_zero]
+    · intro hf h
+      have hz : (-1 : ℝ)^n ≠ 0 := pow_ne_zero n (by norm_num)
+      exact hf ((mul_eq_zero.mp h).resolve_left hz)
+  · intro n hn
+    rw [polyReflection_coeff, polyReflection_coeff]
+    have hsq : (-1 : ℝ)^n * (-1 : ℝ)^n = 1 := by
+      rw [← pow_add]
+      simp
+    calc
+      (-1 : ℝ)^n * f.coeff n * ((-1 : ℝ)^n * g.coeff n)
+        = ((-1 : ℝ)^n * (-1 : ℝ)^n) * (f.coeff n * g.coeff n) := by ring
+      _ = f.coeff n * g.coeff n := by rw [hsq]; ring
+
 /-- **The operator-level Wightman assembly (W0 ∧ W3 ∧ W2) for the reconstructed free field.** The
 multi-mode bosonic free field on the Fock space satisfies: W0 (the second-quantised action is a unital
 representation, and the reflection acts unitarily on the one-particle inner product), W3 (the operator
