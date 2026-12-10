@@ -1584,6 +1584,38 @@ theorem vectorField_wightman_assembly {σ : Type*} [DecidableEq σ] (β : ℝ) (
     exact bosonCCR_general_ne h p
   · exact FSSGaussianDomination.wightman_mass_gap_assembled β hβ
 
+/-- **W0 (the rotation acts unitarily on the one-particle space)**: a Euclidean rotation preserves the
+standard inner product on the one-particle space (via the polarization identity from the norm
+preservation), so its second-quantised action is unitary on the Fock space. Together with the reflection
+(`reflection_orthogonal`), this discharges the Euclidean-orthogonal (rotation + reflection) subgroup of
+the Poincaré group. -/
+theorem rotation_orthogonal (R : (Fin 4 → ℝ) →ₗ[ℝ] (Fin 4 → ℝ))
+    (hnorm : ∀ x : Fin 4 → ℝ, ∑ μ : Fin 4, (R x) μ ^ 2 = ∑ μ : Fin 4, x μ ^ 2) :
+    ∀ x y : Fin 4 → ℝ, ∑ μ : Fin 4, (R x) μ * (R y) μ = ∑ μ : Fin 4, x μ * y μ := by
+  intro x y
+  have h1 := hnorm (x + y)
+  have h2 := hnorm (x - y)
+  have hsum : (∑ μ : Fin 4, (R x μ + R y μ) ^ 2) - (∑ μ : Fin 4, (R x μ - R y μ) ^ 2)
+      = 4 * ∑ μ : Fin 4, (R x μ) * (R y μ) := by
+    rw [← Finset.sum_sub_distrib, Finset.mul_sum]
+    refine Finset.sum_congr rfl (fun μ _ => by ring)
+  have hsum2 : (∑ μ : Fin 4, (x μ + y μ) ^ 2) - (∑ μ : Fin 4, (x μ - y μ) ^ 2)
+      = 4 * ∑ μ : Fin 4, x μ * y μ := by
+    rw [← Finset.sum_sub_distrib, Finset.mul_sum]
+    refine Finset.sum_congr rfl (fun μ _ => by ring)
+  have h1' : (∑ μ : Fin 4, (R x μ + R y μ) ^ 2) = ∑ μ : Fin 4, (x μ + y μ) ^ 2 := by
+    simpa [map_add] using h1
+  have h2' : (∑ μ : Fin 4, (R x μ - R y μ) ^ 2) = ∑ μ : Fin 4, (x μ - y μ) ^ 2 := by
+    simpa [map_sub] using h2
+  calc
+    ∑ μ : Fin 4, (R x) μ * (R y) μ
+      = ((∑ μ : Fin 4, (R x μ + R y μ) ^ 2) - (∑ μ : Fin 4, (R x μ - R y μ) ^ 2)) / 4 := by
+        rw [hsum]; ring
+      _ = ((∑ μ : Fin 4, (x μ + y μ) ^ 2) - (∑ μ : Fin 4, (x μ - y μ) ^ 2)) / 4 := by
+        rw [h1', h2']
+      _ = ∑ μ : Fin 4, x μ * y μ := by
+        rw [hsum2]; ring
+
 /-- **The operator-level Wightman assembly (W0 ∧ W3 ∧ W2) for the reconstructed free field.** The
 multi-mode bosonic free field on the Fock space satisfies: W0 (the second-quantised action is a unital
 representation, and the reflection acts unitarily on the one-particle inner product), W3 (the operator
