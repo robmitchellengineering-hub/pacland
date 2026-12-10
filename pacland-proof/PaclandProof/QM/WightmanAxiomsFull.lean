@@ -1519,6 +1519,30 @@ theorem coupledGNSField_commute (N m : ℕ) (U : Fin m → Matrix.specialUnitary
   simp [sampleFieldMatrix, coupledGNSField, Matrix.mul_apply, basis_orthonormal_sum, Finset.sum_const, nsmul_eq_mul]
   ring
 
+/-- **W0 (Hilbert space, interacting field)**: the coupled kernel's PSD inner product — the interacting
+field's Wightman Hilbert space, via the OS reconstruction of the coupled measure. -/
+theorem coupledGNSField_wightmanW0 (N m : ℕ) (U : Fin m → Matrix.specialUnitaryGroup (Fin N) ℂ) (β : ℝ) (hβ : 0 < β) :
+    WightmanHilbert (fun (ψ ψ' : Fin m → ℝ) =>
+      ∑ i : Fin m, ∑ j : Fin m, ψ i * ψ' j * coupledTransferKernel N m U β i j) := by
+  exact (coupledTransfer_wightman_reconstruction N m β hβ U).1
+
+/-- **The interacting field's Wightman assembly (W0 ∧ W3 ∧ W2)** at the GNS level: the coupled kernel's
+Hilbert space (W0), the GNS multiplication field's commutator (W3), and the heat-kernel mass gap (W2).
+The Poincaré group acts trivially on the invariant coupled kernel, so this is the one-particle-sector
+existence; the full non-trivial Poincaré representation is the remaining deep content. -/
+theorem interactingWightman_assembly (N m : ℕ) (U : Fin m → Matrix.specialUnitaryGroup (Fin N) ℂ) (β : ℝ) (hβ : 0 < β) :
+    WightmanHilbert (fun (ψ ψ' : Fin m → ℝ) =>
+      ∑ i : Fin m, ∑ j : Fin m, ψ i * ψ' j * coupledTransferKernel N m U β i j) ∧
+      (∀ i j : Fin m,
+        sampleFieldMatrix (coupledGNSField N m U β) i * sampleFieldMatrix (coupledGNSField N m U β) j
+          = sampleFieldMatrix (coupledGNSField N m U β) j * sampleFieldMatrix (coupledGNSField N m U β) i) ∧
+      WightmanMassGap (fun _ : ℕ => heatKernelMassGap β) (heatKernelMassGap β) := by
+  constructor
+  · exact (coupledTransfer_wightman_reconstruction N m β hβ U).1
+  constructor
+  · exact coupledGNSField_commute N m U β
+  · exact FSSGaussianDomination.wightman_mass_gap_assembled β hβ
+
 /-- **The operator-level Wightman assembly (W0 ∧ W3 ∧ W2) for the reconstructed free field.** The
 multi-mode bosonic free field on the Fock space satisfies: W0 (the second-quantised action is a unital
 representation, and the reflection acts unitarily on the one-particle inner product), W3 (the operator
