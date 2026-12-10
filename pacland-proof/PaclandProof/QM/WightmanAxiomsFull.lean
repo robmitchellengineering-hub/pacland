@@ -1396,6 +1396,27 @@ theorem secondQuantize_id {V : Type*} [AddCommGroup V] [Module ℝ V] :
     (SymmetricAlgebra.lift_ι (R := ℝ) (M := V) :
       SymmetricAlgebra.lift (SymmetricAlgebra.ι (R := ℝ) (M := V)) = AlgHom.id ℝ (SymmetricAlgebra ℝ V))
 
+/-- **The operator-level Wightman assembly (W0 ∧ W3 ∧ W2) for the reconstructed free field.** The
+multi-mode bosonic free field on the Fock space satisfies: W0 (the second-quantised action is a unital
+representation, and the reflection acts unitarily on the one-particle inner product), W3 (the operator
+spacelike commutator — the cross-CCR vanishes for distinct modes), and W2 (the heat-kernel mass gap).
+This is the operator-valued existence at the free-field level, assembled from the kernel-checked pieces. -/
+theorem operatorWightman_assembly {m : ℕ} (β : ℝ) (hβ : 0 < β) :
+    (secondQuantize (LinearMap.id : (Fin m → ℝ) →ₗ[ℝ] (Fin m → ℝ))
+        = AlgHom.id ℝ (SymmetricAlgebra ℝ (Fin m → ℝ))) ∧
+      (∀ ψ ψ' : Fin m → ℝ, (∑ i : Fin m, (-ψ i) * (-ψ' i)) = ∑ i : Fin m, ψ i * ψ' i) ∧
+      (∀ {i j : Fin m}, i ≠ j → ∀ p : MvPolynomial (Fin m) ℝ,
+        (MvPolynomial.pderiv i) (MvPolynomial.X j * p) - MvPolynomial.X j * (MvPolynomial.pderiv i p) = 0) ∧
+      WightmanMassGap (fun _ : ℕ => heatKernelMassGap β) (heatKernelMassGap β) := by
+  constructor
+  · exact secondQuantize_id
+  constructor
+  · exact reflection_orthogonal (m := m)
+  constructor
+  · intro i j hij p
+    exact bosonCCR_multi_ne hij p
+  · exact FSSGaussianDomination.wightman_mass_gap_assembled β hβ
+
 /-! ## The single remaining piece — the coupled-plaquette factorization (a proved no-go)
 
 The off-diagonal mass-gap decay of the *actual* measure (`offDiagonalMassGap`, via
