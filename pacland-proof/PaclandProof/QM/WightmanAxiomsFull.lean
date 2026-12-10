@@ -1681,6 +1681,19 @@ theorem reflection_mass_shell (x : Fin 4 → ℝ) :
     minkowskiInner (fun i => -x i) (fun i => -x i) = minkowskiInner x x :=
   reflection_minkowski_inner x x
 
+/-- **The vector reflection `R = diag(1,-1,-1,-1)` preserves the Minkowski norm** — the physical (parity)
+reflection leaves the mass shell $p^2 = m^2$ invariant, and fixes the energy (the time component). -/
+theorem vectorReflection_minkowski_norm (x : Fin 4 → ℝ) :
+    minkowskiInner (vectorReflection x) (vectorReflection x) = minkowskiInner x x := by
+  dsimp [minkowskiInner, vectorReflection]
+  ring
+
+/-- **The vector reflection fixes the energy** (the time component): `(R x) 0 = x 0`, so the
+positive-energy condition `p₀ > 0` is preserved — the input for the positive-energy Wigner representation. -/
+theorem vectorReflection_energy (x : Fin 4 → ℝ) :
+    (vectorReflection x) 0 = x 0 := by
+  dsimp [vectorReflection]
+
 /-- **The operator-level Wightman assembly (W0 ∧ W3 ∧ W2) for the reconstructed free field.** The
 multi-mode bosonic free field on the Fock space satisfies: W0 (the second-quantised action is a unital
 representation, and the reflection acts unitarily on the one-particle inner product), W3 (the operator
