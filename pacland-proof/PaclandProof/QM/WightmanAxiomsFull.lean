@@ -1307,6 +1307,28 @@ theorem cliffordField_car {V : Type*} [AddCommGroup V] [Module ℝ V] (Q : Quadr
   dsimp [cliffordField]
   exact CliffordAlgebra.ι_mul_ι_add_swap v w
 
+/-- **The bosonic creation operator** `a† = X·` (multiplication by the variable) on the polynomial Fock
+space `Polynomial ℝ` (the symmetric algebra on `ℝ`). -/
+noncomputable def bosonCreation : Polynomial ℝ →ₗ[ℝ] Polynomial ℝ :=
+  LinearMap.mulLeft ℝ Polynomial.X
+
+/-- **The bosonic annihilation operator** `a = d/dx` (the polynomial derivative). -/
+noncomputable def bosonAnnihilation : Polynomial ℝ →ₗ[ℝ] Polynomial ℝ :=
+  Polynomial.derivative
+
+/-- **The Heisenberg CCR** `[a, a†] = id` on the polynomial Fock space: the annihilation and creation
+operators satisfy the canonical commutation relation — the non-trivial commutator that underlies the
+bosonic free field. -/
+theorem bosonCCR (p : Polynomial ℝ) :
+    bosonAnnihilation (bosonCreation p) - bosonCreation (bosonAnnihilation p) = p := by
+  dsimp [bosonAnnihilation, bosonCreation]
+  rw [Polynomial.derivative_mul, Polynomial.derivative_X]
+  ring
+
+/-- **The bosonic free field** `φ = a + a†` on the polynomial Fock space. -/
+noncomputable def bosonField : Polynomial ℝ →ₗ[ℝ] Polynomial ℝ :=
+  bosonAnnihilation + bosonCreation
+
 /-! ## The single remaining piece — the coupled-plaquette factorization (a proved no-go)
 
 The off-diagonal mass-gap decay of the *actual* measure (`offDiagonalMassGap`, via
