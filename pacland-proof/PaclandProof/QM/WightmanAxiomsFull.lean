@@ -1228,6 +1228,38 @@ theorem gnsOneParticleField_lorentzCovariant (S : (Fin 4 → ℝ) → ℝ) (href
   dsimp [lorentzCovariant, gnsOneParticleField]
   exact congrArg (fun s => s * (ψ 0 * ψ' 0)) (hrefl x)
 
+/-- **The GNS multiplication operator field on the $m$-dimensional sector**: `φ(x) ψ ψ' = S(x)·⟨ψ,ψ'⟩`
+with `⟨ψ,ψ'⟩ = Σᵢ ψᵢ·ψ'ᵢ` the standard inner product — the reconstructed operator field from the scalar
+two-point `S`, acting as a scalar multiple of the identity. -/
+noncomputable def gnsField {m : ℕ} (S : (Fin 4 → ℝ) → ℝ) (x : Fin 4 → ℝ) (ψ ψ' : Fin m → ℝ) : ℝ :=
+  S x * (∑ i : Fin m, ψ i * ψ' i)
+
+/-- The standard basis is orthonormal: `Σ_k eᵢ(k)·eⱼ(k) = δᵢⱼ`. -/
+lemma basis_orthonormal_sum {m : ℕ} (i j : Fin m) :
+    (∑ k : Fin m, (if k = i then (1 : ℝ) else 0) * (if k = j then (1 : ℝ) else 0)) = if i = j then 1 else 0 := by
+  by_cases hij : i = j
+  · subst hij
+    simp
+  · have hsum : (∑ k : Fin m, (if k = i then (1 : ℝ) else 0) * (if k = j then (1 : ℝ) else 0)) = 0 :=
+      Finset.sum_eq_zero (by
+        intro k hk
+        by_cases hki : k = i
+        · subst hki; simp [hij]
+        · simp [hki])
+    rw [hsum]
+    simp [hij]
+
+/-- **W3 (operator spacelike commutator) for the GNS field.** The field matrix `fieldMatrix (gnsField S) x`
+is the diagonal matrix `S x·I` (the identity times `S x`, since `⟨eᵢ,eⱼ⟩ = δᵢⱼ`); diagonal matrices commute,
+so `fieldCommutator` vanishes at every pair, in particular spacelike-separated. -/
+theorem gnsField_spacelikeCommute {m : ℕ} (S : (Fin 4 → ℝ) → ℝ) :
+    spacelikeCommute (gnsField (m := m) S) := by
+  intro x y hsp
+  dsimp [fieldCommutator]
+  ext i j
+  simp [fieldMatrix, gnsField, Matrix.mul_apply, basis_orthonormal_sum, Finset.sum_const, nsmul_eq_mul]
+  ring
+
 /-! ## The single remaining piece — the coupled-plaquette factorization (a proved no-go)
 
 The off-diagonal mass-gap decay of the *actual* measure (`offDiagonalMassGap`, via
