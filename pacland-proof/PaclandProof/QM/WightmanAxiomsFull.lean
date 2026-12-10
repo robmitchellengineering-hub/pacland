@@ -1228,6 +1228,24 @@ theorem gnsOneParticleField_lorentzCovariant (S : (Fin 4 → ℝ) → ℝ) (href
   dsimp [lorentzCovariant, gnsOneParticleField]
   exact congrArg (fun s => s * (ψ 0 * ψ' 0)) (hrefl x)
 
+/-! ## The single remaining piece — the Fourier–Bessel character expansion
+
+The off-diagonal mass-gap decay of the *actual* measure (`offDiagonalMassGap`, via
+`transferMatrixReduction`) is the one piece not discharged. Its "differentiation" route needs the full
+Fourier–Bessel character expansion of the heat kernel on the maximal torus:
+`exp(2β·cos θ) = I₀(2β) + 2·Σ_{k≥1} I_k(2β)·cos(kθ)`, which by the Weyl character orthonormality
+(`su2_character_weyl_orthonormal`) evaluates the coupled plaquette integral to the collective mode.
+The tower proves the first two coefficients (`integral_exp_cos_eq_besselI0`, the I₀ term;
+`integral_exp_cos_mul_cos_eq_besselI1`, the I₁ term) but NOT the full series for k ≥ 2. -/
+
+/-- **Residual (the full Fourier–Bessel character expansion).** The heat kernel on the maximal torus
+expands `exp(2β·cos θ) = I₀(2β) + 2·Σ_{k≥1} I_k(2β)·cos(kθ)`. The tower proves the I₀ and I₁ coefficients;
+the full series for `k ≥ 2` is the missing "differentiation" input for the collective-mode evaluation.
+A falsifier is `(β, θ)` where the series sum differs from `exp(2β·cos θ)`. -/
+def fourierBesselCharacterExpansion (β θ : ℝ) : Prop :=
+  Real.exp (2 * β * Real.cos θ) =
+    besselI 0 (2 * β) + 2 * ∑' k : ℕ, besselI (k + 1) (2 * β) * Real.cos ((k + 1) * θ)
+
 /-- **W4 (gauge-invariance)** — the trace is conjugacy-invariant. PROVED. -/
 theorem gaugeInvariant_holds (g U : Matrix (Fin 2) (Fin 2) ℝ) [Invertible g] :
     (g * U * ⅟g).trace = U.trace := by
