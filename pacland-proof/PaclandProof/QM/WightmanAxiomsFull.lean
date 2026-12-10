@@ -1292,6 +1292,21 @@ theorem gnsField_wightman_assembly {m : ℕ} (S : (Fin 4 → ℝ) → ℝ) (href
   · exact gnsField_spacelikeCommute (m := m) S
   · exact FSSGaussianDomination.wightman_mass_gap_assembled β hβ
 
+/-- **The Clifford (fermionic) free field** — a genuine operator on the finite-dimensional Fock space
+(the Clifford algebra), NOT a scalar multiple of the identity: `φ(v) = ι v`, the Clifford left-multiplication.
+The CAR (anti-commutator) is `ι v·ι w + ι w·ι v = polar Q v w`. This is the finite-dimensional prototype of
+the operator-valued Wightman field; the bosonic (commutator) counterpart lives on the symmetric algebra. -/
+noncomputable def cliffordField {V : Type*} [AddCommGroup V] [Module ℝ V] (Q : QuadraticForm ℝ V)
+    (v : V) : CliffordAlgebra Q →ₗ[ℝ] CliffordAlgebra Q :=
+  LinearMap.mulLeft ℝ (CliffordAlgebra.ι Q v)
+
+/-- **The CAR (anti-commutator) for the Clifford field**: `φ(v)·φ(w) + φ(w)·φ(v) = polar Q v w · 1`. -/
+theorem cliffordField_car {V : Type*} [AddCommGroup V] [Module ℝ V] (Q : QuadraticForm ℝ V) (v w : V) :
+    cliffordField Q v (CliffordAlgebra.ι Q w) + cliffordField Q w (CliffordAlgebra.ι Q v)
+      = (algebraMap ℝ (CliffordAlgebra Q)) (QuadraticMap.polar (⇑Q) v w) := by
+  dsimp [cliffordField]
+  exact CliffordAlgebra.ι_mul_ι_add_swap v w
+
 /-! ## The single remaining piece — the coupled-plaquette factorization (a proved no-go)
 
 The off-diagonal mass-gap decay of the *actual* measure (`offDiagonalMassGap`, via
