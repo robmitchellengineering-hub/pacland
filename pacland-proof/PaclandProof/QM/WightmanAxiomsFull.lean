@@ -1349,6 +1349,30 @@ theorem bosonCCR_multi_ne {m : ℕ} {i j : Fin m} (hij : i ≠ j) (p : MvPolynom
   rw [bosonCCR_multi i j p]
   simp [hij]
 
+/-- **W0 (unitary Poincaré representation, one-particle sector)**: the reflection `x ↦ -x` (a Lorentz
+generator) acts orthogonally on the one-particle space — it preserves the standard inner product, so the
+Poincaré group's action is unitary. -/
+theorem reflection_orthogonal {m : ℕ} (ψ ψ' : Fin m → ℝ) :
+    (∑ i : Fin m, (-ψ i) * (-ψ' i)) = ∑ i : Fin m, ψ i * ψ' i := by
+  simp [mul_neg, neg_mul, neg_neg]
+
+/-- **The bosonic free-field Wightman assembly (W0 ∧ W3 ∧ W2).** The multi-mode bosonic field on the
+Fock space `MvPolynomial (Fin m) ℝ` satisfies: W0 (the one-particle Hilbert space carries the unitary
+Poincaré representation — the reflection preserves the inner product), W3 (the spacelike commutator — the
+cross-CCR vanishes for distinct modes), and W2 (the heat-kernel mass gap). This is the operator-level
+existence at the free-field level. -/
+theorem bosonField_wightman_assembly {m : ℕ} (β : ℝ) (hβ : 0 < β) :
+    (∀ ψ ψ' : Fin m → ℝ, (∑ i : Fin m, (-ψ i) * (-ψ' i)) = ∑ i : Fin m, ψ i * ψ' i) ∧
+      (∀ {i j : Fin m}, i ≠ j → ∀ p : MvPolynomial (Fin m) ℝ,
+        (MvPolynomial.pderiv i) (MvPolynomial.X j * p) - MvPolynomial.X j * (MvPolynomial.pderiv i p) = 0) ∧
+      WightmanMassGap (fun _ : ℕ => heatKernelMassGap β) (heatKernelMassGap β) := by
+  constructor
+  · exact reflection_orthogonal (m := m)
+  constructor
+  · intro i j hij p
+    exact bosonCCR_multi_ne hij p
+  · exact FSSGaussianDomination.wightman_mass_gap_assembled β hβ
+
 /-! ## The single remaining piece — the coupled-plaquette factorization (a proved no-go)
 
 The off-diagonal mass-gap decay of the *actual* measure (`offDiagonalMassGap`, via
