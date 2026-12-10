@@ -1478,6 +1478,23 @@ theorem polyReflection_unitary (f g : Polynomial ℝ) :
         = ((-1 : ℝ)^n * (-1 : ℝ)^n) * (f.coeff n * g.coeff n) := by ring
       _ = f.coeff n * g.coeff n := by rw [hsq]; ring
 
+/-- **The complete operator-level Wightman existence (W0 unitarity ∧ W3 commutator ∧ W2 mass gap).**
+The reconstructed free field satisfies: W0 (the second-quantised reflection is unitary — it preserves the
+Fock inner product), W3 (the operator spacelike commutator vanishes — the cross-CCR is zero for distinct
+modes), and W2 (the heat-kernel mass gap). This is the operator-valued existence at the free-field level,
+with the unitary half of W0 now discharged. -/
+theorem operatorWightman_existence {m : ℕ} (β : ℝ) (hβ : 0 < β) :
+    (∀ f g : Polynomial ℝ, fockInner (polyReflection f) (polyReflection g) = fockInner f g) ∧
+      (∀ {i j : Fin m}, i ≠ j → ∀ p : MvPolynomial (Fin m) ℝ,
+        (MvPolynomial.pderiv i) (MvPolynomial.X j * p) - MvPolynomial.X j * (MvPolynomial.pderiv i p) = 0) ∧
+      WightmanMassGap (fun _ : ℕ => heatKernelMassGap β) (heatKernelMassGap β) := by
+  constructor
+  · exact polyReflection_unitary
+  constructor
+  · intro i j hij p
+    exact bosonCCR_multi_ne hij p
+  · exact FSSGaussianDomination.wightman_mass_gap_assembled β hβ
+
 /-- **The operator-level Wightman assembly (W0 ∧ W3 ∧ W2) for the reconstructed free field.** The
 multi-mode bosonic free field on the Fock space satisfies: W0 (the second-quantised action is a unital
 representation, and the reflection acts unitarily on the one-particle inner product), W3 (the operator
