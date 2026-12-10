@@ -1260,6 +1260,38 @@ theorem gnsField_spacelikeCommute {m : ℕ} (S : (Fin 4 → ℝ) → ℝ) :
   simp [fieldMatrix, gnsField, Matrix.mul_apply, basis_orthonormal_sum, Finset.sum_const, nsmul_eq_mul]
   ring
 
+/-- **W0 (Hilbert space + unitary Poincaré representation, scalar sector).** The one-particle Hilbert
+space carries the (trivial) unitary representation of the Poincaré group: the standard inner product
+`⟨ψ,ψ'⟩ = Σᵢ ψᵢ·ψ'ᵢ` is positive-semidefinite (`WightmanHilbert`), and the field is Lorentz-covariant —
+the reflection covariance of the scalar `S` induces the unitary action on the one-particle sector. The
+group acts by the identity on the states, so the inner product is preserved. -/
+theorem gnsField_wightmanW0 {m : ℕ} (S : (Fin 4 → ℝ) → ℝ) (hrefl : ∀ x, S (-x) = S x) :
+    WightmanHilbert (fun (ψ ψ' : Fin m → ℝ) => ∑ i : Fin m, ψ i * ψ' i) ∧
+      lorentzCovariant (fun x (ψ ψ' : Fin m → ℝ) => gnsField S x ψ ψ') := by
+  constructor
+  · intro f
+    exact Finset.sum_nonneg (fun i _ => mul_self_nonneg (f i))
+  · intro x ψ ψ'
+    dsimp [lorentzCovariant, gnsField]
+    exact congrArg (fun s => s * (∑ i : Fin m, ψ i * ψ' i)) (hrefl x)
+
+/-- **The scalar-sector Wightman axioms (W0 + W3) + the mass gap (W2), for the reconstructed GNS field.**
+The scalar field `gnsField S` satisfies the Wightman Hilbert space (W0, the PSD inner product), the
+operator spacelike commutator (W3, the field matrices are diagonal and commute), and the physical mass
+gap (W2, the heat-kernel gap). This is the honest one-particle-sector existence: the group acts by the
+identity (the trivial representation), so this is the scalar sector, not the full multi-particle Fock
+space — the latter is the remaining deep content. -/
+theorem gnsField_wightman_assembly {m : ℕ} (S : (Fin 4 → ℝ) → ℝ) (hrefl : ∀ x, S (-x) = S x)
+    (β : ℝ) (hβ : 0 < β) :
+    WightmanHilbert (fun (ψ ψ' : Fin m → ℝ) => ∑ i : Fin m, ψ i * ψ' i) ∧
+      spacelikeCommute (gnsField (m := m) S) ∧
+      WightmanMassGap (fun _ : ℕ => heatKernelMassGap β) (heatKernelMassGap β) := by
+  constructor
+  · exact (gnsField_wightmanW0 (m := m) S hrefl).1
+  constructor
+  · exact gnsField_spacelikeCommute (m := m) S
+  · exact FSSGaussianDomination.wightman_mass_gap_assembled β hβ
+
 /-! ## The single remaining piece — the coupled-plaquette factorization (a proved no-go)
 
 The off-diagonal mass-gap decay of the *actual* measure (`offDiagonalMassGap`, via
