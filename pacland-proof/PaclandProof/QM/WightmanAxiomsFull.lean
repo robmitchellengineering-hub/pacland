@@ -1329,6 +1329,26 @@ theorem bosonCCR (p : Polynomial ℝ) :
 noncomputable def bosonField : Polynomial ℝ →ₗ[ℝ] Polynomial ℝ :=
   bosonAnnihilation + bosonCreation
 
+/-- **The multi-mode Heisenberg CCR** `[∂/∂x_i, X_j·] = δ_ij·id` on the multi-variable polynomial Fock
+space `MvPolynomial (Fin m) ℝ` — the i-th partial derivative and the j-th multiplication satisfy the
+canonical commutation relation with the Kronecker delta. -/
+theorem bosonCCR_multi {m : ℕ} (i j : Fin m) (p : MvPolynomial (Fin m) ℝ) :
+    (MvPolynomial.pderiv i) (MvPolynomial.X j * p) - MvPolynomial.X j * (MvPolynomial.pderiv i p)
+      = MvPolynomial.C (if i = j then (1 : ℝ) else 0) * p := by
+  rw [MvPolynomial.pderiv_mul, MvPolynomial.pderiv_X]
+  by_cases hij : i = j
+  · subst hij
+    simp
+  · simp [Pi.single_apply, hij]
+
+/-- **The spacelike commutator of the multi-mode bosonic field (W3)**: for distinct modes `i ≠ j`
+(spacelike-separated sites), the cross-CCR `[∂/∂x_i, X_j·] = 0` — the annihilation at `i` and the
+creation at `j` commute, so the field operators at spacelike-separated sites commute. -/
+theorem bosonCCR_multi_ne {m : ℕ} {i j : Fin m} (hij : i ≠ j) (p : MvPolynomial (Fin m) ℝ) :
+    (MvPolynomial.pderiv i) (MvPolynomial.X j * p) - MvPolynomial.X j * (MvPolynomial.pderiv i p) = 0 := by
+  rw [bosonCCR_multi i j p]
+  simp [hij]
+
 /-! ## The single remaining piece — the coupled-plaquette factorization (a proved no-go)
 
 The off-diagonal mass-gap decay of the *actual* measure (`offDiagonalMassGap`, via
