@@ -1373,6 +1373,29 @@ theorem bosonField_wightman_assembly {m : ℕ} (β : ℝ) (hβ : 0 < β) :
     exact bosonCCR_multi_ne hij p
   · exact FSSGaussianDomination.wightman_mass_gap_assembled β hβ
 
+/-- **The second-quantised action**: a linear map `ρ` on the one-particle space induces an algebra
+endomorphism of the Fock space (the symmetric algebra) via the universal property. For an orthogonal
+automorphism `ρ` (the Poincaré/Lorentz action), this is the second-quantised unitary representation. -/
+noncomputable def secondQuantize {V : Type*} [AddCommGroup V] [Module ℝ V] (ρ : V →ₗ[ℝ] V) :
+    SymmetricAlgebra ℝ V →ₐ[ℝ] SymmetricAlgebra ℝ V :=
+  SymmetricAlgebra.lift ((SymmetricAlgebra.ι (R := ℝ) (M := V)).comp ρ)
+
+/-- The second-quantised action maps the one-particle subspace `ι v` to `ι (ρ v)` — the one-particle
+states transform by `ρ`. -/
+theorem secondQuantize_ι {V : Type*} [AddCommGroup V] [Module ℝ V] (ρ : V →ₗ[ℝ] V) (v : V) :
+    secondQuantize ρ (SymmetricAlgebra.ι (R := ℝ) (M := V) v) = SymmetricAlgebra.ι (R := ℝ) (M := V) (ρ v) := by
+  dsimp [secondQuantize]
+  simpa using congrArg (fun f : SymmetricAlgebra ℝ V →ₗ[ℝ] SymmetricAlgebra ℝ V => f v)
+    (SymmetricAlgebra.lift_comp_ι ((SymmetricAlgebra.ι (R := ℝ) (M := V)).comp ρ))
+
+/-- The second-quantised action of the identity is the identity (the representation is unital). -/
+theorem secondQuantize_id {V : Type*} [AddCommGroup V] [Module ℝ V] :
+    secondQuantize (LinearMap.id : V →ₗ[ℝ] V) = AlgHom.id ℝ (SymmetricAlgebra ℝ V) := by
+  dsimp [secondQuantize]
+  simpa [LinearMap.comp_id] using
+    (SymmetricAlgebra.lift_ι (R := ℝ) (M := V) :
+      SymmetricAlgebra.lift (SymmetricAlgebra.ι (R := ℝ) (M := V)) = AlgHom.id ℝ (SymmetricAlgebra ℝ V))
+
 /-! ## The single remaining piece — the coupled-plaquette factorization (a proved no-go)
 
 The off-diagonal mass-gap decay of the *actual* measure (`offDiagonalMassGap`, via
