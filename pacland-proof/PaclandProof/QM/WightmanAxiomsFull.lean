@@ -1669,6 +1669,18 @@ theorem translation_not_orthogonal :
   have h0 := h (fun _ : Fin 4 => 0) (fun _ : Fin 4 => 0)
   norm_num at h0
 
+/-- **The Lorentz reflection `x ↦ -x` preserves the Minkowski inner product** (the covariance input for
+the Wigner representation): the mass shell $p^2 = m^2$ is Lorentz-invariant. -/
+theorem reflection_minkowski_inner (x y : Fin 4 → ℝ) :
+    minkowskiInner (fun i => -x i) (fun i => -y i) = minkowskiInner x y := by
+  dsimp [minkowskiInner]
+  ring
+
+/-- **The mass shell is reflection-invariant**: the reflection preserves the Minkowski norm `p²`. -/
+theorem reflection_mass_shell (x : Fin 4 → ℝ) :
+    minkowskiInner (fun i => -x i) (fun i => -x i) = minkowskiInner x x :=
+  reflection_minkowski_inner x x
+
 /-- **The operator-level Wightman assembly (W0 ∧ W3 ∧ W2) for the reconstructed free field.** The
 multi-mode bosonic free field on the Fock space satisfies: W0 (the second-quantised action is a unital
 representation, and the reflection acts unitarily on the one-particle inner product), W3 (the operator
