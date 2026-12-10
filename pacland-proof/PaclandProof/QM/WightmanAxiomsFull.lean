@@ -1396,6 +1396,26 @@ theorem secondQuantize_id {V : Type*} [AddCommGroup V] [Module ℝ V] :
     (SymmetricAlgebra.lift_ι (R := ℝ) (M := V) :
       SymmetricAlgebra.lift (SymmetricAlgebra.ι (R := ℝ) (M := V)) = AlgHom.id ℝ (SymmetricAlgebra ℝ V))
 
+/-- **The second-quantised action is functorial**: `U(ρ ∘ₗ σ) = U(ρ) ∘ U(σ)` — the representation is a
+group homomorphism. -/
+theorem secondQuantize_comp {V : Type*} [AddCommGroup V] [Module ℝ V] (ρ σ : V →ₗ[ℝ] V) :
+    secondQuantize (ρ ∘ₗ σ) = (secondQuantize ρ).comp (secondQuantize σ) := by
+  apply SymmetricAlgebra.algHom_ext
+  dsimp [secondQuantize]
+  ext v
+  simp [AlgHom.coe_comp, SymmetricAlgebra.lift_comp_ι, LinearMap.coe_comp]
+
+/-- **The reflection's second-quantised action is an involution** (`U ∘ U = id`): the Poincaré reflection
+acts by an automorphism of order 2 on the Fock space. -/
+theorem secondQuantize_neg_involution {V : Type*} [AddCommGroup V] [Module ℝ V] :
+    (secondQuantize (-LinearMap.id : V →ₗ[ℝ] V)).comp (secondQuantize (-LinearMap.id : V →ₗ[ℝ] V))
+      = AlgHom.id ℝ (SymmetricAlgebra ℝ V) := by
+  rw [← secondQuantize_comp]
+  rw [show (-LinearMap.id : V →ₗ[ℝ] V) ∘ₗ (-LinearMap.id : V →ₗ[ℝ] V) = (LinearMap.id : V →ₗ[ℝ] V) by
+    ext v
+    simp]
+  exact secondQuantize_id
+
 /-- **The operator-level Wightman assembly (W0 ∧ W3 ∧ W2) for the reconstructed free field.** The
 multi-mode bosonic free field on the Fock space satisfies: W0 (the second-quantised action is a unital
 representation, and the reflection acts unitarily on the one-particle inner product), W3 (the operator
