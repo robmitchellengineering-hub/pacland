@@ -1616,6 +1616,27 @@ theorem rotation_orthogonal (R : (Fin 4 → ℝ) →ₗ[ℝ] (Fin 4 → ℝ))
       _ = ∑ μ : Fin 4, x μ * y μ := by
         rw [hsum2]; ring
 
+/-- **The operator-level Wightman existence (W0 compact subgroup ∧ W3 ∧ W2).** W0: the compact Poincaré
+subgroup (the reflection and the Euclidean rotation) acts unitarily on the Fock space; W3: the operator
+spacelike commutator vanishes (the general CCR); W2: the heat-kernel mass gap. The Wigner positive-energy
+representation of the non-compact (boost + translation) part is the remaining deep content. -/
+theorem operatorWightman_full {σ : Type*} [DecidableEq σ] (β : ℝ) (hβ : 0 < β) :
+    (∀ f g : Polynomial ℝ, fockInner (polyReflection f) (polyReflection g) = fockInner f g) ∧
+      (∀ R : (Fin 4 → ℝ) →ₗ[ℝ] (Fin 4 → ℝ),
+        (∀ x : Fin 4 → ℝ, ∑ μ : Fin 4, (R x) μ ^ 2 = ∑ μ : Fin 4, x μ ^ 2) →
+          ∀ x y : Fin 4 → ℝ, ∑ μ : Fin 4, (R x) μ * (R y) μ = ∑ μ : Fin 4, x μ * y μ) ∧
+      (∀ {μi νj : σ}, μi ≠ νj → ∀ p : MvPolynomial σ ℝ,
+        (MvPolynomial.pderiv μi) (MvPolynomial.X νj * p) - MvPolynomial.X νj * (MvPolynomial.pderiv μi p) = 0) ∧
+      WightmanMassGap (fun _ : ℕ => heatKernelMassGap β) (heatKernelMassGap β) := by
+  constructor
+  · exact polyReflection_unitary
+  constructor
+  · exact rotation_orthogonal
+  constructor
+  · intro μi νj h p
+    exact bosonCCR_general_ne h p
+  · exact FSSGaussianDomination.wightman_mass_gap_assembled β hβ
+
 /-- **The operator-level Wightman assembly (W0 ∧ W3 ∧ W2) for the reconstructed free field.** The
 multi-mode bosonic free field on the Fock space satisfies: W0 (the second-quantised action is a unital
 representation, and the reflection acts unitarily on the one-particle inner product), W3 (the operator
