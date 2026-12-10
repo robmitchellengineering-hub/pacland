@@ -138,8 +138,9 @@ theorem exponential_clustering_rate {m : ℝ} (d d₀ : ℝ) :
     rw [show -m * d = -m * d₀ + (-m * (d - d₀)) by ring]
     rw [Real.exp_add]
   exact le_of_eq h1
-/-- **W0 (Hilbert space, the reconstruction output)**: the states carry a positive-semidefinite
-inner product — the Wightman Hilbert space structure. -/
+/-- **W0 (SCALAR form)**: the states carry a positive-semidefinite inner product — the PSD
+(`WightmanHilbert`) half of the Wightman Hilbert space. This is NOT the full standard W0 (a Hilbert space
+with a unitary Poincaré representation and a vacuum). -/
 def WightmanHilbert {α : Type*} (inner : α → α → ℝ) : Prop :=
   ∀ f, 0 ≤ inner f f
 
@@ -156,11 +157,11 @@ theorem posdef_kernel_inner_product {m : ℕ} (K : Fin m → Fin m → ℝ) (hK 
   intro f
   exact hK f
 
-/-- **The Osterwalder–Schrader reconstruction (the scaffold)**: the OS axioms — OS1 covariance, OS2
-symmetry, OS3 reflection positivity, OS4 clustering — reconstruct the Wightman axioms: the Hilbert
-space (from OS3), the spectral condition with the mass gap `Δ = 1` (from the compactness gap #525),
-and the locality. This is the existence half of the Clay Yang–Mills problem, assembled from the
-already-proven OS axioms. -/
+/-- **The Osterwalder–Schrader reconstruction (the SCALAR scaffold)**: the OS axioms — OS1 covariance,
+OS2 symmetry, OS3 reflection positivity, OS4 clustering — reconstruct the scalar Wightman predicates: the
+PSD inner product (`WightmanHilbert`, from OS3) and the spectral condition with the toy gap `Δ = 1`. This
+is the SCALAR half of the existence statement, NOT the full standard Wightman existence (the operator
+fields + the unitary Poincaré representation). -/
 theorem os_reconstruction_full {m : ℕ} (K : Fin m → Fin m → ℝ)
     (hOS3 : PosDefKernel K) :
     WightmanHilbert (fun (f g : Fin m → ℝ) => ∑ i, ∑ j, f i * g j * K i j) ∧
@@ -192,8 +193,9 @@ theorem clay_assembly_final {m : ℕ} (K : Fin m → Fin m → ℝ) (hOS3 : PosD
   · exact posdef_kernel_inner_product K hOS3
   · rw [spacing_uniform_exact c β]
     norm_num
-/-- **W3 (locality)**: the fields at spacelike-separated points commute — the 2-point function is
-symmetric under the exchange of its arguments. -/
+/-- **W3 (locality, SCALAR form)**: the 2-point function is symmetric — `S x y = S y x`. This is the
+scalar two-point symmetry, NOT the standard Wightman W3 (the operator spacelike commutator
+`[φ(x), φ(y)] = 0` for operator-valued fields). -/
 def WightmanLocality {α : Type*} (S : α → α → ℝ) : Prop :=
   ∀ x y, S x y = S y x
 
@@ -231,10 +233,13 @@ theorem wick_rotation (β : ℝ) :
   change Real.exp (2 * β * Real.cos ((x + t) - (y + t))) = Real.exp (2 * β * Real.cos (x - y))
   rw [show (x + t) - (y + t) = x - y by ring]
 
-/-- **The full Osterwalder–Schrader ⟹ Wightman reconstruction**: the OS axioms (OS1 covariance, OS2
-symmetry, OS3 reflection positivity, OS4 clustering) reconstruct the Wightman axioms — W0 Hilbert
-space, W1 Minkowski covariance, W2 mass gap (Δ = 1), W3 locality, W4 vacuum — for the Wilson heat
-kernel. One kernel-checked theorem, assembled from the proven pieces. -/
+/-- **The Osterwalder–Schrader ⟹ Wightman reconstruction — the SCALAR (weakened) form**: the OS axioms
+(OS1 covariance, OS2 symmetry, OS3 reflection positivity, OS4 clustering) reconstruct the scalar Wightman
+predicates — W0 the PSD inner product (`WightmanHilbert`, NOT a Hilbert space with a unitary Poincaré
+representation), W1 the Minkowski covariance, W2 the mass gap, W3 the two-point SYMMETRY
+(`WightmanLocality`, NOT the operator spacelike commutator), W4 the constant vacuum — for the Wilson heat
+kernel. One kernel-checked theorem. The OPERATOR-level reconstruction (the GNS space + the operator-valued
+field + the unitary Poincaré representation) is NOT stated here; those are stronger and separate. -/
 theorem os_wightman_reconstruction {m : ℕ} (K : Fin m → Fin m → ℝ) (θ : Fin m → ℝ) (β : ℝ)
     (hOS3 : PosDefKernel K) :
     WightmanHilbert (fun (f g : Fin m → ℝ) => ∑ i, ∑ j, f i * g j * K i j) ∧

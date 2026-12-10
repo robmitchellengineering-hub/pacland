@@ -78,11 +78,12 @@ theorem continuum_wightman_vacuum (β : ℝ) :
   exact congrArg (fun z => Real.exp (2 * β * Real.cos z)) (by
     rw [show x - x = 0 by ring, show y - y = 0 by ring])
 
-/-- **The full OS ⟹ Wightman reconstruction for the ℝ continuum (rung B, PROVED)** — the continuum Wilson
-heat kernel `exp(2β·cos(x−y))` satisfies the three positional Wightman axioms: W1 covariance
-(translation-invariance), W3 locality (symmetry), and W4 vacuum (constant diagonal). Together with
-`gibbs_moment_wightman_hilbert` (W0 positivity, the integral/Gibbs-moment form), this is the full
-reconstruction composed onto the continuum (rung B, discharged; W2 by `wightman_mass_gap_assembled`). -/
+/-- **The SCALAR OS ⟹ Wightman reconstruction for the ℝ continuum (rung B, PROVED)** — the continuum
+Wilson heat kernel `exp(2β·cos(x−y))` satisfies the three positional scalar Wightman predicates: W1
+covariance (translation-invariance), W3 locality (two-point SYMMETRY, not the operator commutator), and
+W4 vacuum (constant diagonal). Together with `gibbs_moment_wightman_hilbert` (W0 PSD positivity), this is
+the SCALAR reconstruction composed onto the continuum (W2 by `wightman_mass_gap_assembled`). The
+operator-level W0 (unitary Poincaré rep) and W3 (operator commutator) are NOT stated here. -/
 theorem continuum_wightman_reconstruction (β : ℝ) :
     WightmanCovariance (fun x y => Real.exp (2 * β * Real.cos (x - y))) ∧
     WightmanLocality (fun x y => Real.exp (2 * β * Real.cos (x - y))) ∧

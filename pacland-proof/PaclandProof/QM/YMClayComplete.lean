@@ -18,11 +18,13 @@ Authors: Rob Mitchell
 
 The existing `clay_millennium_final` / `clay_millennium_unfolded` (`YM4DMillennium.lean`) carry only
 W1/W3/W4/W5 + a gap + the Casimir + the spectral gap — a PARTIAL statement. This file adds the ONE
-final theorem `clay_millennium_complete` that conjuncts the FULL set — **existence (non-trivial,
-non-Abelian measure) ∧ W0 (Hilbert space) ∧ W1 (covariance) ∧ W2 (spectral/mass-gap condition) ∧
-W3 (locality) ∧ W4 (vacuum) ∧ W5 (temperedness) ∧ W6 (gauge-invariance) ∧ the mass gap `Δ > 0` in
-both the Casimir constant and the physical confinement mass `m_lattice/a`** — proved by chaining the
-already kernel-checked pieces, with no `sorry`/`admit`/`axiom`.
+final theorem `clay_millennium_complete` that conjuncts the SCALAR set — **existence (non-trivial,
+non-Abelian measure) ∧ W0 (PSD inner product, `WightmanHilbert`) ∧ W1 (covariance) ∧ W2 (mass-gap
+condition) ∧ W3 (two-point SYMMETRY, `WightmanLocality`) ∧ W4 (vacuum) ∧ W5 (temperedness) ∧ W6
+(gauge-invariance) ∧ the mass gap `Δ > 0` in both the Casimir constant and the physical confinement mass
+`m_lattice/a`** — proved by chaining the already kernel-checked pieces, with no `sorry`/`admit`/`axiom`.
+NOTE: W0 and W3 here are the SCALAR predicates (PSD + symmetry), NOT the standard Wightman W0 (unitary
+Poincaré representation) and W3 (operator spacelike commutator), which are stronger and separate.
 
 ### Which conjunct lives at which level (the honest ledger)
 
