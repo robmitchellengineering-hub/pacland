@@ -415,6 +415,17 @@ theorem minkowskiTwoPoint_Wightman_full (f : ℝ → ℝ) :
       ∧ (∀ x y : Fin 4 → ℝ, minkowskiTwoPoint f x y = minkowskiTwoPoint f y x) := by
   exact ⟨minkowskiTwoPoint_translationCovariant f, minkowskiTwoPoint_boostCovariant f, minkowskiTwoPoint_symm f⟩
 
+/-- **W0 (reflection/Lorentz covariance) PROVED for the Minkowski two-point's scalar field.** The
+field `φ x ψ ψ' = minkowskiTwoPoint f x 0` is a function of `minkowskiInner x x`, which is even under
+the reflection `x ↦ -x`, so `φ(-x) = φ(x)`. (The full Lorentz boost covariance is
+`minkowskiTwoPoint_boostCovariant`, and the rotation covariance is `fullRotationInvariant_eq_norm`.) -/
+theorem minkowskiScalarField_lorentzCovariant (f : ℝ → ℝ) :
+    lorentzCovariant (fun x (_ _ : Fin 1 → ℝ) => minkowskiTwoPoint f x 0) := by
+  intro x ψ ψ'
+  dsimp [lorentzCovariant, minkowskiTwoPoint, minkowskiInner]
+  congr 1
+  ring
+
 /-! ## The Euclidean rotation (the continuum limit's rotational invariance) -/
 
 /-- A Euclidean rotation in the $x_1$-$x_2$ plane by angle $\theta$ (an $\mathrm{O}(4)$ isometry). -/
@@ -1163,6 +1174,20 @@ spacelike separation. The tower has only the *scalar* two-point, not the operato
 this is open: it needs the operator fields $\phi(x)$, not the two-point. -/
 def spacelikeCommute {m : ℕ} (φ : (Fin 4 → ℝ) → (Fin m → ℝ) → (Fin m → ℝ) → ℝ) : Prop :=
   ∀ x y : Fin 4 → ℝ, spacelikeSeparated x y → fieldCommutator φ x y = 0
+
+/-- **W3 (spacelike commutator) PROVED for a scalar field.** For the scalar field
+`φ x ψ ψ' = S x` (independent of the states), every field matrix `fieldMatrix φ x` is the constant
+matrix `S x`; constant matrices commute, so `fieldCommutator φ x y = 0` for all `x y` — in particular
+for spacelike-separated `x, y`. -/
+theorem spacelikeCommute_of_scalarField {m : ℕ} (S : (Fin 4 → ℝ) → ℝ) :
+    spacelikeCommute (fun x (_ _ : Fin m → ℝ) => S x) := by
+  intro x y hsp
+  dsimp [fieldCommutator]
+  ext i j
+  change (fieldMatrix (fun x (_ _ : Fin m → ℝ) => S x) x * fieldMatrix (fun x (_ _ : Fin m → ℝ) => S x) y) i j
+      - (fieldMatrix (fun x (_ _ : Fin m → ℝ) => S x) y * fieldMatrix (fun x (_ _ : Fin m → ℝ) => S x) x) i j = 0
+  simp [fieldMatrix, Matrix.mul_apply, Finset.sum_const, nsmul_eq_mul]
+  ring
 
 /-- **W4 (gauge-invariance)** — the trace is conjugacy-invariant. PROVED. -/
 theorem gaugeInvariant_holds (g U : Matrix (Fin 2) (Fin 2) ℝ) [Invertible g] :
