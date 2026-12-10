@@ -1228,23 +1228,25 @@ theorem gnsOneParticleField_lorentzCovariant (S : (Fin 4 → ℝ) → ℝ) (href
   dsimp [lorentzCovariant, gnsOneParticleField]
   exact congrArg (fun s => s * (ψ 0 * ψ' 0)) (hrefl x)
 
-/-! ## The single remaining piece — the Fourier–Bessel character expansion
+/-! ## The single remaining piece — the coupled-plaquette factorization (a proved no-go)
 
 The off-diagonal mass-gap decay of the *actual* measure (`offDiagonalMassGap`, via
-`transferMatrixReduction`) is the one piece not discharged. Its "differentiation" route needs the full
-Fourier–Bessel character expansion of the heat kernel on the maximal torus:
-`exp(2β·cos θ) = I₀(2β) + 2·Σ_{k≥1} I_k(2β)·cos(kθ)`, which by the Weyl character orthonormality
-(`su2_character_weyl_orthonormal`) evaluates the coupled plaquette integral to the collective mode.
-The tower proves the first two coefficients (`integral_exp_cos_eq_besselI0`, the I₀ term;
-`integral_exp_cos_mul_cos_eq_besselI1`, the I₁ term) but NOT the full series for k ≥ 2. -/
+`transferMatrixReduction`) is the one piece not discharged. Its "differentiation" ingredients ARE in the
+tower: the full Jacobi–Anger/Fourier–Bessel expansion of the heat kernel
+(`wilson_heat_kernel_chebyshev`, Bessel.lean:413; `wilson_heat_kernel_rank_one`, :452), the Chebyshev
+orthogonality (`hTheta_character_orthogonality_ne`), and the mass-gap orthogonality
+(`orthogonality_integral_evaluates_to_mass_gap`). What is NOT discharged — and is provably FALSE — is the
+**coupled-plaquette factorization**: the continuous link-space integral `∫ ∏_p φ_p(plaquetteHolonomy U p) dμ`
+does not factor over the plaquettes (`plaquetteProductPiFubini`, FullLattice.lean:1818, false in general),
+so the coupled integral cannot be reduced to the single-plaquette heat-kernel product by Fubini. -/
 
-/-- **Residual (the full Fourier–Bessel character expansion).** The heat kernel on the maximal torus
-expands `exp(2β·cos θ) = I₀(2β) + 2·Σ_{k≥1} I_k(2β)·cos(kθ)`. The tower proves the I₀ and I₁ coefficients;
-the full series for `k ≥ 2` is the missing "differentiation" input for the collective-mode evaluation.
-A falsifier is `(β, θ)` where the series sum differs from `exp(2β·cos θ)`. -/
-def fourierBesselCharacterExpansion (β θ : ℝ) : Prop :=
-  Real.exp (2 * β * Real.cos θ) =
-    besselI 0 (2 * β) + 2 * ∑' k : ℕ, besselI (k + 1) (2 * β) * Real.cos ((k + 1) * θ)
+/-- **Residual (the coupled-plaquette factorization — the proved no-go).** The continuous link-space
+Pi-integral of per-plaquette factors over the plaquettes. FALSE in general (not a `sorry`): the shared
+links between plaquettes prevent the Fubini factorization, which is why `transferMatrixReduction` cannot be
+discharged by the naive factorization route. A falsifier is a link-space function `φ_p` for which
+`∫ ∏_p φ_p dμ ≠ ∏_p ∫ φ_p d(suNHaar)`. -/
+def coupledPlaquetteFactorization (N L : ℕ) [NeZero N] [NeZero L] : Prop :=
+  plaquetteProductPiFubini (N := N) (L := L)
 
 /-- **W4 (gauge-invariance)** — the trace is conjugacy-invariant. PROVED. -/
 theorem gaugeInvariant_holds (g U : Matrix (Fin 2) (Fin 2) ℝ) [Invertible g] :
