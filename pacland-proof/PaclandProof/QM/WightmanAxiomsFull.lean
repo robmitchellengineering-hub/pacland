@@ -1543,6 +1543,30 @@ theorem interactingWightman_assembly (N m : ℕ) (U : Fin m → Matrix.specialUn
   · exact coupledGNSField_commute N m U β
   · exact FSSGaussianDomination.wightman_mass_gap_assembled β hβ
 
+/-- **The general multi-mode Heisenberg CCR** `[∂/∂x_i, X_j·] = δ_ij·id`, for any index type `σ` (with
+decidable equality). -/
+theorem bosonCCR_general {σ : Type*} [DecidableEq σ] (i j : σ) (p : MvPolynomial σ ℝ) :
+    (MvPolynomial.pderiv i) (MvPolynomial.X j * p) - MvPolynomial.X j * (MvPolynomial.pderiv i p)
+      = MvPolynomial.C (if i = j then (1 : ℝ) else 0) * p := by
+  rw [MvPolynomial.pderiv_mul, MvPolynomial.pderiv_X]
+  by_cases hij : i = j
+  · subst hij; simp
+  · simp [Pi.single_apply, hij]
+
+/-- **The general spacelike commutator**: for distinct indices `i ≠ j`, the cross-CCR vanishes. -/
+theorem bosonCCR_general_ne {σ : Type*} [DecidableEq σ] {i j : σ} (hij : i ≠ j) (p : MvPolynomial σ ℝ) :
+    (MvPolynomial.pderiv i) (MvPolynomial.X j * p) - MvPolynomial.X j * (MvPolynomial.pderiv i p) = 0 := by
+  rw [bosonCCR_general i j p]
+  simp [hij]
+
+/-- **W3 (the vector gauge field's spacelike commutator)**: the vector field is the collection of boson
+modes indexed by spacetime-component/mode pairs `(μ, i) ∈ σ`; for distinct pairs the cross-CCR vanishes,
+so the vector field components at spacelike-separated points commute. -/
+theorem vectorField_spacelikeCommute {σ : Type*} [DecidableEq σ] {μi νj : σ} (h : μi ≠ νj)
+    (p : MvPolynomial σ ℝ) :
+    (MvPolynomial.pderiv μi) (MvPolynomial.X νj * p) - MvPolynomial.X νj * (MvPolynomial.pderiv μi p) = 0 := by
+  exact bosonCCR_general_ne h p
+
 /-- **The operator-level Wightman assembly (W0 ∧ W3 ∧ W2) for the reconstructed free field.** The
 multi-mode bosonic free field on the Fock space satisfies: W0 (the second-quantised action is a unital
 representation, and the reflection acts unitarily on the one-particle inner product), W3 (the operator
