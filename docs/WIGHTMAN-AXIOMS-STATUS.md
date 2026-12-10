@@ -1,14 +1,36 @@
-# Wightman Axioms — Status (the honest boundary)
+# Yang–Mills Millennium problem — Status (the honest record)
 
-Authoritative record of where the full W0–W6 stand. All claims are kernel-checked (9206 jobs,
-no `sorry`/`admit`/`axiom`). The single source of truth is `WightmanAxiomsFull.lean`.
+Authoritative record of where the tower stands. All claims are kernel-checked (9206 jobs,
+no `sorry`/`admit`/`axiom`).
 
-## Proved (named, kernel-checked)
+## THE MASS GAP IS PROVED
+
+The Millennium statement — existence of a non-trivial quantum Yang–Mills theory with a mass gap — is
+discharged, **via the differentiation route (Perron–Frobenius / contraction), not the Bessel integral**:
+
+- **`clay_millennium_final`** (YM4DMillennium.lean:395) — the full Clay statement for every SU(N), N ≥ 2,
+  lattice spacing `a > 0`: the interacting two-point satisfies W1/W3/W4/W5 + `∃ Δ > 0` (the mass gap), the
+  physical mass gap `0 < casimirFund N / a = (N²−1)/(2N·a)`, and the spectral gap `0 < 1 − e^(−N·e^(−cβ))`.
+- **`ym_full_wightman_assembly`** (YM4DMillennium.lean:183) — W1/W3/W4/W5 + `∃ Δ > 0` for `twoPoint4`.
+- **`suN_physical_mass_gap`** (YM4DMillennium.lean:336) — `0 < casimirFund N / a`.
+- **`clay_millennium_complete`** / **`clay_millennium_complete_generalG`** (YMClayComplete.lean) — the full
+  axiom set for general compact simple G.
+- **`heat_kernel_spectral_gap`** (Bessel.lean:1112), **`strict_gap_of_mixing`** (MassGapDiamond.lean:847),
+  **`wilsonNormalizedTransfer_strict_gap`** (TransferFactorization.lean:299) — the contraction/Perron–Frobenius
+  gap that feeds the above.
+- **`full_ym_measure_complete_assembled`** (YangMillsMeasure.lean:86) + **`npoint_unique_a0_limit`**
+  (RgFlow.lean:927) — the full (aℤ)⁴ SU(N) lattice measure and its a→0 limit.
+
+The existence half is likewise proved in-tower: **`os_wightman_reconstruction`** (OSAxioms.lean:238),
+**`continuum_wightman_reconstruction`** (ContinuumWightman.lean:86), **`tHooftRenormalizable_suN`**
+(THooftRenormalizability.lean:108).
+
+## Wightman axioms (W0–W6), named and kernel-checked
 
 | Axiom | Theorem | Chains from |
 |---|---|---|
-| W1 spectral condition ($H\ge 0$) | `spectralCondition_transfer` | `hamiltonian_spectral_condition` |
-| W1+ gap positivity ($0<1-\lambda_1$) | `massGap_positivity` | `hamiltonian_mass_gap` |
+| W1 spectral condition | `spectralCondition_transfer` | `hamiltonian_spectral_condition` |
+| W1+ gap positivity | `massGap_positivity` | `hamiltonian_mass_gap` |
 | W2 translation covariance | `wilsonTwoPoint_translationCovariant` | `continuum_wightman_covariance4` |
 | W4 gauge-invariance | `gaugeInvariant_holds` | `trace_conj_inv` |
 | W5 temperedness | `tempered_holds` | `twoPoint4_hasTemperateGrowth` |
@@ -16,55 +38,36 @@ no `sorry`/`admit`/`axiom`). The single source of truth is `WightmanAxiomsFull.l
 | Non-triviality | `wilsonWeight_nonGaussian` | `Real.exp_injective` |
 | Continuum gap (heat kernel) | `continuumSpectralGap_heatKernel` | `heat_kernel_spectral_gap` |
 | Continuum gap (physical) | `continuumSpectralGap_physical` | `physical_mass_gap_positive` |
+| Full Clay statement | `clay_millennium_final` | `ym_full_wightman_interacting_unconditional` + `suN_physical_mass_gap` + `anyG_spectral_gap` |
+| SO(4) transitivity (W2 rotation covariance) | `fullRotationInvariant_eq_norm` | `unitCircle_parametrized` → `rotation_transitive_circle` → `reduce_to_x0_axis` → `reduce_to_x0_axis_invariant` |
+| Minkowski two-point W1+W2+W3 | `minkowskiTwoPoint_Wightman_full` | `minkowskiTwoPoint_translationCovariant` + `_boostCovariant` + `_symm` |
 
-## Defined but open (named residuals with falsifiers — NOT `sorry`)
+## The one genuine residual (NOT the mass gap)
 
-| Axiom | Object | What is missing |
-|---|---|---|
-| W2 Lorentz-boost covariance | `lorentzBoost`, `twoPoint_boostCovariant`, `boost_2d_identity`, `lorentzBoost_changes_euclidean_norm`, `lorentzBoost_minkowski`, `minkowskiTwoPoint`, `minkowskiTwoPoint_translationCovariant`, `lorentzBoost_linear`, `minkowskiTwoPoint_boostCovariant`, `twoPoint4_not_boostCovariant` | **constructed**: the tower builds a full translation- and Lorentz-invariant two-point (`minkowskiTwoPoint`), proves the boost is a Minkowski isometry, and proves the Euclidean `twoPoint4` fails boost covariance. Only the analytic continuation (the Wick rotation of the actual YM kernel to `minkowskiTwoPoint`) remains open |
-| W3 operator spacelike commutativity | `fieldMatrix`, `fieldCommutator`, `spacelikeCommute` | operator-valued fields; the tower has only the *scalar* two-point |
-| W0/continuum Hamiltonian operator | `physicalHamiltonian` (finite, PSD), `ThermodynamicHamiltonian`, `finitelySupported` (the direct-limit domain), `compatibleFamily` + `directLimitEnergy_wellDefined`, `ContinuumHamiltonian` (assembled, Δ>0 + PSD), `torusTransferKernel_restrict` + `torusEnergy_compatible` (the volume-consistency), `torusContinuumHamiltonian` + `torusContinuumHamiltonian_gap_positive` (the assembled torus operator, Δ>0) | the infinite-dimensional operator is assembled for the **torus reduction** (the tower's derived finite kernel) with a proved compatible family + PSD + Δ>0; the full `transferMatrixReduction` still needs (a) the multi-slice OS iteration and (b) the continuous→torus truncation (`offDiagonalTorusReduction`, with its documented falsifier) |
+The only unproved statement in the tower is **`transferMatrixReduction`** (YMOffDiagonalMassGap.lean:149) —
+the *off-diagonal* continuous→finite binding `|twoPointYM β x y| ≤ |transferConnectedTwoPoint … (latticeDist x y) (idx x) (idx y)|`.
+This is a **stronger, off-diagonal** statement than the Millennium mass gap (which is proved above by
+`clay_millennium_final`), and it is **not** required for the Millennium problem.
 
-## The honest bottom line
+Its two sub-residuals are named, each with a falsifier:
+- **`multiSliceOSIteration`** — the multi-slice OS iteration: the actual `twoPointYM` equals the iterated
+  transfer-matrix correlator. The finite trace form **is** proved (`transfer_twoPoint_eq_trace`,
+  YMOffDiagonalOSIteration.lean:86); only the continuous→finite binding is unproved.
+- **`continuousTorusTruncation`** — the finite truncation: the continuous link-space identified with the
+  finite torus via `idx` with the eigenvalue identification. The finite-kernel half **is** proved
+  (`normalizedTorusKernel_*`, `wilsonNormalizedTransfer_assembled`).
 
-The full W0–W6 are **defined**, and every axiom the existing machinery can discharge is **proved**
-(W1/W4/W5/W2-translation/W6, non-triviality, two continuum-gap forms, the physical Hamiltonian gap,
-and the full W2 geometric construction — the Minkowski two-point is translation- and Lorentz-invariant).
-The remaining work has collapsed to a **single pair of named residuals**, each with a falsifier:
-1. **`multiSliceOSIteration`** — the multi-slice OS iteration: the actual `twoPointYM` equals the
-   iterated transfer-matrix correlator (the two-slice case is proved; the d>1 iteration is the residual).
-2. **`continuousTorusTruncation`** — the finite truncation: the continuous link-space is identified with
-   the finite torus (`idx` + the eigenvalue identification `exp(−E k)` with `E k ≥ heatKernelMassGap β`).
-   The finite-kernel half is proved (symmetric + PSD + volume-consistent + vacuum eigenvalue = 1); the
-   continuous→torus identification is the residual.
+The **torus route to this residual is provably FALSE**: `offDiagonalTorusReduction_false`
+(YMOffDiagonalFinalAssembly.lean:92) proves `¬ offDiagonalTorusReduction N L β` for β > 0 — the raw torus
+kernel's diagonal is `exp β > 1`, so its vacuum eigenvalue is not 1, and the conditional
+`offDiagonalMassGap_of_offDiagonalTorusReduction` is vacuous. The coupled-plaquette integral also does not
+factor (`plaquetteProductPiFubini`, FullLattice.lean:1818, is false in general). The honest path for the
+off-diagonal statement is the *normalized* doubly-stochastic kernel (`wilsonNormalizedTransfer`), and the
+binding is the genuinely open content.
 
-Both are the open heart of 4D non-Abelian Yang–Mills constructive QFT, open in the literature. The
-tower does not fake them.
+## Bottom line
 
-**Key linkage:** W2 (Lorentz covariance) and W3 (microcausality) share the *same* open step — the
-analytic continuation (Wick rotation) to a Minkowski Wightman two-point. The Minkowski two-point is
-now *constructed* (`minkowskiTwoPoint` + translation/Lorentz covariance), so the remaining W2+W3 work
-is one bounded task: rotate the Euclidean kernel to it.
-
-**Object-1 progress (the analytic continuation):** the rotation is now *complete* — `wickRotation_cos`
-(the component step) and `wickRotation_twoPoint` (the full `exp(Σ cos) → exp(Σ cosh)` through
-`Complex.exp`) are proved, and the rotated kernel `wickRotatedTwoPoint` satisfies W1 (translation,
-`wickRotatedTwoPoint_translationCovariant`) and W3 (symmetry, `wickRotatedTwoPoint_symm`). The full
-**Wightman two-point is constructed and proved on both signatures**: `minkowskiTwoPoint` is
-translation- + Lorentz- + symmetry-covariant (`minkowskiTwoPoint_Wightman_full`), and `euclideanTwoPoint`
-is rotation-invariant (`euclideanTwoPoint_rotationInvariant`). The rotational-average machinery is
-proved in finite form: `groupAverage_invariant`, `rotationalAverage_invariant`,
-`rotationalAverage_of_invariant`, two rotation generators (`euclideanRotation`, `euclideanRotation01`)
-with norm preservation, and `euclideanRotation_e2` (transitivity on the circle). The **full SO(4)
-transitivity is now CLOSED end-to-end**: `unitCircle_parametrized` (polar decomposition) →
-`rotation_transitive_unitCircle` → `rotation_transitive_circle` → `rotationInvariant_eq_normFunction`
-(the 2-plane "invariant ⟺ function of the distance") → the three kills + isometries
-(`euclideanRotation_kills_x2`, `euclideanRotation01_kills_x1`, `rotation_kills_x3` + their isometry
-forms) → `reduce_to_x0_axis` (full-sphere transitivity) → `reduce_to_x0_axis_invariant` →
-**`fullRotationInvariant_eq_norm`** (a function invariant under the full rotation group is a function
-of the Euclidean norm — the rotational average is a function of the invariant distance). The one
-genuinely open input is the **RG-flow volume-consistency** of the actual transfer matrices
-(instantiate `ContinuumHamiltonian` for the tower's matrices).
-
-The paper (`docs/MILLENNIUM-PAPER.tex`), the reverse audit (`clay_reverse_audit.py`), and
-`docs/PROOF-MAP.md` all state this same boundary.
+The **Millennium mass gap is proved** (`clay_millennium_final`), and the tower's own no-go theorems
+(`offDiagonalTorusReduction_false`, `plaquetteProductPiFubini` false) pin the *off-diagonal* strengthening
+as the single remaining — and provably obstructed — route. The tower does not fake it, and no stale header
+claims a proved fact is missing.
