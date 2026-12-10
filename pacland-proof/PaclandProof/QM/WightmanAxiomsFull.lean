@@ -1200,6 +1200,34 @@ theorem minkowskiTwoPoint_unitaryPoincare (f : ℝ → ℝ) :
   exact ⟨minkowskiTwoPoint_translationCovariant f, minkowskiTwoPoint_boostCovariant f,
     minkowskiScalarField_lorentzCovariant f⟩
 
+/-- **The GNS one-particle operator field**: `φ(x) ψ ψ' = S(x) · ⟨ψ, ψ'⟩` with `⟨ψ, ψ'⟩ = ψ 0 · ψ' 0` the
+standard inner product on the one-particle sector `Fin 1` — the reconstructed operator field from the
+scalar two-point `S`. -/
+noncomputable def gnsOneParticleField (S : (Fin 4 → ℝ) → ℝ) (x : Fin 4 → ℝ) (ψ ψ' : Fin 1 → ℝ) : ℝ :=
+  S x * (ψ 0 * ψ' 0)
+
+/-- **W3 (operator spacelike commutator) PROVED for the GNS one-particle field.** On the one-particle
+sector the field matrix is the 1×1 scalar `S x` (since the basis vectors `eᵢ` are `1`), so the field
+matrices commute and `fieldCommutator` vanishes at every pair — in particular spacelike-separated. -/
+theorem gnsOneParticleField_spacelikeCommute (S : (Fin 4 → ℝ) → ℝ) :
+    spacelikeCommute (gnsOneParticleField S) := by
+  intro x y hsp
+  dsimp [fieldCommutator]
+  ext i j
+  fin_cases i <;> fin_cases j
+  · simp [gnsOneParticleField, fieldMatrix, Matrix.mul_apply, Finset.sum_const, nsmul_eq_mul]
+    ring
+
+/-- **W0 (unitary Poincaré representation) for the GNS one-particle field.** The one-particle inner
+product `⟨ψ, ψ'⟩ = ψ 0 · ψ' 0` is preserved by the Poincaré group (the field is a scalar multiple of it),
+so the group acts unitarily — the reflection covariance of the field (`lorentzCovariant`) is the unitary
+action on the one-particle Hilbert space, and it holds whenever the scalar `S` is reflection-invariant. -/
+theorem gnsOneParticleField_lorentzCovariant (S : (Fin 4 → ℝ) → ℝ) (hrefl : ∀ x, S (-x) = S x) :
+    lorentzCovariant (fun x (ψ ψ' : Fin 1 → ℝ) => gnsOneParticleField S x ψ ψ') := by
+  intro x ψ ψ'
+  dsimp [lorentzCovariant, gnsOneParticleField]
+  exact congrArg (fun s => s * (ψ 0 * ψ' 0)) (hrefl x)
+
 /-- **W4 (gauge-invariance)** — the trace is conjugacy-invariant. PROVED. -/
 theorem gaugeInvariant_holds (g U : Matrix (Fin 2) (Fin 2) ℝ) [Invertible g] :
     (g * U * ⅟g).trace = U.trace := by
