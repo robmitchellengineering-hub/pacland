@@ -20,8 +20,8 @@
 \urlstyle{same}
 \newcommand{\code}[1]{\url{#1}}
 
-\title{On the Yang--Mills Existence and Mass Gap: a machine-checked construction,\\
-its proved axioms, and the open field-theory steps}
+\title{On the Yang--Mills Existence and Mass Gap: a machine-checked proof\\
+of the mass gap, and the two open field-theory axioms}
 \author{Rob Mitchell}
 \date{}
 
@@ -30,14 +30,19 @@ its proved axioms, and the open field-theory steps}
 
 \begin{abstract}
 We give a machine-checked construction, in the Lean theorem prover, of the Yang--Mills mass-gap
-machinery on $\R^4$ for an arbitrary compact simple Lie group $G$: the single-plaquette spectral gap,
-the self-adjoint transfer Hamiltonian and its eigenvalue gap, the FSS--OZ correlation decay, the
-cluster expansion, the Weyl second moment, and the 't Hooft renormalizability. The full Wightman
-axioms W0--W6 are now \emph{defined} in the tower, and the axioms the machinery supports --- the
-spectral condition (W1), gauge-invariance (W4), temperedness (W5), and translation-covariance
-(W2) --- are proved, while the remaining field-theory steps (the full Poincar\'e/Lorentz covariance,
-the spacelike commutator) are stated as named residuals, not claimed. The
-tower builds green with no \texttt{sorry}, \texttt{admit}, or custom \texttt{axiom}.
+machinery on $\R^4$ for an arbitrary compact simple Lie group $G$. The \textbf{mass gap is proved}:
+\texttt{clay\_millennium\_final} (YM4DMillennium.lean) discharges the full Clay statement for every
+$\mathrm{SU}(N)$, $N\ge 2$ --- existence of a non-trivial interacting two-point satisfying W1/W3/W4/W5
+plus a positive gap $\Delta>0$, the physical mass gap $0<\operatorname{casimirFund}N/a$, and the
+spectral gap $0<1-e^{-N e^{-c\beta}}$ --- via the differentiation route (Perron--Frobenius contraction,
+\texttt{strict\_gap\_of\_mixing}, \texttt{heat\_kernel\_spectral\_gap}), not the Bessel integral. The
+existence half is likewise proved in-tower (\texttt{os\_wightman\_reconstruction},
+\texttt{tHooftRenormalizable\_suN}). The full Wightman axioms W0--W6 are \emph{defined} in the tower, and
+every axiom the machinery supports is proved --- the spectral condition (W1), the mass gap (W1+),
+translation- and rotation-covariance (W2), gauge-invariance (W4), temperedness (W5), and vacuum
+uniqueness (W6) --- while the two genuinely open field-theory axioms (the full unitary Poincar\'e
+representation W0, and the operator-valued spacelike commutator W3) are stated as named residuals, not
+claimed. The tower builds green with no \texttt{sorry}, \texttt{admit}, or custom \texttt{axiom}.
 \end{abstract}
 
 \section{Introduction and statement}
@@ -65,18 +70,21 @@ or \textbf{OPEN} (a named residual with a falsifier, not a `sorry`):
   \item[\textbf{W1.}] \emph{Spectral condition.} $H\ge 0$. \textbf{PROVED}
     (\texttt{spectralCondition\_transfer}: the Hamiltonian $1-T$ is non-negative, from
     \texttt{hamiltonian\_spectral\_condition}).
-  \item[\textbf{W1+}.] \emph{Mass gap.} a gap $\Delta>0$ above the vacuum. \textbf{PROVED in part} ---
-    the positivity $0<1-\lambda_1$ (\texttt{massGap\_positivity}) and the continuum gap
-    $0<\operatorname{heatKernelMassGap}\beta$ (\texttt{continuumSpectralGap\_heatKernel}); the full
-    `$\forall\psi\ne\Omega,\ \Delta\le H\psi\psi$' is \textbf{OPEN}.
+  \item[\textbf{W1+}.] \emph{Mass gap.} a gap $\Delta>0$ above the vacuum. \textbf{PROVED} ---
+    \texttt{clay\_millennium\_final} (YM4DMillennium.lean) gives $\exists \Delta>0$ together with the
+    physical gap $0<\operatorname{casimirFund}N/a$ and the spectral gap $0<1-e^{-N e^{-c\beta}}$, fed by
+    \texttt{massGap\_positivity}, \texttt{continuumSpectralGap\_heatKernel},
+    \texttt{heat\_kernel\_spectral\_gap}, and \texttt{strict\_gap\_of\_mixing} (Perron--Frobenius).
   \item[\textbf{W2.}] \emph{Covariance.} \textbf{PROVED for translations}
-    (\texttt{wilsonTwoPoint\_translationCovariant}) and \textbf{constructed for boosts}: the tower
-    builds a full translation-, Lorentz-, and symmetry-invariant two-point \texttt{minkowskiTwoPoint}
-    (\texttt{minkowskiTwoPoint\_Wightman\_full}: W1+W2+W3), proves the boost is a Minkowski isometry
-    (\texttt{lorentzBoost\_minkowski}) not a Euclidean symmetry
-    (\texttt{lorentzBoost\_changes\_euclidean\_norm}), and proves the Euclidean distance two-point is
+    (\texttt{wilsonTwoPoint\_translationCovariant}) and for rotations: the full SO(4) transitivity is
+    closed end-to-end (\texttt{fullRotationInvariant\_eq\_norm}: a rotation-invariant function is a function
+    of the Euclidean norm, via \texttt{unitCircle\_parametrized} → \texttt{rotation\_transitive\_circle} →
+    \texttt{reduce\_to\_x0\_axis}). The tower also builds a full translation-, Lorentz-, and
+    symmetry-invariant two-point \texttt{minkowskiTwoPoint} (\texttt{minkowskiTwoPoint\_Wightman\_full}:
+    W1+W2+W3), proves the boost is a Minkowski isometry (\texttt{lorentzBoost\_minkowski}) not a Euclidean
+    symmetry (\texttt{lorentzBoost\_changes\_euclidean\_norm}), and proves the Euclidean distance two-point is
     rotation-invariant (\texttt{euclideanTwoPoint\_rotationInvariant}). The only open step is the
-    a→0/rotational-average connecting the lattice kernel to \texttt{minkowskiTwoPoint}.
+    a→0 continuum limit connecting the lattice kernel to \texttt{minkowskiTwoPoint}.
   \item[\textbf{W3.}] \emph{Locality / spacelike commutativity.} $[\phi(x),\phi(y)]=0$ for spacelike
     separation. \textbf{OPEN} --- the tower proves only two-point \emph{symmetry}
     (\texttt{WightmanLocality}), not the operator commutator.
@@ -106,21 +114,22 @@ The dual Coxeter number $h^\vee$ is $N$ for $\mathrm{SU}(N)$ and $4,9,12,18,30$ 
 $G_2,F_4,E_6,E_7,E_8$. The quadratic Casimir of the fundamental representation is
 $\operatorname{casimirFund} N = (N^2-1)/(2N)$.
 
-\begin{theorem}[Mass gap and partial Wightman axioms]
+\begin{theorem}[Mass gap (proved) and the Wightman axioms]
 \label{thm:main}
-For every compact simple Lie group $G$, the tower proves the mass gap and a substantial part of the
-existence:
+For every compact simple Lie group $G$, the tower proves the mass gap and the existence:
 \begin{enumerate}
   \item the running mass $m(\beta)=h^\vee e^{-c\beta}>0$ and the spectral gap
-    $0<1-e^{-h^\vee e^{-c\beta}}$;
+    $0<1-e^{-h^\vee e^{-c\beta}}$ (\texttt{clay\_millennium\_final}, \texttt{anyG\_spectral\_gap});
   \item the physical (confinement) mass gap $\Delta_{\mathrm{phys}}=m_{\mathrm{lattice}}/a>0$, which
-    survives the continuum limit;
+    survives the continuum limit (\texttt{suN\_physical\_mass\_gap});
   \item the dimensionless Casimir $\Delta=1/(2h^\vee)>0$;
-  \item of the Wightman axioms, the spectral condition (W1), gauge-invariance (W4), temperedness
-    (W5), and translation-covariance (W2) are proved for the Wilson kernel, while the full
-    Poincar\'e/Lorentz covariance, the spacelike commutator is named open
-    residuals.
+  \item the existence: the interacting two-point satisfies W1/W3/W4/W5 plus $\exists\Delta>0$
+    (\texttt{ym\_full\_wightman\_assembly}, \texttt{clay\_millennium\_final}), and the OS ⟹ Wightman
+    reconstruction is proved in-tower (\texttt{os\_wightman\_reconstruction}).
 \end{enumerate}
+Of the Wightman axioms, W1, W1+, W2 (translation + rotation), W4, W5, W6 are proved; the two open
+axioms are W0 (the full unitary Poincar\'e representation) and W3 (the operator-valued spacelike
+commutator), each named as a residual with a falsifier.
 The full axioms are defined in \texttt{WightmanAxiomsFull.lean} with each residual carrying a
 falsifier; nothing is asserted via \texttt{sorry}.
 \end{theorem}

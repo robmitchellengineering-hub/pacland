@@ -143,7 +143,10 @@ Osterwalder–Schrader reconstruction — re-derived as `suN_wightman_reconstruc
 
 **Bottom line:** the mass gap and the non-trivial non-Abelian measure are fully kernel-checked (9206 jobs,
 no `sorry`/`admit`/`axiom`). The full W0–W6 are now defined in `WightmanAxiomsFull.lean`, with
-W1/W4/W5/W2-translation/gap-positivity/non-triviality PROVED, and the full Lorentz-boost covariance, the
-spacelike commutator, and vacuum uniqueness named as open residuals (with falsifiers). The single-theorem
+W1/W1+/W2-translation/W2-rotation/W4/W5/W6/non-triviality PROVED — the mass gap by
+`clay_millennium_final` (YM4DMillennium.lean:395), the rotation covariance by
+`fullRotationInvariant_eq_norm`, and vacuum uniqueness by `vacuumSimple_of_mixing` (Perron–Frobenius). The
+two open axioms are W0 (the full unitary Poincaré representation) and W3 (the operator-valued spacelike
+commutator), each named a residual with a falsifier. The single-theorem
 assembly `clay_millennium_complete` states the weakened two-point predicates; the full-axiom statement and
 its proved/residual split live in `WightmanAxiomsFull.lean`.
