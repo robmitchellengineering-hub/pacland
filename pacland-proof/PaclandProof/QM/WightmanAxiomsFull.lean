@@ -1416,6 +1416,36 @@ theorem secondQuantize_neg_involution {V : Type*} [AddCommGroup V] [Module ℝ V
     simp]
   exact secondQuantize_id
 
+/-- **The one-mode reflection** `X ↦ -X` on the polynomial Fock space (the univariate second-quantised
+reflection). -/
+noncomputable def polyReflection : Polynomial ℝ →ₐ[ℝ] Polynomial ℝ :=
+  Polynomial.aeval (-Polynomial.X)
+
+/-- The coefficient of `(-X)^k` is `(-1)^k` at position `k`, zero elsewhere. -/
+lemma coeff_neg_X_pow (k n : ℕ) :
+    ((-Polynomial.X)^k).coeff n = (-1 : ℝ)^k * (if n = k then 1 else 0) := by
+  rw [show -Polynomial.X = (-1 : ℝ) • Polynomial.X by exact (neg_one_smul (R := ℝ) Polynomial.X).symm]
+  rw [smul_pow, Polynomial.coeff_smul, Polynomial.coeff_X_pow]
+  rfl
+
+/-- **The reflection's coefficient action**: `coeff (aeval (-X) f) n = (-1)^n · coeff f n` — the monomials
+`X^n` are eigenvectors of the reflection with eigenvalue `(-1)^n`. -/
+theorem polyReflection_coeff (f : Polynomial ℝ) (n : ℕ) :
+    (polyReflection f).coeff n = (-1 : ℝ)^n * f.coeff n := by
+  induction f using Polynomial.induction_on' with
+  | add p q hp hq =>
+      rw [map_add, Polynomial.coeff_add, hp, hq]
+      rw [Polynomial.coeff_add]
+      ring
+  | monomial k a =>
+      dsimp [polyReflection]
+      rw [Polynomial.aeval_monomial]
+      change (Polynomial.C a * (-Polynomial.X)^k).coeff n = (-1 : ℝ)^n * ((Polynomial.monomial k) a).coeff n
+      rw [Polynomial.coeff_C_mul, coeff_neg_X_pow, Polynomial.coeff_monomial]
+      by_cases hnk : n = k
+      · subst hnk; simp; ring
+      · simp [hnk, eq_comm]
+
 /-- **The operator-level Wightman assembly (W0 ∧ W3 ∧ W2) for the reconstructed free field.** The
 multi-mode bosonic free field on the Fock space satisfies: W0 (the second-quantised action is a unital
 representation, and the reflection acts unitarily on the one-particle inner product), W3 (the operator
