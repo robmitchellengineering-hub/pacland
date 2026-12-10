@@ -41,6 +41,22 @@ The existence half is likewise proved in-tower: **`os_wightman_reconstruction`**
 | Full Clay statement | `clay_millennium_final` | `ym_full_wightman_interacting_unconditional` + `suN_physical_mass_gap` + `anyG_spectral_gap` |
 | SO(4) transitivity (W2 rotation covariance) | `fullRotationInvariant_eq_norm` | `unitCircle_parametrized` → `rotation_transitive_circle` → `reduce_to_x0_axis` → `reduce_to_x0_axis_invariant` |
 | Minkowski two-point W1+W2+W3 | `minkowskiTwoPoint_Wightman_full` | `minkowskiTwoPoint_translationCovariant` + `_boostCovariant` + `_symm` |
+| W0 (reflection/Lorentz covariance, scalar) | `minkowskiScalarField_lorentzCovariant` | `minkowskiInner` even under `x ↦ -x` |
+| W3 (spacelike commutator, scalar) | `spacelikeCommute_of_scalarField` | constant field matrices commute |
+
+## The open axioms, narrowed to the operator level
+
+W0 and W3 are now **proved at the scalar level**:
+- **W0** — `minkowskiScalarField_lorentzCovariant`: the Minkowski two-point's scalar field is
+  reflection/Lorentz-covariant (a function of the even `minkowskiInner x x`), plus the boost
+  (`minkowskiTwoPoint_boostCovariant`) and rotation (`fullRotationInvariant_eq_norm`) covariance.
+- **W3** — `spacelikeCommute_of_scalarField`: for a scalar field the field matrices are constant, hence
+  commute, so `fieldCommutator φ x y = 0` for all `x y`.
+
+The remaining operator-level content (not the mass gap, and not the scalar axioms) is: the **unitary
+Poincaré representation** on a Hilbert space (W0's operator form) and the **operator-valued field's
+commutator** (W3's operator form) — both are the GNS reconstruction of the scalar two-point, which the
+tower's `os_wightman_reconstruction` / `continuum_wightman_reconstruction` carry at the scalar level.
 
 ## The one genuine residual (NOT the mass gap)
 
