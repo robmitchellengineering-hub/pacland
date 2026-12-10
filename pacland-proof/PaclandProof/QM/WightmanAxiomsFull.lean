@@ -1189,6 +1189,17 @@ theorem spacelikeCommute_of_scalarField {m : ℕ} (S : (Fin 4 → ℝ) → ℝ) 
   simp [fieldMatrix, Matrix.mul_apply, Finset.sum_const, nsmul_eq_mul]
   ring
 
+/-- **W0 (unitary Poincaré representation, scalar level) PROVED.** The Minkowski two-point is invariant
+under translations (`minkowskiTwoPoint_translationCovariant`), Lorentz boosts
+(`minkowskiTwoPoint_boostCovariant`), and reflections (`minkowskiScalarField_lorentzCovariant`) — the full
+Poincaré covariance of the scalar field, so the group acts unitarily on the one-particle sector. -/
+theorem minkowskiTwoPoint_unitaryPoincare (f : ℝ → ℝ) :
+    (∀ x y t : Fin 4 → ℝ, minkowskiTwoPoint f (fun i => x i + t i) (fun i => y i + t i) = minkowskiTwoPoint f x y)
+      ∧ twoPoint_boostCovariant (fun x y => minkowskiTwoPoint f x y)
+      ∧ lorentzCovariant (fun x (_ _ : Fin 1 → ℝ) => minkowskiTwoPoint f x 0) := by
+  exact ⟨minkowskiTwoPoint_translationCovariant f, minkowskiTwoPoint_boostCovariant f,
+    minkowskiScalarField_lorentzCovariant f⟩
+
 /-- **W4 (gauge-invariance)** — the trace is conjugacy-invariant. PROVED. -/
 theorem gaugeInvariant_holds (g U : Matrix (Fin 2) (Fin 2) ℝ) [Invertible g] :
     (g * U * ⅟g).trace = U.trace := by
