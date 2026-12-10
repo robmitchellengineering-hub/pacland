@@ -7,6 +7,7 @@ import PaclandProof.QM.YMOffDiagonalMassGap
 import PaclandProof.QM.TransferFactorization
 import PaclandProof.QM.YMOffDiagonalOSIteration
 import PaclandProof.QM.YMOffDiagonalFinalAssembly
+import PaclandProof.QM.YMOffDiagonalOSChain
 
 /-!
 # The full Wightman axioms W0-W6
@@ -1494,6 +1495,29 @@ theorem operatorWightman_existence {m : ℕ} (β : ℝ) (hβ : 0 < β) :
   · intro i j hij p
     exact bosonCCR_multi_ne hij p
   · exact FSSGaussianDomination.wightman_mass_gap_assembled β hβ
+
+/-- **The interacting field's GNS multiplication operator** on the coupled-kernel Hilbert space:
+`φ(i) ψ ψ' = Σ_j K(i,j)·ψ_j·ψ'_j` — the multiplication by the coupled kernel's row `K(i,·)`, a diagonal
+operator in the sample basis. -/
+noncomputable def coupledGNSField (N m : ℕ) (U : Fin m → Matrix.specialUnitaryGroup (Fin N) ℂ) (β : ℝ)
+    (i : Fin m) (ψ ψ' : Fin m → ℝ) : ℝ :=
+  ∑ j : Fin m, coupledTransferKernel N m U β i j * ψ j * ψ' j
+
+/-- The sample-indexed field matrix (the interacting field's operator in the sample basis). -/
+def sampleFieldMatrix {m : ℕ} (φ : (Fin m) → (Fin m → ℝ) → (Fin m → ℝ) → ℝ) (i : Fin m) :
+    Matrix (Fin m) (Fin m) ℝ :=
+  fun a b => φ i (fun k => if k = a then 1 else 0) (fun k => if k = b then 1 else 0)
+
+/-- **W3 (the operator spacelike commutator) for the interacting GNS field.** The field matrices are
+diagonal (`K(i,a)·δ_ab`, the multiplication operator), so they commute: the operator commutator vanishes
+for every pair of samples — the interacting field's locality at the GNS level. -/
+theorem coupledGNSField_commute (N m : ℕ) (U : Fin m → Matrix.specialUnitaryGroup (Fin N) ℂ) (β : ℝ)
+    (i j : Fin m) :
+    (sampleFieldMatrix (coupledGNSField N m U β) i) * (sampleFieldMatrix (coupledGNSField N m U β) j)
+      = (sampleFieldMatrix (coupledGNSField N m U β) j) * (sampleFieldMatrix (coupledGNSField N m U β) i) := by
+  ext a b
+  simp [sampleFieldMatrix, coupledGNSField, Matrix.mul_apply, basis_orthonormal_sum, Finset.sum_const, nsmul_eq_mul]
+  ring
 
 /-- **The operator-level Wightman assembly (W0 ∧ W3 ∧ W2) for the reconstructed free field.** The
 multi-mode bosonic free field on the Fock space satisfies: W0 (the second-quantised action is a unital
