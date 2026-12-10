@@ -1658,6 +1658,17 @@ theorem vectorReflection_unitary :
     ∀ x y : Fin 4 → ℝ, ∑ μ : Fin 4, (vectorReflection x) μ * (vectorReflection y) μ = ∑ μ : Fin 4, x μ * y μ :=
   rotation_orthogonal vectorReflection vectorReflection_norm
 
+/-- **The translation is not Euclidean-orthogonal** (the concrete no-go). The non-compact Poincaré part
+(the translation) does not preserve the Euclidean inner product — a translation by `1` in every component
+sends the zero vector to a non-zero vector, so `⟨x+1, y+1⟩ ≠ ⟨x, y⟩`. This is why the full Poincaré
+representation needs the Wigner positive-energy inner: there is no finite-dimensional unitary
+representation of the non-compact Poincaré group. -/
+theorem translation_not_orthogonal :
+    ¬ (∀ x y : Fin 4 → ℝ, ∑ μ : Fin 4, (x μ + 1) * (y μ + 1) = ∑ μ : Fin 4, x μ * y μ) := by
+  intro h
+  have h0 := h (fun _ : Fin 4 => 0) (fun _ : Fin 4 => 0)
+  norm_num at h0
+
 /-- **The operator-level Wightman assembly (W0 ∧ W3 ∧ W2) for the reconstructed free field.** The
 multi-mode bosonic free field on the Fock space satisfies: W0 (the second-quantised action is a unital
 representation, and the reflection acts unitarily on the one-particle inner product), W3 (the operator
