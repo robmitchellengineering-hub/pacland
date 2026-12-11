@@ -50,4 +50,17 @@ theorem boost11_det_one (ρ : ℝ) : (boost11 ρ).det = 1 := by
   ring_nf
   exact Real.cosh_sq_sub_sinh_sq ρ
 
+/-- **The image lemma**: a bijective continuous linear map (a `ContinuousLinearEquiv`) sends the whole
+space to the whole space. This is the `e '' univ = univ` fact the change-of-variables needs. -/
+theorem continuousLinearEquiv_image_univ
+    (e : (EuclideanSpace ℝ (Fin 4)) ≃L[ℝ] (EuclideanSpace ℝ (Fin 4))) :
+    e '' Set.univ = Set.univ := by
+  ext y
+  constructor
+  · intro hy
+    exact Set.mem_univ y
+  · intro hy
+    refine ⟨e.symm y, Set.mem_univ _, ?_⟩
+    simp [e.apply_symm_apply]
+
 end QM
