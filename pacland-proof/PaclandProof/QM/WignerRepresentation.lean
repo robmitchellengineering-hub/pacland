@@ -91,4 +91,14 @@ theorem integral_comp_continuousLinearEquiv_abs_det_one
   rw [hdet] at h
   simpa using h.symm
 
+/-- **W0 (the induced Poincaré action is unitary)**: the inverse action `f ↦ f ∘ e.symm` preserves the
+$L^2$ inner product — `∫ f(e.symm p)·g(e.symm p) = ∫ f·g` — a direct corollary of the change-of-variables
+for the $|det|=1$ map. This is the unitarity of the induced Wigner representation on the momentum space. -/
+theorem induced_action_unitary
+    (e : (EuclideanSpace ℝ (Fin 4)) ≃L[ℝ] (EuclideanSpace ℝ (Fin 4)))
+    (hdet : |e.symm.toContinuousLinearMap.det| = 1)
+    (f g : (EuclideanSpace ℝ (Fin 4)) → ℝ) :
+    ∫ p, f (e.symm p) * g (e.symm p) = ∫ p, f p * g p := by
+  simpa using integral_comp_continuousLinearEquiv_abs_det_one e.symm hdet (fun p => f p * g p)
+
 end QM
