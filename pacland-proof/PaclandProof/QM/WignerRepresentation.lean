@@ -63,4 +63,32 @@ theorem continuousLinearEquiv_image_univ
     refine ⟨e.symm y, Set.mem_univ _, ?_⟩
     simp [e.apply_symm_apply]
 
+/-- **The determinant coercion**: the `ContinuousLinearMap.det` of a `ContinuousLinearEquiv` equals its
+`LinearEquiv.det` coerced to the scalar. Definitional (the reducible `ContinuousLinearMap.det` unfolds to
+`LinearMap.det` of the underlying linear map). -/
+theorem continuousLinearEquiv_det_coercion
+    (e : (EuclideanSpace ℝ (Fin 4)) ≃L[ℝ] (EuclideanSpace ℝ (Fin 4))) :
+    e.toContinuousLinearMap.det = ((e.toLinearEquiv.det : ℝˣ) : ℝ) := by
+  dsimp [ContinuousLinearMap.det]
+
+/-- **The change-of-variables for a `|det| = 1` continuous linear equivalence**: the Lebesgue measure is
+invariant, `∫ g(e x) dvol = ∫ g x dvol`. This is the general Wigner change-of-variables — the non-isometry
+`det = 1` map preserves the Lebesgue measure (via `integral_image_eq_integral_abs_det_fderiv_smul`). -/
+theorem integral_comp_continuousLinearEquiv_abs_det_one
+    (e : (EuclideanSpace ℝ (Fin 4)) ≃L[ℝ] (EuclideanSpace ℝ (Fin 4)))
+    (hdet : |e.toContinuousLinearMap.det| = 1) (g : (EuclideanSpace ℝ (Fin 4)) → ℝ) :
+    ∫ x, g (e x) = ∫ x, g x := by
+  have h := MeasureTheory.integral_image_eq_integral_abs_det_fderiv_smul
+    (μ := (volume : Measure (EuclideanSpace ℝ (Fin 4))))
+    (f := fun x => e x) (f' := fun _ => e.toContinuousLinearMap)
+    (s := Set.univ) (hs := MeasurableSet.univ)
+    (hf' := fun x hx => (e.toContinuousLinearMap.hasFDerivAt).hasFDerivWithinAt)
+    (hf := by
+      intro x hx y hy hxy
+      exact e.injective hxy)
+    (g := g)
+  rw [continuousLinearEquiv_image_univ e] at h
+  rw [hdet] at h
+  simpa using h.symm
+
 end QM
