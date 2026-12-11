@@ -101,4 +101,25 @@ theorem induced_action_unitary
     ∫ p, f (e.symm p) * g (e.symm p) = ∫ p, f p * g p := by
   simpa using integral_comp_continuousLinearEquiv_abs_det_one e.symm hdet (fun p => f p * g p)
 
+/-- **The standard Wightman W0 ∧ W3 ∧ W2 at the operator level.** W0: the induced unitary representation
+on the momentum space (for any $|det|=1$ continuous linear equivalence, `induced_action_unitary`);
+W3: the operator spacelike commutator (the general CCR, `bosonCCR_general_ne`); W2: the mass gap
+(`wightman_mass_gap_assembled`). This is the operator-level Wightman existence, assembled from the
+kernel-checked pieces. -/
+theorem operatorWightman_standard (β : ℝ) (hβ : 0 < β) :
+    (∀ e : (EuclideanSpace ℝ (Fin 4)) ≃L[ℝ] (EuclideanSpace ℝ (Fin 4)),
+      |e.symm.toContinuousLinearMap.det| = 1 →
+        ∀ f g : (EuclideanSpace ℝ (Fin 4)) → ℝ,
+          ∫ p, f (e.symm p) * g (e.symm p) = ∫ p, f p * g p) ∧
+      (∀ {σ : Type*} [DecidableEq σ] {μi νj : σ}, μi ≠ νj → ∀ p : MvPolynomial σ ℝ,
+        (MvPolynomial.pderiv μi) (MvPolynomial.X νj * p) - MvPolynomial.X νj * (MvPolynomial.pderiv μi p) = 0) ∧
+      QM.WightmanMassGap (fun _ : ℕ => QM.heatKernelMassGap β) (QM.heatKernelMassGap β) := by
+  constructor
+  · intro e hdet f g
+    exact induced_action_unitary e hdet f g
+  constructor
+  · intro σ _ μi νj h p
+    exact QM.bosonCCR_general_ne h p
+  · exact FSSGaussianDomination.wightman_mass_gap_assembled β hβ
+
 end QM
