@@ -36,4 +36,18 @@ theorem reflection_measurePreserving :
     MeasurePreserving (fun x : EuclideanSpace ℝ (Fin 4) => -x) volume volume :=
   LinearIsometryEquiv.measurePreserving (LinearIsometryEquiv.neg ℝ)
 
+/-- **The 1+1 Lorentz boost** `[[cosh ρ, sinh ρ], [sinh ρ, cosh ρ]]` — the non-compact Poincaré
+transformation that is *not* an isometry. -/
+noncomputable def boost11 (ρ : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=
+  !![Real.cosh ρ, Real.sinh ρ; Real.sinh ρ, Real.cosh ρ]
+
+/-- **The 1+1 boost has determinant 1** — `cosh² ρ − sinh² ρ = 1`. This is the algebraic input for the
+boost's measure-preservation (the non-isometry `det = 1` change-of-variables). -/
+theorem boost11_det_one (ρ : ℝ) : (boost11 ρ).det = 1 := by
+  dsimp [boost11]
+  rw [Matrix.det_fin_two]
+  simp
+  ring_nf
+  exact Real.cosh_sq_sub_sinh_sq ρ
+
 end QM
