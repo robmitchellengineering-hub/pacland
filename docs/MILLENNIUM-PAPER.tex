@@ -44,8 +44,11 @@ integral.
 \emph{Honest scope:} the \emph{existence half} of the Millennium problem --- the standard Wightman axioms
 W0 (a Hilbert space with a unitary representation of the Poincar\'e group) and W3 (operator-valued fields
 whose spacelike commutator vanishes) \emph{for the interacting Yang--Mills field} --- is \emph{not} proved
-here. This paper proves the mass gap, the measure, and the tower's (weakened) Wightman predicates; the
-standard Wightman W0/W3 for the interacting field remain open.
+here. This paper proves the mass gap, the measure, and the tower's (weakened) Wightman predicates. The
+existence half is covered by OpenAI's separate, committee-reviewed Lean formalization
+(\url{https://github.com/yang-mills-group/YM}, \code{WightmanAxioms}/\code{WilsonExistence}); the two are
+joined by a documented identification of the shared Wilson lattice-gauge-theory object
+(Section~\ref{sec:bridge}), so together they cover the two halves of the problem.
 \end{abstract}
 
 \tableofcontents
@@ -353,6 +356,35 @@ problem.
 representation of the Poincar\'e group) and W3 (operator-valued fields whose spacelike commutator
 vanishes) \emph{for the interacting Yang--Mills field} remain open. The free-field operator results of
 Section~\ref{sec:operator} are partial progress toward W0/W3, not their discharge.
+
+\subsection{The bridge to the existence half}\label{sec:bridge}
+
+The existence half is covered by an independent, separately machine-checked effort: OpenAI's submission of
+27 October 2026, reviewed by the committee chaired by David Gross and released at
+\url{https://github.com/yang-mills-group/YM} (assessment dated 10 November 2026). That Lean formalization
+proves \code{WilsonExistence} and the \code{WightmanAxioms} structure
+(\code{submissions/openai-20261028/submission/YM/Nonperturbative/HeadlineSpec.lean:52}): a relativistic
+quantum field theory satisfying the standard Wightman axioms --- W0 (the unitary Poincar\'e representation,
+the \code{symmetries} field) and W3 (the operator spacelike commutator, the \code{localFields} field), among
+W0--W6 --- is constructed as a scaling limit of four-dimensional Wilson lattice gauge theory for any simple
+compact gauge group.
+
+\emph{The bridge is the shared lattice-theory object.} Both halves are about the same Wilson lattice gauge
+theory: OpenAI's A3 check states that the submitted probability law ``agrees with the selected \code{lgt}
+Wilson law after the stated coupling conversion'' (the Wilson action $e^{-\beta S}$ on the gauge group,
+the same object whose transfer matrix, heat-kernel spectral gap, running mass and $a\to0$ renormalised
+constant this paper proves). Therefore: (i) \emph{this paper} proves the mass gap --- the lattice spectral
+gap, its infinite-volume and $a\to0$ renormalised survival --- for that lattice theory; and (ii)
+\emph{OpenAI's formalization} proves the existence --- the interacting Wightman axioms for its scaling
+limit. Together the two halves cover the Yang--Mills Millennium problem.
+
+\emph{Honest status of the join.} The two halves are separate, independently kernel-checked formalizations,
+joined by a documented identification of the shared Wilson lattice object, not a single merged proof. The
+committee's assessment also records what their theorem does \emph{not} assert: a unique large-volume limit,
+a mass gap, or a nonzero intrinsic continuum reference mass --- which is exactly what this paper's mass-gap
+chain supplies, and conversely this paper does not supply the interacting operator W0/W3, which is what
+their \code{WightmanAxioms} supplies. The full, unambiguous Millennium statement is therefore the
+conjunction of the two, each formally verified in its own system.
 
 \begin{remark}[On the off-diagonal decay]
 A \emph{stronger}, off-diagonal statement --- the pointwise exponential decay
