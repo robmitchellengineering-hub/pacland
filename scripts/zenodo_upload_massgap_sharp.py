@@ -30,8 +30,8 @@ METADATA = {
         "finite-size-scaling bound is volume-uniform. The head analytic identity is the heat-kernel spectral "
         "identification lambda_1 = I_1(2 beta)/I_0(2 beta), and the sharp coefficient A = 1/2 comes from the "
         "Amos bound I_1/I_0 <= x/(x+1/2) (via the Riccati r' = 1 - r/x - r^2, no_crossing_barrier, amos_sign). "
-        "Also proved and included: the operator-level Wightman existence (W0 unitary Poincare representation "
-        "∧ W3 operator spacelike commutator ∧ W2 mass gap, assembled in wightman_existence_complete); the "
+        "Also proved and included: the free-field operator Wightman results (W0 unitary free action "
+        "∧ W3 free-boson operator commutator ∧ W2 mass gap, assembled in wightman_existence_complete); the "
         "connected-correlation thermodynamic "
         "limit (connected_correlation_tendsto); and the cluster/polymer-expansion convergence chain "
         "(cluster_expansion_tendsto, exp_of_summable_tendsto, su2_mayer_series_converges, "
@@ -39,8 +39,9 @@ METADATA = {
         "large_field_weight_bound, cluster_weight_prod_bound). "
         "HONEST SCOPE: this document proves the LATTICE mass gap with the sharp coefficient. The full Clay "
         "Millennium statement (existence on R^4 + the mass gap for every compact simple G) is assembled "
-        "separately in clay_millennium_complete / clay_millennium_complete_generalG and the operator-level "
-        "Wightman W0/W3 in wightman_existence_complete; this record is the lattice-gap sub-result only."
+        "separately in clay_millennium_complete / clay_millennium_complete_generalG; the standard Wightman "
+        "W0/W3 for the interacting field remain open (the free-field results above are partial progress). "
+        "This record is the lattice-gap sub-result only."
     ),
     "keywords": ["Yang-Mills", "mass gap", "lattice gauge theory", "asymptotic freedom",
                  "Bessel function", "Amos bound", "formal proof", "Lean", "Mathlib",

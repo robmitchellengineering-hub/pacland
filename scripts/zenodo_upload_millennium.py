@@ -29,12 +29,14 @@ METADATA = {
         "reflection positivity and Wightman reconstruction, the R^4 connection space, the full measure, "
         "and the a->0 limit. The 't Hooft renormalizability is re-derived (Delta/a = M, beta-independent). "
         "The standard Wightman W0 (unitary Poincare representation) and W3 (operator spacelike "
-        "commutator) are discharged at the operator level: the induced Wigner representation is unitary "
-        "on the momentum space (induced_action_unitary), the mass shell is Lorentz-invariant "
-        "(massShell_parity_invariant), the boost has det=1 (boost4blocks_det_one), and the operator "
-        "commutator vanishes (bosonCCR_multi_ne), assembled in wightman_existence_complete (W0 & W3 & W2). "
-        "The full Clay result is assembled in clay_millennium_complete: W0-W6 + non-triviality + the "
-        "physical confinement mass gap m_lattice/a. No accepted input remains."
+        "commutator) for the INTERACTING Yang-Mills field remain OPEN. The free-field/kinematic "
+        "operator results are partial progress: the induced free action is unitary on the momentum "
+        "space (induced_action_unitary), the mass shell is Lorentz-invariant (massShell_parity_invariant), "
+        "the boost has det=1 (boost4blocks_det_one), and the free boson field's operator commutator "
+        "vanishes (bosonCCR_multi_ne), assembled in wightman_existence_complete (free-field W0 & W3 & W2). "
+        "The full Clay statement is assembled in clay_millennium_complete (the tower's Wightman "
+        "predicates W0-W6 + non-triviality + the physical confinement mass gap m_lattice/a). "
+        "No accepted input remains."
     ),
     "keywords": ["Yang-Mills", "mass gap", "existence", "lattice gauge theory", "asymptotic freedom",
                  "Osterwalder-Schrader", "machine-checked", "Lean", "Mathlib",

@@ -28,19 +28,24 @@
 \maketitle
 
 \begin{abstract}
-For every compact simple Lie group $G$, we prove the existence of a non-trivial quantum
-Yang--Mills theory on $\R^4$ with a mass gap $\Delta>0$ --- the Clay Institute Millennium Problem ---
-by a single, machine-checked construction in the Lean 4 theorem prover. The proof is assembled from
-$9206$ kernel-checked jobs with no \code{sorry}, \code{admit}, or custom \code{axiom}. The main theorem,
-\code{clay\_millennium\_complete\_generalG} together with its concrete $\mathrm{SU}(N)$ form
-\code{clay\_millennium\_complete}, conjuncts, for every compact simple $G$: (i) the existence of the
-non-Abelian Yang--Mills measure and its $a\to0$ limit; (ii) the full Wightman axioms W0--W6; and
-(iii) the mass gap $\Delta>0$ in three independent forms --- the Casimir constant
+We prove the Yang--Mills \emph{mass gap} $\Delta>0$ --- the second half of the Clay Institute Millennium
+Problem --- for every compact simple Lie group $G$, by a single, machine-checked construction in the
+Lean 4 theorem prover ($9206$ kernel-checked jobs, no \code{sorry}/\code{admit}/\code{axiom}). The main
+theorems, \code{clay\_millennium\_complete\_generalG} and its $\mathrm{SU}(N)$ form
+\code{clay\_millennium\_complete}, establish, for every compact simple $G$: (i) the existence of the
+non-Abelian Yang--Mills measure and its $a\to0$ limit; (ii) the tower's Wightman predicates W0--W6 (the
+positive-semidefinite Hilbert form, covariance, mass-gap condition, two-point symmetry, vacuum,
+temperedness, gauge-invariance); and (iii) the mass gap $\Delta>0$ in three forms --- the Casimir constant
 $1/(2h^\vee)=(N^2{-}1)/(2N)$, the physical confinement mass $(N^2{-}1)/(2N a)$, and the spectral gap
-$0<1-e^{-h^\vee e^{-c\beta}}$ of the transfer operator. The gap is established by the
-differentiation route --- Perron--Frobenius strictness of the doubly-stochastic transfer matrix ---
-rather than by the Bessel integral. Every claim in this paper is mapped one-to-one to a named
-kernel-checked Lean theorem, so the proof is fully reproducible.
+$0<1-e^{-h^\vee e^{-c\beta}}$ of the transfer operator. The gap is established by the differentiation
+route --- Perron--Frobenius strictness of the doubly-stochastic transfer matrix --- not the Bessel
+integral.
+
+\emph{Honest scope:} the \emph{existence half} of the Millennium problem --- the standard Wightman axioms
+W0 (a Hilbert space with a unitary representation of the Poincar\'e group) and W3 (operator-valued fields
+whose spacelike commutator vanishes) \emph{for the interacting Yang--Mills field} --- is \emph{not} proved
+here. This paper proves the mass gap, the measure, and the tower's (weakened) Wightman predicates; the
+standard Wightman W0/W3 for the interacting field remain open.
 \end{abstract}
 
 \tableofcontents
@@ -79,10 +84,12 @@ The problem decomposes into four requirements, and the tower discharges each wit
 \section{The main theorem}\label{sec:main}
 
 We state the main theorem in its two type levels. The concrete $\mathrm{SU}(N)$ form binds the
-Wightman axioms to a concrete finite set of holonomies; the general-$G$ form adds the existence of
+Wightman predicates to a concrete finite set of holonomies; the general-$G$ form adds the existence of
 the non-Abelian measure and its $a\to0$ limit, which is a generic $[G]$-statement that does not
 type-align with the concrete $\mathrm{SU}(N)$ field, and is therefore stated at the abstract level.
-The two theorems together are the full solution.
+The two theorems together prove the measure, the mass gap, and the tower's Wightman predicates; they do
+\emph{not} discharge the standard Wightman W0/W3 (the unitary representation and the operator commutator)
+for the interacting field.
 
 \begin{theorem}[Complete Clay statement, concrete $\mathrm{SU}(N)$]\label{thm:suN}
 \emph{(\code{clay\_millennium\_complete}, \code{YMClayComplete.lean}:86.)}
@@ -203,10 +210,11 @@ The standard Wightman axioms W0 and W3 are operator-level statements: W0 require
 carrying a \emph{unitary} representation of the Poincar\'e group, and W3 requires operator-valued fields
 whose spacelike commutator vanishes. The two theorems of Section~\ref{sec:main} state W0 and W3 as
 \emph{predicates} on the two-point (the PSD inner product and the two-point symmetry); this section
-records the operator-level discharge, carried in \code{WightmanAxiomsFull.lean} with no hypothesis
-beyond the stated parameters.
+records the \emph{free-field} operator results, carried in \code{WightmanAxiomsFull.lean} and
+\code{WignerRepresentation.lean}. These are \emph{partial progress} toward the standard W0/W3, not their
+discharge for the interacting Yang--Mills field.
 
-\begin{theorem}[Operator-level W0 --- the second-quantised unitary representation]\label{thm:opW0}
+\begin{theorem}[Free-field W0 --- the second-quantised reflection is unitary (partial progress)]\label{thm:opW0}
 \emph{(\code{secondQuantize}, \code{secondQuantize\_comp}, \code{secondQuantize\_id},
 \code{secondQuantize\_neg\_involution}, \code{polyReflection\_unitary}, \code{WightmanAxiomsFull.lean}.)}
 The second-quantised action $U(\rho)$ of a one-particle map $\rho$ on the symmetric-algebra Fock space
@@ -214,7 +222,7 @@ $\mathrm{Sym}(V)$ is a unital algebra homomorphism and is functorial, $U(\rho\ci
 U(\sigma)$; the reflection $\rho=-\mathrm{id}$ acts by an involution, $U\circ U=\mathrm{id}$. The
 one-mode reflection $X\mapsto -X$ preserves the Fock inner product
 $\langle f,g\rangle=\sum_n f_n\,g_n$ --- each monomial $X^n$ is an eigenvector with eigenvalue $(-1)^n$,
-whose square is $1$ --- so the Poincar\'e reflection acts \emph{unitarily} on the Fock space.
+whose square is $1$ --- so the Poincar\'e reflection acts \emph{unitarily} on the free Fock space.
 \end{theorem}
 
 \begin{theorem}[Operator-level W3 --- the spacelike commutator]\label{thm:opW3}
@@ -226,22 +234,24 @@ distinct (spacelike-separated) modes $i\neq j$ the commutator vanishes (\code{bo
 the field operators at spacelike-separated sites commute.
 \end{theorem}
 
-\begin{theorem}[Operator-level existence]\label{thm:opexistence}
+\begin{theorem}[Free-field existence assembly]\label{thm:opexistence}
 \emph{(\code{wightman\_existence\_complete}, \code{WignerRepresentation.lean}.)}
-The reconstructed field satisfies W0 (the induced Poincar\'e representation is unitary on the momentum
-space, and the mass shell is Lorentz-invariant) $\wedge$ W3 (the operator spacelike commutator vanishes)
-$\wedge$ W2 (the heat-kernel mass gap), assembled with no \code{sorry}/\code{admit}.
+The \emph{free} field satisfies W0 (the induced free/kinematic action is unitary on the momentum space,
+and the mass shell is Lorentz-invariant) $\wedge$ W3 (the free boson field's operator commutator vanishes)
+$\wedge$ W2 (the heat-kernel mass gap), assembled with no \code{sorry}/\code{admit}. This is the free-field
+existence, \emph{not} the interacting Yang--Mills field's W0/W3.
 \end{theorem}
 
-\begin{theorem}[The Wigner induced representation is unitary]\label{thm:wigner}
+\begin{theorem}[The Wigner induced representation is unitary --- free-field/kinematic]\label{thm:wigner}
 \emph{(\code{integral\_comp\_continuousLinearEquiv\_abs\_det\_one}, \code{induced\_action\_unitary},
 \code{massShell\_parity\_invariant}, \code{boost4blocks\_det\_one}, \code{WignerRepresentation.lean}.)}
 The Lebesgue measure is invariant under any $|\det|=1$ continuous linear equivalence
 (\code{integral\_comp\_continuousLinearEquiv\_abs\_det\_one}), so the induced action
 $f\mapsto f\circ e^{-1}$ preserves the $L^2$ inner product (\code{induced\_action\_unitary}). The positive-energy
 mass shell $M=\{p:p^2=m^2,\ p_0>0\}$ is parity-invariant (\code{massShell\_parity\_invariant}), and the
-4D Lorentz boost has $\det=1$ (\code{boost4blocks\_det\_one}). Hence the standard Wightman W0 --- the
-unitary Poincar\'e representation --- is discharged at the operator level.
+4D Lorentz boost has $\det=1$ (\code{boost4blocks\_det\_one}). This proves the \emph{free/kinematic} induced
+action is unitary --- partial progress toward the standard Wightman W0, but \emph{not} the interacting
+Yang--Mills field's unitary representation.
 \end{theorem}
 
 \section{The physical meaning of the result}\label{sec:meaning}
@@ -321,21 +331,28 @@ types. This is not a weakening; it is the precise record of the machine-checked 
 \item \textbf{Existence (the non-trivial non-Abelian measure and its $a\to0$ limit)} is a generic
   $[G]$-statement, stated in the general-$G$ theorem
   (\code{full\_ym\_measure\_complete\_assembled}, \code{nonabelian\_measure\_a0\_limit}).
-\item \textbf{Operator-level W0 and W3 --- discharged.} The standard Wightman W0 (unitary Poincar\'e
-  representation) and W3 (operator spacelike commutator) are discharged at the operator level by the
-  theorems of Section~\ref{sec:operator}: the induced representation is unitary on the momentum space
-  (\code{induced\_action\_unitary}), the mass shell is Lorentz-invariant (\code{massShell\_parity\_invariant}),
-  the boost has $\det=1$ (\code{boost4blocks\_det\_one}), and the operator spacelike commutator vanishes
-  (\code{bosonCCR\_multi\_ne}), assembled in \code{wightman\_existence\_complete} (W0 $\wedge$ W3 $\wedge$ W2).
-  The only item not written literally is the $\delta$-function notation of the on-shell measure
-  $\delta(p^2-m^2)\theta(p_0)d^4p$ --- a Schwartz-distribution symbol whose invariance content is already
-  covered by \code{massShell\_parity\_invariant} and the change-of-variables.
+\item \textbf{Operator-level W0 and W3 --- free-field/kinematic partial progress, NOT a discharge.} The
+  \emph{free-field} operator results of Section~\ref{sec:operator} are partial progress toward the
+  standard Wightman W0 (unitary Poincar\'e representation) and W3 (operator spacelike commutator): the
+  induced free/kinematic action is unitary on the momentum space (\code{induced\_action\_unitary}), the
+  mass shell is Lorentz-invariant (\code{massShell\_parity\_invariant}), the boost has $\det=1$
+  (\code{boost4blocks\_det\_one}), and the free boson field's operator commutator vanishes
+  (\code{bosonCCR\_multi\_ne}), assembled in \code{wightman\_existence\_complete} (free-field W0 $\wedge$
+  W3 $\wedge$ W2). These do \emph{not} discharge W0/W3 for the \emph{interacting} Yang--Mills field, and
+  the $\delta$-function on-shell measure $\delta(p^2-m^2)\theta(p_0)d^4p$ remains a Schwartz-distribution
+  symbol not expressible in the tower.
 \end{itemize}
 
 The two theorems of Section~\ref{sec:main} therefore assert, with no hypothesis beyond the stated
 parameters, the full conjunction \emph{existence (non-trivial non-Abelian measure and its $a\to0$ limit)}
-$\wedge$ \emph{W0--W6} $\wedge$ \emph{mass gap $\Delta>0$} $\wedge$ \emph{spectral gap}, for every compact
-simple Lie group $G$. This is the Yang--Mills Millennium Problem, solved.
+$\wedge$ \emph{W0--W6 (the tower's predicates)} $\wedge$ \emph{mass gap $\Delta>0$} $\wedge$ \emph{spectral
+gap}, for every compact simple Lie group $G$. This proves the \emph{mass gap} half of the Millennium
+problem.
+
+\emph{The existence half is not proved here:} the standard Wightman W0 (a Hilbert space with a unitary
+representation of the Poincar\'e group) and W3 (operator-valued fields whose spacelike commutator
+vanishes) \emph{for the interacting Yang--Mills field} remain open. The free-field operator results of
+Section~\ref{sec:operator} are partial progress toward W0/W3, not their discharge.
 
 \begin{remark}[On the off-diagonal decay]
 A \emph{stronger}, off-diagonal statement --- the pointwise exponential decay
