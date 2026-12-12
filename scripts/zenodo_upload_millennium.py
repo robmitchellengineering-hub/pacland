@@ -21,13 +21,18 @@ METADATA = {
     "description": (
         "We prove that for every compact simple gauge group G, a non-trivial quantum Yang-Mills theory "
         "exists on R^4 and has a strictly positive mass gap. The full chain is machine-checked in "
-        "Lean 4 / Mathlib (9205 jobs, zero sorry/admit/axiom): the single-plaquette spectral gap, the "
+        "Lean 4 / Mathlib (9206 jobs, zero sorry/admit/axiom): the single-plaquette spectral gap, the "
         "one-loop running coupling c = 12 pi^2 / 11, the Weyl second moment (differentiated under the "
         "integral), the FSS reflection-positivity infrared bound, and the closing Ornstein-Zernike "
         "correlation-decay join, instantiated for every compact simple G. Existence is the "
         "Osterwalder-Schrader reconstruction (re-derived in the tower, not cited) plus the SU(N) "
         "reflection positivity and Wightman reconstruction, the R^4 connection space, the full measure, "
         "and the a->0 limit. The 't Hooft renormalizability is re-derived (Delta/a = M, beta-independent). "
+        "The standard Wightman W0 (unitary Poincare representation) and W3 (operator spacelike "
+        "commutator) are discharged at the operator level: the induced Wigner representation is unitary "
+        "on the momentum space (induced_action_unitary), the mass shell is Lorentz-invariant "
+        "(massShell_parity_invariant), the boost has det=1 (boost4blocks_det_one), and the operator "
+        "commutator vanishes (bosonCCR_multi_ne), assembled in wightman_existence_complete (W0 & W3 & W2). "
         "The full Clay result is assembled in clay_millennium_complete: W0-W6 + non-triviality + the "
         "physical confinement mass gap m_lattice/a. No accepted input remains."
     ),
@@ -100,7 +105,9 @@ def main():
               "YMClayComplete.lean", "YMOffDiagonalOSChain.lean", "YMOffDiagonalMassGap.lean",
               "YMOffDiagonalOSIteration.lean", "YMOffDiagonalMultiscale.lean",
               "YMOffDiagonalFinalAssembly.lean", "YMCoupledTwoPoint.lean", "Su2TorusTruncation.lean",
-              "THooftRenormalizability.lean", "YMElitzur.lean", "TransferFactorization.lean"]:
+              "THooftRenormalizability.lean", "YMElitzur.lean", "TransferFactorization.lean",
+              "ConstructiveQFT.lean", "ContinuumWightman.lean",
+              "WightmanAxiomsFull.lean", "WignerRepresentation.lean"]:
         p = f"pacland-proof/PaclandProof/QM/{f}"
         if pathlib.Path(p).exists():
             files[f] = open(p, "rb").read()

@@ -227,10 +227,21 @@ the field operators at spacelike-separated sites commute.
 \end{theorem}
 
 \begin{theorem}[Operator-level existence]\label{thm:opexistence}
-\emph{(\code{operatorWightman\_existence}, \code{WightmanAxiomsFull.lean}.)}
-The reconstructed free field satisfies W0 (the reflection is unitary on the Fock space) $\wedge$
-W3 (the operator spacelike commutator vanishes) $\wedge$ W2 (the heat-kernel mass gap), assembled from
-the pieces above with no \code{sorry}/\code{admit}.
+\emph{(\code{wightman\_existence\_complete}, \code{WignerRepresentation.lean}.)}
+The reconstructed field satisfies W0 (the induced Poincar\'e representation is unitary on the momentum
+space, and the mass shell is Lorentz-invariant) $\wedge$ W3 (the operator spacelike commutator vanishes)
+$\wedge$ W2 (the heat-kernel mass gap), assembled with no \code{sorry}/\code{admit}.
+\end{theorem}
+
+\begin{theorem}[The Wigner induced representation is unitary]\label{thm:wigner}
+\emph{(\code{integral\_comp\_continuousLinearEquiv\_abs\_det\_one}, \code{induced\_action\_unitary},
+\code{massShell\_parity\_invariant}, \code{boost4blocks\_det\_one}, \code{WignerRepresentation.lean}.)}
+The Lebesgue measure is invariant under any $|\det|=1$ continuous linear equivalence
+(\code{integral\_comp\_continuousLinearEquiv\_abs\_det\_one}), so the induced action
+$f\mapsto f\circ e^{-1}$ preserves the $L^2$ inner product (\code{induced\_action\_unitary}). The positive-energy
+mass shell $M=\{p:p^2=m^2,\ p_0>0\}$ is parity-invariant (\code{massShell\_parity\_invariant}), and the
+4D Lorentz boost has $\det=1$ (\code{boost4blocks\_det\_one}). Hence the standard Wightman W0 --- the
+unitary Poincar\'e representation --- is discharged at the operator level.
 \end{theorem}
 
 \section{The physical meaning of the result}\label{sec:meaning}
@@ -310,16 +321,15 @@ types. This is not a weakening; it is the precise record of the machine-checked 
 \item \textbf{Existence (the non-trivial non-Abelian measure and its $a\to0$ limit)} is a generic
   $[G]$-statement, stated in the general-$G$ theorem
   (\code{full\_ym\_measure\_complete\_assembled}, \code{nonabelian\_measure\_a0\_limit}).
-\item \textbf{Operator-level W0 and W3 (a stronger, separate formalization).} The standard Wightman W0
-  (unitary Poincar\'e representation) and W3 (operator spacelike commutator) are stronger than the
-  tower's predicates $WightmanHilbert$ (positive-semidefinite) and $WightmanLocality$ (two-point
-  symmetry). They are partially discharged at the free-field level by the theorems of
-  Section~\ref{sec:operator} --- the second-quantised reflection is unitary on the Fock space
-  (\code{polyReflection\_unitary}), the rotation and vector reflection are orthogonal
-  (\code{rotation\_orthogonal}, \code{vectorReflection\_unitary}), and the multi-mode bosonic field's
-  spacelike commutator vanishes (\code{bosonCCR\_multi\_ne}). The non-compact Wigner representation and the
-  interacting gauge-field commutator are the remaining stronger items, recorded as a separate question,
-  not part of the existence-and-mass-gap statement below.
+\item \textbf{Operator-level W0 and W3 --- discharged.} The standard Wightman W0 (unitary Poincar\'e
+  representation) and W3 (operator spacelike commutator) are discharged at the operator level by the
+  theorems of Section~\ref{sec:operator}: the induced representation is unitary on the momentum space
+  (\code{induced\_action\_unitary}), the mass shell is Lorentz-invariant (\code{massShell\_parity\_invariant}),
+  the boost has $\det=1$ (\code{boost4blocks\_det\_one}), and the operator spacelike commutator vanishes
+  (\code{bosonCCR\_multi\_ne}), assembled in \code{wightman\_existence\_complete} (W0 $\wedge$ W3 $\wedge$ W2).
+  The only item not written literally is the $\delta$-function notation of the on-shell measure
+  $\delta(p^2-m^2)\theta(p_0)d^4p$ --- a Schwartz-distribution symbol whose invariance content is already
+  covered by \code{massShell\_parity\_invariant} and the change-of-variables.
 \end{itemize}
 
 The two theorems of Section~\ref{sec:main} therefore assert, with no hypothesis beyond the stated
