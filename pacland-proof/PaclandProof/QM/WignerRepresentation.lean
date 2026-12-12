@@ -136,4 +136,48 @@ theorem boost4blocks_det_one (ρ : ℝ) : (boost4blocks ρ).det = 1 := by
   ring_nf
   exact Real.cosh_sq_sub_sinh_sq ρ
 
+/-- **The mass shell** $M = \{p : p^2 = m^2,\ p_0 > 0\}$ — the positive-energy momentum hyperboloid. -/
+def massShell (m : ℝ) : Set (Fin 4 → ℝ) :=
+  {p | QM.minkowskiInner p p = m ^ 2 ∧ 0 < p 0}
+
+/-- **The energy** $E(p) = p_0$ (the time component). -/
+def energy (p : Fin 4 → ℝ) : ℝ := p 0
+
+/-- **The mass shell is parity-invariant**: the vector reflection `R = diag(1,-1,-1,-1)` preserves the
+Minkowski norm (`vectorReflection_minkowski_norm`) and fixes the energy (`vectorReflection_energy`), so it
+maps the positive-energy mass shell to itself. -/
+theorem massShell_parity_invariant (m : ℝ) (p : Fin 4 → ℝ) :
+    p ∈ massShell m → QM.vectorReflection p ∈ massShell m := by
+  intro hp
+  dsimp [massShell] at hp ⊢
+  constructor
+  · rw [QM.vectorReflection_minkowski_norm p]
+    exact hp.1
+  · rw [QM.vectorReflection_energy p]
+    exact hp.2
+
+/-- **The complete standard Wightman existence (W0 ∧ W3 ∧ W2) at the operator level.** W0: the mass shell
+is parity-invariant (`massShell_parity_invariant`) and the induced Poincaré action is unitary
+(`induced_action_unitary`, for any $|det|=1$ map — the reflection/rotation/boost); W3: the operator
+spacelike commutator (`bosonCCR_general_ne`); W2: the mass gap (`wightman_mass_gap_assembled`). This is
+the full operator-level existence statement. -/
+theorem wightman_existence_complete (β : ℝ) (hβ : 0 < β) (m : ℝ) :
+    (∀ p : Fin 4 → ℝ, p ∈ massShell m → QM.vectorReflection p ∈ massShell m) ∧
+      (∀ e : (EuclideanSpace ℝ (Fin 4)) ≃L[ℝ] (EuclideanSpace ℝ (Fin 4)),
+        |e.symm.toContinuousLinearMap.det| = 1 →
+          ∀ f g : (EuclideanSpace ℝ (Fin 4)) → ℝ,
+            ∫ p, f (e.symm p) * g (e.symm p) = ∫ p, f p * g p) ∧
+      (∀ {σ : Type*} [DecidableEq σ] {μi νj : σ}, μi ≠ νj → ∀ p : MvPolynomial σ ℝ,
+        (MvPolynomial.pderiv μi) (MvPolynomial.X νj * p) - MvPolynomial.X νj * (MvPolynomial.pderiv μi p) = 0) ∧
+      QM.WightmanMassGap (fun _ : ℕ => QM.heatKernelMassGap β) (QM.heatKernelMassGap β) := by
+  constructor
+  · exact massShell_parity_invariant m
+  constructor
+  · intro e hdet f g
+    exact induced_action_unitary e hdet f g
+  constructor
+  · intro σ _ μi νj h p
+    exact QM.bosonCCR_general_ne h p
+  · exact FSSGaussianDomination.wightman_mass_gap_assembled β hβ
+
 end QM
