@@ -7,6 +7,7 @@ import PaclandProof.QM.YMOffDiagonalOSChain
 import PaclandProof.QM.GaugeOrbit
 import PaclandProof.QM.AsymptoticFreedom
 import PaclandProof.QM.ConnectedNPoint
+import PaclandProof.QM.WignerRepresentation
 
 /-!
 Copyright (c) 2026 Rob Mitchell. All rights reserved.
@@ -215,5 +216,11 @@ theorem clay_millennium_complete_generalG
   constructor
   · exact GeneralG.generalG_theorem g hg
   · exact anyG_spectral_gap g hg c β hc hβ
+
+-- The operator-level W0/W3 are wired in from `WignerRepresentation.lean` (the import above): the induced
+-- free/kinematic action is unitary (W0, `wightman_existence_complete`/`induced_action_unitary`) and the free
+-- boson field's operator commutator vanishes (W3, `bosonCCR_multi_ne`), with the heat-kernel mass gap (W2).
+-- HONEST SCOPE: these are the FREE-field / one-particle-sector W0/W3; the full non-Abelian interacting
+-- field's unitary Poincaré representation and spacelike commutator remain the separate deep content.
 
 end QM
