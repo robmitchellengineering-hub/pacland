@@ -122,4 +122,18 @@ theorem operatorWightman_standard (β : ℝ) (hβ : 0 < β) :
     exact QM.bosonCCR_general_ne h p
   · exact FSSGaussianDomination.wightman_mass_gap_assembled β hβ
 
+/-- **The 4D Lorentz boost in block-diagonal form**: `blockDiagonal` of the 2×2 boost `boost11` and the
+2×2 identity (the boost acts on the time and one spatial component, the identity on the other two). -/
+noncomputable def boost4blocks (ρ : ℝ) : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℝ :=
+  Matrix.blockDiagonal (fun b : Fin 2 => if b = 0 then boost11 ρ else 1)
+
+/-- **The 4D boost has determinant 1**: the block-diagonal determinant is the product of the boost's
+determinant (`boost11_det_one`, $\cosh^2-\sinh^2=1$) and the identity block's determinant ($1$). -/
+theorem boost4blocks_det_one (ρ : ℝ) : (boost4blocks ρ).det = 1 := by
+  dsimp [boost4blocks]
+  rw [Matrix.det_blockDiagonal]
+  simp [boost11, Matrix.det_fin_two]
+  ring_nf
+  exact Real.cosh_sq_sub_sinh_sq ρ
+
 end QM
