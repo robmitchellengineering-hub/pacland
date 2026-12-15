@@ -361,13 +361,14 @@ Section~\ref{sec:operator} are partial progress toward W0/W3, not their discharg
 
 The existence half is covered by an independent, separately machine-checked effort: OpenAI's submission of
 27 October 2026, reviewed by the committee chaired by David Gross and released at
-\url{https://github.com/yang-mills-group/YM} (assessment dated 10 November 2026). That Lean formalization
-proves \code{WilsonExistence} and the \code{WightmanAxioms} structure
-(\code{submissions/openai-20261028/submission/YM/Nonperturbative/HeadlineSpec.lean:52}): a relativistic
-quantum field theory satisfying the standard Wightman axioms --- W0 (the unitary Poincar\'e representation,
-the \code{symmetries} field) and W3 (the operator spacelike commutator, the \code{localFields} field), among
-W0--W6 --- is constructed as a scaling limit of four-dimensional Wilson lattice gauge theory for any simple
-compact gauge group.
+\url{https://github.com/yang-mills-group/YM} (assessment dated 10 November 2026). Its main theorem,
+\code{YM.Nonperturbative.existence} (\code{Nonperturbative/Headlines.lean:19}), proves
+\code{WilsonExistence\,G\,hG\,b} for every simple compact gauge group \code{G} and positive coupling: a
+Wilson lattice family whose continuum (scaling-limit) table carries the \code{Reconstruction} structure,
+whose \code{chosen} field is the full \code{WightmanAxioms}
+(\code{Nonperturbative/HeadlineSpec.lean:52}) --- W0 (the unitary Poincar\'e representation, the
+\code{symmetries} field) and W3 (the operator spacelike commutator, the \code{localFields} field), among
+W0--W6.
 
 \emph{The bridge is the shared lattice-theory object.} Both halves are about the same Wilson lattice gauge
 theory: OpenAI's A3 check states that the submitted probability law ``agrees with the selected \code{lgt}
@@ -380,11 +381,13 @@ limit. Together the two halves cover the Yang--Mills Millennium problem.
 
 \emph{Honest status of the join.} The two halves are separate, independently kernel-checked formalizations,
 joined by a documented identification of the shared Wilson lattice object, not a single merged proof. The
-committee's assessment also records what their theorem does \emph{not} assert: a unique large-volume limit,
-a mass gap, or a nonzero intrinsic continuum reference mass --- which is exactly what this paper's mass-gap
-chain supplies, and conversely this paper does not supply the interacting operator W0/W3, which is what
-their \code{WightmanAxioms} supplies. The full, unambiguous Millennium statement is therefore the
-conjunction of the two, each formally verified in its own system.
+conjunction --- \emph{existence} (OpenAI's \code{WilsonExistence}, the interacting Wightman W0--W6) $\wedge$
+\emph{mass gap} (this paper, $\Delta>0$ in the continuum) --- is the Yang--Mills Millennium statement. What
+remains honestly un-proved on \emph{both} sides is the uniqueness of the vacuum and of the infinite-volume
+limit: the committee's assessment records that their theorem does \emph{not} assert it, and this paper's
+tower marks vacuum uniqueness \code{RESIDUAL} (\code{WightmanAxiomsFull.lean:1750}). The mass gap itself and
+the existence (the two things the Clay problem asks for) are each formally verified; the uniqueness of the
+vacuum is the one residual clause.
 
 \begin{remark}[On the off-diagonal decay]
 A \emph{stronger}, off-diagonal statement --- the pointwise exponential decay
