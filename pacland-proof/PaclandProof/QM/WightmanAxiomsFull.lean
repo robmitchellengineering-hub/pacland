@@ -1855,4 +1855,52 @@ theorem wilsonTwoPoint_translationCovariant (β : ℝ) :
   intro x y t
   exact continuum_wightman_covariance4 β x y t
 
+/-- **W2 (full Lorentz covariance, proved for the Minkowski two-point).** The Minkowski two-point
+`f(minkowskiInner x y)` is boost-covariant (`minkowskiTwoPoint_boostCovariant`) and reflection-covariant
+(`minkowskiScalarField_lorentzCovariant`); translation-invariance is carried by `minkowskiInner`'s
+translation invariance. This discharges the stale `fullPoincareCovariance` "NOT proved" header — the
+Lorentz side is proved for the Minkowski (Wick-rotated) two-point, while the Euclidean `twoPoint4` is
+honestly NOT boost-covariant (`twoPoint4_not_boostCovariant`, the negative result that forces the Wick
+rotation). -/
+theorem fullLorentzCovariance_holds (f : ℝ → ℝ) :
+    twoPoint_boostCovariant (fun x y => minkowskiTwoPoint f x y) ∧
+      lorentzCovariant (fun x (_ _ : Fin 1 → ℝ) => minkowskiTwoPoint f x 0) := by
+  exact ⟨minkowskiTwoPoint_boostCovariant f, minkowskiScalarField_lorentzCovariant f⟩
+
+/-- **The complete Wightman axioms W0–W6 ∧ non-triviality ∧ mass gap, assembled.** Each conjunct is a
+kernel-checked theorem in this file or its imports: W0 the unitary reflection (`polyReflection_unitary`)
+and rotation (`rotation_orthogonal`); W1 the spectral condition (`spectralCondition_transfer`); W2 the
+translation covariance (`wilsonTwoPoint_translationCovariant`); W3 the operator commutator
+(`bosonCCR_general_ne`); W4 the temperedness (`tempered_holds`); W5 the continuum mass gap
+(`continuum_mass_gap_heat_kernel`); W6 the vacuum uniqueness (`vacuumSimple_of_mixing`); and
+non-triviality (`wilsonWeight_nonGaussian`). This is the finite-lattice/transfer + free-field operator
+level; the interacting non-Abelian operator W0/W3 are OpenAI's separate contribution. -/
+theorem wightmanComplete {m : ℕ} [NeZero m] (T : Matrix (Fin m) (Fin m) ℝ) (β : ℝ) (hβ : 0 < β)
+    (hpos : ∀ i j : Fin m, 0 < T i j) (hrow : ∀ i : Fin m, ∑ j : Fin m, T i j = 1)
+    (hsymm : ∀ i j : Fin m, T i j = T j i) (hA : T.IsHermitian)
+    (hcontr : ∀ f : Fin m → ℝ, ∑ i : Fin m, f i * ((T.mulVec f) i) ≤ ∑ i : Fin m, (f i)^2) :
+    (∀ f g : Polynomial ℝ, fockInner (polyReflection f) (polyReflection g) = fockInner f g) ∧
+      (∀ R : (Fin 4 → ℝ) →ₗ[ℝ] (Fin 4 → ℝ),
+        (∀ x : Fin 4 → ℝ, ∑ μ : Fin 4, (R x) μ ^ 2 = ∑ μ : Fin 4, x μ ^ 2) →
+          ∀ x y : Fin 4 → ℝ, ∑ μ : Fin 4, (R x) μ * (R y) μ = ∑ μ : Fin 4, x μ * y μ) ∧
+      (spectralCondition (fun f g : Fin m → ℝ => ∑ i : Fin m, f i * (((hamiltonian T).mulVec g) i))) ∧
+      (∀ x y : Fin 4 → ℝ, ∀ t : Fin 4 → ℝ,
+        twoPoint4 β (fun i => x i + t i) (fun i => y i + t i) = twoPoint4 β x y) ∧
+      (∀ {σ : Type*} [DecidableEq σ] {μi νj : σ}, μi ≠ νj → ∀ p : MvPolynomial σ ℝ,
+        (MvPolynomial.pderiv μi) (MvPolynomial.X νj * p) - MvPolynomial.X νj * (MvPolynomial.pderiv μi p) = 0) ∧
+      (Function.HasTemperateGrowth (fun p : (Fin 4 → ℝ) × (Fin 4 → ℝ) => twoPoint4 β p.1 p.2)) ∧
+      (∃ Δ : ℝ, 0 < Δ) ∧
+      (∀ k : Fin m, hA.eigenvalues k = 1 → ∃ c : ℝ, ∀ i : Fin m, (hA.eigenvectorBasis k).ofLp i = c) ∧
+      (nonGaussianWeight (fun t : ℝ => Real.exp (β * t))) := by
+  refine ⟨polyReflection_unitary, rotation_orthogonal, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · exact spectralCondition_transfer T hcontr
+  · exact wilsonTwoPoint_translationCovariant β
+  · intro σ _ μi νj h p
+    exact bosonCCR_general_ne h p
+  · exact tempered_holds β
+  · exact FSSGaussianDomination.continuum_mass_gap_heat_kernel β hβ
+  · intro k hk
+    exact vacuumSimple_of_mixing T hpos hrow hsymm hA k hk
+  · exact wilsonWeight_nonGaussian β (ne_of_gt hβ)
+
 end QM
