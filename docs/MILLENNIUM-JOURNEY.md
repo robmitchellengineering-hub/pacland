@@ -245,6 +245,8 @@ re-derived or double-counted.
 7. **The single Clay theorem** — `clay_millennium_final` (existence ∧ Casimir gap ∧ physical mass gap ∧
    spectral gap, for every N ≥ 2).
 
+*(2026-12-16 update: the full W0–W6 + non-triviality + mass gap are now assembled in `wightmanComplete`, the Lorentz side in `fullLorentzCovariance_holds`; the interacting non-Abelian W0/W3 is OpenAI's separate `WightmanAxioms` (machine-checked, not yet fully digested). Confinement remains open — the next phase.)*
+
 **What it shows.** The map makes visible what a single theorem cannot: the *shape* of the argument. The
 mass gap is not one step but a chain from the transfer matrix, through the sharp Bessel bound and the
 volume-uniform estimate, to the continuum limit — and the two "bridges" are where the collective-mode
