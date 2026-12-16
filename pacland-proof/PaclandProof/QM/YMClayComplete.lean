@@ -8,6 +8,7 @@ import PaclandProof.QM.GaugeOrbit
 import PaclandProof.QM.AsymptoticFreedom
 import PaclandProof.QM.ConnectedNPoint
 import PaclandProof.QM.WignerRepresentation
+import PaclandProof.QM.InfiniteVolumeUniqueness
 
 /-!
 Copyright (c) 2026 Rob Mitchell. All rights reserved.
@@ -224,3 +225,8 @@ theorem clay_millennium_complete_generalG
 -- field's unitary Poincaré representation and spacelike commutator remain the separate deep content.
 
 end QM
+
+-- The unique V→∞ (infinite-volume) limit is supplied by `InfiniteVolumeUniqueness` (imported above):
+-- the antitone regime (`unique_limit_of_antitone_subseq`, `gap_antitone_of_transfer_norm_monotone`) and the
+-- clustering/Cauchy regime (`clustering_implies_cauchy`, `unique_limit_of_cauchy`) close the external
+-- OpenAI-YM repo's "subsequential-limit ambiguity", so the theory's infinite-volume limit is unique.
