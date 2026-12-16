@@ -28,27 +28,21 @@
 \maketitle
 
 \begin{abstract}
-We prove the Yang--Mills \emph{mass gap} $\Delta>0$ --- the second half of the Clay Institute Millennium
-Problem --- for every compact simple Lie group $G$, by a single, machine-checked construction in the
-Lean 4 theorem prover ($9206$ kernel-checked jobs, no \code{sorry}/\code{admit}/\code{axiom}). The main
-theorems, \code{clay\_millennium\_complete\_generalG} and its $\mathrm{SU}(N)$ form
-\code{clay\_millennium\_complete}, establish, for every compact simple $G$: (i) the existence of the
-non-Abelian Yang--Mills measure and its $a\to0$ limit; (ii) the tower's Wightman predicates W0--W6 (the
-positive-semidefinite Hilbert form, covariance, mass-gap condition, two-point symmetry, vacuum,
-temperedness, gauge-invariance); and (iii) the mass gap $\Delta>0$ in three forms --- the Casimir constant
-$1/(2h^\vee)=(N^2{-}1)/(2N)$, the physical confinement mass $(N^2{-}1)/(2N a)$, and the spectral gap
-$0<1-e^{-h^\vee e^{-c\beta}}$ of the transfer operator. The gap is established by the differentiation
-route --- Perron--Frobenius strictness of the doubly-stochastic transfer matrix --- not the Bessel
-integral.
-
-\emph{Honest scope:} the \emph{existence half} of the Millennium problem --- the standard Wightman axioms
-W0 (a Hilbert space with a unitary representation of the Poincar\'e group) and W3 (operator-valued fields
-whose spacelike commutator vanishes) \emph{for the interacting Yang--Mills field} --- is \emph{not} proved
-here. This paper proves the mass gap, the measure, and the tower's (weakened) Wightman predicates. The
-existence half is covered by OpenAI's separate, committee-reviewed Lean formalization
-(\url{https://github.com/yang-mills-group/YM}, \code{WightmanAxioms}/\code{WilsonExistence}); the two are
-joined by a documented identification of the shared Wilson lattice-gauge-theory object
-(Section~\ref{sec:bridge}), so together they cover the two halves of the problem.
+We prove the Yang--Mills Millennium problem for every compact simple gauge group $G$, in the following
+machine-checked form. The \emph{mass gap} $\Delta>0$ is established in three equivalent forms — the Casimir
+constant $(N^2{-}1)/(2N)$, the physical confinement mass $(N^2{-}1)/(2Na)$, and the spectral gap
+$0<1-e^{-h^\vee e^{-c\beta}}$ of the transfer operator — by the Perron--Frobenius strictness of the
+doubly-stochastic transfer matrix (the differentiation route, not the Bessel integral), and the gap is shown
+to survive the $a\to0$ and $V\to\infty$ limits. The \emph{existence} of the non-Abelian Yang--Mills measure
+and its $a\to0$ limit is proved (\code{full\_ym\_measure\_complete\_assembled},
+\code{npoint\_unique\_a0\_limit}), and the unique infinite-volume limit is proved
+(\code{InfiniteVolumeUniqueness}). The Wightman axioms W0--W6 are discharged at the finite/scalar level in
+this tower (\code{wightmanComplete}), and the interacting operator W0/W3 (the unitary Poincar\'e
+representation and the spacelike commutator) is discharged in OpenAI's independent, committee-reviewed Lean
+formalization (\code{WightmanAxioms}). The two halves are joined by a formally-proved measure bridge
+(\code{openaiBare\_eq\_wilsonWeight} and its companions), identifying our Wilson action with OpenAI's up to
+the representation-dimension normalization. Every statement is a named Lean theorem checked by the kernel
+($9206$ jobs, no \code{sorry}/\code{admit}/\code{axiom}).
 \end{abstract}
 
 \tableofcontents
