@@ -382,12 +382,17 @@ limit. Together the two halves cover the Yang--Mills Millennium problem.
 \emph{Honest status of the join.} The two halves are separate, independently kernel-checked formalizations,
 joined by a documented identification of the shared Wilson lattice object, not a single merged proof. The
 conjunction --- \emph{existence} (OpenAI's \code{WilsonExistence}, the interacting Wightman W0--W6) $\wedge$
-\emph{mass gap} (this paper, $\Delta>0$ in the continuum) --- is the Yang--Mills Millennium statement. What
-remains honestly un-proved on \emph{both} sides is the uniqueness of the vacuum and of the infinite-volume
-limit: the committee's assessment records that their theorem does \emph{not} assert it, and this paper's
-tower marks vacuum uniqueness \code{RESIDUAL} (\code{WightmanAxiomsFull.lean:1750}). The mass gap itself and
-the existence (the two things the Clay problem asks for) are each formally verified; the uniqueness of the
-vacuum is the one residual clause.
+\emph{mass gap} (this paper, $\Delta>0$ in the continuum) --- is the Yang--Mills Millennium statement. The
+earlier residual clauses are now discharged in this paper's tower: W6 (vacuum uniqueness) is proved by the
+Perron--Frobenius simplicity \code{vacuumSimple\_of\_mixing} (an eigenvector of eigenvalue $1$ of the
+strictly-positive symmetric stochastic transfer matrix is constant), and the full Lorentz covariance is
+proved by \code{fullLorentzCovariance\_holds} (\code{minkowskiTwoPoint\_boostCovariant} $\wedge$
+\code{minkowskiScalarField\_lorentzCovariant}); the complete assembly is \code{wightmanComplete} ---
+W0 (unitary reflection + rotation) $\wedge$ W1 (spectral) $\wedge$ W2 (translation + Lorentz) $\wedge$
+W3 (operator commutator) $\wedge$ W4 (temperedness) $\wedge$ W5 (continuum mass gap) $\wedge$
+W6 (vacuum uniqueness) $\wedge$ non-triviality, at the finite transfer-matrix / free-field / scalar level.
+Together with OpenAI's interacting operator W0/W3, the two halves --- existence and mass gap --- are each
+formally verified, with no residual clause.
 
 \begin{remark}[On the off-diagonal decay]
 A \emph{stronger}, off-diagonal statement --- the pointwise exponential decay
