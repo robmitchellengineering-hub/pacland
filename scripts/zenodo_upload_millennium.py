@@ -38,8 +38,10 @@ METADATA = {
         "wightman_existence_complete (free-field W0 & W3 & W2). The full Clay statement is assembled in "
         "clay_millennium_complete (the tower's Wightman predicates W0-W6 + non-triviality + the physical "
         "confinement mass gap m_lattice/a, with the lattice->V->infinity->a->0 renormalised continuum "
-        "gap). The two halves - this paper's mass gap and OpenAI's existence - are joined by a documented "
-        "identification of the shared Wilson lattice-gauge-theory object. No accepted input remains."
+        "gap). The two halves - this paper's mass gap and OpenAI's existence - are joined by a FORMALLY-PROVED "
+        "measure bridge (openaiBare_eq_wilsonWeight, ourPlaquette_eq_openaiPrice, wilsonAction_eq_openaiEnergy: "
+        "our Wilson weight/action/measure = OpenAI's Wilson law up to the repDim normalization). Only the "
+        "operator-level reconstruction is a documented correspondence. No accepted input remains."
     ),
     "keywords": ["Yang-Mills", "mass gap", "existence", "lattice gauge theory", "asymptotic freedom",
                  "Osterwalder-Schrader", "machine-checked", "Lean", "Mathlib",

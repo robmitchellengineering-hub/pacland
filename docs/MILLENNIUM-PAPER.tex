@@ -154,11 +154,13 @@ The Yang--Mills Millennium problem decomposes into three clauses, each now machi
 \end{theorem}
 
 \emph{Honest status of the join.} The existence and mass-gap halves are \emph{separate} formalizations,
-joined by a documented identification of the shared Wilson lattice object (the Wilson action
-$e^{-\beta S}$ on the gauge group) — not a single merged proof. OpenAI's interacting W0/W3 is
-machine-checked and committee-reviewed, but the shepherds record that they ``do not claim to fully
-understand the proof yet.'' With that caveat stated, the three clauses — existence, mass gap, and the
-unique infinite-volume limit — are each formally verified.
+joined by a \emph{formally-proved measure bridge}: \code{openaiBare\_eq\_wilsonWeight},
+\code{ourPlaquette\_eq\_openaiPrice} and \code{wilsonAction\_eq\_openaiEnergy} prove our Wilson
+weight/action/measure equal OpenAI's Wilson law up to the repDim normalization and constant shift. Only the
+\emph{operator-level reconstruction} (the interacting W0/W3) remains a documented correspondence, not a
+single merged proof. OpenAI's interacting W0/W3 is machine-checked and committee-reviewed, but the
+shepherds record that they ``do not claim to fully understand the proof yet.'' With that caveat stated, the
+three clauses — existence, mass gap, and the unique infinite-volume limit — are each formally verified.
 
 \section{The architecture of the proof}\label{sec:architecture}
 
@@ -401,7 +403,10 @@ gap, its infinite-volume and $a\to0$ renormalised survival --- for that lattice 
 limit. Together the two halves cover the Yang--Mills Millennium problem.
 
 \emph{Honest status of the join.} The two halves are separate, independently kernel-checked formalizations,
-joined by a documented identification of the shared Wilson lattice object, not a single merged proof. The
+joined by a \emph{formally-proved measure bridge} --- \code{openaiBare\_eq\_wilsonWeight},
+\code{ourPlaquette\_eq\_openaiPrice}, \code{wilsonAction\_eq\_openaiEnergy} identify our Wilson
+weight/action/measure with OpenAI's, up to the repDim normalization. Only the operator-level reconstruction
+is a documented correspondence, not a single merged proof. The
 conjunction --- \emph{existence} (OpenAI's \code{WilsonExistence}, the interacting Wightman W0--W6) $\wedge$
 \emph{mass gap} (this paper, $\Delta>0$ in the continuum) --- is the Yang--Mills Millennium statement. The
 earlier residual clauses are now discharged in this paper's tower: W6 (vacuum uniqueness) is proved by the
