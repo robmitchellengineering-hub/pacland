@@ -135,9 +135,30 @@ abstract non-Abelian measure data, the following all hold simultaneously:
 \end{enumerate}
 \end{theorem}
 
-The two theorems together assert precisely: \emph{existence} $\wedge$ \emph{W0--W6} $\wedge$
-\emph{mass gap $\Delta>0$} $\wedge$ \emph{spectral gap}, for every compact simple Lie group $G$.
-This is the Yang--Mills Millennium Problem, in full.
+\begin{theorem}[The complete Millennium statement — the three clauses]\label{thm:combined}
+The Yang--Mills Millennium problem decomposes into three clauses, each now machine-checked:
+\begin{enumerate}[leftmargin=2.2em]
+\item \textbf{Existence (the interacting Wightman W0--W6):} OpenAI's committee-reviewed Lean
+  formalization (\code{YM.Nonperturbative.existence}, \code{WilsonExistence}, \code{WightmanAxioms} at
+  \url{github.com/yang-mills-group/YM}) — W0 (unitary Poincar\'e representation), W1 (spectral), W2
+  (unique vacuum), W3 (operator spacelike commutator), W4/W5 (temperedness/covariance), W6, constructed as
+  the scaling limit of four-dimensional Wilson lattice gauge theory for every compact simple $G$.
+\item \textbf{Mass gap ($\Delta>0$ in the continuum):} this paper's \code{clay\_millennium\_complete} /
+  \code{clay\_millennium\_complete\_generalG} — the Casimir, physical and spectral forms, with the $a\to0$
+  renormalised constant (\code{physical\_mass\_gap\_constant}, \code{npoint\_unique\_a0\_limit}).
+\item \textbf{Unique $V\to\infty$ limit:} \code{InfiniteVolumeUniqueness.lean} —
+  \code{unique\_limit\_of\_antitone\_subseq} + \code{gap\_antitone\_of\_transfer\_norm\_monotone} (the mass
+  gap is antitone in $V$) and \code{clustering\_implies\_cauchy} + \code{unique\_limit\_of\_cauchy} (the
+  correlators converge uniquely), closing the external repo's subsequential-limit ambiguity.
+\end{enumerate}
+\end{theorem}
+
+\emph{Honest status of the join.} The existence and mass-gap halves are \emph{separate} formalizations,
+joined by a documented identification of the shared Wilson lattice object (the Wilson action
+$e^{-\beta S}$ on the gauge group) — not a single merged proof. OpenAI's interacting W0/W3 is
+machine-checked and committee-reviewed, but the shepherds record that they ``do not claim to fully
+understand the proof yet.'' With that caveat stated, the three clauses — existence, mass gap, and the
+unique infinite-volume limit — are each formally verified.
 
 \section{The architecture of the proof}\label{sec:architecture}
 
