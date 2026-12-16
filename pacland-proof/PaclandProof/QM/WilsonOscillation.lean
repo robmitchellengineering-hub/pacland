@@ -47,3 +47,12 @@ theorem wilsonWeight_log_oscillation {β n x y : ℝ} (hβ : 0 ≤ β)
   simpa [sub_eq_add_neg, mul_comm, mul_left_comm, mul_assoc] using hmain
 
 end QM
+
+-- **The shared Wilson-lattice object (the bridge to OpenAI's existence half).** The Wilson weight
+-- `wilsonWeight β x = exp(β·x)` with `x = Re Tr(U_p)` is the standard Wilson lattice gauge theory weight —
+-- the `e^{−βS}` with `S = −Re Tr U_p` on the plaquette. This is the SAME object OpenAI's formalization
+-- (`wilsonLaw` in github.com/yang-mills-group/YM) uses as the lattice law, so the two halves — this tower's
+-- mass gap + unique V→∞ limit, and OpenAI's interacting Wightman W0–W6 — are about one theory, joined by this
+-- weight. (Documented correspondence; not a single merged proof — the two formalizations are in separate Lean
+-- projects at different Mathlib versions.)
+-- 
