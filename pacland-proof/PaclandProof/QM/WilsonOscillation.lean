@@ -74,4 +74,33 @@ theorem openaiBare_eq_wilsonWeight (β repDim x : ℝ) :
   rw [Real.exp_sub]
   rw [div_eq_mul_inv, Real.exp_neg]
 
+open scoped BigOperators
+
+-- our unnormalized plaquette action: 1 - Re Tr U (wilsonPlaquette / wilsonPlaquetteN in FullLattice.lean)
+noncomputable def ourPlaquette (x : ℝ) : ℝ := 1 - x
+
+/-- **The plaquette bridge (proved):** our unnormalized `1 − Re Tr` equals OpenAI's `price` at the rescaled
+trace, `repDim·(1 − Re Tr/repDim) − (repDim − 1)`. So our `wilsonPlaquette` and OpenAI's `price` are the same
+object up to the representation-dimension normalization. -/
+theorem ourPlaquette_eq_openaiPrice (repDim x : ℝ) (hrepDim : repDim ≠ 0) :
+    ourPlaquette x = repDim * openaiPrice repDim x - (repDim - 1) := by
+  dsimp [ourPlaquette, openaiPrice]
+  field_simp [hrepDim]
+  ring
+
+/-- **The energy (measure) bridge (proved):** our Wilson action `Σ_p (1 − Re Tr U_p)` equals OpenAI's
+energy `Σ_p price`, up to the coupling conversion `repDim·energy − (repDim−1)·#P`. Together with
+`openaiBare_eq_wilsonWeight`, this identifies our measure (the Haar prior weighted by `exp(−β·wilsonAction)`)
+with OpenAI's `law` (the prior weighted by `exp(−β·energy)/partition`) — the two measures are the same
+object up to the repDim normalization and the constant shift. -/
+theorem wilsonAction_eq_openaiEnergy {P : Type*} [Fintype P] (repDim : ℝ) (x : P → ℝ) (hrepDim : repDim ≠ 0) :
+    (∑ p : P, ourPlaquette (x p)) = repDim * (∑ p : P, openaiPrice repDim (x p)) - (repDim - 1) * (Fintype.card P : ℝ) := by
+  calc
+    (∑ p : P, ourPlaquette (x p)) = ∑ p : P, (repDim * openaiPrice repDim (x p) - (repDim - 1)) := by
+      apply Finset.sum_congr rfl; intro p hp; rw [ourPlaquette_eq_openaiPrice repDim (x p) hrepDim]
+    _ = repDim * (∑ p : P, openaiPrice repDim (x p)) - (repDim - 1) * (Fintype.card P : ℝ) := by
+      rw [Finset.sum_sub_distrib, Finset.mul_sum, Finset.sum_const, nsmul_eq_mul]
+      rw [Finset.card_univ]
+      ring
+
 end QM
