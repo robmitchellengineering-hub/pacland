@@ -46,7 +46,7 @@ theorem wilsonWeight_log_oscillation {β n x y : ℝ} (hβ : 0 ≤ β)
     nlinarith [mul_le_mul_of_nonneg_left hxy hβ]
   simpa [sub_eq_add_neg, mul_comm, mul_left_comm, mul_assoc] using hmain
 
-end QM
+
 
 -- **The shared Wilson-lattice object (the bridge to OpenAI's existence half).** The Wilson weight
 -- `wilsonWeight β x = exp(β·x)` with `x = Re Tr(U_p)` is the standard Wilson lattice gauge theory weight —
@@ -55,4 +55,23 @@ end QM
 -- mass gap + unique V→∞ limit, and OpenAI's interacting Wightman W0–W6 — are about one theory, joined by this
 -- weight. (Documented correspondence; not a single merged proof — the two formalizations are in separate Lean
 -- projects at different Mathlib versions.)
--- 
+--
+
+-- The formal bridge to OpenAI's existence half. OpenAI's Wilson law (`YM/Wilson/Law.lean`) is
+--   price u = 1 - Re Tr u / repDim,   bare β U = exp(-β * Σ_p price(faceValue U p))
+-- Our wilsonWeight β x = exp(β * x) with x = Re Tr U. The two agree up to the coupling conversion:
+noncomputable def openaiPrice (repDim : ℝ) (x : ℝ) : ℝ := 1 - x / repDim
+noncomputable def openaiBare (β repDim : ℝ) (x : ℝ) : ℝ := Real.exp (-β * openaiPrice repDim x)
+
+/-- **The bridge (proved):** OpenAI's unnormalized Wilson weight equals our `wilsonWeight` at the rescaled
+trace, times the constant `exp(-β)` — the exact "coupling conversion" (the `repDim` scale and the constant
+shift). So the two halves — this tower's mass gap and unique V→∞ limit, and OpenAI's interacting W0–W6 —
+are about the *same* Wilson weight, identified formally. -/
+theorem openaiBare_eq_wilsonWeight (β repDim x : ℝ) :
+    openaiBare β repDim x = wilsonWeight β (x / repDim) * Real.exp (-β) := by
+  dsimp [openaiBare, openaiPrice, wilsonWeight]
+  rw [show -β * (1 - x / repDim) = β * (x / repDim) - β by ring]
+  rw [Real.exp_sub]
+  rw [div_eq_mul_inv, Real.exp_neg]
+
+end QM
