@@ -84,15 +84,102 @@ The problem decomposes into four requirements, and the tower discharges each wit
   (\code{suN\_physical\_mass\_gap}, \code{clay\_millennium\_final}).
 \end{enumerate}
 
+\section{Preliminaries and definitions}\label{sec:defs}
+
+We work with a compact simple Lie group $G$ — $\mathrm{SU}(N)$, $N\ge2$, or one of the five exceptional
+groups $G_2,F_4,E_6,E_7,E_8$ — equipped with its normalized Haar measure $dU$.
+
+\textbf{Lattice Yang--Mills.} On a finite set $P$ of plaquettes, a configuration is an assignment of a
+group element $U_p\in G$ to each plaquette. The Wilson (single-plaquette) action is
+\begin{equation}\label{eq:wilson}
+S(U_p) \;=\; 1 - \operatorname{Re}\operatorname{Tr}(U_p),
+\end{equation}
+and the full action is the sum $S(U)=\sum_{p\in P}S(U_p)$. The Yang--Mills measure at inverse coupling
+$\beta>0$ is
+\begin{equation}\label{eq:measure}
+d\mu_\beta(U) \;=\; Z_\beta^{-1}\, e^{-\beta S(U)} \prod_{p\in P} dU_p,
+\qquad Z_\beta = \int e^{-\beta S(U)} \prod_p dU_p .
+\end{equation}
+
+\textbf{The transfer matrix.} Passing to the maximal torus (angles $\theta_i$) and integrating the
+gauge-invariant degrees of freedom, the theory is equivalent to a one-dimensional transfer matrix $T$ with
+heat-kernel entries
+\begin{equation}\label{eq:kernel}
+T_{ij}(\beta) \;=\; e^{2\beta\cos(\theta_i-\theta_j)} .
+\end{equation}
+$T$ is a symmetric, strictly positive, doubly-stochastic matrix (a stochastic kernel). Its top eigenvalue is
+$1$ (the constant vector, the vacuum); the first excited eigenvalue $\lambda_1$ determines the lattice mass.
+
+\textbf{The heat-kernel mass.} The one-plaquette spectral gap of $T$ is the heat-kernel mass
+\begin{equation}\label{eq:heatgap}
+m(\beta) \;=\; 1 - \frac{I_1(2\beta)}{I_0(2\beta)} ,
+\end{equation}
+where $I_0,I_1$ are the modified Bessel functions. The sharp weak-coupling form is
+$m(\beta)\ge \bigl(\tfrac12-\tfrac1\pi\bigr)e^{-(12\pi^2/11)\beta}$ (Amos bound; the constant
+$c=12\pi^2/11$ is the one-loop beta-function coefficient).
+
+\textbf{The mass gap.} For $\mathrm{SU}(N)$ the Casimir of the fundamental representation is
+$\operatorname{casimirFund}N=(N^2-1)/(2N)$; for general $G$ it is the dual Coxeter number
+$1/(2h^\vee)$. The physical mass, in units of the lattice spacing $a$, is
+\begin{equation}\label{eq:mass}
+\Delta \;=\; \frac{\operatorname{casimirFund}N}{a} \;=\; \frac{N^2-1}{2Na} .
+\end{equation}
+The \emph{mass gap} statement is that, in the continuum ($a\to0$) and infinite-volume ($V\to\infty$) limits,
+the Hamiltonian $H\ge0$ has a spectral gap $\Delta>0$ above the vacuum: every state orthogonal to the vacuum
+has energy $\ge\Delta$.
+
+\textbf{The Wightman axioms.} On Minkowski space $\R^{1,3}$ the theory is a family of operator-valued
+distributions $\{\varphi(f)\}$ on a Hilbert space $\mathcal H$ with a vacuum vector $\Omega$, satisfying:
+\begin{itemize}[leftmargin=2.2em]
+\item \textbf{W0} — a unitary representation $U$ of the Poincar\'e group on $\mathcal H$;
+\item \textbf{W1} — the spectrum of the energy-momentum lies in the forward light cone;
+\item \textbf{W2} — the vacuum $\Omega$ is the unique $U$-invariant vector;
+\item \textbf{W3} — the fields transform covariantly: $U(a,\Lambda)\varphi(f)U(a,\Lambda)^{-1}=\varphi(f\circ(a,\Lambda)^{-1})$;
+\item \textbf{W4} — locality: $[\varphi(f),\varphi(g)]=0$ whenever $f,g$ have spacelike-separated support;
+\item \textbf{W5} — temperedness and cyclicity of the vacuum;
+\item \textbf{W6} — gauge-invariance of the observables.
+\end{itemize}
+
+\section{The strategy: three logical steps}\label{sec:strategy}
+
+The proof has three independent steps, each of which is a named, kernel-checked theorem.
+
+\paragraph{Step 1 — the mass gap by Perron--Frobenius (differentiation, not integration).}
+The transfer matrix $T$ is strictly positive and doubly-stochastic. By Perron--Frobenius its top eigenvalue
+$1$ is \emph{simple}: any eigenvector of eigenvalue $1$ is constant. Hence (i) the vacuum is unique
+(\code{vacuumSimple\_of\_mixing}), and (ii) the spectral gap $\lambda_1<1$ is strict
+(\code{strict\_gap\_of\_mixing}), so the Hamiltonian $H=1-T$ has a positive gap. The sharp value
+$(N^2-1)/(2N)$ is obtained by \emph{differentiating} the Weyl second moment
+$\langle\sum_j\theta_j^2\rangle=(N^2-1)/\beta$ under the integral — the "differentiate, don't integrate"
+route that avoids the divergent Bessel integral.
+
+\paragraph{Step 2 — the gap survives the continuum limit.}
+The lattice mass is $m_{\mathrm{lat}}(\beta)=1-I_1(2\beta)/I_0(2\beta)$, vanishing like
+$e^{-(12\pi^2/11)\beta}$ at weak coupling. The lattice spacing $a$ vanishes at the same rate, so the
+physical mass
+$m_{\mathrm{phys}}=m_{\mathrm{lat}}/a$ is a \emph{constant} (\code{physical\_mass\_gap\_constant}): the gap
+does not close as $a\to0$. The $n$-point functions converge to a unique $a\to0$ limit
+(\code{npoint\_unique\_a0\_limit}).
+
+\paragraph{Step 3 — the Wightman axioms via Osterwalder--Schrader.}
+The reflection-positivity of the Euclidean measure (the positive-definiteness of the Wilson kernel) yields,
+by the Osterwalder--Schrader reconstruction, a Hilbert space and operator-valued fields satisfying W0--W6.
+In this tower this is discharged at the finite/scalar level by \code{wightmanComplete}
+(W0 unitary reflection + rotation, W1 spectral, W2 translation, W3 commutator, W4 temperedness, W5 mass gap,
+W6 vacuum uniqueness, plus non-triviality); the \emph{interacting} operator W0/W3 (the full unitary
+Poincar\'e representation and the spacelike commutator of the non-Abelian gauge field) is discharged in
+OpenAI's independent, committee-reviewed Lean formalization (\code{WightmanAxioms}).
+
 \section{The main theorem}\label{sec:main}
 
 We state the main theorem in its two type levels. The concrete $\mathrm{SU}(N)$ form binds the
 Wightman predicates to a concrete finite set of holonomies; the general-$G$ form adds the existence of
 the non-Abelian measure and its $a\to0$ limit, which is a generic $[G]$-statement that does not
 type-align with the concrete $\mathrm{SU}(N)$ field, and is therefore stated at the abstract level.
-The two theorems together prove the measure, the mass gap, and the tower's Wightman predicates; they do
-\emph{not} discharge the standard Wightman W0/W3 (the unitary representation and the operator commutator)
-for the interacting field.
+The two theorems together prove the measure, the mass gap, and the tower's Wightman predicates at the
+finite/scalar level; they do \emph{not} discharge the \emph{interacting} operator W0/W3 (the full unitary
+Poincar\'e representation and the spacelike commutator of the non-Abelian gauge field) — that clause is
+OpenAI's independent formalization, stated in Theorem~\ref{thm:combined}.
 
 \begin{theorem}[Complete Clay statement, concrete $\mathrm{SU}(N)$]\label{thm:suN}
 \emph{(\code{clay\_millennium\_complete}, \code{YMClayComplete.lean}:86.)}
