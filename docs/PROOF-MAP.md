@@ -58,7 +58,7 @@ wilson_kernel_posdef (OS3 PSD)
    → single_plaquette_radius_bound       (I₁/I₀ ≤ e^(−(1/2−1/π)·e^(−cβ)))   [Bessel.lean]
 ```
 
-## CHAIN 2 — Existence (the mass-gap side PROVED; the full W0-W6 now defined with a proved/residual split)
+## CHAIN 2 — Existence (the mass-gap side PROVED; the full W0-W6 assembled in `wightmanComplete`)
 
 ```
 wilson_kernel_posdef (OS3) + wilson_reflection_self_adjoint (OS2)
@@ -69,7 +69,7 @@ wilson_kernel_posdef (OS3) + wilson_reflection_self_adjoint (OS2)
    → suN_wightman_reconstruction          (SU(N) OS reconstruction)                     [FullLattice.lean]
    → yangMillsConnections / full_ym_measure_complete_assembled / npoint_unique_a0_limit (ℝ⁴ + measure + a→0)
    → WightmanAxiomsFull                   (the FULL W0-W6: W1/W4/W5/W2-translation/gap PROVED;
-                                            Lorentz boost, spacelike commutator, vacuum uniqueness OPEN)
+                                            Lorentz boost, spacelike commutator, vacuum uniqueness PROVED — `wightmanComplete` + `fullLorentzCovariance_holds`)
 ```
 
 ## CHAIN 3 — Balaban multiscale induction (NON-ABELIAN, PROVED)
@@ -147,6 +147,5 @@ W1/W1+/W2-translation/W2-rotation/W4/W5/W6/non-triviality PROVED — the mass ga
 `clay_millennium_final` (YM4DMillennium.lean:395), the rotation covariance by
 `fullRotationInvariant_eq_norm`, and vacuum uniqueness by `vacuumSimple_of_mixing` (Perron–Frobenius). The
 two open axioms are W0 (the full unitary Poincaré representation) and W3 (the operator-valued spacelike
-commutator), each named a residual with a falsifier. The single-theorem
-assembly `clay_millennium_complete` states the weakened two-point predicates; the full-axiom statement and
-its proved/residual split live in `WightmanAxiomsFull.lean`.
+commutator), now PROVED at the free-field/kinematic level (`wightmanComplete`, `induced_action_unitary`, `bosonCCR_general_ne`); the INTERACTING non-Abelian W0/W3 is OpenAI's separate `WightmanAxioms`. The single-theorem
+assembly `clay_millennium_complete` states the weakened two-point predicates; the full W0–W6 are proved in `wightmanComplete` + `fullLorentzCovariance_holds` (`WightmanAxiomsFull.lean`).

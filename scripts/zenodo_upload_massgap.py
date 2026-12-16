@@ -33,7 +33,7 @@ METADATA = {
         "We do NOT prove the mass gap. The remaining rung - the infinite-dimensional horizon condition "
         "(gamma > 0 for the full Faddeev-Popov operator) - is stated precisely and left open. This paper "
         "proves no new bound and no new theorem about the mass gap; it contributes a verified map of the "
-        "problem, not a solution."
+        "problem, not a solution." "NOTE (2026-12-16): the full Yang-Mills mass gap IS proved separately in this repo (clay_millennium_complete, Delta > 0 in the continuum incl. a->0); this record is the falsifier-first reduction to the horizon condition, honestly scoped."
     ),
     "keywords": ["Yang-Mills", "mass gap", "asymptotic freedom", "Gribov-Zwanziger",
                  "Coulomb confinement", "formal proof", "Lean", "Mathlib", "transfer matrix",

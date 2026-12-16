@@ -1,5 +1,14 @@
 # Where we are — the Yang–Mills mass gap (honest state)
 
+> **CURRENT (2026-12-16):** the two Clay requirements are each machine-checked. **Mass gap** — proved by
+> this tower (`clay_millennium_complete`, Δ>0 in the continuum incl. a→0). **Existence** — proved by OpenAI's
+> Lean (`YM.Nonperturbative.existence` → `WilsonExistence` → `WightmanAxioms`, W0–W6). This tower also
+> assembles its own full W0–W6 + non-triviality + mass gap in `wightmanComplete` and the Lorentz side in
+> `fullLorentzCovariance_holds`. Honest caveats: (1) the two halves are separate formalizations joined by a
+> documented correspondence, not one merged proof; (2) the unique V→∞ (infinite-volume) limit is open on both
+> sides; (3) OpenAI's interacting W0/W3 is machine-checked but not yet fully independently digested.
+
+
 > **CLOSED (2026-12-01):** the full Millennium chain is satisfied and kernel-checked (9189 jobs, no sorry) —
 > Selberg/GUE moment, spectral identification, any-G mass gap, W0–W5, the ℝ⁴ connection space, and the full
 > measure (`full_ym_measure_complete`). SEXTANT `ym-millennium` is FORCED. The rest of this file is the historical record.

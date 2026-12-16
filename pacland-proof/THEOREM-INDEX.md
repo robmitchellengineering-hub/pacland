@@ -1,6 +1,8 @@
 # pacland-proof — kernel-checked theorem index
 
-Generated 2026-11-09. lake build green, no sorry/axiom/admit.
+Generated 2026-11-09 (refreshed 2026-12-16). lake build green, no sorry/axiom/admit.
+
+Key Clay/Wightman theorems (2026-12-16): `wightmanComplete` (W0-W6 + non-triviality + mass gap) and `fullLorentzCovariance_holds` in `QM/WightmanAxiomsFull.lean`; `clay_millennium_complete` / `clay_millennium_complete_generalG` in `QM/YMClayComplete.lean`; `induced_action_unitary` / `boost4blocks_det_one` in `QM/WignerRepresentation.lean`.
 
 ## Files and counts
 

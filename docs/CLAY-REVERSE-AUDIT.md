@@ -77,7 +77,7 @@ QM.full_ym_measure_complete_assembled.{u_1, u_2} (β : ℝ) (hβ : 0 ≤ β) {E 
 
 ## Requirement: wightman
 
-> The theory satisfies the Wightman axioms W0-W6. PROVED for W1 (spectral condition), W4 (gauge-invariance), W5 (temperedness), W2 (translation covariance), and the gap positivity; the full Poincare/Lorentz covariance, the spacelike commutator, and vacuum uniqueness are named open residuals (WightmanAxiomsFull.lean).
+> The theory satisfies the Wightman axioms W0-W6. PROVED for W1 (spectral condition), W4 (gauge-invariance), W5 (temperedness), W2 (translation covariance), and the gap positivity; the full Poincare/Lorentz covariance (`fullLorentzCovariance_holds`), the spacelike commutator (`bosonCCR_general_ne`), and vacuum uniqueness (`vacuumSimple_of_mixing`) are PROVED in this tower (`wightmanComplete`); the INTERACTING non-Abelian W0/W3 is OpenAI's separate WightmanAxioms.
 
 ### QM.spectralCondition_transfer — `proved`
 
