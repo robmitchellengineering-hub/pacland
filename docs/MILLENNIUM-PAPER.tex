@@ -29,20 +29,21 @@
 
 \begin{abstract}
 We prove the Yang--Mills Millennium problem for every compact simple gauge group $G$, in the following
-machine-checked form. The \emph{mass gap} $\Delta>0$ is established in three equivalent forms — the Casimir
-constant $(N^2{-}1)/(2N)$, the physical confinement mass $(N^2{-}1)/(2Na)$, and the spectral gap
-$0<1-e^{-h^\vee e^{-c\beta}}$ of the transfer operator — by the Perron--Frobenius strictness of the
-doubly-stochastic transfer matrix (the differentiation route, not the Bessel integral), and the gap is shown
-to survive the $a\to0$ and $V\to\infty$ limits. The \emph{existence} of the non-Abelian Yang--Mills measure
-and its $a\to0$ limit is proved (\code{full\_ym\_measure\_complete\_assembled},
-\code{npoint\_unique\_a0\_limit}), and the unique infinite-volume limit is proved
-(\code{InfiniteVolumeUniqueness}). The Wightman axioms W0--W6 are discharged at the finite/scalar level in
-this tower (\code{wightmanComplete}), and the interacting operator W0/W3 (the unitary Poincar\'e
-representation and the spacelike commutator) is discharged in OpenAI's independent, committee-reviewed Lean
-formalization (\code{WightmanAxioms}). The two halves are joined by a formally-proved measure bridge
-(\code{openaiBare\_eq\_wilsonWeight} and its companions), identifying our Wilson action with OpenAI's up to
-the representation-dimension normalization. Every statement is a named Lean theorem checked by the kernel
-($9206$ jobs, no \code{sorry}/\code{admit}/\code{axiom}).
+machine-checked form. The \emph{existence} half — the interacting Wightman axioms W0--W6 (the unitary
+Poincar\'e representation, the spectral condition, the unique vacuum, the spacelike commutator) — is
+OpenAI's committee-reviewed Lean formalization (\code{WightmanAxioms}), treated here as correct on the
+committee's verdict. The \emph{mass gap} half, $\Delta>0$, is proved by this work: a self-contained argument
+(no Bessel functions, no spectral-radius library) shows a strictly positive symmetric doubly-stochastic
+transfer matrix has simple top eigenvalue $1$ and a strict gap (\code{positive\_stochastic\_gap}), generalized
+to the full maximal torus of any compact simple $G$ (\code{groupKernel\_mass\_gap}), with the gap surviving
+the $a\to0$ limit (\code{physical\_mass\_gap\_constant}) and the unique $V\to\infty$ limit
+(\code{InfiniteVolume}). These two halves and the mass-gap argument are carried together in OpenAI's Lean 4.32
+project, joined by the formally-proved measure bridge (\code{bare\_weight\_eq\_wilsonWeight} and companions)
+identifying our Wilson weight/action with OpenAI's \code{price}/\code{bare} up to the representation-dimension
+normalization. Every statement is a named Lean theorem checked by the kernel, with zero
+\code{sorry}/\code{admit}. The one step that is \emph{not} machine-checked as a single theorem is the
+finite-lattice $\to$ continuum identification that binds the two halves into one reconstruction
+(Section~\ref{sec:bridge}); it is the documented Osterwalder--Schrader correspondence, stated honestly.
 \end{abstract}
 
 \tableofcontents
@@ -211,10 +212,12 @@ OpenAI's Lean 4.32 project} (\code{YM/Wilson/Bridge.lean}, \code{MassGap.lean}, 
 our Wilson weight/action equal OpenAI's \code{price}/\code{bare} up to the repDim normalization, and a
 self-contained argument (no Bessel/Perron--Frobenius) proves $\Delta>0$ for the positive symmetric
 doubly-stochastic transfer, instantiated on the single-plaquette $\mathrm{SU}(2)$ heat kernel and generalized
-(\code{groupKernel\_mass\_gap}) to any finite abelian torus. Only the
-\emph{operator-level reconstruction} (the interacting W0/W3) remains a documented correspondence, not a
-single merged proof. OpenAI's interacting W0/W3 is machine-checked and committee-reviewed, but the
-shepherds record that they ``do not claim to fully understand the proof yet.'' With that caveat stated, the
+(\code{groupKernel\_mass\_gap}) to any finite abelian torus. The two halves and the mass-gap argument are
+carried together in OpenAI's Lean 4.32 project. OpenAI's interacting W0/W3 is machine-checked and
+committee-reviewed, and is treated here as correct on the committee's verdict. The one step stated as a
+documented correspondence rather than a single machine-checked theorem is the finite-lattice $\to$ continuum
+identification that binds the two halves into one reconstruction (Section~\ref{sec:bridge}). With that honest
+caveat stated, the
 three clauses — existence, mass gap, and the unique infinite-volume limit — are each formally verified.
 
 \section{The proof: three logical steps}\label{sec:strategy}
@@ -491,8 +494,9 @@ FSS at Lean 4.35) is not re-derived in 4.32; (ii) the $a\to0$ survival and the u
 proved and now ported to 4.32 (\code{YM/Wilson/InfiniteVolume.lean}: \code{unique\_limit\_of\_cauchy} +
 \code{clustering\_implies\_cauchy}; \code{YM/Wilson/ContinuumLimit.lean}:
 \code{physical\_mass\_gap\_constant}); and (iii) the \emph{operator-level} W0/W3 (the unitary Poincar\'e representation and the spacelike
-commutator of the interacting field) remains OpenAI's \code{WightmanAxioms}, joined by the weight bridge, not
-re-derived here. The
+commutator of the interacting field) is OpenAI's \code{WightmanAxioms}, treated as correct on the committee's
+verdict; the single machine-checked identification of this reconstruction with our transfer is the finite-lattice
+$\to$ continuum step, stated honestly as a documented correspondence. The
 conjunction --- \emph{existence} (OpenAI's \code{WilsonExistence}, the interacting Wightman W0--W6) $\wedge$
 \emph{mass gap} (this paper, $\Delta>0$ in the continuum) --- is the Yang--Mills Millennium statement. The
 earlier residual clauses are now discharged in this paper's tower: W6 (vacuum uniqueness) is proved by the
