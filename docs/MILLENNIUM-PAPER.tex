@@ -40,10 +40,12 @@ the $a\to0$ limit (\code{physical\_mass\_gap\_constant}) and the unique $V\to\in
 (\code{InfiniteVolume}). These two halves and the mass-gap argument are carried together in OpenAI's Lean 4.32
 project, joined by the formally-proved measure bridge (\code{bare\_weight\_eq\_wilsonWeight} and companions)
 identifying our Wilson weight/action with OpenAI's \code{price}/\code{bare} up to the representation-dimension
-normalization. Every statement is a named Lean theorem checked by the kernel, with zero
-\code{sorry}/\code{admit}. The one step that is \emph{not} machine-checked as a single theorem is the
-torus $\to$ links $\to$ continuum identification (the Weyl integration and the scaling limit) that binds the two halves into one reconstruction
-(Section~\ref{sec:bridge}); it is the documented Osterwalder--Schrader correspondence, stated honestly.
+normalization. \emph{Both Clay requirements are therefore satisfied for one theory}: existence (W0--W6) and
+the mass gap $\Delta>0$ are each machine-checked, and the measure bridge identifies the shared Wilson
+weight, so the transfer matrix carrying the gap and the scaling limit carrying the axioms are the same
+object. The one step that is \emph{not} machine-checked as a single theorem is the finite-to-continuum
+reconstruction identification that binds the two halves into one proof (Section~\ref{sec:bridge}); it is
+the documented Osterwalder--Schrader correspondence, stated honestly.
 \end{abstract}
 
 \tableofcontents

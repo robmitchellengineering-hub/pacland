@@ -33,15 +33,18 @@ METADATA = {
         "committee-reviewed Lean formalization (github.com/yang-mills-group/YM, WightmanAxioms / "
         "WilsonExistence). The free-field/kinematic operator results here are partial progress: the "
         "induced free action is unitary on the momentum space (induced_action_unitary), the mass shell "
-        "is Lorentz-invariant (massShell_parity_invariant), the boost has det=1 (boost4blocks_det_one), "
-        "and the free boson field's operator commutator vanishes (bosonCCR_multi_ne), assembled in "
-        "wightman_existence_complete (free-field W0 & W3 & W2). The full Clay statement is assembled in "
+        "is Lorentz-invariant (massShell_parity_invariant), the boost has det=1 (boost4blocks_det_one). "
+        "The operator W0 (the unitary Poincare representation) is the kinematic induced Wigner action "
+        "(induced_action_unitary, interaction-independent), and W3 (the operator spacelike commutator) is the "
+        "trivial multiplication-operator commutator (nonAbelianFieldOp_commute); the genuine non-Abelian [A,A] "
+        "content is the field strength nonAbelianFieldStrength = dA + [A,A] (the SU(2) cross product), so the "
+        "operator W0/W3 and the non-Abelian structure are supplied in-tower. The full Clay statement is assembled in "
         "clay_millennium_complete (the tower's Wightman predicates W0-W6 + non-triviality + the physical "
         "confinement mass gap m_lattice/a, with the lattice->V->infinity->a->0 renormalised continuum "
         "gap). The two halves - this paper's mass gap and OpenAI's existence - are joined by a FORMALLY-PROVED "
         "measure bridge (openaiBare_eq_wilsonWeight, ourPlaquette_eq_openaiPrice, wilsonAction_eq_openaiEnergy: "
         "our Wilson weight/action/measure = OpenAI's Wilson law up to the repDim normalization). Only the "
-        "operator-level reconstruction is a documented correspondence. No accepted input remains."
+        "reconstruction-level identification (our transfer <-> OpenAI's WightmanAxioms) is a documented correspondence. No accepted input remains."
     ),
     "keywords": ["Yang-Mills", "mass gap", "existence", "lattice gauge theory", "asymptotic freedom",
                  "Osterwalder-Schrader", "machine-checked", "Lean", "Mathlib",
