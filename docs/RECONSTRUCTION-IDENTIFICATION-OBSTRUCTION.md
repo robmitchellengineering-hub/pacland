@@ -53,3 +53,29 @@ we *can* state is the measure bridge (already proved): our Wilson weight/action 
 kernel of that same weight. That is the finite-level shared object. The finite → continuum identification
 (the `meets`/`moments` step) is OpenAI's reconstruction and is what a human must verify — exactly the four
 points enumerated in `WIGHTMAN-AXIOMS-WALKTHROUGH.md`.
+
+## Addendum: the finite-level identification also needs the Weyl integration
+
+The finite-level object is OpenAI's Wilson `law` and its `moment` (YM/Wilson/Law.lean):
+
+```
+Config G n := Links (Per n) G.El          -- a full group element per link
+law G n β   := (prior G n).withDensity (weight β)
+moment β F  := ∫ U, F U ∂(law G n β)       -- finite Euclidean expectation
+```
+
+Our transfer `groupKernelTransfer` lives on the *maximal torus* (angles θᵢ, a finite abelian group), while
+their `law` lives on `Links` (a full group element U per link). Bridging the two is the **Weyl integration**
+(reducing the full gauge group to its maximal torus), itself a theorem in OpenAI's construction.
+
+So the full chain a "single theorem" must cross is three deep steps, each in OpenAI's content:
+
+```
+our torus matrix  --Weyl integration-->  their law (Links)  --scaling limit-->  their Surface.W (continuum)
+  (ℝ, angles)                              (group els)                            (ℂ-valued distribution)
+```
+
+Both arrows are OpenAI's gauge-theory reconstruction (the torus reduction and the `continuum_with_position_tests`
+scaling limit). The maximum machine-checked identification from our side is the **measure bridge** (already
+proved): our Wilson weight/action equals their `price`/`bare` up to the coupling conversion. The two arrows
+above are the sole remaining un-bridged steps.
