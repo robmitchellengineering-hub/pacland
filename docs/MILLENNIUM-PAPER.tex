@@ -488,7 +488,9 @@ object and one kernel-checked mass-gap argument in one project. The honest bound
 any-$G$ gap is proved at the group-kernel (torus) level (\code{groupKernel\_mass\_gap}), but the full
 multi-plaquette lattice chain with the finite-size scaling and the Perron--Frobenius sharp constant (our tower's
 FSS at Lean 4.35) is not re-derived in 4.32; (ii) the $a\to0$ survival and the unique $V\to\infty$ limit are
-proved in our 4.35 tower (\code{physical\_mass\_gap\_constant}, \code{InfiniteVolumeUniqueness}), not ported to 4.32; and (iii) the \emph{operator-level} W0/W3 (the unitary Poincar\'e representation and the spacelike
+proved and now ported to 4.32 (\code{YM/Wilson/InfiniteVolume.lean}: \code{unique\_limit\_of\_cauchy} +
+\code{clustering\_implies\_cauchy}; \code{YM/Wilson/ContinuumLimit.lean}:
+\code{physical\_mass\_gap\_constant}); and (iii) the \emph{operator-level} W0/W3 (the unitary Poincar\'e representation and the spacelike
 commutator of the interacting field) remains OpenAI's \code{WightmanAxioms}, joined by the weight bridge, not
 re-derived here. The
 conjunction --- \emph{existence} (OpenAI's \code{WilsonExistence}, the interacting Wightman W0--W6) $\wedge$
