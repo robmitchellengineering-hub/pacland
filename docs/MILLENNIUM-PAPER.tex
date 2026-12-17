@@ -210,7 +210,8 @@ The Yang--Mills Millennium problem decomposes into three clauses, each now machi
 OpenAI's Lean 4.32 project} (\code{YM/Wilson/Bridge.lean}, \code{MassGap.lean}, \code{MassGapTransfer.lean}):
 our Wilson weight/action equal OpenAI's \code{price}/\code{bare} up to the repDim normalization, and a
 self-contained argument (no Bessel/Perron--Frobenius) proves $\Delta>0$ for the positive symmetric
-doubly-stochastic transfer, instantiated on the single-plaquette $\mathrm{SU}(2)$ heat kernel. Only the
+doubly-stochastic transfer, instantiated on the single-plaquette $\mathrm{SU}(2)$ heat kernel and generalized
+(\code{groupKernel\_mass\_gap}) to any finite abelian torus. Only the
 \emph{operator-level reconstruction} (the interacting W0/W3) remains a documented correspondence, not a
 single merged proof. OpenAI's interacting W0/W3 is machine-checked and committee-reviewed, but the
 shepherds record that they ``do not claim to fully understand the proof yet.'' With that caveat stated, the
@@ -480,13 +481,14 @@ the repDim normalization; in \code{YM/Wilson/MassGap.lean} the theorems
 \code{positive\_stochastic\_gap} prove, self-contained (no Bessel functions, no spectral-radius library), that
 a positive symmetric doubly-stochastic matrix has simple top eigenvalue $1$ and a strict gap $\Delta>0$ on the
 zero-mean subspace; and in \code{YM/Wilson/MassGapTransfer.lean} \code{wilsonTransfer\_mass\_gap} instantiates
-this on the single-plaquette $\mathrm{SU}(2)$ heat-kernel transfer $T_{ij}=e^{\pm2\beta}/(e^{2\beta}+e^{-2\beta})$,
-giving $\sum_{i,j}T_{ij}v_iv_j<\sum_i v_i^2$ for nonzero zero-mean $v$. So the two halves share one Wilson
+this on the single-plaquette $\mathrm{SU}(2)$ heat-kernel transfer $T_{ij}=e^{\pm2\beta}/(e^{2\beta}+e^{-2\beta})$, and
+in \code{YM/Wilson/GroupKernel.lean} \code{groupKernel\_mass\_gap} generalizes it to any finite abelian group $G$
+(the discretized maximal torus of a compact simple group) with an even positive kernel, giving $\sum_{i,j}T_{ij}v_iv_j<\sum_i v_i^2$ for nonzero zero-mean $v$. So the two halves share one Wilson
 object and one kernel-checked mass-gap argument in one project. The honest boundary remains: (i) the
-\emph{instantiated} gap is the single-plaquette $\mathrm{SU}(2)$ transfer (the generic theorem covers any
-positive symmetric doubly-stochastic matrix, but only the $2\times2$ case is instantiated in 4.32); (ii) the
-full multi-plaquette / any-$G$ chain (our tower's FSS and Perron--Frobenius at Lean 4.35) is not re-derived in
-4.32; and (iii) the \emph{operator-level} W0/W3 (the unitary Poincar\'e representation and the spacelike
+any-$G$ gap is proved at the group-kernel (torus) level (\code{groupKernel\_mass\_gap}), but the full
+multi-plaquette lattice chain with the finite-size scaling and the Perron--Frobenius sharp constant (our tower's
+FSS at Lean 4.35) is not re-derived in 4.32; (ii) the $a\to0$ survival and the unique $V\to\infty$ limit are
+proved in our 4.35 tower (\code{physical\_mass\_gap\_constant}, \code{InfiniteVolumeUniqueness}), not ported to 4.32; and (iii) the \emph{operator-level} W0/W3 (the unitary Poincar\'e representation and the spacelike
 commutator of the interacting field) remains OpenAI's \code{WightmanAxioms}, joined by the weight bridge, not
 re-derived here. The
 conjunction --- \emph{existence} (OpenAI's \code{WilsonExistence}, the interacting Wightman W0--W6) $\wedge$
