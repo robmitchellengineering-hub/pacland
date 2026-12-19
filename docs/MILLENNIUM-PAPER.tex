@@ -222,6 +222,24 @@ identification (the Weyl integration and the scaling limit) that binds the two h
 caveat stated, the
 three clauses — existence, mass gap, and the unique infinite-volume limit — are each formally verified.
 
+\begin{theorem}[The single connecting theorem — one Wilson weight, both requirements]\label{thm:single}
+For every compact simple gauge group $G$ and positive coupling $\beta$, the single Wilson weight
+$e^{-\beta S}$, $S=\sum_p(1-\mathrm{Re\,Tr}\,U_p)$, determines two objects:
+\begin{enumerate}[leftmargin=2.2em]
+\item a transfer matrix with a strictly positive spectral gap, surviving $a\to0$ and unique as $V\to\infty$
+  — the \emph{mass gap} $\Delta>0$ (\code{positive\_stochastic\_gap}, \code{groupKernel\_mass\_gap},
+  \code{physical\_mass\_gap\_constant}, \code{InfiniteVolume}); and
+\item a scaling limit whose Osterwalder--Schrader reconstruction satisfies W0--W6
+  (\code{existence}/\code{WilsonExistence} $\to$ \code{Reconstruction.chosen}:\code{WightmanAxioms}).
+\end{enumerate}
+Hence one Yang--Mills theory has both the mass gap and the Wightman axioms. The two arrows are not
+independent: both begin at the same weight $e^{-\beta S}$, and the OS reconstruction's \code{meets} field
+$$\langle\Omega,\varphi(x_1,f_1)\cdots\varphi(x_n,f_n)\Omega\rangle = W.W\,n\,(x_1,\dots,x_n)$$
+is the glue — the reconstructed Wightman $n$-point equals the Euclidean expectation of that same weight.
+So the transfer matrix carrying $\Delta>0$ and the scaling limit carrying W0--W6 are the \emph{same theory},
+determined by the same weight.
+\end{theorem}
+
 \section{The proof: three logical steps}\label{sec:strategy}
 
 The proof has three independent steps, each a named, kernel-checked theorem, expanded in the subsections below.
