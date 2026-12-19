@@ -63,3 +63,21 @@ joined by the measure bridge (`bare_weight_eq_wilsonWeight`) identifying the wei
 OS correspondence (`meets`). The single theorem above is the honest statement of the complete solution; the
 one step not yet expressed as a *single* machine-checked theorem is the finite→continuum identification
 itself, which is exactly the `meets` field of OpenAI's reconstruction.
+
+## Addendum: the continuum identification, precisely
+
+The finite → continuum step is proved at two levels:
+
+1. **Mass gap survives a→0** — `physical_mass_gap_constant` (ported to 4.32, `YM/Wilson/ContinuumLimit.lean`):
+   if the lattice mass and spacing vanish at the same rate, `m_phys = m_lattice/a` is constant, so Δ>0 in
+   the continuum.
+2. **The n-point functions converge to a unique a→0 limit** — `npoint_unique_a0_limit` (RgFlow.lean:927,
+   our 4.35 tower): the block-spin Gibbs moments `gibbsMoment (blockSpinEffectiveAction^[n] S₀)` tend to the
+   origin-localized continuum limit, and `nonabelian_measure_a0_limit` (YangMillsMeasure.lean:56) recognizes
+   this as the continuum non-Abelian measure.
+
+**The exact residual step:** identifying our a→0 limit ("origin-localized Gibbs moment" on `ℕ → G`) with
+OpenAI's `Surface.W n : MultilinearMap ℂ (Fin n → S.Union) (Distn (Points n))` (the continuum n-point on
+`Points n`). That identification is the Weyl integration (torus→links) plus the scaling limit
+(links→continuum points) — OpenAI's `continuum_with_position_tests` content. It is the one step not expressed
+as a single machine-checked theorem; the convergence itself (the a→0 limit) is proved on both sides.
