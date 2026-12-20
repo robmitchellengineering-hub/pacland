@@ -107,4 +107,71 @@ theorem zsqrtd_five_conj_mul (a : ℤ) :
 theorem zsqrtd_five_norm (a : ℤ) : Zsqrtd.norm (⟨a, 1⟩ : Zsqrtd 5) = a * a - 5 := by
   simp [Zsqrtd.norm]
 
+/-- **Componentwise divisibility in Z[√d].** An integer `q` divides `⟨a, b⟩` in `Z[√d]` iff it
+divides both components (since `(q : Z[√d]) * ⟨x, y⟩ = ⟨q·x, q·y⟩`). -/
+theorem zsqrtd_intCast_dvd_iff {d : ℤ} (q : ℕ) (a b : ℤ) :
+    (q : Zsqrtd d) ∣ (⟨a, b⟩ : Zsqrtd d) ↔ (q : ℤ) ∣ a ∧ (q : ℤ) ∣ b := by
+  constructor
+  · rintro ⟨y, hy⟩
+    have hre : a = (q : ℤ) * y.re := by
+      have h := congrArg (fun z : Zsqrtd d => z.re) hy
+      simpa [Zsqrtd.re_mul] using h
+    have him : b = (q : ℤ) * y.im := by
+      have h := congrArg (fun z : Zsqrtd d => z.im) hy
+      simpa [Zsqrtd.im_mul] using h
+    exact ⟨⟨y.re, hre⟩, ⟨y.im, him⟩⟩
+  · rintro ⟨⟨x, hx⟩, ⟨y, hy⟩⟩
+    refine ⟨⟨x, y⟩, ?_⟩
+    ext
+    · simp [Zsqrtd.re_mul, hx]
+    · simp [Zsqrtd.im_mul, hy]
+
+/-- **The linking direction (Legendre symbol = linking number).** If 5 is a square mod an odd
+prime `q` — i.e. `(5/q) = 1` — then `q` is NOT prime in `Z[√5]`: it *splits*. This is the
+arithmetic-topology content: `(5/q) = 1` means the "knot q" unlinks from the "knot 5" (splits in
+Q(√5)). Concretely, for a square root `a² ≡ 5 (mod q)`, `(a + √5)(a − √5) = a² − 5 ≡ 0 (mod q)`, so
+`q` divides the product but neither factor (the `√5`-component is ±1), hence `q` is not prime. -/
+theorem q_not_prime_of_five_square (q : ℕ) [Fact q.Prime] :
+    IsSquare (5 : ZMod q) → ¬ Prime (q : Zsqrtd 5) := by
+  intro h5
+  rcases h5 with ⟨r, hr⟩
+  let a : ℤ := r.val
+  have hdvd : (q : ℤ) ∣ a * a - 5 := by
+    have ha : (a : ZMod q) = r := by
+      simp [a, ZMod.natCast_zmod_val r]
+    have hsq : (a * a : ZMod q) = 5 := by
+      calc
+        (a * a : ZMod q) = (a : ZMod q) * (a : ZMod q) := by norm_cast
+        _ = r * r := by rw [ha]
+        _ = 5 := hr.symm
+    have hz : ((a * a - 5) : ZMod q) = 0 := by
+      simpa using sub_eq_zero.mpr hsq
+    exact (ZMod.intCast_zmod_eq_zero_iff_dvd (a * a - 5) q).mp (by
+      exact_mod_cast hz)
+  have hnot_dvd_one : ¬ (q : ℤ) ∣ 1 := by
+    intro hdiv
+    rcases hdiv with ⟨k, hk⟩
+    have hqeq : (q : ℤ) = 1 ∨ (q : ℤ) = -1 := Int.eq_one_or_neg_one_of_mul_eq_one hk.symm
+    rcases hqeq with hq1 | hqneg
+    · exact (Fact.out : Nat.Prime q).ne_one (Int.ofNat.inj hq1)
+    · omega
+  intro hprime
+  have hdiv_prod : (q : Zsqrtd 5) ∣ ((⟨a, 1⟩ : Zsqrtd 5) * ⟨a, -1⟩) := by
+    rcases hdvd with ⟨k, hk⟩
+    refine ⟨(k : Zsqrtd 5), ?_⟩
+    rw [zsqrtd_five_conj_mul a]
+    rw [hk]
+    ext <;> simp
+  have hnot_left : ¬ (q : Zsqrtd 5) ∣ (⟨a, 1⟩ : Zsqrtd 5) := by
+    intro hdiv
+    have hcomp : (q : ℤ) ∣ a ∧ (q : ℤ) ∣ 1 := (zsqrtd_intCast_dvd_iff q a 1).mp hdiv
+    exact hnot_dvd_one hcomp.2
+  have hnot_right : ¬ (q : Zsqrtd 5) ∣ (⟨a, -1⟩ : Zsqrtd 5) := by
+    intro hdiv
+    have hcomp : (q : ℤ) ∣ a ∧ (q : ℤ) ∣ (-1 : ℤ) := (zsqrtd_intCast_dvd_iff q a (-1)).mp hdiv
+    exact hnot_dvd_one ((dvd_neg.mp hcomp.2))
+  rcases hprime.dvd_or_dvd hdiv_prod with hleft | hright
+  · exact hnot_left hleft
+  · exact hnot_right hright
+
 end PaclandProof
