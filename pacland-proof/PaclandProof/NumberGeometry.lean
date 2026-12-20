@@ -343,4 +343,24 @@ theorem hasse_weil_f11_points :
 theorem hasse_weil_f11_bound : |(14 : ℝ) - 12| ≤ 2 * Real.sqrt 11 := by
   norm_num
 
+/-- **The trace formula (concrete, F₅).** The affine point count of `y² = x³+x+1` over F₅ equals
+`q + Σχ(x³+x+1)`, where `χ` is the Legendre symbol (the linking number): 8 = 5 + 3. This is the
+elementary trace formula behind the Hasse–Weil bound — the point count *is* a Legendre-symbol sum. -/
+theorem trace_formula_f5 :
+    (Fintype.card {p : ZMod 5 × ZMod 5 | p.2 ^ 2 = p.1 ^ 3 + p.1 + 1} : ℤ)
+      = 5 + (∑ x : ZMod 5, if (x ^ 3 + x + 1 : ZMod 5) = 0 then (0 : ℤ) else if (x ^ 3 + x + 1 : ZMod 5) = 1 ∨ (x ^ 3 + x + 1 : ZMod 5) = 4 then 1 else -1) := by
+  native_decide
+
+/-- The trace formula over F₇: 4 = 7 + (−3). -/
+theorem trace_formula_f7 :
+    (Fintype.card {p : ZMod 7 × ZMod 7 | p.2 ^ 2 = p.1 ^ 3 + p.1 + 1} : ℤ)
+      = 7 + (∑ x : ZMod 7, if (x ^ 3 + x + 1 : ZMod 7) = 0 then (0 : ℤ) else if (x ^ 3 + x + 1 : ZMod 7) = 1 ∨ (x ^ 3 + x + 1 : ZMod 7) = 2 ∨ (x ^ 3 + x + 1 : ZMod 7) = 4 then 1 else -1) := by
+  native_decide
+
+/-- The trace formula over F₁₁: 13 = 11 + 2. -/
+theorem trace_formula_f11 :
+    (Fintype.card {p : ZMod 11 × ZMod 11 | p.2 ^ 2 = p.1 ^ 3 + p.1 + 1} : ℤ)
+      = 11 + (∑ x : ZMod 11, if (x ^ 3 + x + 1 : ZMod 11) = 0 then (0 : ℤ) else if (x ^ 3 + x + 1 : ZMod 11) = 1 ∨ (x ^ 3 + x + 1 : ZMod 11) = 3 ∨ (x ^ 3 + x + 1 : ZMod 11) = 4 ∨ (x ^ 3 + x + 1 : ZMod 11) = 5 ∨ (x ^ 3 + x + 1 : ZMod 11) = 9 then 1 else -1) := by
+  native_decide
+
 end PaclandProof
