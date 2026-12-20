@@ -25,4 +25,42 @@ theorem legendreSym_five_eq (q : ℕ) [Fact q.Prime] [Fact (5 : ℕ).Prime] (hq 
   have h5 : (5 : ℕ) % 4 = 1 := by norm_num
   exact quadratic_reciprocity_one_mod_four h5 hq
 
+/-- The squares in `ZMod 5` are exactly `0`, `1`, and `4`. -/
+theorem isSquare_zmod5_iff (x : ZMod 5) : IsSquare x ↔ x = 0 ∨ x = 1 ∨ x = 4 := by
+  constructor
+  · rintro ⟨r, hr⟩
+    rw [hr]
+    fin_cases r <;> decide
+  · intro h
+    rcases h with h0 | h1 | h4
+    · exact ⟨0, by rw [h0]; norm_num⟩
+    · exact ⟨1, by rw [h1]; norm_num⟩
+    · exact ⟨2, by rw [h4]; norm_num⟩
+
+/-- A nonzero element of `ZMod 5` is a square iff it is `1` or `4`. -/
+theorem isSquare_zmod5_ne_zero_iff (x : ZMod 5) (hx : x ≠ 0) : IsSquare x ↔ x = 1 ∨ x = 4 := by
+  rw [isSquare_zmod5_iff x]
+  constructor
+  · intro h
+    rcases h with h0 | h1 | h4
+    · exact (hx h0).elim
+    · exact Or.inl h1
+    · exact Or.inr h4
+  · intro h
+    rcases h with h1 | h4
+    · exact Or.inr (Or.inl h1)
+    · exact Or.inr (Or.inr h4)
+
+/-- **The golden-field splitting.** For an odd prime `q ≠ 5`, `(q/5) = 1` — i.e. `q` is a square mod 5,
+which by the mod-5 linkage is exactly that `5` is a square mod `q`, i.e. `q` splits in `Q(√5)` — holds
+iff `q ≡ 1 (mod 5)` or `q ≡ 4 (mod 5)`. -/
+theorem legendreSym_five_eq_one_iff (q : ℕ) [Fact q.Prime] [Fact (5 : ℕ).Prime] (hq5 : q ≠ 5) :
+    legendreSym 5 q = 1 ↔ (q : ZMod 5) = 1 ∨ (q : ZMod 5) = 4 := by
+  have ha0 : (q : ZMod 5) ≠ 0 := by
+    intro h
+    have hdvd : 5 ∣ q := (ZMod.natCast_eq_zero_iff q 5).mp h
+    exact hq5 ((Nat.dvd_prime_two_le (Fact.out : Nat.Prime q) (by norm_num : 2 ≤ 5)).mp hdvd).symm
+  rw [legendreSym.eq_one_iff' (p := 5) (a := q) ha0]
+  exact isSquare_zmod5_ne_zero_iff (q : ZMod 5) ha0
+
 end PaclandProof
