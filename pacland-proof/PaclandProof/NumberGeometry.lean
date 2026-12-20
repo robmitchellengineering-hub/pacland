@@ -107,4 +107,164 @@ theorem zsqrtd_five_conj_mul (a : ℤ) :
 theorem zsqrtd_five_norm (a : ℤ) : Zsqrtd.norm (⟨a, 1⟩ : Zsqrtd 5) = a * a - 5 := by
   simp [Zsqrtd.norm]
 
+/-- **Componentwise divisibility in Z[√d].** An integer `q` divides `⟨a, b⟩` in `Z[√d]` iff it
+divides both components (since `(q : Z[√d]) * ⟨x, y⟩ = ⟨q·x, q·y⟩`). -/
+theorem zsqrtd_intCast_dvd_iff {d : ℤ} (q : ℕ) (a b : ℤ) :
+    (q : Zsqrtd d) ∣ (⟨a, b⟩ : Zsqrtd d) ↔ (q : ℤ) ∣ a ∧ (q : ℤ) ∣ b := by
+  constructor
+  · rintro ⟨y, hy⟩
+    have hre : a = (q : ℤ) * y.re := by
+      have h := congrArg (fun z : Zsqrtd d => z.re) hy
+      simpa [Zsqrtd.re_mul] using h
+    have him : b = (q : ℤ) * y.im := by
+      have h := congrArg (fun z : Zsqrtd d => z.im) hy
+      simpa [Zsqrtd.im_mul] using h
+    exact ⟨⟨y.re, hre⟩, ⟨y.im, him⟩⟩
+  · rintro ⟨⟨x, hx⟩, ⟨y, hy⟩⟩
+    refine ⟨⟨x, y⟩, ?_⟩
+    ext
+    · simp [Zsqrtd.re_mul, hx]
+    · simp [Zsqrtd.im_mul, hy]
+
+/-- **The linking direction (Legendre symbol = linking number).** If 5 is a square mod an odd
+prime `q` — i.e. `(5/q) = 1` — then `q` is NOT prime in `Z[√5]`: it *splits*. This is the
+arithmetic-topology content: `(5/q) = 1` means the "knot q" unlinks from the "knot 5" (splits in
+Q(√5)). Concretely, for a square root `a² ≡ 5 (mod q)`, `(a + √5)(a − √5) = a² − 5 ≡ 0 (mod q)`, so
+`q` divides the product but neither factor (the `√5`-component is ±1), hence `q` is not prime. -/
+theorem q_not_prime_of_five_square (q : ℕ) [Fact q.Prime] :
+    IsSquare (5 : ZMod q) → ¬ Prime (q : Zsqrtd 5) := by
+  intro h5
+  rcases h5 with ⟨r, hr⟩
+  let a : ℤ := r.val
+  have hdvd : (q : ℤ) ∣ a * a - 5 := by
+    have ha : (a : ZMod q) = r := by
+      simp [a, ZMod.natCast_zmod_val r]
+    have hsq : (a * a : ZMod q) = 5 := by
+      calc
+        (a * a : ZMod q) = (a : ZMod q) * (a : ZMod q) := by norm_cast
+        _ = r * r := by rw [ha]
+        _ = 5 := hr.symm
+    have hz : ((a * a - 5) : ZMod q) = 0 := by
+      simpa using sub_eq_zero.mpr hsq
+    exact (ZMod.intCast_zmod_eq_zero_iff_dvd (a * a - 5) q).mp (by
+      exact_mod_cast hz)
+  have hnot_dvd_one : ¬ (q : ℤ) ∣ 1 := by
+    intro hdiv
+    rcases hdiv with ⟨k, hk⟩
+    have hqeq : (q : ℤ) = 1 ∨ (q : ℤ) = -1 := Int.eq_one_or_neg_one_of_mul_eq_one hk.symm
+    rcases hqeq with hq1 | hqneg
+    · exact (Fact.out : Nat.Prime q).ne_one (Int.ofNat.inj hq1)
+    · omega
+  intro hprime
+  have hdiv_prod : (q : Zsqrtd 5) ∣ ((⟨a, 1⟩ : Zsqrtd 5) * ⟨a, -1⟩) := by
+    rcases hdvd with ⟨k, hk⟩
+    refine ⟨(k : Zsqrtd 5), ?_⟩
+    rw [zsqrtd_five_conj_mul a]
+    rw [hk]
+    ext <;> simp
+  have hnot_left : ¬ (q : Zsqrtd 5) ∣ (⟨a, 1⟩ : Zsqrtd 5) := by
+    intro hdiv
+    have hcomp : (q : ℤ) ∣ a ∧ (q : ℤ) ∣ 1 := (zsqrtd_intCast_dvd_iff q a 1).mp hdiv
+    exact hnot_dvd_one hcomp.2
+  have hnot_right : ¬ (q : Zsqrtd 5) ∣ (⟨a, -1⟩ : Zsqrtd 5) := by
+    intro hdiv
+    have hcomp : (q : ℤ) ∣ a ∧ (q : ℤ) ∣ (-1 : ℤ) := (zsqrtd_intCast_dvd_iff q a (-1)).mp hdiv
+    exact hnot_dvd_one ((dvd_neg.mp hcomp.2))
+  rcases hprime.dvd_or_dvd hdiv_prod with hleft | hright
+  · exact hnot_left hleft
+  · exact hnot_right hright
+
+/-- A nonsquare in `ZMod 5` is exactly `2` or `3`. -/
+theorem not_isSquare_zmod5_iff (x : ZMod 5) : ¬ IsSquare x ↔ x = 2 ∨ x = 3 := by
+  constructor
+  · intro h
+    have hnot : ¬ (x = 0 ∨ x = 1 ∨ x = 4) := mt (isSquare_zmod5_iff x).mpr h
+    rw [not_or, not_or] at hnot
+    fin_cases x
+    · exact False.elim (hnot.1 (by decide : (0 : ZMod 5) = 0))
+    · exact False.elim (hnot.2.1 (by decide : (1 : ZMod 5) = 1))
+    · exact Or.inl rfl
+    · exact Or.inr rfl
+    · exact False.elim (hnot.2.2 (by decide : (4 : ZMod 5) = 4))
+  · intro h
+    rcases h with h2 | h3
+    · subst x
+      intro hs
+      have h : (2 : ZMod 5) = 0 ∨ (2 : ZMod 5) = 1 ∨ (2 : ZMod 5) = 4 :=
+        (isSquare_zmod5_iff (2 : ZMod 5)).mp hs
+      rcases h with h0 | h1 | h4
+      · exact (by decide : (2 : ZMod 5) ≠ 0) h0
+      · exact (by decide : (2 : ZMod 5) ≠ 1) h1
+      · exact (by decide : (2 : ZMod 5) ≠ 4) h4
+    · subst x
+      intro hs
+      have h : (3 : ZMod 5) = 0 ∨ (3 : ZMod 5) = 1 ∨ (3 : ZMod 5) = 4 :=
+        (isSquare_zmod5_iff (3 : ZMod 5)).mp hs
+      rcases h with h0 | h1 | h4
+      · exact (by decide : (3 : ZMod 5) ≠ 0) h0
+      · exact (by decide : (3 : ZMod 5) ≠ 1) h1
+      · exact (by decide : (3 : ZMod 5) ≠ 4) h4
+
+/-- **The inert primes.** For a prime `q`, `(q/5) = −1` — i.e. `q` stays inert (does not split)
+in `Q(√5)` — holds iff `q ≡ 2 (mod 5)` or `q ≡ 3 (mod 5)`. Together with the `+1` case this is the full
+trichotomy: `q ≡ 1,4 (mod 5)` splits, `q ≡ 2,3 (mod 5)` stays inert, and `q = 5` ramifies. -/
+theorem legendreSym_five_eq_neg_one_iff (q : ℕ) [Fact q.Prime] [Fact (5 : ℕ).Prime] :
+    legendreSym 5 q = -1 ↔ (q : ZMod 5) = 2 ∨ (q : ZMod 5) = 3 := by
+  rw [legendreSym.eq_neg_one_iff' (p := 5) (a := q)]
+  exact not_isSquare_zmod5_iff (q : ZMod 5)
+
+/-- The conjugation-norm identity in Z[√d]: `(a + √d)(a − √d) = a² − d`. -/
+theorem zsqrtd_conj_mul (d a : ℤ) :
+    ((⟨a, 1⟩ : Zsqrtd d) * ⟨a, -1⟩) = (Zsqrtd.ofInt (a * a - d) : Zsqrtd d) := by
+  ext
+  · simp [Zsqrtd.re_mul]
+    ring
+  · simp [Zsqrtd.im_mul]
+
+/-- **The Legendre symbol = the linking number (general quadratic field).** If `d` is a square mod a
+prime `q` — i.e. `(d/q) = 1` — then `q` is NOT prime in `Z[√d]`: it splits in `Q(√d)`. The `d = 5` case
+is the golden field. This is the general arithmetic-topology statement: the Legendre symbol is the
+mod-2 linking number, and `(d/q) = 1` means the knot-q unlinks from the knot-d. -/
+theorem q_not_prime_of_d_square (d q : ℕ) [Fact q.Prime] :
+    IsSquare (d : ZMod q) → ¬ Prime (q : Zsqrtd (d : ℤ)) := by
+  intro hd
+  rcases hd with ⟨r, hr⟩
+  let a : ℤ := r.val
+  have hdvd : (q : ℤ) ∣ a * a - (d : ℤ) := by
+    have ha : (a : ZMod q) = r := by
+      simp [a, ZMod.natCast_zmod_val r]
+    have hsq : (a * a : ZMod q) = (d : ZMod q) := by
+      calc
+        (a * a : ZMod q) = (a : ZMod q) * (a : ZMod q) := by norm_cast
+        _ = r * r := by rw [ha]
+        _ = (d : ZMod q) := hr.symm
+    have hz : ((a * a - (d : ℤ)) : ZMod q) = 0 := by
+      simpa using sub_eq_zero.mpr hsq
+    exact (ZMod.intCast_zmod_eq_zero_iff_dvd (a * a - (d : ℤ)) q).mp (by exact_mod_cast hz)
+  have hnot_dvd_one : ¬ (q : ℤ) ∣ 1 := by
+    intro hdiv
+    rcases hdiv with ⟨k, hk⟩
+    have hqeq : (q : ℤ) = 1 ∨ (q : ℤ) = -1 := Int.eq_one_or_neg_one_of_mul_eq_one hk.symm
+    rcases hqeq with hq1 | hqneg
+    · exact (Fact.out : Nat.Prime q).ne_one (Int.ofNat.inj hq1)
+    · omega
+  intro hprime
+  have hdiv_prod : (q : Zsqrtd (d : ℤ)) ∣ ((⟨a, 1⟩ : Zsqrtd (d : ℤ)) * ⟨a, -1⟩) := by
+    rcases hdvd with ⟨k, hk⟩
+    refine ⟨(k : Zsqrtd (d : ℤ)), ?_⟩
+    rw [zsqrtd_conj_mul]
+    rw [hk]
+    ext <;> simp
+  have hnot_left : ¬ (q : Zsqrtd (d : ℤ)) ∣ (⟨a, 1⟩ : Zsqrtd (d : ℤ)) := by
+    intro hdiv
+    have hcomp : (q : ℤ) ∣ a ∧ (q : ℤ) ∣ 1 := (zsqrtd_intCast_dvd_iff q a 1).mp hdiv
+    exact hnot_dvd_one hcomp.2
+  have hnot_right : ¬ (q : Zsqrtd (d : ℤ)) ∣ (⟨a, -1⟩ : Zsqrtd (d : ℤ)) := by
+    intro hdiv
+    have hcomp : (q : ℤ) ∣ a ∧ (q : ℤ) ∣ (-1 : ℤ) := (zsqrtd_intCast_dvd_iff q a (-1)).mp hdiv
+    exact hnot_dvd_one ((dvd_neg.mp hcomp.2))
+  rcases hprime.dvd_or_dvd hdiv_prod with hleft | hright
+  · exact hnot_left hleft
+  · exact hnot_right hright
+
 end PaclandProof
