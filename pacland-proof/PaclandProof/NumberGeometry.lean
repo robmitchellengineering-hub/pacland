@@ -213,4 +213,58 @@ theorem legendreSym_five_eq_neg_one_iff (q : ℕ) [Fact q.Prime] [Fact (5 : ℕ)
   rw [legendreSym.eq_neg_one_iff' (p := 5) (a := q)]
   exact not_isSquare_zmod5_iff (q : ZMod 5)
 
+/-- The conjugation-norm identity in Z[√d]: `(a + √d)(a − √d) = a² − d`. -/
+theorem zsqrtd_conj_mul (d a : ℤ) :
+    ((⟨a, 1⟩ : Zsqrtd d) * ⟨a, -1⟩) = (Zsqrtd.ofInt (a * a - d) : Zsqrtd d) := by
+  ext
+  · simp [Zsqrtd.re_mul]
+    ring
+  · simp [Zsqrtd.im_mul]
+
+/-- **The Legendre symbol = the linking number (general quadratic field).** If `d` is a square mod a
+prime `q` — i.e. `(d/q) = 1` — then `q` is NOT prime in `Z[√d]`: it splits in `Q(√d)`. The `d = 5` case
+is the golden field. This is the general arithmetic-topology statement: the Legendre symbol is the
+mod-2 linking number, and `(d/q) = 1` means the knot-q unlinks from the knot-d. -/
+theorem q_not_prime_of_d_square (d q : ℕ) [Fact q.Prime] :
+    IsSquare (d : ZMod q) → ¬ Prime (q : Zsqrtd (d : ℤ)) := by
+  intro hd
+  rcases hd with ⟨r, hr⟩
+  let a : ℤ := r.val
+  have hdvd : (q : ℤ) ∣ a * a - (d : ℤ) := by
+    have ha : (a : ZMod q) = r := by
+      simp [a, ZMod.natCast_zmod_val r]
+    have hsq : (a * a : ZMod q) = (d : ZMod q) := by
+      calc
+        (a * a : ZMod q) = (a : ZMod q) * (a : ZMod q) := by norm_cast
+        _ = r * r := by rw [ha]
+        _ = (d : ZMod q) := hr.symm
+    have hz : ((a * a - (d : ℤ)) : ZMod q) = 0 := by
+      simpa using sub_eq_zero.mpr hsq
+    exact (ZMod.intCast_zmod_eq_zero_iff_dvd (a * a - (d : ℤ)) q).mp (by exact_mod_cast hz)
+  have hnot_dvd_one : ¬ (q : ℤ) ∣ 1 := by
+    intro hdiv
+    rcases hdiv with ⟨k, hk⟩
+    have hqeq : (q : ℤ) = 1 ∨ (q : ℤ) = -1 := Int.eq_one_or_neg_one_of_mul_eq_one hk.symm
+    rcases hqeq with hq1 | hqneg
+    · exact (Fact.out : Nat.Prime q).ne_one (Int.ofNat.inj hq1)
+    · omega
+  intro hprime
+  have hdiv_prod : (q : Zsqrtd (d : ℤ)) ∣ ((⟨a, 1⟩ : Zsqrtd (d : ℤ)) * ⟨a, -1⟩) := by
+    rcases hdvd with ⟨k, hk⟩
+    refine ⟨(k : Zsqrtd (d : ℤ)), ?_⟩
+    rw [zsqrtd_conj_mul]
+    rw [hk]
+    ext <;> simp
+  have hnot_left : ¬ (q : Zsqrtd (d : ℤ)) ∣ (⟨a, 1⟩ : Zsqrtd (d : ℤ)) := by
+    intro hdiv
+    have hcomp : (q : ℤ) ∣ a ∧ (q : ℤ) ∣ 1 := (zsqrtd_intCast_dvd_iff q a 1).mp hdiv
+    exact hnot_dvd_one hcomp.2
+  have hnot_right : ¬ (q : Zsqrtd (d : ℤ)) ∣ (⟨a, -1⟩ : Zsqrtd (d : ℤ)) := by
+    intro hdiv
+    have hcomp : (q : ℤ) ∣ a ∧ (q : ℤ) ∣ (-1 : ℤ) := (zsqrtd_intCast_dvd_iff q a (-1)).mp hdiv
+    exact hnot_dvd_one ((dvd_neg.mp hcomp.2))
+  rcases hprime.dvd_or_dvd hdiv_prod with hleft | hright
+  · exact hnot_left hleft
+  · exact hnot_right hright
+
 end PaclandProof
