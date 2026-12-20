@@ -1,6 +1,7 @@
 import Mathlib.NumberTheory.LegendreSymbol.QuadraticReciprocity
 import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.NumberTheory.Real.Irrational
+import Mathlib.NumberTheory.Zsqrtd.Basic
 
 /-!
 # The mod-5 linkage — the number↔geometry dictionary, first kernel-checked seed
@@ -91,5 +92,19 @@ theorem sqrt_five_irrational : Irrational (Real.sqrt (5 : ℝ)) := by
       have h9 : 9 ≤ r * r := Nat.mul_le_mul h3 h3
       nlinarith [hr, h9]
     interval_cases r <;> norm_num at hr)
+
+/-- **The conjugation-norm identity in Z[√5].** `(a + √5)(a − √5) = a² − 5` — multiplying by the
+conjugate kills the irrational part. This is the "period/norm" content of the motive Q(√5): the
+norm of the quadratic integer `a + √5`. -/
+theorem zsqrtd_five_conj_mul (a : ℤ) :
+    ((⟨a, 1⟩ : Zsqrtd 5) * ⟨a, -1⟩) = (Zsqrtd.ofInt (a * a - 5) : Zsqrtd 5) := by
+  ext
+  · simp [Zsqrtd.re_mul]
+    ring
+  · simp [Zsqrtd.im_mul]
+
+/-- The norm of `a + √5` in Z[√5] is `a² − 5`. -/
+theorem zsqrtd_five_norm (a : ℤ) : Zsqrtd.norm (⟨a, 1⟩ : Zsqrtd 5) = a * a - 5 := by
+  simp [Zsqrtd.norm]
 
 end PaclandProof
