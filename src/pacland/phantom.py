@@ -387,6 +387,38 @@ def gravity_quantum():
     return evidence
 
 
+def verify_golden_field_splitting() -> tuple[bool, str]:
+    """Numerically verify the golden-field splitting: for odd primes q ≠ 5, the Legendre symbol
+    (5/q) equals +1 iff q ≡ 1,4 (mod 5), computed by Euler's criterion. Returns (survived, evidence)."""
+    def _prime(n: int) -> bool:
+        if n < 2:
+            return False
+        d = 2
+        while d * d <= n:
+            if n % d == 0:
+                return False
+            d += 1
+        return True
+
+    checked = 0
+    for q in range(3, 2000):
+        if q == 5 or not _prime(q):
+            continue
+        euler = pow(5 % q, (q - 1) // 2, q)
+        actual = 1 if euler == 1 else -1
+        expected = 1 if q % 5 in (1, 4) else -1
+        if actual != expected:
+            return False, f"mismatch at q={q}: (5/q)={actual}, q mod 5={q % 5} (expected {expected})"
+        checked += 1
+    return True, f"checked {checked} odd primes (3..1999, q≠5): (5/q)=+1 iff q≡1,4 (mod 5), all match"
+
+
+def golden_field_splitting():
+    """Live evidence string for the golden-field-splitting claim (classify)."""
+    _, evidence = verify_golden_field_splitting()
+    return evidence
+
+
 FALSIFIERS = {
     "chsh": verify_chsh,
     "clifford-polynomial": verify_clifford,
@@ -408,4 +440,5 @@ FALSIFIERS = {
     "ym-log-sobolev": mass_gap_falsifiers.verify_log_sobolev,
     "ym-h-theta-measure-kernel": mass_gap_falsifiers.verify_jacobi_anger_pairing,
     "sun-character-expansion": verify_sun_character,
+    "golden-field-splitting": verify_golden_field_splitting,
 }

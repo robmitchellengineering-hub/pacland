@@ -900,9 +900,10 @@ CATALOG: dict[str, dict] = {    "chsh": {
     },
     "golden-field-splitting": {
         "claim": "for a prime q, (q/5) = +1 iff q ≡ 1,4 (mod 5) — q splits in Q(√5), the golden field — and (q/5) = −1 iff q ≡ 2,3 (mod 5) — q stays inert; with the linkage (5/q)=(q/5) this is the arithmetic-topology rung: the residue of q mod 5 IS the linking of the knot-5 with the knot-q",
+        "simulate": phantom.golden_field_splitting,
         "theorem": "NumberGeometry.legendreSym_five_eq + legendreSym_five_eq_one_iff + legendreSym_five_eq_neg_one_iff (kernel-checked, no sorry)",
         "falsifier": "a prime q ≡ ±1 (mod 5) with (5/q) = −1, or q ≡ ±2 (mod 5) with (5/q) = +1",
-        "oracle": ["kernel-checked (Lean)"],
+        "oracle": ["kernel-checked (Lean)", "numerical (Euler's criterion, live)"],
         "verdict": "FORCED",
         "tier": "lemma",
         "why": "quadratic reciprocity at p=5 (5≡1 mod 4) collapses to (5/q)=(q/5); the squares in ZMod 5 are {0,1,4} and nonsquares {2,3}, so the Legendre symbol is fully determined by q mod 5 — the first kernel-checked rung of the number↔geometry dictionary (prime = knot, Legendre symbol = linking number).",
