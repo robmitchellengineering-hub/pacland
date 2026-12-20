@@ -1,5 +1,6 @@
 import Mathlib.NumberTheory.LegendreSymbol.QuadraticReciprocity
 import Mathlib.LinearAlgebra.Matrix.Trace
+import Mathlib.NumberTheory.Real.Irrational
 
 /-!
 # The mod-5 linkage — the number↔geometry dictionary, first kernel-checked seed
@@ -77,5 +78,18 @@ theorem trace_cyclic (n : ℕ) (A B C : Matrix (Fin n) (Fin n) ℂ) :
     _ = Matrix.trace ((C * A) * B) := by rw [← Matrix.mul_assoc]
     _ = Matrix.trace (B * (C * A)) := Matrix.trace_mul_comm (C * A) B
     _ = Matrix.trace ((B * C) * A) := by rw [← Matrix.mul_assoc]
+
+/-- **√5 is irrational** — the period of the 0-dimensional motive Q(√5) is not rational, so the
+motive is a genuine degree-2 extension of Q. This is the `motive ↔ period` entry of the dictionary:
+the number √5 (a "shadow") genuinely comes from geometry, not from Q. -/
+theorem sqrt_five_irrational : Irrational (Real.sqrt (5 : ℝ)) := by
+  exact (irrational_sqrt_natCast_iff (n := 5)).mpr (by
+    rintro ⟨r, hr⟩
+    have hle : r ≤ 2 := by
+      by_contra h
+      have h3 : 3 ≤ r := by omega
+      have h9 : 9 ≤ r * r := Nat.mul_le_mul h3 h3
+      nlinarith [hr, h9]
+    interval_cases r <;> norm_num at hr)
 
 end PaclandProof
