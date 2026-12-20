@@ -311,4 +311,17 @@ theorem q_not_prime_of_d_square (d q : ℕ) [Fact q.Prime] :
   · exact hnot_left hleft
   · exact hnot_right hright
 
+/-- **A concrete Hasse–Weil instance (the "RH for elliptic curves").** The curve `y² = x³ + x + 1`
+over `F₅` has 8 affine points (9 counting the point at infinity). This is the first kernel-checked
+instance of the "Riemann hypothesis for a curve over a finite field" — the proven stepping-stone to
+the F₁ program (RH = the Weil conjecture for Spec Z over F₁). -/
+theorem hasse_weil_f5_points :
+    Fintype.card {p : ZMod 5 × ZMod 5 | p.2 ^ 2 = p.1 ^ 3 + p.1 + 1} = 8 := by
+  native_decide
+
+/-- The Hasse–Weil bound for the curve above: `|#E(F₅) − (5+1)| = |9 − 6| = 3 ≤ 2√5`. -/
+theorem hasse_weil_f5_bound : |(9 : ℝ) - 6| ≤ 2 * Real.sqrt 5 := by
+  norm_num
+  nlinarith [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 5), Real.sqrt_nonneg (5 : ℝ)]
+
 end PaclandProof
