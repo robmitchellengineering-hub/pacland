@@ -23,6 +23,26 @@ target field, and (c) is rated **non-trivial and correct** by outside experts. A
 - **The known-unifications library.** Established cross-field links (heat↔diffusion↔random-walk, gauge↔connection, Markov↔population↔mean-reversion, …) — each with its *encoding* and the *non-trivial property it reproduces*. The system checks new candidates **against this library first**: "already known" is a *recognition*, not a discovery, and the library is the seed that stops reinvention.
 - **The open-transfer frontier.** Candidates that are *not* in the library. These are what the discovery criterion (blind proposal + property reproduction + expert rating) is applied to.
 
+## 2a. Seed — the number↔geometry dictionary (arithmetic topology + Langlands + Kapustin–Witten)
+
+A cross-field link with a *provable* backbone, added as a known-unification seed (not a claimed
+discovery — §4a still decides what it must yield):
+
+- **Encoding:** prime ↔ knot · **Legendre symbol ↔ mod-2 linking number** `(p/q) = (−1)^lk₂(p,q)`
+  (Frobenius in the double cover Q(√p)/Q) · number field ↔ 3-manifold · Spec Z ↔ S³ · motive ↔ period ·
+  Wilson loop ↔ knot.
+- **Reproduced property:** **quadratic reciprocity = the symmetry of the linking number**
+  `lk₂(p,q) = lk₂(q,p)` — tier **[1]** (theorem). The three-way lift (geometric Langlands, proved 2024,
+  = S-duality of N=4 super-Yang–Mills) is tier **[1]** for the math, **[3]** for the physics.
+- **Epistemic tiers (§4):** Legendre=linking **[1]** · reciprocity=symmetry **[1]** · Spec Z=S³ **[3]** ·
+  arithmetic Langlands **[3]** · period conjecture **[3]** · motive↔period **[1]** (def) / **[3]** (conj).
+- **Why it earns a slot (§4a):** a *new proof-technique candidate* — the F₁/Weil spectral-gap route to the
+  open YM confinement contraction `ρ(β) ≤ e^(−A·e^(−cβ))` — plus a *new falsifier vocabulary*
+  (Wilson loop = knot = prime) for the gauge-orbit claims already in the catalog.
+- **First kernel-checkable slice:** the mod-5 reciprocity fact `(5/p) = (p/5)` (i.e. `p ≡ ±1 (mod 5) ⟺
+  5 is a square mod p`) — already in mathlib (`quadraticReciprocity`). The full Legendre = linking-number
+  encoding is greenfield (Frobenius machinery) and is scoped separately, not rushed.
+
 ## 3. What category theory actually is here (corrected)
 
 Category theory is the **verification substrate**, not the discovery engine:
