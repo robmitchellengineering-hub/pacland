@@ -324,4 +324,23 @@ theorem hasse_weil_f5_bound : |(9 : ℝ) - 6| ≤ 2 * Real.sqrt 5 := by
   norm_num
   nlinarith [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 5), Real.sqrt_nonneg (5 : ℝ)]
 
+/-- The curve `y² = x³ + x + 1` over `F₇` has 4 affine points (5 with the point at infinity). -/
+theorem hasse_weil_f7_points :
+    Fintype.card {p : ZMod 7 × ZMod 7 | p.2 ^ 2 = p.1 ^ 3 + p.1 + 1} = 4 := by
+  native_decide
+
+/-- The Hasse–Weil bound over F₇: `|5 − 8| = 3 ≤ 2√7`. -/
+theorem hasse_weil_f7_bound : |(5 : ℝ) - 8| ≤ 2 * Real.sqrt 7 := by
+  norm_num
+  nlinarith [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 7), Real.sqrt_nonneg (7 : ℝ)]
+
+/-- The curve `y² = x³ + x + 1` over `F₁₁` has 13 affine points (14 with the point at infinity). -/
+theorem hasse_weil_f11_points :
+    Fintype.card {p : ZMod 11 × ZMod 11 | p.2 ^ 2 = p.1 ^ 3 + p.1 + 1} = 13 := by
+  native_decide
+
+/-- The Hasse–Weil bound over F₁₁: `|14 − 12| = 2 ≤ 2√11`. -/
+theorem hasse_weil_f11_bound : |(14 : ℝ) - 12| ≤ 2 * Real.sqrt 11 := by
+  norm_num
+
 end PaclandProof
