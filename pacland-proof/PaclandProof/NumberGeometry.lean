@@ -1,4 +1,5 @@
 import Mathlib.NumberTheory.LegendreSymbol.QuadraticReciprocity
+import Mathlib.LinearAlgebra.Matrix.Trace
 
 /-!
 # The mod-5 linkage — the number↔geometry dictionary, first kernel-checked seed
@@ -62,5 +63,19 @@ theorem legendreSym_five_eq_one_iff (q : ℕ) [Fact q.Prime] [Fact (5 : ℕ).Pri
     exact hq5 ((Nat.dvd_prime_two_le (Fact.out : Nat.Prime q) (by norm_num : 2 ≤ 5)).mp hdvd).symm
   rw [legendreSym.eq_one_iff' (p := 5) (a := q) ha0]
   exact isSquare_zmod5_ne_zero_iff (q : ZMod 5) ha0
+
+/-- **The Wilson loop is a knot, not a path — cyclic invariance of the trace.** The trace of a
+product of matrices is invariant under cyclic permutation: `Tr((A·B)·C) = Tr((B·C)·A)`. This is the
+"closed loop" content of the number↔geometry dictionary: a Wilson loop (the trace of a closed
+holonomy) has no distinguished basepoint, so it is a *knot* in spacetime — the object arithmetic
+topology maps to a prime. Extends the conjugation case (`QM.wilson_loop_gauge_invariant`) to the
+general cyclic case. -/
+theorem trace_cyclic (n : ℕ) (A B C : Matrix (Fin n) (Fin n) ℂ) :
+    Matrix.trace ((A * B) * C) = Matrix.trace ((B * C) * A) := by
+  calc
+    Matrix.trace ((A * B) * C) = Matrix.trace (C * (A * B)) := Matrix.trace_mul_comm (A * B) C
+    _ = Matrix.trace ((C * A) * B) := by rw [← Matrix.mul_assoc]
+    _ = Matrix.trace (B * (C * A)) := Matrix.trace_mul_comm (C * A) B
+    _ = Matrix.trace ((B * C) * A) := by rw [← Matrix.mul_assoc]
 
 end PaclandProof
