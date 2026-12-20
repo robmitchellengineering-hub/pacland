@@ -944,6 +944,24 @@ CATALOG: dict[str, dict] = {    "chsh": {
         "tier": "conditional",
         "why": "the Wilson loop is a knot (trace_cyclic), the mass gap is the transfer-operator spectral gap (MassGapDiamond), and the Legendre symbol is the linking number (q_not_prime_of_five_square) — the dictionary is in place; H is the unproved claim that the YM gap and the RH gap are the SAME shadow. Held as an open flip candidate, NOT a result (rule 67).",
     },
+    "frobenius-linking": {
+        "claim": "in Z[√d], √d^q ≡ (d/q)·√d (mod q) — the Frobenius automorphism, whose sign is the Legendre symbol. This is the DEFINING form of the arithmetic-topology dictionary: the Legendre symbol IS the linking number (the Frobenius in Gal(Q(√d)/Q))",
+        "theorem": "NumberGeometry.zsqrtd_frobenius + zsqrtd_sqrtd_sq (kernel-checked, no sorry)",
+        "falsifier": "a prime q and d with √d^q ≢ (d/q)·√d (mod q)",
+        "oracle": ["kernel-checked (Lean)"],
+        "verdict": "FORCED",
+        "tier": "lemma",
+        "why": "√d^q = (d^((q−1)/2))·√d (since √d² = d), and d^((q−1)/2) ≡ (d/q) (mod q) by Euler's criterion — the Frobenius permutes the two embeddings of Q(√d) with sign (d/q), which is the mod-2 linking number.",
+    },
+    "golden-ratio-period": {
+        "claim": "the golden ratio φ = (1+√5)/2 satisfies φ² = φ + 1 — the minimal polynomial x²−x−1 (discriminant 5), the period equation of the 0-dimensional motive Q(√5)",
+        "theorem": "NumberGeometry.goldenRatio_sq (kernel-checked, no sorry)",
+        "falsifier": "a rational golden ratio (φ ∈ Q — would contradict φ irrational, i.e. the period is genuinely non-rational)",
+        "oracle": ["kernel-checked (Lean)"],
+        "verdict": "FORCED",
+        "tier": "lemma",
+        "why": "((1+√5)/2)² = (1+2√5+5)/4 = (3+√5)/2 = (1+√5)/2 + 1 — the defining relation of the golden field's fundamental unit (the period of the motive Q(√5)).",
+    },
 }
 
 VERDICT_GLYPH = {"FORCED": "●", "FREE": "○", "IMPOSSIBLE": "✕", "IRREDUCIBLE": "◐"}
