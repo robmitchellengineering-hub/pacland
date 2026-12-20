@@ -1,4 +1,7 @@
 import Mathlib.NumberTheory.LegendreSymbol.QuadraticReciprocity
+import Mathlib.LinearAlgebra.Matrix.Trace
+import Mathlib.NumberTheory.Real.Irrational
+import Mathlib.NumberTheory.Zsqrtd.Basic
 
 /-!
 # The mod-5 linkage — the number↔geometry dictionary, first kernel-checked seed
@@ -62,5 +65,46 @@ theorem legendreSym_five_eq_one_iff (q : ℕ) [Fact q.Prime] [Fact (5 : ℕ).Pri
     exact hq5 ((Nat.dvd_prime_two_le (Fact.out : Nat.Prime q) (by norm_num : 2 ≤ 5)).mp hdvd).symm
   rw [legendreSym.eq_one_iff' (p := 5) (a := q) ha0]
   exact isSquare_zmod5_ne_zero_iff (q : ZMod 5) ha0
+
+/-- **The Wilson loop is a knot, not a path — cyclic invariance of the trace.** The trace of a
+product of matrices is invariant under cyclic permutation: `Tr((A·B)·C) = Tr((B·C)·A)`. This is the
+"closed loop" content of the number↔geometry dictionary: a Wilson loop (the trace of a closed
+holonomy) has no distinguished basepoint, so it is a *knot* in spacetime — the object arithmetic
+topology maps to a prime. Extends the conjugation case (`QM.wilson_loop_gauge_invariant`) to the
+general cyclic case. -/
+theorem trace_cyclic (n : ℕ) (A B C : Matrix (Fin n) (Fin n) ℂ) :
+    Matrix.trace ((A * B) * C) = Matrix.trace ((B * C) * A) := by
+  calc
+    Matrix.trace ((A * B) * C) = Matrix.trace (C * (A * B)) := Matrix.trace_mul_comm (A * B) C
+    _ = Matrix.trace ((C * A) * B) := by rw [← Matrix.mul_assoc]
+    _ = Matrix.trace (B * (C * A)) := Matrix.trace_mul_comm (C * A) B
+    _ = Matrix.trace ((B * C) * A) := by rw [← Matrix.mul_assoc]
+
+/-- **√5 is irrational** — the period of the 0-dimensional motive Q(√5) is not rational, so the
+motive is a genuine degree-2 extension of Q. This is the `motive ↔ period` entry of the dictionary:
+the number √5 (a "shadow") genuinely comes from geometry, not from Q. -/
+theorem sqrt_five_irrational : Irrational (Real.sqrt (5 : ℝ)) := by
+  exact (irrational_sqrt_natCast_iff (n := 5)).mpr (by
+    rintro ⟨r, hr⟩
+    have hle : r ≤ 2 := by
+      by_contra h
+      have h3 : 3 ≤ r := by omega
+      have h9 : 9 ≤ r * r := Nat.mul_le_mul h3 h3
+      nlinarith [hr, h9]
+    interval_cases r <;> norm_num at hr)
+
+/-- **The conjugation-norm identity in Z[√5].** `(a + √5)(a − √5) = a² − 5` — multiplying by the
+conjugate kills the irrational part. This is the "period/norm" content of the motive Q(√5): the
+norm of the quadratic integer `a + √5`. -/
+theorem zsqrtd_five_conj_mul (a : ℤ) :
+    ((⟨a, 1⟩ : Zsqrtd 5) * ⟨a, -1⟩) = (Zsqrtd.ofInt (a * a - 5) : Zsqrtd 5) := by
+  ext
+  · simp [Zsqrtd.re_mul]
+    ring
+  · simp [Zsqrtd.im_mul]
+
+/-- The norm of `a + √5` in Z[√5] is `a² − 5`. -/
+theorem zsqrtd_five_norm (a : ℤ) : Zsqrtd.norm (⟨a, 1⟩ : Zsqrtd 5) = a * a - 5 := by
+  simp [Zsqrtd.norm]
 
 end PaclandProof
