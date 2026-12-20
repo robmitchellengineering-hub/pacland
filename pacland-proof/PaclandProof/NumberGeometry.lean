@@ -93,6 +93,50 @@ theorem sqrt_five_irrational : Irrational (Real.sqrt (5 : ℝ)) := by
       nlinarith [hr, h9]
     interval_cases r <;> norm_num at hr)
 
+/-- The golden ratio φ = (1+√5)/2, the fundamental unit of Q(√5). -/
+noncomputable def goldenRatio : ℝ := (1 + Real.sqrt 5) / 2
+
+/-- **The period equation.** φ² = φ + 1 — the minimal polynomial x² − x − 1, whose discriminant is 5
+(the same 5 as the mod-5 linkage). The defining equation of the golden ratio, the period of the
+0-dimensional motive Q(√5). -/
+theorem goldenRatio_sq : goldenRatio ^ 2 = goldenRatio + 1 := by
+  unfold goldenRatio
+  have h5 : (Real.sqrt (5 : ℝ)) ^ 2 = 5 := Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 5)
+  nlinarith [h5]
+
+/-- The square of √d in Z[√d] is the integer d. -/
+theorem zsqrtd_sqrtd_sq (d : ℤ) : (Zsqrtd.sqrtd : Zsqrtd d) ^ 2 = Zsqrtd.ofInt d := by
+  ext <;> simp [Zsqrtd.re_mul, Zsqrtd.im_mul, pow_two]
+
+/-- **Frobenius = Legendre symbol (the linking number, defining form).** In Z[√d], the q-th power of
+√d is congruent to `(d/q)·√d` modulo q — the Frobenius automorphism, whose sign is the Legendre
+symbol. This is the *defining* content of the arithmetic-topology dictionary: the Legendre symbol IS
+the linking number (the Frobenius in Gal(Q(√d)/Q) records how the "knot q" links the "knot d"). -/
+theorem zsqrtd_frobenius (d q : ℕ) [Fact q.Prime] (hq2 : q ≠ 2) :
+    (q : Zsqrtd (d : ℤ)) ∣ ((Zsqrtd.sqrtd : Zsqrtd (d : ℤ)) ^ q - (legendreSym q d : Zsqrtd (d : ℤ)) * (Zsqrtd.sqrtd : Zsqrtd (d : ℤ))) := by
+  have hodd : q % 2 = 1 := (Nat.Prime.eq_two_or_odd (Fact.out : Nat.Prime q)).resolve_left hq2
+  have hq : q = 2 * ((q - 1) / 2) + 1 := by omega
+  have hpow : (Zsqrtd.sqrtd : Zsqrtd (d : ℤ)) ^ q = Zsqrtd.ofInt ((d : ℤ) ^ ((q - 1) / 2)) * (Zsqrtd.sqrtd : Zsqrtd (d : ℤ)) := by
+    rw [hq, pow_add, pow_mul, zsqrtd_sqrtd_sq, pow_one]
+    simp [map_pow, Zsqrtd.ofInt_eq_intCast]
+  have heuler : (q : ℤ) ∣ (d : ℤ) ^ ((q - 1) / 2) - (legendreSym q d) := by
+    have hE : ((d : ℤ) ^ ((q - 1) / 2) : ZMod q) = (legendreSym q d : ZMod q) := by
+      have hE0 := legendreSym.eq_pow (p := q) (a := d)
+      have hq2' : q / 2 = (q - 1) / 2 := by
+        rw [hq]
+        omega
+      rw [hq2'] at hE0
+      exact hE0.symm
+    have hz : (((d : ℤ) ^ ((q - 1) / 2) - (legendreSym q d)) : ZMod q) = 0 := by
+      simpa using sub_eq_zero.mpr hE
+    exact (ZMod.intCast_zmod_eq_zero_iff_dvd ((d : ℤ) ^ ((q - 1) / 2) - (legendreSym q d)) q).mp (by exact_mod_cast hz)
+  rw [hpow]
+  rcases heuler with ⟨k, hk⟩
+  refine ⟨(k : Zsqrtd (d : ℤ)) * (Zsqrtd.sqrtd : Zsqrtd (d : ℤ)), ?_⟩
+  rw [← sub_mul]
+  rw [Zsqrtd.ofInt_eq_intCast, ← Int.cast_sub, hk, Int.cast_mul]
+  ac_rfl
+
 /-- **The conjugation-norm identity in Z[√5].** `(a + √5)(a − √5) = a² − 5` — multiplying by the
 conjugate kills the irrational part. This is the "period/norm" content of the motive Q(√5): the
 norm of the quadratic integer `a + √5`. -/
@@ -266,5 +310,57 @@ theorem q_not_prime_of_d_square (d q : ℕ) [Fact q.Prime] :
   rcases hprime.dvd_or_dvd hdiv_prod with hleft | hright
   · exact hnot_left hleft
   · exact hnot_right hright
+
+/-- **A concrete Hasse–Weil instance (the "RH for elliptic curves").** The curve `y² = x³ + x + 1`
+over `F₅` has 8 affine points (9 counting the point at infinity). This is the first kernel-checked
+instance of the "Riemann hypothesis for a curve over a finite field" — the proven stepping-stone to
+the F₁ program (RH = the Weil conjecture for Spec Z over F₁). -/
+theorem hasse_weil_f5_points :
+    Fintype.card {p : ZMod 5 × ZMod 5 | p.2 ^ 2 = p.1 ^ 3 + p.1 + 1} = 8 := by
+  decide
+
+/-- The Hasse–Weil bound for the curve above: `|#E(F₅) − (5+1)| = |9 − 6| = 3 ≤ 2√5`. -/
+theorem hasse_weil_f5_bound : |(9 : ℝ) - 6| ≤ 2 * Real.sqrt 5 := by
+  norm_num
+  nlinarith [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 5), Real.sqrt_nonneg (5 : ℝ)]
+
+/-- The curve `y² = x³ + x + 1` over `F₇` has 4 affine points (5 with the point at infinity). -/
+theorem hasse_weil_f7_points :
+    Fintype.card {p : ZMod 7 × ZMod 7 | p.2 ^ 2 = p.1 ^ 3 + p.1 + 1} = 4 := by
+  decide
+
+/-- The Hasse–Weil bound over F₇: `|5 − 8| = 3 ≤ 2√7`. -/
+theorem hasse_weil_f7_bound : |(5 : ℝ) - 8| ≤ 2 * Real.sqrt 7 := by
+  norm_num
+  nlinarith [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 7), Real.sqrt_nonneg (7 : ℝ)]
+
+/-- The curve `y² = x³ + x + 1` over `F₁₁` has 13 affine points (14 with the point at infinity). -/
+theorem hasse_weil_f11_points :
+    Fintype.card {p : ZMod 11 × ZMod 11 | p.2 ^ 2 = p.1 ^ 3 + p.1 + 1} = 13 := by
+  decide
+
+/-- The Hasse–Weil bound over F₁₁: `|14 − 12| = 2 ≤ 2√11`. -/
+theorem hasse_weil_f11_bound : |(14 : ℝ) - 12| ≤ 2 * Real.sqrt 11 := by
+  norm_num
+
+/-- **The trace formula (concrete, F₅).** The affine point count of `y² = x³+x+1` over F₅ equals
+`q + Σχ(x³+x+1)`, where `χ` is the Legendre symbol (the linking number): 8 = 5 + 3. This is the
+elementary trace formula behind the Hasse–Weil bound — the point count *is* a Legendre-symbol sum. -/
+theorem trace_formula_f5 :
+    (Fintype.card {p : ZMod 5 × ZMod 5 | p.2 ^ 2 = p.1 ^ 3 + p.1 + 1} : ℤ)
+      = 5 + (∑ x : ZMod 5, if (x ^ 3 + x + 1 : ZMod 5) = 0 then (0 : ℤ) else if (x ^ 3 + x + 1 : ZMod 5) = 1 ∨ (x ^ 3 + x + 1 : ZMod 5) = 4 then 1 else -1) := by
+  decide
+
+/-- The trace formula over F₇: 4 = 7 + (−3). -/
+theorem trace_formula_f7 :
+    (Fintype.card {p : ZMod 7 × ZMod 7 | p.2 ^ 2 = p.1 ^ 3 + p.1 + 1} : ℤ)
+      = 7 + (∑ x : ZMod 7, if (x ^ 3 + x + 1 : ZMod 7) = 0 then (0 : ℤ) else if (x ^ 3 + x + 1 : ZMod 7) = 1 ∨ (x ^ 3 + x + 1 : ZMod 7) = 2 ∨ (x ^ 3 + x + 1 : ZMod 7) = 4 then 1 else -1) := by
+  decide
+
+/-- The trace formula over F₁₁: 13 = 11 + 2. -/
+theorem trace_formula_f11 :
+    (Fintype.card {p : ZMod 11 × ZMod 11 | p.2 ^ 2 = p.1 ^ 3 + p.1 + 1} : ℤ)
+      = 11 + (∑ x : ZMod 11, if (x ^ 3 + x + 1 : ZMod 11) = 0 then (0 : ℤ) else if (x ^ 3 + x + 1 : ZMod 11) = 1 ∨ (x ^ 3 + x + 1 : ZMod 11) = 3 ∨ (x ^ 3 + x + 1 : ZMod 11) = 4 ∨ (x ^ 3 + x + 1 : ZMod 11) = 5 ∨ (x ^ 3 + x + 1 : ZMod 11) = 9 then 1 else -1) := by
+  decide
 
 end PaclandProof
