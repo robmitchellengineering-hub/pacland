@@ -964,9 +964,10 @@ CATALOG: dict[str, dict] = {    "chsh": {
     },
     "hasse-weil-validation": {
         "claim": "the Hasse-Weil bound |#E(F_q) − (q+1)| ≤ 2√q (the 'Riemann hypothesis for elliptic curves') holds for the curve y² = x³ + x + 1 over F₅, F₇, F₁₁ — three independent known-answer instances on the F₁ route (RH = the Weil conjecture for Spec Z over F₁)",
+        "simulate": phantom.hasse_weil,
         "theorem": "NumberGeometry.hasse_weil_f5/f7/f11_points + _bound (kernel-checked, no sorry)",
         "falsifier": "a prime p with the point-count of y² = x³ + x + 1 over F_p violating |#E(F_p) − (p+1)| ≤ 2√p",
-        "oracle": ["kernel-checked (Lean)"],
+        "oracle": ["kernel-checked (Lean)", "numerical (Euler's criterion, live sweep over primes)"],
         "verdict": "FORCED",
         "tier": "lemma",
         "why": "three concrete point-counts (8, 4, 13 affine points over F₅, F₇, F₁₁, i.e. 9, 5, 14 total) each satisfying the Hasse-Weil bound — the proven 'RH for elliptic curves', validation targets for the general bound (which mathlib does not yet have).",

@@ -419,6 +419,48 @@ def golden_field_splitting():
     return evidence
 
 
+def verify_hasse_weil() -> tuple[bool, str]:
+    """Numerically verify the Hasse-Weil bound for y² = x³ + x + 1 over F_p: for primes p,
+    |#E(F_p) − (p+1)| ≤ 2√p. Point count via the Legendre symbol (Euler's criterion): the number of
+    y with y² = rhs is 1 + χ(rhs). Returns (survived, evidence)."""
+    import math
+
+    def _prime(n: int) -> bool:
+        if n < 2:
+            return False
+        d = 2
+        while d * d <= n:
+            if n % d == 0:
+                return False
+            d += 1
+        return True
+
+    checked = 0
+    for p in range(2, 200):
+        if not _prime(p):
+            continue
+        affine = 0
+        for x in range(p):
+            rhs = (x * x * x + x + 1) % p
+            if rhs == 0:
+                affine += 1
+            else:
+                chi = pow(rhs, (p - 1) // 2, p)  # Euler's criterion: 1 if QR, p-1 if non-QR
+                affine += 2 if chi == 1 else 0
+        total = affine + 1  # + the point at infinity
+        bound = 2 * math.sqrt(p)
+        if abs(total - (p + 1)) > bound:
+            return False, f"violation at p={p}: #E={total}, |{total}-{p+1}|={abs(total-(p+1))} > 2√p≈{bound:.2f}"
+        checked += 1
+    return True, f"checked {checked} primes (2..199): |#E(F_p) − (p+1)| ≤ 2√p for y²=x³+x+1, all hold"
+
+
+def hasse_weil():
+    """Live evidence string for the hasse-weil-validation claim (classify)."""
+    _, evidence = verify_hasse_weil()
+    return evidence
+
+
 FALSIFIERS = {
     "chsh": verify_chsh,
     "clifford-polynomial": verify_clifford,
@@ -441,4 +483,5 @@ FALSIFIERS = {
     "ym-h-theta-measure-kernel": mass_gap_falsifiers.verify_jacobi_anger_pairing,
     "sun-character-expansion": verify_sun_character,
     "golden-field-splitting": verify_golden_field_splitting,
+    "hasse-weil-validation": verify_hasse_weil,
 }
