@@ -63,4 +63,43 @@ theorem legendreSym_five_eq_one_iff (q : ℕ) [Fact q.Prime] [Fact (5 : ℕ).Pri
   rw [legendreSym.eq_one_iff' (p := 5) (a := q) ha0]
   exact isSquare_zmod5_ne_zero_iff (q : ZMod 5) ha0
 
+/-- A nonsquare in `ZMod 5` is exactly `2` or `3`. -/
+theorem not_isSquare_zmod5_iff (x : ZMod 5) : ¬ IsSquare x ↔ x = 2 ∨ x = 3 := by
+  constructor
+  · intro h
+    have hnot : ¬ (x = 0 ∨ x = 1 ∨ x = 4) := mt (isSquare_zmod5_iff x).mpr h
+    rw [not_or, not_or] at hnot
+    fin_cases x
+    · exact False.elim (hnot.1 (by decide : (0 : ZMod 5) = 0))
+    · exact False.elim (hnot.2.1 (by decide : (1 : ZMod 5) = 1))
+    · exact Or.inl rfl
+    · exact Or.inr rfl
+    · exact False.elim (hnot.2.2 (by decide : (4 : ZMod 5) = 4))
+  · intro h
+    rcases h with h2 | h3
+    · subst x
+      intro hs
+      have h : (2 : ZMod 5) = 0 ∨ (2 : ZMod 5) = 1 ∨ (2 : ZMod 5) = 4 :=
+        (isSquare_zmod5_iff (2 : ZMod 5)).mp hs
+      rcases h with h0 | h1 | h4
+      · exact (by decide : (2 : ZMod 5) ≠ 0) h0
+      · exact (by decide : (2 : ZMod 5) ≠ 1) h1
+      · exact (by decide : (2 : ZMod 5) ≠ 4) h4
+    · subst x
+      intro hs
+      have h : (3 : ZMod 5) = 0 ∨ (3 : ZMod 5) = 1 ∨ (3 : ZMod 5) = 4 :=
+        (isSquare_zmod5_iff (3 : ZMod 5)).mp hs
+      rcases h with h0 | h1 | h4
+      · exact (by decide : (3 : ZMod 5) ≠ 0) h0
+      · exact (by decide : (3 : ZMod 5) ≠ 1) h1
+      · exact (by decide : (3 : ZMod 5) ≠ 4) h4
+
+/-- **The inert primes.** For a prime `q`, `(q/5) = −1` — i.e. `q` stays inert (does not split)
+in `Q(√5)` — holds iff `q ≡ 2 (mod 5)` or `q ≡ 3 (mod 5)`. Together with the `+1` case this is the full
+trichotomy: `q ≡ 1,4 (mod 5)` splits, `q ≡ 2,3 (mod 5)` stays inert, and `q = 5` ramifies. -/
+theorem legendreSym_five_eq_neg_one_iff (q : ℕ) [Fact q.Prime] [Fact (5 : ℕ).Prime] :
+    legendreSym 5 q = -1 ↔ (q : ZMod 5) = 2 ∨ (q : ZMod 5) = 3 := by
+  rw [legendreSym.eq_neg_one_iff' (p := 5) (a := q)]
+  exact not_isSquare_zmod5_iff (q : ZMod 5)
+
 end PaclandProof
