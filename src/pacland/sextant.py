@@ -908,6 +908,15 @@ CATALOG: dict[str, dict] = {    "chsh": {
         "tier": "lemma",
         "why": "quadratic reciprocity at p=5 (5≡1 mod 4) collapses to (5/q)=(q/5); the squares in ZMod 5 are {0,1,4} and nonsquares {2,3}, so the Legendre symbol is fully determined by q mod 5 — the first kernel-checked rung of the number↔geometry dictionary (prime = knot, Legendre symbol = linking number).",
     },
+    "legendre-linking": {
+        "claim": "for a prime q, if 5 is a square mod q — i.e. (5/q)=1 — then q is NOT prime in Z[√5]: it splits in Q(√5). This is the arithmetic-topology statement that the Legendre symbol IS the mod-2 linking number",
+        "theorem": "NumberGeometry.q_not_prime_of_five_square + zsqrtd_intCast_dvd_iff + zsqrtd_five_conj_mul (kernel-checked, no sorry)",
+        "falsifier": "a prime q with (5/q)=1 that stays prime in Z[√5] (does not split)",
+        "oracle": ["kernel-checked (Lean)"],
+        "verdict": "FORCED",
+        "tier": "lemma",
+        "why": "if a² ≡ 5 (mod q) then (a+√5)(a−√5) = a²−5 ≡ 0 (mod q), so q divides the product but neither factor (the √5-component is ±1, and q ∤ ±1) — hence q is not prime, i.e. it splits. The 'knot q' unlinks from the 'knot 5'.",
+    },
 }
 
 VERDICT_GLYPH = {"FORCED": "●", "FREE": "○", "IMPOSSIBLE": "✕", "IRREDUCIBLE": "◐"}
