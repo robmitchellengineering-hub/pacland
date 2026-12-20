@@ -93,6 +93,50 @@ theorem sqrt_five_irrational : Irrational (Real.sqrt (5 : ℝ)) := by
       nlinarith [hr, h9]
     interval_cases r <;> norm_num at hr)
 
+/-- The golden ratio φ = (1+√5)/2, the fundamental unit of Q(√5). -/
+noncomputable def goldenRatio : ℝ := (1 + Real.sqrt 5) / 2
+
+/-- **The period equation.** φ² = φ + 1 — the minimal polynomial x² − x − 1, whose discriminant is 5
+(the same 5 as the mod-5 linkage). The defining equation of the golden ratio, the period of the
+0-dimensional motive Q(√5). -/
+theorem goldenRatio_sq : goldenRatio ^ 2 = goldenRatio + 1 := by
+  unfold goldenRatio
+  have h5 : (Real.sqrt (5 : ℝ)) ^ 2 = 5 := Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 5)
+  nlinarith [h5]
+
+/-- The square of √d in Z[√d] is the integer d. -/
+theorem zsqrtd_sqrtd_sq (d : ℤ) : (Zsqrtd.sqrtd : Zsqrtd d) ^ 2 = Zsqrtd.ofInt d := by
+  ext <;> simp [Zsqrtd.re_mul, Zsqrtd.im_mul, pow_two]
+
+/-- **Frobenius = Legendre symbol (the linking number, defining form).** In Z[√d], the q-th power of
+√d is congruent to `(d/q)·√d` modulo q — the Frobenius automorphism, whose sign is the Legendre
+symbol. This is the *defining* content of the arithmetic-topology dictionary: the Legendre symbol IS
+the linking number (the Frobenius in Gal(Q(√d)/Q) records how the "knot q" links the "knot d"). -/
+theorem zsqrtd_frobenius (d q : ℕ) [Fact q.Prime] (hq2 : q ≠ 2) :
+    (q : Zsqrtd (d : ℤ)) ∣ ((Zsqrtd.sqrtd : Zsqrtd (d : ℤ)) ^ q - (legendreSym q d : Zsqrtd (d : ℤ)) * (Zsqrtd.sqrtd : Zsqrtd (d : ℤ))) := by
+  have hodd : q % 2 = 1 := (Nat.Prime.eq_two_or_odd (Fact.out : Nat.Prime q)).resolve_left hq2
+  have hq : q = 2 * ((q - 1) / 2) + 1 := by omega
+  have hpow : (Zsqrtd.sqrtd : Zsqrtd (d : ℤ)) ^ q = Zsqrtd.ofInt ((d : ℤ) ^ ((q - 1) / 2)) * (Zsqrtd.sqrtd : Zsqrtd (d : ℤ)) := by
+    rw [hq, pow_add, pow_mul, zsqrtd_sqrtd_sq, pow_one]
+    simp [map_pow, Zsqrtd.ofInt_eq_intCast]
+  have heuler : (q : ℤ) ∣ (d : ℤ) ^ ((q - 1) / 2) - (legendreSym q d) := by
+    have hE : ((d : ℤ) ^ ((q - 1) / 2) : ZMod q) = (legendreSym q d : ZMod q) := by
+      have hE0 := legendreSym.eq_pow (p := q) (a := d)
+      have hq2' : q / 2 = (q - 1) / 2 := by
+        rw [hq]
+        omega
+      rw [hq2'] at hE0
+      exact hE0.symm
+    have hz : (((d : ℤ) ^ ((q - 1) / 2) - (legendreSym q d)) : ZMod q) = 0 := by
+      simpa using sub_eq_zero.mpr hE
+    exact (ZMod.intCast_zmod_eq_zero_iff_dvd ((d : ℤ) ^ ((q - 1) / 2) - (legendreSym q d)) q).mp (by exact_mod_cast hz)
+  rw [hpow]
+  rcases heuler with ⟨k, hk⟩
+  refine ⟨(k : Zsqrtd (d : ℤ)) * (Zsqrtd.sqrtd : Zsqrtd (d : ℤ)), ?_⟩
+  rw [← sub_mul]
+  rw [Zsqrtd.ofInt_eq_intCast, ← Int.cast_sub, hk, Int.cast_mul]
+  ac_rfl
+
 /-- **The conjugation-norm identity in Z[√5].** `(a + √5)(a − √5) = a² − 5` — multiplying by the
 conjugate kills the irrational part. This is the "period/norm" content of the motive Q(√5): the
 norm of the quadratic integer `a + √5`. -/
