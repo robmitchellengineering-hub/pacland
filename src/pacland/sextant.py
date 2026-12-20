@@ -908,6 +908,42 @@ CATALOG: dict[str, dict] = {    "chsh": {
         "tier": "lemma",
         "why": "quadratic reciprocity at p=5 (5≡1 mod 4) collapses to (5/q)=(q/5); the squares in ZMod 5 are {0,1,4} and nonsquares {2,3}, so the Legendre symbol is fully determined by q mod 5 — the first kernel-checked rung of the number↔geometry dictionary (prime = knot, Legendre symbol = linking number).",
     },
+    "legendre-linking": {
+        "claim": "for a prime q, if 5 is a square mod q — i.e. (5/q)=1 — then q is NOT prime in Z[√5]: it splits in Q(√5). This is the arithmetic-topology statement that the Legendre symbol IS the mod-2 linking number",
+        "theorem": "NumberGeometry.q_not_prime_of_five_square + zsqrtd_intCast_dvd_iff + zsqrtd_five_conj_mul (kernel-checked, no sorry)",
+        "falsifier": "a prime q with (5/q)=1 that stays prime in Z[√5] (does not split)",
+        "oracle": ["kernel-checked (Lean)"],
+        "verdict": "FORCED",
+        "tier": "lemma",
+        "why": "if a² ≡ 5 (mod q) then (a+√5)(a−√5) = a²−5 ≡ 0 (mod q), so q divides the product but neither factor (the √5-component is ±1, and q ∤ ±1) — hence q is not prime, i.e. it splits. The 'knot q' unlinks from the 'knot 5'.",
+    },
+    "wilson-loop-knot": {
+        "claim": "the trace of a product of matrices is cyclically invariant — Tr((A·B)·C) = Tr((B·C)·A) — so the Wilson loop (the trace of a closed holonomy) has no basepoint: it is a knot, not a path",
+        "theorem": "NumberGeometry.trace_cyclic (kernel-checked, no sorry)",
+        "falsifier": "matrices A, B, C with Tr(ABC) ≠ Tr(BCA)",
+        "oracle": ["kernel-checked (Lean)"],
+        "verdict": "FORCED",
+        "tier": "lemma",
+        "why": "Tr((A·B)·C) = Tr(C·(A·B)) = Tr((C·A)·B) = Tr(B·(C·A)) = Tr((B·C)·A) by trace_mul_comm twice — the cyclic symmetry that makes a closed loop (a knot) independent of its basepoint.",
+    },
+    "motive-period": {
+        "claim": "√5 is irrational — the period of the 0-dimensional motive Q(√5) is not rational, so the motive is a genuine degree-2 extension of Q: the number √5 genuinely comes from geometry, not from Q",
+        "theorem": "NumberGeometry.sqrt_five_irrational (kernel-checked, no sorry)",
+        "falsifier": "a rational r with r² = 5",
+        "oracle": ["kernel-checked (Lean)"],
+        "verdict": "FORCED",
+        "tier": "lemma",
+        "why": "Irrational (√5) ⟺ ¬ IsSquare 5 (irrational_sqrt_natCast_iff), and 5 is not a perfect square — the motive↔period entry of the number↔geometry dictionary.",
+    },
+    "mass-gap-arithmetic-shadow": {
+        "claim": "the Yang-Mills transfer-operator spectral gap (mass gap m = −log λ₁) and the Riemann zero-free region are two shadows of one motive — via the F₁ program, where Spec Z is a curve over F₁ and RH is the Weil conjecture for that curve (HYPOTHESIS, not proved)",
+        "theorem": "none — hypothesis; the kernel-checked halves are the mass gap as a spectral gap (QM.MassGapDiamond) and the number↔geometry dictionary (NumberGeometry)",
+        "falsifier": "a structural obstruction (the two spectra fail to share the forced invariant), or a failed Wilson-loop=knot / F₁ rung",
+        "oracle": ["hypothesis — open, for the discovery engine (D45 stage 2)"],
+        "verdict": "FREE",
+        "tier": "conditional",
+        "why": "the Wilson loop is a knot (trace_cyclic), the mass gap is the transfer-operator spectral gap (MassGapDiamond), and the Legendre symbol is the linking number (q_not_prime_of_five_square) — the dictionary is in place; H is the unproved claim that the YM gap and the RH gap are the SAME shadow. Held as an open flip candidate, NOT a result (rule 67).",
+    },
 }
 
 VERDICT_GLYPH = {"FORCED": "●", "FREE": "○", "IMPOSSIBLE": "✕", "IRREDUCIBLE": "◐"}
