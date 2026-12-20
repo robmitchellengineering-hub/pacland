@@ -317,7 +317,7 @@ instance of the "Riemann hypothesis for a curve over a finite field" — the pro
 the F₁ program (RH = the Weil conjecture for Spec Z over F₁). -/
 theorem hasse_weil_f5_points :
     Fintype.card {p : ZMod 5 × ZMod 5 | p.2 ^ 2 = p.1 ^ 3 + p.1 + 1} = 8 := by
-  native_decide
+  decide
 
 /-- The Hasse–Weil bound for the curve above: `|#E(F₅) − (5+1)| = |9 − 6| = 3 ≤ 2√5`. -/
 theorem hasse_weil_f5_bound : |(9 : ℝ) - 6| ≤ 2 * Real.sqrt 5 := by
@@ -327,7 +327,7 @@ theorem hasse_weil_f5_bound : |(9 : ℝ) - 6| ≤ 2 * Real.sqrt 5 := by
 /-- The curve `y² = x³ + x + 1` over `F₇` has 4 affine points (5 with the point at infinity). -/
 theorem hasse_weil_f7_points :
     Fintype.card {p : ZMod 7 × ZMod 7 | p.2 ^ 2 = p.1 ^ 3 + p.1 + 1} = 4 := by
-  native_decide
+  decide
 
 /-- The Hasse–Weil bound over F₇: `|5 − 8| = 3 ≤ 2√7`. -/
 theorem hasse_weil_f7_bound : |(5 : ℝ) - 8| ≤ 2 * Real.sqrt 7 := by
@@ -337,7 +337,7 @@ theorem hasse_weil_f7_bound : |(5 : ℝ) - 8| ≤ 2 * Real.sqrt 7 := by
 /-- The curve `y² = x³ + x + 1` over `F₁₁` has 13 affine points (14 with the point at infinity). -/
 theorem hasse_weil_f11_points :
     Fintype.card {p : ZMod 11 × ZMod 11 | p.2 ^ 2 = p.1 ^ 3 + p.1 + 1} = 13 := by
-  native_decide
+  decide
 
 /-- The Hasse–Weil bound over F₁₁: `|14 − 12| = 2 ≤ 2√11`. -/
 theorem hasse_weil_f11_bound : |(14 : ℝ) - 12| ≤ 2 * Real.sqrt 11 := by
@@ -349,18 +349,18 @@ elementary trace formula behind the Hasse–Weil bound — the point count *is* 
 theorem trace_formula_f5 :
     (Fintype.card {p : ZMod 5 × ZMod 5 | p.2 ^ 2 = p.1 ^ 3 + p.1 + 1} : ℤ)
       = 5 + (∑ x : ZMod 5, if (x ^ 3 + x + 1 : ZMod 5) = 0 then (0 : ℤ) else if (x ^ 3 + x + 1 : ZMod 5) = 1 ∨ (x ^ 3 + x + 1 : ZMod 5) = 4 then 1 else -1) := by
-  native_decide
+  decide
 
 /-- The trace formula over F₇: 4 = 7 + (−3). -/
 theorem trace_formula_f7 :
     (Fintype.card {p : ZMod 7 × ZMod 7 | p.2 ^ 2 = p.1 ^ 3 + p.1 + 1} : ℤ)
       = 7 + (∑ x : ZMod 7, if (x ^ 3 + x + 1 : ZMod 7) = 0 then (0 : ℤ) else if (x ^ 3 + x + 1 : ZMod 7) = 1 ∨ (x ^ 3 + x + 1 : ZMod 7) = 2 ∨ (x ^ 3 + x + 1 : ZMod 7) = 4 then 1 else -1) := by
-  native_decide
+  decide
 
 /-- The trace formula over F₁₁: 13 = 11 + 2. -/
 theorem trace_formula_f11 :
     (Fintype.card {p : ZMod 11 × ZMod 11 | p.2 ^ 2 = p.1 ^ 3 + p.1 + 1} : ℤ)
       = 11 + (∑ x : ZMod 11, if (x ^ 3 + x + 1 : ZMod 11) = 0 then (0 : ℤ) else if (x ^ 3 + x + 1 : ZMod 11) = 1 ∨ (x ^ 3 + x + 1 : ZMod 11) = 3 ∨ (x ^ 3 + x + 1 : ZMod 11) = 4 ∨ (x ^ 3 + x + 1 : ZMod 11) = 5 ∨ (x ^ 3 + x + 1 : ZMod 11) = 9 then 1 else -1) := by
-  native_decide
+  decide
 
 end PaclandProof
