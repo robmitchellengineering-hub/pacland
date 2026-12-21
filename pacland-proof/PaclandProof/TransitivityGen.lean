@@ -137,4 +137,46 @@ theorem exists_hyperbolic_partner {R : Type*} [Field R] [CharZero R]
   rw [Matrix.mulVec_smul, dotProduct_smul]
   exact inv_mul_cancel₀ hy₀
 
+/-- **Nondegeneracy: pairing to zero against everything forces zero.** `(∀ v, zᵀJv = 0) ⟹ z = 0`,
+via the adjoint and `J` injective. This is the "detection" form of nondegeneracy, reused by the
+restriction lemma. -/
+theorem eq_zero_of_pairing_zero {R : Type*} [Field R] (z : (l ⊕ l) → R)
+    (h : ∀ v : (l ⊕ l) → R, dotProduct z ((J l R).mulVec v) = 0) : z = 0 := by
+  have hJz : ((J l R)ᵀ).mulVec z = 0 := by
+    apply dotProduct_eq_zero_of_forall
+    intro v
+    have hadj : dotProduct (((J l R)ᵀ).mulVec z) v = dotProduct z ((J l R).mulVec v) := by
+      rw [dotProduct_comm]
+      exact Matrix.dotProduct_transpose_mulVec (J l R) v z
+    rw [hadj]
+    exact h v
+  have hJz0 : (J l R).mulVec z = 0 := by
+    rw [Matrix.J_transpose] at hJz
+    rw [Matrix.neg_mulVec] at hJz
+    exact neg_eq_zero.mp hJz
+  exact J_mulVec_injective (by simpa using hJz0)
+
+/-- **`J` restricted to the orthogonal complement of the hyperbolic plane is nondegenerate.** If
+`z` is orthogonal to both `x` and `y` (so `z ∈ (span{x,y})⊥`), and `z` pairs to zero against every
+`w` in that orthogonal complement, then `z = 0`. This is the induction step of the Witt extension:
+the orthogonal complement is itself a symplectic space. -/
+theorem J_restrict_nondegenerate {R : Type*} [Field R] [CharZero R]
+    (x y z : (l ⊕ l) → R) (hN : dotProduct x ((J l R).mulVec y) = 1)
+    (hzx : dotProduct z ((J l R).mulVec x) = 0) (hzy : dotProduct z ((J l R).mulVec y) = 0)
+    (hzW : ∀ w : (l ⊕ l) → R, dotProduct w ((J l R).mulVec x) = 0 →
+      dotProduct w ((J l R).mulVec y) = 0 → dotProduct z ((J l R).mulVec w) = 0) :
+    z = 0 := by
+  apply eq_zero_of_pairing_zero
+  intro v
+  let w : (l ⊕ l) → R := v - (dotProduct v ((J l R).mulVec y)) • x +
+    (dotProduct v ((J l R).mulVec x)) • y
+  have hw := orthogonal_decomp_of_pairing_one x y v hN
+  have hzW' : dotProduct z ((J l R).mulVec w) = 0 := hzW w hw.1 hw.2
+  have hv : v = (dotProduct v ((J l R).mulVec y)) • x - (dotProduct v ((J l R).mulVec x)) • y + w := by
+    dsimp [w]
+    abel
+  rw [hv]
+  simp [Matrix.mulVec_add, Matrix.mulVec_sub, Matrix.mulVec_smul, dotProduct_add,
+    dotProduct_sub, dotProduct_smul, hzx, hzy, hzW']
+
 end PaclandProof
