@@ -953,6 +953,15 @@ CATALOG: dict[str, dict] = {    "chsh": {
         "tier": "chain",
         "why": "the finite scale is kernel-checked (card_sq_eq_one_add_legendre: #points = q + Σχ); BSD and the YM mass gap are SOLVED results; the claim assembles the three as one trace (the paper's §7, the Rosetta-stone heart).",
     },
+    "motive-spectral-gap": {
+        "claim": "the arithmetic spectral gap (the rescaled Frobenius α/√q sits ON the unit circle, ‖α/√q‖ = 1) and the gauge spectral gap (the Yang-Mills transfer radius λ < 1 ⟺ mass gap Δ = −log λ > 0) are BOTH confined to the ONE unit disk — the motive's locus. The identification that 'on the circle' and 'inside the disk' are the SAME spectrum is the open H",
+        "theorem": "MotivicSpectralGap.both_ends_confined_to_unit_disk (kernel-checked) + frobenius_trace_bound_of_det (arithmetic end) + mass_gap_pos_iff_radius_lt_one (gauge end)",
+        "falsifier": "a spectral invariant that distinguishes the two ends (on the circle vs inside the disk) which no motive identification reconciles",
+        "oracle": ["kernel-checked (Lean) — both ends confined to the unit disk"],
+        "verdict": "FORCED",
+        "tier": "chain",
+        "why": "both_ends_confined_to_unit_disk kernel-checks that the rescaled Frobenius and the transfer radius are both ≤ 1 (the shared unit disk). The deeper identification — that 'on' (RH) and 'inside' (mass gap) are the SAME spectrum — is the open H (motive_spectral_gap_identification), held honestly, NOT a result (rule 67).",
+    },
     "frobenius-linking": {
         "claim": "in Z[√d], √d^q ≡ (d/q)·√d (mod q) — the Frobenius automorphism, whose sign is the Legendre symbol. This is the DEFINING form of the arithmetic-topology dictionary: the Legendre symbol IS the linking number (the Frobenius in Gal(Q(√d)/Q))",
         "theorem": "NumberGeometry.zsqrtd_frobenius + zsqrtd_sqrtd_sq (kernel-checked, no sorry)",
