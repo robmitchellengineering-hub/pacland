@@ -53,4 +53,22 @@ theorem J_alternating {R : Type*} [Field R] [CharZero R] (x : (l ⊕ l) → R) :
     simp
   exact (mul_eq_zero.mp h2).resolve_left (by norm_num : (2 : R) ≠ 0)
 
+/-- **`xᵀJy = 1 ⟹ x ≠ 0`.** The first independence fact: a vector pairing nontrivially with `y`
+cannot be zero. -/
+theorem x_ne_zero_of_pairing_one {R : Type*} [Field R] (x y : (l ⊕ l) → R)
+    (hN : dotProduct x ((J l R).mulVec y) = 1) : x ≠ 0 := by
+  intro hx
+  rw [hx] at hN
+  simp at hN
+
+/-- **`xᵀJy = 1 ⟹ y` is not a multiple of `x`.** The second independence fact: if `y = c • x`, then
+`xᵀJy = c • (xᵀJx) = 0` (alternating), contradicting `xᵀJy = 1`. -/
+theorem y_not_multiple_of_x_of_pairing_one {R : Type*} [Field R] [CharZero R]
+    (x y : (l ⊕ l) → R) (hN : dotProduct x ((J l R).mulVec y) = 1) :
+    ∀ c : R, y ≠ c • x := by
+  intro c hc
+  rw [hc] at hN
+  rw [Matrix.mulVec_smul, dotProduct_smul, J_alternating x] at hN
+  simp at hN
+
 end PaclandProof
