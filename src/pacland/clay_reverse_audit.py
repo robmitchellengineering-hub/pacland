@@ -48,6 +48,12 @@ PAPER = {
     "QM.WilsonReturns.band_wide": "The finite three-moment inequality (43) handles ratios above one.",
     "QM.WilsonReturns.ordered_band_heat": "Every strict upper bound from a limiting heat return holds eventually for the finite band. No sharp projection limit is assumed.",
     "QM.WilsonReturns.ordered_band_quadratic": "The three moments in (43) control the actual band even with reverse ratios. The external hypotheses are supplied on paper. A quadratic upper bound permits positive weight in every band.",
+    "QM.WilsonReturns.large_support": "Under an absolutely summable exponential budget with exponent at least three, the support cutoff at twice log d has size at most 1/(64 d⁶).",
+    "QM.WilsonReturns.vacuum_step": "The exact reset recurrence becomes a difference of extensive scalars after multiplication by the fourth power of the denominator.",
+    "QM.WilsonReturns.relative_large_support": "Geometric growth and the two per-step bounds sum to at most 9/256 in physical units.",
+    "QM.WilsonReturns.vacuum_truncate": "The corrected scalar difference and the sum with the long terms removed differ by at most 9/256. The hypotheses keep all other terms along their given histories.",
+    "QM.WilsonReturns.descent_same_coupling": "A starter and a relay that can extend each admissible history give a finite descent under the stated drift and width bounds. The upstream application is on paper.",
+    "QM.WilsonReturns.flat_kernel_error": "For an integrable nonnegative input of positive mass, two-sided kernel bounds and a flat value control the error in log mass. The Wilson kernel bounds are applied on paper.",
 }
 # Preserve the previous inventory for the full check. These are search
 # anchors for reviewing the types, never evidence of an implicit composition.

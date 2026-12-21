@@ -802,3 +802,61 @@ Parent `4ba207428edff930fc163c934aedec178bafdfa3`
 - **Resume** Compare incoming user updates with Proposition 33 on page 39 and the collective residual on page 38. Resume lake build PaclandProof from pacland-proof. GitHub snapshot 1c549fa3 corresponds to local ee7fec60. Compare the latest branch tree before changing any ref.
 
 Monitored files `research/yang-mills/RECOVERY.md`, `docs/YANG-MILLS-INTEGRATED.tex`, `docs/YANG-MILLS-INTEGRATED.pdf`, `docs/INTEGRATED-PAPER-SOURCES.md`, `docs/PROOF-MAP.md`, `docs/TOWER-INDEX.md`, `research/yang-mills/INTERACTING-ESTIMATE.md`, `research/yang-mills/check_interacting.py`, `web/index.json`.
+
+### 2026-12-21T15:33:09+00:00 · review/ym-selected-wilson-49dbaf96-dec21
+
+Parent `1caa9483b4dd506a00f1174fc0e554020c0d0a2f`
+
+- **Completed** Recover the 22 December morning handoff and identical duplicate addendum copies
+- **Finding** Morning files confirm the same pressure correction as (48), expressed with extensive scalar rather than density. Keep terms together and examine the step law with fixed coupling.
+- **Checks** GitHub d7117fe8 matches the 1caa9483 source tree. Against main 8ef21be2 it is 125 ahead, 23 behind, merge base 4b46d346. Earlier Library versions and Git ancestry match. No merges.
+- **Outstanding** Trace the difference across periods. The group, trajectory and witness stay fixed.
+- **Resume** Read Camp.artistry, Spire cash and flatRate with the vacuum estimates. Continue the interrupted full build.
+
+Monitored files `research/yang-mills/RECOVERY.md`.
+
+### 2026-12-21T15:37:26+00:00 · review/ym-selected-wilson-49dbaf96-dec21
+
+Parent `8f6a80b0052b38ca2d5f8d6d60c2a1bd049fa1ad`
+
+- **Completed** Trace the funded run and remove the large-support part of the scalar comparison
+- **Finding** The Chosen.receipts path in the funded run gives Spring.core and moves. Quotes.early and the credit cap imply that the direct logRead contribution with cover number at least 2 log d_j, summed with the physical volume weights over all levels and both periods, is at most 9/256. The scalar term must be split on the original histories.
+- **Checks** Checked actual source including FullVolume/Cross, Rods, Mallow/Pediment, Trays, Quotes, Footprint, Tables and Germ at 319ecd52. This calculation is currently on paper.
+- **Outstanding** No control of unrestricted short arrays across volumes follows from their support. The payment, short contributions and coupling correction remain linked.
+- **Resume** Check the weighted tail in Lean, quantify its effect on (47), then trace explicit remaining terms.
+
+Monitored files `research/yang-mills/RECOVERY.md`, `research/yang-mills/INTERACTING-ESTIMATE.md`.
+
+### 2026-12-21T15:38:10+00:00 · review/ym-selected-wilson-49dbaf96-dec21
+
+Parent `d1818fea93b393cb0ff0de2cac20753e1961045c`
+
+**Timed recovery copy.** In progress. No verification or new result is implied.
+Use the most recent substantive entry for findings and open work.
+Review this commit with `git show --stat` and rerun checks on unfinished files.
+
+Monitored files `research/yang-mills/RECOVERY.md`, `docs/YANG-MILLS-INTEGRATED.tex`, `docs/YANG-MILLS-INTEGRATED.pdf`, `docs/INTEGRATED-PAPER-SOURCES.md`, `docs/PROOF-MAP.md`, `docs/TOWER-INDEX.md`, `research/yang-mills/INTERACTING-ESTIMATE.md`, `research/yang-mills/check_interacting.py`, `web/index.json`, `pacland-proof/PaclandProof/QM/WilsonEstimate.lean`, `pacland-proof/CheckWilsonEstimate.lean`, `pacland-proof/CheckPaper.lean`, `src/pacland/clay_reverse_audit.py`, `docs/CLAY-REVERSE-AUDIT.md`, `src/pacland/sextant.py`, `web/sextant.html`, `tests/test_yang_mills_audit.py`, `docs/REVIEW-MAP.md`.
+
+### 2026-12-21T15:42:15+00:00 · review/ym-selected-wilson-49dbaf96-dec21
+
+Parent `f137b9e943e74186ca7bde4dcbbf523c3c1160a5`
+
+- **Completed** Check the support cutoff and relative scalar sum in Lean
+- **Finding** The four new lemmas give a uniform bound of 9/256 on the direct large-support difference, including the volume factors and an arbitrary shared correction.
+- **Checks** Lean 4.35 elaboration of WilsonEstimate.lean returned zero. Module build and axiom audit pending.
+- **Outstanding** Need same-coupling comparison for the short terms and the collective return.
+- **Resume** Check restart from the larger bare coupling down to a moving level on the smaller period using the funded kit.
+
+Monitored files `research/yang-mills/RECOVERY.md`, `pacland-proof/PaclandProof/QM/WilsonEstimate.lean`.
+
+### 2026-12-21T15:46:25+00:00 · review/ym-selected-wilson-49dbaf96-dec21
+
+Parent `682ef8e34cdfdac1854b5cfcb7faabf6d5e33ce4`
+
+- **Completed** Control the moving-level remainder at identical bare coupling on the two cubes
+- **Finding** The q starter can use B_p through the fine steps with a singleton parameter. The flat kernel bounds the two stopped errors by 32 κ H_N m^(4θ), negligible for any θ below δ/4. Only the short scalar differences on the actual two paths remain in the pressure estimate.
+- **Checks** Lean 4.35 elaborated the six new lemmas. The focused Lake target passed with 3128 jobs. Application to the external recipe checked in source only. Replay pending.
+- **Outstanding** The weighted short scalar difference and collective band component still need estimates.
+- **Resume** Separate the free-coordinate terms, sum by parts against the relative drift and verify the module audit.
+
+Monitored files `research/yang-mills/RECOVERY.md`, `research/yang-mills/INTERACTING-ESTIMATE.md`, `pacland-proof/PaclandProof/QM/WilsonEstimate.lean`, `pacland-proof/CheckWilsonEstimate.lean`, `pacland-proof/CheckPaper.lean`, `src/pacland/clay_reverse_audit.py`.

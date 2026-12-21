@@ -41,6 +41,12 @@ import PaclandProof.QM.WilsonOscillation
 #print axioms QM.WilsonReturns.band_wide
 #print axioms QM.WilsonReturns.ordered_band_heat
 #print axioms QM.WilsonReturns.ordered_band_quadratic
+#print axioms QM.WilsonReturns.large_support
+#print axioms QM.WilsonReturns.vacuum_step
+#print axioms QM.WilsonReturns.relative_large_support
+#print axioms QM.WilsonReturns.vacuum_truncate
+#print axioms QM.WilsonReturns.descent_same_coupling
+#print axioms QM.WilsonReturns.flat_kernel_error
 #check QM.CosineTests.spectrum_of_boundary_readings
 #check QM.CosineTests.spectrum_of_real_translates
 #check QM.BoundaryReturns.word_heat

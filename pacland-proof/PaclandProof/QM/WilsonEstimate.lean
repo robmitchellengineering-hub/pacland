@@ -443,4 +443,158 @@ theorem ordered_band_quadratic {α : Type*} {l : Filter α}
   refine lt_of_le_of_lt (hq.trans ?_) (lt_add_of_pos_right _ (by positivity))
   linarith only [mul_le_mul_of_nonneg_right hx (show 0 ≤ A*u^2 by positivity)]
 
+/-- An identity evaluation with its true sign and cover number. The input
+is the exponential budget after fixing an anchor, or averaging the anchors.
+The hypotheses allow countably many regular addresses. -/
+theorem large_support {ι : Type*} (w : ι → ℝ) (c : ι → ℕ)
+    {d a : ℝ} (hd : 0 < d) (ha : 3 ≤ a)
+    (h : Summable fun i => |w i| * Real.exp (a * (c i : ℝ)))
+    (cap : ∑' i, |w i| * Real.exp (a * (c i : ℝ)) ≤ 1/64) :
+    let t := fun i => if 2 * Real.log d ≤ (c i : ℝ) then w i else 0
+    Summable t ∧ d^6 * |∑' i, t i| ≤ 1/64 := by
+  intro t
+  have hb (i : ι) : ‖d^6 * t i‖ ≤ |w i| * Real.exp (a * (c i : ℝ)) := by
+    dsimp [t]
+    split
+    next hi =>
+      rw [abs_mul, abs_of_pos (by positivity : 0 < d^6), mul_comm]
+      apply mul_le_mul_of_nonneg_left _ (abs_nonneg _)
+      rw [← Real.log_le_log_iff (by positivity) (Real.exp_pos _), Real.log_pow, Real.log_exp]
+      push_cast
+      linarith only [hi, mul_le_mul_of_nonneg_right ha (Nat.cast_nonneg (α := ℝ) (c i))]
+    next => simp; positivity
+  have hh : Summable (fun i => d^6 * t i) := Summable.of_norm_bounded h hb
+  have hs : Summable t := by
+    have he : (fun i => (d^6)⁻¹ * (d^6 * t i)) = t := by
+      funext i
+      field_simp
+    rw [← he]
+    exact hh.mul_left _
+  refine ⟨hs, ?_⟩
+  have hp := (norm_tsum_le_tsum_norm hh.norm).trans
+    ((hh.norm.tsum_le_tsum hb h).trans cap)
+  rwa [tsum_mul_left, Real.norm_eq_abs, abs_mul, abs_of_pos (by positivity : 0 < d^6)] at hp
+
+/-- Volume conversion in the actual scalar update. The coarse density
+gets multiplied by the number of coarse sites per unit physical volume. -/
+theorem vacuum_step {v u d D b z : ℝ} (hd : 0 < d)
+    (step : v = (D/d)^4 * u + b - z) :
+    d^4 * v - D^4 * u = d^4 * (b - z) := by
+  rw [step]
+  field_simp
+  ring
+
+/-- A finite-depth bound uniform in the mesh. The two cutoff histories can
+have different signed scalar terms and different support catalogues. -/
+theorem relative_large_support (N : ℕ) (d x y : ℕ → ℝ)
+    (hd : ∀ j < N, (3:ℝ)^j ≤ d j)
+    (hx : ∀ j < N, (d j)^6 * |x j| ≤ 1/64)
+    (hy : ∀ j < N, (d j)^6 * |y j| ≤ 1/64) :
+    |∑ j ∈ Finset.range N, (d j)^4 * (x j - y j)| ≤ 9/256 := by
+  have hstep (j : ℕ) (hj : j < N) :
+      |(d j)^4 * (x j - y j)| ≤ (1/9:ℝ)^j * (1/32) := by
+    have hu := hd j hj
+    have hp : 0 < d j := lt_of_lt_of_le (by positivity) hu
+    rw [abs_mul, abs_of_pos (by positivity : 0 < d j ^ 4)]
+    apply le_of_mul_le_mul_left _ (by positivity : 0 < (9:ℝ)^j)
+    have hs : (9:ℝ)^j ≤ d j ^ 2 := by
+      rw [show (9:ℝ) = 3^2 by norm_num, ← pow_mul, Nat.mul_comm, pow_mul]
+      exact pow_le_pow_left₀ (by positivity) hu _
+    rw [← mul_assoc ((9:ℝ)^j) (((1:ℝ)/9)^j), ← mul_pow, show (9:ℝ)*(1/9)=1 by norm_num,
+        one_pow, one_mul]
+    apply (mul_le_mul_of_nonneg_right hs (by positivity)).trans
+    have hxy := mul_le_mul_of_nonneg_left (abs_sub (x j) (y j)) (by positivity : 0 ≤ d j ^ 6)
+    linarith only [hxy, hx j hj, hy j hj]
+  apply (Finset.abs_sum_le_sum_abs _ _).trans
+  refine (Finset.sum_le_sum (fun j hj => hstep j (Finset.mem_range.mp hj))).trans ?_
+  rw [← Finset.sum_mul, geom_sum_eq (by norm_num : (1:ℝ)/9 ≠ 1)]
+  have hf : (((1:ℝ)/9)^N - 1) / (1/9-1) * (1/32) =
+      9/256 - 9/256 * ((1:ℝ)/9)^N := by ring
+  rw [hf]
+  exact sub_le_self _ (by positivity)
+
+/-- The direct contribution of large supports to the pressure difference
+can be deleted with an absolute error independent of both periods and N.
+The underlying histories, the shorter arrays and the common-coupling
+correction are identical on both sides of the subtraction. -/
+theorem vacuum_truncate (N : ℕ) (d v w a b x y : ℕ → ℝ) (correction : ℝ)
+    (h0 : d 0 = 1) (hd : ∀ j < N, (3:ℝ)^j ≤ d j)
+    (hv : v N = 0) (hw : w N = 0)
+    (h₁ : ∀ j < N, v j = (d (j+1) / d j)^4 * v (j+1) + a j - x j)
+    (h₂ : ∀ j < N, w j = (d (j+1) / d j)^4 * w (j+1) + b j - y j)
+    (hx : ∀ j < N, (d j)^6 * |x j| ≤ 1/64)
+    (hy : ∀ j < N, (d j)^6 * |y j| ≤ 1/64) :
+    |(v 0 - w 0 - correction) -
+      ((∑ j ∈ Finset.range N, (d j)^4 * (a j - b j)) - correction)| ≤ 9/256 := by
+  let f := fun j => (d j)^4 * (v j - w j)
+  have hsum : (∑ j ∈ Finset.range N, (d j)^4 * (a j - b j)) =
+      (v 0 - w 0) + ∑ j ∈ Finset.range N, (d j)^4 * (x j - y j) := by
+    have ht : ∑ j ∈ Finset.range N, (f j - f (j+1)) = v 0 - w 0 := by
+      rw [Finset.sum_range_sub' f]
+      simp [f, h0, hv, hw]
+    rw [← ht, ← Finset.sum_add_distrib]
+    refine Finset.sum_congr rfl ?_
+    intro j hj
+    have hj' := Finset.mem_range.mp hj
+    have hp : 0 < d j := lt_of_lt_of_le (by positivity) (hd j hj')
+    dsimp [f]
+    linarith only [vacuum_step hp (h₁ j hj'), vacuum_step hp (h₂ j hj')]
+  rw [hsum, sub_sub_sub_cancel_right, sub_add_cancel_left, abs_neg]
+  exact relative_large_support N d x y hd hx hy
+
+
+/-- P records that a level has been reached with its full history. It may
+include a singleton-domain curve, so no continuity in a new coupling is
+required. Only the incoming points must pass the band test. Index zero
+is the chosen stopping level and need not be in the band. -/
+theorem descent_same_coupling {X : ℕ → Type*} (N : ℕ)
+    (P : ∀ i, X i → Prop) (B : ∀ i, X i → ℝ) (H L : ℕ → ℝ) (ε : ℝ)
+    (hε : 0 ≤ ε) (hL : ∀ i, 0 ≤ L i)
+    (wide : ∀ i < N, 4 * ε * L N ≤ H (i+1))
+    (start : ∃ x, P N x ∧ |B N x - H N| ≤ ε * L N)
+    (step : ∀ i < N, ∀ x, P (i+1) x →
+      B (i+1) x ∈ Set.Icc (H (i+1)/2) (2 * H (i+1)) →
+      ∃ y, P i y ∧ |(B (i+1) x - B i y) - (H (i+1) - H i)| ≤ ε * (L (i+1) - L i)) :
+    ∀ i ≤ N, ∃ y, P i y ∧ |B i y - H i| ≤ ε * (2 * L N - L i) := by
+  intro i hi
+  induction hi using Nat.decreasingInduction with
+  | self =>
+    obtain ⟨x,hx,hb⟩ := start
+    exact ⟨x,hx,by linarith⟩
+  | of_succ i hi ih =>
+    obtain ⟨x,hx,hb⟩ := ih
+    have hpos := mul_nonneg hε (hL (i+1))
+    have htop := mul_nonneg hε (hL N)
+    have hband : B (i+1) x ∈ Set.Icc (H (i+1)/2) (2 * H (i+1)) := by
+      constructor <;> linarith [(abs_le.mp hb).1, (abs_le.mp hb).2, wide i hi]
+    obtain ⟨y,hy,ht⟩ := step i hi x hx hband
+    refine ⟨y,hy,abs_le.mpr ?_⟩
+    constructor <;> linarith [(abs_le.mp hb).1, (abs_le.mp hb).2,
+      (abs_le.mp ht).1, (abs_le.mp ht).2]
+
+/-- A single blocking kernel evaluated at the flat configuration controls
+the difference between log partition function and extensive vacuum scalar. -/
+theorem flat_kernel_error {X : Type*} [MeasurableSpace X] {μ : Measure X}
+    {f k : X → ℝ} {a v : ℝ}
+    (hf : Integrable f μ) (hk : Integrable (fun x => k x * f x) μ)
+    (hn : ∀ᵐ x ∂μ, 0 ≤ f x)
+    (bounds : ∀ᵐ x ∂μ, k x ∈ Set.Icc (Real.exp (-a)) (Real.exp a))
+    (flat : (∫ x, k x * f x ∂μ) = Real.exp v)
+    (mass : 0 < ∫ x, f x ∂μ) :
+    |Real.log (∫ x, f x ∂μ) - v| ≤ a := by
+  have hlo : Real.exp (-a) * (∫ x, f x ∂μ) ≤ Real.exp v := by
+    rw [← flat, ← integral_const_mul]
+    apply integral_mono_ae (hf.const_mul _) hk
+    filter_upwards [bounds, hn] with x hb hx
+    exact mul_le_mul_of_nonneg_right hb.1 hx
+  have hhi : Real.exp v ≤ Real.exp a * (∫ x, f x ∂μ) := by
+    rw [← flat, ← integral_const_mul]
+    apply integral_mono_ae hk (hf.const_mul _)
+    filter_upwards [bounds, hn] with x hb hx
+    exact mul_le_mul_of_nonneg_right hb.2 hx
+  have h₁ := Real.log_le_log (mul_pos (Real.exp_pos _) mass) hlo
+  have h₂ := Real.log_le_log (Real.exp_pos _) hhi
+  rw [Real.log_mul (Real.exp_pos _).ne' mass.ne', Real.log_exp, Real.log_exp] at h₁ h₂
+  exact abs_le.mpr ⟨by linarith, by linarith⟩
+
 end QM.WilsonReturns

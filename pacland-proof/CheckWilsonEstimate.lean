@@ -55,3 +55,20 @@ import PaclandProof.QM.WilsonEstimate
 
 #print QM.WilsonReturns.ordered_band_quadratic
 #print QM.WilsonReturns.ordered_band_heat
+
+#check QM.WilsonReturns.large_support
+#print axioms QM.WilsonReturns.large_support
+#check QM.WilsonReturns.vacuum_step
+#print axioms QM.WilsonReturns.vacuum_step
+#check QM.WilsonReturns.relative_large_support
+#print axioms QM.WilsonReturns.relative_large_support
+#check QM.WilsonReturns.vacuum_truncate
+#print axioms QM.WilsonReturns.vacuum_truncate
+#check QM.WilsonReturns.descent_same_coupling
+#print axioms QM.WilsonReturns.descent_same_coupling
+#check QM.WilsonReturns.flat_kernel_error
+#print axioms QM.WilsonReturns.flat_kernel_error
+
+#print QM.WilsonReturns.vacuum_truncate
+#print QM.WilsonReturns.descent_same_coupling
+#print QM.WilsonReturns.flat_kernel_error
