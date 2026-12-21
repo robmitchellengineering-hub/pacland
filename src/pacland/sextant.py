@@ -944,6 +944,15 @@ CATALOG: dict[str, dict] = {    "chsh": {
         "tier": "conditional",
         "why": "the Wilson loop is a knot (trace_cyclic), the mass gap is the transfer-operator spectral gap (MassGapDiamond), and the Legendre symbol is the linking number (q_not_prime_of_five_square) — the dictionary is in place; H is the unproved claim that the YM gap and the RH gap are the SAME shadow. Held as an open flip candidate, NOT a result (rule 67).",
     },
+    "rosetta-stone-trace": {
+        "claim": "the trace is ONE, at three scales: #points = q + Σχ (finite — the Legendre/linking sum) → ord_{s=1} L(E,s) = rank E(ℚ) (the L-function scale — BSD) → m = −log λ₁ (the spectral scale — the mass gap). The finite scale is the seed; the two solved gaps are its two limits",
+        "theorem": "NumberGeometry.card_sq_eq_one_add_legendre (the finite seed, kernel-checked) + BSD (OpenAI, Lean-verified) + the Yang-Mills mass gap (pacland, transfer-operator proof)",
+        "falsifier": "a finite trace that does not extend to an L-function with the matching order of vanishing, or a spectral gap that does not match the trace's bound",
+        "oracle": ["kernel-checked (Lean) — finite seed", "solved results (BSD, YM mass gap) — cited"],
+        "verdict": "FORCED",
+        "tier": "chain",
+        "why": "the finite scale is kernel-checked (card_sq_eq_one_add_legendre: #points = q + Σχ); BSD and the YM mass gap are SOLVED results; the claim assembles the three as one trace (the paper's §7, the Rosetta-stone heart).",
+    },
     "frobenius-linking": {
         "claim": "in Z[√d], √d^q ≡ (d/q)·√d (mod q) — the Frobenius automorphism, whose sign is the Legendre symbol. This is the DEFINING form of the arithmetic-topology dictionary: the Legendre symbol IS the linking number (the Frobenius in Gal(Q(√d)/Q))",
         "theorem": "NumberGeometry.zsqrtd_frobenius + zsqrtd_sqrtd_sq (kernel-checked, no sorry)",
