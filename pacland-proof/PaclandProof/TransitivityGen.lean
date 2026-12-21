@@ -1,4 +1,5 @@
 import Mathlib.LinearAlgebra.SymplecticGroup
+import PaclandProof.General
 
 /-!
 # Mitchell's Completeness — transitivity for general `n`
@@ -346,6 +347,34 @@ theorem exists_symm_first_col {R : Type*} [Field R] (w : l → R) :
     split_ifs <;> simp_all
   · ext i
     by_cases hi : i = default <;> simp [X, Matrix.mulVec, dotProduct, Pi.single_apply, hi]
+
+/-- **Reduce a vector with nonzero second block to `e₁`.** For `x = (x₁, x₂)` with `x₂ ≠ 0`, the
+diagonal `diag (Uᵀ) U⁻¹` (where `U e₀ = x₂`) followed by the shear `fromBlocks 1 X 0 1` (with
+`symmetric X` eliminating the first block) sends `x` to `e₁ = (0, e₀)`. This is the "isotropic vector
+→ orbit" reduction, the first half of the transitivity. -/
+theorem exists_reduce_to_e₁_of_second_ne_zero {R : Type*} [Field R]
+    (x₁ x₂ : l → R) (hx₂ : x₂ default ≠ 0) :
+    ∃ S : Matrix (l ⊕ l) (l ⊕ l) R, S ∈ symplecticGroup l R ∧
+      S.mulVec (Sum.elim x₁ x₂) = (e₁ : (l ⊕ l) → R) := by
+  obtain ⟨U, hUcol, hUdet⟩ := exists_invertible_first_col x₂ hx₂
+  have hUinv : (U⁻¹).mulVec x₂ = Pi.single default 1 := by
+    rw [← hUcol, Matrix.mulVec_mulVec, Matrix.nonsing_inv_mul U hUdet]
+    exact Matrix.one_mulVec (Pi.single default 1)
+  have hdiag : fromBlocks (Uᵀ) 0 0 (U⁻¹) ∈ symplecticGroup l R := by
+    refine Mitchell.diag_mem (Uᵀ) (U⁻¹) ?_
+    simpa using (Matrix.mul_nonsing_inv U hUdet)
+  obtain ⟨X, hXsymm, hXcol⟩ := exists_symm_first_col (-(Uᵀ).mulVec x₁)
+  have hshear : fromBlocks (1 : Matrix l l R) X 0 1 ∈ symplecticGroup l R :=
+    Mitchell.shear_mem X hXsymm
+  let S : Matrix (l ⊕ l) (l ⊕ l) R := fromBlocks (1 : Matrix l l R) X 0 1 * fromBlocks (Uᵀ) 0 0 (U⁻¹)
+  have hS : S ∈ symplecticGroup l R := (symplecticGroup l R).mul_mem hshear hdiag
+  refine ⟨S, hS, ?_⟩
+  have hcol : Matrix.col (1 : Matrix l l R) default = Pi.single default 1 := by
+    ext i
+    by_cases hi : i = default <;> simp [Matrix.col_apply, Pi.single, hi]
+  dsimp [S]
+  rw [← Matrix.mulVec_mulVec]
+  simp [Matrix.fromBlocks_mulVec, hUinv, hXcol, e₁, Matrix.one_mulVec, hcol]
 
 end GLBasisExtension
 
