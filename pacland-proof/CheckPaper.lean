@@ -1,3 +1,5 @@
+import PaclandProof.QM.WilsonEstimate
+import PaclandProof.QM.StrictScaling
 import PaclandProof.QM.PhaseGap
 import PaclandProof.QM.CosineTests
 import PaclandProof.QM.BoundaryReturns
@@ -27,6 +29,15 @@ import PaclandProof.QM.WilsonOscillation
 #print axioms QM.CosineTests.all_separations
 #print axioms QM.CosineTests.spectrum_of_real_translates
 #print axioms QM.CosineTests.spectrum_of_boundary_readings
+#print axioms QM.StrictScaling.physical_mass_tendsto_sharp
+#print axioms QM.StrictScaling.single_mode_strict
+#print axioms QM.WilsonReturns.paired_nonneg
+#print axioms QM.WilsonReturns.response_bounds
+#print axioms QM.WordDecay.spectrum_of_word_readings
+#print axioms QM.WilsonReturns.spectrum_iff_ordered_bands
+#print axioms QM.WilsonReturns.response_wide
+#print axioms QM.WilsonReturns.response_inverse_square
+#print axioms QM.WilsonReturns.coupled_form
 #check QM.CosineTests.spectrum_of_boundary_readings
 #check QM.CosineTests.spectrum_of_real_translates
 #check QM.BoundaryReturns.word_heat

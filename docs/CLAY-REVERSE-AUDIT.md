@@ -1,6 +1,6 @@
 # Yang–Mills reverse audit
 
-**Open.** This run inspects 23 declarations (paper modules). A type and an axiom list cannot establish that two constructions use the same theory.
+**Open.** This run inspects 32 declarations (paper modules). A type and an axiom list cannot establish that two constructions use the same theory.
 
 Read [the connected argument](PROOF-MAP.md) and [the proposed test](RECONSTRUCTION-SINGLE-THEOREM.md).
 
@@ -8,8 +8,8 @@ Read [the connected argument](PROOF-MAP.md) and [the proposed test](RECONSTRUCTI
 |---|---|
 | Every compact simple gauge group | [General group scope](PROOF-MAP.md#which-results-cover-every-g) is present in the external Wilson construction. Prove the spectral estimate for each chosen theory. |
 | Nontrivial continuum theory | External construction. Attach the same phase, fields and translations. |
-| Wilson returns | Boundary identity conditional on common spectral and pair data. A finite route also needs both limits. |
-| Strict bound | Open. Prove a common rate below one for all test combinations at fixed physical time. |
+| Wilson returns | The paper identifies the selected phase using mesh, volume and preparation limits. The local Lean statements take matching data as input. |
+| Strict bound | Open. The inverse-square estimate and the local form comparison leave (27) unresolved. |
 | Positive Hamiltonian gap | Conditional. Apply the spectral result to the identified semigroup and exhibit positive spectral weight. |
 
 ## Lean declarations
@@ -397,4 +397,149 @@ QM.CosineTests.spectrum_of_boundary_readings.{u_1, u_2, u_3, u_4, u_5} {X : Type
   (strict : ∀ (w : W), R w τ - R w (2 * τ) ≤ q * (R w 0 - R w τ)) :
   0 < 1 - q ∧ ∀ (i : X), spectrum ℝ (T i) ⊆ Set.Icc 0 q ∪ {1}
 'QM.CosineTests.spectrum_of_boundary_readings' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+### `QM.StrictScaling.physical_mass_tendsto_sharp`
+
+The first cosine loss on the bare clock.
+
+```lean
+QM.StrictScaling.physical_mass_tendsto_sharp :
+  Filter.Tendsto (fun β => β * QM.heatKernelMassGap β) Filter.atTop (nhds (1 / 4))
+'QM.StrictScaling.physical_mass_tendsto_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+### `QM.StrictScaling.single_mode_strict`
+
+A strict contraction for this mode on a specified running clock.
+
+```lean
+QM.StrictScaling.single_mode_strict {β τ : ℝ} {m : ℕ} (hb : 0 < β) (ht : 0 < τ)
+  (hclock : τ ≤ ↑m * QM.StrictScaling.spacing β) :
+  (QM.besselI 1 (2 * β) / QM.besselI 0 (2 * β)) ^ m ≤ Real.exp (-(QM.StrictScaling.amplitude * τ)) ∧
+    Real.exp (-(QM.StrictScaling.amplitude * τ)) < 1
+'QM.StrictScaling.single_mode_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+### `QM.WilsonReturns.paired_nonneg`
+
+For a self-adjoint insertion and the prescribed periodic separations.
+
+```lean
+QM.WilsonReturns.paired_nonneg {y : ℝ} (hy : 0 < y) (hu : y ≤ 1) (m n h : ℕ) :
+  0 ≤ (y ^ m) ^ n * (1 - y ^ m) + y ^ (m * n + m * n + m + h) * (y⁻¹ ^ m) ^ n * (1 - y⁻¹ ^ m)
+'QM.WilsonReturns.paired_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+### `QM.WilsonReturns.response_bounds`
+
+The two bounds in (29) for nonnegative ratios.
+
+```lean
+QM.WilsonReturns.response_bounds {μ : MeasureTheory.Measure ℝ} [MeasureTheory.IsFiniteMeasure μ]
+  (hp : ∀ᵐ (z : ℝ) ∂μ, 0 ≤ z) (hi : MeasureTheory.Integrable (fun z => z ^ 1) μ) {r s : ℝ} (hr : 0 < r) (hs : s < 1)
+  (k : ℕ) :
+  (1 - QM.WilsonReturns.fold s) * QM.WilsonReturns.fold r ^ k * QM.WilsonReturns.band μ r s ≤
+      QM.WilsonReturns.response μ k ∧
+    (↑k + 1) * QM.WilsonReturns.response μ k ≤ QM.WilsonReturns.moment μ 0 + QM.WilsonReturns.moment μ 1
+'QM.WilsonReturns.response_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+### `QM.WordDecay.spectrum_of_word_readings`
+
+The separation can depend on the word and tolerance. The common rate is an input.
+
+```lean
+QM.WordDecay.spectrum_of_word_readings.{u_1, u_2, u_3} {X : Type u_1} [TopologicalSpace X] [CompactSpace X]
+  [MeasurableSpace X] [BorelSpace X] {ν : MeasureTheory.Measure X} [MeasureTheory.IsProbabilityMeasure ν]
+  [ν.IsOpenPosMeasure] {H : X → Type u_2} [(i : X) → NormedAddCommGroup (H i)] [(i : X) → InnerProductSpace ℂ (H i)]
+  [∀ (i : X), CompleteSpace (H i)] (T : (i : X) → H i →L[ℂ] H i) (hT : ∀ (i : X), IsSelfAdjoint (T i))
+  (hs : ∀ (i : X), spectrum ℝ (T i) ⊆ Set.Icc 0 1) {W : Type u_3} (v : (i : X) → W → H i)
+  (hd : ∀ (i : X), Dense ↑(Submodule.span ℂ (Set.range (v i))))
+  (hD : ∀ (w : W) (n : ℕ), Continuous fun i => QM.PhaseGap.dropAt (T i) (v i w) n) {q : ℝ} (hq : 0 < q) (hlt : q < 1)
+  (small : ∀ (w : W) (ε : ℝ), 0 < ε → ∃ n, ∫ (i : X), QM.PhaseGap.dropAt (T i) (v i w) n ∂ν < ε * q ^ n) :
+  0 < 1 - q ∧ ∀ (i : X), spectrum ℝ (T i) ⊆ Set.Icc 0 q ∪ {1}
+'QM.WordDecay.spectrum_of_word_readings' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+### `QM.WilsonReturns.spectrum_iff_ordered_bands`
+
+Theorem 14 permits reverse ratios and stationary mass. The physical identification is on paper. Equation (27) remains open.
+
+```lean
+QM.WilsonReturns.spectrum_iff_ordered_bands.{u_1, u_2, u_3} {X : Type u_1} [TopologicalSpace X] [CompactSpace X]
+  [MeasurableSpace X] [BorelSpace X] {ν : MeasureTheory.Measure X} [MeasureTheory.IsProbabilityMeasure ν]
+  [ν.IsOpenPosMeasure] {H : X → Type u_2} [(i : X) → NormedAddCommGroup (H i)] [(i : X) → InnerProductSpace ℂ (H i)]
+  [∀ (i : X), CompleteSpace (H i)] (T : (i : X) → H i →L[ℂ] H i) (hT : ∀ (i : X), IsSelfAdjoint (T i))
+  (hs : ∀ (i : X), spectrum ℝ (T i) ⊆ Set.Icc 0 1) {W : Type u_3} (v : (i : X) → W → H i)
+  (hd : ∀ (i : X), Dense ↑(Submodule.span ℂ (Set.range (v i))))
+  (hD : ∀ (w : W) (n : ℕ), Continuous fun i => QM.PhaseGap.dropAt (T i) (v i w) n) {q : ℝ} (hq : 0 < q) (hu : q < 1)
+  (μ : W → ℕ × ℕ × ℕ → MeasureTheory.Measure ℝ) [∀ (w : W) (a : ℕ × ℕ × ℕ), MeasureTheory.IsFiniteMeasure (μ w a)]
+  (B : W → ℕ → ℕ → ℕ → ℝ) (C : W → ℕ → ℕ → ℝ) (R : W → ℕ → ℝ)
+  (pos : ∀ (w : W), ∀ᶠ (a : ℕ × ℕ × ℕ) in QM.WilsonReturns.triple, ∀ᵐ (z : ℝ) ∂μ w a, 0 ≤ z)
+  (fin :
+    ∀ (w : W) (n : ℕ), ∀ᶠ (a : ℕ × ℕ × ℕ) in QM.WilsonReturns.triple, MeasureTheory.Integrable (fun z => z ^ n) (μ w a))
+  (uv :
+    ∀ (w : W) (n j : ℕ),
+      ∀ᶠ (p : ℕ) in Filter.atTop,
+        Filter.Tendsto (fun k => QM.WilsonReturns.moment (μ w (j, p, k)) n) Filter.atTop (nhds (B w n j p)))
+  (vol : ∀ (w : W) (n j : ℕ), Filter.Tendsto (B w n j) Filter.atTop (nhds (C w n j)))
+  (point : ∀ (w : W) (n : ℕ), Filter.Tendsto (C w n) Filter.atTop (nhds (R w n)))
+  (mean : ∀ (w : W) (n : ℕ), R w n - R w (n + 1) = ∫ (i : X), QM.PhaseGap.dropAt (T i) (v i w) n ∂ν) :
+  (∀ (i : X), spectrum ℝ (T i) ⊆ Set.Icc 0 q ∪ {1}) ↔
+    ∀ (w : W) (r s : ℝ),
+      q < r →
+        r < s →
+          s < 1 →
+            ∀ (ε : ℝ), 0 < ε → ∀ᶠ (j : ℕ) (p : ℕ) (k : ℕ) in Filter.atTop, QM.WilsonReturns.band (μ w (j, p, k)) r s ≤ ε
+'QM.WilsonReturns.spectrum_iff_ordered_bands' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+### `QM.WilsonReturns.response_wide`
+
+The differences cancel stationary weight. The test allows complex insertions and needs no large-volume limit.
+
+```lean
+QM.WilsonReturns.response_wide {μ : MeasureTheory.Measure ℝ} [MeasureTheory.IsFiniteMeasure μ]
+  (hp : ∀ᵐ (z : ℝ) ∂μ, 0 ≤ z) {j k n : ℕ} (hn : n = 2 ^ j) (hk : 4 ^ (j + 2) ≤ k)
+  (ha : MeasureTheory.Integrable (fun z => z ^ (2 * n)) μ) (hb : MeasureTheory.Integrable (fun z => z ^ (4 * n + 1)) μ)
+  (hc : MeasureTheory.Integrable (fun z => z ^ (6 * n + 2)) μ) :
+  (2 * ↑n + 1) ^ 2 * QM.WilsonReturns.response μ k ≤
+    3 *
+      (QM.WilsonReturns.moment μ (2 * n) - QM.WilsonReturns.moment μ (4 * n + 1) -
+        (QM.WilsonReturns.moment μ (4 * n + 1) - QM.WilsonReturns.moment μ (6 * n + 2)))
+'QM.WilsonReturns.response_wide' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+### `QM.WilsonReturns.response_inverse_square`
+
+The external heat estimate is applied on paper to compactly supported field words. Polynomial suppression allows positive energies arbitrarily near zero.
+
+```lean
+QM.WilsonReturns.response_inverse_square.{u_1} {α : Type u_1} {l : Filter α} {μ : α → MeasureTheory.Measure ℝ}
+  [∀ (a : α), MeasureTheory.IsFiniteMeasure (μ a)] {R : ℕ → ℝ} (hp : ∀ᶠ (a : α) in l, ∀ᵐ (z : ℝ) ∂μ a, 0 ≤ z)
+  (hi : ∀ (t : ℕ), ∀ᶠ (a : α) in l, MeasureTheory.Integrable (fun z => z ^ t) (μ a))
+  (hr : ∀ (t : ℕ), Filter.Tendsto (fun a => QM.WilsonReturns.moment (μ a) t) l (nhds (R t))) (hm : Antitone R) {P A : ℝ}
+  (hl : ∀ (t : ℕ), P ≤ R t) (decay : ∀ (t : ℕ), 0 < t → ↑t ^ 2 * (R t - P) ≤ A) {k : ℕ} (hk : 16 ≤ k) {ε : ℝ}
+  (he : 0 < ε) : ∀ᶠ (a : α) in l, (↑k + 1) ^ 2 * QM.WilsonReturns.response (μ a) k ≤ 768 * A + ε
+'QM.WilsonReturns.response_inverse_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+### `QM.WilsonReturns.coupled_form`
+
+The common spatial factor cancels. The Wilson application in (35) is local in the total link displacement. It supplies no global Poincaré constant.
+
+```lean
+QM.WilsonReturns.coupled_form.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [MeasurableSpace X] [MeasurableSpace Y]
+  {μ : MeasureTheory.Measure Y} {γ : MeasureTheory.Measure (X × X)} {a : ℝ} (ha : 0 < a) (u : Y → ℝ) (K : X → Y → ℝ)
+  (F : X → ℝ) (hu : ∀ (y : Y), 0 < u y) (hK : ∀ (x : X) (y : Y), 0 < K x y) (hF : ∀ (x : X), 0 < F x)
+  (hc : ∀ᵐ (t : X × X) ∂γ, ∀ (y : Y), K t.2 y ≤ a * K t.1 y ∧ K t.1 y ≤ a * K t.2 y) (p : X → Y → ℝ)
+  (hp : ∀ (x : X) (y : Y), p x y = K x y * u y / F x) (hi : ∀ (x : X), MeasureTheory.Integrable (p x) μ)
+  (hn : ∀ (x : X), ∫ (y : Y), p x y ∂μ = 1) (f : X → ℝ) (g : Y → ℝ)
+  (he : ∀ (x : X), MeasureTheory.Integrable (fun y => p x y * (f x - g y) ^ 2) μ) (L : X → ℝ)
+  (hL : ∀ (x : X), L x = ∫ (y : Y), p x y * (f x - g y) ^ 2 ∂μ) (h1 : MeasureTheory.Integrable (fun t => L t.1) γ)
+  (h2 : MeasureTheory.Integrable (fun t => L t.2) γ) (hm : ∫ (t : X × X), L t.1 ∂γ = ∫ (t : X × X), L t.2 ∂γ)
+  (hd : MeasureTheory.Integrable (fun t => (f t.1 - f t.2) ^ 2) γ) :
+  a * ∫ (t : X × X), (f t.1 - f t.2) ^ 2 ∂γ ≤ (a + 1) ^ 2 * ∫ (t : X × X), L t.1 ∂γ
+'QM.WilsonReturns.coupled_form' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```

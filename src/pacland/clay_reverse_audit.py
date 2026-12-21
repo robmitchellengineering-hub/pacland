@@ -36,6 +36,15 @@ PAPER = {
     "QM.CosineTests.all_separations": "A one-step scalar inequality for cosine sums propagates to every integer separation.",
     "QM.CosineTests.spectrum_of_real_translates": "Conditional on common moments, translated tests and the strict rate. No exact heat-shifted test is required.",
     "QM.CosineTests.spectrum_of_boundary_readings": "From the three unselected boundary readings to every phase spectrum, given the representation, moment and translation identities and one common strict inequality.",
+    "QM.StrictScaling.physical_mass_tendsto_sharp": "The first cosine loss on the bare clock.",
+    "QM.StrictScaling.single_mode_strict": "A strict contraction for this mode on a specified running clock.",
+    "QM.WilsonReturns.paired_nonneg": "For a self-adjoint insertion and the prescribed periodic separations.",
+    "QM.WilsonReturns.response_bounds": "The two bounds in (29) for nonnegative ratios.",
+    "QM.WordDecay.spectrum_of_word_readings": "The separation can depend on the word and tolerance. The common rate is an input.",
+    "QM.WilsonReturns.spectrum_iff_ordered_bands": "Theorem 14 permits reverse ratios and stationary mass. The physical identification is on paper. Equation (27) remains open.",
+    "QM.WilsonReturns.response_wide": "The differences cancel stationary weight. The test allows complex insertions and needs no large-volume limit.",
+    "QM.WilsonReturns.response_inverse_square": "The external heat estimate is applied on paper to compactly supported field words. Polynomial suppression allows positive energies arbitrarily near zero.",
+    "QM.WilsonReturns.coupled_form": "The common spatial factor cancels. The Wilson application in (35) is local in the total link displacement. It supplies no global Poincaré constant.",
 }
 # Preserve the previous inventory for the full check. These are search
 # anchors for reviewing the types, never evidence of an implicit composition.
@@ -56,7 +65,8 @@ LEGACY = {
         "QM.anyG_spectral_gap", "QM.heat_kernel_spectral_gap",
         "QM.tHooftRenormalizable_running_mass", "QM.spectral_gap_implies_transfer_decay"],
 }
-PAPER_IMPORTS = ["PaclandProof.QM.CosineTests",
+PAPER_IMPORTS = ["PaclandProof.QM.WilsonEstimate", "PaclandProof.QM.StrictScaling",
+                 "PaclandProof.QM.CosineTests",
                  "PaclandProof.QM.BoundaryReturns", "PaclandProof.QM.PhaseGap", "PaclandProof.QM.KernelDirichlet",
                  "PaclandProof.QM.WilsonOscillation"]
 _STD_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
@@ -124,8 +134,8 @@ def reverse_audit(*, paper: bool = False) -> str:
         "", "| Question | Status and remaining evidence |", "|---|---|",
         "| Every compact simple gauge group | [General group scope](PROOF-MAP.md#which-results-cover-every-g) is present in the external Wilson construction. Prove the spectral estimate for each chosen theory. |",
         "| Nontrivial continuum theory | External construction. Attach the same phase, fields and translations. |",
-        "| Wilson returns | Boundary identity conditional on common spectral and pair data. A finite route also needs both limits. |",
-        "| Strict bound | Open. Prove a common rate below one for all test combinations at fixed physical time. |",
+        "| Wilson returns | The paper identifies the selected phase using mesh, volume and preparation limits. The local Lean statements take matching data as input. |",
+        "| Strict bound | Open. The inverse-square estimate and the local form comparison leave (27) unresolved. |",
         "| Positive Hamiltonian gap | Conditional. Apply the spectral result to the identified semigroup and exhibit positive spectral weight. |",
         "", "## Lean declarations", "",
         "Scope notes are editorial. The code blocks reproduce Lean output. The full inventory also includes definitions.",

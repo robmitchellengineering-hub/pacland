@@ -21,3 +21,9 @@ At j ≥ 0 let n = 2^j and k ≥ 16 n². No cutoff spectrum in [0,1] is assumed 
 This is direct on the coupled periodic trace (19). Use fixed times before the three limits. With P the zero-energy weight, a decreasing return and t²(R(t)−P) ≤ A give an eventual (k+1)² C_k ≤ 768 A + ε for k≥16. The constants use k+1≤64n². This applies to the upstream finite real-time words via a diagonal choice of preparations in Proposition 13. It does not assume that an OS point word is a compactly supported Minkowski field. The transfer and approximation steps are mathematical arguments in the manuscript. The power estimate follows in Lean from the explicit return hypotheses.
 
 The dyadic index here is an integer time inside the same trace. It does not change the Wilson coupling or the external time unit. A positive threshold does not follow by taking kth roots of this estimate.
+
+## Removing the full-slice minimum for local comparisons
+
+Write u = wh, F(x) = ∫k(x,y)u(y) dμ(y). The transition densities of the interacting ground-state chain are p_x(y) = k(x,y)u(y)/F(x). Take a coupling γ with both marginals ν, supported on pairs with ∑_e ‖x_e−x'_e‖op ≤ D. The Wilson trace changes by at most that sum before the temporal integration. Thus for a = exp(BD), s = F(x')/F(x), the rows p,q satisfy sq ≤ ap and p ≤ asq. The shared spatial weight cancels exactly. Lean checks cancel_spatial, row_chord, row_overlap and coupled_form including integration on arbitrary equal-marginal comparisons with the indicated integrability assumptions.
+
+With g = Pf one obtains E_γ(f) ≤ (1+cosh(BD)) ⟨f,(I−P²)f⟩. This costs no factor exponential in the number of plaquettes at fixed BD. The coupling remains local and its own form need not control total variance. The proof on paper uses this on spectral projections and the actual periodic trace, retaining the upper-index energy loss. It is insufficient to identify the two limits with a ground-state expectation.

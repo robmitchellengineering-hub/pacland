@@ -56,3 +56,17 @@ def test_paper_inventory_matches_lean_check():
     assert [line.split()[-1] for line in checks if line.startswith("#print axioms ")] == list(audit.PAPER)
     doc = (root / "docs/CLAY-REVERSE-AUDIT.md").read_text()
     assert all(f"### `{n}`" in doc for n in audit.PAPER)
+
+def test_integrated_wilson_results_are_scoped_and_registered():
+    root = Path(__file__).resolve().parents[1]
+    html = (root / "web/sextant.html").read_text()
+    for key in ("ym-word-decay", "ym-wilson-bands", "ym-wilson-three-times",
+                "ym-wilson-power-bound", "ym-wilson-row-comparison"):
+        row = sextant.CATALOG[key]
+        assert row["tier"] == "lemma"
+        assert row["theorem"] in audit.PAPER
+        assert f"id:'{key}', v:'FORCED', th:\"{row['theorem']}\"" in html
+        assert row["why"] in html
+    assert "Equation (27) remains open" in sextant.CATALOG["ym-wilson-bands"]["why"]
+    assert sextant.CATALOG["ym-millennium"]["verdict"] == "IRREDUCIBLE"
+    assert sextant.CATALOG["ym-millennium"]["theorem"] == sextant.CATALOG["ym-wilson-bands"]["theorem"]

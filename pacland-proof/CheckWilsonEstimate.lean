@@ -27,3 +27,14 @@ import PaclandProof.QM.WilsonEstimate
 
 #print QM.WilsonReturns.response_inverse_square
 #print QM.WilsonReturns.response_wide
+
+#check QM.WilsonReturns.row_chord
+#print axioms QM.WilsonReturns.row_chord
+#check QM.WilsonReturns.row_overlap
+#print axioms QM.WilsonReturns.row_overlap
+#check QM.WilsonReturns.cancel_spatial
+#print axioms QM.WilsonReturns.cancel_spatial
+#check QM.WilsonReturns.coupled_form
+#print axioms QM.WilsonReturns.coupled_form
+
+#print QM.WilsonReturns.coupled_form

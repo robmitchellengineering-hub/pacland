@@ -224,4 +224,105 @@ theorem response_inverse_square {α : Type*} {l : Filter α}
   exact (mul_le_mul_of_nonneg_left (response_wide h0 (n:=n) rfl hj ha h1 h2)
     (by positivity)).trans h3.le
 
+/-- Rows p and q of a positive kernel after normalization. Their unknown
+normalization ratio s is shared by every column. The comparison below
+removes it after integration. -/
+theorem row_chord {a s p q : ℝ} (ha : 0 < a) (hs : 0 < s)
+    (hp : 0 < p) (hq : 0 < q) (hl : s*q ≤ a*p) (hu : p ≤ a*s*q)
+    (x y t : ℝ) :
+    a * (p + s^2*q) * (x-y)^2 ≤
+      (a+s)*(1+a*s)*(p*(x-t)^2 + q*(y-t)^2) := by
+  have hb : 0 ≤ (a*p-s*q)*(a*s*q-p)*(x-y)^2 :=
+    mul_nonneg (mul_nonneg (sub_nonneg.mpr hl) (sub_nonneg.mpr hu)) (sq_nonneg _)
+  have hc : 0 ≤ (a+s)*(1+a*s)*(p*(x-t)+q*(y-t))^2 := by positivity
+  apply le_of_mul_le_mul_left _ (show 0 < p+q by positivity)
+  linarith only [hb,hc]
+
+/-- The factor is independent of the unknown row normalizations.
+For the Wilson kernel a = exp(B d) with d the sum of link distances. -/
+theorem row_overlap {Y : Type*} [MeasurableSpace Y] {μ : Measure Y}
+    {a s : ℝ} (ha : 0 < a) (hs : 0 < s)
+    {p q : Y → ℝ} (hp : Integrable p μ) (hq : Integrable q μ)
+    (np : ∫ z, p z ∂μ = 1) (nq : ∫ z, q z ∂μ = 1)
+    (hb : ∀ᵐ z ∂μ, 0 < p z ∧ 0 < q z ∧ s*q z ≤ a*p z ∧ p z ≤ a*s*q z)
+    (x y : ℝ) (g : Y → ℝ)
+    (ip : Integrable (fun z => p z * (x-g z)^2) μ)
+    (iq : Integrable (fun z => q z * (y-g z)^2) μ) :
+    2*a*(x-y)^2 ≤ (a+1)^2 *
+      ((∫ z, p z * (x-g z)^2 ∂μ) + (∫ z, q z * (y-g z)^2 ∂μ)) := by
+  let L := (∫ z, p z * (x-g z)^2 ∂μ) + (∫ z, q z * (y-g z)^2 ∂μ)
+  have hL : 0 ≤ L := by
+    apply add_nonneg
+    · apply integral_nonneg_of_ae
+      filter_upwards [hb] with z hz
+      exact mul_nonneg hz.1.le (sq_nonneg _)
+    · apply integral_nonneg_of_ae
+      filter_upwards [hb] with z hz
+      exact mul_nonneg hz.2.1.le (sq_nonneg _)
+  have hi : a * (1 + s^2) * (x-y)^2 ≤ (a+s)*(1+a*s)*L := by
+    unfold L
+    rw [show 1 + s^2 = (∫ z, p z ∂μ) + s^2 * (∫ z, q z ∂μ) by rw [np, nq, mul_one]]
+    rw [← integral_const_mul (s^2), ← integral_add hp (hq.const_mul _),
+      ← integral_const_mul, ← integral_mul_const, ← integral_add ip iq,
+      ← integral_const_mul]
+    have left : Integrable (fun z => a * (p z + s^2*q z) * (x-y)^2) μ :=
+      Integrable.mul_const (Integrable.const_mul (hp.add (hq.const_mul (s^2))) a) _
+    have right := (ip.add iq).const_mul ((a+s)*(1+a*s))
+    apply integral_mono_ae left right
+    filter_upwards [hb] with z hz
+    exact row_chord ha hs hz.1 hz.2.1 hz.2.2.1 hz.2.2.2 x y (g z)
+  have ht : 2*((a+s)*(1+a*s)) ≤ (a+1)^2*(1+s^2) := by
+    linarith only [mul_nonneg (show 0 ≤ a^2+1 by positivity) (sq_nonneg (s-1))]
+  change 2*a*(x-y)^2 ≤ (a+1)^2*L
+  apply le_of_mul_le_mul_left _ (show 0 < 1+s^2 by positivity)
+  linarith only [hi,mul_le_mul_of_nonneg_right ht hL]
+
+/-- Multiplication by an arbitrary positive spatial weight u, followed by
+row normalization, preserves the required ratio comparison with scale s. -/
+theorem cancel_spatial {a u k k' F F' : ℝ}
+    (hu : 0 < u) (hk : 0 < k) (hk' : 0 < k') (hF : 0 < F) (hF' : 0 < F')
+    (hl : k' ≤ a*k) (hh : k ≤ a*k') :
+    let p := k*u/F
+    let q := k'*u/F'
+    let s := F'/F
+    0 < p ∧ 0 < q ∧ s*q ≤ a*p ∧ p ≤ a*s*q := by
+  dsimp only
+  refine ⟨by positivity, by positivity, ?_, ?_⟩
+  · field_simp
+    exact hl
+  · field_simp
+    exact hh
+
+/-- Integrate the row comparison against an arbitrary coupling with
+equal marginals. The comparison kernel need not have a density.
+Set g = P f to obtain the I − P² form for reversible P. -/
+theorem coupled_form {X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y]
+    {μ : Measure Y} {γ : Measure (X × X)} {a : ℝ} (ha : 0 < a)
+    (u : Y → ℝ) (K : X → Y → ℝ) (F : X → ℝ)
+    (hu : ∀ y, 0 < u y) (hK : ∀ x y, 0 < K x y) (hF : ∀ x, 0 < F x)
+    (hc : ∀ᵐ t ∂γ, ∀ y, K t.2 y ≤ a*K t.1 y ∧ K t.1 y ≤ a*K t.2 y)
+    (p : X → Y → ℝ) (hp : ∀ x y, p x y = K x y*u y/F x)
+    (hi : ∀ x, Integrable (p x) μ) (hn : ∀ x, ∫ y, p x y ∂μ = 1)
+    (f : X → ℝ) (g : Y → ℝ)
+    (he : ∀ x, Integrable (fun y => p x y * (f x - g y)^2) μ)
+    (L : X → ℝ) (hL : ∀ x, L x = ∫ y, p x y * (f x - g y)^2 ∂μ)
+    (h1 : Integrable (fun t => L t.1) γ) (h2 : Integrable (fun t => L t.2) γ)
+    (hm : (∫ t, L t.1 ∂γ) = ∫ t, L t.2 ∂γ)
+    (hd : Integrable (fun t => (f t.1 - f t.2)^2) γ) :
+    a * (∫ t, (f t.1 - f t.2)^2 ∂γ) ≤ (a+1)^2 * (∫ t, L t.1 ∂γ) := by
+  have hh : 2*a * (∫ t, (f t.1 - f t.2)^2 ∂γ) ≤
+      (a+1)^2 * ((∫ t, L t.1 ∂γ) + (∫ t, L t.2 ∂γ)) := by
+    rw [← integral_const_mul, ← integral_add h1 h2, ← integral_const_mul]
+    apply integral_mono_ae (hd.const_mul _) ((h1.add h2).const_mul _)
+    filter_upwards [hc] with t ht
+    simp only [Pi.add_apply, hL]
+    refine row_overlap ha (div_pos (hF t.2) (hF t.1)) (hi t.1) (hi t.2)
+      (hn t.1) (hn t.2) ?_ _ _ _ (he t.1) (he t.2)
+    filter_upwards with y
+    rw [hp,hp]
+    exact cancel_spatial (hu y) (hK t.1 y) (hK t.2 y) (hF t.1) (hF t.2)
+      (ht y).1 (ht y).2
+  rw [← hm] at hh
+  linarith only [hh]
+
 end QM.WilsonReturns

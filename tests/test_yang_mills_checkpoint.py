@@ -93,8 +93,10 @@ def test_timed_copy_commits_and_overdue_detection(repo, monkeypatch):
             raise KeyboardInterrupt
         sleeps.append(seconds)
         clock[0] += seconds
-    monkeypatch.setattr(cp.time, "monotonic", lambda: clock[0])
-    monkeypatch.setattr(cp.time, "sleep", advance)
+    # Isolate the simulated timer. subprocess.wait also uses time.sleep
+    # on slow Git calls, which must not consume the next virtual tick.
+    monkeypatch.setattr(cp, "time", SimpleNamespace(
+        monotonic=lambda: clock[0], sleep=advance, time=cp.time.time))
     with pytest.raises(KeyboardInterrupt):
         cp.watch(repo, cp.branch())
     assert sleeps == [300]

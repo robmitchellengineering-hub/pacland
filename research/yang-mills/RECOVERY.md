@@ -654,3 +654,37 @@ Parent `4e6a4e98546ff141036c6302778dcfadcca5cae7`
 - **Resume** Register these results and the selected-phase theorem in Sextant, verify the physical bridge and investigate the ground-state Dirichlet form without the full-slice minimum.
 
 Monitored files `research/yang-mills/RECOVERY.md`, `research/yang-mills/INTERACTING-ESTIMATE.md`, `pacland-proof/PaclandProof/QM/WilsonEstimate.lean`, `pacland-proof/CheckWilsonEstimate.lean`, `pacland-proof/PaclandProof.lean`.
+
+### 2026-12-21T10:33:05+00:00 · review/ym-selected-wilson-49dbaf96-dec21
+
+Parent `e715136d55b0db9882e704324c9ad6237c4606d5`
+
+**Timed recovery copy.** In progress. No verification or new result is implied.
+Use the most recent substantive entry for findings and open work.
+Review this commit with `git show --stat` and rerun checks on unfinished files.
+
+Monitored files `research/yang-mills/RECOVERY.md`, `research/yang-mills/INTERACTING-ESTIMATE.md`, `pacland-proof/PaclandProof/QM/WilsonEstimate.lean`, `pacland-proof/CheckWilsonEstimate.lean`, `pacland-proof/PaclandProof.lean`, `docs/INTEGRATED-PAPER-SOURCES.md`, `web/index.json`, `docs/YANG-MILLS-INTEGRATED.tex`, `docs/YANG-MILLS-INTEGRATED.pdf`, `research/yang-mills/check_interacting.py`, `docs/PROOF-MAP.md`, `docs/TOWER-INDEX.md`, `src/pacland/sextant.py`, `tests/test_yang_mills_audit.py`.
+
+### 2026-12-21T10:34:34+00:00 · review/ym-selected-wilson-49dbaf96-dec21
+
+Parent `7322b114c5f8b5e5ac888e769ec4f484bea55180`
+
+- **Completed** Prove a local Dirichlet comparison that cancels the shared spatial weight
+- **Finding** For any two normalized positive rows with raw ratio between 1/a and a under a common spatial tilt, the coupling loss is (a+1)²/(2a), independent of the unknown normalizers and minimum weight. For Wilson, a=exp(BD) at total link displacement D. This is a genuine bound for the coupled transfer, distinct from a coercivity assertion on the slice.
+- **Checks** All 16 new declarations checked with only propext, Classical.choice, Quot.sound. Leanchecker returned zero for WilsonEstimate. The finite operator interpretation is on paper.
+- **Outstanding** One must control the contribution of excited pairs on the periodic circle and the cost of generating the physical insertions at the local scale.
+- **Resume** Try the whole PaclandProof build. Quantify the local comparison on excited bands. Add the scoped Sextant claims and regenerate the reverse audit.
+
+Monitored files `research/yang-mills/RECOVERY.md`, `research/yang-mills/INTERACTING-ESTIMATE.md`, `pacland-proof/PaclandProof/QM/WilsonEstimate.lean`, `pacland-proof/CheckWilsonEstimate.lean`.
+
+### 2026-12-21T10:38:06+00:00 · review/ym-selected-wilson-49dbaf96-dec21
+
+Parent `8eeda4a0cbe6e1832b43a38d666aa5721024758c`
+
+- **Completed** Register the connected Wilson results in Sextant and expand the existing reverse audit
+- **Finding** Five scoped theorem records now cover WordDecay, the ordered band equivalence, wide response, power bound and local row comparison. The Millennium claim points to the exact conditional application. The registry and review-page source agree on all 106 verdicts. The timer test previously simulated the global clock and could interrupt Git waits under load. Isolated the mock to the checkpoint module.
+- **Checks** 32 type and axiom reports regenerated with --paper. 63 Python tests passed including checkpoint, site and Sextant. Exact tests cover 84 coefficient cases and 243 row cases plus extremizers. 36 finite form and band experiments and the historical periodic regressions passed. Full build still in progress.
+- **Outstanding** Check the second leg of the pair estimate without replacing the periodic trace with a vacuum return. No live site deployment.
+- **Resume** Integrate equations (32) through (36) in the paper and persist the comparison in the existing two maps.
+
+Monitored files `research/yang-mills/RECOVERY.md`, `research/yang-mills/check_interacting.py`, `src/pacland/sextant.py`, `tests/test_yang_mills_audit.py`, `web/sextant.html`, `src/pacland/clay_reverse_audit.py`, `docs/CLAY-REVERSE-AUDIT.md`, `pacland-proof/CheckPaper.lean`, `tests/test_yang_mills_checkpoint.py`.

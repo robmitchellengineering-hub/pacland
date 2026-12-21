@@ -666,10 +666,70 @@ CATALOG: dict[str, dict] = {    "chsh": {
         "tier": "lemma",
         "why": "The scalar expression 1 − exp(−m) contains no spectrum of a reconstructed operator."
     },
+    "ym-word-decay": {
+        "claim": "For dense words with continuous drops and full phase support, arbitrarily small readings relative to a shared geometric rate exclude spectrum above that rate and below one.",
+        "simulate": None,
+        "theorem": "QM.WordDecay.spectrum_of_word_readings",
+        "falsifier": "A spectral point in the forbidden interval with every listed premise met.",
+        "oracle": [
+            "Lean 4.35 kernel-checked implication in the PACLAND review branch"
+        ],
+        "verdict": "FORCED",
+        "tier": "lemma",
+        "why": "The separation can depend on the word and tolerance. The common rate is an input."
+    },
+    "ym-wilson-bands": {
+        "claim": "For positive ratio measures with the specified ordered limits and dense tests, the spectral exclusion is equivalent to vanishing of all interior bands above one cutoff.",
+        "simulate": None,
+        "theorem": "QM.WilsonReturns.spectrum_iff_ordered_bands",
+        "falsifier": "A matched data set satisfying just one direction of the equivalence.",
+        "oracle": [
+            "Lean 4.35 kernel-checked implication in the PACLAND review branch"
+        ],
+        "verdict": "FORCED",
+        "tier": "lemma",
+        "why": "Theorem 14 permits reverse ratios and stationary mass. The physical identification is on paper. Equation (27) remains open."
+    },
+    "ym-wilson-three-times": {
+        "claim": "For n a power of two and k ≥ 16 n², three finite returns bound the positive Wilson response, including reverse ratios.",
+        "simulate": None,
+        "theorem": "QM.WilsonReturns.response_wide",
+        "falsifier": "A finite positive measure on nonnegative ratios with the required moments violating (32).",
+        "oracle": [
+            "Lean 4.35 kernel-checked implication in the PACLAND review branch"
+        ],
+        "verdict": "FORCED",
+        "tier": "lemma",
+        "why": "The differences cancel stationary weight. The test allows complex insertions and needs no large-volume limit."
+    },
+    "ym-wilson-power-bound": {
+        "claim": "With convergent positive moments and inverse-square heat decay above the fixed space, the ordered Wilson coefficients have an inverse-square upper bound.",
+        "simulate": None,
+        "theorem": "QM.WilsonReturns.response_inverse_square",
+        "falsifier": "A family obeying the ordered moment and heat assumptions that violates (33).",
+        "oracle": [
+            "Lean 4.35 kernel-checked implication in the PACLAND review branch"
+        ],
+        "verdict": "FORCED",
+        "tier": "lemma",
+        "why": "The external heat estimate is applied on paper to compactly supported field words. Polynomial suppression allows positive energies arbitrarily near zero."
+    },
+    "ym-wilson-row-comparison": {
+        "claim": "Normalized transition rows with a common positive spatial factor control the displacement form of any matched coupling satisfying the row ratio bound.",
+        "simulate": None,
+        "theorem": "QM.WilsonReturns.coupled_form",
+        "falsifier": "Two normalized rows and equal-marginal data satisfying the ratio bound but violating the integrated inequality.",
+        "oracle": [
+            "Lean 4.35 kernel-checked implication in the PACLAND review branch"
+        ],
+        "verdict": "FORCED",
+        "tier": "lemma",
+        "why": "The common spatial factor cancels. The Wilson application in (35) is local in the total link displacement. It supplies no global Poincaré constant."
+    },
     "ym-millennium": {
         "claim": "For every compact simple gauge group, a nontrivial Yang–Mills theory on ℝ⁴ exists with a positive mass gap",
         "simulate": None,
-        "theorem": "QM.PhaseGap.spectrum_of_three_readings",
+        "theorem": "QM.WilsonReturns.spectrum_iff_ordered_bands",
         "falsifier": "A sequence of tests with ratios tending to one would defeat this common rate for the chosen family. It would leave other possible constructions open.",
         "oracle": [
             "Open application. See docs/PROOF-MAP.md"
