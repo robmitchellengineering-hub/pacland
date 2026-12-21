@@ -451,4 +451,21 @@ theorem goldenRatio_isAlgebraic : IsAlgebraic ℚ (goldenRatio : ℝ) := by
       simp [goldenRatio_sq]
     exact haeval
 
+/-- **Strassen's algorithm — the 2×2 matrix product needs only 7 multiplications.** The four entries
+`ae+bg, af+bh, ce+dg, cf+dh` are each computed from 7 products of linear combinations of the
+entries. This is the tensor-rank-≤-7 content of the complexity column of arithmetic tensor geometry
+(the matrix-multiplication tensor has rank ≤ 7). -/
+theorem strassen_2x2 (R : Type*) [CommRing R] (a b c d e f g h : R) :
+    (a * e + b * g = (a + d) * (e + h) + d * (g - e) - (a + b) * h + (b - d) * (g + h)) ∧
+    (a * f + b * h = a * (f - h) + (a + b) * h) ∧
+    (c * e + d * g = (c + d) * e + d * (g - e)) ∧
+    (c * f + d * h = (a + d) * (e + h) - (c + d) * e + a * (f - h) + (c - a) * (e + f)) := by
+  constructor
+  · ring
+  · constructor
+    · ring
+    · constructor
+      · ring
+      · ring
+
 end PaclandProof
