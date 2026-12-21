@@ -99,4 +99,42 @@ theorem orthogonal_decomp_of_pairing_one {R : Type*} [Field R] [CharZero R]
   · simp [Matrix.mulVec_add, Matrix.mulVec_sub, Matrix.mulVec_smul, dotProduct_add,
       dotProduct_sub, dotProduct_smul, J_alternating, hN, hyx]
 
+/-- **The dot product is nondegenerate**: pairing to zero against everything forces zero. (The
+coordinate argument: `a ⬝ᵥ (Pi.single i 1) = a i`.) -/
+theorem dotProduct_eq_zero_of_forall {m : Type*} [Fintype m] [DecidableEq m] {R : Type*} [Field R]
+    (a : m → R) (h : ∀ y : m → R, dotProduct a y = 0) : a = 0 := by
+  ext i
+  have h0 := h (Pi.single i 1)
+  simpa [dotProduct_single] using h0
+
+/-- **Every nonzero vector has a hyperbolic partner: `x ≠ 0 ⟹ ∃ y, xᵀJy = 1`.** The base case of the
+Witt induction: the symplectic form is nondegenerate, so a nonzero `x` pairs nontrivially with some
+`y`, which we rescale to pairing exactly `1`. -/
+theorem exists_hyperbolic_partner {R : Type*} [Field R] [CharZero R]
+    (x : (l ⊕ l) → R) (hx : x ≠ 0) :
+    ∃ y : (l ⊕ l) → R, dotProduct x ((J l R).mulVec y) = 1 := by
+  have hnonzero : ∃ y : (l ⊕ l) → R, dotProduct x ((J l R).mulVec y) ≠ 0 := by
+    by_contra h
+    have hzero : ∀ y : (l ⊕ l) → R, dotProduct x ((J l R).mulVec y) = 0 := by
+      intro y
+      by_contra hy
+      exact h ⟨y, hy⟩
+    have hJx : ((J l R)ᵀ).mulVec x = 0 := by
+      apply dotProduct_eq_zero_of_forall
+      intro y
+      have hadj : dotProduct (((J l R)ᵀ).mulVec x) y = dotProduct x ((J l R).mulVec y) := by
+        rw [dotProduct_comm]
+        exact Matrix.dotProduct_transpose_mulVec (J l R) y x
+      rw [hadj]
+      exact hzero y
+    have hJx0 : (J l R).mulVec x = 0 := by
+      rw [Matrix.J_transpose] at hJx
+      rw [Matrix.neg_mulVec] at hJx
+      exact neg_eq_zero.mp hJx
+    exact hx (J_mulVec_injective (by simpa using hJx0))
+  obtain ⟨y₀, hy₀⟩ := hnonzero
+  refine ⟨(dotProduct x ((J l R).mulVec y₀))⁻¹ • y₀, ?_⟩
+  rw [Matrix.mulVec_smul, dotProduct_smul]
+  exact inv_mul_cancel₀ hy₀
+
 end PaclandProof
