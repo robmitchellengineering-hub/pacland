@@ -289,4 +289,50 @@ theorem tangent_map_surjective {R : Type*} [Field R]
 
 end CanonicalPair
 
+section GLBasisExtension
+
+variable {l : Type*} [Fintype l] [DecidableEq l] [Inhabited l]
+
+/-- **GL-basis extension (generic case): every vector whose "default" coordinate is nonzero is the
+"default" column of an invertible matrix.** The matrix is "first column `v`, then the identity". This
+is the first step of the reduction-to-normal-form: a vector with a nonvanishing coordinate is moved
+to the standard basis vector by an invertible linear map. -/
+theorem exists_invertible_first_col {R : Type*} [Field R] (v : l → R) (hv : v default ≠ 0) :
+    ∃ U : Matrix l l R, U.mulVec (Pi.single default 1) = v ∧ IsUnit U.det := by
+  let U : Matrix l l R := fun i j => if j = default then v i else if i = j then 1 else 0
+  refine ⟨U, ?_, ?_⟩
+  · ext i
+    by_cases hi : i = default <;> simp [U, Matrix.mulVec, dotProduct, Pi.single_apply, hi]
+  · rw [← Matrix.isUnit_iff_isUnit_det U, ← Matrix.mulVec_injective_iff_isUnit]
+    intro a b hab
+    have hker : ∀ w, U.mulVec w = 0 → w = 0 := by
+      intro w hw
+      have hwdefault : w default = 0 := by
+        have hsum : (∑ x : l, U default x * w x) = 0 := by
+          simpa [Matrix.mulVec, dotProduct] using (congrArg (fun z => z default) hw)
+        have hreduce : (∑ x : l, U default x * w x) = v default * w default := by
+          simpa [U] using (Finset.sum_eq_single (f := fun x => U default x * w x) (a := default)
+            (by intro b _ hbne; simp [U, hbne, eq_comm])
+            (by intro h; simp at h))
+        rw [hreduce] at hsum
+        exact (mul_eq_zero.mp hsum).resolve_left hv
+      ext i
+      by_cases hi : i = default
+      · simp [hi, hwdefault]
+      · have hsum : (∑ x : l, U i x * w x) = 0 := by
+          simpa [Matrix.mulVec, dotProduct] using (congrArg (fun z => z i) hw)
+        have hreduce : (∑ x : l, U i x * w x) = w i := by
+          simpa [U, hi] using (Finset.sum_eq_single (f := fun x => U i x * w x) (a := i)
+            (by intro b _ hbne
+                by_cases hb : b = default
+                · simp [U, hb, hwdefault]
+                · have hbi : i ≠ b := fun hi => hbne hi.symm
+                  simp [U, hb, hbi])
+            (by intro h; simp at h))
+        rw [hreduce] at hsum
+        exact hsum
+    exact sub_eq_zero.mp (hker (a - b) (by rw [Matrix.mulVec_sub, hab, sub_self]))
+
+end GLBasisExtension
+
 end PaclandProof
