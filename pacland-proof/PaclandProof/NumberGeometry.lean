@@ -362,5 +362,80 @@ theorem trace_formula_f11 :
     (Fintype.card {p : ZMod 11 × ZMod 11 | p.2 ^ 2 = p.1 ^ 3 + p.1 + 1} : ℤ)
       = 11 + (∑ x : ZMod 11, if (x ^ 3 + x + 1 : ZMod 11) = 0 then (0 : ℤ) else if (x ^ 3 + x + 1 : ZMod 11) = 1 ∨ (x ^ 3 + x + 1 : ZMod 11) = 3 ∨ (x ^ 3 + x + 1 : ZMod 11) = 4 ∨ (x ^ 3 + x + 1 : ZMod 11) = 5 ∨ (x ^ 3 + x + 1 : ZMod 11) = 9 then 1 else -1) := by
   decide
+/-- The number of square roots of `0` in `ZMod q` (q prime) is exactly 1. -/
+theorem card_sq_zero (q : ℕ) [Fact q.Prime] :
+    Fintype.card {y : ZMod q | y ^ 2 = 0} = 1 := by
+  have h : ∀ y : ZMod q, y ∈ ({0} : Finset (ZMod q)) ↔ y ∈ ({z : ZMod q | z ^ 2 = 0} : Set (ZMod q)) := by
+    intro y
+    simp [sq_eq_zero_iff]
+  exact (Fintype.card_of_finset' ({0} : Finset (ZMod q)) h).trans (Finset.card_singleton (0 : ZMod q))
+
+/-- A nonsquare in `ZMod q` (q prime) has no square root. -/
+theorem card_sq_nonsquare (q : ℕ) [Fact q.Prime] {a : ZMod q} (ha : ¬ IsSquare a) :
+    Fintype.card {y : ZMod q | y ^ 2 = a} = 0 := by
+  have h : ∀ y : ZMod q, y ∈ (∅ : Finset (ZMod q)) ↔ y ∈ ({z : ZMod q | z ^ 2 = a} : Set (ZMod q)) := by
+    intro y
+    constructor
+    · intro hy
+      exact False.elim (by simpa using hy)
+    · intro hy
+      exact (ha ⟨y, by simpa [pow_two] using hy.symm⟩).elim
+  exact (Fintype.card_of_finset' (∅ : Finset (ZMod q)) h).trans Finset.card_empty
+
+/-- **A nonzero square in `ZMod q` (odd prime q) has exactly two square roots** — the crux of the
+general trace formula (`#{y | y² = a} = 1 + (a/q)`). -/
+theorem card_sq_square (q : ℕ) [Fact q.Prime] (hq2 : q ≠ 2) {a : ZMod q} (ha : IsSquare a) (ha0 : a ≠ 0) :
+    Fintype.card {y : ZMod q | y ^ 2 = a} = 2 := by
+  rcases ha with ⟨b, hb⟩
+  have hb0 : b ≠ 0 := by
+    intro hb0
+    apply ha0
+    rw [hb, hb0]
+    simp
+  have hbne : b ≠ -b := by
+    intro h
+    have h2b : (2 : ZMod q) * b = 0 := by
+      have h' : b + b = 0 := by
+        nth_rewrite 1 [h]
+        simp
+      simpa [two_mul] using h'
+    have h2nz : (2 : ZMod q) ≠ 0 := by
+      intro h2
+      have hdvd : q ∣ 2 := (ZMod.natCast_eq_zero_iff 2 q).mp h2
+      have hq1 : q = 1 ∨ q = 2 := (Nat.dvd_prime (Nat.prime_two)).mp hdvd
+      rcases hq1 with hq1 | hq2'
+      · exact (Fact.out : Nat.Prime q).ne_one hq1
+      · exact hq2 hq2'
+    exact hb0 (by
+      have hz : (2 : ZMod q) = 0 ∨ b = 0 := mul_eq_zero.mp h2b
+      exact hz.resolve_left h2nz)
+  have hmem : ∀ y : ZMod q, y ∈ ({b, -b} : Finset (ZMod q)) ↔ y ∈ ({z : ZMod q | z ^ 2 = a} : Set (ZMod q)) := by
+    intro y
+    rw [Finset.mem_insert, Finset.mem_singleton, Set.mem_setOf_eq, hb]
+    simpa [pow_two] using (sq_eq_sq_iff_eq_or_eq_neg (a := y) (b := b)).symm
+  exact (Fintype.card_of_finset' ({b, -b} : Finset (ZMod q)) hmem).trans (by
+    rw [Finset.card_insert_of_notMem (s := ({-b} : Finset (ZMod q))) (a := b)]
+    · simp
+    · intro hmem'
+      exact hbne (Finset.mem_singleton.mp hmem'))
+
+/-- **The general trace-formula kernel.** For an odd prime q, the number of square roots of `a` mod q
+is `1 + (a/q)` — 0 for a nonsquare, 1 for `a = 0`, 2 for a nonzero square. This is the elementary
+trace formula `#E_affine = q + Σχ(f(x))` behind the Hasse–Weil bound: the point count *is* a
+Legendre-symbol (linking-number) sum. -/
+theorem card_sq_eq_one_add_legendre (q : ℕ) [Fact q.Prime] (hq2 : q ≠ 2) (a : ℤ) :
+    (Fintype.card {y : ZMod q | y ^ 2 = (a : ZMod q)} : ℤ) = 1 + legendreSym q a := by
+  by_cases ha0 : (a : ZMod q) = 0
+  · rw [ha0]
+    rw [card_sq_zero q]
+    rw [(legendreSym.eq_zero_iff (p := q) (a := a)).mpr ha0]
+    norm_num
+  · by_cases hsq : IsSquare (a : ZMod q)
+    · rw [card_sq_square q hq2 hsq ha0]
+      rw [(legendreSym.eq_one_iff (p := q) (a := a) ha0).mpr hsq]
+      norm_num
+    · rw [card_sq_nonsquare q hsq]
+      rw [(legendreSym.eq_neg_one_iff (p := q) (a := a)).mpr hsq]
+      norm_num
 
 end PaclandProof
