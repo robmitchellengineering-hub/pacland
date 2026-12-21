@@ -334,48 +334,6 @@ theorem exists_invertible_first_col {R : Type*} [Field R] (v : l → R) (hv : v 
         exact hsum
     exact sub_eq_zero.mp (hker (a - b) (by rw [Matrix.mulVec_sub, hab, sub_self]))
 
-/-- **Every vector is the "default" column of a symmetric matrix.** The symmetric matrix with first
-column `w` (and mirror image first row) — the key for the shear elimination in the reduction: it lets
-a shear `fromBlocks 1 X 0 1` (with `X` symmetric) move the first block of a vector arbitrarily. -/
-theorem exists_symm_first_col {R : Type*} [Field R] (w : l → R) :
-    ∃ X : Matrix l l R, X.IsSymm ∧ X.mulVec (Pi.single default 1) = w := by
-  let X : Matrix l l R := fun i j => if i = default then w j else if j = default then w i else 0
-  refine ⟨X, ?_, ?_⟩
-  · refine Matrix.IsSymm.ext ?_
-    intro i j
-    simp [X]
-    split_ifs <;> simp_all
-  · ext i
-    by_cases hi : i = default <;> simp [X, Matrix.mulVec, dotProduct, Pi.single_apply, hi]
-
-/-- **Reduce a vector with nonzero second block to `e₁`.** For `x = (x₁, x₂)` with `x₂ ≠ 0`, the
-diagonal `diag (Uᵀ) U⁻¹` (where `U e₀ = x₂`) followed by the shear `fromBlocks 1 X 0 1` (with
-`symmetric X` eliminating the first block) sends `x` to `e₁ = (0, e₀)`. This is the "isotropic vector
-→ orbit" reduction, the first half of the transitivity. -/
-theorem exists_reduce_to_e₁_of_second_ne_zero {R : Type*} [Field R]
-    (x₁ x₂ : l → R) (hx₂ : x₂ default ≠ 0) :
-    ∃ S : Matrix (l ⊕ l) (l ⊕ l) R, S ∈ symplecticGroup l R ∧
-      S.mulVec (Sum.elim x₁ x₂) = (e₁ : (l ⊕ l) → R) := by
-  obtain ⟨U, hUcol, hUdet⟩ := exists_invertible_first_col x₂ hx₂
-  have hUinv : (U⁻¹).mulVec x₂ = Pi.single default 1 := by
-    rw [← hUcol, Matrix.mulVec_mulVec, Matrix.nonsing_inv_mul U hUdet]
-    exact Matrix.one_mulVec (Pi.single default 1)
-  have hdiag : fromBlocks (Uᵀ) 0 0 (U⁻¹) ∈ symplecticGroup l R := by
-    refine Mitchell.diag_mem (Uᵀ) (U⁻¹) ?_
-    simpa using (Matrix.mul_nonsing_inv U hUdet)
-  obtain ⟨X, hXsymm, hXcol⟩ := exists_symm_first_col (-(Uᵀ).mulVec x₁)
-  have hshear : fromBlocks (1 : Matrix l l R) X 0 1 ∈ symplecticGroup l R :=
-    Mitchell.shear_mem X hXsymm
-  let S : Matrix (l ⊕ l) (l ⊕ l) R := fromBlocks (1 : Matrix l l R) X 0 1 * fromBlocks (Uᵀ) 0 0 (U⁻¹)
-  have hS : S ∈ symplecticGroup l R := (symplecticGroup l R).mul_mem hshear hdiag
-  refine ⟨S, hS, ?_⟩
-  have hcol : Matrix.col (1 : Matrix l l R) default = Pi.single default 1 := by
-    ext i
-    by_cases hi : i = default <;> simp [Matrix.col_apply, Pi.single, hi]
-  dsimp [S]
-  rw [← Matrix.mulVec_mulVec]
-  simp [Matrix.fromBlocks_mulVec, hUinv, hXcol, e₁, Matrix.one_mulVec, hcol]
-
 /-- **GL-basis extension (general case): every nonzero vector is a column of an invertible matrix.**
 The nonzero coordinate `v i₀` is moved to `default` by the transposition `P` (default ↔ i₀), then the
 generic construction applies. This is the full "reduce a vector to a basis vector" step. -/
@@ -413,6 +371,48 @@ theorem exists_invertible_first_col_general {R : Type*} [Field R] (v : l → R) 
       exact Matrix.one_mulVec v
     · rw [Matrix.det_mul]
       exact IsUnit.mul hPdet hU₀det
+
+/-- **Every vector is the "default" column of a symmetric matrix.** The symmetric matrix with first
+column `w` (and mirror image first row) — the key for the shear elimination in the reduction: it lets
+a shear `fromBlocks 1 X 0 1` (with `X` symmetric) move the first block of a vector arbitrarily. -/
+theorem exists_symm_first_col {R : Type*} [Field R] (w : l → R) :
+    ∃ X : Matrix l l R, X.IsSymm ∧ X.mulVec (Pi.single default 1) = w := by
+  let X : Matrix l l R := fun i j => if i = default then w j else if j = default then w i else 0
+  refine ⟨X, ?_, ?_⟩
+  · refine Matrix.IsSymm.ext ?_
+    intro i j
+    simp [X]
+    split_ifs <;> simp_all
+  · ext i
+    by_cases hi : i = default <;> simp [X, Matrix.mulVec, dotProduct, Pi.single_apply, hi]
+
+/-- **Reduce a vector with nonzero second block to `e₁`.** For `x = (x₁, x₂)` with `x₂ ≠ 0`, the
+diagonal `diag (Uᵀ) U⁻¹` (where `U e₀ = x₂`) followed by the shear `fromBlocks 1 X 0 1` (with
+`symmetric X` eliminating the first block) sends `x` to `e₁ = (0, e₀)`. This is the "isotropic vector
+→ orbit" reduction, the first half of the transitivity. -/
+theorem exists_reduce_to_e₁ {R : Type*} [Field R]
+    (x₁ x₂ : l → R) (hx₂ : x₂ ≠ 0) :
+    ∃ S : Matrix (l ⊕ l) (l ⊕ l) R, S ∈ symplecticGroup l R ∧
+      S.mulVec (Sum.elim x₁ x₂) = (e₁ : (l ⊕ l) → R) := by
+  obtain ⟨U, hUcol, hUdet⟩ := exists_invertible_first_col_general x₂ hx₂
+  have hUinv : (U⁻¹).mulVec x₂ = Pi.single default 1 := by
+    rw [← hUcol, Matrix.mulVec_mulVec, Matrix.nonsing_inv_mul U hUdet]
+    exact Matrix.one_mulVec (Pi.single default 1)
+  have hdiag : fromBlocks (Uᵀ) 0 0 (U⁻¹) ∈ symplecticGroup l R := by
+    refine Mitchell.diag_mem (Uᵀ) (U⁻¹) ?_
+    simpa using (Matrix.mul_nonsing_inv U hUdet)
+  obtain ⟨X, hXsymm, hXcol⟩ := exists_symm_first_col (-(Uᵀ).mulVec x₁)
+  have hshear : fromBlocks (1 : Matrix l l R) X 0 1 ∈ symplecticGroup l R :=
+    Mitchell.shear_mem X hXsymm
+  let S : Matrix (l ⊕ l) (l ⊕ l) R := fromBlocks (1 : Matrix l l R) X 0 1 * fromBlocks (Uᵀ) 0 0 (U⁻¹)
+  have hS : S ∈ symplecticGroup l R := (symplecticGroup l R).mul_mem hshear hdiag
+  refine ⟨S, hS, ?_⟩
+  have hcol : Matrix.col (1 : Matrix l l R) default = Pi.single default 1 := by
+    ext i
+    by_cases hi : i = default <;> simp [Matrix.col_apply, Pi.single, hi]
+  dsimp [S]
+  rw [← Matrix.mulVec_mulVec]
+  simp [Matrix.fromBlocks_mulVec, hUinv, hXcol, e₁, Matrix.one_mulVec, hcol]
 
 end GLBasisExtension
 
