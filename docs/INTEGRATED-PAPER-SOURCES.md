@@ -22,7 +22,8 @@ Read the [upstream submission](https://github.com/yang-mills-group/YM/tree/319ec
 | 27–28 | row_chord, row_overlap, cancel_spatial and coupled_form are checked for real functions. Split real and imaginary parts on paper. The operator form uses reversibility under h² times Haar and the predictor Pf. This avoids a whole-slice minimum at bounded BD. |
 | 29 | (36) and (37) are on paper. The extra input-level term is kept, even for a non-self-adjoint insertion. A sublinear logarithmic ratio for a selected component has not been proved. |
 | 30–31 | PublicTheory.GaugeGroup, HierarchyBridge.regular, YM/Gauge/Colors.casimir and slopeConstant, RG/History.Selected.running, Source/Construction.Makes.wilson, Lattice/Scale.scale. The trace calculation and spectral projections are on paper. block_slope and block_clock check the scalar inequalities. Select one representation before using constructed. The fixed-block estimate gives no global bound on the collective variance. |
-| 32–33 | Spectral meaning, references and scope. The original Clay problem asks for each group separately. No numerical mass or claim about confinement is inferred. |
+| 32–34 | EveryPhase/Light.fee, annulus and dyadic, Next/BOUNDARY/Core.Attachment.smears, EveryPhase/Hot.vector_cooled, Frequency.chilled, Shift/Sol.lifts, Distribution/Tests.hat_eq, Spectral/Frequencies.Orbit.Spectrum, Work/C23.shot_control, EveryPhase/Surjective.ordered_covered. Lemma 25 through Theorem 28 are mathematical deductions. Strictly increasing heights give exponential damping in every suffix momentum. Sharp band endpoints use an upper bound on a closed interval. |
+| 35–36 | Spectral meaning, references and scope. The original Clay problem asks for each group separately. No numerical mass or claim about confinement is inferred. |
 
 ## Reproduce the checks
 

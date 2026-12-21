@@ -73,7 +73,8 @@ a local comparison controls the coupled transfer. The strict bound
 \lead{Reading guide} Pages 2--6 fix the theory and the target.
 Pages 7--12 distinguish the clocks and couple the links. Pages 13--20
 derive the selected-phase test. Pages 21--31 examine the interacting
-estimates. Page 32 returns to the physics.
+estimates. Pages 32--34 return to the original words. Page 35 gives
+the physical interpretation.
 
 \chapterpage{01}{THE COMMON LAW}{Follow one square}
 Start with an arbitrary compact simple Lie group $G$. Choose a faithful
@@ -1356,7 +1357,130 @@ transfer for a choice of witness at every $G$. We have yet to control
 the collective contribution of the renormalised words to (27). This
 includes the thermal input in the periodic calculation.}
 
-\chapterpage{31}{THE PHYSICS}{Listen for the quietest note}
+\chapterpage{31}{THE ORIGINAL WORDS}{Return to the very same preparations}
+Lemma 18 lets us choose preparations for a given real-time vector.
+There is also a direct bound for the original preparations of (21).
+We prove it for words with strictly increasing positive Euclidean times.
+After permutation these words have dense span by the norm continuity
+on page 13. No uniform estimate as two times meet is required.
+
+\lead{Lemma 25. A local estimate with a support cost}
+Let $\Psi(f)$ be the physical vector obtained from a joint Schwartz
+test in the positions of a fixed word. In the selected phase this
+continuous linear map is supplied by
+\href{\src/YM/Next/BOUNDARY/Core.lean}{\name{Attachment.smears}}.
+On tensor tests it agrees with the product of smeared fields on the
+vacuum. Write $\Psi^\sharp(f)$ for the analogous vector for the
+adjoint word, including reversal and conjugation of the joint test.
+Put $Q_u=\mathbf1_{(0,u]}(H)$. If each argument is supported within
+a spacetime ball of radius $L\ge1$ about the origin, then
+\[
+ \|Q_u\Psi(f)\|\le c(1+L)^{3/2}
+    \big(\|\Psi(f)\|+\|\Psi^\sharp(f)\|\big)u,\quad 0<u\le1 .
+ \tag{40}
+\]
+
+\lead{Proof} First use finite sums of tensor tests with individual
+supports in the ball of radius $2L$. In the commutator used by
+\href{\src/YM/EveryPhase/Light.lean}{\name{EveryPhase.late}}, the time
+translation has magnitude at most one. A spatial translation of length
+greater than $8L+2$ separates all left and right supports spacelike,
+since their time separation is at most $4L+1$ and their spatial
+separation exceeds $4L+2$. The commutator vanishes by locality.
+
+Apply \name{annulus} in the same file at just this phase. The two
+total spectral masses sum to $\|\Psi(f)\|^2+\|\Psi^\sharp(f)\|^2$.
+The factor \name{fee} is proportional to this sum times the volume
+of the spatial ball of radius $8L+2$. The dyadic annuli $(u/2,u]$,
+$(u/4,u/2]$, and so on contribute a summable geometric series in
+$u^2$. Take square roots. For a compact joint test, approximate by
+tensor sums in Schwartz topology and multiply each factor by a fixed
+cutoff equal to one on the original ball and zero outside the larger
+ball. Tensor density is also used in \name{tensor\_determines} in [3].
+Both joint maps are continuous, so (40) passes to the limit. \hfill$\square$
+
+\chapterpage{32}{THE FOURIER SUPPORT}{A point preparation with a smooth representative}
+\lead{Corollary 26} For every joint Schwartz test $f$ there is $c_f<\infty$
+with $\|Q_u\Psi(f)\|\le c_f u$ for $0<u\le1$. Indeed decompose $f$
+by the differences of smooth joint cutoffs at radii $2^j$ and
+$2^{j+1}$, starting with a ball. The resulting pieces have every fixed
+Schwartz seminorm $O_N(2^{-jN})$ for every $N$, by Leibniz's rule and
+rapid decay. Their vector norms and adjoint-vector norms have the same
+property by continuity. Sum (40) in norm, paying $O(2^{3j/2})$ per
+shell. The projections have norm at most one. \hfill$\square$
+
+\lead{Lemma 27. The support that gives exponential damping}
+Use the convention of \name{Probe.hat} in [3],
+$\widehat g(x)=\int e^{-ik\cdot x}g(k)\,dk$.
+For $\ell$ fields define the vector distribution $V(g)=\Psi(\widehat g)$.
+Its support is contained in the closed cone
+\[
+ \Gamma=\{k:\ p_j=\textstyle\sum_{i=j}^{\ell}k_i\in\overline V_+
+                 \text{ for every } j\}.
+ \tag{41}
+\]
+Here $\overline V_+$ is the forward momentum cone, with the spatial
+Fourier sign immaterial to its definition.
+
+\lead{Proof} Pair against a domain vector. For a product of spacetime
+tests translate every field from position $j$ onward by $b$. Move the
+prefix to the first vector by the adjoint relations. Covariance and
+vacuum invariance leave a matrix element of the translation $U(b)$
+between two fixed vectors. Its momentum measure lies in $\overline V_+$
+by polarisation of \name{Orbit.Spectrum} and the forward condition.
+The translation multiplies the joint momentum test by $e^{ip_j\cdot b}$.
+
+Integrate in $b$ against the Fourier transform of a smooth compact
+$\varphi$ supported off the cone. Fourier inversion gives
+$V(\varphi(p_j)g)=0$, with the same nonzero inversion constant on
+both sides. Integration is legitimate since the translated Schwartz
+seminorms grow at most polynomially and the multiplier test decays
+rapidly. Tensor density and continuity extend this to every $g$.
+Localising off the cone for each $j$ proves (41), since the pairing
+vectors are dense. \hfill$\square$
+
+\chapterpage{33}{THE DIRECT TRANSFER}{From the support cone to a Wilson band}
+\lead{Theorem 28} For each strictly ordered future word $w$ and the
+same $u_{wj}$ as in (21), some $M_w<\infty$ gives, for
+$e^{-1}\le r<s<1$ and every $\varepsilon>0$, eventually in the three
+indices,
+\[
+ B_{wjNp}(r,s)\le M_w(-\log r)^2+\varepsilon .
+ \tag{42}
+\]
+The inverse-square conclusion (33) also holds for these preparations.
+
+\lead{Proof} Write $0=t_0<t_1<\cdots<t_\ell$ for the heights and $x_0$
+for the tuple of spatial positions with real times zero. The empty
+word is stationary, so suppose $\ell>0$. On $\Gamma$,
+\[
+ L(k)=\sum_i t_i k_i^0=\sum_j(t_j-t_{j-1})p_j^0\ge c_w|k|
+\]
+for some $c_w>0$ by the forward cone and invertibility of the suffix
+map. Choose a smooth $\eta$ equal to one near $\Gamma$, supported
+outside a ball only where $L>c_w|k|/2$, using a cutoff on the unit
+sphere. Choose $\chi$ smooth, compactly supported and one near zero.
+Put $g_R(k)=(2\pi)^{-4\ell}e^{ik\cdot x_0}\chi(k/R)$.
+
+With a fixed positive margin smaller than half every gap,
+\href{\src/YM/EveryPhase/Hot.lean}{\name{vector\_cooled}} identifies
+the hot vector smeared by $\widehat g_R$ with $J V(e^{-L}g_R)$.
+The left side tends to the planted vector by Fourier approximation
+of the identity, bounded continuity from \name{shot\_control} and the
+Euclidean evaluation in \name{ordered\_covered}. By (41) the right
+side equals $J V(\eta e^{-L}g_R)$. Its argument converges in Schwartz
+topology by exponential damping. Thus this very point vector has a
+joint Schwartz representative. Corollary 26 bounds its mass on
+$(0,u]$ by $M_wu^2$.
+
+Clip the ratios as on page 23. Continuous majorants decreasing to
+$\mathbf1_{[r,s]}$ give an ordered upper bound by the limiting mass
+of $[r,s]$, contained in the stated energy window. This proves (42).
+Increasing $M_w$ to cover total mass extends the energy bound to
+$u>1$. Integrating $t e^{-tu}\sigma_w((0,u])$ in $u$ gives the heat
+bound with $A_w=2M_w$, so (32) gives (33). \hfill$\square$
+
+\chapterpage{34}{THE PHYSICS}{Listen for the quietest note}
 There is a quick way to see why the full word span matters. On a
 two-dimensional excitation space take $T$ with eigenvalues
 $1/4$ and $1-\delta$ in the orthonormal basis $e_1,e_2$, with
@@ -1402,7 +1526,7 @@ to excite the instrument. Mathematics offers something better than
 tapping it in a hundred places. Theorem 2 tells us precisely which
 inequality would cover every way of exciting it at once.}
 
-\chapterpage{32}{READING GUIDE}{Where to check each step}
+\chapterpage{35}{READING GUIDE}{Where to check each step}
 \lead{The question and the construction}
 
 {\small
@@ -1464,6 +1588,6 @@ one implication. Theorem 14 gives the selected-phase equivalence.\\
 {\small\raggedright\reftext{Verification}\quad The two Lean modules
 \texttt{WilsonReturns} and \texttt{WilsonEstimate} cover the conditional
 band equivalence, (32)--(34), the integrated row comparison and scalar
-scaling bounds. Operator applications, representation theory and the
-external identification are on paper. See the source guide.\par}
+scaling bounds. Operator applications, the representation
+calculation and Lemma 25 through Theorem 28 are on paper. See the source guide.\par}
 \end{document}

@@ -29,6 +29,8 @@ In (34) the normalized rows of the coupled ground-state transfer share the facto
 
 For each preassigned finite block size and each group, the faithful direct sum on page 30 rescales the normalized trace metric and the adjoint Casimir reciprocally. Choose it once before construction. The resulting estimate (39) controls a conditional variance for every such block. One cannot let the representation vary along the extraction or infer control of a normalized sum of growing support. The source guide records the precise paper and Lean boundaries.
 
+For the original strictly ordered point words, the external hot-vector identity plus the forward-cone condition gives a joint Schwartz representative. Pages 32–34 derive (42) on the same ordered Wilson measures. The upper bound is M_w times the square of the energy cutoff. For any fixed cutoff this is not a vanishing bound. Equal times enter by density only. Neither the Fourier argument nor the application to the external project is currently checked in PACLAND Lean.
+
 ## Which results cover every G?
 
 **The Wilson existence theorem already has the general group quantifier.** The local list of Casimir constants is a separate calculation. No enumeration of Lie types is required to use the Wilson theorem.

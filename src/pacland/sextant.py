@@ -712,7 +712,7 @@ CATALOG: dict[str, dict] = {    "chsh": {
         ],
         "verdict": "FORCED",
         "tier": "lemma",
-        "why": "The external heat estimate is applied on paper to compactly supported field words. Polynomial suppression allows positive energies arbitrarily near zero."
+        "why": "The external heat estimate is applied on paper to compactly supported fields. Theorem 28 extends the result to strictly ordered point words. Polynomial suppression permits energies arbitrarily near zero."
     },
     "ym-wilson-row-comparison": {
         "claim": "Normalized transition rows with a common positive spatial factor control the displacement form of any matched coupling satisfying the row ratio bound.",

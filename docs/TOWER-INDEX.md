@@ -11,6 +11,8 @@ Start with the [connected proof map](PROOF-MAP.md) and [integrated manuscript](Y
 | Local comparison | `WilsonReturns.cancel_spatial`, `row_overlap`, `coupled_form` | Arbitrary common tilt. Pages 27–29 apply this to the coupled kernel and retain both thermal energies. |
 | Casimir, slope and time step | `WilsonReturns.block_slope`, `block_clock` | Scalar algebra for pages 30–31. The representation calculation and Corollary 24 are on paper. No estimate of global variance follows from the local conclusion. |
 
+**Original preparations.** Lemma 25 through Theorem 28 on pages 32–34 use the external commutator bound and joint fields to estimate (27) directly. The resulting (42) is on paper. Strictly ordered words are sufficient for the dense span.
+
 [Reproducible 32-declaration audit](CLAY-REVERSE-AUDIT.md) · [source guide](INTEGRATED-PAPER-SOURCES.md) · [checkpoint record](../research/yang-mills/RECOVERY.md)
 
 ## Historical record

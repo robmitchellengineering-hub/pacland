@@ -722,3 +722,27 @@ Parent `71fc9a46f88a6101a91166e97f205d6d43a32af2`
 - **Resume** Examine spectral transport of insertions extended by blank time intervals. Quantify the thermal cost and any control already available before changing the criterion. Keep the clock and representation fixed.
 
 Monitored files `research/yang-mills/RECOVERY.md`, `pacland-proof/PaclandProof/QM/WilsonEstimate.lean`, `pacland-proof/CheckWilsonEstimate.lean`, `docs/INTEGRATED-PAPER-SOURCES.md`, `web/index.json`, `docs/YANG-MILLS-INTEGRATED.tex`, `docs/YANG-MILLS-INTEGRATED.pdf`, `docs/PROOF-MAP.md`, `docs/TOWER-INDEX.md`, `docs/REVIEW-MAP.md`.
+
+### 2026-12-21T10:49:59+00:00 · review/ym-selected-wilson-49dbaf96-dec21
+
+Parent `5bac94d6f1f54b9de2d3beb6d809c143d7e98900`
+
+- **Completed** Derive an estimate on the original strictly ordered Euclidean words from the external boundaries
+- **Finding** Use vector_cooled with a compact Fourier approximate identity. Exponential damping of every forward suffix on positive time gaps gives a joint Schwartz representative. The external commutator estimate grows only as the third power of support radius. Sum projection norms on dyadic shells and use the original preparations in (21).
+- **Checks** Read EveryPhase/Hot, Surjective, Light, Frequency, Next/BOUNDARY/Core, Shift/Sol, Distribution/Tests, Spectral/Frequencies and Work/C23. Paper derivation, not a cross-project Lean check.
+- **Outstanding** The result controls band mass to order energy squared. It does not give any empty open energy interval. No uniformity as time gaps close is asserted.
+- **Resume** Insert the joint approximation proof, justify energy-band endpoint limits and check the precise operator commutator cost and Fourier sign.
+
+Monitored files `research/yang-mills/RECOVERY.md`, `research/yang-mills/INTERACTING-ESTIMATE.md`.
+
+### 2026-12-21T10:53:44+00:00 · review/ym-selected-wilson-49dbaf96-dec21
+
+Parent `b6677a7432425a11a6bee082ee8951d428c2b9ac`
+
+- **Completed** Transfer the upstream estimate directly to the original strictly ordered Wilson preparations
+- **Finding** Theorem 28 and (42) estimate interior bands at energies below u by M_w u² in the ordered upper limit. The proof uses forward suffix support, localization cost and Fourier approximation with strictly positive time gaps. The original phase, preparation sequence and extraction stay fixed.
+- **Checks** 36 pages rendered and checked, 63 targeted tests passed. Analytical transfer is on paper. Full PACLAND build pending.
+- **Outstanding** The upper bound permits continuous spectrum down to zero. Need a uniform interacting improvement on a nonzero physical interval.
+- **Resume** Formalize the direct positive band estimate, keeping the ordered limits. Check final package and audit.
+
+Monitored files `research/yang-mills/RECOVERY.md`, `research/yang-mills/INTERACTING-ESTIMATE.md`, `docs/INTEGRATED-PAPER-SOURCES.md`, `web/index.json`, `docs/YANG-MILLS-INTEGRATED.tex`, `docs/YANG-MILLS-INTEGRATED.pdf`, `docs/PROOF-MAP.md`, `docs/TOWER-INDEX.md`, `src/pacland/sextant.py`, `web/sextant.html`.
