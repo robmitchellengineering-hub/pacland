@@ -246,4 +246,21 @@ theorem motive_spectral_gap_identification_holds :
     exact contractive_realisation_inside_disk (le_of_lt hs) hx
   · exact strict_contraction_iff_positive_gap hs
 
+/-- **The phase ambiguity — the obstruction to the decisive test.** Two generators `D = 0` and
+`D = 2π` give the **same** unitary realisation `exp(iD) = 1`, but **different** contractions:
+`exp(−s·0) = 1` (no gap) while `exp(−s·2π) < 1` for `s > 0` (positive gap). So a single Frobenius
+(a single unitary) does NOT determine the gauge gap — the common-generator model needs a full
+one-parameter unitary group or a canonical spectral lift plus a physical time scale, which the
+arithmetic data does not supply. This is the exact reason a transferred gap bound (the decisive test)
+is not discharged by the scalar kernel alone. -/
+theorem phase_ambiguity_obstruction (s : ℝ) (hs : 0 < s) :
+    Complex.exp (↑(0 : ℝ) * Complex.I) = Complex.exp (↑(2 * Real.pi) * Complex.I) ∧
+    Real.exp (-(s * 0)) = 1 ∧ Real.exp (-(s * (2 * Real.pi))) < 1 := by
+  constructor
+  · simp [Complex.exp_two_pi_mul_I]
+  · constructor
+    · simp
+    · rw [Real.exp_lt_one_iff]
+      nlinarith [hs, Real.pi_pos]
+
 end PaclandProof
