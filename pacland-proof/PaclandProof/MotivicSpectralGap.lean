@@ -157,4 +157,24 @@ theorem trace_mul_eq_swap_sum {m : Type*} [Fintype m] [DecidableEq m]
     (A * B).trace = ∑ i, ∑ j, A i j * B j i := by
   simp [Matrix.trace, Matrix.diag, Matrix.mul_apply]
 
+/-- **The Hodge decomposition's projections (the geometry column's seed).** For an imaginary unit `i`
+(`i² = −1`) and a complex structure `J` (`J² = −1`), the two operators `P₊ = 1 − i·J` and
+`P₋ = 1 + i·J` are the *Hodge projections* onto the two "types" (`H^{1,0}` and `H^{0,1}`): each is
+idempotent up to the factor `2` (`P² = 2·P`), they are complementary (`P₊ + P₋ = 2`), and orthogonal
+(`P₊·P₋ = 0`). This is the algebraic kernel of the Hodge decomposition; the Lefschetz (1,1) theorem
+("every rational (1,1)-class is algebraic") is the deeper next step, needing Hodge theory. -/
+theorem hodge_projections {R : Type*} [CommRing R] (i J : R) (hi : i * i = -1) (hJ : J * J = -1) :
+    (1 - i * J) * (1 - i * J) = 2 * (1 - i * J) ∧
+    (1 - i * J) * (1 + i * J) = 0 ∧
+    (1 - i * J) + (1 + i * J) = 2 := by
+  constructor
+  · ring_nf
+    rw [pow_two, hi, pow_two, hJ]
+    ring
+  · constructor
+    · ring_nf
+      rw [pow_two, hi, pow_two, hJ]
+      ring
+    · ring
+
 end PaclandProof
