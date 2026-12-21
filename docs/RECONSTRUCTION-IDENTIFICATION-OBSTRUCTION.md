@@ -1,4 +1,8 @@
-# The reconstruction-level identification: precise obstruction
+# Historical record · The reconstruction-level identification: precise obstruction
+
+The earlier claims below are preserved for provenance. The current [review map](REVIEW-MAP.md) and [recovery log](../research/yang-mills/RECOVERY.md) supersede them. The Wilson spectral estimate remains open.
+
+---
 
 This records, precisely, why the "single theorem" identifying our mass-gap transfer with OpenAI's
 `WightmanAxioms` cannot be written from our side. It is the last honest gap in the merge.

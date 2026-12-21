@@ -1,4 +1,8 @@
-# The Yang–Mills mass gap — the FINAL wiring (how it all connects, and the one open input)
+# Historical record · The Yang–Mills mass gap — the FINAL wiring (how it all connects, and the one open input)
+
+The earlier claims below are preserved for provenance. The current [review map](REVIEW-MAP.md) and [recovery log](../research/yang-mills/RECOVERY.md) supersede them. The Wilson spectral estimate remains open.
+
+---
 
 This is the single authoritative map. It records the whole chain, the transport bridge, and the ONE
 remaining open input. Consult this first; do not re-derive it. (2026-12-06.)

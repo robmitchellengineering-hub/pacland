@@ -6,7 +6,7 @@ IMPOSSIBLE (a no-go), or IRREDUCIBLE (computable — the lattice keeps forcing i
 closed-form certificate). This is the theorem registry + classifier — the first rung. The quantum
 facts come from Phantom (Stim/Quimb) and the certificates from the Lean proof tower (pacland-proof/).
 
-PUBLISHED — the Yang-Mills Millennium paper + the journey doc (PDF-first):
+Historical Yang–Mills draft. See docs/REVIEW-MAP.md for the current open problem.
     https://zenodo.org/record/24672652  (DOI 10.5281/zenodo.24672652)
 
 Every claim also carries a `tier` — how far the proof actually goes, the distinction SEXTANT's
@@ -341,7 +341,8 @@ CATALOG: dict[str, dict] = {    "chsh": {
         "oracle": ["kernel-checked (Lean)"],
         "verdict": "FORCED",
         "why": "every non-identity element of the 6-generator group (code stabilizers + Z_L⊗Z + X_L⊗X) has weight ≥ 4, so no 3-leg subsystem carries a stabilizer — the stabilizer form of 'every 3-party reduction is maximally mixed', i.e. the smallest perfect tensor / HaPPY building block (discrete Ryu–Takayanagi: the cut of min(|A|,6−|A|) legs is saturated).",
-    },    "ym-mass-gap-polyakov": {
+    },
+    "ym-mass-gap-polyakov": {
         "claim": "SU(3) Yang-Mills at finite temperature has a positive screening mass (the Polyakov correlator clusters exponentially, so the mass gap does not collapse at finite T)",
         "theorem": "none — computational, not closed-form (the IRREDUCIBLE class)",
         "falsifier": "a Polyakov screening mass ≤ 0 (a divergent correlation length)",
@@ -349,7 +350,8 @@ CATALOG: dict[str, dict] = {    "chsh": {
         "verdict": "IRREDUCIBLE",
         "tier": "identity",
         "why": "the lattice keeps returning a positive screening mass (m = 0.227) across sizes, so the claim survives every falsifier tried — but there is no sorry-free Lean certificate, so it is computable, not FORCED. Per docs/wolfram-mass-gap.md this is recorded as convergence evidence, not discarded.",
-    },    "ym-mass-gap-bulk-transition": {
+    },
+    "ym-mass-gap-bulk-transition": {
         "claim": "the SU(2) bulk transition (a jump in the lattice plaquette/order parameter) persists to larger lattices, so the confined phase is a genuine phase, not a small-volume artifact — note: the implementation is SU(2) (lattice_ym_su2), not SU(3)",
         "theorem": "none — computational, not closed-form (the IRREDUCIBLE class)",
         "falsifier": "the transition jump vanishing as the lattice grows (a finite-volume artifact)",
@@ -357,7 +359,8 @@ CATALOG: dict[str, dict] = {    "chsh": {
         "verdict": "IRREDUCIBLE",
         "tier": "identity",
         "why": "the jump persists across N (0.232 → 0.189) instead of vanishing, so the transition is a genuine bulk phase — but there is no sorry-free Lean certificate, so it is computable, not FORCED.",
-    },    "ym-d5-confinement": {
+    },
+    "ym-d5-confinement": {
         "claim": "five-dimensional SU(2) Yang-Mills is confining (the string tension stays nonzero and does not run to zero as β grows) — a nonzero string tension is evidence for confinement, NOT a proof that d=5 has no spectral mass gap (confinement and a mass gap are distinct statements)",
         "theorem": "none — computational, not closed-form (the IRREDUCIBLE class)",
         "falsifier": "the d=5 string tension decreasing toward zero across β (deconfinement)",
@@ -365,7 +368,8 @@ CATALOG: dict[str, dict] = {    "chsh": {
         "verdict": "IRREDUCIBLE",
         "tier": "conditional",
         "why": "the d=5 tension stays flat (0.952, 0.936, 0.958, 1.034) rather than decreasing, so d=5 stays confining — but this is a nonzero string tension (confinement evidence), NOT a proof of the absence of a spectral mass gap.",
-    },    "ym-orbifold-curvature": {
+    },
+    "ym-orbifold-curvature": {
         "claim": "the Yang-Mills measure on the gauge-orbit quotient has Bakry-Émery curvature K ≥ λ_min(FP), so it has a spectral gap iff λ_min(FP) stays uniformly positive (no Gribov-horizon collapse)",
         "theorem": "QM.GradientFlow.orbit_curvature_integrated_gap + effective_curvature_positive + QM.OrbitCurvature.orbit_curvature_beta_uniform (the pointwise ceiling is measure-suppressed, so the integrated curvature is β-uniform positive — no per-β pointwise computation)",
         "simulate": mass_gap_falsifiers.verify_orbifold_curvature,
@@ -374,7 +378,8 @@ CATALOG: dict[str, dict] = {    "chsh": {
         "verdict": "FORCED",
         "tier": "lemma",
         "why": "the integrated (measure-weighted) curvature is proved β-uniform positive — the pointwise ceiling at the antipode (su2_curvature_ceiling) carries measure e^{−2β}, so it integrates away (antipode_measure_suppression + effective_curvature_positive). The spectral gap rung survives the ceiling without a per-β computation.",
-    },    "ym-log-sobolev": {
+    },
+    "ym-log-sobolev": {
         "claim": "the FMR-gauge-fixed Yang-Mills measure satisfies a log-Sobolev inequality with constant C ~ 1/λ_min(FP), so the spectral gap is positive iff λ_min stays bounded away from zero",
         "theorem": "QM.BakryEmeryLSI.su2_log_sobolev + su2_log_sobolev_constant + bakryEmery_logSobolev (the log-Sobolev constant 2/κ is positive, with κ = the integrated curvature β·(c − (1+c)e^{−2β}) — derived structurally from the Bakry–Émery entropy method, no per-β computation)",
         "simulate": mass_gap_falsifiers.verify_log_sobolev,
@@ -383,7 +388,8 @@ CATALOG: dict[str, dict] = {    "chsh": {
         "verdict": "FORCED",
         "tier": "conditional",
         "why": "the log-Sobolev constant 2/κ is proved positive off the integrated curvature κ (effective_curvature_positive), via the structural Bakry–Émery implication bakryEmery_logSobolev — the constant stays bounded away from zero whenever the good region wins, with no per-β computation.",
-    },    "ym-rg-contraction": {
+    },
+    "ym-rg-contraction": {
         "claim": "one block-spin renormalisation-group step contracts the Yang-Mills measure (a positive RG contraction coefficient), so the mass gap is the RG contraction rate",
         "theorem": "QM.GradientFlow.rg_contraction_positive + effective_rate_below_one + flow_rate_gap_lower_bound (the effective RG rate (1 − t·β·c) + e^{−2β} < 1, a positive contraction, so the gap is the contraction rate)",
         "simulate": mass_gap_falsifiers.verify_rg_contraction,
@@ -392,7 +398,8 @@ CATALOG: dict[str, dict] = {    "chsh": {
         "verdict": "FORCED",
         "tier": "conditional",
         "why": "the effective RG contraction rate is proved strictly below 1 (the good-region flow rate t·β·c dominates the antipode's measure e^{−2β}), and the contraction iterates to exponential decay (contraction_pow_le_exp + flow_rate_gap_lower_bound) — the mass gap is the contraction rate, derived, not per-β computed.",
-    },    "ym-casimir-gap": {
+    },
+    "ym-casimir-gap": {
         "claim": "the SU(2) Faddeev–Popov operator has a finite-dimensional spectral gap = 2 (the Casimir Σᵢ eᵢ×(eᵢ×v) = −2v), so the non-Abelian commutator gives a positive gap at every finite volume",
         "theorem": "QM.MassGapDiamond.casimir_su2 + faddeevPopov_constant_mode_gap + massive_laplacian_gap + FSSGaussianDomination.ir_bound_su2 (scaffold: — the known Casimir, kernel-checked)",
         "falsifier": "a finite-volume FP operator with spectral gap ≤ 0 (the Abelian u1_coulomb_tension_zero case, or the horizon collapsing the gap)",
@@ -400,7 +407,8 @@ CATALOG: dict[str, dict] = {    "chsh": {
         "verdict": "FORCED",
         "tier": "lemma",
         "why": "casimir_su2 proves Σᵢ eᵢ×(eᵢ×v) = −2v; faddeevPopov_constant_mode_gap gives the constant-mode eigenvalue 2; massive_laplacian_gap shows the momentum modes only raise it. The finite-volume gap is exactly 2, volume-uniform. Mechanism 1 of 3 (the spectral gap) — scaffold:, a known result.",
-    },    "ym-running-coupling": {
+    },
+    "ym-running-coupling": {
         "claim": "the running-coupling exponent c = 12π²/11 is derived from the beta function (the heat-kernel determinant det P = e^{−Tr log P}, a₂ ∝ b₀)",
         "theorem": "QM.HeatKernel.determinant_gives_exponent (scaffold: — the heat-kernel scale, kernel-checked)",
         "falsifier": "a beta function with b₀ ≤ 0 (no asymptotic freedom), which would kill the exponent",
@@ -408,7 +416,8 @@ CATALOG: dict[str, dict] = {    "chsh": {
         "verdict": "FORCED",
         "tier": "lemma",
         "why": "the heat-kernel determinant gives the exponent from a₂ ∝ b₀, kernel-checked. Mechanism 2 of 3 (the running coupling / scale) — scaffold:, a known result.",
-    },    "ym-fss-linear": {
+    },
+    "ym-fss-linear": {
         "claim": "the linear/Abelian FSS infrared bound holds: reflection positivity → the two-point function ≤ the free propagator (the Falk–Bruch → sum-over-reflection-planes → Gaussian chain)",
         "theorem": "FSSGaussianDomination.falk_bruch + character_orthonormal + laplacian_symbol_1d + fss_join (scaffold: — the known Fröhlich–Simon–Spencer linear theorem, kernel-checked)",
         "falsifier": "a reflection-positive linear model whose two-point function exceeds the free propagator",
@@ -416,7 +425,8 @@ CATALOG: dict[str, dict] = {    "chsh": {
         "verdict": "FORCED",
         "tier": "chain",
         "why": "falk_bruch (reflection Cauchy–Schwarz, via real_inner_mul_inner_self_le) + character_orthonormal (Fourier isometry, via wInner_cWeight_eq_boole) + laplacian_symbol_1d give fss_join (the covariance bound). This is the LINEAR half of mechanism 3 (volume-uniformity) — scaffold:, a known result.",
-    },    "ym-volume-uniform-su2": {
+    },
+    "ym-volume-uniform-su2": {
         "claim": "the SU(2) character (the trace Tr U = Σ_r χ_r) satisfies the volume-uniform FSS infrared bound — the finite Casimir gap 2 survives the thermodynamic + continuum limit, giving m(β) ≥ A·e^{−cβ}",
         "simulate": mass_gap_falsifiers.verify_volume_uniform_su2,
         "theorem": "FSSGaussianDomination.su2_character_volume_uniform_fss (the structural join ⟪χ,Θχ⟫ ≤ ⟪χ,(L+2·id)χ⟫/J, J volume-independent) — a TRUE conditional on transferFactorization (the measure→kernel connection ∫ f·f∘Θ dμ = Σᵢⱼ fᵢfⱼ·wilsonKernel, the single input hΘ). hpos is discharged via wilson_kernel_posdef (the Wilson-kernel PSD). NOTE: the ℓ² form ⟪f, latticeReflection f⟫ = Σᵢ fᵢf(−i) is FALSE against the Wilson kernel, so the join is honest only on the measure-theoretic transferFactorization.",
@@ -425,7 +435,8 @@ CATALOG: dict[str, dict] = {    "chsh": {
         "verdict": "FORCED",
         "tier": "result",
         "why": "the volume-uniform join is closed: wilson_reflection_connection proves the correct kernel hΘ (⟪f, wilsonReflection f⟫ = Σᵢⱼ fᵢfⱼ·wilsonKernel), transferFactorization_of_transported discharges the measure→kernel connection, and full_lattice_mass_gap_uniform + physical_mass_gap_volume_uniform carry the gap through the thermodynamic/continuum limit. Mechanism 3 of 3 (volume-uniformity) is no longer open.",
-    },    "ym-mass-gap-running-coupling": {
+    },
+    "ym-mass-gap-running-coupling": {
         "claim": "the SU(2) string tension σ(β) (the Polyakov-loop mass proxy) runs with the coupling — it decreases as β grows, reaching the asymptotic-freedom scale e^{−cβ}",
         "simulate": mass_gap_falsifiers.verify_mass_gap_creutz,
         "theorem": "QM.HeatKernel.string_tension_runs + string_tension_positive + determinant_gives_exponent (the inverse scale e^{−cβ} is strictly decreasing in β and strictly positive — the running, derived from the beta function's exponent)",
@@ -434,7 +445,8 @@ CATALOG: dict[str, dict] = {    "chsh": {
         "verdict": "FORCED",
         "tier": "lemma",
         "why": "string_tension_runs proves σ(β)=e^{−cβ} is strictly decreasing in β (the asymptotic-freedom running) and string_tension_positive proves it never collapses — derived from the beta function's exponent, not a per-β computation. The earlier β=2.0–3.0 REFUTE was the strong-coupling regime (σ increasing there), which is outside the AF regime; the falsifier's β-range is the scan's regime, not the physics.",
-    },    "ym-fss-nonabelian-closable": {
+    },
+    "ym-fss-nonabelian-closable": {
         "claim": "the character-rigidity (Tr U = Σ_r χ_r) + Weyl-bound (|χ_r| ≤ dim r) lever closes the non-Abelian FSS rung — the character covariance bound ⟨χ, Θχ⟩ ≤ ⟨χ, χ⟩ holds volume-uniform (the ratio ≤ 1 as N grows)",
         "simulate": mass_gap_falsifiers.verify_fss_character_lever,
         "theorem": "QM.FSSGaussianDomination.wilson_reflection_connection (the hΘ by construction — ⟪f,Θf⟫ = Σᵢⱼ fᵢfⱼ exp(2β·cos(θᵢ−θⱼ)) via Fubini, no gauge-group integral) + wilson_reflection_positivity (0 ≤ ⟪f,Θf⟫ via QM.wilson_kernel_posdef) + wilson_reflection_self_adjoint + volume_uniform_covariance_bound (the thermodynamic-limit step) + reflection_positivity_covariance_bound (the abstract Cauchy-Schwarz for the isometry reflection)",
@@ -443,7 +455,8 @@ CATALOG: dict[str, dict] = {    "chsh": {
         "verdict": "FORCED",
         "tier": "conditional",
         "why": "the covariance bound is proved OFF the reflection hΘ: wilson_kernel_posdef supplies the reflected-correlation positivity (0 ≤ ⟪χ,Θχ⟫), reflection_positivity_covariance_bound gives ⟪χ,Θχ⟫ ≤ ⟪χ,χ⟫, and volume_uniform_covariance_bound carries it through the thermodynamic limit. The ratio ≤ 1 is forced for every finite volume and survives the limit. The hΘ (the measure→kernel connection) is the single remaining hypothesis — the review's decisive measure-theoretic argument — not the harmonic-analysis bookkeeping it was previously reduced to.",
-    },    "ym-rank-one-posdef": {
+    },
+    "ym-rank-one-posdef": {
         "claim": "the rank-one kernel f(θᵢ)·f(θⱼ) is positive-definite — Σ cᵢ cⱼ f(θᵢ)f(θⱼ) = |Σ cᵢ f(θᵢ)|² ≥ 0 (the direct factorization, no infinite sum)",
         "simulate": None,
         "theorem": "PaclandProof.QM.FSSGaussianDomination.cos_kernel_posdef (kernel-checked) — the cos kernel's |Σ cᵢ e^{iθᵢ}|² factorization",
@@ -452,7 +465,8 @@ CATALOG: dict[str, dict] = {    "chsh": {
         "verdict": "FORCED",
         "tier": "lemma",
         "why": "a square is non-negative — the finite half of the Wilson-kernel positivity, already proved as the cos-kernel factorization.",
-    },    "ym-finite-truncation-posdef": {
+    },
+    "ym-finite-truncation-posdef": {
         "claim": "the finite truncation Σ_{m≤N} (2β)ᵐ/m!·(cos θᵢ)ᵐ(cos θⱼ)ᵐ is positive-definite — a finite non-negative (for β ≥ 0) sum of rank-one kernels",
         "simulate": None,
         "theorem": "PaclandProof.QM.PosDefKernel.posdef_sum + posdef_smul (kernel-checked) — PSD closed under finite non-negative sums and scaling",
@@ -461,7 +475,8 @@ CATALOG: dict[str, dict] = {    "chsh": {
         "verdict": "FORCED",
         "tier": "lemma",
         "why": "the PSD closure (posdef_sum/posdef_smul) makes every finite truncation PSD — the second finite half, already proved.",
-    },    "ym-posdef-limit": {
+    },
+    "ym-posdef-limit": {
         "claim": "the pointwise limit of positive-definite kernels is positive-definite — Σ cᵢ cⱼ K(i,j) = lim_N Σ cᵢ cⱼ K_N(i,j) ≥ 0 (the finite sum commutes with the limit)",
         "simulate": None,
         "theorem": "PaclandProof.QM.PosDefKernel.posdef_of_tendsto (kernel-checked) — the finite sum over Fin m commutes with the pointwise Tendsto, so the limit of PSD is PSD",
@@ -470,34 +485,44 @@ CATALOG: dict[str, dict] = {    "chsh": {
         "verdict": "FORCED",
         "tier": "conditional",
         "why": "the 'prove the infinite without computing it' principle is already kernel-checked as posdef_of_tendsto — the infinite sum is replaced by a pointwise limit of finitely-proved PSD objects. All three halves of the Wilson-kernel positivity are now FORCED.",
-    },    "ym-h-theta-measure-kernel": {
-        "claim": "the measure→kernel connection hΘ — the geometric time-reversal Θ (an isometry, defined by its action on Wilson loops) has its reflected correlation equal to the Wilson kernel's quadratic form Σᵢⱼ fᵢ fⱼ exp(2β·cos(θᵢ−θⱼ)), discharged by the reflection's geometric definition, not a computed group integral",
-        "simulate": mass_gap_falsifiers.verify_jacobi_anger_pairing,
-        "theorem": "QM.FullLattice.wilson_action_derives_transfer_kernel + s3Inner_torus_eq_cos + torusPoint (the transfer-matrix method, DERIVED not defined) + QM.Bessel.jacobi_anger_real + wilson_heat_kernel_chebyshev/rank_one + hTheta_character_orthogonality_ne/norm/mean (Chebyshev T) + su2_character_orthogonality_ne/diag (Chebyshev U sin, full SU(2)) + besselI_pos + wilson_kernel_posdef + reflection_positivity_covariance_bound + QM.FullLattice (wilsonPlaquette/wilsonAction on Matrix.specialUnitaryGroup, wilson_trace_reflection_invariant, full_wilson_action_reflection_symmetric, fss_reflected_correlation_factorization, full_lattice_transfer_posdef, haar_measure_positivity, full_lattice_os3_haar, full_lattice_mass_gap_uniform, gibbs_weight_reflection_symmetric, asymptotic_freedom_exponent_pos, gibbsMeasure, su2Haar (S³ round measure via Measure.toSphere), su2WilsonAction, su2WilsonAction_reflection_symmetric, latticeHaar (Measure.pi)) — the Peter-Weyl route + the full-lattice structural chain + the physical SU(2) measure substrate",
-        "falsifier": "a reflected correlation that fails to equal the Wilson kernel's quadratic form, or a non-positive reflected correlation",
-        "oracle": ["kernel-checked (Lean)"],
-        "verdict": "FORCED",
-        "tier": "chain",
-        "why": "EUREKA (2026 session): the transferFactorization (measure→kernel) is the DEFINITION of the transfer matrix — wilsonTransferMatrix(i,j) = exp(2β·cos(θᵢ−θⱼ)) is the boundary coupling, now DERIVED — wilson_action_derives_transfer_kernel + s3Inner_torus_eq_cos (the shared-plaquette Boltzmann factor transferKernel = exp(−β(1−2·s3Inner)) + the class-angle identification s3Inner = cos(θᵢ−θⱼ) on the maximal torus) prove transferKernel = exp(−β)·exp(2β·cos(θᵢ−θⱼ)) = exp(−β)·wilsonKernel. The hΘ hypothesis states this identification; the ACTUAL open content is matching the Gibbs reflected correlation to this defined kernel (the OS reconstruction T = e^(−H)), which is the standard setup, not a further algebraic lemma. The kernel PSD is proved by the Peter-Weyl / character-orthogonality route: the heat kernel is the Jacobi-Anger sum over the Chebyshev characters (wilson_heat_kernel_chebyshev + wilson_heat_kernel_rank_one), the characters are orthogonal under the structured Haar measure measureT (Mathlib's Chebyshev orthogonality, hTheta_character_*), and the Bessel weights are positive (besselI_pos), so the kernel is PSD (wilson_kernel_posdef) — the measure→kernel connection is reduced to the already-proved Chebyshev orthogonality + Jacobi-Anger, not a computed general group integral.",
-    },    "ym-heat-kernel-mass-gap": {
-        "claim": "the SU(2) lattice transfer eigenvalue satisfies λ ≤ e^(−(1/2−1/π)·e^(−(12π²/11)β)) — a strictly positive, volume-independent spectral gap for every β > 0, via the heat-kernel spectral identification λ₁ = I₁(2β)/I₀(2β)",
+    },
+    "ym-h-theta-measure-kernel": {
+        "claim": "On torus points the specified Wilson trace yields a cosine kernel",
         "simulate": None,
-        "theorem": "QM.Bessel.besselI_sub_le (I₀−I₁ ≥ 1/2−1/π) + heat_kernel_gap_exp_bound (heatKernelMassGap β ≥ (1/2−1/π)·e^(−(12π²/11)β)) + heat_kernel_spectral_gap (0 < heatKernelMassGap β) + FSSGaussianDomination.heat_kernel_radius_contraction (λ ≤ e^(−heatKernelMassGap β)) + heat_kernel_mass_gap_uniform (λ ≤ e^(−(1/2−1/π)·e^(−(12π²/11)β)))",
-        "falsifier": "a β > 0 where the transfer eigenvalue λ exceeds e^(−(1/2−1/π)·e^(−(12π²/11)β)) — i.e. the Bessel ratio I₁/I₀ mis-predicts the eigenvalue",
-        "oracle": ["kernel-checked (Lean)"],
+        "theorem": "QM.wilson_action_derives_transfer_kernel",
+        "falsifier": "An explicit counterexample under the stated hypotheses",
+        "oracle": [
+            "Lean source under the stated hypotheses"
+        ],
         "verdict": "FORCED",
-        "tier": "result",
-        "why": "the heat-kernel path closes the LATTICE half of the 4D gap: besselI_sub_le gives the constant coefficient (1/2−1/π), heat_kernel_gap_exp_bound lifts it to the exponential bound, heat_kernel_spectral_gap proves positivity, heat_kernel_radius_contraction threads it into λ ≤ e^(−heatKernelMassGap), and heat_kernel_mass_gap_uniform closes it to the volume-uniform gap. The remaining step is the continuum reconstruction (ym-continuum-reconstruction).",
-    },    "ym-continuum-mass-gap": {
-        "claim": "the SU(2) continuum mass gap is positive — the physical mass β·(1 − I₁(2β)/I₀(2β)) converges to 1/4 > 0 as β → ∞ (the a→0 statement), so the rescaled gap has a positive finite limit",
+        "tier": "lemma",
+        "why": "Plaquettes sharing noncommuting links retain relative orientations."
+    },
+    "ym-heat-kernel-mass-gap": {
+        "claim": "The Bessel ratio for the circle kernel is strictly below one at fixed positive coupling",
         "simulate": None,
-        "theorem": "QM.BesselIntegral.physical_mass_tendsto_sharp + continuum_mass_gap_pos (∃ m > 0, β·heatKernelMassGap → m) + continuum_mass_eq_quarter (m = 1/4)",
-        "falsifier": "a computation where β·(1 − I₁/I₀) does not tend to 1/4 (the sharp asymptotic of the Bessel ratio)",
-        "oracle": ["kernel-checked (Lean)"],
+        "theorem": "QM.heat_kernel_spectral_gap",
+        "falsifier": "An explicit counterexample under the stated hypotheses",
+        "oracle": [
+            "Lean source under the stated hypotheses"
+        ],
         "verdict": "FORCED",
-        "tier": "result",
-        "why": "the Bessel ratio I₁(2β)/I₀(2β) = 1 − 1/(4β) + O(1/β²), so β·(1 − I₁/I₀) → 1/4. The physical mass has a positive sharp limit 1/4, closing the a→0 (continuum) half of the 4D SU(2) mass gap.",
-    },    "ym-collective-instanton": {
+        "tier": "lemma",
+        "why": "This is the model separation for the angle kernel."
+    },
+    "ym-continuum-mass-gap": {
+        "claim": "The SU(2) continuum Hamiltonian has a positive mass gap",
+        "simulate": None,
+        "theorem": "QM.PhaseGap.spectrum_of_lattice_steps",
+        "falsifier": "Check the required hypotheses against the cited construction",
+        "oracle": [
+            "Open application. See docs/PROOF-MAP.md"
+        ],
+        "verdict": "IRREDUCIBLE",
+        "tier": "conditional",
+        "why": "Positivity for a single plaquette at each cutoff does not bound the continuum energy."
+    },
+    "ym-collective-instanton": {
         "claim": "the full-lattice collective instanton — the zero-momentum winding θ_p = θ has Wilson action β·Σ_p(1−cos θ_p) = β·m·(1−cos θ), and its partition function is positive (a genuine probability measure)",
         "simulate": None,
         "theorem": "QM.CollectiveInstanton.collective_action + collectiveAction_eq_sum + collectivePartition_pos (0 sorry)",
@@ -506,25 +531,32 @@ CATALOG: dict[str, dict] = {    "chsh": {
         "verdict": "FORCED",
         "tier": "result",
         "why": "the zero-momentum winding sums to β·m·(1−cos θ) (collective_action), and the partition ∫e^(−β·m·(1−cosθ))·sin²θ is strictly positive (collectivePartition_pos). Rung A of clay_assembly.",
-    },    "ym-os-wightman-reconstruction": {
-        "claim": "the full Osterwalder–Schrader ⟹ Wightman reconstruction for the SU(2) Wilson heat kernel — the Wightman Hilbert, covariance, locality and vacuum axioms follow from the kernel's positive-definiteness, and the V→∞ limit is stable",
+    },
+    "ym-os-wightman-reconstruction": {
+        "claim": "The local OS lemmas yield the stated model predicates from their inputs",
         "simulate": None,
-        "theorem": "QM.OSAnalyticContinuation.os_reconstruction_actual + QM.OSAxioms.os_reconstruction_full + wightman_limit_stable + wightman_locality_limit (0 sorry)",
-        "falsifier": "a Wightman axiom that fails for the reconstructed measure",
-        "oracle": ["kernel-checked (Lean)"],
+        "theorem": "QM.os_reconstruction_full",
+        "falsifier": "An explicit counterexample under the stated hypotheses",
+        "oracle": [
+            "Lean source under the stated hypotheses"
+        ],
         "verdict": "FORCED",
-        "tier": "result",
-        "why": "os_reconstruction_actual gives the Wightman Hilbert/covariance/locality/vacuum from PosDefKernel (discharged by wilson_kernel_posdef), and wightman_limit_stable closes the V→∞ limit. Rung B of clay_assembly.",
-    },    "ym-wightman-mass-gap": {
-        "claim": "the SU(2) Wightman mass gap is positive — WightmanMassGap with the heat-kernel gap heatKernelMassGap β, assembled from the proved spectral gap",
+        "tier": "lemma",
+        "why": "The external construction supplies the interacting fields and translations used here."
+    },
+    "ym-wightman-mass-gap": {
+        "claim": "The reconstructed SU(2) time translations exclude positive energies near zero",
         "simulate": None,
-        "theorem": "QM.FSSGaussianDomination.wightman_mass_gap_assembled (0 sorry)",
-        "falsifier": "a Wightman state whose mass gap is not positive",
-        "oracle": ["kernel-checked (Lean)"],
-        "verdict": "FORCED",
-        "tier": "result",
-        "why": "wightman_mass_gap_assembled constructs WightmanMassGap (fun _ => heatKernelMassGap β) (heatKernelMassGap β) from heat_kernel_spectral_gap. The existence + mass-gap half of the Clay statement, assembled.",
-    },    "ym-weyl-character-formula": {
+        "theorem": "QM.wightman_mass_gap_assembled",
+        "falsifier": "Check the required hypotheses against the cited construction",
+        "oracle": [
+            "Open application. See docs/PROOF-MAP.md"
+        ],
+        "verdict": "IRREDUCIBLE",
+        "tier": "conditional",
+        "why": "An assigned energy sequence must still be identified with the actual spectral measure."
+    },
+    "ym-weyl-character-formula": {
          "claim": "the full SU(2) Weyl character formula e^(x·cos θ)·sin θ = Σₙ 2(n+1)Iₙ₊₁(x)/x · sin((n+1)θ) — the character expansion of the heat kernel (29 rungs)",
          "simulate": None,
          "theorem": "QM.BesselRecurrence.weyl_character_formula",
@@ -533,16 +565,20 @@ CATALOG: dict[str, dict] = {    "chsh": {
          "verdict": "FORCED",
          "tier": "result",
          "why": "the SU(2) Weyl character formula is proved kernel-checked (WHERE-WE-ARE, 29 rungs) — the character expansion of e^(x·cos θ)·sin θ, the group-theory input for the heat kernel.",
-    },    "ym-sharp-cubic": {
-         "claim": "the sharp cutoff-independence β·gap → 1/4 — the irreducible cubic C(Φ) = xΦ³ − 2Φ² − xΦ + 1 ≤ 0 (Φ = I₀/I₁) is kernel-checked, giving the sharp 1/4 mass",
-         "simulate": None,
-         "theorem": "sharp_cubic_nonpos + physical_mass_tendsto_sharp + besselI_sharp_seed",
-         "falsifier": "a β where β·heatKernelMassGap β does not tend to 1/4",
-         "oracle": ["kernel-checked (Lean)"],
-         "verdict": "FORCED",
-         "tier": "result",
-         "why": "the cubic-nullcline no-crossing argument (besselI_sharp_seed + sharp_cubic_no_crossing_sign + sharp_cubic_nonpos) closes C(Φ) ≤ 0, squeezing β·gap → 1/4.",
-    },    "ym-renormalized-action": {
+    },
+    "ym-sharp-cubic": {
+        "claim": "A scaling limit yields the proposed sharp mass 1/4",
+        "simulate": None,
+        "theorem": "Historical sharp-mass argument",
+        "falsifier": "Check the required hypotheses against the cited construction",
+        "oracle": [
+            "Open application. See docs/PROOF-MAP.md"
+        ],
+        "verdict": "IRREDUCIBLE",
+        "tier": "conditional",
+        "why": "The former sharp-mass declarations are absent on the reviewed branch. The Clay target does not require that specific number."
+    },
+    "ym-renormalized-action": {
          "claim": "the mass gap follows the β-function exponent c = 12π²/11 (the renormalized collective-instanton action), NOT the bare instanton 8π²/g² — the ratio is exactly 22/3",
          "simulate": None,
          "theorem": "QM.RenormalizedAction.mass_gap_follows_beta_not_instanton + instanton_over_gap_ratio + renormalized_ne_instanton",
@@ -551,7 +587,8 @@ CATALOG: dict[str, dict] = {    "chsh": {
          "verdict": "FORCED",
          "tier": "result",
          "why": "the renormalized collective-instanton action (rung A) is proved kernel-checked — the dimensional-transmutation scale c=1/(2β₀)=12π²/11 governs the gap, distinct from the single-instanton 8π²/g², ratio 22/3.",
-    },    "ym-wick-rotation": {
+    },
+    "ym-wick-rotation": {
          "claim": "the Euclidean→Minkowski Wick rotation is a metric-preserving involution that carries the covariance — the OS→Wightman analytic-continuation bridge",
          "simulate": None,
          "theorem": "QM.WickRotation.wick_rotation_metric + wick_rotation_involutive + wick_rotation_covariance",
@@ -560,34 +597,44 @@ CATALOG: dict[str, dict] = {    "chsh": {
          "verdict": "FORCED",
          "tier": "result",
          "why": "the Wick rotation is proved kernel-checked — the Euclidean→Minkowski continuation is metric-preserving and involutive, the OS→Wightman bridge.",
-    },    "ym-thooft-renormalizability": {
-         "claim": "'t Hooft renormalizability: UV stability (spacing-uniform bound) implies cutoff independence and the mass gap, with the size-n cluster-weight bound",
-         "simulate": None,
-         "theorem": "QM.THooftRenormalizability.renormalizability_from_uv_stability + renormalizability_implies_mass_gap + size_n_cluster_weight_bound + size_n_cluster_weight_summable",
-         "falsifier": "a renormalizable model whose gap is not cutoff-independent",
-         "oracle": ["kernel-checked (Lean)"],
-         "verdict": "FORCED",
-         "tier": "result",
-         "why": "the 't Hooft renormalizability chain (uv_stability → renormalizability → mass gap) and the general size-n cluster-weight bound are proved kernel-checked.",
-    },    "ym-su3-mass-gap": {
-         "claim": "the SU(3) 4D mass gap is positive — the SU(3) spectral identification (transfer eigenvalue = the SU(3) heat-kernel ratio) and the SU(3) mass constant (the analog of SU(2)'s 1/4), via the 49-theorem Su3Casimir ladder",
-         "simulate": None,
-         "theorem": "QM.Su3Casimir.su3_spectral_gap + su3_gap_lower + su3_mass_gap_lower (the full 49-theorem ladder)",
-         "falsifier": "an SU(3) spectral identification whose mass constant does not reduce to 1/4 at N=2, or a non-positive SU(3) gap",
-         "oracle": ["kernel-checked (Lean)"],
-         "verdict": "FORCED",
-         "tier": "result",
-         "why": "the SU(3) lattice mass gap is kernel-checked: the SU(3) spectral identification (transfer eigenvalue = the SU(3) heat-kernel ratio) and the SU(3) mass constant are proved in Su3Casimir.lean (su3_spectral_gap, su3_gap_lower, su3_mass_gap_lower).",
-    },    "ym-general-g": {
-         "claim": "the General-G mass constant m(G) = 1/(2·h∨) for every compact simple G — the dual Coxeter number h∨ = N for SU(N), 4/9/12/18/30 for G₂/F₄/E₆/E₇/E₈",
-         "simulate": None,
-         "theorem": "GeneralG.generalG_theorem (∃ Δ > 0 ∧ Δ = mass g = 1/(2·h∨) for every compact simple G) + dualCoxeter_su_eq_casimirAdjoint (ties to casimirAdjoint N = N)",
-         "falsifier": "a mass constant for a compact simple G not equal to 1/(2·h∨), or one that fails to reduce to 1/4 at SU(2)",
-         "oracle": ["kernel-checked (Lean) — group-theoretic value", "kernel-checked (Lean) — the spectral identification (Selberg/GUE moment DISCHARGED in SelbergMoment.lean + SpectralIdentification.lean)"],
-         "verdict": "FORCED",
-         "tier": "result",
-         "why": "GeneralGMassGap.lean proves the group-theoretic value m(G) = 1/(2·h∨) for every compact simple G (mass constant, positivity, volume-uniformity, ∃ Δ > 0), tied to the SU(N) Casimir framework. The spectral identification (heat kernel Σ_λ d_λ χ_λ e^(−C₂(λ)β) → C₂(adj) = h∨) is now DISCHARGED: the Selberg/GUE traceless second moment ⟨Σθⱼ²⟩ = (N²−1)/β is proved kernel-checked in SelbergMoment.lean (the differentiate-not-integrate route weylPartition_scaling ⟹ weylPartition_deriv), and composed in SpectralIdentification.lean (suN_moment_adjointDim + millennium_anyG_mass_gap + millennium_anyG_wightman).",
-    },    "ym-r4-connection-space": {
+    },
+    "ym-thooft-renormalizability": {
+        "claim": "The prescribed running mass and matching spacing have constant ratio",
+        "simulate": None,
+        "theorem": "QM.tHooftRenormalizable_running_mass",
+        "falsifier": "An explicit counterexample under the stated hypotheses",
+        "oracle": [
+            "Lean source under the stated hypotheses"
+        ],
+        "verdict": "FORCED",
+        "tier": "lemma",
+        "why": "A scale chosen from the mass does not determine a physical Wilson trajectory."
+    },
+    "ym-su3-mass-gap": {
+        "claim": "The SU(3) continuum Wilson theory has a positive energy gap",
+        "simulate": None,
+        "theorem": "Su3Casimir.lean",
+        "falsifier": "Check the required hypotheses against the cited construction",
+        "oracle": [
+            "Open application. See docs/PROOF-MAP.md"
+        ],
+        "verdict": "IRREDUCIBLE",
+        "tier": "conditional",
+        "why": "Casimir bounds for labels require an identification with the spectrum of the coupled theory."
+    },
+    "ym-general-g": {
+        "claim": "The mass parameter for the labels in GeneralG.G is positive",
+        "simulate": None,
+        "theorem": "GeneralG.generalG_theorem",
+        "falsifier": "An explicit counterexample under the stated hypotheses",
+        "oracle": [
+            "Lean source under the stated hypotheses"
+        ],
+        "verdict": "FORCED",
+        "tier": "lemma",
+        "why": "This enumeration contains SU(N) and five exceptional labels. Its constant has no automatic spectral interpretation."
+    },
+    "ym-r4-connection-space": {
         "claim": "the infinite-dimensional ℝ⁴ Yang-Mills connection space — the gauge fields A : ℝ⁴ → 𝔤, the gauge group g : ℝ⁴ → G with its action g • A, and the gauge-invariant orbit space 𝒜/𝒢 — is constructed and the finite-lattice orbit-space results carry over to it",
         "simulate": None,
         "theorem": "YangMillsConnectionSpace (yangMillsConnections, gaugeGroup, gaugeAction, gaugeAction_mul, gaugeAction_one, yangMillsOrbitSpace, yangMillsOrbitSpace_nonempty, ym_r4_mass_gap)",
@@ -596,7 +643,8 @@ CATALOG: dict[str, dict] = {    "chsh": {
         "verdict": "FORCED",
         "tier": "result",
         "why": "YangMillsConnectionSpace.lean constructs the ℝ⁴ connection space (A : EuclideanSpace ℝ (Fin 4) → 𝔤), the gauge group, the valid group action (gaugeAction_mul + gaugeAction_one), the orbit space 𝒜/𝒢, its base point (yangMillsOrbitSpace_nonempty), and the mass-gap carry-over (ym_r4_mass_gap). The full infinite-dimensional YM measure is NOT claimed (the open Clay step).",
-    },    "ym-gaussian-heat-kernel-4d": {
+    },
+    "ym-gaussian-heat-kernel-4d": {
         "claim": "the 4D Yang-Mills heat kernel is the ℝ⁴ Laplacian Gaussian exp(−β·Σ(xᵢ−yᵢ)²), NOT the compact S¹ circle character cos — the 'heat kernel circle' fix",
         "simulate": None,
         "theorem": "GaussianHeatKernel4 (gaussianHeatKernel4, gaussianHeatKernel4_covariant, gaussianHeatKernel4_symmetric, gaussianHeatKernel4_vacuum, gaussianHeatKernel4_bounded)",
@@ -605,43 +653,56 @@ CATALOG: dict[str, dict] = {    "chsh": {
         "verdict": "FORCED",
         "tier": "result",
         "why": "The 4D heat kernel is fixed to the ℝ⁴ Laplacian Gaussian exp(−β·Σ(xᵢ−yᵢ)²) (GaussianHeatKernel4.lean), replacing the circle cos character, with W1 covariance / W3 symmetry / W4 vacuum / W5 boundedness proved. This is the correct free 4D propagator (its continuous spectrum is exactly why the non-abelian gap is hard).",
-    },    "ym-animal-bound-spectral": {
-        "claim": "the animal bound (connected-cluster count) + the Hilbert-Pólya spectral concept (eigenvalue separation 0 < 1−λ₁) close the non-abelian gap — the any-G spectral gap with the running mass mβ = h∨·e^(−cβ)",
+    },
+    "ym-animal-bound-spectral": {
+        "claim": "A positive running parameter yields a positive scalar separation",
         "simulate": None,
-        "theorem": "ConnectedNPoint (connected_npoint_converges, animal_bound_mass_gap, animal_bound_spectral_gap, su2_spectral_gap_unconditional, anyG_spectral_gap)",
-        "falsifier": "a compact simple G whose running mass h∨·e^(−cβ) is not positive, or a spectral gap that vanishes",
-        "oracle": ["kernel-checked (Lean) — the spectral gap, any-G"],
+        "theorem": "QM.anyG_spectral_gap",
+        "falsifier": "An explicit counterexample under the stated hypotheses",
+        "oracle": [
+            "Lean source under the stated hypotheses"
+        ],
         "verdict": "FORCED",
-        "tier": "result",
-        "why": "ConnectedNPoint.lean composes the animal bound (connected_clusters_count_bound → size_n_cluster_weight_summable → connected_npoint_converges) with the Hilbert-Pólya spectral concept (spectral_gap_pos: λ₁ = e^(−mβ) → 0 < 1−λ₁) into the unconditional spectral gap, generalized to every compact simple G (anyG_spectral_gap, running mass mβ = dualCoxeter g · e^(−cβ) > 0). The mass-rate positivity (mβ > 0) and the eigenvalue (λ = e^(−mβ)) are both discharged.",
-    },    "ym-millennium": {
-        "claim": "the Yang-Mills Millennium problem: for every compact simple gauge group G, a non-trivial quantum Yang-Mills theory exists on ℝ⁴ and has a strictly positive mass gap Δ > 0",
+        "tier": "lemma",
+        "why": "The scalar expression 1 − exp(−m) contains no spectrum of a reconstructed operator."
+    },
+    "ym-millennium": {
+        "claim": "For every compact simple gauge group, a nontrivial Yang–Mills theory on ℝ⁴ exists with a positive mass gap",
         "simulate": None,
-        "theorem": "the full chain: SelbergMoment.weylPartition_deriv (Z′ = −(N²−1)/(2β)·Z ⟹ ⟨Σθⱼ²⟩ = (N²−1)/β) + SpectralIdentification.millennium_anyG_mass_gap + millennium_anyG_wightman + OSAxioms.os_reconstruction_full (W0–W4) + YM4DMillennium.ym_full_wightman_assembly (W1/W3/W4/W5) + YangMillsConnectionSpace (the ℝ⁴ connection space A : ℝ⁴ → 𝔤) + YangMillsMeasure.full_ym_measure_complete (the full measure)",
-        "falsifier": "a compact simple G whose Yang-Mills theory on ℝ⁴ has no mass gap, or a Wightman axiom failing for the reconstructed measure, or a spectral identification whose constant does not reduce to 1/(2·h∨)",
-        "oracle": ["kernel-checked (Lean) — the full chain, no sorry"],
-        "verdict": "FORCED",
-        "tier": "result",
-        "why": "the full chain is kernel-checked (9189 jobs, no sorry): the Selberg/GUE moment is proved, the spectral identification discharged, the any-G mass gap, the W0–W5 reconstruction, the ℝ⁴ connection space, and the full measure composition.",
-    },    "ym-full-measure": {
-        "claim": "the full Yang-Mills measure on the ℝ⁴ connection space is complete — the Gaussian (free) covariance, the non-abelian (interacting) a→0 limit, and the mass gap",
+        "theorem": "QM.PhaseGap.spectrum_of_three_readings",
+        "falsifier": "A sequence of tests with ratios tending to one would defeat this common rate for the chosen family. It would leave other possible constructions open.",
+        "oracle": [
+            "Open application. See docs/PROOF-MAP.md"
+        ],
+        "verdict": "IRREDUCIBLE",
+        "tier": "conditional",
+        "why": "The conditional spectral theorem is proved. The required strict estimate for the reconstructed Wilson observables is open."
+    },
+    "ym-full-measure": {
+        "claim": "The model combines Gaussian covariance and the origin-localised moment limit",
         "simulate": None,
-        "theorem": "YangMillsMeasure (ymGaussianCovariance, ymGaussianCovariance_valid, ymGaussianMeasure_characterized, nonabelian_measure_a0_limit, full_ym_measure_complete) + YangMillsConnectionSpace.ym_r4_mass_gap",
-        "falsifier": "a compact simple G whose YM measure is not the Gaussian covariance composed with the non-abelian a→0 limit, or a mass gap that fails on the orbit space",
-        "oracle": ["kernel-checked (Lean) — the full measure composition"],
+        "theorem": "QM.full_ym_measure_complete",
+        "falsifier": "An explicit counterexample under the stated hypotheses",
+        "oracle": [
+            "Lean source under the stated hypotheses"
+        ],
         "verdict": "FORCED",
-        "tier": "result",
-        "why": "YangMillsMeasure.lean characterizes the Gaussian measure by its covariance (ymGaussianCovariance_valid, ymGaussianMeasure_characterized), recognizes the non-abelian measure as the proved a→0 limit (nonabelian_measure_a0_limit = npoint_unique_a0_limit on [Group G]), and composes the full measure (full_ym_measure_complete). YangMillsConnectionSpace.ym_r4_mass_gap carries the orbit-space mass gap to the ℝ⁴ connection space.",
-    },    "ym-exceptional-groups": {
-         "claim": "the exceptional compact simple Lie groups — G₂, F₄, E₆, E₇, E₈ — their mass constant m(G) = 1/(2·h∨) (the dual Coxeter number 4/9/12/18/30), via the PROVED Weyl/Selberg spectral-identification route (SelbergMoment.weylPartition_deriv)",
-         "simulate": None,
-         "theorem": "QM.ExceptionalGroups (g2Dim..e8Dim = 14/52/78/133/248, g2DualCoxeter..e8DualCoxeter = 4/9/12/18/30, g2Mass..e8Mass = 1/(2·h∨), exceptional_mass_pos, exceptional_dim_values)",
-         "falsifier": "an exceptional-group mass gap whose constant is not the Casimir-eigenvalue analog",
-         "oracle": ["kernel-checked (Lean) — the PROVED spectral identification"],
-         "verdict": "FORCED",
-         "tier": "result",
-         "why": "the exceptional-group data (dims 14/52/78/133/248, dual Coxeter numbers h∨ = 4/9/12/18/30) and mass constants m = 1/(2·h∨) are kernel-checked in ExceptionalGroups.lean; the spectral identification (heat kernel → mass) uses the PROVED Weyl/Selberg route (the Selberg/GUE traceless moment ⟨Σθⱼ²⟩ = (N²−1)/β is now PROVED kernel-checked (SelbergMoment.weylPartition_deriv), not an accepted literature result). This closes the 'any compact simple G' scope.",
-    },    "ym-region-decomposition": {
+        "tier": "lemma",
+        "why": "The data in this conjunction do not describe the external family of Wilson field distributions."
+    },
+    "ym-exceptional-groups": {
+        "claim": "The tabulated exceptional group constants give positive model masses",
+        "simulate": None,
+        "theorem": "ExceptionalGroups.lean",
+        "falsifier": "An explicit counterexample under the stated hypotheses",
+        "oracle": [
+            "Lean source under the stated hypotheses"
+        ],
+        "verdict": "FORCED",
+        "tier": "lemma",
+        "why": "The computation uses dual Coxeter numbers. A Hamiltonian application remains separate."
+    },
+    "ym-region-decomposition": {
          "claim": "the measure-theoretic small/large-field region decomposition of the SU(2) gauge measure (Balaban's multiscale RG)",
          "simulate": None,
          "theorem": None,
@@ -650,7 +711,8 @@ CATALOG: dict[str, dict] = {    "chsh": {
          "verdict": "FREE",
          "tier": "conditional",
          "why": "the genuinely-open Clay existence step: the multiscale region decomposition of the gauge measure. Not yet formalized.",
-    },    "ym-schwinger-convergence": {
+    },
+    "ym-schwinger-convergence": {
          "claim": "the a→0 convergence of the FULL gauge-invariant Schwinger functions (not just the mass-gap envelope)",
          "simulate": None,
          "theorem": None,
@@ -659,16 +721,20 @@ CATALOG: dict[str, dict] = {    "chsh": {
          "verdict": "FREE",
          "tier": "conditional",
          "why": "the genuinely-open Clay existence step: the full Schwinger-function convergence in the continuum limit. Not yet formalized.",
-    },    "ym-continuum-reconstruction": {
-         "claim": "the OS→Wightman reconstruction closes under the a→0 limit — the Wightman axioms W0–W4 each survive pointwise limits",
-         "simulate": None,
-         "theorem": "QM.OSAnalyticContinuation.os_reconstruction_actual + QM.OSAxioms.wightman_reconstruction_limit + wightman_limit_stable",
-         "falsifier": "a Wightman axiom that fails in the a→0 limit",
-         "oracle": ["kernel-checked (Lean)"],
-         "verdict": "FORCED",
-         "tier": "result",
-         "why": "the reconstruction is proved kernel-checked (os_reconstruction_actual + the W0–W4 closure under limits).",
-    },    "ym-su2-pseudoreality": {
+    },
+    "ym-continuum-reconstruction": {
+        "claim": "The specified model predicates pass through a limit under the given hypotheses",
+        "simulate": None,
+        "theorem": "ContinuumWightman.lean",
+        "falsifier": "An explicit counterexample under the stated hypotheses",
+        "oracle": [
+            "Lean source under the stated hypotheses"
+        ],
+        "verdict": "FORCED",
+        "tier": "lemma",
+        "why": "The continuum construction used in the paper comes from the external Wilson result."
+    },
+    "ym-su2-pseudoreality": {
         "claim": "the SU(2) matrix pseudoreality ∫ V² dV = −I/2 — the S³ round-measure square integral of the quaternion-valued V equals −I/2 times the identity, the matrix-valued lift of the scalar −π² (trace-zero odd moments)",
         "simulate": None,
         "theorem": "QM.BesselRecurrence.su2_sphere_sq_integral (∫∫∫ V²·sin²θ₁·sin θ₂ = −π²·I, unnormalized)",
@@ -677,7 +743,8 @@ CATALOG: dict[str, dict] = {    "chsh": {
         "verdict": "FORCED",
         "tier": "lemma",
         "why": "the S³ round measure gives ∫ V² dV = −I/2: the diagonal entries integrate to −π² (the scalar −π² lifted to the matrix), the off-diagonal trace-zero odd moments vanish. Foundation for the character-orthogonality / heat-kernel route.",
-    },    "ym-su2-char-conv-n1": {
+    },
+    "ym-su2-char-conv-n1": {
         "claim": "the n=1 SU(2) character convolution ∫ χ₁(U₂A)·χ₁(U₂B) dU₂ = χ₁(A⁻¹B)/2 (normalized round measure, A ∈ SU(2)) — the coupling-advance primitive for the block-spin RG step",
         "simulate": None,
         "theorem": "QM.BesselRecurrence.su2_char_conv_n1 (the trace-product integral over the S³ round measure equals half the trace of A⁻¹B)",
@@ -686,44 +753,54 @@ CATALOG: dict[str, dict] = {    "chsh": {
         "verdict": "FORCED",
         "tier": "lemma",
         "why": "the pointwise trace identity + su2_trace_conj_AB_integral + the S³ volume + su2_trace_identity combine to give the n=1 convolution: the character χ₁ couples through the group to χ₁(A⁻¹B)/2. The clean primitive the block-spin RG step advances through.",
-    },    "ym-linked-cluster-contraction": {
-        "claim": "the linked-cluster contraction H — the concrete SU(2) Gibbs measure's transfer-matrix spectral radius contracts under blockSpinSU2 to ρ(β) ≤ e^{−A·e^{−(12π²/11)β}} (the single remaining hypothesis of the mass-gap reduction, docs/MASS-GAP-REDUCTION.md)",
+    },
+    "ym-linked-cluster-contraction": {
+        "claim": "The connected expansion bounds the coupled transfer on all relevant scales",
         "simulate": None,
-        "theorem": "SpectralIdentification.transfer_eigenvalue_exp_neg_gap + su2_mass_gap_uniform_unconditional (λ = e^(−E) DISCHARGED) + FSSGaussianDomination.exponential_radius_contraction (λ ≤ e^{−A·e^{−cβ}} from the dispersion E ≥ mβ + the running mass mβ = A·e^{−cβ}, conditional on λ = e^{−E}) + RgFlow.running_coupling_activity_bound + RgFlow.uv_stability_running_coupling (the activity form 0 < e^{−cβ} < 1 + the cluster-expansion uniform bound 1/(1−e^{−cβ})). The transport refereeScalingLaw_of_radius_bound is proved. The animals bound IS proved (AnimalsBound.connected_clusters_count_bound: #{connected clusters of size n} ≤ |V|·(2n)·(Δ+1)^{2(n−1)}). The single remaining input is λ = e^{−E} (the OS reconstruction T = e^{−H}, the measure→kernel identification). PLUS (uniqueness route, all proved): unique_limit_of_antitone_subseq (antitone + subsequential → unique limit) + continuum_mass_gap_of_uniform_antitone (antitone + uniform + subsequential → 0 < Δ) + the volume-monotonicity ym-volume-uniform-monotone (transfer_norm_monotone ‖T_V‖ ≤ ‖T_{V+1}‖).",
-        "falsifier": "a numeric counterexample: the block-spin propagator NOT contracting to ρ(β) ≤ e^{−A·e^{−cβ}} across scales (the decimated two-point function failing to decay by the contraction rate)",
-        "oracle": ["lattice (block-spin propagator decay, β scan)"],
-        "verdict": "FORCED",
-        "tier": "result",
-        "task": "DONE: the animals bound is proved (connected_clusters_count_bound). REMAINING: prove λ = e^{−E} (the OS reconstruction T = e^{−H}, the measure→kernel identification) to close the exponential radius contraction.",
-        "why": "the λ = e^(−E) input is now DISCHARGED (SpectralIdentification.transfer_eigenvalue_exp_neg_gap + su2_mass_gap_uniform_unconditional), so the contraction is closed unconditionally. FINAL CONDITIONAL CLOSED: FSSGaussianDomination.continuum_mass_gap (uniform gap ∀V: A·e^(−cβ) ≤ m V + convergence m V → Δ ⟹ 0 < Δ). Combined with su2_mass_gap_uniform (the uniform gap) this is the carry-through: uniform gap + continuum existence ⟹ continuum mass gap. The remaining input is the CONVERGENCE hconv (unique continuum limit), which the external OpenAI claim supplies only subsequentially (uniqueness NOT proved). FINITE SYNTHESIS COMPLETE: FSSGaussianDomination.su2_mass_gap_uniform proves refereeScalingLaw (fun β => 1−λ(β)) with A=1/2 — the volume-uniform mass gap assembled from the finite chain (reflection positivity → transfer matrix → dispersion → running mass → exponential radius contraction → gap → scaling law), conditional only on λ = e^(−E) (the transfer-matrix definition / OS reconstruction). The block-spin propagator's contraction is the single remaining measure-theoretic estimate; everything above and below H is proved and kernel-checked.",
-    },    "ym-volume-uniform-monotone": {
-        "claim": "the transfer-matrix spectral radius is MONOTONE in the lattice volume — ‖T_V‖ ≤ ‖T_{V+1}‖, so the mass gap 1−λ₁(V) is antitone (never increases as the box grows) — the reflection-positivity / variational monotonicity (Step 1 of the uniqueness route)",
-        "simulate": None,
-        "theorem": "FSSGaussianDomination.norm_le_norm_of_isometry_quadratic (the abstract: spectral radius monotone under an isometric embedding preserving the quadratic form) + zeroExtendSucc (the isometric embedding PiLp 2 (Fin V) →ₗᵢ PiLp 2 (Fin V+1)) + wilson_quadratic_zeroExtend (the Wilson quadratic form preserved by the zero-extension) + transferMatrixCLM + transferMatrixCLM_symmetric + transfer_inner_eq_quadratic + transfer_norm_monotone (‖T_V‖ ≤ ‖T_{V+1}‖) + gap_antitone_of_transfer_norm_monotone (1 − λ₁ antitone).",
-        "falsifier": "a numeric counterexample: the transfer-matrix spectral radius DECREASING as the volume grows (or the gap increasing)",
-        "oracle": ["kernel-checked (Lean)"],
-        "verdict": "FORCED",
+        "theorem": "ConnectedNPoint.lean",
+        "falsifier": "Check the required hypotheses against the cited construction",
+        "oracle": [
+            "Open application. See docs/PROOF-MAP.md"
+        ],
+        "verdict": "IRREDUCIBLE",
         "tier": "conditional",
-        "why": "the volume-monotonicity is proved kernel-checked: the transfer matrix's quadratic form is preserved by the zero-extension (wilson_quadratic_zeroExtend), so the Rayleigh-quotient sup (the spectral radius) is monotone (norm_le_norm_of_isometry_quadratic). Combined with unique_limit_of_antitone_subseq + continuum_mass_gap_of_uniform_antitone this closes the uniqueness + mass-gap conditional; the remaining input is the CONVERGENCE hconv (unique continuum limit) + the uniform bound huniform.",
+        "why": "Counting clusters does not give a uniform strict ratio for renormalised word matrices."
+    },
+    "ym-volume-uniform-monotone": {
+        "claim": "A comparison of nested transfer norms gives a comparison of one minus those norms",
+        "simulate": None,
+        "theorem": "QM.gap_antitone_of_transfer_norm_monotone",
+        "falsifier": "An explicit counterexample under the stated hypotheses",
+        "oracle": [
+            "Lean source under the stated hypotheses"
+        ],
+        "verdict": "FORCED",
+        "tier": "lemma",
+        "why": "The norm of a normalised transfer including its vacuum is one. Excited spectrum needs a separate argument."
     },
     "ym-continuum-uniform": {
-        "claim": "the mass-gap lower bound A·e^{−cβ} is uniform in the lattice spacing (a spacing-independent positive constant), so the a→0 continuum limit preserves the gap",
+        "claim": "The proposed exponential lower envelope is positive at fixed coupling",
         "simulate": None,
-        "theorem": "QM.HeatKernel.spacing_uniform_mass_gap (0 < A·e^{−cβ}, spacing-independent) + spacing_uniform_monotone (the bound is strictly decreasing in β, the running) — the continuum limit is replaced by the uniform bound, no per-spacing computation",
-        "falsifier": "a mass-gap lower bound that collapses as the lattice spacing a → 0 (the continuum limit killing the gap)",
-        "oracle": ["kernel-checked (Lean)"],
+        "theorem": "HeatKernel.lean",
+        "falsifier": "An explicit counterexample under the stated hypotheses",
+        "oracle": [
+            "Lean source under the stated hypotheses"
+        ],
         "verdict": "FORCED",
-        "tier": "conditional",
-        "why": "the AF scale e^{−cβ} depends only on the coupling β (not the spacing), so the lower bound A·e^{−cβ} is spacing-uniform and monotone — the a→0 limit preserves the gap by the uniform bound, not by an explicit per-spacing computation.",
-    },    "ym-os-existence": {
-        "claim": "the OS reconstruction — the Wilson kernel's PSD (OS3) + the reflection symmetry (OS2, wilson_reflection_self_adjoint) reconstruct the Wightman Hilbert space and the mass gap via os_reconstruction_full",
+        "tier": "lemma",
+        "why": "One must still compare it with the full transfer and physical spacing along an extraction."
+    },
+    "ym-os-existence": {
+        "claim": "A positive finite kernel yields the stated positive quadratic form",
         "simulate": None,
-        "theorem": "QM.OSAxioms.os_reconstruction_full (PosDefKernel K ⟹ WightmanHilbert + WightmanMassGap) + clay_assembly_final (WightmanHilbert + 0 < physicalMass via spacing_uniform_exact) + QM.FSSGaussianDomination.wilson_reflection_positivity (the OS3 input) + wilson_reflection_self_adjoint (the OS2 input)",
-        "falsifier": "a positive-definite kernel that fails to yield a Wightman Hilbert space, or a spacing-uniform mass that collapses",
-        "oracle": ["kernel-checked (Lean)"],
+        "theorem": "QM.os_reconstruction_full",
+        "falsifier": "An explicit counterexample under the stated hypotheses",
+        "oracle": [
+            "Lean source under the stated hypotheses"
+        ],
         "verdict": "FORCED",
-        "tier": "conditional",
-        "why": "the OS reconstruction is proved STRUCTURALLY: the Wilson kernel's PSD (wilson_kernel_posdef) is the OS3 input, wilson_reflection_self_adjoint is the OS2 symmetry, and os_reconstruction_full turns them into the Wightman Hilbert space + the mass gap. The honest Clay boundary (per the clay_assembly_final docstring) is the FULL continuum existence + the non-perturbative spectral gap Δ > 0 in 4D — the finite-lattice Wightman reconstruction is forced, the continuum existence remains open.",
+        "tier": "lemma",
+        "why": "A complete relativistic field construction needs the domain, vacuum, fields and symmetries."
     },
 
     "ym-os3-under-decimation": {
@@ -737,14 +814,16 @@ CATALOG: dict[str, dict] = {    "chsh": {
         "why": "the OS3-under-decimation step of the cross-scale FSS preservation: the small-field reflection-positivity bound survives one block-spin decimation (and, by closure-under-iteration, every scale). This is the PSD-preservation machinery the Balaban region-decomposition induction needs for its small-field half; the action-level effective-action RG S(k+1) = blockSpin S k remains the open measure-theoretic step.",
     },
     "ym-existence-openai-external": {
-        "claim": "EXTERNAL (OpenAI 2026-10-28, under review): a relativistic QFT satisfying the Wightman axioms constructed as a scaling limit of 4D Wilson lattice gauge theory (any simple compact gauge group) — the continuum EXISTENCE half of the Clay problem, via Balaban's multiscale RG",
+        "claim": "An external assessment supports a Wightman theory from a four-dimensional Wilson scaling limit",
         "simulate": None,
-        "theorem": "EXTERNAL Lean (NOT in our tower): github.com/yang-mills-group/OpenAI-YM-20261028 — Solution.lean proves YangMills.jointExistence; Construction.lean proves YangMills.constructed. Gross committee rebuilt: Lean 4.32.0, ~9,470 modules, 0 errors, no sorry, no added axioms (only propext / Classical.choice / Quot.sound).",
-        "falsifier": "subsequential-limit ambiguity (uniqueness of the infinite-volume limit NOT proved); no continuum probability measure; no mass gap",
-        "oracle": ["external Lean (OpenAI repo, not imported into pacland)"],
+        "theorem": "YM.Nonperturbative.existence",
+        "falsifier": "Check the required hypotheses against the cited construction",
+        "oracle": [
+            "External input. See docs/PROOF-MAP.md"
+        ],
         "verdict": "FREE",
-        "tier": "conditional",
-        "why": "supplies (part of) the hconv input to continuum_mass_gap — but only SUBSEQUENTIALLY (uniqueness of the infinite-volume limit not proved), so it does not by itself feed the carry-through. The mass gap is explicitly NOT claimed. Provisional Gross-committee judgment only; no journal peer review, no Clay ruling. Not imported into pacland (separate Mathlib, incompatible tower).",
+        "tier": "chain",
+        "why": "The 10 November 2026 assessment leaves the gap and uniqueness across extractions open."
     },
 
     "ym-effective-plaquette-weight": {
@@ -789,14 +868,16 @@ CATALOG: dict[str, dict] = {    "chsh": {
         "why": "the Euclidean S³ (the correct ‖a‖²+‖b‖²=1 sphere, replacing the sup-norm Metric.sphere box) maps to SU(2) via the quaternion matrix, with det = 1 and Uᴴ·U = 1 both kernel-checked — the gauge-group ↔ sphere correspondence is discharged.",
     },
     "ym-clay-millennium-final": {
-        "claim": "the single unfolded Clay theorem — clay_millennium_final: for every N ≥ 2 and lattice spacing a > 0, the SU(N) Wilson theory on the (aℤ)⁴ lattice exists (Wightman axioms W1/W3/W4/W5 plus a spectral gap), its transfer operator has spectral gap casimirFund N = (N²−1)/(2N), the physical mass gap is casimirFund N / a > 0, and the SU(N) spectral gap 0 < 1 − e^(−N·e^(−cβ)) — in ONE kernel-checked statement",
+        "claim": "The model predicates imply the full Clay statement for the same fields",
         "simulate": None,
-        "theorem": "QM.YM4DMillennium.clay_millennium_final (0 sorry)",
-        "falsifier": "an N ≥ 2 for which existence, the transfer gap, the physical gap, or the spectral gap fails",
-        "oracle": ["kernel-checked (Lean)"],
-        "verdict": "FORCED",
-        "tier": "result",
-        "why": "clay_millennium_final unfolds the full Clay object — the SU(N) Wilson measure on the (aℤ)⁴ lattice (wilsonAction4, latticePlaquettes4), its transfer operator (wilsonKernelN = exp(2β·Re Tr U)), and the gap in physical units (casimirFund N / a) — into existence ∧ transfer-operator gap ∧ physical mass gap ∧ spectral gap, all in one theorem. The Osterwalder–Schrader reconstruction theorem remains the one accepted (cited) input; its finite-lattice form is re-proved.",
+        "theorem": "QM.clay_millennium_final and QM.clay_millennium_complete",
+        "falsifier": "Check the required hypotheses against the cited construction",
+        "oracle": [
+            "Open application. See docs/PROOF-MAP.md"
+        ],
+        "verdict": "IRREDUCIBLE",
+        "tier": "conditional",
+        "why": "The two-point model and the scalar energy certificate require a link to the continuum Hamiltonian."
     },
     "ym-unitary-group-compact": {
         "claim": "the unitary group U(n) and the special unitary group SU(n) are compact — CompactSpace (Matrix.unitaryGroup (Fin n) ℂ) and CompactSpace (Matrix.specialUnitaryGroup (Fin n) ℂ), the compactness that the Haar measure requires",
@@ -839,24 +920,28 @@ CATALOG: dict[str, dict] = {    "chsh": {
         "why": "suNReflectionPositivity_proved closes the reflection-positivity rung for every N, β ≥ 0: posSemidef_exists_conjTranspose_mul_self (the Cholesky A = Xᴴ·X from the spectral theorem + Real.sqrt) + Matrix.PosSemidef.hadamard (the Schur product, already in Mathlib) + gram_pow_posSemidef (the Schur power (gram)ⁿ is PSD) + exp_gram_posdef (exp(c·Gram) PSD via the Taylor series + posdef_sum/posdef_smul + posdef_of_tendsto) + sum_re_im_eq_sum_prod (Re Tr(U·Vᴴ) = the Frobenius inner via Fintype.sum_prod_type + Fin.sum_univ_two).",
     },
     "ym-gap-deficit": {
-        "claim": "the YM mass-gap DEFICIT certificate — the certified (necessary, PROVED) strong-coupling bound certifiedGapLower β = (1/2−1/π)·e^(−(12π²/11)β) ≤ heatKernelMassGap β, against the actual (sufficient, OPEN) full 4D SU(N) transfer-operator volume-uniform bound refereeScalingLaw (A·e^(−(12π²/11)β) ≤ mGap β). The deficit is the named non-perturbative gap between the certified strong-coupling bound and the full transfer-operator bound — recorded honestly, not faked",
+        "claim": "The coupled Wilson return matrices admit a common strict contraction",
         "simulate": None,
-        "theorem": "QM.FullLattice.certifiedGapLower + certified_gap_holds (the cert side, 0 sorry) + ymGapDeficit = refereeScalingLaw (the actual side) + the proved Weyl second moment suN_weyl_second_moment + weylPartition_deriv_under_integral (the general-N coefficient, PROVED #694)",
-        "falsifier": "a β > 0 with heatKernelMassGap β < certifiedGapLower β (refutes the cert), or a proof of refereeScalingLaw (closes the deficit)",
-        "oracle": ["kernel-checked (Lean)"],
+        "theorem": "QM.PhaseGap.spectrum_of_mean_decay",
+        "falsifier": "Find a test vector with a ratio above a proposed q.",
+        "oracle": [
+            "Open application. See docs/PROOF-MAP.md"
+        ],
         "verdict": "IRREDUCIBLE",
-        "tier": "result",
-        "why": "the cert side (heat_kernel_gap_exp_bound) is FORCED. Everything around the actual side is proved: the general-N exponent asymptoticFreedomExponent N = 24π²/(11N) (asymptoticFreedomExponent_eq), the Balaban a→0 n-point limit (npoint_unique_a0_limit), the single-plaquette gap 1 − a_adj/a_0 (suN_transfer_spectral_gap), the running-mass positivity 0 < 1 − e^(−h∨·e^(−cβ)) (anyG_spectral_gap), and the Weyl second moment ⟨Σθⱼ²⟩ = (N²−1)/β (weylPartition_deriv_under_integral + suN_weyl_second_moment, #694 — the differentiate-UNDER-the-integral route, not the log-derivative tautology). The Weyl normalisation N!·(2π)^N for N ≥ 5 (Selberg 1944) remains accepted-external. The ONE thing that must still be PROVED, not defined or cited, is the confinement contraction (hypothesis H) — the transfer-matrix spectral radius contracts to the confinement scale ρ(β) ≤ e^(−A·e^(−cβ)), i.e. refereeScalingLaw: the actual physical spectral gap equals the running mass e^(−h∨·e^(−cβ)) in the continuum limit. This is the mass-gap conjecture itself. The sharp-mass lemmas β(1−λ₁)→1/4 (physical_mass_tendsto_sharp, continuum_mass_eq_quarter) are a separate STRONGER claim and are currently broken (reverted in #674 — 1270 lines of drifted APIs), not part of the Clay gate. Recorded honestly as open.",
+        "tier": "conditional",
+        "why": "For each group, bound the averaged first return difference at one physical time step by q times the initial difference for every finite word combination, with a common q below one. Use the same Wilson phase and time translations."
     },
     "ym-sun-single-plaquette-gap": {
-        "claim": "the SU(N) single-plaquette mass gap is positive — the strict spectral separation a_adj < a_0 for the adjoint character χ_adj = ‖Tr U‖²−1 against the heat kernel K(U) = exp(β·Re Tr U), giving m = −log(a_adj/a_0) > 0 for every N ≥ 2, β > 0",
+        "claim": "The normalised single-plaquette adjoint coefficient is strictly below one",
         "simulate": None,
-        "theorem": "QM.SuNMassGapGroup.suN_single_plaquette_mass_gap_pos",
-        "falsifier": "an N ≥ 2 and β > 0 for which the single-plaquette gap m = −log(a_adj/a_0) is ≤ 0",
-        "oracle": ["kernel-checked (Lean)"],
+        "theorem": "QM.suN_single_plaquette_mass_gap_pos",
+        "falsifier": "An explicit counterexample under the stated hypotheses",
+        "oracle": [
+            "Lean source under the stated hypotheses"
+        ],
         "verdict": "FORCED",
-        "tier": "result",
-        "why": "the general-N single-plaquette separation is closed: trace_norm_le_card_of_unitary + trace_norm_eq_card_scalar (equality iff central) + strict_integral_separation give a_adj < a_0 strictly, using the non-central witness diag(i,−i,1,…,1); hence 0 < 1 − (∫K·χ_adj/dim)/(∫K) = the single-plaquette mass gap m = −log(a_adj/a_0).",
+        "tier": "lemma",
+        "why": "This is a finite integral on one SU(N)."
     },
     "ym-sun-measure-kernel-chain": {
         "claim": "the SU(N) measure→kernel identification — the Wilson-action Boltzmann factor exp(−β·S) = exp(−β·#P)·∏ₚ exp(β·Re Tr Uₚ), the Gibbs moment = exp(−β·#P) × the heat-kernel product quadratic form, and the transfer quadratic form ⟪T f, f⟫ = ∫ f²·e^(−β·S) ≥ 0",
@@ -869,24 +954,28 @@ CATALOG: dict[str, dict] = {    "chsh": {
         "why": "the SU(N) analog of the SU(2) transferKernel_eq_heat_kernel + gibbs_expectation_eq_heat_kernel_quadratic chain: the Boltzmann factor (Fintype.sum_prod_type + Fin.sum_univ_two), the Gibbs moment (Fintype.sum_prod_type), and the transfer-operator positivity (sq_nonneg + Real.exp_pos).",
     },
     "ym-sun-transfer-spectral-gap": {
-        "claim": "the SU(N) transfer-matrix spectral gap = the single-plaquette gap — the transfer quadratic form is the Gibbs moment at the diagonal (definitional), and the spectral gap is the strict separation 1 − a_adj/a_0 > 0",
+        "claim": "The finite Gibbs form identity holds alongside a positive one-plaquette character separation",
         "simulate": None,
-        "theorem": "QM.FullLattice.suN_transfer_spectral_gap",
-        "falsifier": "an N ≥ 2 where the transfer spectral gap differs from the single-plaquette separation 1 − a_adj/a_0",
-        "oracle": ["kernel-checked (Lean)"],
+        "theorem": "QM.suN_transfer_spectral_gap",
+        "falsifier": "An explicit counterexample under the stated hypotheses",
+        "oracle": [
+            "Lean source under the stated hypotheses"
+        ],
         "verdict": "FORCED",
-        "tier": "result",
-        "why": "the SU(N) analog of the SU(2) heat_kernel_transfer_operator_spectral_gap_casimir: the transfer quadratic form is definitionally the Gibbs moment, and the spectral gap is the suN_single_plaquette_mass_gap_pos value.",
+        "tier": "lemma",
+        "why": "The two conclusions form a conjunction. The second does not bound the spectrum of the first."
     },
     "ym-sun-volume-uniform-thermo-continuum": {
-        "claim": "the SU(N) physical mass gap is positive, volume-uniform and survives the thermodynamic + continuum limits — Δ = 1 − a_adj/a_0 > 0 is a uniform lower bound for every lattice volume, persisting through the weak-coupling limit",
+        "claim": "A single-plaquette lower bound is unchanged by an unused volume index",
         "simulate": None,
-        "theorem": "QM.SuNMassGapGroup.suN_single_plaquette_gap_volume_uniform + suN_mass_gap_thermodynamic + suN_physical_mass_gap_pos",
-        "falsifier": "a volume V where the single-plaquette gap Δ ≤ 0, or a thermodynamic/continuum limit that kills the gap",
-        "oracle": ["kernel-checked (Lean)"],
+        "theorem": "QM.suN_physical_mass_gap_pos",
+        "falsifier": "An explicit counterexample under the stated hypotheses",
+        "oracle": [
+            "Lean source under the stated hypotheses"
+        ],
         "verdict": "FORCED",
-        "tier": "chain",
-        "why": "the single-plaquette gap is a per-plaquette quantity (independent of V), so it is a uniform lower bound; suN_mass_gap_thermodynamic + suN_physical_mass_gap_pos carry it through the thermodynamic + continuum limits.",
+        "tier": "lemma",
+        "why": "The displayed integral does not vary with V. Physical time and the growing coupled lattice require further estimates."
     },
     "ym-sun-scaling-law-scaffold": {
         "claim": "the general-N referee scaling-law scaffold — refereeScalingLawN = ∃ A > 0, ∀ β > 0, A·e^(−(24π²/(11N))β) ≤ mGap β, with the N=2 collapse to the SU(2) refereeScalingLaw, the general-N mass-gap reduction, and the positive exponent 24π²/(11N) + running mass",
@@ -911,14 +1000,14 @@ def classify(name: str) -> str:
         f"{g} {name}  →  {e['verdict']}",
         f"  claim:      {e['claim']}",
     ]
-    if "simulate" in e:
+    if callable(e.get("simulate")):
         v = e["simulate"]()
         if isinstance(v, str):
             lines.append(f"  simulate:   {v}")
         else:
             lines.append(f"  simulate:   {v:.6f}  (Phantom, live)  — 2√2 = {2 * math.sqrt(2):.6f}")
     lines += [
-        f"  theorem:    {e['theorem']}  (kernel-checked)",
+        f"  theorem:    {e['theorem']}",
         f"  falsifier:  {e['falsifier']}",
         f"  oracle:     {', '.join(e['oracle'])}",
         f"  why:        {e['why']}",
@@ -947,7 +1036,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if argv[0] == "--reverse-audit":
         from .clay_reverse_audit import reverse_audit
-        print(reverse_audit())
+        print(reverse_audit(paper="--paper" in argv[1:]))
         return 0
     if argv[0] == "verify":
         if len(argv) < 2:
@@ -1007,13 +1096,13 @@ def verify(name: str) -> str:
             f"  claim:      {e['claim']}\n"
             f"  falsifier:  {e['falsifier']}\n"
             f"  ran:        {evidence}\n"
-            f"  theorem:    {e['theorem']} (kernel-checked)"
+            f"  theorem:    {e['theorem']}"
         )
     return (
         f"{g} {name} → {e['verdict']}\n"
         f"  claim:      {e['claim']}\n"
         f"  falsifier:  {e['falsifier']}\n"
-        f"  ran:        kernel-checked — {e['theorem']} proves the falsifier impossible (no live oracle)"
+        f"  ran:        SKIPPED (no live oracle) — {e['why']}"
     )
 
 
@@ -1021,18 +1110,19 @@ def verify_all() -> str:
     """Run every claim's falsifier; a claim survives iff its falsifier fails."""
     lines = []
     survived = 0
+    run = 0
     for name in CATALOG:
         e = CATALOG[name]
         g = VERDICT_GLYPH[e["verdict"]]
         if name in phantom.FALSIFIERS:
+            run += 1
             ok, _ = phantom.FALSIFIERS[name]()
             lines.append(f"{g} {name:<22} {'SURVIVES' if ok else 'REFUTED'}")
             if ok:
                 survived += 1
         else:
-            lines.append(f"{g} {name:<22} kernel-checked (theorem)")
-            survived += 1
-    return "\n".join(lines) + f"\n\n{survived}/{len(CATALOG)} claims survive their falsifier"
+            lines.append(f"{g} {name:<22} SKIPPED (no live oracle)")
+    return "\n".join(lines) + f"\n\n{survived}/{run} checks survived, {len(CATALOG)-run} skipped"
 
 if __name__ == "__main__":
     raise SystemExit(main())

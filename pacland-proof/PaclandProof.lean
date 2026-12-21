@@ -129,3 +129,10 @@ import PaclandProof.QM.YMOffDiagonalOSChain
 import PaclandProof.QM.YMElitzur
 import PaclandProof.QM.WightmanAxiomsFull
 import PaclandProof.QM.YMClayComplete
+import PaclandProof.QM.PhaseGap
+import PaclandProof.QM.BoundaryReturns
+import PaclandProof.QM.CosineTests
+import PaclandProof.QM.StrictScaling
+import PaclandProof.QM.WordDecay
+import PaclandProof.QM.WilsonReturns
+import PaclandProof.QM.KernelDirichlet

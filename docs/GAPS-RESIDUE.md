@@ -1,4 +1,8 @@
-# The precise residue of the two remaining gaps
+# Historical record · The precise residue of the two remaining gaps
+
+The earlier claims below are preserved for provenance. The current [review map](REVIEW-MAP.md) and [recovery log](../research/yang-mills/RECOVERY.md) supersede them. The Wilson spectral estimate remains open.
+
+---
 
 This records, exactly, what remains after the fan-out and the porting work, so the honest state is not lost.
 

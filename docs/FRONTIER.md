@@ -1,4 +1,8 @@
-# The Yang–Mills state — CLOSED (2026-12-01, final)
+# Historical record · The Yang–Mills state — CLOSED (2026-12-01, final)
+
+The earlier claims below are preserved for provenance. The current [review map](REVIEW-MAP.md) and [recovery log](../research/yang-mills/RECOVERY.md) supersede them. The Wilson spectral estimate remains open.
+
+---
 
 **The full Millennium chain is satisfied, fully kernel-checked (9189 jobs, no sorry).** The mass gap, the
 Wightman axioms W0–W5, the ℝ⁴ connection space, and the full measure (`full_ym_measure_complete`) are all

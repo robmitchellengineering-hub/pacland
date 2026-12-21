@@ -1,4 +1,8 @@
-# The Machine-Checked Journey: Methodology, Dead Ends, and the Value of Recording Them
+# Historical record · The Machine-Checked Journey: Methodology, Dead Ends, and the Value of Recording Them
+
+The earlier claims below are preserved for provenance. The current [review map](REVIEW-MAP.md) and [recovery log](../research/yang-mills/RECOVERY.md) supersede them. The Wilson spectral estimate remains open.
+
+---
 
 **Rob Mitchell**
 

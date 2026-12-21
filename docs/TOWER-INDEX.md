@@ -1,4 +1,8 @@
-# TOWER INDEX — check this BEFORE proving anything (live, not stale docs)
+# Historical record · TOWER INDEX — check this BEFORE proving anything (live, not stale docs)
+
+The earlier claims below are preserved for provenance. The current [review map](REVIEW-MAP.md) and [recovery log](../research/yang-mills/RECOVERY.md) supersede them. The Wilson spectral estimate remains open.
+
+---
 
 The mass-gap / continuum chain. Grep these names in the QM files before writing any new theorem.
 

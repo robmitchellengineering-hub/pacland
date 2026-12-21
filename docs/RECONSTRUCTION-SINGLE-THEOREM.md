@@ -1,83 +1,53 @@
-# The single connecting theorem: one Wilson weight, both Clay requirements
+# The return inequality on the reconstructed Wilson theory
 
-This records the full reconstruction chain and the single theorem that connects the two halves, with the
-logic and reasoning, so the paper can state it in one place.
+This is the application proposed in [the paper](MILLENNIUM-PAPER.pdf), equations (5) and (6). The strict inequality below is open. The previous inference from sharing a local weight to sharing a continuum spectral gap is withdrawn in this review branch.
 
-## The two halves are two faces of ONE object: the Wilson weight
+## Fix the objects once
 
-The entire theory is determined by a single datum — the **Wilson weight** on the gauge group:
+Use [the pinned external submission](https://github.com/yang-mills-group/YM/tree/319ecd5274241200b27bb5b143a59133fd670ea6/submissions/openai-20261028/submission/YM). Start with an arbitrary compact simple gauge group. [The group quantifier](PROOF-MAP.md#which-results-cover-every-g) is already present in the Wilson construction. Choose a positive construction parameter, one Wilson family and one extraction. Retain the table, final data, phase space, measure, selected point, actors, words and translation generators from that witness. Do not choose a new subsequence per word.
 
-$$e^{-\beta S}, \qquad S(U)=\sum_p \bigl(1-\mathrm{Re\,Tr}\,U_p\bigr).$$
+| Source inside YM | Use |
+|---|---|
+| `Nonperturbative/Headlines.lean`, `HeadlineSpec.lean` | `existence`, `WilsonExistence`, `Reconstruction.chosen`, `characters` and `average`. The spectral and covariance statements belong to the acting fields. |
+| `Ground/Spectrum.lean`, `EveryPhase/Pack.lean` | Compact metric character space, full support, common adjoint and spin conventions and selected identities `baseB`, `baseR`. |
+| `Fields/System.lean`, `Fields/Star.lean` | The dense span of field words and the translation of a common word by covariance. Pair by reversing adjoints and concatenating. |
+| `EveryPhase/Barycenter.lean`, `Light.lean` | `word_continuity`, `barycenter`, `word_pair`, `sum_pair` and `word_bound`. Uniform bounds on the norms of each fixed combination justify domination. |
+| `EveryPhase/Polynomials.lean`, `Decay.lean` | `cov_operator_vac` realises translates on the vacuum. `char_cont` and `uniform_heat` supply continuity results for the specified external tests. Check the domains on any use for mixed sums. |
+| `EveryPhase/Projection.lean`, `Extension.lean` | `bHeat_pair` uses the same energy projection measure. `Completed.light` and `heat` give polynomial bounds on their specified class of tests. |
+| `Nonperturbative/HeadlineSpec.lean` | `TraceExclusions` and the external assessment's Theorem 7.1 give the nonzero centred trace in the selected theory. |
 
-From this one weight, **two** objects are built:
+## Sufficient theorem to prove
 
-### (a) The transfer matrix — gives the mass gap Δ>0 (ours)
+Fix one physical time τ > 0. For each finite complex linear combination w of smeared words, let R_w(s) be the mean of the diagonal heat pairing at time s in that one family. At zero use the mean squared norm. For s > 0, take the real part of the unselected, smeared, real-time return distribution evaluated on translated words and integrate in t against s/[π(s²+t²)]. The spectral theorem and the forward cone give exactly the heat return. No comparison of unsmeared point values is needed.
 
-The single-plaquette overlap of the Wilson weight is the heat kernel
-$K(g,h)=e^{2\beta\,\mathrm{Re\,Tr}(gh^{-1})}$, a **strictly positive symmetric doubly-stochastic matrix**.
-By the Dirichlet-form / maximum-principle argument (self-contained, no Bessel, no spectral-radius library):
+**Target.** For each group there is an allowed choice of the above data and a real 0 < q < 1 such that for every w,
 
-- `positive_stochastic_simple_top` — the top eigenvalue 1 is simple (the vacuum is unique);
-- `quadratic_le` / `dirichlet_form` / `positive_stochastic_gap` — the second eigenvalue is strictly < 1;
+$$
+ R_w(\tau)-R_w(2\tau) \le q\,[R_w(0)-R_w(\tau)] .
+$$
 
-so the Hamiltonian $1-T$ has a **positive spectral gap**, and this survives the $a\to0$ limit
-(`physical_mass_gap_constant`) and the unique $V\to\infty$ limit (`InfiniteVolume`). **This is the mass gap
-Δ>0.**
+For a word list let R(s) be the matrix obtained by polarising these quadratic forms. Write G₀ = R(0) − R(τ) and G₁ = R(τ) − R(2τ). The test is positive semidefiniteness of qG₀ − G₁. Coefficients may be complex, including directions coupling different word lengths. The estimate is required uniformly across lists. Time, q and extraction may depend on the group. Neither q nor the physical clock may depend on the test.
 
-### (b) The scaling limit — gives the existence W0–W6 (OpenAI's)
+## What Lean now proves
 
-The same Wilson weight defines the Wilson lattice law (`Family.Makes.wilson`). OpenAI's
-`continuum_with_position_tests` passes to the **scaling limit** — for every extraction order a continuum
-table $S$ — and its `Reconstruction` has `chosen : WightmanAxioms`, the full set W0–W6. The OS
-reconstruction is the `meets` field:
+Read the combined declaration [`QM.CosineTests.spectrum_of_boundary_readings`](../pacland-proof/PaclandProof/QM/CosineTests.lean) and its [type and dependencies](CLAY-REVERSE-AUDIT.md). The result is conditional. Its main inputs and their meaning in the proposed application are below.
 
-$$\langle \Omega,\ \varphi(x_1,f_1)\cdots\varphi(x_n,f_n)\,\Omega\rangle \;=\; W.W\,n\,(x_1,\dots,x_n)$$
+| Lean data | Mathematical identification required |
+|---|---|
+| `T`, `v`, `hd`, `hC` and phase measure | Use the heat operator at the same physical time in every phase, a dense family of finite word combinations, continuous return moments and full support. |
+| `a`, `c`, `hv`, `K`, `B`, `hk`, `hc`, `hb` | Take each combination apart. Use the adjoint of the left word and translate the right word. Read the phase pairing as a smeared distribution, with its continuous dependence and its unselected mean. |
+| `σ`, `energy`, `hp`, `hspec`, `hheat` | The real-time and heat pairings must use the very same nonnegative energy and vector spectral measure. The generic theorem `QM.BoundaryReturns.word_heat` then proves (5) for complex combinations and handles time zero. |
+| `ρ`, `moments`, `translations` | Average the energy measures and multiply by 1 − exp(−τE). The moments give the mean drops. Symmetric real-time translates multiply the original vector by cos(tE), so squared cosine sums give the translated tests. Pages 5–6 give the proof on paper. |
+| `R`, `hR`, `strict` | The first two fix the three readings in terms of the unselected distribution. The last is **open** for the Wilson data. |
 
-— the **Wightman n-point functions equal the Euclidean n-point functions** of the Wilson weight's scaling
-limit. **This is the existence W0–W6.**
+The theorem internally derives continuity of the differences, evaluates their means from the readings and applies the real-time test theorem to obtain the spectral inclusion. It requires no exact half-time heat shifts of words. For a failed heat test of size δ, any positive integer N satisfying (2N − 1)δ > Q(1) permits a failing sum of N cosines. Here Q(1) is q[R(0) − R(τ)] − [R(τ) − R(2τ)] for the unshifted word. The earlier bound N > 2M/δ also follows, with M the integral of |q − exp(−τE)| against ρ. The bound is existential. It gives no grid of times.
 
-## The single theorem
+## Next checks
 
-> **Theorem (one weight, both requirements).** For every compact simple gauge group $G$ and positive
-> coupling $\beta$, the single Wilson weight $e^{-\beta S}$ determines:
-> 1. a transfer matrix with a strictly positive spectral gap, surviving $a\to0$ and unique as $V\to\infty$
->    — the **mass gap** $\Delta>0$ (`positive_stochastic_gap`, `groupKernel_mass_gap`,
->    `physical_mass_gap_constant`, `InfiniteVolume`); and
-> 2. a scaling limit whose Osterwalder–Schrader reconstruction satisfies W0–W6
->    (`existence`/`WilsonExistence` → `Reconstruction.chosen : WightmanAxioms`).
->
-> Hence one and the same Yang–Mills theory has both the mass gap and the Wightman axioms.
+1. Instantiate the data above on the pinned external actor, or prove the identifications in a separately reviewed argument. The local Lean 4.35 project and external Lean 4.32 project are separate. In particular, verify mixed translated pairings and the two weighted moment identities for exactly the same combination.
+2. Attack (6) by bounding the supremum of the generalised Rayleigh quotient on the support of G₀. Preserve a common physical clock and extraction. Track every constant as the word span grows. The alternative finite route uses `spectrum_of_three_readings` and the two ordered limits on page 4.
+3. Apply the conclusion to the selected actor. Use spectral mapping to obtain the forbidden interval (0, −log(q)/τ). Check nonzero positive spectrum via the selected trace, cone and vacuum uniqueness. Keep the group arbitrary in this application and obtain independent review before a solution claim.
 
-## The logic of the join
+**What would refute a proposed q?** A word list and vector with strictly negative qG₀ − G₁ quadratic form after controlling errors in the limiting data. Remove null directions with proof, and retain the vector and bounds. A few positive matrices give no uniform upper bound. Failure of the common-phase route need not rule out a gap in one selected phase.
 
-The two arrows are **not independent**: both start from the same weight $e^{-\beta S}$, and the
-Osterwalder–Schrader `meets` field is the glue — it asserts that the reconstructed Wightman n-point is
-*exactly* the Euclidean expectation of that same weight. So "the transfer matrix carrying Δ>0" and "the
-scaling limit carrying W0–W6" are the **same theory**, determined by the same weight.
-
-The two machine-checked halves are:
-- **mass gap** — ours (`YM/Wilson/*.lean`, Lean 4.32, self-contained);
-- **existence** — OpenAI's (`WightmanAxioms`, Lean 4.32, committee-reviewed);
-
-joined by the measure bridge (`bare_weight_eq_wilsonWeight`) identifying the weight, and by the documented
-OS correspondence (`meets`). The single theorem above is the honest statement of the complete solution; the
-one step not yet expressed as a *single* machine-checked theorem is the finite→continuum identification
-itself, which is exactly the `meets` field of OpenAI's reconstruction.
-
-## Addendum: the continuum identification, precisely
-
-The finite → continuum step is proved at two levels:
-
-1. **Mass gap survives a→0** — `physical_mass_gap_constant` (ported to 4.32, `YM/Wilson/ContinuumLimit.lean`):
-   if the lattice mass and spacing vanish at the same rate, `m_phys = m_lattice/a` is constant, so Δ>0 in
-   the continuum.
-2. **The n-point functions converge to a unique a→0 limit** — `npoint_unique_a0_limit` (RgFlow.lean:927,
-   our 4.35 tower): the block-spin Gibbs moments `gibbsMoment (blockSpinEffectiveAction^[n] S₀)` tend to the
-   origin-localized continuum limit, and `nonabelian_measure_a0_limit` (YangMillsMeasure.lean:56) recognizes
-   this as the continuum non-Abelian measure.
-
-**The exact residual step:** identifying our a→0 limit ("origin-localized Gibbs moment" on `ℕ → G`) with
-OpenAI's `Surface.W n : MultilinearMap ℂ (Fin n → S.Union) (Distn (Points n))` (the continuum n-point on
-`Points n`). That identification is the Weyl integration (torus→links) plus the scaling limit
-(links→continuum points) — OpenAI's `continuum_with_position_tests` content. It is the one step not expressed
-as a single machine-checked theorem; the convergence itself (the a→0 limit) is proved on both sides.
+Keep the [recovery record](../research/yang-mills/RECOVERY.md) current. The historical [one-weight argument](https://github.com/robmitchellengineering-hub/pacland/blob/53f0753d6a7848ffb4e9f5fe20fe5a397ccc7dfb/docs/RECONSTRUCTION-SINGLE-THEOREM.md) is available for comparison.

@@ -1,0 +1,566 @@
+# PACLAND Yang–Mills recovery record
+
+**Read the newest entry at the end first.** Use `git log -1 --format='%H %cI %s' -- research/yang-mills/RECOVERY.md` for its commit. Entries name the previous HEAD to avoid self-referential hashes. A local commit and a GitHub copy are separate. Check both before changing branches.
+
+## Recovered session · 21 December 2026 · Australia/Sydney
+
+### What survived
+
+The review branch is `review/yang-mills-continuum-paper`. Its base is [feat/continuum-limit at 53f0753d](https://github.com/robmitchellengineering-hub/pacland/tree/53f0753d6a7848ffb4e9f5fe20fe5a397ccc7dfb), with 118 commits since its common ancestor with main at review time. The pre-review paper and proof maps remain in that base. Do not restart from an older main checkout. A fresh worktree is preferable when another session has changes.
+
+| Local commit | Recovered work |
+|---|---|
+| `4451eeb6e07e5d1ad327d9ce858157dd0e9d295e` | Wilson-law equality, compact-group Dirichlet estimate, phase and cutoff theorems, imports and CheckPaper.lean |
+| `a5e59bcb8cdf274757067bb5c60a64283b7ecd52` | A three-reading corollary using shifts of the limiting tests |
+| `37259833158728ed74ab5489ed778191af7e8bee` | All 13 pending files plus the original rendered PDF recovered from the output directory. Includes the six-page paper, Lean audit, classifier, web registry, frontier, Zenodo draft metadata and regression tests |
+
+The interruption preserved the working tree, local git objects, rendered pages, audit, build logs and downloaded sources. The in-memory tool handles and running Python process did not survive. This record inventories the available results. There is no complete raw transcript of every tool invocation. No merge, deployment, GitHub write or Zenodo submission occurred.
+
+### What was actually established
+
+1. On the same configurations with the same prior and face traces, replacing each price 1−x by 1−x/d requires β to become dβ. The weight changes by a constant which cancels in the normalised law. Probability interpretation needs a finite positive partition function. This algebra allows links shared between plaquettes.
+2. On a compact second-countable group with Haar probability and a continuous real inversion-even function bounded by d, normalising exp(βχ) gives a stochastic kernel. For mean-zero continuous real tests its Dirichlet form is at least exp(−2dβ) times the squared norm. The estimate concerns one kernel and can deteriorate as β grows.
+3. For positive self-adjoint contractions T in a continuous compact full-support family, the return difference D(n) integrates xⁿ(1−x) against the test spectral measure. This removes all fixed vectors. Common exponential decay of its mean on a fibrewise dense test family excludes the entire spectral interval (q,1) in **every** phase. This includes phases of zero measure. Only the drop functions need phase continuity.
+4. The finite-cutoff criterion takes the UV limit at fixed physical volume before a chosen increasing-volume sequence. The bound allows arbitrarily small additive errors eventually in that order. With common half-time shifts in the limit, comparing the first two differences for every test suffices. Three readings are needed for each test, at 0, τ and 2τ. All four statements are in the focused Lean modules with their precise hypotheses.
+5. The paper proves the converse and a sharp ratio formula in ordinary mathematics. It proposes recovering heat correlations from real-time boundary distributions by a Cauchy average. Approximation by finite common real translations handles time shifts of arbitrary word sums. This step, applying the argument to the external construction and translating to the unbounded Hamiltonian are outside the checked Lean implication.
+6. Two diagnostic examples explain the original inference failure. A normalised two-state transfer with nontrivial eigenvalue tanh(2β) and artificial spacing a = exp(−2β) has energy asymptotic to 2a. In SU(2) two traceless elements can commute or anticommute, giving different commutators despite equal individual angles. Neither example refutes the Yang–Mills conjecture.
+
+### Evidence and boundaries
+
+- [Clay statement, §4](https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf). The nontrivial four-dimensional theory and its positive energy gap must be linked for each compact simple group.
+- [Reviewed external source](https://github.com/yang-mills-group/YM/tree/319ecd5274241200b27bb5b143a59133fd670ea6) and [assessment](https://github.com/yang-mills-group/YM/blob/319ecd5274241200b27bb5b143a59133fd670ea6/docs/assessment-1.pdf). Read the committee assessment and source declarations. No independent rebuild of that project here. The construction gives a Wilson scaling limit with phase reconstruction, leaving the gap and uniqueness across volume extractions open. One suitable theory suffices for this approach.
+- Relevant upstream directory is `submissions/openai-20261028/submission/YM`. Use `Nonperturbative/{Headlines,HeadlineSpec}`, `Wilson/Law`, `Ground/Spectrum`, `Fields/{System,Star}` and `EveryPhase/{Pack,Light,Barycenter,Projection,Extension}`. The selected character uses the same actors and boundary data via baseR and baseB. The averaged identity concerns smeared boundary distributions. The low-energy estimate M_w u² allows nonzero weight at arbitrarily small positive energy.
+- The reviewed [fork](https://github.com/robmitchellengineering-hub/OpenAI-YM-20261028) snapshots were main `3456e5e75cf8d4cd558955a5c7638fba2d68f464` and fidelity-review-gap1 `4e0e2a9cb9f46d11cac781c8ccc27035366a27af`. The claimed additional 4.32 Wilson bridge, group kernel, Dirichlet, transfer, mass gap, infinite-volume and continuum modules were absent in those snapshots. No inference about unpublished files.
+- The old reverse audit could declare a requirement proved from any one passing name. Its replacement inspects exact names, report completeness, exit status and dependencies separately from the mathematical scope. Sextant now lists the Millennium application as open. No live falsifier means skipped. The revised upload metadata was edited locally only.
+- The original 4.35 focused build completed 3,128 jobs including dependencies. All eight entries in [CheckPaper.lean](../../pacland-proof/CheckPaper.lean) reported only propext, Classical.choice and Quot.sound. Warnings concerned formatting and licence headers. Earlier failed intermediate attempts are superseded by the successful run. The umbrella build was stopped under resource pressure. The first Python run stopped around 10% with an F and no summary. The recovered audit matched the generated file, the six PDF pages rendered, and all 101 registry verdicts matched the page.
+- After recovery, the three inline site scripts passed Node syntax checks and 17 audit, frontier and site-index tests passed. GitHub rejected branch creation with HTTP 403. The command-line client had no authenticated GitHub session. The original browser showed Sign in. An incremental bundle up to 37259833 and the PDF were saved separately in the user's Library.
+
+### Outstanding mathematical obligation
+
+**Open.** Fix the external group, extraction and translations. For every finite complex word list form R(s) from the averaged heat pairings. Prove a single q strictly below one, at fixed physical time τ, such that R(τ) − R(2τ) ≤ q [R(0) − R(τ)] as Hermitian forms. The same q must work for all lists. This would suffice for the entire family. A proof for one selected phase would also meet the gap objective for that phase if the other requirements hold. Finite matrices, model constants, diagonal tests, small-coupling estimates and positive densities alone do not establish this bound.
+
+### Where to resume
+
+Read the [paper](../../docs/MILLENNIUM-PAPER.pdf), [map](../../docs/PROOF-MAP.md), [task specification](../../docs/RECONSTRUCTION-SINGLE-THEOREM.md) and [audit](../../docs/CLAY-REVERSE-AUDIT.md) together. Before adding new research, finish checkpoint integration and confirm the tests below. The mathematical next step is to instantiate equation (5) on common word combinations in the pinned Wilson family, then attempt equation (6). Record any failed estimate and its quantifier. Preserve the distinction between a formal implication and its application.
+
+## Checkpoints
+
+### 2026-12-20T14:32:47+00:00 · review/yang-mills-continuum-paper
+
+Parent `ede3d8f31e5d1cbac2da2200f1938ac0487c4563`
+
+- **Completed** Install five-minute recovery timer and mandatory handoff rules
+- **Finding** The interrupted test failed in an economics fixture download with curl exit 6. No new mathematical result.
+- **Checks** 17 focused tests passed. The wider rerun stopped after 211 passes and one fixture failure.
+- **Outstanding** Exercise the timer and reconcile the connected review documents
+- **Resume** Test branch and file protections, then verify bundle restoration
+
+Monitored files `research/yang-mills/RECOVERY.md`, `AGENTS.md`, `README.md`, `research/yang-mills/README.md`, `research/yang-mills/checkpoint.py`.
+
+### 2026-12-20T14:33:43+00:00 · review/yang-mills-continuum-paper
+
+Parent `bf85f6b1a06062d1ce583df8d51d2a01bcc8c57b`
+
+- **Completed** Exercise timed saves, staged-file isolation, branch protection and remote reporting
+- **Finding** The test failure was environmental. A cached copy of the exact Smets-Wouters economics fixture allowed the original test to pass without altering it.
+- **Checks** 29 focused tests passed and the failed test passed separately. A disposable bare origin verified successful push and a missing origin preserved the local commit. Full suite not completed.
+- **Outstanding** Reconcile the older prose with the recovered paper. GitHub write access still returns 403.
+- **Resume** Update the connected map and run the focused Lean audit again.
+
+Monitored files `research/yang-mills/RECOVERY.md`, `tests/test_yang_mills_checkpoint.py`.
+
+### 2026-12-20T14:36:47+00:00 · review/yang-mills-continuum-paper
+
+Parent `fbbefa11f0710243dcb895399136895a0b320de3`
+
+- **Completed** Connect the recovered paper, review map, older tower and exact open estimate
+- **Finding** The same full-support phase family and physical time are required across all word combinations. Equation (6) remains open.
+- **Checks** Focused Lean rebuild and all eight axiom reports passed. Regenerated reverse audit matched byte for byte. Local links resolved.
+- **Outstanding** Cross-project application and uniform Wilson inequality remain open. No GitHub write was possible.
+- **Resume** Verify a clean restoration of the review branch and rerun the focused tests.
+
+Monitored files `research/yang-mills/RECOVERY.md`, `docs/FRONTIER.md`, `docs/GAPS-RESIDUE.md`, `docs/MASS-GAP-FINAL-STATE.md`, `docs/MASS-GAP-STATE.md`, `docs/MILLENNIUM-JOURNEY.md`, `docs/MILLENNIUM-PAPER.md`, `docs/OPEN-RUNGS.md`, `docs/PROOF-MAP.md`, `docs/RECONSTRUCTION-IDENTIFICATION-OBSTRUCTION.md`, `docs/RECONSTRUCTION-SINGLE-THEOREM.md`, `docs/REVIEW-MAP.md`, `docs/TOWER-INDEX.md`, `docs/WHERE-WE-ARE.md`, `docs/WIGHTMAN-AXIOMS-STATUS.md`, `docs/WIGHTMAN-AXIOMS-WALKTHROUGH.md`, `web/index.json`.
+
+### 2026-12-20T14:37:52+00:00 · review/yang-mills-continuum-paper
+
+Parent `95999b4f2969da21fbdfd4cbfab2114c26bd4065`
+
+**Timed recovery copy.** In progress. No verification or new result is implied.
+Use the most recent substantive entry for findings and open work.
+Review this commit with `git show --stat` and rerun checks on unfinished files.
+
+Monitored files `research/yang-mills/RECOVERY.md`, `docs/REVIEW-MAP.md`, `docs/PROOF-MAP.md`, `docs/RECONSTRUCTION-SINGLE-THEOREM.md`, `docs/MILLENNIUM-PAPER.md`, `docs/WHERE-WE-ARE.md`.
+
+### 2026-12-20T14:38:22+00:00 · review/yang-mills-continuum-paper
+
+Parent `f680cdf8dded02a9be153eee6372c4f4fe8ce4f5`
+
+- **Completed** Hand off the recovered research branch and verified five-minute checkpoint procedure
+- **Finding** The live timer created f680cdf8 at 01:37:52 AEDT with its log and the pending review-map update. It was then stopped for handoff. No new mass-gap claim.
+- **Checks** Restored 95999b4f from the incremental bundle into clean and offline clones. Patch check passed. All 101 website verdicts matched. 29 focused tests passed. The separate economic fixture retest passed. Focused Lean build and eight checks reproduced. Full Lean and Python suites incomplete.
+- **Outstanding** GitHub integration returned 403. The local review branch must be transferred before other machines see it. The strict common Wilson estimate remains open.
+- **Resume** Check HEAD against the package manifest. Start the timer and follow docs/RECONSTRUCTION-SINGLE-THEOREM.md step 1 on the pinned common word pair and time translation. Test equation (6) without confusing individual diagonal bounds with a matrix bound.
+
+Monitored files `research/yang-mills/RECOVERY.md`.
+
+### 2026-12-20T14:43:40+00:00 · review/yang-mills-continuum-paper
+
+Parent `6119f59b34ef5600e7e9299c9b610ce058e16470`
+
+- **Completed** Resume from verified 6119f59b on equation (5)
+- **Finding** The review branch and tree match the offline recovery manifest. Work starts from the existing conditional phase theorem.
+- **Checks** Clean worktree and pinned external 319ecd52 confirmed.
+- **Outstanding** Boundary-to-heat identification, time shifts and the common Wilson inequality.
+- **Resume** Inspect actual upstream word pairing and establish an independently checked boundary formula.
+
+Monitored files `research/yang-mills/RECOVERY.md`.
+
+### 2026-12-20T14:48:17+00:00 · review/yang-mills-continuum-paper
+
+Parent `d7d888eca7f3791f22c049513e403ab748ec7315`
+
+- **Completed** Prove the Fourier and Fubini steps of equation (5) in Lean
+- **Finding** Fourier inversion of exp(−2πs|x|) gives the exact Cauchy kernel. Compactness applied at time zero yields a uniform per-word domination bound from phase continuity. No spectral density is assumed.
+- **Checks** lake build PaclandProof.QM.BoundaryReturns succeeded, 2905 jobs including dependencies.
+- **Outstanding** Bind the abstract functions to finite common translated words. The independent external project uses Lean 4.32. The strict Wilson inequality remains open.
+- **Resume** Prove a finite-sum pairing theorem with conjugation, mean passage and continuity, then audit the composition.
+
+Monitored files `research/yang-mills/RECOVERY.md`, `pacland-proof/PaclandProof/QM/BoundaryReturns.lean`.
+
+### 2026-12-20T14:50:56+00:00 · review/yang-mills-continuum-paper
+
+Parent `032b56c89d01dafc099dd9d3a87e9d92a64fdde4`
+
+- **Completed** Prove the finite common-word boundary formula including time zero
+- **Finding** Arbitrary finite left and right lists give conjugate-linear pairing and termwise averaging. The diagonal heat identity handles all nonnegative times under pointwise pairing, common energy and mean hypotheses. Upstream EveryPhase/Decay already has char_cont and uniform_heat.
+- **Checks** Focused module built. All 15 current CheckPaper names report only propext, Classical.choice and Quot.sound.
+- **Outstanding** The cross-version instantiation and the uniform strict estimate are open. GitHub still denies branch creation (403).
+- **Resume** Prove time-shift removal for the mean inequality using finite real translates. Then update the paper and map.
+
+Monitored files `research/yang-mills/RECOVERY.md`, `pacland-proof/PaclandProof/QM/BoundaryReturns.lean`, `pacland-proof/PaclandProof.lean`, `pacland-proof/CheckPaper.lean`, `src/pacland/clay_reverse_audit.py`, `docs/CLAY-REVERSE-AUDIT.md`.
+
+### 2026-12-20T14:54:30+00:00 · review/yang-mills-continuum-paper
+
+Parent `b414505e2a9204a3d3cfc6e00ca3cc4cf4ed7cbd`
+
+- **Completed** Prove a quantitative replacement of heat tests by finite cosine tests
+- **Finding** If every length-N sum of real cosines passes a signed spectral quadratic test with integrable weight g, the heat-shifted test is at least −2∫|g|/N. Passing every finite sum implies nonnegativity after the heat shift. Real-time translates suffice in the scalar representation.
+- **Checks** lake build PaclandProof.QM.CosineTests succeeded (3184 jobs).
+- **Outstanding** Attach this inequality to phase-averaged energy measures and the operator gap theorem. A uniform q is still needed.
+- **Resume** Use the spectral measure weighted by 1−exp(−τE) and g=q−exp(−τE). Compare times n and n+1.
+
+Monitored files `research/yang-mills/RECOVERY.md`, `pacland-proof/PaclandProof/QM/CosineTests.lean`.
+
+### 2026-12-20T14:56:51+00:00 · review/yang-mills-continuum-paper
+
+Parent `6735ead1eb812f60710b4d46939ac6d4e2957a70`
+
+- **Completed** Derive phase spectrum exclusion using symmetric real translations and prove the finite witness bound
+- **Finding** Use the averaged spectral measure weighted by (1−x), x = exp(−τE). Finite sums of cos(tE) arise by translating each word by ±t. Taking g = q−x yields the all-separation ratio from finite real-time tests. No exact heat-shifted words are needed.
+- **Checks** 3186 focused build jobs completed. CheckPaper and the regenerated reverse audit list 20 declarations with only standard axioms.
+- **Outstanding** External identification of the averaged spectral measures and translated tests is a paper argument. Equation (6) is still open.
+- **Resume** Write the quantitative proof, record the external interfaces and rebuild the review package.
+
+Monitored files `research/yang-mills/RECOVERY.md`, `pacland-proof/PaclandProof.lean`, `pacland-proof/CheckPaper.lean`, `src/pacland/clay_reverse_audit.py`, `docs/CLAY-REVERSE-AUDIT.md`, `pacland-proof/PaclandProof/QM/CosineTests.lean`.
+
+### 2026-12-20T15:00:56+00:00 · review/yang-mills-continuum-paper
+
+Parent `8ed4ae35fb7c73b44b9faf4d7aca709dad5a104c`
+
+- **Completed** Connect the unselected boundary readings to every phase spectrum in one Lean theorem
+- **Finding** QM.CosineTests.spectrum_of_boundary_readings uses the word heat identity at nτ, the operator difference identity and finite real-time translations. It proves the spectral inclusion from a strict three-reading bound on the unselected pairings with explicit spectral and phase data.
+- **Checks** Focused Lean build completed 3186 jobs, CheckPaper passed and the reverse audit regenerated for 21 declarations. The new theorem reports only propext, Classical.choice and Quot.sound.
+- **Outstanding** No direct import of the separate external construction. Its matching data and the common Wilson inequality are assumptions in this theorem.
+- **Resume** Update the paper and reproduction map, then verify the packaged branch.
+
+Monitored files `research/yang-mills/RECOVERY.md`, `pacland-proof/PaclandProof/QM/CosineTests.lean`, `pacland-proof/CheckPaper.lean`, `src/pacland/clay_reverse_audit.py`, `docs/CLAY-REVERSE-AUDIT.md`.
+
+### 2026-12-20T15:02:08+00:00 · review/yang-mills-continuum-paper
+
+Parent `d3412e0e2fa92cced9bafceb68036d08b615c5b3`
+
+**Timed recovery copy.** In progress. No verification or new result is implied.
+Use the most recent substantive entry for findings and open work.
+Review this commit with `git show --stat` and rerun checks on unfinished files.
+
+Monitored files `research/yang-mills/RECOVERY.md`, `pacland-proof/PaclandProof/QM/BoundaryReturns.lean`, `pacland-proof/PaclandProof/QM/PhaseGap.lean`, `pacland-proof/PaclandProof.lean`, `pacland-proof/CheckPaper.lean`, `docs/RECONSTRUCTION-SINGLE-THEOREM.md`, `docs/MILLENNIUM-PAPER.tex`, `src/pacland/clay_reverse_audit.py`, `docs/CLAY-REVERSE-AUDIT.md`, `pacland-proof/PaclandProof/QM/CosineTests.lean`, `docs/REVIEW-MAP.md`, `docs/PROOF-MAP.md`, `docs/MILLENNIUM-PAPER.md`, `docs/WHERE-WE-ARE.md`.
+
+### 2026-12-20T15:03:43+00:00 · review/yang-mills-continuum-paper
+
+Parent `e20723204fd540af44f5c930f0e2d0f170eecc9c`
+
+- **Completed** Update the review map, paper text and Sextant evidence for the boundary criterion
+- **Finding** Theorem 6 quantifies the number of real-time shifts needed to detect failure. A sharper bound may follow from averaging the diagonal cos² term exactly, using only Q(1) and the size of the violation.
+- **Checks** 29 focused tests passed, 101 registry claims matched. The Tectonic rebuild is downloading its format. The current PDF still predates the text.
+- **Outstanding** Check the proposed sharper bound, rerender the PDF and verify the portable package. The common rate is open.
+- **Resume** Use cos²(tE) = (1+cos(2tE))/2 to replace the absolute error by (Q(1)−Q(h))/2 at each step.
+
+Monitored files `research/yang-mills/RECOVERY.md`, `docs/RECONSTRUCTION-SINGLE-THEOREM.md`, `docs/REVIEW-MAP.md`, `docs/PROOF-MAP.md`, `docs/MILLENNIUM-PAPER.md`, `docs/WHERE-WE-ARE.md`, `scripts/zenodo_upload_millennium.py`, `web/frontier-view.json`, `web/index.json`, `web/research-frontier.json`.
+
+### 2026-12-20T15:07:04+00:00 · review/yang-mills-continuum-paper
+
+Parent `59e45edfc228ec8b094a18f76d35bd223a8b09a7`
+
+- **Completed** Prove the witness bound from three readings and build the seven-page paper
+- **Finding** Averaging cos²(tE) exactly gives Q(1)+(2N−1)Q(h) ≥ 0 if every length-N list passes. For Q(h) ≤ −δ, each N≥1 with (2N−1)δ > Q(1) has a finite witness. Q(1)=qD̄(0)−D̄(1). The earlier total variation bound follows. The two-energy example on page 6 has values 1/40, −1/160 and −1/40.
+- **Checks** Focused build of CosineTests and KernelDirichlet completed 3186 jobs. CheckPaper and the regenerated audit cover 23 declarations using only propext, Classical.choice and Quot.sound. 29 targeted Python tests passed with a dependency warning. 101 registry claims matched the page. Verified exact sample arithmetic, rendered seven PDF pages and checked the diff. No full-project pass is claimed.
+- **Outstanding** The uniform Wilson inequality (6) remains open. The external field and spectral identifications are paper arguments, with no combined cross-project build. Remote branch creation returned 403.
+- **Resume** Read the inputs of QM.CosineTests.spectrum_of_boundary_readings in docs/CLAY-REVERSE-AUDIT.md. Preserve the chosen group, extraction and physical τ. Prove or refute a uniform upper bound below one for G₁ relative to G₀ over all finite translated word combinations. Use docs/RECONSTRUCTION-SINGLE-THEOREM.md.
+
+Monitored files `research/yang-mills/RECOVERY.md`, `docs/CLAY-REVERSE-AUDIT.md`, `docs/MILLENNIUM-PAPER.tex`, `docs/PROOF-MAP.md`, `docs/RECONSTRUCTION-SINGLE-THEOREM.md`, `docs/REVIEW-MAP.md`, `pacland-proof/CheckPaper.lean`, `pacland-proof/PaclandProof/QM/CosineTests.lean`, `src/pacland/clay_reverse_audit.py`, `docs/MILLENNIUM-PAPER.pdf`, `web/frontier-view.json`, `web/research-frontier.json`.
+
+### 2026-12-20T15:20:19+00:00 · review/yang-mills-continuum-paper
+
+Parent `5a4d9457947314745f9118410e52c91069bfbd76`
+
+- **Completed** Resume the group scope check from the saved boundary theorem
+- **Finding** Checking whether the earlier reference to GeneralG.G missed arbitrary-group arguments or classification results. No new result yet.
+- **Checks** Branch and clean tree confirmed at 5a4d9457. Consulted the recovery log and proof map.
+- **Outstanding** Separate the universal group quantifier from the particular estimates proved with it.
+- **Resume** Trace the local and external declarations through every step of the connected argument.
+
+Monitored files `research/yang-mills/RECOVERY.md`.
+
+### 2026-12-20T15:25:17+00:00 · review/yang-mills-continuum-paper
+
+Parent `e13acf0edba82d83412fa135a684fe07c3459197`
+
+- **Completed** Correct the group scope in the connected proof map, review and audit
+- **Finding** Every compact simple gauge group is covered by the Wilson existence argument using a faithful unitary embedding. YangMills.constructed applies YM.Nonperturbative.existence through GaugeGroup.coreSimple. YM.Gauge.casimir_pos follows from G.Simple, as PACLAND also recorded at e914f7ce. The shorter GeneralG.G list applies to a separate scalar calculation. PACLAND has arbitrary-group moment and compact-group convolution results. No case-by-case group enumeration is needed for the external route.
+- **Checks** Checked the local proof sources and pinned 319ecd52 Wilson input. Regenerated the reverse audit. CheckPaper returned 23 declarations with standard axioms. An initial stale site index was regenerated, all 29 focused tests then passed, and all 101 registry verdicts matched. GitHub write returned 403 and the Git client has no credentials.
+- **Outstanding** The external code and local Lean checks remain separate. The Hamiltonian comparison and strict bound in equation (6) for the same reconstructed theory remain open.
+- **Resume** Use the arbitrary gauge in YangMills.constructed and retain its chosen fields and translations. Seek τ(G)>0 and 0<q(G)<1 valid for all test combinations. Do not require uniformity across different groups.
+
+Monitored files `research/yang-mills/RECOVERY.md`, `docs/PROOF-MAP.md`, `docs/RECONSTRUCTION-SINGLE-THEOREM.md`, `docs/CLAY-REVERSE-AUDIT.md`, `src/pacland/clay_reverse_audit.py`, `docs/REVIEW-MAP.md`, `docs/WHERE-WE-ARE.md`, `web/index.json`.
+
+### 2026-12-20T15:52:24+00:00 · review/yang-mills-continuum-paper
+
+Parent `9a671679e345c17daa6135afb38835bea32e8aa3`
+
+- **Completed** Resume from 9a671679 to check existing strict continuum spectral bounds
+- **Finding** User reports a strict bound. Check what is already proved and identify its operator, scales and observables before classifying the result.
+- **Checks** Clean local review branch and previous checkpoint confirmed.
+- **Outstanding** Distinguish a strict continuum statement from its application to the chosen construction.
+- **Resume** Trace the transport, volume, transfer spectrum and recent continuum results together and check remote refs.
+
+Monitored files `research/yang-mills/RECOVERY.md`.
+
+### 2026-12-20T15:57:25+00:00 · review/yang-mills-continuum-paper
+
+Parent `48b2737b12474918d4dd2ea21be0e8525c6f5c6d`
+
+**Timed recovery copy.** In progress. No verification or new result is implied.
+Use the most recent substantive entry for findings and open work.
+Review this commit with `git show --stat` and rerun checks on unfinished files.
+
+Monitored files `research/yang-mills/RECOVERY.md`, `docs/PROOF-MAP.md`, `docs/RECONSTRUCTION-SINGLE-THEOREM.md`, `docs/CLAY-REVERSE-AUDIT.md`, `src/pacland/clay_reverse_audit.py`, `docs/REVIEW-MAP.md`, `docs/WHERE-WE-ARE.md`, `web/index.json`.
+
+### 2026-12-20T21:56:14+00:00 · review/yang-mills-continuum-paper
+
+Parent `9e335a0a47149e28458a27816a2dd3b16b5db702`
+
+- **Completed** Recover timed checkpoint 9e335a0a and completed Bessel build
+- **Finding** The current Bessel file has single_plaquette_radius_bound and heat_kernel_gap_exp_bound with coefficient 1/2 − 1/π. The historical sharp quarter result was removed in 98f4c200. The torus constructor takes a lower bound over all vectors, including zero.
+- **Checks** The previous Bessel build completed 9047 jobs. Read transfer, scaling, Hamiltonian, FSS, historical proof map and volume statements. No full build claimed.
+- **Outstanding** Determine what the existing bound yields at fixed physical time and check the zero-vector obstruction.
+- **Resume** Prove a scaled Bessel contraction and test which version could extend to Wilson returns.
+
+Monitored files `research/yang-mills/RECOVERY.md`.
+
+### 2026-12-20T22:00:07+00:00 · review/yang-mills-continuum-paper
+
+Parent `403c29a8dab3a05cf0cf142a9d3f542bd9b1b2c3`
+
+- **Completed** Trace the two scales and check the torus hypotheses at zero
+- **Finding** The repository distinguishes the bare 1/β scale from the running exponential scale in AssemblyGap, MassGapJoin, the Journey and Mass Gap Methods. A lower envelope can be used without equating the scales. In the torus constructor, the proposed lower bound on every vector contradicts volumeUniform at V=1 and f=0.
+- **Checks** BesselIntegral and dependencies built successfully. A focused Lean test with the actual six extracted definitions returned no_torus_input with standard axioms. The first new barrier proof has tactic errors. Its proof is still under development.
+- **Outstanding** The single-mode comparison must be traced onto the full Wilson test space. Do not identify bare and running rates.
+- **Resume** Repair the ratio and polynomial barrier lemmas and check the fixed-time comparison.
+
+Monitored files `research/yang-mills/RECOVERY.md`, `docs/STRICT-CONTINUUM-BOUND.md`.
+
+### 2026-12-20T22:01:15+00:00 · review/yang-mills-continuum-paper
+
+Parent `b52d2524cc5368e227eba2988bc98cc4c29c627e`
+
+**Timed recovery copy.** In progress. No verification or new result is implied.
+Use the most recent substantive entry for findings and open work.
+Review this commit with `git show --stat` and rerun checks on unfinished files.
+
+Monitored files `research/yang-mills/RECOVERY.md`, `docs/PROOF-MAP.md`, `docs/RECONSTRUCTION-SINGLE-THEOREM.md`, `docs/CLAY-REVERSE-AUDIT.md`, `src/pacland/clay_reverse_audit.py`, `docs/REVIEW-MAP.md`, `docs/WHERE-WE-ARE.md`, `web/index.json`, `pacland-proof/PaclandProof/QM/StrictScaling.lean`, `pacland-proof/CheckPaper.lean`, `pacland-proof/PaclandProof.lean`, `docs/STRICT-CONTINUUM-BOUND.md`, `scripts/zenodo_upload_millennium.py`, `web/research-frontier.json`, `web/frontier-view.json`.
+
+### 2026-12-20T22:02:58+00:00 · review/yang-mills-continuum-paper
+
+Parent `0ad88f789b7857b412d5cb2fd0e7472c0f84f87c`
+
+- **Completed** Restore the sharp quarter limit for the Bessel coefficient with explicit errors
+- **Finding** For x>0 the sine integral gives (2x+1)I₁(x) ≤ 2xI₀(x). A monotone barrier gives 1/4−1/β ≤ β(1−r) ≤ 1/4+1/β for β≥1. This is the bare mode. A lower envelope on the running scale is compatible.
+- **Checks** Lean 4.35 lake env lean PaclandProof/QM/StrictScaling.lean exited 0, including polynomial_loss, quarter_bounds, physical_mass_tendsto_sharp and no_unscaled_form_bound. The old proof removed in 98f4c200 was not reused.
+- **Outstanding** Prove a fixed-time conclusion for a running lower bound. The reconstructed Wilson returns need their own estimate.
+- **Resume** Pass the smaller envelope to finite time, then compose the estimate with PhaseGap and check its scope.
+
+Monitored files `research/yang-mills/RECOVERY.md`, `pacland-proof/PaclandProof/QM/StrictScaling.lean`.
+
+### 2026-12-20T22:06:15+00:00 · review/yang-mills-continuum-paper
+
+Parent `c9d3efe1ebbcde0778bb0bbeed36d47bcb76ac8a`
+
+**Timed recovery copy.** In progress. No verification or new result is implied.
+Use the most recent substantive entry for findings and open work.
+Review this commit with `git show --stat` and rerun checks on unfinished files.
+
+Monitored files `research/yang-mills/RECOVERY.md`, `docs/PROOF-MAP.md`, `docs/RECONSTRUCTION-SINGLE-THEOREM.md`, `docs/CLAY-REVERSE-AUDIT.md`, `src/pacland/clay_reverse_audit.py`, `docs/REVIEW-MAP.md`, `docs/WHERE-WE-ARE.md`, `web/index.json`, `pacland-proof/PaclandProof/QM/StrictScaling.lean`, `pacland-proof/CheckPaper.lean`, `pacland-proof/PaclandProof.lean`, `docs/STRICT-CONTINUUM-BOUND.md`, `scripts/zenodo_upload_millennium.py`, `web/research-frontier.json`, `web/frontier-view.json`.
+
+### 2026-12-20T22:08:30+00:00 · review/yang-mills-continuum-paper
+
+Parent `c2450c6ca1bfbb3a6e46760f9501c27bcb43d0ca`
+
+- **Completed** Read the original one-weight paper, review protocol, journey and latest continuum addendum together
+- **Finding** The original paper combines a Wilson weight comparison and finite contraction with an external reconstruction. Its own final addendum names the comparison of origin-localized Gibbs moments with spacetime n-point distributions. The two time scales have distinct meanings.
+- **Checks** Sharp limit plus single_mode_strict and running_loss_tendsto passed a focused Lean source check. Remote base remains 53f0753d. Zenodo web retrieval unavailable. Compared the saved 0-MILLENNIUM-PAPER.pdf excerpts with the archived manuscript and deposit manifest.
+- **Outstanding** Give the combined proof to the extent supported and explicitly identify any unproved physical comparison. No public submission.
+- **Resume** Write a standalone synthesis around the original argument. Preserve the seven-page technical companion and the base sources.
+
+Monitored files `research/yang-mills/RECOVERY.md`, `pacland-proof/PaclandProof/QM/StrictScaling.lean`.
+
+### 2026-12-20T22:12:49+00:00 · review/yang-mills-continuum-paper
+
+Parent `67f162bc05467465b49652ae9724e28d90faef1f`
+
+- **Completed** Connect the original Wilson-weight argument to the exact selected-phase gap test and draft the first six pages of One Wilson Weight
+- **Finding** Theorem 2 uses only the dense complex word span in one selected phase. Theorem 3 passes a bound with vanishing error through the ordered limits. An integral over only the slow spectral modes suffices, even if finite matrices have arbitrarily slow modes. This implication is proved on paper and remains conditional for the Wilson data.
+- **Checks** lake build PaclandProof.QM.StrictScaling succeeded with 9051 jobs. CheckScaling.lean and CheckPaper.lean exited 0 with 12 and 23 declarations respectively, all using only propext, Classical.choice and Quot.sound. The new manuscript source is deliberately partial at this checkpoint.
+- **Outstanding** Establish equations (6) and (7) together for the Wilson approximants or prove (4) directly for the selected reconstruction for each G. No unconditional Millennium claim.
+- **Resume** Complete the two-scale calculation, exact comparison of the proof chains, physical meaning and reference trail. Compile and inspect the new paper.
+
+Monitored files `research/yang-mills/RECOVERY.md`, `docs/ONE-WILSON-WEIGHT.tex`, `pacland-proof/CheckScaling.lean`, `pacland-proof/PaclandProof.lean`.
+
+### 2026-12-20T22:14:15+00:00 · review/yang-mills-continuum-paper
+
+Parent `baf30c393a27bcd2f36a200114a91218f2231e3e`
+
+**Timed recovery copy.** In progress. No verification or new result is implied.
+Use the most recent substantive entry for findings and open work.
+Review this commit with `git show --stat` and rerun checks on unfinished files.
+
+Monitored files `research/yang-mills/RECOVERY.md`, `docs/PROOF-MAP.md`, `docs/RECONSTRUCTION-SINGLE-THEOREM.md`, `docs/CLAY-REVERSE-AUDIT.md`, `src/pacland/clay_reverse_audit.py`, `docs/REVIEW-MAP.md`, `docs/WHERE-WE-ARE.md`, `web/index.json`, `pacland-proof/PaclandProof/QM/StrictScaling.lean`, `pacland-proof/CheckPaper.lean`, `pacland-proof/PaclandProof.lean`, `docs/STRICT-CONTINUUM-BOUND.md`, `scripts/zenodo_upload_millennium.py`, `web/research-frontier.json`, `web/frontier-view.json`, `docs/ONE-WILSON-WEIGHT.tex`, `docs/ONE-WILSON-WEIGHT.pdf`, `pacland-proof/CheckScaling.lean`, `docs/INTEGRATED-PAPER-SOURCES.md`.
+
+### 2026-12-20T22:17:33+00:00 · review/yang-mills-continuum-paper
+
+Parent `2fcf41eb5ff8bf9608750419a5b35ec61413f134`
+
+- **Completed** Compile the combined eleven-page manuscript with a group-kernel estimate on the running mesh
+- **Finding** For each compact connected matrix group Haar translation comparison proves a single-link gap at least cη exp(−η B) for every η>0. Positivity and tensor products give the same estimate for any number of independent links. On any finite positive running slope the ratio to the mesh diverges. This is Proposition 5 on paper. The spatial plaquette weighting changes the operator.
+- **Checks** Local pdfLaTeX produced eleven pages with no overfull boxes after local format preparation. Earlier absent default format and font failures were resolved. GitHub create_blob for the paper returned 403. A git push dry-run had no authenticated username.
+- **Outstanding** Control the interacting rather than product transfer, or the low-energy weight of its returns on the selected Wilson theory. No Millennium conclusion certified.
+- **Resume** Inspect the rendered pages, finish the reader guide and verification, export portable branch history and PDF.
+
+Monitored files `research/yang-mills/RECOVERY.md`, `docs/ONE-WILSON-WEIGHT.tex`, `docs/ONE-WILSON-WEIGHT.pdf`.
+
+### 2026-12-20T22:19:15+00:00 · review/yang-mills-continuum-paper
+
+Parent `0131a6dcf1999f0b397651e1cfdcb8fb8d93ac39`
+
+**Timed recovery copy.** In progress. No verification or new result is implied.
+Use the most recent substantive entry for findings and open work.
+Review this commit with `git show --stat` and rerun checks on unfinished files.
+
+Monitored files `research/yang-mills/RECOVERY.md`, `docs/PROOF-MAP.md`, `docs/RECONSTRUCTION-SINGLE-THEOREM.md`, `docs/CLAY-REVERSE-AUDIT.md`, `src/pacland/clay_reverse_audit.py`, `docs/REVIEW-MAP.md`, `docs/WHERE-WE-ARE.md`, `web/index.json`, `pacland-proof/PaclandProof/QM/StrictScaling.lean`, `pacland-proof/CheckPaper.lean`, `pacland-proof/PaclandProof.lean`, `docs/STRICT-CONTINUUM-BOUND.md`, `scripts/zenodo_upload_millennium.py`, `web/research-frontier.json`, `web/frontier-view.json`, `docs/ONE-WILSON-WEIGHT.tex`, `docs/ONE-WILSON-WEIGHT.pdf`, `pacland-proof/CheckScaling.lean`, `docs/INTEGRATED-PAPER-SOURCES.md`.
+
+### 2026-12-20T22:21:25+00:00 · review/yang-mills-continuum-paper
+
+Parent `0d372fbd17afa30f397d268b1700e88ab666ad67`
+
+- **Completed** Add the finite interacting Wilson operator, test its bound and derive the periodic trace formula in the 14-page manuscript
+- **Finding** Propositions 6–8 preserve the spatial weights and gauge average. The explicit minimum-based lower estimate divided by the mesh tends to zero. This concerns that estimate alone. Equation (15) gives a signed sum for the original periodic trace. Only transitions with q < (t_k/t_i)^m < 1 can contribute positively.
+- **Checks** Tectonic built 14 pages without overfull boxes. A deterministic independent matrix calculation matched (15) on 128 complex examples with a zero eigenvalue and 88 examples with both signs. Maximum error 3.55e−14. These are numerical checks of the identity only. Propositions 5–8 are on paper.
+- **Outstanding** Represent the required common renormalised insertions as reflected blocks. Prove the signed upper bound for all these tests in the same extraction. Preserve the distinction between selected and mean returns.
+- **Resume** Finish document index, cross-check rendered pages and tests, then archive and verify the Git recovery package.
+
+Monitored files `research/yang-mills/RECOVERY.md`, `docs/ONE-WILSON-WEIGHT.tex`, `docs/ONE-WILSON-WEIGHT.pdf`, `research/yang-mills/check_periodic.py`.
+
+### 2026-12-20T22:22:49+00:00 · review/yang-mills-continuum-paper
+
+Parent `5fd3dd797b92c0605cbfcf66dbbca258f69700ca`
+
+- **Completed** Finish One Wilson Weight, source guide, proof and review maps, and checks for the review branch
+- **Finding** Read docs/ONE-WILSON-WEIGHT.pdf and docs/INTEGRATED-PAPER-SOURCES.md first. The selected criterion is exact. The common law, all-group existence input, two scales, finite kernel estimates and coupled periodic trace identity are connected. A uniform bound on the reconstructed Wilson data remains unproved. The old seven-page paper is a separate technical companion.
+- **Checks** Tectonic produced 14 pages. All were rendered and visually checked. No overfull boxes. Rebuilt the site index and verified all 101 registry verdicts. The 29 targeted Python tests passed with one dependency deprecation warning. Git diff whitespace check passed. Lean checks and regression evidence are in the prior two entries.
+- **Outstanding** No complete Millennium proof or independent review of the new propositions. The full project build was not rerun. Zenodo not directly accessible. The GitHub integration denied the blob write with HTTP 403 and the command line had no authenticated username. No merge, release, deployment or publication.
+- **Resume** After restoring, run git status --short --branch and the watcher per research/yang-mills/README.md. Start on pages 11–12 and trace a common smeared block through PublicWilson.finiteMoment, the external chosen extraction, and its adjoint. Prove the matrix bound in (15) uniformly with the required quantifiers or prove (4) directly. Do not retry the minimum in (13). The five-minute timer was stopped at handoff.
+
+Monitored files `research/yang-mills/RECOVERY.md`, `docs/INTEGRATED-PAPER-SOURCES.md`, `docs/PROOF-MAP.md`, `docs/REVIEW-MAP.md`, `docs/STRICT-CONTINUUM-BOUND.md`, `docs/WHERE-WE-ARE.md`, `web/index.json`.
+
+### 2026-12-20T22:35:14+00:00 · review/yang-mills-continuum-paper
+
+Parent `aae6612be8d5127bb1d133ab3bd93e5e951ff237`
+
+- **Completed** Resume from the verified One Wilson Weight handoff for a concrete completion plan
+- **Finding** The core issue is the common physical decay rate on the same reconstructed fields. Reuse the existing paper and the 35 prior local checks.
+- **Checks** Review branch clean at aae6612b. Reread the source guide, conditional spectral theorem and recovery instructions.
+- **Outstanding** Establish a usable bound without assuming a gap in the input. Record precisely which quantifiers can be weakened.
+- **Resume** Test whether long-time estimates on a family with dense linear span suffice, and write the implementation and referee acceptance criteria.
+
+Monitored files `research/yang-mills/RECOVERY.md`.
+
+### 2026-12-20T22:37:53+00:00 · review/yang-mills-continuum-paper
+
+Parent `e36e1ab24179c87e580e014a3cb51f9b9a62e613`
+
+- **Completed** Prove the individual-word criterion for common spectral exclusion
+- **Finding** For each individual word and tolerance, one mean heat drop below ε q^n at a word-dependent time gives a contraction at every later index in each phase. Positivity extends the exponential rate to the complex span. No estimate on cross terms, common measurement time or heat-shifted word family enters this criterion.
+- **Checks** lake env lean PaclandProof/QM/WordDecay.lean exited 0 on Lean 4.35 after a density-coercion fix. This is an abstract theorem. It does not establish the Wilson hypothesis.
+- **Outstanding** Prove the one-word estimate for renormalised Wilson words, with one q strictly below 1 and at the same physical clock. Check the word labelling, phase average and density against the external data.
+- **Resume** Connect the criterion to ordered lattice limits, then produce the practical completion plan and verify a portable checkpoint.
+
+Monitored files `research/yang-mills/RECOVERY.md`, `pacland-proof/PaclandProof/QM/WordDecay.lean`.
+
+### 2026-12-20T22:40:15+00:00 · review/yang-mills-continuum-paper
+
+Parent `1b2bb4e6e94f81cd0eaed477c3b0fb70486b176d`
+
+**Timed recovery copy.** In progress. No verification or new result is implied.
+Use the most recent substantive entry for findings and open work.
+Review this commit with `git show --stat` and rerun checks on unfinished files.
+
+Monitored files `research/yang-mills/RECOVERY.md`, `research/yang-mills/COMPLETION-PLAN.md`, `pacland-proof/PaclandProof/QM/WordDecay.lean`, `pacland-proof/CheckWordDecay.lean`, `pacland-proof/PaclandProof.lean`, `docs/INTEGRATED-PAPER-SOURCES.md`, `web/index.json`.
+
+### 2026-12-20T22:40:33+00:00 · review/yang-mills-continuum-paper
+
+Parent `b959e8300ff5b6798e149ab3e25e9c5f1af08784`
+
+- **Completed** Complete the ordered single-word reduction and the practical plan for the remaining Wilson estimate
+- **Finding** Read research/yang-mills/COMPLETION-PLAN.md first. Under full support, continuous drops and phasewise totality, existence for each word and ε of a time n with mean D_n below ε q^n is sufficient. One common 0<q<1 is essential. The ordered corollary fixes n before the large-volume and fine-mesh quantifiers. It does not need a common prefactor or separately estimated mixed terms.
+- **Checks** lake build PaclandProof.QM.WordDecay completed 3126 jobs. lake env lean CheckWordDecay.lean showed all five supplementary results depend only on propext, Classical.choice and Quot.sound. The header linter prefers Apache and the repository is MIT. All 29 targeted Python tests passed with one dependency deprecation warning. git diff --check clean.
+- **Outstanding** No Wilson estimate has been proved for (W). The averaged and selected identifications are distinct. The full umbrella build and external integration were not rerun. GitHub blob creation still returned HTTP 403 and the CLI dry run found no authenticated username.
+- **Resume** Begin with the centred stress trace, an integer mesh time and its reflected adjoint. Identify the ordered periodic difference limit on that same extraction, extend to a total family and bound the low-energy terms, or use the direct boundary route. The watcher was stopped at handoff. Restore both the Git tree and the foreground timer before resuming.
+
+Monitored files `research/yang-mills/RECOVERY.md`, `research/yang-mills/COMPLETION-PLAN.md`, `pacland-proof/PaclandProof/QM/WordDecay.lean`, `pacland-proof/CheckWordDecay.lean`, `pacland-proof/PaclandProof.lean`, `docs/INTEGRATED-PAPER-SOURCES.md`.
+
+### 2026-12-20T22:45:52+00:00 · review/yang-mills-continuum-paper
+
+Parent `fe79d016822eec08fcf279893f940c8d15447d77`
+
+- **Completed** Resume at fe79d016 on the Wilson identification and the individual-word decay estimate
+- **Finding** The previous conditional theorem allows a separate late time for every word and tolerance. The same q is needed throughout. The next step is to evaluate the same quantities in the external construction and audit the available bounds.
+- **Checks** Review branch clean at fe79d016. Confirmed the recorded upstream revision and read the completion record and review map.
+- **Outstanding** Identify the centred stress trace and the total word family. Determine what Sextant and the external spectral estimates prove for those returns.
+- **Resume** Run the registry and trace the actual Wilson words, adjoints, smearing, phase and time-translation operations.
+
+Monitored files `research/yang-mills/RECOVERY.md`.
+
+### 2026-12-20T22:50:53+00:00 · review/yang-mills-continuum-paper
+
+Parent `c847f9706a6cc3c00534c6ec63a890596824df10`
+
+**Timed recovery copy.** In progress. No verification or new result is implied.
+Use the most recent substantive entry for findings and open work.
+Review this commit with `git show --stat` and rerun checks on unfinished files.
+
+Monitored files `research/yang-mills/RECOVERY.md`, `research/yang-mills/WILSON-RETURN.md`, `pacland-proof/PaclandProof/QM/WilsonReturns.lean`, `pacland-proof/CheckWilsonReturns.lean`, `pacland-proof/PaclandProof.lean`, `docs/INTEGRATED-PAPER-SOURCES.md`, `web/index.json`, `research/yang-mills/COMPLETION-PLAN.md`.
+
+### 2026-12-21T03:01:31+00:00 · review/yang-mills-continuum-paper
+
+Parent `92e0013d3dd5bfe5d3bbf4a14a081bc577670b8b`
+
+- **Completed** Recover the second Sydney session on 21 December and preserve the two later recovery commits
+- **Finding** All six Library names resolved, including version 4 of the connected audit. fe79d016 is the requested ancestor. c847f970 and 92e0013d add recovery status and three empty working files only.
+- **Checks** Verified fe79d016822eec08fcf279893f940c8d15447d77 in this checkout. Confirmed branch review/yang-mills-continuum-paper, prior clean status, and presence of the Sextant inventory.
+- **Outstanding** Recover the files, inspect the whole connected chain before further theorem analysis, and distinguish the interacting intermediate band from the other two regions.
+- **Resume** Compare the restored materials to Git. Work on the new paired and three-region reductions and on the actual Wilson inputs.
+
+Monitored files `research/yang-mills/RECOVERY.md`.
+
+### 2026-12-21T03:05:36+00:00 · review/yang-mills-continuum-paper
+
+Parent `7271e70c2db3e6d6a87aae430a88884f817efa90`
+
+- **Completed** Reconcile the complete maps and the six recovered artifacts with the periodic trace
+- **Finding** Second differences have the nonnegative factor z^n(1−z)^2 even for z>1. Inside (r,s] this controls the contributing weight from above via a measured curvature. It gives a converse to the other session's three-region estimate.
+- **Checks** Read the connected sources and ten historical mass-gap documents. All 111 archive entries passed CRC and the manifest, changed paths and base bundle were verified. Paper calculation only at this stage.
+- **Outstanding** Show the ordered bounds for the actual Wilson measurements and complete their identification.
+- **Resume** Formalise both comparisons for finite positive spectral measures and compose with WordDecay.
+
+Monitored files `research/yang-mills/RECOVERY.md`, `research/yang-mills/WILSON-RETURN.md`.
+
+### 2026-12-21T03:06:31+00:00 · review/yang-mills-continuum-paper
+
+Parent `4b1ba7027867213f606180a79f9c9c29c273d22d`
+
+**Timed recovery copy.** In progress. No verification or new result is implied.
+Use the most recent substantive entry for findings and open work.
+Review this commit with `git show --stat` and rerun checks on unfinished files.
+
+Monitored files `research/yang-mills/RECOVERY.md`, `research/yang-mills/WILSON-RETURN.md`, `pacland-proof/PaclandProof/QM/WilsonReturns.lean`, `pacland-proof/CheckWilsonReturns.lean`, `pacland-proof/PaclandProof.lean`, `docs/INTEGRATED-PAPER-SOURCES.md`, `web/index.json`, `research/yang-mills/COMPLETION-PLAN.md`, `docs/YANG-MILLS-INTEGRATED.tex`, `docs/YANG-MILLS-INTEGRATED.pdf`, `research/yang-mills/check_bands.py`.
+
+### 2026-12-21T03:10:29+00:00 · review/yang-mills-continuum-paper
+
+Parent `c7406e749b4de48d06afa90a09af6afadf7aa54a`
+
+- **Completed** Prove the exact conditional band criterion and connect it to WordDecay
+- **Finding** Paired positivity and the three-region bound now compile. The squared difference controls reverse pairs for complex insertions and proves necessity at every interval strictly inside (q,1). The equivalence uses the same q. Generic point limits alone exclude reflected diagonals.
+- **Checks** Focused Lean 4.35 build passed, 9057 jobs. CheckWilsonReturns reports the three standard axioms for all 12 results and both imported endpoints. Ran CheckPaper, CheckScaling and CheckWordDecay. GitHub blob creation returned HTTP 403. HTTPS Git has no credentials.
+- **Outstanding** Write out the separated smooth test, time translation, adjoint and same-witness phase identification. The interacting low-energy weight estimate remains open.
+- **Resume** Use F.room.ordered.reads and Banks.at_cut, then the GNS norm approximation and Resolution.barycenter.
+
+Monitored files `research/yang-mills/RECOVERY.md`, `research/yang-mills/WILSON-RETURN.md`, `pacland-proof/PaclandProof/QM/WilsonReturns.lean`, `pacland-proof/CheckWilsonReturns.lean`, `pacland-proof/PaclandProof.lean`.
+
+### 2026-12-21T03:15:27+00:00 · review/yang-mills-continuum-paper
+
+Parent `a4afe7885f43dd4719ef5a904d536ba980009fa2`
+
+- **Completed** Connect the three ordered limits and isolate the selected phase
+- **Finding** The Wilson smear pairing is exact on compact future tests. Compression of the reflected slab with a heat interval gives the phase heat return under each character. Ground vectors localised near the chosen character can be approximated by those smooth tests. This uses the same extraction.
+- **Checks** Lean checked triple_limit and spectrum_iff_ordered_bands with the standard three axioms. The identification through external spread and compression identities is a paper proof. GitHub branch search found no remote review branch.
+- **Outstanding** Estimate the intermediate band of these particular insertions. Check older theorem dependencies directly and write the integrated mathematical argument.
+- **Resume** Write the selected-phase theorem, verify the orientation of each kernel, and test complex finite periodic examples.
+
+Monitored files `research/yang-mills/RECOVERY.md`, `research/yang-mills/WILSON-RETURN.md`, `pacland-proof/PaclandProof/QM/WilsonReturns.lean`, `pacland-proof/CheckWilsonReturns.lean`.
+
+### 2026-12-21T03:20:21+00:00 · review/yang-mills-continuum-paper
+
+Parent `c2fe9896aade03dbe5ea747f8d27778a9fa8cded`
+
+- **Completed** Write the integrated manuscript and rebuild the historical inputs
+- **Finding** One fixed interior time slab spans densely by separate heat analyticity in each gap. A selector on the unselected heat-fixed space isolates the chosen phase. This yields a three-limit band equivalence, Theorem 14, and an unconditional bound on the reverse contributions. The remaining physical estimate is (27).
+- **Checks** Compiled a 23-page draft. Rebuilt eight historical modules and KernelDirichlet, checked ten input declarations and their axiom lists. Inspected the new proof terms including WordDecay and PhaseGap. The paper application of the external construction is independent of the Lean checks.
+- **Outstanding** Obtain a strict cutoff for the actual windows. Check analytical details, independent examples and reproducibility.
+- **Resume** Review the return and phase proofs, test exact traces, add source guide and finish the archive.
+
+Monitored files `research/yang-mills/RECOVERY.md`, `docs/YANG-MILLS-INTEGRATED.tex`, `docs/YANG-MILLS-INTEGRATED.pdf`, `pacland-proof/CheckWilsonReturns.lean`, `pacland-proof/CheckWilsonInputs.lean`.
+
+### 2026-12-21T03:25:12+00:00 · review/yang-mills-continuum-paper
+
+Parent `cc135be18bbef46f3ddeb450aa014fa1e9e2ff49`
+
+- **Completed** Bound the coupled trace response and derive the precise frequency condition
+- **Finding** The response obeys a dimension-independent inverse-linear bound after normalisation. One sufficiently small coefficient per tolerance at a common geometric rate suffices for band extinction. The limiting power-series radius is the hyperbolic cosine of the bottom visible energy.
+- **Checks** Lean checked all 21 new public theorems with standard axioms. 324 exact band and 1296 response cases passed. The 25-page manuscript compiles. The Fourier identification and external operator matching remain mathematical arguments on paper.
+- **Outstanding** Prove a common radius greater than one or the equivalent condition (27) on these interacting data.
+- **Resume** Update the connected references and test restoration, including the newest proof terms.
+
+Monitored files `research/yang-mills/RECOVERY.md`, `pacland-proof/PaclandProof/QM/WilsonReturns.lean`, `pacland-proof/CheckWilsonReturns.lean`, `research/yang-mills/WILSON-RETURN.md`, `docs/YANG-MILLS-INTEGRATED.tex`, `docs/YANG-MILLS-INTEGRATED.pdf`, `research/yang-mills/check_bands.py`.
+
+### 2026-12-21T03:29:49+00:00 · review/yang-mills-continuum-paper
+
+Parent `c01684c133fc660c651186e3aeddb9f8723bb86d`
+
+- **Completed** Publish the local reading path and verify the manuscript and proof terms
+- **Finding** Use the integrated paper and the two updated maps. The selected-phase result is conditional on (27) and has a frequency interpretation in (31). Existing historical records are retained. No proof of a positive common physical mass is claimed.
+- **Checks** Lean kernel replay against imported environments passed separately for WilsonReturns, WordDecay and PhaseGap. All 29 targeted tests passed, with one dependency deprecation warning. The 101 registry statuses match. Rendered 25 pages and checked the paper and log. The separate external project was read at 319ecd52 and not rebuilt.
+- **Outstanding** The three-limit condition (27) for the physical Wilson family is open. A fixed-order or inverse-power bound does not suffice. GitHub writes remain unavailable.
+- **Resume** Restore the review bundle and read WILSON-RETURN.md. Work on (27) or (30) in the selected phase. Retain the exact family, clock, insertions and extraction from Theorem 14.
+
+Monitored files `research/yang-mills/RECOVERY.md`, `docs/INTEGRATED-PAPER-SOURCES.md`, `web/index.json`, `docs/YANG-MILLS-INTEGRATED.tex`, `docs/YANG-MILLS-INTEGRATED.pdf`, `docs/PROOF-MAP.md`, `docs/REVIEW-MAP.md`.
+
+### 2026-12-21T03:30:43+00:00 · review/yang-mills-continuum-paper
+
+Parent `a38978df1fcff98c9b51d5b313149d5916af6a29`
+
+- **Completed** Link the recovery plan to the selected-phase estimate and finalise the regression example
+- **Finding** The latest derivation is in the integrated paper on pages 13–23. Keep the recovered plan for provenance. The comparison still needed is a single geometric rate across the words for each chosen group.
+- **Checks** Reran the rational examples. Verified the updated LaTeX builds into the saved 25-page PDF. Focused axiom output has no exceptional axioms. The normal leanchecker replays succeeded. A separate replay from an empty environment is optional and is not counted.
+- **Outstanding** No common strict Wilson cutoff has been proved. The standalone PACLAND checker has no import of the external project.
+- **Resume** Read Theorem 14 and (27) first. Use the exact changes and logs in the offline recovery, then resume the checkpoint watcher in a local checkout.
+
+Monitored files `research/yang-mills/RECOVERY.md`, `research/yang-mills/COMPLETION-PLAN.md`, `research/yang-mills/check_bands.py`.

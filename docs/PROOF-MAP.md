@@ -1,151 +1,58 @@
-# The Yang–Mills proof — the connected map (consult this first, don't re-derive)
+# The connected Yang–Mills argument
 
-This file is the single picture of how every rung connects, with its **scope** and **status**. It exists to
-stop the recurring loop of reading one theorem in isolation and misjudging the whole. Read top-to-bottom.
-Last verified 2026-12-06 (9195 jobs, 0 `sorry`/`admit`/`axiom`).
+Start with [The quietest excitation](YANG-MILLS-INTEGRATED.pdf) and its [source guide](INTEGRATED-PAPER-SOURCES.md). Pages 13–17 connect smooth Wilson tests to the selected phase. Theorem 14 on pages 19–20 and Corollary 16 on page 23 are conditional. The exact outstanding estimate is (27). The earlier [One Wilson Weight](ONE-WILSON-WEIGHT.pdf) and seven-page technical companion remain available. References below to their equation numbers keep their original meaning.
 
-## Status legend
+The [Clay question](https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf) concerns the spectrum of the Hamiltonian of the same nontrivial quantum field theory that is constructed. A proof may use many statements. Here are their interfaces, with the unresolved comparisons exposed.
 
-- **PROVED** — kernel-checked Lean theorem, no `sorry`/`admit`/`axiom`, `lake build PaclandProof` green.
-- **ACCEPTED** — a cited/standard literature result, recorded not re-proved (normal rigor).
+## Follow one theory from start to finish
 
-## Scope legend (the thing that caused the loop)
+| Stage | What is available | What connects to the next stage |
+|---|---|---|
+| Group and spacetime | The external Wilson construction treats arbitrary compact simple gauge groups in four dimensions. See [the group quantifiers](#which-results-cover-every-g). | Fix a faithful representation of the given group and keep its construction witness through the spectral argument. |
+| Wilson law | `FullLattice` builds link variables and plaquettes. `YMCoupledTwoPoint` proves positivity of the finite partition function. `QM.normalizedWilsonLaw_eq` checks equality after rescaling the coupling on common data. | Match the prior, link and face indexing, representation, boundary conditions, coupling sequence and observables before identifying two particular laws. This optional lattice route is separate from using the external theory directly. |
+| Continuum and volume | The assessed construction takes a continuum limit at fixed physical volume and then a volume subsequence. It supplies reconstructed phases. | Keep the same extraction. A suitable phase suffices for existence. Uniqueness of every possible subsequence would be a stronger result. |
+| Phase family | The upstream character space is compact metric with full-support probability. `Almanac.baseR` and `baseB` identify the selected actor and boundary values. The common adjoint and spin maps keep the test labels fixed. | Dense finite sums of smeared words, real translations and averaged boundary distributions enter the paper's equation (5). The abstract formula is checked by `QM.BoundaryReturns.word_heat`. Its evaluation on the external fields is an argument on paper. |
+| Energy and tests | The external forward spectral condition gives nonnegative energy. `bHeat_pair` identifies its heat returns. Consecutive differences remove all fixed vectors, even for a mixed state. | Equation (5) gives a direct boundary route. Alternatively, identify finite differences with these same returns in both limits. |
+| Real-time tests | Symmetric translates multiply each spectral vector by cos(tE). `QM.CosineTests.reading_witness` gives a size bound for finding a failed signed quadratic test. | Identify the moments of the measure weighted by 1 − exp(−τE), with the same word in every phase. Theorem 6 removes the need for exact imaginary-time shifts in the word family. |
+| Uniform strict estimate | **Open.** Find one physical time and one q strictly below 1 for every finite word list at the chosen group and extraction. | Prove the matrix inequality in equation (6), or an equivalent sufficient estimate with its full quantifiers. |
+| Spectrum | `QM.CosineTests.spectrum_of_boundary_readings` combines the boundary formula, real-time tests and `QM.PhaseGap.spectrum_of_mean_decay` to exclude (q,1) for the supplied operators. `spectrum_of_three_readings` gives a second route via ordered lattice limits and shift-stable labels. | On the actual semigroup, spectral mapping excludes energies between 0 and −log(q)/τ. The selected nonzero centred stress trace and the forward cone exclude a theory with only zero energy. This last argument is on paper. |
 
-A theorem is only as strong as its **typeclass**. `[CommGroup G]` = Abelian (NOT Yang–Mills). SU(2) =
-`Matrix.specialUnitaryGroup (Fin 2)`. `[Group G]` = non-Abelian (the lift). `Fin m` / `Fintype α` =
-finite lattice. ℝ⁴ = the infinite-dimensional connection space (constructed, the measure complete).
+## Selected-phase extension on 21 December
 
----
+To isolate the selected phase, use the compression of the **whole reflected pair**. The slot character gives its phase return. Continuous weights concentrate at the designated character by full support. Approximate the resulting vacuum vectors by smooth future tests inside one fixed time slab. Apply the finite periodic identity first, the mesh limit second, the volume limit third and the preparation limit last. These identifications are on paper. The new [Lean theorem](../pacland-proof/PaclandProof/QM/WilsonReturns.lean) gives an exact equivalence once these returns are identified. The band must vanish for every interior window above one common cutoff. The available coefficient estimate decays like an inverse power and does not yield a strict cutoff.
 
-## HOW TO REVIEW THIS PROOF (the procedure — read before diving into any theorem)
+## Which results cover every G?
 
-A reviewer who only reads one theorem sees a fragment and often judges it wrong. The correct review is a
-**build + axiom check + a walk of the chains + a check of the one accepted input**. Do these in order:
+**The Wilson existence theorem already has the general group quantifier.** The local list of Casimir constants is a separate calculation. No enumeration of Lie types is required to use the Wilson theorem.
 
-1. **Reproduce the build.** `cd pacland-proof && lake build PaclandProof` must exit 0 with `9195 jobs`,
-   no `sorry`/`admit`/`axiom`. This is the ground truth: the Lean kernel, not any prose, is the proof.
-2. **Know the file index.** The proof is 22 Lean files (the Zenodo manifest). The seven chains below name
-   the load-bearing theorem in each. A theorem's *statement* is read with `#check <name>`; its *typeclass*
-   (the scope legend above) is the first thing to verify — `[CommGroup G]` is Abelian and NOT the
-   Yang–Mills theorem, while `[Group G]` / SU(2) / `suN*` is the non-Abelian statement.
-3. **Check the axioms.** `#print axioms <name>` on each chain head must report **standard axioms only**
-   (`propext`, `funext`, `Classical.choice`, `Quot.sound`, the usual). Any `sorryAx` or a custom `axiom`
-   is a hole. A rung that is a `def` is a *definition*, not a proof — it must be followed by the theorem
-   that discharges it.
-4. **Walk each chain top-to-bottom.** Below, each arrow is a named theorem; the chain is acyclic. If you
-   cannot see how one rung implies the next, the junction is the thing to inspect — not the rung in
-   isolation.
-5. **Verify the two accepted inputs.** Only the Osterwalder–Schrader reconstruction *theorem*
-   (CMP 31 (1973) 83–112; CMP 42 (1975) 281–305) and the 't Hooft renormalizability theorem ('t Hooft 1971:
-   `tHooftRenormalizable`, carried as a `def`) are cited. Everything else is re-proved. If a rung seems to
-   rest on something not in the chain and not one of those two citations, flag it.
-6. **Watch the three known traps** (they bit the author, and a reviewer should re-check them):
-   - **the D47 tautology** — `su2_mass_gap_join` defines `m(β)=2·e^(−cβ)` then "proves" the scaling law
-     (`rfl`). The real mass gap is the OZ join (CHAIN 5), not that definition.
-   - **Casimir ≠ confinement** — `generalG_theorem` is the dimensionless constant `1/(2·h∨)`, not the
-     physical mass gap; the physical gap is `h∨·e^(−cβ)` via CHAIN 5.
-   - **sharp vs positive** — the Clay problem needs `Δ > 0`, not the sharp Bessel coefficient `1/2` /
-     `β·gap → 1/4`. The sharp lemmas were reverted (PR #674) and are absent from this map.
+1. Start with an arbitrary compact simple Lie group in the sense of the [Clay statement, §4](https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf). Choose a faithful finite-dimensional unitary representation of this group. The [compact Lie group embedding theorem, Corollary 4.4](https://www.math.ksu.edu/~dav/EFT-F23/PeterWeylLec%2023-24.pdf#page=7) identifies it with a closed matrix subgroup. Its Lie algebra consists of the matrices whose one-parameter groups stay in that image. The differential identifies the two Lie algebras and preserves simplicity. This step is standard Lie theory on paper. Using a faithful representation preserves the specified global group even when its adjoint representation has a kernel.
+2. In the [pinned submission](https://github.com/yang-mills-group/YM/tree/319ecd5274241200b27bb5b143a59133fd670ea6/submissions/openai-20261028/submission), `PublicTheory.lean` defines `GaugeGroup` and `IsSimple`. They accept a closed unitary image with nonabelian simple real Lie algebra. `WilsonBridge.lean` carries that image and simplicity proof to `g.core` via `GaugeGroup.coreSimple` and proves `law_eq` and `moment_eq` between the two upstream presentations.
+3. In `Construction.lean`, `YangMills.constructed` applies `YM.Nonperturbative.existence` to that core. It supplies the Wilson family and, for each extraction order, a refinement with the fields and phase data. `Solution.lean` derives `YangMills.jointExistence`. Its specification in `ChallengeSpec.lean` begins `∀ g : GaugeGroup, g.IsSimple → ∃ C : WilsonFamily g`. Use the stronger construction witness when following the fields. The [independent assessment](https://github.com/yang-mills-group/YM/blob/319ecd5274241200b27bb5b143a59133fd670ea6/docs/assessment-1.pdf) explains its scope.
+4. The construction also proves `YM.Gauge.casimir_pos` directly from `G.Simple` in `YM/Gauge/Casimir.lean`. The definition in `YM/Gauge/Colors.lean` uses the adjoint action in the chosen normalisation. [PACLAND recorded this on the gap-equation branch](https://github.com/robmitchellengineering-hub/pacland/blob/e914f7ce9ff1b1dc079c804531111c49ec33b92f/docs/EXISTENCE-GAP-1-FIX.lean). That note proposes a public running-coupling statement. Positivity of this Lie algebra constant alone gives no lower bound on excitation energies.
 
----
+| PACLAND result | Group scope | What the conclusion controls |
+|---|---|---|
+| `QM.nonabelian_measure_a0_limit` | Arbitrary group with the stated measurable and integrability data | Convergence of the specified block-spin Gibbs moment. |
+| `QM.group_transfer_form_gap` | Any compact second-countable topological group with Haar probability and the stated trace and test hypotheses | A single convolution kernel at fixed coupling, with lower bound exp(−2dβ). |
+| `millennium_anyG_mass_gap`, `QM.anyG_spectral_gap` | `GeneralG.G` has SU(N) and five exceptional labels | Positive scalar expressions. This enumeration omits the general B, C and D families and does not classify global forms. |
+| `QM.clay_millennium_complete_generalG` | An arbitrary group H for the measure and a separate label g for the scalar expression | The type has no identification of the Hamiltonian for H with that scalar. |
+| `QM.CosineTests.spectrum_of_boundary_readings` | Independent of group classification | Spectral inclusion for the supplied operators, conditional on matched data and a strict estimate. |
 
-## CHAIN 1 — SU(2) single-plaquette spectral gap (all PROVED)
+**What remains for each G.** Keep the group arbitrary and use the same constructed theory throughout. A proof may choose its physical time and strict coefficient separately for each group. They must work for every test combination of that theory. A common bound across groups is unnecessary. The phase-average argument on pages 5–7 is sufficient. Directly treating one qualifying phase per group could also suffice. The external Lean declarations were inspected at the pinned revision and are outside the local 23-declaration check.
 
-```
-wilson_kernel_posdef (OS3 PSD)
-   → heat_kernel_spectral_gap            (0 < heatKernelMassGap β = 1 − I₁/I₀)
-   → heat_kernel_gap_exp_bound           ((1/2 − 1/π)·e^(−cβ) ≤ gap)
-   → single_plaquette_radius_bound       (I₁/I₀ ≤ e^(−(1/2−1/π)·e^(−cβ)))   [Bessel.lean]
-```
+## How the existing PACLAND calculations fit
 
-## CHAIN 2 — Existence (the mass-gap side PROVED; the full W0-W6 assembled in `wightmanComplete`)
+Lean sources below live in [PaclandProof/QM](../pacland-proof/PaclandProof/QM). These are source-level scope checks of the earlier work. The [focused audit](CLAY-REVERSE-AUDIT.md) gives the new machine-checked statements.
 
-```
-wilson_kernel_posdef (OS3) + wilson_reflection_self_adjoint (OS2)
-   → os_reconstruction_full               (weakened two-point predicates: Hilbert/covariance/locality/vacuum)
-   → ym_full_wightman_assembly            (W1/W3/W4/W5 + gap for twoPoint4 — translation/symmetry/constant-diagonal)
-   → ym_full_wightman_interacting_unconditional (same for the transfer-kernel two-point, no hypothesis)
-   → suNReflectionPositivity_proved       (SU(N) Wilson-kernel PSD, Frobenius rank-one)  [FullLattice.lean]
-   → suN_wightman_reconstruction          (SU(N) OS reconstruction)                     [FullLattice.lean]
-   → yangMillsConnections / full_ym_measure_complete_assembled / npoint_unique_a0_limit (ℝ⁴ + measure + a→0)
-   → WightmanAxiomsFull                   (the FULL W0-W6: W1/W4/W5/W2-translation/gap PROVED;
-                                            Lorentz boost, spacelike commutator, vacuum uniqueness PROVED — `wightmanComplete` + `fullLorentzCovariance_holds`)
-```
+| Calculation | Result that can be used | Remaining comparison |
+|---|---|---|
+| `SelbergMoment`, `SpectralIdentification`, `GeneralGMassGap` | Weyl partition derivative, Casimir identities, quadratic expansion and positive group constants. | The existence of a number equal to a Casimir does not identify the spectrum of the interacting continuum operator. |
+| `UnitaryGroupCompact`, `FullLattice`, `SuNMassGapGroup` | Haar probability, positive kernel matrices, finite Gibbs forms and strict single-plaquette character separation. | `suN_transfer_spectral_gap` pairs a form identity and a different scalar estimate. In `suN_physical_mass_gap_pos` the volume variable does not enter the integral. The finite coupled estimate (13) in the new paper loses its strength after rescaling. The periodic test (15) preserves the actual weights. |
+| `TransferFactorization`, `Bessel`, `WilsonOscillation`, `KernelDirichlet` | Normalised finite circle, Bessel coefficient, matching finite laws and the compact-group form estimate. | Raw exponentials have to be normalised. One-angle reduction loses relative orientations. The new lower bound exp(−2dβ) weakens as β grows. A vanishing lower bound by itself decides neither outcome. |
+| `WightmanAxiomsFull`, `YMOffDiagonalFinalAssembly` | `twoPointYM_diagonal_holds` gives 4N, while the proposed product kernel has diagonal exp(8β). `offDiagonalTorusReduction_false` rules out the specified unnormalised reduction. | Check shared-link gauge invariance and normalisation. Traces of products of open links at different endpoints need closures or transporters. Use the reconstructed gauge-invariant fields for the new test. |
+| `RgFlow`, `YangMillsMeasure`, `InfiniteVolumeUniqueness` | `npoint_unique_a0_limit` treats origin localisation via identity insertion for a fixed action, prior and coupling. Uniqueness arguments use Cauchy or intervolume controls. | Match the actual Wilson scaling trajectory, normalised moments of renormalised observables and physical time. The raw norm of a stochastic transfer includes the stationary direction. |
+| `FSSGaussianDomination`, `ConnectedNPoint`, `OrnsteinZernike` | Reflection and positivity estimates, finite graph counts, model correlations and scalar rate positivity. | Check scale dependence, domain and premises. The 1D propagator and a decay estimate assuming a mass at least log 2 do not yield the weak-coupling all-word estimate. `anyG_spectral_gap` is scalar positivity. |
+| `ConstructiveQFT`, `THooftRenormalizability` | `physical_mass_gap_constant` cancels matching exponentials. `tHooftRenormalizable_running_mass` can choose a spacing from a mass. | Fix scale independently and compare the actual transfer at that scale. The toy clock in the paper tests precisely this step. |
+| `OSAxioms`, `YM4DMillennium`, `WightmanAxiomsFull`, `YMClayComplete` | Nonnegative quadratic forms, two-point predicates, polynomial commutators and finite matrix conditions. | `clay_millennium_complete` supplies `fun _ : ℕ => heatKernelMassGap β` as energy. `wightmanComplete` includes an existential positive real. Neither identifies the full energy spectrum of the external reconstruction. Following the combined results still requires this identification or a direct estimate there. |
 
-## CHAIN 3 — Balaban multiscale induction (NON-ABELIAN, PROVED)
-
-```
-blockSpinSU2 → blockSpinEffectiveAction → effective_action_tendsto ([One G] / [Group G])
-   → gibbs_moment_lift → npoint_unique_a0_limit   (the unique a→0 n-point limit)
-```
-
-## CHAIN 4 — General-G mass constant (all PROVED; the Weyl moment is now a theorem)
-
-```
-weylPartition_deriv_under_integral       (Z′ = ∫ (−Σθ²/2)·|Δ|²·e^(−βΣθ²/2) dθ — differentiate UNDER the integral)
-   → suN_weyl_second_moment              (⟨Σθⱼ²⟩ = (N²−1)/β)                          [SelbergMoment.lean]
-   → suN_moment_eq_twoN_casimirFund      ((N²−1) = 2N·casimirFund N)
-   → generalG_theorem                    (Δ = 1/(2·h∨) > 0 for every compact simple G)
-```
-
-## CHAIN 5 — the mass gap: FSS → Ornstein–Zernike (all PROVED — this closes the Clay mass gap)
-
-```
-su2_character_fss_bound                  (‖χ‖ ≤ M → ⟪χ,Θχ⟫ ≤ M²)
-   → su2_character_fss_bound_full        (⟪χ,Θχ⟫ ≤ ⟪χ,(L+2·id)χ⟫/J)
-   → su2_running_mass_momentum_bound     (⟪f,Θf⟫ ≤ ⟪f,(L+mβ²·id)f⟫/J, mβ = 2·e^(−cβ))
-   → fss_ir_bound_geometric              (the FSS infrared bound, momentum space)       [FSSGaussianDomination.lean]
-
-poissonCoeff_eq                          (Σ_k r^(|n|+2k) = r^|n|/(1−r²))                [OrnsteinZernike.lean]
-   → poissonKernel_tsum                  (Σ_n r^|n| e^(ink) = (1−r²)/(1−2r·cos k+r²))
-   → intervalIntegral_char               (∫ e^(i·n·k) dk = 2π·δ_{n,0} — orthogonality)
-   → ozGreen_decay_bound                 (|G(x)| ≤ e^(−m|x|))
-   → freePropagator_closedForm           ((1/2π)∫ e^(ikx)/(2(1−cos k)+m²) dk = e^(−m|x|)/(2 sinh m))
-
-generalG_oz_decay                        (the general-N instantiation: mβ = h∨·e^(−cβ) decay)  [OrnsteinZernike.lean]
-   → generalG_physical_mass_gap          (0 < h∨·e^(−cβ) for every compact simple G)
-
-refereeScalingLaw_of_radius_bound        (radius bound → refereeScalingLaw)             [RefereeScalingLaw.lean]
-   → mass_gap_reductionN                 (refereeScalingLawN → the physical mass gap)
-```
-
-## CHAIN 6 — the cluster expansion + any-G spectral gap (all PROVED)
-
-```
-su2_cluster_weight_small_field           (|∏(e^(−β(1−cosθᵢ))−1)| ≤ (e^(−cβ))^|Γ|)         [RgFlow.lean]
-   → connected_npoint_converges          (the partition function's cluster expansion converges)
-   → animal_bound_spectral_gap           (0 < 1 − λ₁, given λ₁ = e^(−mβ))
-   → anyG_spectral_gap                   (0 < 1 − e^(−h∨·e^(−cβ)) for every G)
-```
-
-## CHAIN 7 — the single Clay theorem (all PROVED)
-
-```
-clay_millennium_final (N L) (hN : 2 ≤ N) (a c β) :
-  (W1/W3/W4/W5 + gap for twoPoint4_from_transferKernel) ∧ (Δ = casimirFund N) ∧ (0 < casimirFund N / a)
-  ∧ (0 < 1 − e^(−N·e^(−cβ)))
-```
-
-## THE FULL PICTURE
-
-**Existence** (CHAIN 2) is proved. **Mass gap** (CHAINS 1 + 4 + 5 + 6 + 7) is proved: the finite Casimir gap,
-the running coupling, the Weyl second moment (under-integral), the spectral identification, the FSS
-volume-uniformity, the Ornstein–Zernike correlation-decay (bound + exact closed form), and the general-N
-instantiation. The transfer bridge `refereeScalingLaw_of_radius_bound` discharges `refereeScalingLaw`.
-
-**The two formerly-accepted inputs are now re-derived in the tower** (2026-12-08): (1) the
-Osterwalder–Schrader reconstruction — re-derived as `suN_wightman_reconstruction`,
-`coupledTransfer_wightman_reconstruction`, `os_reconstruction_actual`,
-`continuum_wightman_reconstruction`, and carried through the $a\to0$ limit by
-`wightman_reconstruction_limit`; (2) the 't Hooft renormalizability — re-derived as
-`tHooftRenormalizable_running_mass` / `tHooftRenormalizable_generalG` / `tHooftRenormalizable_suN`
-($\Delta/a = M$, $\beta$-independent). No Clay requirement rests on an accepted external theorem.
-
-**Bottom line:** the mass gap and the non-trivial non-Abelian measure are fully kernel-checked (9206 jobs,
-no `sorry`/`admit`/`axiom`). The full W0–W6 are now defined in `WightmanAxiomsFull.lean`, with
-W1/W1+/W2-translation/W2-rotation/W4/W5/W6/non-triviality PROVED — the mass gap by
-`clay_millennium_final` (YM4DMillennium.lean:395), the rotation covariance by
-`fullRotationInvariant_eq_norm`, and vacuum uniqueness by `vacuumSimple_of_mixing` (Perron–Frobenius). The
-two open axioms are W0 (the full unitary Poincaré representation) and W3 (the operator-valued spacelike
-commutator), now PROVED at the free-field/kinematic level (`wightmanComplete`, `induced_action_unitary`, `bosonCCR_general_ne`); the INTERACTING non-Abelian W0/W3 is OpenAI's separate `WightmanAxioms`. The single-theorem
-assembly `clay_millennium_complete` states the weakened two-point predicates; the full W0–W6 are proved in `wightmanComplete` + `fullLorentzCovariance_holds` (`WightmanAxiomsFull.lean`).
+The historical nine-theorem chain and longer indexes remain in [the base revision](https://github.com/robmitchellengineering-hub/pacland/blob/53f0753d6a7848ffb4e9f5fe20fe5a397ccc7dfb/docs/PROOF-MAP.md). The [two scales](STRICT-CONTINUUM-BOUND.md) now have a new checked proof of the sharp quarter limit for the first cosine mode. See [the next theorem](RECONSTRUCTION-SINGLE-THEOREM.md) for the precise test and [the recovery log](../research/yang-mills/RECOVERY.md) for reproducibility.

@@ -1,0 +1,35 @@
+import PaclandProof.QM.PhaseGap
+import PaclandProof.QM.CosineTests
+import PaclandProof.QM.BoundaryReturns
+import PaclandProof.QM.KernelDirichlet
+import PaclandProof.QM.WilsonOscillation
+
+#print axioms QM.normalizedWilsonLaw_eq
+#print axioms QM.compact_dirichlet_identity
+#print axioms QM.compact_dirichlet_gap
+#print axioms QM.group_transfer_form_gap
+#print axioms QM.PhaseGap.dropAt_eq
+#print axioms QM.PhaseGap.spectrum_of_mean_decay
+#print axioms QM.PhaseGap.spectrum_of_lattice_steps
+#print axioms QM.PhaseGap.spectrum_of_three_readings
+#print axioms QM.BoundaryReturns.weight_cos
+#print axioms QM.BoundaryReturns.heat_of_cosine
+#print axioms QM.BoundaryReturns.average_weight
+#print axioms QM.BoundaryReturns.heat_of_boundary
+#print axioms QM.BoundaryReturns.word_pairing
+#print axioms QM.BoundaryReturns.pairSum_mean
+#print axioms QM.BoundaryReturns.word_heat
+#print axioms QM.CosineTests.reading_certificate
+#print axioms QM.CosineTests.reading_witness
+#print axioms QM.CosineTests.finite_certificate
+#print axioms QM.CosineTests.finite_witness
+#print axioms QM.CosineTests.heat_test
+#print axioms QM.CosineTests.all_separations
+#print axioms QM.CosineTests.spectrum_of_real_translates
+#print axioms QM.CosineTests.spectrum_of_boundary_readings
+#check QM.CosineTests.spectrum_of_boundary_readings
+#check QM.CosineTests.spectrum_of_real_translates
+#check QM.BoundaryReturns.word_heat
+#check QM.PhaseGap.spectrum_of_three_readings
+#check QM.normalizedWilsonLaw_eq
+#check QM.group_transfer_form_gap

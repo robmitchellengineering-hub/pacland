@@ -3,6 +3,28 @@
   "note": "For each open obligation, the known routes in and their next step. This is the 'generate approaches' substrate of the discovery loop — it records what has been tried and what is available, so the engine can pick the next attempt rather than start blind.",
   "obligations": [
     {
+      "name": "ym-millennium",
+      "routes": [
+        {
+          "name": "Three return readings",
+          "next": "Fix word sums, use the boundary integral in equation (5), then bound the difference matrices in (6) uniformly. See docs/RECONSTRUCTION-SINGLE-THEOREM.md.",
+          "state": "attempted",
+          "rungs": [
+            "QM.PhaseGap.dropAt_eq",
+            "QM.PhaseGap.spectrum_of_mean_decay",
+            "QM.PhaseGap.spectrum_of_lattice_steps",
+            "QM.PhaseGap.spectrum_of_three_readings"
+          ],
+          "proved": [
+            "QM.normalizedWilsonLaw_eq",
+            "QM.compact_dirichlet_identity",
+            "QM.compact_dirichlet_gap",
+            "QM.group_transfer_form_gap"
+          ]
+        }
+      ]
+    },
+    {
       "name": "ym-linked-cluster-contraction",
       "routes": [
         {

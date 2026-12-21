@@ -1,4 +1,8 @@
-# A human-readable walkthrough of OpenAI's `WightmanAxioms`
+# Historical record · A human-readable walkthrough of OpenAI's `WightmanAxioms`
+
+The earlier claims below are preserved for provenance. The current [review map](REVIEW-MAP.md) and [recovery log](../research/yang-mills/RECOVERY.md) supersede them. The Wilson spectral estimate remains open.
+
+---
 
 This document explains, in mathematics rather than Lean field names, what each field of OpenAI's
 `WightmanAxioms` structure asserts and how `YM.Nonperturbative.existence` derives them. It exists so a

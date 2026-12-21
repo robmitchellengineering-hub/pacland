@@ -1,4 +1,8 @@
-# Mass-gap state — current (2026-12-06)
+# Historical record · Mass-gap state — current (2026-12-06)
+
+The earlier claims below are preserved for provenance. The current [review map](REVIEW-MAP.md) and [recovery log](../research/yang-mills/RECOVERY.md) supersede them. The Wilson spectral estimate remains open.
+
+---
 
 **Superseded note.** This file formerly logged the "sharp-cutoff goal" (the sharp Bessel bound
 `β·gap → 1/4`) and several dead routes (Bakry–Émery curvature, log-Sobolev, Otto–Reznikoff). Those are

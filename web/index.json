@@ -49,8 +49,8 @@
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/CLAY-REVERSE-AUDIT.md",
    "kind": "doc",
    "path": "docs/CLAY-REVERSE-AUDIT.md",
-   "summary": "Each Clay requirement is mapped to the Lean theorem(s) that discharge it. Every theorem's exact statement is pulled from the kernel (#check) and its axioms from #print axioms.",
-   "title": "The Clay reverse audit \u2014 the Millennium target vs the PACLAND tower"
+   "summary": "Read [the connected argument](PROOF-MAP.md) and [the proposed test](RECONSTRUCTION-SINGLE-THEOREM.md).",
+   "title": "Yang\u2013Mills reverse audit"
   },
   {
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/CONSTRAINT-FIRST-ECONOMICS.md",
@@ -91,8 +91,8 @@
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/FRONTIER.md",
    "kind": "doc",
    "path": "docs/FRONTIER.md",
-   "summary": "Wightman axioms W0\u2013W5, the \u211d\u2074 connection space, and the full measure (fullymmeasurecomplete) are all proved, and the single claymillenniumfinal unfolds the full Clay object (SU(N) measure\u2026",
-   "title": "The Yang\u2013Mills state \u2014 CLOSED (2026-12-01, final)"
+   "summary": "The earlier claims below are preserved for provenance. The current [review map](REVIEW-MAP.md) and [recovery log](../research/yang-mills/RECOVERY.md) supersede them. The Wilson spectral\u2026",
+   "title": "Historical record \u00b7 The Yang\u2013Mills state \u2014 CLOSED (2026-12-01, final)"
   },
   {
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/FSS-GAUSSIAN-DOMINATION-GOAL.md",
@@ -100,6 +100,13 @@
    "path": "docs/FSS-GAUSSIAN-DOMINATION-GOAL.md",
    "summary": "The reflection-plane sum \u2192 momentum-space infrared bound is the chain",
    "title": "FSS Gaussian domination \u2014 CLOSED (the `hdecrease` fold was a misreading)"
+  },
+  {
+   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/GAPS-RESIDUE.md",
+   "kind": "doc",
+   "path": "docs/GAPS-RESIDUE.md",
+   "summary": "The earlier claims below are preserved for provenance. The current [review map](REVIEW-MAP.md) and [recovery log](../research/yang-mills/RECOVERY.md) supersede them. The Wilson spectral\u2026",
+   "title": "Historical record \u00b7 The precise residue of the two remaining gaps"
   },
   {
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/HTHE-PAIRING.md",
@@ -121,6 +128,13 @@
    "path": "docs/INFINITE-DIMENSIONAL-ISSUE.md",
    "summary": "the actual Faddeev\u2013Popov operator and the transfer operator act on the infinite-dimensional gauge-field space, and no finite truncation establishes their spectral properties. This file\u2026",
    "title": "The infinite-dimensional issue \u2014 what the engine must find"
+  },
+  {
+   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/INTEGRATED-PAPER-SOURCES.md",
+   "kind": "doc",
+   "path": "docs/INTEGRATED-PAPER-SOURCES.md",
+   "summary": "The main theorem is a conditional equivalence. Equations (17)\u2013(21) use the same physical phase as the construction. Equation (27) is the unproved numerical inequality on the family of\u2026",
+   "title": "The quietest excitation"
   },
   {
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/INTERCHANGE-99PCT.md",
@@ -175,8 +189,8 @@
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/MASS-GAP-FINAL-STATE.md",
    "kind": "doc",
    "path": "docs/MASS-GAP-FINAL-STATE.md",
-   "summary": "This is the single authoritative map. It records the whole chain, the transport bridge, and the ONE remaining open input. Consult this first; do not re-derive it. (2026-12-06.)",
-   "title": "The Yang\u2013Mills mass gap \u2014 the FINAL wiring (how it all connects, and the one open input)"
+   "summary": "The earlier claims below are preserved for provenance. The current [review map](REVIEW-MAP.md) and [recovery log](../research/yang-mills/RECOVERY.md) supersede them. The Wilson spectral\u2026",
+   "title": "Historical record \u00b7 The Yang\u2013Mills mass gap \u2014 the FINAL wiring (how it all connects, and the one open input)"
   },
   {
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/MASS-GAP-HORIZON-PLAN.md",
@@ -210,8 +224,8 @@
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/MASS-GAP-STATE.md",
    "kind": "doc",
    "path": "docs/MASS-GAP-STATE.md",
-   "summary": "lemmas (physicalmasstendstosharp, continuummasseqquarter) were reverted in PR #674 (100 drift errors) and are not part of the proof. This file now records the current state only.",
-   "title": "Mass-gap state \u2014 current (2026-12-06)"
+   "summary": "The earlier claims below are preserved for provenance. The current [review map](REVIEW-MAP.md) and [recovery log](../research/yang-mills/RECOVERY.md) supersede them. The Wilson spectral\u2026",
+   "title": "Historical record \u00b7 Mass-gap state \u2014 current (2026-12-06)"
   },
   {
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/MASTER-RESEARCH.md",
@@ -238,15 +252,15 @@
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/MILLENNIUM-JOURNEY.md",
    "kind": "doc",
    "path": "docs/MILLENNIUM-JOURNEY.md",
-   "summary": "falsifiability, constraint-first, reproducibility, Yang\u2013Mills",
-   "title": "The Machine-Checked Journey: Methodology, Dead Ends, and the Value of Recording Them"
+   "summary": "The earlier claims below are preserved for provenance. The current [review map](REVIEW-MAP.md) and [recovery log](../research/yang-mills/RECOVERY.md) supersede them. The Wilson spectral\u2026",
+   "title": "Historical record \u00b7 The Machine-Checked Journey: Methodology, Dead Ends, and the Value of Recording Them"
   },
   {
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/MILLENNIUM-PAPER.md",
    "kind": "doc",
    "path": "docs/MILLENNIUM-PAPER.md",
-   "summary": "We give a construction, machine-checked in the Lean theorem prover, of quantum Yang\u2013Mills theory on $\\mathbb{R}^4$ for an arbitrary compact simple Lie group $G$, together with a proof that\u2026",
-   "title": "A construction of Yang\u2013Mills theory on $\\mathbb{R}^4$ with a mass gap, for every compact simple gauge group"
+   "summary": "A two-state clock has a strictly positive spectral gap at every finite resolution. Speed up the clock along a particular sequence and the excitation energy tends to zero. The puzzle leads\u2026",
+   "title": "The gap between two ticks"
   },
   {
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/MITCHELLS-LAWS.md",
@@ -266,15 +280,15 @@
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/OPEN-RUNGS.md",
    "kind": "doc",
    "path": "docs/OPEN-RUNGS.md",
-   "summary": "its toy fix (effectiveHessianboundedbelow: the flow softens the Hessian to \u03b2\u00b7cos \u03b8 + \u039b, bounded below by \u039b \u2212 \u03b2).",
-   "title": "The open rungs \u2014 CLOSED (2026-12-01)"
+   "summary": "The earlier claims below are preserved for provenance. The current [review map](REVIEW-MAP.md) and [recovery log](../research/yang-mills/RECOVERY.md) supersede them. The Wilson spectral\u2026",
+   "title": "Historical record \u00b7 The open rungs \u2014 CLOSED (2026-12-01)"
   },
   {
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/PROOF-MAP.md",
    "kind": "doc",
    "path": "docs/PROOF-MAP.md",
-   "summary": "This file is the single picture of how every rung connects, with its scope and status. It exists to stop the recurring loop of reading one theorem in isolation and misjudging the whole.\u2026",
-   "title": "The Yang\u2013Mills proof \u2014 the connected map (consult this first, don't re-derive)"
+   "summary": "Start with [The quietest excitation](YANG-MILLS-INTEGRATED.pdf) and its [source guide](INTEGRATED-PAPER-SOURCES.md). Pages 13\u201317 connect smooth Wilson tests to the selected phase. Theorem\u2026",
+   "title": "The connected Yang\u2013Mills argument"
   },
   {
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/PROOF-TARGETS.md",
@@ -289,6 +303,20 @@
    "path": "docs/PROOF-VERIFICATION-STANDARD.md",
    "summary": "Adopted from the Lean + Mathlib communities' certification of the Alp\u00f6ge Riemann-Hypothesis proof ([Lean verification of the Riemann\u2026",
    "title": "Proof-verification standard \u2014 the four criteria (adopted 2026-11-22)"
+  },
+  {
+   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/RECONSTRUCTION-IDENTIFICATION-OBSTRUCTION.md",
+   "kind": "doc",
+   "path": "docs/RECONSTRUCTION-IDENTIFICATION-OBSTRUCTION.md",
+   "summary": "The earlier claims below are preserved for provenance. The current [review map](REVIEW-MAP.md) and [recovery log](../research/yang-mills/RECOVERY.md) supersede them. The Wilson spectral\u2026",
+   "title": "Historical record \u00b7 The reconstruction-level identification: precise obstruction"
+  },
+  {
+   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/RECONSTRUCTION-SINGLE-THEOREM.md",
+   "kind": "doc",
+   "path": "docs/RECONSTRUCTION-SINGLE-THEOREM.md",
+   "summary": "This is the application proposed in [the paper](MILLENNIUM-PAPER.pdf), equations (5) and (6). The strict inequality below is open. The previous inference from sharing a local weight to\u2026",
+   "title": "The return inequality on the reconstructed Wilson theory"
   },
   {
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/RESEARCH-PLAN.md",
@@ -308,8 +336,8 @@
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/REVIEW-MAP.md",
    "kind": "doc",
    "path": "docs/REVIEW-MAP.md",
-   "summary": "This is the single entry point for an independent (human or AI) review. It gives the big picture, the honest bottom line, the proof chains, the theorem \u2192 file:line index, the Clay\u2026",
-   "title": "YANG\u2013MILLS PROOF TOWER \u2014 the review map (read this ONE file first)"
+   "summary": "Start with [The quietest excitation](YANG-MILLS-INTEGRATED.pdf) and its [source guide](INTEGRATED-PAPER-SOURCES.md). Pages 13\u201317 connect smooth Wilson tests to the selected phase. Theorem\u2026",
+   "title": "Yang\u2013Mills review map"
   },
   {
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/RG-DISCOVERY-PLAN.md",
@@ -389,6 +417,13 @@
    "title": "SOP \u2014 figuring a complex system out"
   },
   {
+   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/STRICT-CONTINUUM-BOUND.md",
+   "kind": "doc",
+   "path": "docs/STRICT-CONTINUUM-BOUND.md",
+   "summary": "PACLAND distinguishes the bare inverse-coupling scale from the running confinement scale. The question is which spectral modes a bound controls after the change of units. See [Mass Gap\u2026",
+   "title": "Where the strict continuum bound enters"
+  },
+  {
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/TOE.md",
    "kind": "doc",
    "path": "docs/TOE.md",
@@ -406,8 +441,8 @@
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/TOWER-INDEX.md",
    "kind": "doc",
    "path": "docs/TOWER-INDEX.md",
-   "summary": "The mass-gap / continuum chain. Grep these names in the QM files before writing any new theorem.",
-   "title": "TOWER INDEX \u2014 check this BEFORE proving anything (live, not stale docs)"
+   "summary": "The earlier claims below are preserved for provenance. The current [review map](REVIEW-MAP.md) and [recovery log](../research/yang-mills/RECOVERY.md) supersede them. The Wilson spectral\u2026",
+   "title": "Historical record \u00b7 TOWER INDEX \u2014 check this BEFORE proving anything (live, not stale docs)"
   },
   {
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/TRACELESS-REDUCTION.md",
@@ -441,15 +476,22 @@
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/WHERE-WE-ARE.md",
    "kind": "doc",
    "path": "docs/WHERE-WE-ARE.md",
-   "summary": "Last updated 2026-11-28. This is the anti-drift record: the one place to read before doing more work, so we do not re-derive or over-claim.",
-   "title": "Where we are \u2014 the Yang\u2013Mills mass gap (honest state)"
+   "summary": "Start with [One Wilson Weight](ONE-WILSON-WEIGHT.pdf) and its [source guide](INTEGRATED-PAPER-SOURCES.md). The finite coupled calculation and the periodic trace test are on pages 9\u201312. The\u2026",
+   "title": "Current Yang\u2013Mills status"
   },
   {
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/WIGHTMAN-AXIOMS-STATUS.md",
    "kind": "doc",
    "path": "docs/WIGHTMAN-AXIOMS-STATUS.md",
-   "summary": "Authoritative record of where the tower stands. All claims are kernel-checked (9206 jobs, no sorry/admit/axiom).",
-   "title": "Yang\u2013Mills Millennium problem \u2014 Status (the honest record)"
+   "summary": "The earlier claims below are preserved for provenance. The current [review map](REVIEW-MAP.md) and [recovery log](../research/yang-mills/RECOVERY.md) supersede them. The Wilson spectral\u2026",
+   "title": "Historical record \u00b7 Yang\u2013Mills Millennium problem \u2014 Status (the honest record)"
+  },
+  {
+   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/WIGHTMAN-AXIOMS-WALKTHROUGH.md",
+   "kind": "doc",
+   "path": "docs/WIGHTMAN-AXIOMS-WALKTHROUGH.md",
+   "summary": "The earlier claims below are preserved for provenance. The current [review map](REVIEW-MAP.md) and [recovery log](../research/yang-mills/RECOVERY.md) supersede them. The Wilson spectral\u2026",
+   "title": "Historical record \u00b7 A human-readable walkthrough of OpenAI's `WightmanAxioms`"
   },
   {
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/ads-cft-plan.md",
@@ -4004,7 +4046,7 @@
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/scripts/zenodo_upload_millennium.py",
    "kind": "script",
    "path": "scripts/zenodo_upload_millennium.py",
-   "summary": "Upload the Yang-Mills Existence and Mass Gap paper to Zenodo (draft, for review).",
+   "summary": "Upload the Yang-Mills spectral criterion draft to Zenodo (draft, for review).",
    "title": "zenodo_upload_millennium.py"
   },
   {

@@ -1,0 +1,29 @@
+# Recovering the Wilson returns, 21 December 2026
+
+The six Library items resolve to the connected audit (version 4), the Millennium completion handoff, the completion plan, the two recovery logs and the WordDecay archive. The archive passes CRC and SHA-256 checks. Its changed files reproduce the tree entries at fe79d016822eec08fcf279893f940c8d15447d77. The two later commits before this session preserve the resume point. Use the audit's last section on separating the vacuum endpoint.
+
+The connected proof map, tower index, review map, Clay reverse audit, strict continuum bound and ten historical MASS-GAP documents were read together. Consult the current maps for scope. Historical closure claims include several different transfer operators. The test here uses one interacting periodic operator with its own time, insertions and partition function throughout.
+
+For an insertion A paired with its adjoint, the positive weights of Proposition 8 of ONE-WILSON-WEIGHT give the moments R(n) of z ≥ 0. The first difference can be negative on reverse pairs, even though the weights are positive. The second difference is the integral of z^n(1−z)^2. It gives a lower bound on the mass of any interval (r,s] inside (0,1), multiplied by r^n(1−s)^2. This supplies a converse to the recovered three-region estimate without a self-adjointness assumption on A. The strict band exclusion on actual interacting fields is still to be derived.
+
+## First new formal result
+
+In PaclandProof.QM.WilsonReturns, spectrum_iff_bands identifies exactly the cutoff q for *every phase* with extinction of all windows (r,s] above q and below 1. This uses the positive moment representation, convergence of drops to the phase means at each fixed time, eventual bounded mass for each individual insertion, and the existing full-support and density hypotheses. The band side uses every q < r < s < 1. On the way back to q, an offending x in (q,1) would permit q < r < p < x. The window bound yields decay at r, which gives WordDecay its small readings at p and excludes x. For the converse use functional calculus at q followed by the second-difference estimate. No slack is lost. The atTop.curry atTop filter keeps box indices outermost, mesh indices innermost. The paired scalar identity and positivity were checked separately.
+
+The pointwise limit at generic configurations would be misapplied to a reflected diagonal. YM.Space.Configurations.generic requires injectivity in every coordinate and a point shares the spatial coordinates of its reflection. Instead use YM.Euclid.Test.patch = conf, YM.Euclid.Pairing.withOther and YM.Extraction.Banks.at_cut in Pairs.lean for fixed smooth compact future tests. Approximate a point by such tests *after* taking the limits. This distinction matters to identification.
+
+## Reduction to the selected phase of the same witness
+
+Use the unselected chamber, its spread, the heat-fixed subspace D, the compression algebra and the vacuum of F.α. For a future point word w in a slab of width d, write B for its bounded placement, E(t) for heat, P for projection to D. The compression of B* E(n) B to D is a slot. Indeed Spread.adjoints reflects inside the slab, blank supplies a gap of length n for n positive and concatenate joins the two slabs. For n zero omit the blank. The shifted reflected/forward pair is strictly inside the combined slab. Resolution.receives identifies the character of this slot with the phase heat return R_i(w,n). Out.ground then gives
+
+    <B a Ω, E(n) B a Ω> = ∫ |χ_i(a)|² R_i(w,n) dν(i).
+
+Weak continuity, compactness and separation of characters make the Gelfand image uniformly dense by Stone–Weierstrass. Use L²-normalised functions concentrating at the selected point, possible by full support. Approximate each B a Ω in the unselected GNS space by a finite linear combination of smoothed future words within 1/j. Their norms stay bounded by ||B||+1. All their returns converge to the selected returns, with error from norm approximation bounded independently of n. For each such combination choose a common positive-time slab, apply the finite at_cut identity and integer translations to its mixed tests, and take ordered limits. Thus the new three-limit theorem applies to the single selected chamber. This is a mathematical proof using the external identities, beyond the abstract Lean check. No need for a gap in all phases to obtain one in the selected phase. Deriving the window estimate even for this family remains open.
+
+Relevant upstream sources at 319ecd52, within the submission's YM directory, are Spec/Closed, Extraction/Orders, Banks and Pairs, Euclid/Test and Pairing, OS/Dynamics and Slabs, Phase/Mixture, Ground/Lean and EveryPhase/Pack and Projection.
+
+## A bound that applies to the periodic interacting trace
+
+Define b(z)=2z/(1+z²) and C_k as the integral of (1+z)(1−b)b^k in (22). This treats both directions equally in b. For any box with the required moments, (1−b(s))b(r)^k times its band mass is at most C_k, and (k+1)C_k ≤ R0+R1. Both statements are Lean-checked for finite positive measures. Equation (29) is uniform even for the full coupling, once normalised by the first two readings. Equation (30) asks for a strict geometric improvement. The selected Fourier response has these limiting coefficients by polynomial approximation and vanishing reverse contributions. Its exact radius is the reciprocal of the largest visible b, with stationary weight removed. This makes the infrared requirement precise. A common radius beyond one for the Wilson observables is still unproved.
+
+Finite rational checks include reverse-only insertions, repeated and zero eigenvalues, off-diagonal complex entries, exact window endpoints, 324 band cases and 1,296 coefficient comparisons. They are regression tests. The printed Lean types and proof terms are in the evidence archive.

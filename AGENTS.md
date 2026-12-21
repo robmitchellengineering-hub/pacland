@@ -1,10 +1,18 @@
 # PACLAND — operating rules (read before working in this repo)
 
-> **REVIEWERS (human or AI) — START HERE: read [`docs/REVIEW-MAP.md`](docs/REVIEW-MAP.md) FIRST.**
-> The Yang–Mills proof is a connected architecture, not isolated files. That file is the single
-> entry point: the big picture, the review protocol (assess the complete proof architecture), the six
-> proof chains, the 9-theorem Clay certificate, and the theorem → file:line index. **Judge the
-> complete assembled proof, not one theorem in isolation.**
+> **Yang–Mills reviewers** should read the [connected review map](docs/REVIEW-MAP.md), the
+> [paper draft](docs/MILLENNIUM-PAPER.pdf) and the [latest recovery entry](research/yang-mills/RECOVERY.md).
+> The conditional spectral result is checked. Its application to the Wilson theory remains open.
+
+## Mandatory Yang–Mills checkpoints
+
+These rules apply to every PACLAND Yang–Mills session, including paper, formalisation and review work.
+
+1. Read the last substantive entry in [RECOVERY.md](research/yang-mills/RECOVERY.md). Check branch, latest commits and dirty files. Resume from the recorded revision. Preserve unrelated work.
+2. Follow [the checkpoint procedure](research/yang-mills/README.md). Work on a dedicated topic branch. Start the five-minute watcher with the exact files for the session. Check its output after long calls.
+3. Write findings, failed attempts, tests, hypotheses and the next operation to disk as they arise. Make a substantive checkpoint at least every 5–10 minutes of active work, on a new result, before a long build, model switch or handoff, and before stopping. A timed copy cannot describe an unwritten insight.
+4. Commit progressively. Check the commit and use the authorised branch push with remote SHA verification when available. If remote access fails, retain local commits, save a portable recovery bundle outside the runtime and state precisely which copy exists. Never imply that a local commit reached GitHub.
+5. Each handoff must distinguish checked conclusions, assumptions, ordinary mathematical arguments and open applications. Include the exact command or theorem for the next session.
 
 > **Don't ask a complex system for its values — ask for its constraints, its count, and its
 > deficit. Everything else is covariance, not knowledge.**

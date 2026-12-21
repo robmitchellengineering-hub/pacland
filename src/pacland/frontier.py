@@ -64,36 +64,19 @@ TRAPS = [
 
 # ── The FRONTIER — the single source of truth for what is proved vs open ──
 FRONTIER = {
-    # THE HONEST STATE (2026-11, updated): the mass gap is ONE STEP from done. Do not re-derive this.
-    "open_rung": (
-        "The SPECTRAL IDENTIFICATION — show the physical transfer-matrix first-excited eigenvalue is "
-        "λ₁ = I₁(2β)/I₀(2β) (the Bessel ratio), replacing the pinned tautology λ = e^(−E). Everything else "
-        "is done CONDITIONAL on this one input. The positivity half (I₁ < I₀) is in flight; the "
-        "identification λ₁ = I₁/I₀ is the wilson_heat_kernel_rank_one spectral decomposition (already proved)."
-    ),
+    "open_rung": "For each group, bound the averaged first return difference at one physical time step by q times the initial difference for every finite word combination, with a common q below one. Use the same Wilson phase and time translations.",
     "proved": [
-        "EXISTENCE half: casimir_su2, determinant_gives_exponent (c = 12π²/11), the linear FSS chain",
-        "hΘ kernel half: transferKernel_eq_heat_kernel (boundary coupling = Wilson heat kernel)",
-        "hΘ measure half: hTheta_reflected_correlation (Fubini) + hTheta_reflected_correlation_nonneg (OS3 reflection positivity)",
-        "EXPONENTIAL BOUND: exponential_radius_contraction + refereeScalingLaw_of_radius_bound + su2_mass_gap_uniform (λ ≤ e^(−A·e^(−cβ)) ⟹ m ≥ A·e^(−cβ)) — CONDITIONAL on λ = e^(−E)",
-        "VOLUME-UNIFORMITY: transfer_norm_monotone + gap_antitone_of_transfer_norm_monotone + unique_limit_of_antitone_subseq + continuum_mass_gap_of_uniform_antitone + clay_mass_gap_of_bounded_antitone_uniform — CONDITIONAL on huniform",
-        "SPECTRAL GAP definition: heatKernelMassGap := 1 − I₁(2β)/I₀(2β) (the physical gap, replaces the tautology)",
+        "QM.normalizedWilsonLaw_eq for the same prior and trace functions",
+        "QM.group_transfer_form_gap for one compact group at fixed coupling",
+        "QM.PhaseGap.spectrum_of_three_readings under the listed hypotheses",
     ],
-    "in_flight": [
-        "besselI_one_lt_zero (I₁(2β) < I₀(2β)) — subagent 38f45467; gives heat_kernel_spectral_gap: 0 < 1 − I₁/I₀",
-    ],
+    "in_flight": ["The boundary formula and its application to the external phase family are on paper."],
     "correct_next_move": (
-        "KEY: the ∫/Σ interchange uses the BOCHNER MeasureTheory.integral_tsum_of_summable_integral_norm "
-        "(hF_int : ∀i, Integrable (F i) μ) (hF_sum : Summable fun i ↦ ∫ ‖F i‖ ∂μ) — NOT the ENNReal "
-        "integral_tsum. The remaining fiddly errors in integral_exp_cos_eq_pi_mul_besselI_zero: (a) the "
-        "integral_const + Real.volume_Ioc needs .toReal/simp for ∫ c = c·π; (b) integral_congr_ae + "
-        "filter_upwards with θ; rw [jacobi_anger_real x θ]; (c) the AEStronglyMeasurable for integral_add "
-        "uses (continuous ...).aestronglyMeasurable.restrict (μ := volume) (s := Ioc 0 π); (d) the hF_sum "
-        "uses Summable.of_nonneg_of_le with ∫ ‖Iₙ₊₁·cos‖ ≤ Iₙ₊₁·π (x≥0, |cos|≤1) + besselI_summable. "
-        "All four errors are pinned; the interchange has resisted 19 rounds + 6 subagents but is PROVABLE.",
+        "Use the word matrices of equation (6) in docs/MILLENNIUM-PAPER.pdf. "
+        "Test all complex combinations and prove a strict bound uniform in the list."
     ),
-
 }
+
 
 def check_move(description: str) -> str:
     """Gate a proposed move against the trap registry. Returns 'ok' or the trap names it hits."""

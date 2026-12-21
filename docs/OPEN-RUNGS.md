@@ -1,4 +1,8 @@
-# The open rungs — CLOSED (2026-12-01)
+# Historical record · The open rungs — CLOSED (2026-12-01)
+
+The earlier claims below are preserved for provenance. The current [review map](REVIEW-MAP.md) and [recovery log](../research/yang-mills/RECOVERY.md) supersede them. The Wilson spectral estimate remains open.
+
+---
 
 > **Both rungs below are now closed.** The non-abelian measure is the proved a→0 limit
 > (`nonabelian_measure_a0_limit` = `npoint_unique_a0_limit` on `[Group G]`), and the full measure is composed

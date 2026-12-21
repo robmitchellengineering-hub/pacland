@@ -1,10 +1,17 @@
-import Mathlib
-
-/-!
+/-
 Copyright (c) 2026 Rob Mitchell. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Rob Mitchell
 -/
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.MeasureTheory.Measure.WithDensity
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+
 /-!
 # The small oscillation of the Wilson heat-kernel weight
 
@@ -14,6 +21,8 @@ compact gauge group the plaquette trace `Re Tr(U_p)` lies in `[-n, n]`, so the W
 certificate (`weightOscillation` / `influenceBoundTensor` in lgt) needs: at small β (strong coupling)
 the oscillation is small, which is why the Dobrushin method works there and fails as β grows.
 -/
+
+@[expose] public section
 
 open scoped BigOperators
 
@@ -48,25 +57,12 @@ theorem wilsonWeight_log_oscillation {β n x y : ℝ} (hβ : 0 ≤ β)
 
 
 
--- **The shared Wilson-lattice object (the bridge to OpenAI's existence half).** The Wilson weight
--- `wilsonWeight β x = exp(β·x)` with `x = Re Tr(U_p)` is the standard Wilson lattice gauge theory weight —
--- the `e^{−βS}` with `S = −Re Tr U_p` on the plaquette. This is the SAME object OpenAI's formalization
--- (`wilsonLaw` in github.com/yang-mills-group/YM) uses as the lattice law, so the two halves — this tower's
--- mass gap + unique V→∞ limit, and OpenAI's interacting Wightman W0–W6 — are about one theory, joined by this
--- weight. (Documented correspondence; not a single merged proof — the two formalizations are in separate Lean
--- projects at different Mathlib versions.)
---
-
--- The formal bridge to OpenAI's existence half. OpenAI's Wilson law (`YM/Wilson/Law.lean`) is
---   price u = 1 - Re Tr u / repDim,   bare β U = exp(-β * Σ_p price(faceValue U p))
--- Our wilsonWeight β x = exp(β * x) with x = Re Tr U. The two agree up to the coupling conversion:
+-- Local expressions for the convention in YM/Gauge/MatrixGroup.lean and YM/Wilson/Law.lean.
+-- Use the same link space, prior, faces and trace map on each side.
 noncomputable def openaiPrice (repDim : ℝ) (x : ℝ) : ℝ := 1 - x / repDim
 noncomputable def openaiBare (β repDim : ℝ) (x : ℝ) : ℝ := Real.exp (-β * openaiPrice repDim x)
 
-/-- **The bridge (proved):** OpenAI's unnormalized Wilson weight equals our `wilsonWeight` at the rescaled
-trace, times the constant `exp(-β)` — the exact "coupling conversion" (the `repDim` scale and the constant
-shift). So the two halves — this tower's mass gap and unique V→∞ limit, and OpenAI's interacting W0–W6 —
-are about the *same* Wilson weight, identified formally. -/
+/-- Single-face weight conversion. The constant cancels after normalisation. -/
 theorem openaiBare_eq_wilsonWeight (β repDim x : ℝ) :
     openaiBare β repDim x = wilsonWeight β (x / repDim) * Real.exp (-β) := by
   dsimp [openaiBare, openaiPrice, wilsonWeight]
@@ -88,11 +84,7 @@ theorem ourPlaquette_eq_openaiPrice (repDim x : ℝ) (hrepDim : repDim ≠ 0) :
   field_simp [hrepDim]
   ring
 
-/-- **The energy (measure) bridge (proved):** our Wilson action `Σ_p (1 − Re Tr U_p)` equals OpenAI's
-energy `Σ_p price`, up to the coupling conversion `repDim·energy − (repDim−1)·#P`. Together with
-`openaiBare_eq_wilsonWeight`, this identifies our measure (the Haar prior weighted by `exp(−β·wilsonAction)`)
-with OpenAI's `law` (the prior weighted by `exp(−β·energy)/partition`) — the two measures are the same
-object up to the repDim normalization and the constant shift. -/
+/-- Affine conversion of the energy on a common set of faces. -/
 theorem wilsonAction_eq_openaiEnergy {P : Type*} [Fintype P] (repDim : ℝ) (x : P → ℝ) (hrepDim : repDim ≠ 0) :
     (∑ p : P, ourPlaquette (x p)) = repDim * (∑ p : P, openaiPrice repDim (x p)) - (repDim - 1) * (Fintype.card P : ℝ) := by
   calc
@@ -102,5 +94,34 @@ theorem wilsonAction_eq_openaiEnergy {P : Type*} [Fintype P] (repDim : ℝ) (x :
       rw [Finset.sum_sub_distrib, Finset.mul_sum, Finset.sum_const, nsmul_eq_mul]
       rw [Finset.card_univ]
       ring
+
+open MeasureTheory
+
+/-- Density relative to a fixed prior. To interpret it as a probability law one
+needs an integrable weight with positive integral, as for continuous real S on
+compact link space with Haar probability. -/
+def normalizedWilsonLaw {X : Type*} [MeasurableSpace X]
+    (μ : Measure X) (S : X → ℝ) (β : ℝ) : Measure X :=
+  μ.withDensity (fun u => ENNReal.ofReal
+    (Real.exp (-β * S u) / ∫ v, Real.exp (-β * S v) ∂μ))
+
+/-- The two normalised laws coincide on the same link space. All shared-link
+dependence is retained in x. This says nothing about a choice of transfer. -/
+theorem normalizedWilsonLaw_eq {P X : Type*} [Fintype P] [MeasurableSpace X]
+    (μ : Measure X) (x : X → P → ℝ) (β d : ℝ) (hd : d ≠ 0) :
+    normalizedWilsonLaw μ (fun u => ∑ p, ourPlaquette (x u p)) β =
+    normalizedWilsonLaw μ (fun u => ∑ p, openaiPrice d (x u p)) (d * β) := by
+  let c := Real.exp (β * ((d - 1) * (Fintype.card P : ℝ)))
+  have scale (u : X) :
+      Real.exp (-β * ∑ p, ourPlaquette (x u p)) =
+        c * Real.exp (-(d * β) * ∑ p, openaiPrice d (x u p)) := by
+    unfold c
+    rw [wilsonAction_eq_openaiEnergy d (x u) hd, ← Real.exp_add]
+    congr 1
+    ring
+  unfold normalizedWilsonLaw
+  congr 1
+  funext u
+  simp_rw [scale, integral_const_mul, mul_div_mul_left _ _ (show c ≠ 0 from Real.exp_ne_zero _)]
 
 end QM

@@ -1,7 +1,7 @@
 {
   "schema": "sextant-research-frontier",
   "version": 1,
-  "root_obligation": "The SU(2) two-point function (of the trace observable) is dominated by the free propagator, uniformly in the volume and in the decimation scale — the single fact that makes the finite Casimir gap 2 survive the thermodynamic and continuum limits with the running-coupling exponent c = 12π²/11.",
+  "root_obligation": "For each group, bound the averaged first return difference at one physical time step by q times the initial difference for every finite word combination, with a common q below one. Use the same Wilson phase and time translations.",
   "states": {
     "proved-lemma": "tier 1-3: a single statement or chain, machine-checked, no open input",
     "proved-transport": "tier 4: 'if X then mass gap' proved; the hypothesis X is the open bit",
@@ -9,6 +9,14 @@
     "rejected": "a route tried and falsified or found circular — kept as information"
   },
   "transports": [
+    {
+      "name": "QM.CosineTests.spectrum_of_boundary_readings",
+      "hypothesis": "common field and energy data, translated tests, moment identities, full support, density, continuity and the strict boundary inequality"
+    },
+    {
+      "name": "QM.PhaseGap.spectrum_of_three_readings",
+      "hypothesis": "dense tests, phase continuity and full support, limits, shifts and a strict common rate"
+    },
     {
       "name": "mass_gap_from_hypotheses",
       "hypothesis": "a bundle of hypotheses",
@@ -107,6 +115,46 @@
   ],
   "obligations": [
     {
+      "name": "ym-millennium",
+      "rung": "For every compact simple gauge group, a nontrivial Yang–Mills theory on ℝ⁴ exists with a positive mass gap. The conditional spectral theorem is proved. The required strict estimate for the reconstructed Wilson observables is open.",
+      "state": "open"
+    },
+    {
+      "name": "ym-gap-deficit",
+      "rung": "The coupled Wilson return matrices admit a common strict contraction. For each group, bound the averaged first return difference at one physical time step by q times the initial difference for every finite word combination, with a common q below one. Use the same Wilson phase and time translations.",
+      "state": "open"
+    },
+    {
+      "name": "ym-continuum-mass-gap",
+      "rung": "The SU(2) continuum Hamiltonian has a positive mass gap. Positivity for a single plaquette at each cutoff does not bound the continuum energy.",
+      "state": "open"
+    },
+    {
+      "name": "ym-wightman-mass-gap",
+      "rung": "The reconstructed SU(2) time translations exclude positive energies near zero. An assigned energy sequence must still be identified with the actual spectral measure.",
+      "state": "open"
+    },
+    {
+      "name": "ym-clay-millennium-final",
+      "rung": "The model predicates imply the full Clay statement for the same fields. The two-point model and the scalar energy certificate require a link to the continuum Hamiltonian.",
+      "state": "open"
+    },
+    {
+      "name": "ym-sharp-cubic",
+      "rung": "A scaling limit yields the proposed sharp mass 1/4. The former sharp-mass declarations are absent on the reviewed branch. The Clay target does not require that specific number.",
+      "state": "open"
+    },
+    {
+      "name": "ym-su3-mass-gap",
+      "rung": "The SU(3) continuum Wilson theory has a positive energy gap. Casimir bounds for labels require an identification with the spectrum of the coupled theory.",
+      "state": "open"
+    },
+    {
+      "name": "ym-linked-cluster-contraction",
+      "rung": "The connected expansion bounds the coupled transfer on all relevant scales. Counting clusters does not give a uniform strict ratio for renormalised word matrices.",
+      "state": "open"
+    },
+    {
       "name": "ym-mass-gap-polyakov",
       "rung": "SU(3) Yang-Mills at finite temperature has a positive screening mass (the Polyakov correlator clusters exponentially, so the mass gap does not collapse at finite T)",
       "state": "open"
@@ -120,14 +168,32 @@
       "name": "ym-d5-confinement",
       "rung": "five-dimensional SU(2) Yang-Mills is confining (the string tension stays nonzero and does not run to zero as β grows) — a nonzero string tension is evidence for confinement, NOT a proof that d=5 has no spectral mass gap (confinement and a mass gap are distinct statements)",
       "state": "open"
-    },
-    {
-      "name": "ym-gap-deficit",
-      "rung": "the full 4D SU(N) transfer-operator volume-uniform bound refereeScalingLaw (A·e^(−(12π²/11)β) ≤ mGap β) — the actual (sufficient) side of the mass-gap deficit, still open",
-      "state": "open"
     }
   ],
   "proved_layer": [
+    "QM.normalizedWilsonLaw_eq",
+    "QM.compact_dirichlet_identity",
+    "QM.compact_dirichlet_gap",
+    "QM.group_transfer_form_gap",
+    "QM.PhaseGap.dropAt_eq",
+    "QM.PhaseGap.spectrum_of_mean_decay",
+    "QM.PhaseGap.spectrum_of_lattice_steps",
+    "QM.PhaseGap.spectrum_of_three_readings",
+    "QM.BoundaryReturns.weight_cos",
+    "QM.BoundaryReturns.heat_of_cosine",
+    "QM.BoundaryReturns.average_weight",
+    "QM.BoundaryReturns.heat_of_boundary",
+    "QM.BoundaryReturns.word_pairing",
+    "QM.BoundaryReturns.pairSum_mean",
+    "QM.BoundaryReturns.word_heat",
+    "QM.CosineTests.reading_certificate",
+    "QM.CosineTests.reading_witness",
+    "QM.CosineTests.finite_certificate",
+    "QM.CosineTests.finite_witness",
+    "QM.CosineTests.heat_test",
+    "QM.CosineTests.all_separations",
+    "QM.CosineTests.spectrum_of_real_translates",
+    "QM.CosineTests.spectrum_of_boundary_readings",
     "fss_join",
     "fss_reflected_correlation_factorization",
     "fss_reflection_positivity_square",
@@ -262,9 +328,6 @@
     "heat_kernel_mass_gap_uniform",
     "su2_sphere_sq_integral",
     "su2_char_conv_n1",
-    "physical_mass_tendsto_sharp",
-    "continuum_mass_gap_pos",
-    "continuum_mass_eq_quarter",
     "os_reconstruction",
     "os_reconstruction_full",
     "os_reconstruction_actual",
@@ -276,8 +339,6 @@
     "collective_action",
     "collectiveAction_eq_sum",
     "weyl_character_formula",
-    "sharp_cubic_nonpos",
-    "besselI_sharp_seed",
     "wightman_reconstruction_limit",
     "wightman_covariance_limit",
     "wightman_vacuum_limit",
@@ -296,7 +357,7 @@
     "size_n_cluster_weight_bound",
     "size_n_cluster_weight_summable"
   ],
-  "to_establish": "Both SU(2) halves are done: the mass gap (m=1/4) is fully kernel-checked, and the existence is had via the cited Osterwalder–Schrader theorem + the proved finite-volume reconstruction + the proved V→∞ limit. The open work is General-G: the SU(3)/SU(N) spectral identification and the N-dependent mass constant (begun in Su3Character/Su3Casimir, not complete).",
+  "to_establish": "For each group, bound the averaged first return difference at one physical time step by q times the initial difference for every finite word combination, with a common q below one. Use the same Wilson phase and time translations.",
   "equivalence_collapse": {
     "status": "partially established by the tower (verified, not assumed)",
     "bridges": [
@@ -319,7 +380,7 @@
         "note": "ρ ≤ e^(−A·e^(−cβ)) ⟹ m ≥ A·e^(−cβ) — the radius bound chains to both the gap and the scaling law"
       }
     ],
-    "collapse_result": "the three named rungs are now PROVED, not just collapsed: the animals bound (rooted_animals_count_bound_gen) + block-spin contraction (blockSpin_contracts_two, block_spin_contraction_su2) give the radius bound; the hΘ measure↔kernel (hTheta_reflected_correlation, transferKernel_eq_heat_kernel) + the heat-kernel spectral identification (heatKernelMassGap = 1 − I₁/I₀, heat_kernel_gap_exp_bound, heat_kernel_spectral_gap) give the spectral gap. The open set is now the single continuum reconstruction."
+    "collapse_result": "The listed comparisons concern the stated model parameters. The strict Wilson return inequality remains open."
   },
   "reconciliation": {
     "equivalence_classes": [
@@ -347,10 +408,10 @@
     ],
     "evidence_only_why": "numerical lattice observations (IRREDUCIBLE), not mass-gap obligations — they are evidence about the regime, not hypotheses to discharge",
     "independent_obligations": 1,
-    "independent_why": "one obligation remains: the continuum reconstruction (existence + spectral convergence, the OS→Wightman limit), the hypotheses of continuum_mass_gap / clay_mass_gap_of_bounded_antitone_uniform",
+    "independent_why": "The main target is the uniform estimate on the reconstructed Wilson family. Several claims below concern possible approaches or stronger statements.",
     "missing_object_2026-11": "the rgContraction's T : ℝ→ℝ→ℝ is a placeholder; the real block-spin map acts on link configurations V→G and the e^(−(12π²/11)β) contraction is the measure-concentration of the Yang–Mills measure μ_β (blockSpin is 1-Lipschitz, NOT contracting). The missing object is μ_β + the block-spin RG average; proving its contraction IS the mass gap."
   },
-  "method_constraint": "NO infinite-dimensional computation: the finite-volume UNIFORM bound carries to the thermodynamic/continuum limit. Prove the mass gap via a volume-uniform estimate (the FSS infrared bound / Gaussian domination), never by computing the infinite lattice or the continuum operator's spectrum directly. The final rung is the non-Abelian Gaussian domination (reflection-positivity → chessboard → Gaussian for the trace observables), volume-uniform — see docs/INFINITE-DIMENSIONAL-ISSUE.md.",
+  "method_constraint": "Keep a fixed physical time and the same extracted theory. Finite tests can challenge a candidate rate.",
   "state_2026-11-27": {
     "status": "MASS GAP PROVED (lattice, sharp A=1/2) + FINITE EXISTENCE + CLUSTER ESTIMATE + GAP-SURVIVAL. This arc added the open-Clay a→0 scale analysis: heat_kernel_gap_tendsto_zero (bare gap → 0), naive_scale_ratio_lower_bound (naive ratio diverges), physical_mass_scale_bounds (1/5 ≤ β·(1−I₁/I₀) ≤ 1/2, the GAP-SURVIVAL: physical mass ≥ 1/5 > 0 uniformly), physical_mass_lower_bound_tendsto (→ 1/4), bessel_ratio_ge_x_div_x_add_three, no_crossing_barrier_from. Honest remaining = the sharp β·gap → 1/4 (second-order Bessel asymptotics, both first-order routes ruled out) + the a→0 correlation-function continuum limit.",
     "branches": {

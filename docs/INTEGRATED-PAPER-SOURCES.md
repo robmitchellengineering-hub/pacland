@@ -1,0 +1,98 @@
+# The quietest excitation
+
+[Integrated paper](YANG-MILLS-INTEGRATED.pdf) · [LaTeX](YANG-MILLS-INTEGRATED.tex) · [Proof map](PROOF-MAP.md) · [Recovery](../research/yang-mills/RECOVERY.md)
+
+The main theorem is a conditional equivalence. Equations (17)–(21) use the same physical phase as the construction. Equation (27) is the unproved numerical inequality on the family of interacting periodic traces. Equation (29) is an unconditional estimate for those finite measures. Its rate is weaker than (30).
+
+## Evidence by transition
+
+Read the [upstream submission](https://github.com/yang-mills-group/YM/tree/319ecd5274241200b27bb5b143a59133fd670ea6/submissions/openai-20261028/submission/YM) at 319ecd52. Below, upstream paths are relative to its YM directory. The external project and the local PACLAND project use different versions of Lean. The connection between them is a mathematical argument.
+
+| Paper | Exact input and use |
+|---|---|
+| 2–4 | Nonperturbative/Headlines and HeadlineSpec, Spec/Closed. Fix C, the refined extraction f, continuum table, Final F and Almanac. Select the actor using baseR. TraceExtension/Centered and WilsonTrace give theta and pinned. The selected centered field has its own vacuum subtraction. |
+| 5–12 | The previous manuscript supplies the clock comparison, coupled form and finite trace. See the earlier guide below for the Lean and paper split. Use one count per positive face in Wilson/Law. Lattice/Scale gives the period and reciprocal mesh. |
+| 13 | Hilbert/Kolmogorov.Gram.dense, OS/Schwinger, OS/Flow.Semigroup, OS/Dynamics.Chamber.atBirth, OS/Slabs.Spread.reads and Ground/Lean.going. The proof of density in the stated fixed slab uses separate heat analyticity. |
+| 14–15 | Source/Construction.localO, continuousO and rotated, Extraction/LatticeFamily.seen, Banks.stem and Pairs.at_cut, Cells/Polar.form, Euclid/Pairing.withOther and at_integral, Extraction/Orders.limits, Extraction/Limits.Ordered.reads and the ordered field of F.room. Formula (19) integrates temporal links with the insertion present. Avoid substituting the smaller generic patch in (18). |
+| 16–17 | OS/Slabs.blank, concatenate and adjoints. Phase/Mixture.slot, Resolution.receives, Out.weak, support, onto and ground, and Selection.Certificate.chosen. Use EveryPhase/Pack.Almanac, Fields/Spectrum.Intervenes.scale, EveryPhase/Projection.reaches and bHeat_pair. The outside projections in (20) condition the complete return. No phasewise domination assumption under an interchange of integrals is needed. |
+| 18–20 | [WilsonReturns](../pacland-proof/PaclandProof/QM/WilsonReturns.lean) proves the paired scalar formula, the two moment inequalities, the ordered limits and the exact conditional cutoff equivalence. For (21) specialise to a one-point phase index after conditioning. WordDecay supplies the last spectral implication through PhaseGap. |
+| 21 | [CheckWilsonInputs](../pacland-proof/CheckWilsonInputs.lean) inspects ten historical declarations. The positive physical ratio in tHooftRenormalizable is a hypothesis. It would be circular to supply it using the desired mass. See also EveryPhase/Light.light_bound. |
+| 22–23 | WilsonReturns.response_bounds and bands_of_response prove the two-sided coefficient estimates and sufficiency of a small reading. The clipping argument and identification of the power series radius are on paper. |
+| 24–25 | Spectral meaning, references and scope. The original Clay problem asks for each group separately. No numerical mass or claim about confinement is inferred. |
+
+## Reproduce the checks
+
+Run the following in the review tree with the pinned local Lean toolchain and Mathlib cache.
+
+```bash
+python3 research/yang-mills/check_bands.py
+mkdir -p /tmp/pacland-ym-review
+tectonic --keep-logs -o /tmp/pacland-ym-review docs/YANG-MILLS-INTEGRATED.tex
+cd pacland-proof
+lake build PaclandProof.QM.WilsonReturns PaclandProof.QM.StrictScaling PaclandProof.QM.CosineTests PaclandProof.QM.KernelDirichlet
+for name in BakryEmeryLSI BakryEmery LogSobolev MassGapDiamond GaussianRigidity FSSGaussianDomination FullLattice ConnectedNPoint
+do
+  lake build "PaclandProof.QM.$name" || exit 1
+done
+for check in CheckPaper CheckScaling CheckWordDecay CheckWilsonInputs CheckWilsonReturns
+do
+  lake env lean "$check.lean" || exit 1
+done
+```
+
+The new [proof checker](../pacland-proof/CheckWilsonReturns.lean) prints 21 public theorem types, axiom lists and selected proof terms. The earlier generated 23-item Clay audit is a narrower inventory. The finite rational tests exercise both signs of a first difference and repeated and zero levels. They do not test the continuum conclusion.
+
+---
+
+
+## Previous guide for One Wilson Weight
+
+[Read the paper](ONE-WILSON-WEIGHT.pdf) · [LaTeX](ONE-WILSON-WEIGHT.tex) · [Technical companion](MILLENNIUM-PAPER.pdf) · [Proof map](PROOF-MAP.md) · [Recovery log](../research/yang-mills/RECOVERY.md)
+
+The question concerns the Hamiltonian of one and the same four-dimensional theory for each compact simple group. The selected-phase criterion in Theorem 2 is exact. Theorem 3 gives a sufficient way to establish it from ordered limits. The strict inequality for the interacting Wilson correlations is open in this review. No assumption that the problem requires one Lean declaration enters this judgement.
+
+## Read these sources in order
+
+1. [Original review protocol](https://github.com/robmitchellengineering-hub/pacland/blob/53f0753d6a7848ffb4e9f5fe20fe5a397ccc7dfb/docs/REVIEW-MAP.md) and [original seven chains](https://github.com/robmitchellengineering-hub/pacland/blob/53f0753d6a7848ffb4e9f5fe20fe5a397ccc7dfb/docs/PROOF-MAP.md). Follow the transfer, reconstruction and limit arguments together. The [Journey](MILLENNIUM-JOURNEY.md) records the two roles of the scale in section 2.6.
+2. [Original paper](https://github.com/robmitchellengineering-hub/pacland/blob/53f0753d6a7848ffb4e9f5fe20fe5a397ccc7dfb/docs/MILLENNIUM-PAPER.tex) and [last addendum](https://github.com/robmitchellengineering-hub/pacland/blob/53f0753d6a7848ffb4e9f5fe20fe5a397ccc7dfb/docs/RECONSTRUCTION-SINGLE-THEOREM.md). The archived paper describes the 4.32 transfer port. The addendum singles out a comparison of the origin-localised Gibbs moment with continuum spacetime distributions. This is the source for the proposed common-weight argument.
+3. [Assessment](https://github.com/yang-mills-group/YM/blob/319ecd5274241200b27bb5b143a59133fd670ea6/docs/assessment-1.pdf) and [pinned submission](https://github.com/yang-mills-group/YM/tree/319ecd5274241200b27bb5b143a59133fd670ea6/submissions/openai-20261028/submission). PublicWilson defines link variables, mesh, insertions and law. ChallengeSpec fixes the running condition. Construction supplies the witness. HeadlineSpec and Fields/System give the phase, moments and density. The external project is separate from the local Lean check.
+4. [Original Zenodo manifest](https://github.com/robmitchellengineering-hub/pacland/blob/53f0753d6a7848ffb4e9f5fe20fe5a397ccc7dfb/scripts/zenodo_upload_millennium.py). It lists the paper as `0-MILLENNIUM-PAPER.pdf`, the Journey as `1-MILLENNIUM-JOURNEY.pdf`, the source, maps and audit. The saved paper excerpts describe the same integration. Live records [25344134](https://zenodo.org/records/25344134) and [24761934](https://zenodo.org/records/24761934) could not be retrieved in this session. These links are provenance leads. No assertion of byte identity, newest release, or independent validation by a deposit is made. No deposit was created or changed.
+
+## What each proof establishes
+
+| Paper | Evidence and scope |
+|---|---|
+| Page 2, (1) | `QM.normalizedWilsonLaw_eq` compares the two probability laws on common data after setting the normalised-trace coupling to d times the other coupling. The public insertions and prior must be retained. |
+| Pages 3–4, (2)–(3) | Ordinary mathematical application of the external reconstruction. `QM.BoundaryReturns.word_heat` proves the common word calculation for supplied pairings. `meets` realises the moments of the specified reconstructed surface. |
+| Pages 5–6, (4)–(8) | The selected version follows by functional calculus. The local PhaseGap and CosineTests modules prove conditional results for mean returns, including the real-time translation version. The weights and clocks must still be identified with the actual Wilson data. |
+| Page 7, (9)–(10) | [StrictScaling](../pacland-proof/PaclandProof/QM/StrictScaling.lean) re-proves the quarter limit via a polynomial barrier. The existing Bessel bound gives the physical-time inequality for that coefficient. [Details on both scales](STRICT-CONTINUUM-BOUND.md). |
+| Page 8, (11) | A proof on paper for a compact connected group. Any positive exponential exponent is admissible at the cost of a group-dependent prefactor. It tensorises for independent links. The prior Lean result `group_transfer_form_gap` gives a different, explicit fixed exponent. |
+| Page 9, (12)–(13) | Direct finite-lattice calculation on paper. The site gauge average is integration over temporal links. The spatial action multiplies both sides of the kinetic kernel. The ground-state transform yields a positive finite bound. |
+| Page 10, (14) | The coefficient obtained by the global minimum in (13) necessarily loses its strength in physical units. This does not estimate the actual gap from above. |
+| Pages 11–12, (15) | Exact periodic trace algebra on paper. The two levels in each term can both be excited. [Numerical regression check](../research/yang-mills/check_periodic.py) uses arbitrary finite positive contractions and complex matrices. It tests the algebra only. |
+
+## A shorter route using longer times
+
+See the [completion plan](../research/yang-mills/COMPLETION-PLAN.md) and [WordDecay.lean](../pacland-proof/PaclandProof/QM/WordDecay.lean). With a common q strictly between zero and one, an arbitrarily small mean drop relative to qⁿ for each individual word suffices when their linear span is dense. This removes the need to estimate every mixed combination separately if later times are allowed. The three-reading test still needs the combinations. The five supplementary declarations in [CheckWordDecay.lean](../pacland-proof/CheckWordDecay.lean) are separate from the earlier audit. The qualifying bound for the actual Wilson fields remains open.
+
+## The earlier route via three readings
+
+For the fixed external extraction take smeared words with disjoint ordered time supports. Construct the finite combinations of renormalised insertions and show that reflection gives precisely the adjoint block used in (15), with the correct normalisations and no contact terms. Identify the three limits using the smeared correlation theorems. If these yield averages, include common shifts and verify density, continuity and full support as on page 6. An unselected average cannot simply be labelled a chosen phase.
+
+For each group, prove a common positive M such that the ordered upper limit of (15) is nonpositive for every such combination, with q equal to exp(−Mτ). A direct proof of (4) on the selected theory also suffices. One test with positive limiting excess would refute this choice of q. It would not rule out all positive M. The use of a dense span prevents an invisible low-energy sector from escaping detection.
+
+## Reproduction
+
+Run from the repository root with Tectonic, Python with NumPy, the pinned Lean toolchain and its Mathlib cache. Check results from the full working copy. The recovery package contains an offline Git base and no preinstalled external dependencies.
+
+```bash
+mkdir -p /tmp/pacland-ym-paper
+tectonic --keep-logs -o /tmp/pacland-ym-paper docs/ONE-WILSON-WEIGHT.tex
+python3 research/yang-mills/check_periodic.py
+cd pacland-proof
+lake build PaclandProof.QM.StrictScaling PaclandProof.QM.CosineTests PaclandProof.QM.KernelDirichlet
+lake env lean CheckScaling.lean
+lake env lean CheckPaper.lean
+```
+
+The new local check covers twelve declarations, including two Bessel inputs and a zero-vector test for the old torus premise. The companion covers 23 declarations. The [generated audit](CLAY-REVERSE-AUDIT.md) is scoped to those 23. None of these commands imports the external 4.32 project or verifies the application of (7) to its fields. The [review map](REVIEW-MAP.md) gives the other targeted checks.

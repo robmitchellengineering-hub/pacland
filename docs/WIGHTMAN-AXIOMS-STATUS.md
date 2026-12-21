@@ -1,4 +1,8 @@
-# Yang–Mills Millennium problem — Status (the honest record)
+# Historical record · Yang–Mills Millennium problem — Status (the honest record)
+
+The earlier claims below are preserved for provenance. The current [review map](REVIEW-MAP.md) and [recovery log](../research/yang-mills/RECOVERY.md) supersede them. The Wilson spectral estimate remains open.
+
+---
 
 Authoritative record of where the tower stands. All claims are kernel-checked (9206 jobs,
 no `sorry`/`admit`/`axiom`).

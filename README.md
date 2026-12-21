@@ -1,10 +1,8 @@
 # PACLAND
 
-> **REVIEWERS (human or AI) — START HERE: read [`docs/REVIEW-MAP.md`](docs/REVIEW-MAP.md) FIRST.**
-> The Yang–Mills proof is a connected architecture, not isolated files. That file is the single
-> entry point: the big picture, the review protocol (assess the complete proof architecture), the six
-> proof chains, the 9-theorem Clay certificate, and the theorem → file:line index. **Judge the
-> complete assembled proof, not one theorem in isolation.**
+> **Yang–Mills reviewers** should read the [connected review map](docs/REVIEW-MAP.md), the
+> [paper draft](docs/MILLENNIUM-PAPER.pdf) and the [latest recovery entry](research/yang-mills/RECOVERY.md).
+> The conditional spectral result is checked. Its application to the Wilson theory remains open.
 
 > **Don't ask a complex system for its values — ask for its constraints, its count, and its
 > deficit. Everything else is covariance, not knowledge.**

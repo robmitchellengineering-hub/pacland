@@ -1,0 +1,1130 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=25mm,top=25mm,bottom=25mm,headheight=15pt,headsep=9mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,microtype,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{102E44}
+\definecolor{sea}{HTML}{00665F}
+\definecolor{rust}{HTML}{98471E}
+\definecolor{foam}{HTML}{EAF4F2}
+\definecolor{clay}{HTML}{FAF0E7}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={The quietest excitation. A Wilson criterion for the Yang--Mills mass gap},pdfauthor={Rob Mitchell, PACLAND research draft}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{sea}\textbf{PACLAND}\quad /\quad YANG--MILLS}
+\fancyhead[R]{\sffamily\footnotesize\color{ink}THE QUIETEST EXCITATION\quad /\quad RESEARCH DRAFT}
+\fancyfoot[L]{\sffamily\footnotesize\color{ink}Rob Mitchell\quad /\quad 21 December 2026}
+\fancyfoot[R]{\sffamily\small\color{sea}\textbf{\thepage}}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\linespread{1.04}\raggedbottom\emergencystretch=1em
+\newcommand{\chapterpage}[3]{\newpage\pdfbookmark[1]{#3}{p#1}%
+ {\sffamily\color{sea}\small\bfseries #1\quad /\quad #2\par}
+ {\sffamily\bfseries\color{ink}\LARGE #3\par}\medskip}
+\newcommand{\lead}[1]{\textsf{\textbf{\color{ink}#1}}\enspace}
+\newcommand{\panel}[2][foam]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}%
+ \noindent\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#2}}\endgroup\par\smallskip}
+\newcommand{\name}[1]{{\small\ttfamily\color{sea}#1}}
+\newcommand{\reftext}[1]{\textsf{\small\color{sea}#1}}
+\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\spec}{\sigma}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\repo}{https://github.com/robmitchellengineering-hub/pacland/blob/53f0753d6a7848ffb4e9f5fe20fe5a397ccc7dfb}
+\newcommand{\ym}{https://github.com/yang-mills-group/YM/blob/319ecd5274241200b27bb5b143a59133fd670ea6}
+\newcommand{\src}{\ym/submissions/openai-20261028/submission}
+\begin{document}
+\pdfbookmark[1]{The quietest excitation}{cover}
+{\sffamily\bfseries\Huge\color{ink}The quietest excitation\par}
+{\sffamily\Large\color{sea}A Wilson criterion for the Yang--Mills mass gap\par}
+{\sffamily\small ROB MITCHELL\quad /\quad PACLAND\quad /\quad DRAFT FOR REVIEW}
+\par\bigskip
+Suppose a violin maker brings you an instrument and asks you to find its
+lowest note. You play every open string. The maker shakes her head. You
+try the whole fingerboard. She shakes her head again. Then she puts the
+violin down, taps the wooden body and waits.
+
+The problem was never how accurately you could tune a string. It was
+what else could vibrate.
+
+A Yang--Mills field has no soundboard. It does have many ways of being
+excited, and a measurement can be perfectly insensitive to some of them.
+There is an extra difficulty. We build our first instruments inside boxes,
+with a shortest distance built into each one. Our claim concerns what
+survives when both restrictions go away.
+
+\lead{The question} For each compact simple gauge group $G$, construct a
+nontrivial quantum Yang--Mills theory on $\R^4$ with a positive mass gap [1].
+Writing $H$ for the generator of time translations in that theory, the
+vacuum has energy zero and we seek
+\[
+ \spec(H)\cap(0,\Delta_G)=\varnothing,\qquad \Delta_G>0 .
+\]
+Positive energy must occur somewhere. The threshold can be the edge of
+a continuous spectrum. It need not be an eigenvalue.
+
+\panel{\lead{Abstract} We connect the assessed existence construction [2]
+to a spectral test on its own periodic Wilson law. Smooth insertions
+within one fixed time slab suffice. Using the vacuum compression algebra
+we approximate returns in the selected phase. We prove that a gap there
+is equivalent to disappearance of specified weights between finite
+transfer levels. The equivalence permits arbitrary weight accumulating
+at the vacuum endpoint. Its application still requires an interacting
+estimate, stated in (27). This is a reduction of the Millennium problem.}
+
+\lead{Reading guide} Pages 2--6 fix the theory and the target.
+Pages 7--12 distinguish the clocks and couple the links. Pages 13--20
+derive the selected-phase test. The last sections examine the available
+estimates and return to the physics.
+
+\chapterpage{01}{THE COMMON LAW}{Follow one square}
+Start with an arbitrary compact simple Lie group $G$. Choose a faithful
+finite-dimensional unitary representation of dimension $d$, available by
+the compact Lie group embedding theorem [5]. We keep its closed image
+throughout. Faithfulness matters when two groups have the same Lie algebra
+and different centres.
+
+Take a four-dimensional periodic lattice. A directed link from $x$ to
+$x+\hat\imath$ carries $U_i(x)\in G$. Reversing a link inverts its value.
+The journey round a square gives
+\[
+ U_p=U_i(x)U_j(x+\hat\imath)U_i(x+\hat\jmath)^{-1}U_j(x)^{-1},
+ \qquad X_p=\operatorname{Re}\Tr U_p .
+\]
+A gauge transformation conjugates the loop at its starting point. Its trace
+survives. Put product Haar probability $d\mu$ on the links. We can now
+settle a small disagreement that affects every formula downstream.
+
+\lead{Proposition 1. The two normalisations}
+For the same face set $\mathcal P$ and the same $X_p$, put
+\[
+ S=\sum_{p\in\mathcal P}(1-X_p),\qquad
+ S_d=\sum_{p\in\mathcal P}(1-X_p/d).
+\]
+Since $S=dS_d-(d-1)|\mathcal P|$, we have
+\[
+ \frac{e^{-\beta S}}{\int e^{-\beta S}\,d\mu}\,d\mu
+ =\frac{e^{-d\beta S_d}}{\int e^{-d\beta S_d}\,d\mu}\,d\mu .
+ \tag{1}
+\]
+The constant multiplier cancels. Both integrals are finite and positive
+by boundedness. Integrating any common integrable observable therefore
+gives the same answer. Sharing a link between faces poses no problem for
+(1). It would pose a problem if we integrated each face independently.
+\hfill$\square$
+
+\panel{\lead{The first identification} The right-hand law is the form of
+\name{YangMills.wilsonLaw} in [3], with normalised-trace coupling
+$B=d\beta$. This calculation fixes the prior, representation, lattice,
+orientation convention and boundary conditions. If one of them changes,
+the calculation must be redone.}
+
+The first payoff is practical. Given the Wilson family in [3], use
+$\beta_{N,p}=B_{N,p}/d$ in the left-hand convention. We may work directly
+on its configurations. A second construction of a probability law is
+unnecessary. The next choice is what to measure in that law.
+
+\chapterpage{02}{THE EXISTENCE INPUT}{Keep the same experiment}
+The OpenAI construction, as assessed by the Yang--Mills group [2], starts
+with a closed unitary image with nonabelian simple Lie algebra. Our choice
+on page 2 puts each $G$ in this class. The theorem supplies a family of
+lattices, fields and limits. We take that result as an external input.
+This fixes which continuum theory a mass estimate must address.
+
+\lead{First hold the box still} Let $a_N$ be the mesh and $L_p$ the side
+length in physical units. A local insertion is a function of link variables
+near a site. Its coefficients may depend on $N$ and $p$. Multiply the
+insertions, take expectation in (1), then smear in their positions. Denote
+the resulting correlations by $C_{N,p}(\mathbf v;f)$, with field labels
+$\mathbf v$ and joint test function $f$. For the admissible tests away
+from coincident points at fixed volume, [2, Theorem 4.1] gives
+\[
+ S_p(\mathbf v;f)=\lim_{N\to\infty}C_{N,p}(\mathbf v;f).
+\]
+The limit includes the prescribed renormalisation of the insertions.
+Equality of the probability laws gives equality of the finite answers
+when those insertions and tests agree.
+
+\lead{Then move the walls} Choose an allowed volume subsequence and its
+refinement. Retain the same choice for every correlation used below.
+The construction supplies a continuum table and a decomposition into
+phases. In the selected phase it supplies a Hilbert space $\mathcal H$,
+vacuum $\Omega$, fields, a unitary action of spacetime symmetries and
+the forward spectral condition. Write $U(t)=e^{itH}$ for time translations,
+choosing the sign convention with $H\ge0$.
+The selected phase has a unique translation-invariant ray.
+
+\lead{Why there is something to measure} The selected stress trace, with its own vacuum expectation removed, has
+a nonzero short-distance two-point coefficient [2, Theorem 7.1]. Some
+smeared trace therefore creates a nonzero vector perpendicular to the
+vacuum. If $H=0$, the forward cone forces spatial momentum to vanish
+as well. Every vector would be translation invariant, contradicting
+uniqueness. Thus the selected theory has positive spectral support.
+
+\panel{\lead{Quantifiers} It suffices to find a suitable theory for each
+$G$. The group, extraction and physical units may affect the answer.
+The selected theory must keep its own fields and Hamiltonian throughout.
+A theorem for every phase would be stronger.}
+
+The construction gives a place to look for the lowest energy. The next
+page explains how to read that energy from correlations.
+
+\chapterpage{03}{RECONSTRUCTION}{What does the same theory mean?}
+Imagine asking both parts of the proof the same question. Prepare a state
+with a small laboratory of local fields. Translate it in time. How much
+of the original state comes back?
+
+A \emph{word} $b$ is a finite ordered list of fields smeared with test
+functions. Let $v_b$ be its action on $\Omega$. In the selected theory,
+\name{Reconstruction.chosen} includes
+\[
+ \ip{\Omega}{v_b}=W(b),\qquad
+ \overline{\operatorname{span}_{\C}\{v_b\}}=\mathcal H .
+\]
+These are the moments and cyclicity of the reconstructed fields.
+The corresponding \name{meets} identity in [3] uses that reconstruction's
+own boundary distributions. It does real work. The adjoint relation,
+covariance and vacuum invariance give
+\[
+ \ip{v_b}{U(t)v_c}=W(b^*\,\alpha_t c).
+ \tag{2}
+\]
+Here $b^*$ reverses the order and takes adjoints, $\alpha_t$ translates
+the tests and juxtaposition concatenates. All fields act on the common
+invariant domain. The inner product is linear in its second argument.
+
+\lead{From real time to imaginary time} For $v=\sum c_jv_{b_j}$, define
+$R_v(s)=\ip{v}{e^{-sH}v}$ for $s\ge0$. Equation (2) evaluates the
+real-time pairing including every mixed term. For $s>0$,
+\[
+ R_v(s)=\int_{\R}\frac{s}{\pi(s^2+t^2)}
+                \operatorname{Re}\ip{v}{U(t)v}\,dt .
+ \tag{3}
+\]
+Indeed the cosine transform of the displayed Cauchy density is
+$e^{-s|E|}$, by integrating around the pole $is$ for $E>0$ and using
+symmetry. The spectral measure has total mass $\|v\|^2$ and is supported
+on $E\ge0$. Absolute integrability permits Fubini. At $s=0$ take
+$R_v(0)=\|v\|^2$. No evaluation of a singular field at a point is involved.
+
+\panel{\lead{What is now connected} The boundary distributions determine
+the heat returns of a dense family. To use a second calculation of a gap,
+we can compare its returns with (3). We need neither equality of every
+auxiliary field nor a second construction of the whole Hilbert space.}
+
+There is a subtle choice here. Averages over phases in [3] reproduce the
+unselected boundary data. Equation (2) for a selected phase uses its own
+data. Page 6 gives a separate argument for averages.
+
+\chapterpage{04}{THE SPECTRAL TEST}{Three readings and a silent vacuum}
+Take a fixed physical time $\tau>0$. Put $T=e^{-\tau H}$, so $0\le T\le I$.
+The vacuum appears unchanged in every reading. Subtract twice, taking
+\[
+ D_0(v)=R_v(0)-R_v(\tau),\qquad
+ D_1(v)=R_v(\tau)-R_v(2\tau).
+\]
+On a spectral component of energy $E$, write $x=e^{-\tau E}$. The two
+differences carry weights $1-x$ and $x(1-x)$. Both silence the entire
+zero-energy subspace. In particular $0\le D_1\le D_0$.
+
+\panel{\lead{Theorem 2. A criterion for the selected theory}
+Fix $0<q<1$. On the dense complex span of words, the inequality
+\[
+                  D_1(v)\le qD_0(v) \quad\text{for every } v
+                  \tag{4}
+\]
+is equivalent to $\spec(H)\cap(0,-\log(q)/\tau)=\varnothing$.}
+
+\lead{Proof} Inequality (4) says that the bounded self-adjoint operator
+$(qI-T)(I-T)$ has nonnegative quadratic form on a dense set. By continuity
+it is positive on the whole Hilbert space. The polynomial $(q-x)(1-x)$
+is negative precisely on $(q,1)$ within $[0,1]$. Continuous functional
+calculus excludes that interval from $\spec(T)$. Spectral mapping gives
+the asserted energy exclusion. The same argument in reverse proves
+necessity. It works for continuous spectrum as well. \hfill$\square$
+
+\lead{How large a gap?} On a word list $b_1,\ldots,b_r$, let $R(s)$ be
+the matrix with entries $\ip{v_{b_i}}{e^{-sH}v_{b_j}}$. Write
+$G_0=R(0)-R(\tau)$ and $G_1=R(\tau)-R(2\tau)$. The sharp coefficient is
+\[
+ q_*=\sup_{\substack{\text{finite word lists},\,c\in\C^r\\c^*G_0c>0}}
+       \frac{c^*G_1c}{c^*G_0c}
+     =e^{-\tau\inf(\spec(H)\cap(0,\infty))}.
+ \tag{5}
+\]
+The equality follows by testing every $q\in(0,1)$ in Theorem 2.
+Zero denominators have zero numerator. Page 3 guarantees positive
+spectral support. If $q_*=1$, the infimum is zero.
+
+\lead{What the maker would ask} Can one number strictly below one control every
+combination you can play? It may depend on the instrument $G$. It must
+survive every change of fingering within that instrument.
+
+\chapterpage{05}{THE IMPLICATION}{Carry the estimate across both limits}
+Here is a way for PACLAND's mass argument to finish the proof. It allows
+small finite-volume effects, and even arbitrarily slow modes, provided
+their contribution disappears from the relevant measurements.
+
+\lead{Theorem 3. Transfer of a physical rate}
+Fix the selected construction on page 3. For each finite word combination
+$v$ suppose there are finite approximants $A_j(N,p;v)$, $j=0,1$, with
+\[
+ \lim_{p\to\infty}\lim_{N\to\infty}A_j(N,p;v)=D_j(v)
+ \tag{6}
+\]
+along the chosen sequences. For some $M>0$ independent of $v$, let
+$q=e^{-M\tau}$. Suppose for each $v$ and $\varepsilon>0$, eventually
+in $p$ and then eventually in $N$,
+\[
+                  A_1(N,p;v)\le q A_0(N,p;v)+\varepsilon .
+ \tag{7}
+\]
+Then this theory has a gap of at least $M$. If these hypotheses hold for
+each $G$, the existence input and the conclusion give the statement on
+page 1. Indeed, take the limits in (7) in order and then send
+$\varepsilon$ to zero. Apply Theorem 2. \hfill$\square$
+
+\lead{An explicit sufficient estimate} Suppose the approximants are
+differences of returns of positive contractions $K$ after $m$ lattice steps,
+$m a_N\ge\tau$ with $m a_N\to\tau$. Let $\mu_v$ be their vector spectral
+measure on $[0,1]$, so $A_j=\int x^{mj}(1-x^m)\,d\mu_v(x)$. Then
+\[
+ A_1-qA_0\le
+ \int_{(e^{-M a_N},\,1)}(1-x^m)\,d\mu_v(x).
+ \tag{8}
+\]
+Below the cutoff, $x^m\le q$. At $x=1$ the weight vanishes. Elsewhere
+$x^m-q\le1$. Thus it suffices that the right side vanish in the ordered
+limits for each fixed $v$. A uniform bound on all excited modes makes
+it zero immediately. The convergence of the time steps alone gives no
+identification of the returns in (6).
+
+\lead{If only phase averages are available} Assume common dense word
+labels, continuous phasewise differences and full support of the phase
+measure. Suppose the same estimate holds in the mean also for the
+shifted tests $T_\xi^{n/2}v_\xi$, $n\ge0$. Iteration gives
+$\int D_n\le q^n\int D_0$, where $D_n=\ip{v}{T^n(I-T)v}$. If some
+$D_1>rD_0$ at one phase for $q<r<1$, this persists on an open set.
+Since $x^n\ge r^n(x-r)$ on $[0,1]$, integrating over that set gives a
+positive multiple of $r^n$, a contradiction. Let $r\downarrow q$.
+The companion [6] replaces the heat shifts by real-time translations.
+
+\chapterpage{06}{THE TWO SCALES}{What a single mode proves}
+The \emph{Journey} [4, section~2.6] separates the mechanism controlling the
+shape of a correlation from the mechanism supplying a mass scale. The
+distinction is visible already in one elementary calculation.
+For the normalised circle kernel proportional to $e^{2\beta\cos\theta}$,
+write $r=I_1(2\beta)/I_0(2\beta)$ and $g=1-r$, where for $j=0,1$
+\[
+ I_j(x)=\pi^{-1}\int_0^\pi e^{x\cos t}\cos(jt)\,dt.
+\]
+Here $r$ is the first cosine eigenvalue. Its loss is $g$. Its energy per
+step is $-\log r\ge g$.
+
+\lead{Proposition 4. The bare rate} For $\beta\ge1$,
+\[
+ \frac{1}{4\beta+1}\le g\le\frac{\beta+3}{4\beta^2},
+ \qquad \lim_{\beta\to\infty}\beta g=\tfrac14 .
+ \tag{9}
+\]
+\lead{Proof} Integration by parts gives
+$\pi I_1(x)=x\int_0^\pi \sin^2t\,e^{x\cos t}\,dt$.
+Using $\sin^2t\le2(1-\cos t)$ gives
+$B(x)=2x I_0(x)-(2x+1)I_1(x)\ge0$ for $x>0$. This is the lower bound
+at $x=2\beta$. For the upper bound set
+$F(x)=x^2 I_1(x)-(x^2-x/2-3)I_0(x)$.
+From $I'_0=I_1$ and $I'_1=I_0-I_1/x$ we obtain
+\[
+ 2xF'(x)=(x^2-2x+\tfrac12)B(x)+(5x+\tfrac12)I_1(x).
+\]
+It is nonnegative for $x\ge2$ and $F(2)=4I_1(2)>0$.
+Rearrange $F(2\beta)\ge0$ and squeeze. \hfill$\square$
+
+\lead{The running comparison} In PACLAND's $\mathrm{SU}(2)$ convention
+let $s=e^{-(12\pi^2/11)\beta}$ and $A=1/2-1/\pi>0$.
+The existing Bessel estimate gives $g\ge As$ for $\beta>0$. Hence
+\[
+ m s\ge\tau>0\quad\Longrightarrow\quad
+        r^m\le e^{-Ams}\le e^{-A\tau}<1 .
+ \tag{10}
+\]
+This is a genuine bound, uniform in $\beta$. In fact (9) gives
+$g/s\to\infty$. On this clock the mode disappears at any fixed positive
+time as $\beta\to\infty$. The finite value $1/4$ belongs to the bare clock.
+
+\panel{\lead{The useful distinction} To exclude low energies it suffices
+to bound the slowest relevant decay from below. A mode that decays much
+faster is welcome. It cannot tell us how slowly the other modes decay.}
+
+\chapterpage{07}{THE COMPACT GROUP}{Put the link on the Wilson clock}
+Can a group calculation use the mesh from page 3 directly? Here is a
+comparison on the full group. It needs only the finite running slope in
+[3]. It also shows exactly where independence enters the calculation.
+
+\lead{Proposition 5} Let $G$ be a compact connected matrix group with Haar
+probability $\mu$ and $\chi(h)=\operatorname{Re}\Tr(h)/d$. Let $K_B$ be
+right convolution with probability density
+$k_B=e^{B(\chi-1)}/Z_B$, $B\ge0$. For each $\eta>0$ there is $c_\eta>0$
+such that for every $f\in L^2(G)$,
+\[
+ \ip{f}{(I-K_B)f}\ge
+        c_\eta e^{-\eta B}\|f-\mu(f)\|^2 .
+ \tag{11}
+\]
+The same constant works for every finite tensor power of $K_B$, with
+the corresponding product mean.
+
+\lead{Proof} Choose a symmetric open identity neighbourhood $V$ with
+$V^2\subset U=\{h:\chi(h)>1-\eta\}$. The increasing union of its powers
+is an open and closed subgroup. By connectedness and compactness
+$G=V^\ell$ for some finite $\ell$. Put
+$D(h)=\|f(\cdot h)-f\|^2$. For $h,g\in V$, write $h=g(g^{-1}h)$.
+The triangle inequality and Haar invariance give
+\[
+ \mu(V)D(h)\le 2\int_V\{D(g)+D(g^{-1}h)\}\,d\mu(g)
+       \le 4\int_U D\,d\mu .
+\]
+Telescoping a product of $\ell$ factors gives
+$D(y)\le\ell^2\sup_{h\in V}D(h)$ on $G$. Now
+$\int_G D\,d\mu=2\|f-\mu(f)\|^2$ and
+$2\ip{f}{(I-K_B)f}=\int_G D k_B\,d\mu$ by symmetry.
+Since $Z_B\le1$, (11) follows with $c_\eta=\mu(V)/(4\ell^2)$.
+
+The normalised real trace is positive definite, being the average of
+normalised characters of the representation and its conjugate. Expanding
+the exponential in nonnegative powers proves positivity of $K_B$.
+Split each factor into constants and their orthogonal complement. Every
+nonconstant tensor sector contains at least one factor with operator norm
+at most $1-c_\eta e^{-\eta B}$. The rest have norm at most one.
+\hfill$\square$
+
+\panel{\lead{Consequence} If $B_{N,p}/\log(1/a_N)\to b>0$ uniformly
+in $p$, choose $\eta b<1$. Then $c_\eta e^{-\eta B_{N,p}}/a_N\to\infty$
+uniformly. Thus even arbitrarily many independent links satisfy a
+fixed-time bound on that mesh. Spatial plaquettes couple the links.
+Their weights change the operator and its ground state.}
+
+\chapterpage{08}{THE COUPLED LATTICE}{Put the squares back together}
+Take a spatial slice $X=G^{E_s}$ with product Haar probability $\mu$.
+For a configuration $x$ let $V(x)$ sum $1-\chi$ over its spatial
+plaquettes. Put $w(x)=e^{-BV(x)/2}$, $K=K_B^{\otimes |E_s|}$ and let
+$\Pi$ average the action $(g y)_e=g_u y_e g_v^{-1}$ of site gauges
+on each spatial edge $e=(u,v)$. Multiplication by $w$ is denoted by $W$.
+
+\lead{Proposition 6. A finite coupled bound} Up to an overall scalar the
+slice transfer for the periodic Wilson law is
+\[
+ Q=W K\Pi W,\qquad k(x,y)=
+   \int\prod_{e\in E_s} k_B\big(x_e^{-1}(g y)_e\big)\,dg ,
+ \tag{12}
+\]
+where $k$ is the kernel of $K\Pi$. Indeed $g_u$ is the temporal link
+joining the slices at $u$. Cyclicity of the trace gives exactly the
+time-like plaquettes. Each slice receives two factors $w$, giving its
+spatial action. Multiplying the kernels around the time circle and
+integrating the slices recovers the partition integral up to the
+constant normalisations. The same identity holds with slice insertions.
+
+The class function in $K$ makes it commute with $\Pi$. Hence $K\Pi$
+is positive, symmetric and Markov. Its form dominates that of $K$
+since $K(I-\Pi)\ge0$. For connected $G$ we can use (11).
+The kernel of $Q$ is continuous and strictly positive. By compactness
+of the integral operator its norm $\lambda>0$ is a top eigenvalue.
+Taking the absolute value of a maximiser cannot decrease the quadratic
+form. Applying $Q/\lambda$ gives a continuous strictly positive
+eigenfunction $h$ of norm one.
+
+Set $d\nu=h^2d\mu$ and $Pf=Q(hf)/(\lambda h)$. This reversible
+Markov operator is unitarily equivalent to $Q/\lambda$. Write $u=wh$.
+By expanding the square and using $Qh=\lambda h$,
+\[
+ \ip{f}{(I-P)f}_{\nu}
+  =\frac1{2\lambda}\iint |f(x)-f(y)|^2u(x)u(y)k(x,y)\,d\mu(x)d\mu(y).
+\]
+Use (11) and $\operatorname{Var}_\nu(f)\le\|h\|_\infty^2
+\operatorname{Var}_\mu(f)$, obtained by testing the $\mu$-mean.
+For connected $G$ we conclude
+\[
+ \ip{f}{(I-P)f}_{\nu}
+ \ge c_\eta e^{-\eta B}
+        \frac{(\min_X wh)^2}{\lambda\|h\|_\infty^2}
+             \operatorname{Var}_\nu(f).
+ \tag{13}
+\]
+For any compact $G$ the direct density bound $k\ge e^{-2B|E_s|}$
+also gives (13) with $e^{-2B|E_s|}$ in place of $c_\eta e^{-\eta B}$.
+The factor involving $w$ and $h$ now depends on the entire slice.
+The periodic trace and the ground-state return are different finite
+measurements. Their relation in the limits still matters. \hfill$\square$
+
+\chapterpage{09}{A CHECK ON THE BOUND}{What happens as the box fills with links?}
+The \emph{Journey} records a useful habit. When a proof produces a
+number, try to break the inference before trying to improve the number.
+We can test the precise lower bound (13) without knowing the ground
+state or estimating a single eigenvalue numerically.
+
+\lead{Proposition 7. Loss of the worst-case estimate} Consider periodic
+three-dimensional slices of side $n\ge2$ sites and let $J=3n^3$.
+There are $J$ positive spatial links and $J$ unoriented spatial plaquettes.
+Assume $G$ is connected and nontrivial, the representation faithful and the running
+slope on page 8 positive and finite. The coefficient on the right of
+(13), divided by $a_N$, tends to zero as $N\to\infty$ at fixed physical
+side length.
+
+\lead{Proof} Write $v_0=\int_G(1-\chi)\,d\mu_G>0$, where $\mu_G$ is
+Haar probability. A plaquette of four distinct independent Haar links
+is Haar distributed. By linearity, $\int_X V\,d\mu=Jv_0$, so
+$\max_X V\ge Jv_0$. Therefore
+\[
+ \frac{(\min_X wh)^2}{\|h\|_\infty^2}
+ \le(\min_X w)^2\le e^{-BJv_0}.
+\]
+Choose a fixed open neighbourhood of the identity of Haar mass
+$p_0>0$ so small that four links there give plaquette cost at most
+$v_0/2$. All links lie there with probability $p_0^J$. On that event
+$w\ge e^{-BJv_0/4}$. Since $K\Pi$ is positive and fixes constants,
+\[
+ \lambda\ge\ip{1}{Q1}=\ip{w}{K\Pi w}
+ \ge \left(\int_Xw\,d\mu\right)^2\ge p_0^{2J}e^{-BJv_0/2}.
+\]
+Combining the two estimates gives the upper bound
+\[
+ \frac{c_\eta e^{-\eta B}}{a_N}
+ \exp\!\left[-J\left(\tfrac12 Bv_0-2\log(1/p_0)\right)\right]
+ \tag{14}
+\]
+on the coefficient divided by $a_N$. As $N\to\infty$, $J\to\infty$
+and $B/\log(1/a_N)\to b>0$. Taking the logarithm of (14) proves
+the claim. \hfill$\square$
+
+\panel{\lead{What this decides} We bounded a lower bound from above.
+The true spectral gap may be much larger. The step that costs too much
+is replacing the entire function $wh$ in the quadratic form by its
+minimum. Actual measurements weight configurations very differently.}
+
+\chapterpage{10}{THE PERIODIC OBSERVABLE}{Keep the time circle closed}
+The original Wilson box is periodic in time. Replacing its trace by a
+vacuum expectation before passing to the limit would add an assumption.
+We can keep the trace and compute what the three readings ask of it.
+
+\lead{Proposition 8. A finite trace identity}
+Put $S=Q/\lambda$ from page 9. Take a bounded insertion $A$ and
+its reflected adjoint. For integers $m\ge1$, $L>2m$ and a common
+normalisation $Z>0$, define
+\[
+ R_j=\frac1Z\operatorname{Tr}\!\left(S^{L-jm}A^*S^{jm}A\right),
+       \quad j=0,1,2.
+\]
+For a single-slice multiplication take $L$ equal to the time period
+in steps and $Z=\operatorname{Tr}(S^L)$. For wider reflected blocks
+$L$ counts the free steps, and $Z$ still normalises the full circle.
+All three traces exist. The operator $S$ is Hilbert--Schmidt, and
+there are at least two factors of $S$ in each trace.
+
+In an orthonormal eigenbasis $Se_i=t_i e_i$, $0\le t_i\le1$, put
+$A_{ki}=\ip{e_k}{Ae_i}$. For $t_i>0$ write $z_{ki}=(t_k/t_i)^m$.
+Expanding the three traces gives the exact identity
+\[
+ (R_1-R_2)-q(R_0-R_1)
+  =\frac1Z\sum_{i:t_i>0}\sum_k t_i^L|A_{ki}|^2
+                          (z_{ki}-q)(1-z_{ki}).
+ \tag{15}
+\]
+Indeed each term of $ZR_j$ is
+$t_i^{L-jm}t_k^{jm}|A_{ki}|^2$ with the zeroth power interpreted as one.
+Since $L>2m$, the terms with $t_i=0$ vanish. Each reading is a finite
+sum or convergent series of nonnegative terms, justifying subtraction.
+\hfill$\square$
+
+\lead{The narrow interval} Only pairs with $q<z_{ki}<1$ contribute
+positively to (15). With $m a_N=\tau$ and $q=e^{-M\tau}$ these are
+exactly pairs with
+$0<(\log t_i-\log t_k)/a_N<M$. Even two excited levels can form such
+a pair. A ground-state gap alone does not bound their total weight in
+a finite periodic trace.
+
+\panel{\lead{A sufficient test} For each fixed test, make the sum of the
+positive terms in (15) tend to zero in the ordered limits and identify the
+returns as in (6). Theorem 3 applies. A nonpositive limiting upper bound
+on the signed sum itself is enough. The positive-part condition is stronger.}
+
+
+\chapterpage{11}{THE TWO CLOCKS}{A conversion that can lose a gap}
+Set $\tau=1$ in the physical units of [3]. The integer denominator
+$m=m_N$ satisfies $m a_N=1$. A time step of one in our observations
+is exactly $m$ steps of the transfer operator. The circumference in
+steps is $P_p m$, where the physical period $P_p$ is an integer.
+
+\lead{A sufficient comparison} If an excited transfer eigenvalue $x$
+satisfies $1-x\ge C s$ and $a_N\le K_0 s$, with $C,K_0>0$ independent
+of the cutoffs, then $x^m\le e^{-C/K_0}$. In the special case of matched
+exponential factors PACLAND's \name{physical\_mass\_gap\_constant} gives
+$(Cs)/s=C$. The comparison still has to apply to the relevant modes.
+On the periodic circle it is the \emph{ratio} of two eigenvalues that
+appears in (15).
+
+The public Wilson specification gives a positive limiting slope for
+$B_{N,p}/\log(1/a_N)$, uniformly in $p$. Convert $B=d\beta$ first.
+Even with a matching leading exponent $c$, write $l=\log(1/a_N)$ and
+consider $c\beta=l+\sqrt l$. Then
+\[
+   \frac{c\beta}{l}\longrightarrow1,\qquad
+   \frac{e^{-c\beta}}{a_N}=e^{-\sqrt l}\longrightarrow0 .
+\]
+That is why we use the actual integer denominator below.
+
+\lead{Which field gets translated?} The block-spin theorem
+\name{npoint\_unique\_a0\_limit} gives an origin-localised Gibbs
+moment with limiting action $S_{\rm block}$ on $\mathbb N\to G$.
+The construction in [3] uses renormalised local link functions.
+We will work with those very functions. The method will allow a new
+field preparation for each accuracy while keeping the family, the phase
+and the time step fixed.
+
+\panel{\lead{Road map} First build a physical probe within a single
+unit of Euclidean time. Then translate it around the circle, retain
+the correct adjoint and select the required phase. Finally ask which
+pairs of energy levels remain visible in the limit.}
+
+\chapterpage{12}{THE EXPERIMENT}{How much fits in one unit of time?}
+Fix the data $C,f,S_0,F,\mathcal L$ from one witness of [3],
+\name{WilsonExistence}. Here $S_0$ denotes its unselected Schwinger table,
+$f$ the chosen extraction and $\mathcal L$ its phase family.
+Use $V$ for the unselected Osterwalder--Schrader (OS) Hilbert space.
+The heat operators $E(t)$ form a strongly continuous self-adjoint
+contraction semigroup. Since $E(t)=E(t/2)^2$, its generator in the
+convention $E(t)=e^{-tH_0}$ has $H_0\ge0$.
+
+Write $[w]$ for the GNS vector planted by a finite list of tokens
+at distinct points of strictly positive time. The empty word gives
+$\Omega_0$. With $\theta$ the reflected adjoint and $\tau_t$ a time shift,
+the external Gram and translation identities give
+\[
+ \ip{[u]}{E(t)[v]}=S_0(\theta u\,\tau_t v),\qquad t\ge0 .
+ \tag{16}
+\]
+Spatial coordinates may agree between the two sides. No points coincide
+across the reflecting plane. Smoothness off the diagonals implies norm
+continuity of planted vectors by expanding the squared norm of a
+difference. Integrating these vectors against smooth compact tests in
+the open set of distinct future tuples thus makes sense in norm.
+
+\lead{Lemma 9. One slab suffices} Finite sums of these smeared vectors
+supported in $1/4<t<3/4$ span a dense subspace of $V$.
+The same holds in each phase.
+
+\lead{Proof} Include the empty word. A perpendicular vector annihilates
+each point word in the slab by smooth approximation. Order the distinct
+times, keeping all spatial positions and labels fixed. The scalar pairing
+is separately real analytic in the first time and in each successive
+positive gap. For the first time use heat translation of the whole list.
+For a later gap $g$, fix $0<2b<g$. Put a cut $b$ after the earlier
+part and start the later part $b$ inside its own slab. The vector is locally
+$B E(g-2b)v$ with fixed bounded earlier placement $B$ and fixed later
+vector $v$, by \name{Spread.reads}. Heat is analytic at positive times
+by the spectral theorem. A product of open gap intervals fits inside
+the stated slab. The one-variable identity theorem in each variable
+extends vanishing to all positive gaps. Reordering preserves the vectors
+by permutation symmetry of (16). Equal times follow by norm continuity.
+The defining GNS span is dense. \hfill$\square$
+
+\chapterpage{13}{THE FINITE MEASUREMENT}{Why the reflected pair has to be smeared}
+Take a fixed finite sum $u$ of Lemma 9 tests. For a list of $\ell$ tokens
+$v_i$ with joint test $g$, its term on the grid is
+\[
+  A_g(U)=a_N^{4\ell}\sum_{x_1,\ldots,x_\ell}
+       g(a_N\widetilde x_1,\ldots,a_N\widetilde x_\ell)
+       \prod_{i=1}^\ell O_{N,p}(v_i,x_i;U).
+ \tag{17}
+\]
+Here $\widetilde x$ is the fundamental representative and $O$ is
+\name{Family.seen}, including its prescribed renormalisation. Let $A_u$
+be the same linear combination of (17). Use $\Theta A(U)=
+\overline{A(\theta U)}$. For fixed integer $n\ge0$ put
+$R_n^{N,p}(u)=\mathbb E[(\Theta A_u)\,\tau_{nm}A_u]$ under (1),
+where the lattice translation moves supports forward.
+
+\lead{Proposition 10. Ordered identification}
+Along the one extraction, for each fixed $u,n$,
+\[
+ \lim_{p}\lim_N R_n^{N,p}(u)=\ip{u}{E(n)u}.
+ \tag{18}
+\]
+\lead{Proof} Translate a right test by $n$ physical units. On the grid
+this translates every site by exactly $nm$ links. Use
+\name{Family.rotated} with identity rotation and change the site variables.
+All compact supports lie away from the seam eventually in $p$.
+The finitely many label thresholds are met eventually in $N$.
+For each pair of terms use \name{Banks.reflectedK} and
+\name{Banks.at\_cut} with the original left test and translated right test.
+The lattice form is exactly the joint smear with test
+$\overline{g(\theta x)}\,h(y-ne_0)$, reflecting the left labels too.
+The form in \name{Cells.Polar} takes the right argument first.
+
+This is a compact smooth test on the distinct-point set
+\name{conf}. The more restrictive point-limit patch \name{generic}
+requires distinct coordinates along \emph{each} axis. A reflected pair
+fails that test. Instead \name{F.room.ordered.reads} gives the mesh
+limit in each sufficiently large box and then the volume limit on
+\name{conf}. By \name{Pairing.at\_integral} this is precisely the
+integrated Gram pairing (16). Sum with conjugate left coefficients.
+The zero-time case gives $\|u\|^2$. \hfill$\square$
+
+\chapterpage{14}{THE CIRCLE}{An insertion with a beginning and an end}
+\lead{Proposition 11. The transfer representation of (17)}
+Let $M=P_pm$ and $L=M-2m$. For each fixed $u$ and any fixed finite
+list of separations, eventually in the ordered cutoffs there is one
+bounded operator $A$ for all those separations such that
+\[
+ R_n^{N,p}(u)=\frac{\Tr(S^{L-nm}A^* S^{nm}A)}{\Tr(S^M)},
+ \qquad S=Q/\lambda .
+ \tag{19}
+\]
+\lead{Proof} For (17) the footprint of each token is contained in a
+fixed finite stencil in lattice units, by \name{Family.localO}.
+The $1/4$ margins accommodate the stencil and link endpoints once
+$N$ is large. Thus $A_u$ lives inside $[0,m]$. It is bounded at each
+cutoff by compactness and continuity. No uniform bound on its supremum
+norm is claimed.
+
+Use earlier slice as row and later slice as column in (12).
+For endpoints $x,y$, integrate the product of the $m$ step weights
+against internal spatial and temporal links, inserting $A_u$ before
+integration. Include the endpoint half-weights and the same scalar
+per step as in $S$. This defines $A(x,y)$. In particular
+$|A(x,y)|\le\|A_u\|_\infty S^m(x,y)$ in kernel notation, so $A$ is
+Hilbert--Schmidt. Keeping temporal links until after the insertion is
+essential for fields that depend on them.
+
+Time reversal exchanges the endpoints and inverts temporal links.
+It preserves Haar measure and the real plaquette costs. The reflected
+block has kernel $\overline{A(y,x)}$. Starting with this block, the
+next $nm$ steps are empty, then comes the translated block, then
+$L-nm$ empty steps. Gluing and tracing proves (19), including $n=0$.
+With no insertion both blocks are $S^m$, hence the denominator.
+All normalising factors cancel. \hfill$\square$
+
+\panel{\lead{Important order of choices} Fix the test and every time
+being compared before either limit. A larger time needs a larger box.
+We never replace this finite-temperature trace by its largest
+eigenvector.}
+
+
+\chapterpage{15}{THE CHOSEN PHASE}{How to listen to one instrument in a room}
+The return in (18) lives in the unselected theory. Our target is a
+specific character $\xi_*$ in [3]. Write $D$ for the heat-fixed space
+of $V$, $P_D$ for its projection, and $\mathcal A$ for the unital
+commutative compression algebra of \name{Phase/Mixture}. Its character
+space $X$ is compact metric. Its probability $\nu$ has full support.
+For $a\in\mathcal A$ write $\widehat a(\xi)=\chi_\xi(a)$. One has
+$\ip{\Omega_0}{a\Omega_0}=\int\widehat a\,d\nu$.
+
+\lead{Lemma 12. Conditioning a whole return}
+Let $w$ be any future point word in a slab of width $d$, and $B_w$
+its bounded unselected placement. Write $v_\xi(w)$ for the planted
+word in the phase chamber and $R_\xi(w,n)$ for its heat return.
+For $a\in\mathcal A$,
+\[
+ \ip{B_w a\Omega_0}{E(n) B_w a\Omega_0}
+   =\int_X |\widehat a(\xi)|^2 R_\xi(w,n)\,d\nu(\xi).
+ \tag{20}
+\]
+\lead{Proof} The operator $B_w^* E(n) B_w$ is a single placement
+in a slab of width $2d+n$. Indeed \name{Spread.adjoints} gives the
+opposite word, \name{blank} supplies the interval of width $n>0$,
+and \name{concatenate} joins the slabs. Omit the blank when $n=0$.
+Its word is the translate by $d$ of $\theta w\,\tau_n w$.
+Its compression $K_n=P_D B_w^* E(n) B_w|_D$ is therefore a slot.
+By \name{Resolution.receives} and (16),
+$\widehat K_n(\xi)=R_\xi(w,n)$, a continuous function by
+\name{Out.weak}. Inserting $P_D$ at the outside edges and applying
+\name{Out.ground} to $a^*K_n a$ proves (20). \hfill$\square$
+
+\panel{\lead{Why the whole word matters} Inserting a vacuum projection
+between the two copies of $w$ would erase the excitations. In (20) the
+projection is outside them. A character is applied to the compression
+of the entire experiment.}
+
+\chapterpage{16}{THE SELECTOR}{The same phase at every time}
+\lead{Proposition 13. A common preparation sequence}
+There exist finite sums $u_{wj}$ of the tests in Lemma 9 such that
+for every future word $w$ and every integer $n\ge0$,
+\[
+ \lim_j\lim_p\lim_N R_n^{N,p}(u_{wj})=R_{\xi_*}(w,n).
+ \tag{21}
+\]
+The choice of $u_{wj}$ is independent of $n$. The extraction is common
+to $w,j,n$.
+
+\lead{Proof} Choose continuous functions supported within $1/j$ of
+$\xi_*$ with $L^2(\nu)$ norm one, using full support.
+The character functions of $\mathcal A$ form a self-adjoint algebra
+containing constants and separating points by \name{Out.onto}.
+Stone--Weierstrass gives uniform approximants within $1/(j+1)$.
+Normalise those approximants in $L^2$. Thus there are $a_j\in\mathcal A$
+with $\|a_j\Omega_0\|=1$ and $|\widehat a_j|^2\nu$ tending weakly to
+the point mass at $\xi_*$. Indeed the normalised functions approach
+the original ones in $L^2$, hence their squared moduli approach in
+$L^1$. The same $a_j$ serve all $w$.
+
+For each $w$ put $y_j=B_w a_j\Omega_0$ and choose $u_{wj}$ by
+Lemma 9 within $1/j$ in $V$. For every $n$,
+\[
+ |\ip{u_{wj}}{E(n)u_{wj}}-\ip{y_j}{E(n)y_j}|
+       \le j^{-1}(2\|B_w\|+j^{-1}).
+\]
+Combine (18), (20) and weak convergence. This proves (21). In
+particular the zeroth readings are eventually bounded in the nested
+order by $\|v_{\xi_*}(w)\|^2+1$. \hfill$\square$
+
+\lead{Whose Hamiltonian?} In [3], \name{Almanac.baseR} and
+\name{baseC} fix the selected actor and chamber. The attachment
+$J$ is isometric by \name{acts.scale} and onto by \name{EveryPhase.reaches}.
+By \name{bHeat\_pair}, $J^*E_{\xi_*}(t)J$ has exactly the quadratic
+forms of $e^{-tH}$ for that actor's momentum measure. Polarisation gives
+operator equality. Thus the vectors $J^{-1}v_{\xi_*}(w)$ have dense
+complex span in the required physical space.
+
+\chapterpage{17}{THE POSITIVE MEASURE}{What the two directions can tell us}
+At fixed cutoffs in (19), diagonalise $S$ as on page 11. For each
+$w,j$ put $A=A(u_{wj})$, $Z=\Tr(S^M)$ and form the finite positive
+measure on $[0,\infty)$
+\[
+ \mu=\frac{1}{Z}\sum_{i:t_i>0,k}
+       t_i^L |A_{ki}|^2\,\delta_{(t_k/t_i)^m} .
+ \tag{22}
+\]
+Choose the zero measure for cutoffs too small for the block or $L<2$.
+For any fixed $n$ the formula $R_n^{N,p}=\int z^n\,d\mu$ holds
+eventually, since $L>nm$. In particular all finite sets of moments
+used together exist eventually. A zero lower eigenvalue contributes at
+$n=0$ only. For this page suppress the cutoffs and set $D_n=R_n-R_{n+1}$.
+
+\lead{The paired calculation} Suppose $A=A^*$, $0<t_k<t_i$,
+$y=t_k/t_i$, $z=y^m$ and $h=L-(2n+1)m\ge0$. The paired contribution
+to $D_n$, with the factor $t_i^L|A_{ki}|^2/Z$ removed, is
+\[
+ z^n(1-z)+y^L z^{-n}(1-z^{-1})
+       =z^n(1-z)(1-y^h)\ge0 .
+ \tag{23}
+\]
+This uses $|A_{ki}|=|A_{ik}|$. For general complex insertions the
+first difference can have either sign at finite volume. Yet
+\[
+ D_n-D_{n+1}=\int z^n(1-z)^2\,d\mu\ge0 .
+ \tag{24}
+\]
+The square handles even the reverse ratios $z>1$.
+
+\lead{A direct bound on the reverse direction}
+For $K>n$ and $z>1$, $(K-n)z^n(z-1)\le z^K-z^n$ by a geometric sum.
+Consequently the magnitude of the reverse contribution to $D_n$ is
+at most $R_K/(K-n)$. Take the limits in (21) at fixed $K$ first.
+Since $R_{\xi_*}(w,K)\le R_{\xi_*}(w,0)$, taking $K\to\infty$ makes
+this contribution vanish. No level-by-level thermal approximation or
+uniform bound on the number of states has been used.
+
+\chapterpage{18}{THE INTERMEDIATE BAND}{An exact test with the original Wilson law}
+Write $B_{wjNp}(r,s)=\mu((r,s])$ for (22). We say a band
+\emph{vanishes} if, for every $\varepsilon>0$, eventually in $j$,
+then eventually in $p$, then eventually in $N$, its weight is at most
+$\varepsilon$. The indices $p,N$ run along the same extraction.
+This definition does not presume convergence of a sharp projection.
+
+\panel{\lead{Theorem 14. Selected-phase criterion}
+Fix one external witness, one preparation family as in Proposition 13
+and $0<q<1$. In physical time units $\tau=1$ the following are equivalent.
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item The selected Hamiltonian has no spectrum in $(0,-\log q)$.
+\item For each $w$ and each $q<r<s<1$, the band $B_{wjNp}(r,s)$
+vanishes.
+\end{itemize}
+The equivalence holds for every such preparation family.}
+
+\lead{Proof of necessity} From (24) at the cutoffs,
+\[
+ r^n(1-s)^2 B_{wjNp}(r,s)\le D_n-D_{n+1}.
+ \tag{25}
+\]
+At each fixed $n$, (21) identifies the right side in the limit.
+The selected operator $T=e^{-H}$ has spectrum in $[0,q]\cup\{1\}$.
+Thus the limiting right side is bounded by
+$q^n\|v_{\xi_*}(w)\|^2$. Divide by the positive coefficient in (25)
+and choose $n$ so large that $(q/r)^n\|v_{\xi_*}(w)\|^2/(1-s)^2$
+is less than half the tolerance. Now take the ordered limits.
+
+\lead{Proof of sufficiency} At the cutoffs,
+\[
+ D_n\le \big(r^n+1-s\big)R_0+B_{wjNp}(r,s).
+ \tag{26}
+\]
+Indeed $z^n(1-z)$ is bounded above by $r^n$ on $[0,r]$, by $1$ on
+$(r,s]$, by $1-s$ on $(s,1]$ and by zero above $1$. Use (21) and the
+vanishing condition at fixed $n,r,s$. Then let $s$ increase to one
+and $r$ decrease to $q$. The selected drop is at most
+$q^n\|v_{\xi_*}(w)\|^2$.
+
+\chapterpage{19}{THE SPECTRAL CONCLUSION}{Can a slow excitation still hide?}
+\lead{Completion of Theorem 14} If $\spec(T)$ meets $(q,1)$, choose
+$q<b<c<1$ so the spectral projection onto $[b,c]$ is nonzero.
+Some individual word vector $v$ has squared projected norm $a>0$,
+since these vectors have dense linear span. Its drop is at least
+$a(1-c)b^n$, contradicting the last bound on page 19 for large $n$.
+Spectral mapping gives the claim. \hfill$\square$
+
+\lead{How this uses the earlier proof} For any $q<p<1$ and constant
+$C_w<\infty$, $C_w q^n<\varepsilon p^n$ at some time depending on
+the word and tolerance. This is the input of \name{WordDecay}.
+The Lean proof chooses $q<r<p<x$ for a putative spectral value $x$,
+then uses (26) at $r$ and excludes $x$ at $p$. The exact cutoff $q$
+survives. One may take a one-point phase space after (21). For all
+phases together the general Lean theorem assumes continuous drops and
+a full-support probability. These are different applications.
+
+\lead{What could prove the missing estimate?} A concrete sufficient
+bound for a common $M_G>0$ is
+\[
+ \frac1{\Tr S^{P_pm}}\!
+ \sum_{\substack{i:t_i>0,\,k\\ r<(t_k/t_i)^m\le s}}
+ t_i^{(P_p-2)m}\,|A(u_{wj})_{ki}|^2
+ \ \le\ \varepsilon
+ \tag{27}
+\]
+eventually in the stated order, for every word $w$, every $\varepsilon>0$
+and every $e^{-M_G}<r<s<1$.
+Only positive energy \emph{differences} strictly below $M_G$ are tested.
+The endpoint $1$ is free to carry weight. A nonzero gap in a single
+finite box does not imply (27).
+
+\panel[clay]{\lead{Research status} Equations (17)--(21) identify the
+measurements, and Theorem 14 proves exactly what their bands would
+imply. We have no derivation of (27) for the coupled four-dimensional
+Wilson law. As a result the Millennium conclusion is still conditional.}
+
+
+\chapterpage{20}{THE EXISTING ESTIMATES}{Which bound would survive the journey?}
+The target in (27) concerns the matrix entries of \emph{insertions}
+between levels of $W K\Pi W$. Here is how the historical estimates
+compare when their hypotheses are written out.
+
+\lead{Poincar\'e and Bakry--\'Emery} The verified
+\name{su2\_poincare\_gap} takes, among other inputs, an entropy
+dissipation inequality for the stated generator. A positive curvature
+parameter alone does not supply it for the ground-state chain of
+page 9. Even a form bound for that chain would still need a comparison
+with periodic returns. Proposition 7 identifies the loss in the
+available minimum estimate.
+
+\lead{Reflection and Gaussian sharpening} The denominator in
+\name{fss\_ir\_bound\_mode} is $2(1-\cos(2\pi k/m))+m_\beta^2$.
+Its numerator involves a reflected geometric mode. The theorem takes
+$m_\beta=2e^{-(12\pi^2/11)\beta}$ as input. The sharpening implication
+compares Gaussian exponentials given a variance inequality.
+The likelihood of the paired levels in (22) is a different quantity.
+A comparison from those matrix elements to the geometric bound would
+need a proof for the interacting observables.
+
+\lead{Powers and radii} The matrix power theorem assumes a bound on
+every relevant eigenvalue. The theorem named
+\name{full\_lattice\_mass\_gap\_uniform} proves positivity and strict
+decrease of $A e^{-c\beta}$ for $A,c>0$. Its type contains no transfer
+operator. The cluster conclusion \name{animal\_bound\_mass\_gap} assumes
+a positive physical ratio through its renormalisation hypothesis.
+
+\lead{How much suppression is enough?} The external
+\name{EveryPhase.light\_bound} gives $\sigma_w((0,u])\le M_wu^2$ for
+its specified finite boundary tests, $0<u\le1$. The density
+$2E\,\mathbf1_{(0,1)}(E)\,dE$ has exactly that bound with $M=1$ and
+has support arbitrarily close to zero. Its heat drop is at least
+$e^{-1}/(3n^3)$ for $n\ge1$ by integrating over $0<E<1/n$ and using
+$1-e^{-E}\ge E/2$. This example tests the inference from the bound
+alone. It makes no claim about the Wilson spectrum.
+
+
+\chapterpage{21}{THE INFRARED QUESTION}{A bound that sees every pair}
+The lattice Laplacian symbol on page 21 suggests asking how a
+frequency response varies, as well as how large it is. There is a
+positive expansion whose coefficients can be bounded directly on the
+coupled law. Define, for $z\ge0$,
+\[
+ b(z)=\frac{2z}{1+z^2},\qquad
+ C_k(\mu)=\int (1+z)(1-b(z))b(z)^k\,d\mu(z).
+ \tag{28}
+\]
+Reversing a positive ratio leaves $b$ unchanged.
+For an energy difference $E$ it equals $1/\cosh E$ in our time units.
+The factor $1-b$ removes the stationary part.
+
+\lead{Proposition 15. A uniform estimate}
+For every admissible box with $L>m$ and $0<r<s<1$,
+\[
+ (1-b(s))\,b(r)^k\,B_{wjNp}(r,s)
+ \ \le\ C_k(\mu)\ \le\ \frac{R_0^{N,p}+R_1^{N,p}}{k+1}.
+ \tag{29}
+\]
+\lead{Proof} The function $b$ is increasing on $[0,1]$ and takes
+values in $[0,1]$ on the entire half-line. Restricting the positive
+integral to $(r,s]$ gives the first inequality. For $0\le t\le1$,
+$(k+1)(1-t)t^k\le\sum_{i=0}^k (1-t)t^i\le1$.
+Integrate with $t=b(z)$ and weight $1+z$. \hfill$\square$
+
+\lead{The exact cost of replacing the power law}
+Take $0<q<1$. Suppose that for each $w$ and $\delta>0$ there exists
+a $k$ for which, eventually in the three indices,
+\[
+                   C_k(\mu)\le\delta\, b(q)^k .
+ \tag{30}
+\]
+Fix $q<r<s<1$. With $\delta=\varepsilon(1-b(s))$, the left side
+of (29) gives $B_{wjNp}(r,s)\le\varepsilon$ immediately. Thus (30)
+implies (27). The right side of (29) is uniform after normalisation,
+yet its $k$-th root tends to one. The next page shows why an
+improvement is exactly the issue and how to read it from continuum data.
+
+
+\chapterpage{22}{ANALYTICITY}{Where the gap appears in frequency}
+Let $\rho_w$ be the spectral measure of $T=e^{-H}$ for the selected
+word, and $D_n$ its continuum drop. Then $\sum_{n\ge0}D_n\le\|v\|^2$
+by telescoping. Put $t=\cos\theta$ and $|t|<1$. Summing a geometric
+series gives
+\[
+ \begin{aligned}
+ F_w(t)&=D_0+2\sum_{n\ge1}D_n\cos(n\theta)\\
+ &=\int_{[0,1)}\frac{(1-x)(1-x^2)}{1-2tx+x^2}\,d\rho_w(x)
+   =\sum_{k\ge0} C_k(\rho_w)t^k .
+ \end{aligned} \tag{31}
+\]
+Absolute convergence justifies both exchanges. An atom at one
+contributes zero. The denominator equals $(1-x)^2+2x(1-\cos\theta)$.
+Thus the real lattice symbol occurs with a whole distribution of
+masses. Bounding $F_w$ on the real frequency interval is automatic,
+since $|F_w|\le 2\|v\|^2$.
+
+\lead{From the circle to (31)} For fixed $k$, $C_k(\mu)$ converges to
+$C_k(\rho_w)$ in the nested filter of (21). To see this, replace $z$
+by $\min(z,1)$. For $n\ge1$ the change in its $n$th moment is at most
+$n\int_{z>1}z^{n-1}(z-1)\,d\mu$, which tends to zero by page 18.
+The mass stays bounded. Uniform polynomial approximation on $[0,1]$
+now gives convergence against continuous functions of the clipped
+variable. The omitted part of (28) is bounded by
+$\int_{z>1} (z-1)\,d\mu$, since
+$(1+z)(1-b(z))=(z-1)(z^2-1)/(1+z^2)$ there.
+This argument requires no sharp projector limit.
+
+\lead{Corollary 16} A selected gap at least $M>0$ is equivalent to
+each series (31) having radius at least $\cosh M$. Indeed the $k$th
+roots of the moments (28) tend to the essential supremum of $b$ for
+the measure $(1+x)(1-b(x))\,d\rho_w$. Bound above by this supremum
+and below by any smaller level with positive weight. Use zero for the
+zero measure. Since $b(e^{-M})=1/\cosh M$, density proves the assertion.
+A gap gives (30) with any slightly smaller positive mass, by fixing
+$k$ before the limits. A common radius greater than one remains open.
+
+
+\chapterpage{23}{THE PHYSICS}{Listen for the quietest note}
+There is a quick way to see why the full word span matters. On a
+two-dimensional excitation space take $T$ with eigenvalues
+$1/4$ and $1-\delta$ in the orthonormal basis $e_1,e_2$, with
+$0<\delta<1/4$. A vacuum can be added independently. Test the two
+vectors $v_+=e_1+e_2$ and $v_-=e_1-e_2$. Both give
+\[
+ \frac{D_1(v_\pm)}{D_0(v_\pm)}
+     =\frac{3/16+\delta(1-\delta)}{3/4+\delta}
+       \longrightarrow\frac14 .
+\]
+These vectors span the excitation space. We have tested a whole basis
+and obtained two reassuring answers. Now subtract the tests.
+\[
+ \frac{D_1(v_+-v_-)}{D_0(v_+-v_-)}=1-\delta .
+\]
+As $\delta$ shrinks, the energy $-\log(1-\delta)/\tau$ tends to zero.
+A mode that contributes almost nothing to either difference can decide
+the gap. The mixed terms in (2) reveal it.
+Theorem 14 can use single words because it follows them for arbitrarily
+long times, when even a faint slow contribution becomes decisive.
+
+\lead{If the bound holds} Let $P$ project onto $\ker H$. By the spectral
+theorem the positive-energy part of every heat return then satisfies
+\[
+ 0\le R_v(t)-\|Pv\|^2
+   =\int_{(0,\infty)}e^{-tE}\,d\sigma_v(E)
+   \le e^{-\Delta_G t}\|(I-P)v\|^2,\qquad t\ge0 ,
+\]
+where $\sigma_v$ is the energy measure of $v$. In units with $\hbar=c=1$,
+$1/\Delta_G$ sets a common upper scale for these Euclidean relaxation
+times. Different probes may decay more quickly. Real-time evolution
+remains unitary.
+
+\lead{What would have been explained} A quantum theory built without
+a classical mass term would possess a strictly positive energy threshold
+above its vacuum. The numerical threshold depends on physical units.
+A general proof need not predict a glueball mass in MeV. A Wilson-loop
+area law, quark confinement, and the spectrum of QCD with dynamical
+quarks are separate questions [1].
+
+\panel{\lead{Back in the workshop} The maker's tap gave us another way
+to excite the instrument. Mathematics offers something better than
+tapping it in a hundred places. Theorem 2 tells us precisely which
+inequality would cover every way of exciting it at once.}
+
+\chapterpage{24}{READING GUIDE}{Where to check each step}
+\lead{The question and the construction}
+
+{\small
+[1] A. Jaffe and E. Witten, \href{https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf}{\emph{Quantum Yang--Mills Theory}}, Clay Mathematics Institute,
+section~4. The problem and the distinction between a mass gap and the additional
+physical objectives.
+
+[2] Yang--Mills group, \href{\ym/docs/assessment-1.pdf}{\emph{Validation of the OpenAI Yang--Mills construction}},
+10 November 2026. See the scope on p.~1, Theorem 4.1 on fixed-volume
+limits, the reconstruction of component theories and Theorem 7.1 on the
+centred stress trace. We rely on the assessed existence result.
+
+[3] OpenAI submission, October 2026, archived as \texttt{openai-20261028} at
+\href{\src}{\texttt{319ecd52}}. Read \href{\src/PublicWilson.lean}{\texttt{PublicWilson}}
+for the normalised measure and mesh, \href{\src/ChallengeSpec.lean}{\texttt{ChallengeSpec}}
+for the running condition and \href{\src/Construction.lean}{\texttt{Construction}}
+for the group quantifier. Then follow
+\href{\src/YM/Nonperturbative/Continuum.lean}{\texttt{Continuum}},
+\href{\src/YM/Nonperturbative/HeadlineSpec.lean}{\texttt{HeadlineSpec}} and
+\href{\src/YM/Fields/System.lean}{\texttt{Fields/System}} for the selected phase, the
+averaged boundary and the moments.
+
+[4] R. Mitchell, PACLAND, \href{\repo/docs/MILLENNIUM-PAPER.pdf}{original paper},
+\href{\repo/docs/MILLENNIUM-JOURNEY.md}{\emph{The Machine-Checked Journey}},
+\href{\repo/docs/PROOF-MAP.md}{proof map},
+\href{\repo/docs/REVIEW-MAP.md}{review protocol} and
+\href{\repo/docs/RECONSTRUCTION-SINGLE-THEOREM.md}{the one-weight argument with its addendum},
+revision \texttt{53f0753d}. The addendum is important for (6).
+
+[5] \href{https://www.math.ksu.edu/~dav/EFT-F23/PeterWeylLec%2023-24.pdf}{Peter--Weyl lecture notes, Corollary 4.4}, compact Lie group embedding.
+M. Reed and B. Simon, \emph{Methods of Modern Mathematical Physics I},
+Chapters VII--VIII, spectral theorem and functional calculus.
+
+[6] PACLAND, \emph{The gap between two ticks}, technical companion in
+\texttt{docs/MILLENNIUM-PAPER.pdf} on the accompanying review branch.
+Its equation (6) concerns averaged returns. This paper's equation (4)
+uses just the selected phase.
+}
+
+\lead{How the original proof map enters this paper}
+
+{\small\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}p{0.25\linewidth}p{0.70\linewidth}@{}}
+\toprule
+\textbf{Original chains} & \textbf{Use in this argument} \\
+\midrule
+1, 4 and 6 & Transfer, Casimir and kernel estimates give candidate scales.
+Pages 7--12 specify the comparison needed for a physical rate.\\
+2 and 3 & Reconstruction and block-spin limits raise the question of
+which insertions converge. Pages 3--4 fix the target observables.\\
+5 & Reflection positivity and infrared estimates can supply bounds.
+The alternative in (27) tests individual words at all separations.\\
+7 & Assemble with a single construction witness. Theorem 3 states
+one implication. Theorem 14 gives the selected-phase equivalence.\\
+\bottomrule
+\end{tabular}}
+
+\smallskip
+{\small\reftext{Verification}\quad \texttt{CheckWilsonReturns.lean} checks
+21 public results including the conditional band equivalence and (29).
+\texttt{CheckWilsonInputs.lean} checks the historical inputs. The external
+identification (16)--(21) and (31) are proofs on paper. See the source guide.}
+\end{document}

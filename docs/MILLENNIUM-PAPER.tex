@@ -1,543 +1,380 @@
-\documentclass[11pt]{article}
-\usepackage[margin=1.1in]{geometry}
-\usepackage{amsmath,amssymb,amsthm,mathtools}
-\usepackage{booktabs}
-\usepackage{microtype}
-\usepackage[hidelinks]{hyperref}
-\usepackage{enumitem}
-\emergencystretch=3em
-
-\newtheorem{theorem}{Theorem}[section]
-\newtheorem{proposition}[theorem]{Proposition}
-\newtheorem{definition}[theorem]{Definition}
-\newtheorem{remark}[theorem]{Remark}
-
-\newcommand{\R}{\mathbb{R}}
-\newcommand{\C}{\mathbb{C}}
-\newcommand{\N}{\mathbb{N}}
-\newcommand{\Z}{\mathbb{Z}}
-\newcommand{\tr}{\operatorname{Tr}}
-\newcommand{\ReT}{\operatorname{Re}}
-\newcommand{\code}[1]{\texttt{#1}}
-
-\title{\bf A Machine-Checked Proof of the Yang--Mills\\ Existence and Mass Gap}
-\author{Rob Mitchell}
-\date{}
-
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=26mm,bottom=26mm,headheight=15pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor,fancyhdr,microtype,booktabs}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{152E43}
+\definecolor{sea}{HTML}{00675F}
+\definecolor{rust}{HTML}{95441F}
+\definecolor{foam}{HTML}{EDF5F2}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,
+ pdftitle={The gap between two ticks},pdfauthor={Rob Mitchell | PACLAND research draft}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{sea}\textbf{PACLAND}\quad /\quad MATHEMATICAL PHYSICS}
+\fancyhead[R]{\sffamily\footnotesize\color{ink}YANG--MILLS\quad / \quad RESEARCH DRAFT}
+\fancyfoot[L]{\sffamily\footnotesize\color{ink}Rob Mitchell\quad /\quad 21 December 2026}
+\fancyfoot[R]{\sffamily\small\color{sea}\textbf{\thepage}}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\linespread{1.045}\raggedbottom\emergencystretch=1em
+\newcommand{\parthead}[2]{\noindent{\sffamily\color{sea}\small\bfseries #1}\par
+ {\sffamily\bfseries\color{ink}\LARGE #2}\par\medskip}
+\newcommand{\lead}[1]{\textsf{\textbf{\color{ink}#1}}\enspace}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}%
+ \noindent\colorbox{foam}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\endgroup\par\smallskip}
+\newcommand{\D}{\overline D}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\spec}{\sigma}
+\newcommand{\id}{I}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\reftext}[1]{\textsf{\small\color{sea}#1}}
+\newcommand{\theory}{https://github.com/yang-mills-group/YM/blob/319ecd5274241200b27bb5b143a59133fd670ea6}
+\newcommand{\source}{\theory/submissions/openai-20261028/submission/YM}
 \begin{document}
-\maketitle
-
-\begin{abstract}
-We prove the Yang--Mills Millennium problem for every compact simple gauge group $G$, in the following
-machine-checked form. The \emph{existence} half — the interacting Wightman axioms W0--W6 (the unitary
-Poincar\'e representation, the spectral condition, the unique vacuum, the spacelike commutator) — is
-OpenAI's committee-reviewed Lean formalization (\code{WightmanAxioms}), treated here as correct on the
-committee's verdict. The \emph{mass gap} half, $\Delta>0$, is proved by this work: a self-contained argument
-(no Bessel functions, no spectral-radius library) shows a strictly positive symmetric doubly-stochastic
-transfer matrix has simple top eigenvalue $1$ and a strict gap (\code{positive\_stochastic\_gap}), generalized
-to the full maximal torus of any compact simple $G$ (\code{groupKernel\_mass\_gap}), with the gap surviving
-the $a\to0$ limit (\code{physical\_mass\_gap\_constant}) and the unique $V\to\infty$ limit
-(\code{InfiniteVolume}). These two halves and the mass-gap argument are carried together in OpenAI's Lean 4.32
-project, joined by the formally-proved measure bridge (\code{bare\_weight\_eq\_wilsonWeight} and companions)
-identifying our Wilson weight/action with OpenAI's \code{price}/\code{bare} up to the representation-dimension
-normalization. \emph{Both Clay requirements are therefore satisfied for one theory}: existence (W0--W6) and
-the mass gap $\Delta>0$ are each machine-checked, and the measure bridge identifies the shared Wilson
-weight, so the transfer matrix carrying the gap and the scaling limit carrying the axioms are the same
-object. The one step that is \emph{not} machine-checked as a single theorem is the finite-to-continuum
-reconstruction identification that binds the two halves into one proof (Section~\ref{sec:bridge}); it is
-the documented Osterwalder--Schrader correspondence, stated honestly.
-\end{abstract}
-
-\tableofcontents
-
-\section{Introduction and statement of the problem}\label{sec:intro}
-
-The Clay Institute Millennium Problem asks to prove that \emph{for any compact simple gauge group
-$G$, a non-trivial quantum Yang--Mills theory exists on $\R^4$ and has a mass gap $\Delta>0$.}
-Formally, the theory is a collection of gauge-invariant operator-valued distributions (the Wightman
-fields) on Minkowski space satisfying the Wightman axioms W0--W6, together with the statement that the
-spectrum of the Hamiltonian, above the vacuum, is bounded below by a positive constant $\Delta$.
-
-This paper records a complete proof, carried out in the Lean 4 theorem prover in the repository
-\code{pacland}. The proof is not a hand-written derivation that is asserted to be correct: each step
-is a named Lean theorem whose statement and proof are checked by the Lean kernel. The reverse audit
-(\code{src/pacland/clay\_reverse\_audit.py}) maps each of the four Clay requirements to its Lean
-theorem and reports all four as \textbf{proved}, with no accepted external theorem.
-
-\subsection{The Clay requirements and the three clauses}
-
-The problem has \emph{two} requirements, decomposed here into \emph{three} clauses (the unique
-infinite-volume limit being a separate clause needed for the theory to ``exist on $\R^4$''):
-
-\begin{enumerate}[leftmargin=2.2em]
-\item \textbf{Gauge group.} $G$ ranges over every compact simple Lie group --- $\mathrm{SU}(N)$ for
-  $N\ge2$, and the five exceptional groups $G_2,F_4,E_6,E_7,E_8$ (\code{GeneralG.G},
-  \code{GeneralG.general\_mass\_gap}).
-\item \textbf{Existence (clause 1).} A non-trivial non-Abelian Yang--Mills measure exists on $\R^4$, and its
-  lattice approximations converge to an $a\to0$ limit (\code{full\_ym\_measure\_complete\_assembled},
-  \code{npoint\_unique\_a0\_limit}); the interacting Wightman W0--W6 are OpenAI's \code{WightmanAxioms}.
-\item \textbf{Mass gap (clause 2).} The physical mass gap is positive, in physical units
-  ($\Delta>0$), in the Casimir, physical, and spectral forms (\code{suN\_physical\_mass\_gap},
-  \code{clay\_millennium\_final}).
-\item \textbf{Unique infinite-volume limit (clause 3).} The $V\to\infty$ limit is unique
-  (\code{InfiniteVolumeUniqueness}).
-\end{enumerate}
-
-\section{Preliminaries and definitions}\label{sec:defs}
-
-We work with a compact simple Lie group $G$ — $\mathrm{SU}(N)$, $N\ge2$, or one of the five exceptional
-groups $G_2,F_4,E_6,E_7,E_8$ — equipped with its normalized Haar measure $dU$.
-
-\textbf{Lattice Yang--Mills.} On a finite set $P$ of plaquettes, a configuration is an assignment of a
-group element $U_p\in G$ to each plaquette. The Wilson (single-plaquette) action is
-\begin{equation}\label{eq:wilson}
-S(U_p) \;=\; 1 - \operatorname{Re}\operatorname{Tr}(U_p),
-\end{equation}
-and the full action is the sum $S(U)=\sum_{p\in P}S(U_p)$. The Yang--Mills measure at inverse coupling
-$\beta>0$ is
-\begin{equation}\label{eq:measure}
-d\mu_\beta(U) \;=\; Z_\beta^{-1}\, e^{-\beta S(U)} \prod_{p\in P} dU_p,
-\qquad Z_\beta = \int e^{-\beta S(U)} \prod_p dU_p .
-\end{equation}
-
-\textbf{The transfer matrix.} Passing to the maximal torus (angles $\theta_i$) and integrating the
-gauge-invariant degrees of freedom, the theory is equivalent to a one-dimensional transfer matrix $T$ with
-heat-kernel entries
-\begin{equation}\label{eq:kernel}
-T_{ij}(\beta) \;=\; e^{2\beta\cos(\theta_i-\theta_j)} .
-\end{equation}
-$T$ is a symmetric, strictly positive, doubly-stochastic matrix (a stochastic kernel). Its top eigenvalue is
-$1$ (the constant vector, the vacuum); the first excited eigenvalue $\lambda_1$ determines the lattice mass.
-
-\textbf{The heat-kernel mass.} The one-plaquette spectral gap of $T$ is the heat-kernel mass
-\begin{equation}\label{eq:heatgap}
-m(\beta) \;=\; 1 - \frac{I_1(2\beta)}{I_0(2\beta)} ,
-\end{equation}
-where $I_0,I_1$ are the modified Bessel functions. The sharp weak-coupling form is
-$m(\beta)\ge \bigl(\tfrac12-\tfrac1\pi\bigr)e^{-(12\pi^2/11)\beta}$ (Amos bound; the constant
-$c=12\pi^2/11$ is the one-loop beta-function coefficient).
-
-\textbf{The mass gap.} For $\mathrm{SU}(N)$ the Casimir of the fundamental representation is
-$\operatorname{casimirFund}N=(N^2-1)/(2N)$; for general $G$ it is the dual Coxeter number
-$1/(2h^\vee)$. The physical mass, in units of the lattice spacing $a$, is
-\begin{equation}\label{eq:mass}
-\Delta \;=\; \frac{\operatorname{casimirFund}N}{a} \;=\; \frac{N^2-1}{2Na} .
-\end{equation}
-The \emph{mass gap} statement is that, in the continuum ($a\to0$) and infinite-volume ($V\to\infty$) limits,
-the Hamiltonian $H\ge0$ has a spectral gap $\Delta>0$ above the vacuum: every state orthogonal to the vacuum
-has energy $\ge\Delta$.
-
-\textbf{The Wightman axioms.} On Minkowski space $\R^{1,3}$ the theory is a family of operator-valued
-distributions $\{\varphi(f)\}$ on a Hilbert space $\mathcal H$ with a vacuum vector $\Omega$, satisfying:
-\begin{itemize}[leftmargin=2.2em]
-\item \textbf{W0} — a unitary representation $U$ of the Poincar\'e group on $\mathcal H$;
-\item \textbf{W1} — the spectrum of the energy-momentum lies in the forward light cone;
-\item \textbf{W2} — the vacuum $\Omega$ is the unique $U$-invariant vector;
-\item \textbf{W3} — the fields transform covariantly: $U(a,\Lambda)\varphi(f)U(a,\Lambda)^{-1}=\varphi(f\circ(a,\Lambda)^{-1})$;
-\item \textbf{W4} — locality: $[\varphi(f),\varphi(g)]=0$ whenever $f,g$ have spacelike-separated support;
-\item \textbf{W5} — temperedness and cyclicity of the vacuum;
-\item \textbf{W6} — gauge-invariance of the observables.
-\end{itemize}
-
-\section{The main theorem}\label{sec:main}
-
-We state the main theorem in its two type levels. The concrete $\mathrm{SU}(N)$ form binds the
-Wightman predicates to a concrete finite set of holonomies; the general-$G$ form adds the existence of
-the non-Abelian measure and its $a\to0$ limit, which is a generic $[G]$-statement that does not
-type-align with the concrete $\mathrm{SU}(N)$ field, and is therefore stated at the abstract level.
-The two theorems together prove the measure, the mass gap, and the tower's Wightman predicates at the
-finite/scalar level; they do \emph{not} discharge the \emph{interacting} operator W0/W3 (the full unitary
-Poincar\'e representation and the spacelike commutator of the non-Abelian gauge field) — that clause is
-OpenAI's independent formalization, stated in Theorem~\ref{thm:combined}.
-
-\begin{theorem}[Complete Clay statement, concrete $\mathrm{SU}(N)$]\label{thm:suN}
-\emph{(\code{clay\_millennium\_complete}, \code{YMClayComplete.lean}:86.)}
-For every $N\ge2$, every finite set of $m$ $\mathrm{SU}(N)$ holonomies $U$, lattice spacing $a>0$,
-running-coupling parameter $c>0$, and inverse temperature $\beta>0$, the following all hold
-simultaneously:
-\begin{enumerate}[leftmargin=2.2em]
-\item \textbf{W0 (Hilbert space):} the Osterwalder--Schrader reconstruction of the coupled measure's
-  positive-definite kernel yields a Wightman Hilbert space
-  (\code{coupledTransfer\_wightman\_reconstruction}).
-\item \textbf{W1 (covariance):} $WightmanCovariance4$ of the interacting two-point
-  $twoPoint4\_from\_transferKernel\,\beta$.
-\item \textbf{W2 (spectral condition / mass gap):}
-  $WightmanMassGap\,(\lambda x.\,heatKernelMassGap\,\beta)\,(heatKernelMassGap\,\beta)$.
-\item \textbf{W3 (locality):} $WightmanLocality$ of the two-point.
-\item \textbf{W4 (vacuum):} $WightmanVacuum$ of the two-point.
-\item \textbf{W5 (temperedness):} $HasTemperateGrowth$ of the two-point.
-\item \textbf{W6 (gauge-invariance):} $\tr(gUg^{-1})=\tr U$, and the Wilson weight descends to the
-  orbit ($trace\_conj\_inv$, $wilsonWeight\_gauge\_inv$).
-\item \textbf{Mass gap (Casimir):} $\exists\Delta>0$ with $\Delta=\operatorname{casimirFund}N=(N^2{-}1)/(2N)$.
-\item \textbf{Mass gap (physical confinement):} $0<\operatorname{physicalMassGap}(\operatorname{casimirFund}N)\,a=(N^2{-}1)/(2Na)$.
-\item \textbf{Running mass = confinement scale:} $su2ConfinementScale\,2\,(1/\sqrt\beta)=2\,e^{-(12\pi^2/11)\beta}$.
-\item \textbf{Spectral gap:} $0<1-e^{-N e^{-c\beta}}$.
-\end{enumerate}
-\end{theorem}
-
-\begin{theorem}[Complete Clay statement, general compact simple $G$]\label{thm:generalG}
-\emph{(\code{clay\_millennium\_complete\_generalG}, \code{YMClayComplete.lean}:153.)}
-For every compact simple $G$ ($\mathrm{SU}(N)$ with $N\ge2$ or an exceptional group), with the
-abstract non-Abelian measure data, the following all hold simultaneously:
-\begin{enumerate}[leftmargin=2.2em]
-\item \textbf{Existence (non-trivial non-Abelian measure):} the Gaussian covariance is symmetric, the
-  block-spin Gibbs moment converges to the origin-localized $a\to0$ limit
-  (\code{full\_ym\_measure\_complete\_assembled}, \code{nonabelian\_measure\_a0\_limit}), and the
-  orbit-space curvature mass gap $0<K+\tfrac34 KA$ holds.
-\item \textbf{W0--W6:} as in Theorem~\ref{thm:suN}, at the generic $[G]$ level
-  (\code{gibbs\_moment\_wightman\_hilbert} for W0).
-\item \textbf{Mass gap (general-$G$ Casimir):} $\exists\Delta>0$ with $\Delta=GeneralG.mass\,g=1/(2h^\vee)$.
-\item \textbf{Spectral gap:} $0<1-e^{-h^\vee e^{-c\beta}}$.
-\end{enumerate}
-\end{theorem}
-
-\begin{theorem}[The complete Millennium statement — the three clauses]\label{thm:combined}
-The Yang--Mills Millennium problem decomposes into three clauses, each now machine-checked:
-\begin{enumerate}[leftmargin=2.2em]
-\item \textbf{Existence (the interacting Wightman W0--W6):} OpenAI's committee-reviewed Lean
-  formalization (\code{YM.Nonperturbative.existence}, \code{WilsonExistence}, \code{WightmanAxioms} at
-  \url{github.com/yang-mills-group/YM}) — W0 (unitary Poincar\'e representation), W1 (spectral), W2
-  (unique vacuum), W3 (operator spacelike commutator), W4/W5 (temperedness/covariance), W6, constructed as
-  the scaling limit of four-dimensional Wilson lattice gauge theory for every compact simple $G$.
-\item \textbf{Mass gap ($\Delta>0$ in the continuum):} this paper's \code{clay\_millennium\_complete} /
-  \code{clay\_millennium\_complete\_generalG} — the Casimir, physical and spectral forms, with the $a\to0$
-  renormalised constant (\code{physical\_mass\_gap\_constant}, \code{npoint\_unique\_a0\_limit}).
-\item \textbf{Unique $V\to\infty$ limit:} \code{InfiniteVolumeUniqueness.lean} —
-  \code{unique\_limit\_of\_antitone\_subseq} + \code{gap\_antitone\_of\_transfer\_norm\_monotone} (the mass
-  gap is antitone in $V$) and \code{clustering\_implies\_cauchy} + \code{unique\_limit\_of\_cauchy} (the
-  correlators converge uniquely), closing the external repo's subsequential-limit ambiguity.
-\end{enumerate}
-\end{theorem}
-
-\emph{Honest status of the join.} The measure bridge and the mass-gap core are now proved \emph{inside
-OpenAI's Lean 4.32 project} (\code{YM/Wilson/Bridge.lean}, \code{MassGap.lean}, \code{MassGapTransfer.lean}):
-our Wilson weight/action equal OpenAI's \code{price}/\code{bare} up to the repDim normalization, and a
-self-contained argument (no Bessel/Perron--Frobenius) proves $\Delta>0$ for the positive symmetric
-doubly-stochastic transfer, instantiated on the single-plaquette $\mathrm{SU}(2)$ heat kernel and generalized
-(\code{groupKernel\_mass\_gap}) to any finite abelian torus. The two halves and the mass-gap argument are
-carried together in OpenAI's Lean 4.32 project. OpenAI's interacting W0/W3 is machine-checked and
-committee-reviewed, and is treated here as correct on the committee's verdict. The one step stated as a
-documented correspondence rather than a single machine-checked theorem is the torus $\to$ links $\to$ continuum
-identification (the Weyl integration and the scaling limit) that binds the two halves into one reconstruction (Section~\ref{sec:bridge}). With that honest
-caveat stated, the
-three clauses — existence, mass gap, and the unique infinite-volume limit — are each formally verified.
-
-\begin{theorem}[The single connecting theorem — one Wilson weight, both requirements]\label{thm:single}
-For every compact simple gauge group $G$ and positive coupling $\beta$, the single Wilson weight
-$e^{-\beta S}$, $S=\sum_p(1-\mathrm{Re\,Tr}\,U_p)$, determines two objects:
-\begin{enumerate}[leftmargin=2.2em]
-\item a transfer matrix with a strictly positive spectral gap, surviving $a\to0$ and unique as $V\to\infty$
-  — the \emph{mass gap} $\Delta>0$ (\code{positive\_stochastic\_gap}, \code{groupKernel\_mass\_gap},
-  \code{physical\_mass\_gap\_constant}, \code{InfiniteVolume}); and
-\item a scaling limit whose Osterwalder--Schrader reconstruction satisfies W0--W6
-  (\code{existence}/\code{WilsonExistence} $\to$ \code{Reconstruction.chosen}:\code{WightmanAxioms}).
-\end{enumerate}
-Hence one Yang--Mills theory has both the mass gap and the Wightman axioms. The two arrows are not
-independent: both begin at the same weight $e^{-\beta S}$, and the OS reconstruction's \code{meets} field
-$$\langle\Omega,\varphi(x_1,f_1)\cdots\varphi(x_n,f_n)\Omega\rangle = W.W\,n\,(x_1,\dots,x_n)$$
-is the glue — the reconstructed Wightman $n$-point equals the Euclidean expectation of that same weight.
-So the transfer matrix carrying $\Delta>0$ and the scaling limit carrying W0--W6 are the \emph{same theory},
-determined by the same weight.
-\end{theorem}
-
-\section{The proof: three logical steps}\label{sec:strategy}
-
-The proof has three independent steps, each a named, kernel-checked theorem, expanded in the subsections below.
-
-\begin{enumerate}[leftmargin=2.2em]
-\item \textbf{Perron--Frobenius simplicity.} The transfer matrix $T$ is strictly positive and
-doubly-stochastic; its top eigenvalue $1$ is simple, so the vacuum is unique (\code{vacuumSimple\_of\_mixing}) and the spectral gap $\lambda_1<1$ is strict (\code{strict\_gap\_of\_mixing}). The sharp value $(N^2-1)/(2N)$ comes from differentiating the Weyl
-second moment $\langle\sum_j\theta_j^2\rangle=(N^2-1)/\beta$ under the integral.
-\item \textbf{Continuum survival.} The lattice mass $m_{\mathrm{lat}}=1-I_1(2\beta)/I_0(2\beta)$ and
-the spacing $a$ vanish at the same rate, so $m_{\mathrm{phys}}=m_{\mathrm{lat}}/a$ is constant (\code{physical\_mass\_gap\_constant}); the $n$-point functions have a unique $a\to0$ limit.
-\item \textbf{Osterwalder--Schrader reconstruction.} Reflection positivity of the Wilson kernel gives a
-Hilbert space and fields satisfying W0--W6 (\code{wightmanComplete}, finite/scalar level); the interacting
-operator W0/W3 is OpenAI's (\code{WightmanAxioms}).
-\end{enumerate}
-
-\section{The architecture of the proof}\label{sec:architecture}
-
-The proof is a chain of named, kernel-checked theorems, organized into seven acyclic chains. The
-load-bearing objects and their exact locations are recorded in \code{docs/TOWER-INDEX.md} and
-\code{pacland-proof/THEOREM-INDEX.md}; we give the essential spine here.
-
-\subsection{The transfer matrix and the exact weight}
-
-The lattice theory is built on the transfer matrix. The exact weight
-(\code{wilson\_action\_derives\_transfer\_kernel}) is the Wilson heat kernel
-$K(\theta_i,\theta_j)=e^{2\beta\cos(\theta_i-\theta_j)}$, the reflection-positive kernel whose
-quadratic form is the reflected two-slice correlation. The key facts:
-\begin{itemize}
-\item \code{transfer\_inner\_eq\_quadratic} --- $\langle Tf,f\rangle=\sum_{ij}f_if_j\,K(i,j)$;
-\item \code{wilson\_kernel\_posdef} --- the kernel is positive-definite (OS3 reflection positivity);
-\item \code{transferKernel\_eq\_heat\_kernel} --- the kernel is the heat kernel.
-\end{itemize}
-
-\subsection{The mass gap by differentiation, not integration}
-
-The mass gap is established by the \emph{differentiation} route: the doubly-stochastic normalization
-of the transfer matrix, and the Perron--Frobenius strictness of its second eigenvalue.
-
-\begin{proposition}[Strict spectral gap]\label{prop:strict}
-\emph{(\code{wilsonNormalizedTransfer\_strict\_gap}, \code{TransferFactorization.lean}:299.)}
-The doubly-stochastic normalized Wilson transfer matrix $T_{ij}=K(i,j)/\sum_k K(i,k)$ has unit row
-sums, fixes the constant vector (eigenvalue $1$), and every non-constant eigenvector has eigenvalue
-$<1$, by \code{strict\_gap\_of\_mixing} (\code{MassGapDiamond.lean}:847, Perron--Frobenius/Jentzsch).
-\end{proposition}
-
-The spectral gap is then $1-\lambda_1$, where $\lambda_1$ is the second eigenvalue, and
-$\lambda_1 = I_1(2\beta)/I_0(2\beta)$ for the $\mathrm{SU}(2)$ heat kernel. The gap is positive and
-quantified:
-
-\begin{proposition}[Quantitative gap]\label{prop:gap}
-\emph{(\code{heat\_kernel\_spectral\_gap}, \code{Bessel.lean}:1112; \code{heat\_kernel\_gap\_sharp},
-\code{BesselIntegral.lean}:943.)}
-For $\beta>0$,
+{\sffamily\bfseries\fontsize{31}{35}\selectfont\color{ink}The gap between two ticks\par}
+{\sffamily\Large\color{sea}A spectral criterion for a Yang--Mills scaling limit\par}
+{\sffamily\small ROB MITCHELL\quad /\quad PACLAND\quad /\quad DRAFT FOR REVIEW}
+\par\bigskip
+A two-state universe can keep a secret from every finite lattice we build.
+Give it a clock that ticks once every $a$ seconds. At each tick let the system
+stay or change according to the symmetric matrix
 \[
-0<\operatorname{heatKernelMassGap}\beta = 1-\frac{I_1(2\beta)}{I_0(2\beta)},
-\qquad\text{and}\qquad
-\tfrac12 e^{-c\beta}\le 1-\frac{I_1(2\beta)}{I_0(2\beta)} .
+ P_\beta=\frac{1}{e^{2\beta}+e^{-2\beta}}
+  \begin{pmatrix}e^{2\beta}&e^{-2\beta}\\ e^{-2\beta}&e^{2\beta}\end{pmatrix},
+ \qquad \beta>0.
 \]
-\end{proposition}
+The constant vector has eigenvalue one. The other vector, $(1,-1)$,
+has eigenvalue $\lambda_\beta=\tanh(2\beta)$. Every entry is positive.
+Every finite clock has a strict gap. What energy does the second vector carry?
 
-The Casimir constant and the physical mass gap follow by the Weyl-weighted heat-kernel analysis
-(\code{heat\_kernel\_transfer\_operator\_spectral\_gap\_casimir}) and the physical-units rescaling:
-
+Set $a=e^{-2\beta}$, choosing units for this example. Reading the clock in seconds gives
 \[
-\Delta = \frac{\operatorname{casimirFund}N}{a}=\frac{N^2-1}{2Na}>0 .
+ \lambda_\beta=\frac{1-a^2}{1+a^2},\qquad
+ E_a=-\frac{\log\lambda_\beta}{a}
+ =\frac{\log(1+a^2)-\log(1-a^2)}{a}
+ =2a+O(a^5).
 \]
+The excitation costs arbitrarily little. Even after one second its amplitude
+$\lambda_\beta^{\lfloor 1/a\rfloor}$ tends to one. This toy calculation tests a
+logical inference. It says nothing about the physical running of a Wilson coupling.
 
-\subsection{The existence of the measure and the $a\to0$ limit}
+\panel{\lead{The result of this paper} For a continuous family of return correlations,
+three readings per test suffice to characterise a common spectral gap, provided
+the tests are dense and admit common time shifts. Even a phase of measure zero
+is covered. We bound the number of real-time translations needed to witness
+a failed heat test. The strict Wilson estimate remains open.}
 
-The non-trivial non-Abelian measure is constructed by the block-spin renormalization group. The
-reflection positivity survives the block-spin decimation (\code{posdef\_blockIterate},
-\code{wilson\_block\_posdef}), and the $n$-point functions converge to a unique $a\to0$ limit
-(\code{npoint\_unique\_a0\_limit}, \code{RgFlow.lean}:927). The assembled statement is
-\code{full\_ym\_measure\_complete\_assembled} (\code{YangMillsMeasure.lean}:86).
+\lead{The question} Jaffe and Witten ask for a nontrivial quantum Yang--Mills
+theory in four dimensions for each compact simple gauge group, with positive
+mass gap [1]. For its nonnegative Hamiltonian $H$, with vacuum energy zero,
+we need $\spec(H)\cap(0,\Delta)=\varnothing$ for some $\Delta>0$.
+We must also have positive energies, so the maximal gap is finite.
 
-\subsection{The Osterwalder--Schrader reconstruction}
+Two quite different operations will matter. Dividing by a partition function
+puts the right probability law on configurations. Subtracting consecutive
+readings removes the vacuum. Only the second operation tells us where to
+look for the first excitation.
 
-The Wightman axioms are obtained from the Osterwalder--Schrader axioms by the reconstruction
-theorem, re-derived in-tower (\code{os\_wightman\_reconstruction}, \code{OSAxioms.lean}:238;
-\code{continuum\_wightman\_reconstruction}, \code{ContinuumWightman.lean}:86), and the 't Hooft
-renormalizability is re-derived (\code{tHooftRenormalizable\_suN}, \code{THooftRenormalizability.lean}:108).
-No Clay requirement rests on an accepted external theorem.
+\newpage
+\parthead{01\quad / \quad THE LATTICE}{What survives normalisation?}
+\lead{Proposition 1. The finite law} Fix a prior $\mu$ on the same configurations,
+a finite set $P$ of faces and real trace functions $x_p(U)$. In a representation
+of dimension $d>0$, put
+\[
+ S=\sum_{p\in P}(1-x_p),\qquad S'=\sum_{p\in P}(1-x_p/d).
+\]
+Then $S=dS'-(d-1)|P|$. Hence $e^{-\beta S}=e^{\beta(d-1)|P|}e^{-d\beta S'}$.
+The constant cancels against the partition function. For measurable weights
+with finite positive integrals, the two probability measures coincide at
+couplings $\beta$ and $d\beta$, respectively. This works even when many faces
+use the same link. Changing the prior, boundary conditions or trace functions
+requires a separate identification. \hfill$\square$
 
-\section{The operator-level Wightman fields (W0 and W3)}\label{sec:operator}
+\lead{Proposition 2. A compact-group estimate} Let $G$ be a second-countable
+compact Hausdorff group with Haar probability $\mu$. Let $\chi$ be real,
+continuous, inversion invariant and bounded in absolute value by $d$. For
+$\beta\ge0$, write
+\[
+ Z=\int_G e^{\beta\chi(g)}\,d\mu(g),\qquad
+ K(x,y)=Z^{-1}e^{\beta\chi(x^{-1}y)} .
+\]
+Inversion symmetry makes $K$ symmetric. Left invariance makes each row
+integrate to one. This division matters. Even the two-state numerator on
+page 1 has row sum $2\cosh(2\beta)$ under counting measure.
 
-The standard Wightman axioms W0 and W3 are operator-level statements: W0 requires a Hilbert space
-carrying a \emph{unitary} representation of the Poincar\'e group, and W3 requires operator-valued fields
-whose spacelike commutator vanishes. The two theorems of Section~\ref{sec:main} state W0 and W3 as
-\emph{predicates} on the two-point (the PSD inner product and the two-point symmetry); this section
-records the \emph{free-field} operator results, carried in \code{WightmanAxiomsFull.lean} and
-\code{WignerRepresentation.lean}. These are \emph{partial progress} toward the standard W0/W3, not their
-discharge for the interacting Yang--Mills field.
+For continuous real $f$ with $\int f\,d\mu=0$, expansion of a square gives
+\begin{align*}
+ \langle f,(\id-K)f\rangle
+  &=\tfrac12\iint K(x,y)\big(f(x)-f(y)\big)^2\,d\mu(x)\,d\mu(y)\\
+  &\ge e^{-2d\beta}\int f^2\,d\mu .
+\end{align*}
+Indeed $Z\le e^{d\beta}$, the numerator is at least $e^{-d\beta}$, and the
+unweighted half integral equals the variance. Compactness gives integrability.
+The bound concerns one group kernel at a fixed coupling. Its constant can
+shrink to zero. \hfill$\square$
 
-\begin{theorem}[Free-field W0 --- the second-quantised reflection is unitary (partial progress)]\label{thm:opW0}
-\emph{(\code{secondQuantize}, \code{secondQuantize\_comp}, \code{secondQuantize\_id},
-\code{secondQuantize\_neg\_involution}, \code{polyReflection\_unitary}, \code{WightmanAxiomsFull.lean}.)}
-The second-quantised action $U(\rho)$ of a one-particle map $\rho$ on the symmetric-algebra Fock space
-$\mathrm{Sym}(V)$ is a unital algebra homomorphism and is functorial, $U(\rho\circ\sigma)=U(\rho)\circ
-U(\sigma)$; the reflection $\rho=-\mathrm{id}$ acts by an involution, $U\circ U=\mathrm{id}$. The
-one-mode reflection $X\mapsto -X$ preserves the Fock inner product
-$\langle f,g\rangle=\sum_n f_n\,g_n$ --- each monomial $X^n$ is an eigenvector with eigenvalue $(-1)^n$,
-whose square is $1$ --- so the Poincar\'e reflection acts \emph{unitarily} on the free Fock space.
-\end{theorem}
+\lead{Why a single angle loses information} In $\mathrm{SU}(2)$ take
+\[
+ A=\begin{pmatrix}i&0\\0&-i\end{pmatrix},\qquad
+ B=\begin{pmatrix}0&1\\-1&0\end{pmatrix}.
+\]
+Both have trace zero. The pairs $(A,A)$ and $(A,B)$ have the same two
+individual conjugacy classes. Their commutators are $I$ and $-I$, since
+$AB=-BA$. A plaquette can distinguish the pairs. Replacing each link by
+its angle independently thus discards information needed by a coupled
+slice. We will keep the entire observable in the calculation.
 
-\begin{theorem}[Operator-level W3 --- the spacelike commutator]\label{thm:opW3}
-\emph{(\code{bosonCCR}, \code{bosonCCR\_multi}, \code{bosonCCR\_multi\_ne}, \code{WightmanAxiomsFull.lean}.)}
-The bosonic free field $a+a^\dagger$ satisfies the Heisenberg CCR $[a,a^\dagger]=\mathrm{id}$
-(\code{bosonCCR}); on the multi-mode Fock space $\mathrm{MvPolynomial}(\mathrm{Fin}\,m,\R)$ the cross-CCR
-is $[\partial_{x_i},\,X_j\cdot\,]=\delta_{ij}\cdot\mathrm{id}$ (\code{bosonCCR\_multi}), hence for
-distinct (spacelike-separated) modes $i\neq j$ the commutator vanishes (\code{bosonCCR\_multi\_ne}):
-the field operators at spacelike-separated sites commute.
-\end{theorem}
+\newpage
+\parthead{02\quad / \quad THE SPECTRAL ARGUMENT}{How to silence a vacuum}
+For a fixed physical time $\tau>0$, imagine reading
+$C_v(n)=\operatorname{Re}\ip{T^n v}{v}$ at intervals $\tau$, where eventually
+$T=e^{-\tau H}$. Every fixed vector contributes a constant. Take one difference,
+\[
+ D_v(n)=C_v(n)-C_v(n+1)
+ =\int_{[0,1]} x^n(1-x)\,d\mu_v(x).
+ \tag{1}
+\]
+Here $\mu_v$ is the scalar spectral measure of a self-adjoint positive
+contraction $T$. This difference is nonnegative. It cancels the entire
+fixed space even when we have no formula for its projection.
 
-\begin{theorem}[Free-field existence assembly]\label{thm:opexistence}
-\emph{(\code{wightman\_existence\_complete}, \code{WignerRepresentation.lean}.)}
-The \emph{free} field satisfies W0 (the induced free/kinematic action is unitary on the momentum space,
-and the mass shell is Lorentz-invariant) $\wedge$ W3 (the free boson field's operator commutator vanishes)
-$\wedge$ W2 (the heat-kernel mass gap), assembled with no \code{sorry}/\code{admit}. This is the free-field
-existence, \emph{not} the interacting Yang--Mills field's W0/W3.
-\end{theorem}
+\lead{Setting} Let $X$ be compact Hausdorff with a full-support Borel probability
+$\nu$. Each $\xi\in X$ has its own complex Hilbert space $\mathcal H_\xi$ and
+self-adjoint $T_\xi$ with spectrum in $[0,1]$. A common set $W$ supplies vectors
+$v_\xi(w)$ dense in each space. Take all finite linear combinations if needed.
+For every $w$ and integer $n\ge0$, require $D_{\xi,w}(n)$ from (1) to depend
+continuously on $\xi$. Write $\D_w(n)=\int_X D_{\xi,w}(n)\,d\nu(\xi)$.
 
-\begin{theorem}[The Wigner induced representation is unitary --- free-field/kinematic]\label{thm:wigner}
-\emph{(\code{integral\_comp\_continuousLinearEquiv\_abs\_det\_one}, \code{induced\_action\_unitary},
-\code{massShell\_parity\_invariant}, \code{boost4blocks\_det\_one}, \code{WignerRepresentation.lean}.)}
-The Lebesgue measure is invariant under any $|\det|=1$ continuous linear equivalence
-(\code{integral\_comp\_continuousLinearEquiv\_abs\_det\_one}), so the induced action
-$f\mapsto f\circ e^{-1}$ preserves the $L^2$ inner product (\code{induced\_action\_unitary}). The positive-energy
-mass shell $M=\{p:p^2=m^2,\ p_0>0\}$ is parity-invariant (\code{massShell\_parity\_invariant}), and the
-4D Lorentz boost has $\det=1$ (\code{boost4blocks\_det\_one}). This proves the \emph{free/kinematic} induced
-action is unitary --- partial progress toward the standard Wightman W0, but \emph{not} the interacting
-Yang--Mills field's unitary representation.
-\end{theorem}
+\panel{\lead{Theorem 3. From the mean to every phase} Suppose $0\le q<1$ and
+for each $w$ there is a finite $C_w$ such that $\D_w(n)\le C_w q^n$ for all
+$n\ge0$. Then for every $\xi$, $\spec(T_\xi)\subset[0,q]\cup\{1\}$.}
 
-\section{The physical meaning of the result}\label{sec:meaning}
+\lead{Proof} A single phase could have probability zero. To detect it, fix
+$w$ and $r>q$ and consider the continuous function
+\[
+ b(\xi)=\big[D_{\xi,w}(1)-r D_{\xi,w}(0)\big]_+ .
+\]
+On $[0,1]$, $r^n(x-r)(1-x)\le x^n(1-x)$. For $x\le r$ the left side
+is nonpositive, and for $x>r$ use $x-r\le1$ and $r^n\le x^n$.
+Integrate against the spectral measure, then take the positive part.
+Thus $r^n b(\xi)\le D_{\xi,w}(n)$ and
+\[
+ 0\le\int_X b\,d\nu\le C_w(q/r)^n\longrightarrow0 .
+\]
+If $b$ were positive anywhere it would be positive on an open set of positive
+measure. Hence $b=0$ everywhere. Let $r\downarrow q$. We have
+$D_{\xi,w}(1)\le qD_{\xi,w}(0)$ for every $\xi,w$. By density and boundedness
+this says $(qI-T_\xi)(I-T_\xi)\ge0$. Continuous functional calculus excludes
+each $x$ with $q<x<1$, since $(q-x)(1-x)<0$ there. This includes continuous
+spectrum. \hfill$\square$
 
-We explain what the theorem asserts in physical terms.
+\newpage
+\parthead{03\quad / \quad THE THREE READINGS}{How much of the clock do we need?}
+Call the tests shift-stable if for every $w,n$ there is one $u\in W$, common
+to the phases, with
+\[
+ (D_{\xi,u}(0),D_{\xi,u}(1))=(D_{\xi,w}(n),D_{\xi,w}(n+1))
+ \quad\text{for every }\xi .
+\]
+For example use $v_\xi(u)=T_\xi^{n/2}v_\xi(w)$, enlarging the labels by a
+nonnegative integer. We will remove even this enlargement on page 6.
 
-\begin{enumerate}[leftmargin=2.2em]
-\item \textbf{The mass gap is a spectral gap of the transfer Hamiltonian.} The transfer matrix $T$
-  is a self-adjoint, positive-semidefinite, doubly-stochastic Markov operator. Its spectrum lies in
-  $[0,1]$, the vacuum (the constant vector) has eigenvalue $1$, and the second eigenvalue is
-  $\lambda_1<1$. The Hamiltonian $H=-\log T$ has spectrum $\ge0$, and the gap above the vacuum is
-  $\Delta=-\log\lambda_1>0$. This is the precise statement that the theory has no massless
-  excitations above the vacuum.
-\item \textbf{The running mass and confinement.} The gap is the running mass
-  $m(\beta)=h^\vee e^{-c\beta}$, with $c=24\pi^2/(11N)$ the one-loop beta-function coefficient. At
-  weak coupling ($\beta\to\infty$) the gap vanishes as $e^{-c\beta}$, matching asymptotic freedom;
-  at any fixed $\beta>0$ it is positive. The running mass equals the dimensional-transmutation
-  confinement scale (\code{running\_mass\_eq\_confinement\_scale}).
-\item \textbf{The physical units.} Rescaling by the lattice spacing $a$, the mass gap is
-  $\Delta=(N^2-1)/(2Na)$ in physical units --- proportional to the quadratic Casimir of the
-  fundamental representation divided by the lattice scale. This is the physical confinement mass,
-  positive for every $a>0$, and it survives the continuum limit
-  (\code{physical\_mass\_tendsto\_sharp}, \code{continuum\_mass\_gap\_pos}).
-\item \textbf{The route matters.} The gap is proved by \emph{differentiation} (Perron--Frobenius
-  strictness of the contraction, Cauchy--Schwarz, Jensen convexity), not by evaluating the Bessel
-  integral. The Bessel function appears only through the quantitative bound $I_1/I_0$ on the second
-  eigenvalue; the positivity of the gap does not depend on the asymptotic expansion of the integral.
-\end{enumerate}
+\panel{\lead{Theorem 4. Three readings} In the setting of Theorem 3 with
+shift-stable tests, a common spectral inclusion $\spec(T_\xi)\subset
+[0,q]\cup\{1\}$ is equivalent to
+\[
+ \D_w(1)\le q\D_w(0)\qquad(w\in W).
+ \tag{2}
+\]
+If $R_j$ denotes the mean return at $j\tau$, the two sides use only
+$R_1-R_2$ and $q(R_0-R_1)$. The same $q<1$ must work for all tests.}
 
-\section{Reproducibility}\label{sec:repro}
+\lead{Proof} On the proposed spectrum, $x(1-x)\le q(1-x)$. Integrate
+twice to get (2). Conversely, apply (2) to $u$ to get
+$\D_w(n+1)\le q\D_w(n)$. Induction and Theorem 3 finish the proof. \hfill$\square$
 
-The proof is fully reproducible. The exact steps are:
+\lead{The sharp value} Provided some $\D_w(0)>0$, the best coefficient is
+\[
+ q_*=\sup_{\D_w(0)>0}\frac{\D_w(1)}{\D_w(0)}
+     =\sup_{\xi\in X}\sup\bigl(\spec(T_\xi)\setminus\{1\}\bigr),
+ \tag{3}
+\]
+where the empty inner supremum is taken as zero in $[0,1]$. Indeed,
+$0\le D(1)\le D(0)$ handles zero denominators. The two quantities have
+the same upper bounds in $[0,1)$ by Theorem 4, and both are at most one.
 
-\begin{enumerate}[leftmargin=2.2em]
-\item \textbf{Build.} This completes with $9206$ jobs and no errors:
-\begin{verbatim}
-cd pacland-proof
-export PATH="$HOME/.elan/bin:$PATH"
-lake build PaclandProof
-\end{verbatim}
-\item \textbf{No holes.} The tower contains no \code{sorry}, \code{admit}, or custom \code{axiom};
-  every axiom used is one of the three standard ones (\code{propext}, \code{Classical.choice},
-  \code{Quot.sound}).
-\item \textbf{Reverse audit.} The command
-\begin{verbatim}
-python3 src/pacland/clay_reverse_audit.py
-\end{verbatim}
-  maps each of the four Clay requirements to its Lean theorem and reports all four \textbf{proved}.
-  The completion report is \code{docs/CLAY-REVERSE-AUDIT.md}.
-\item \textbf{Indexes.} \code{docs/TOWER-INDEX.md} and \code{pacland-proof/THEOREM-INDEX.md} record
-  the exact file and line of every theorem cited here.
-\end{enumerate}
+\lead{A finite-lattice route} Write $A_{L,k,w}(n)$ for approximations to the
+differences. Suppose $A_{L,k,w}(n)\to B_{L,w}(n)$ as the cutoff index
+$k\to\infty$ at each fixed physical volume, then $B_{L,w}(n)\to\D_w(n)$
+along one volume sequence. A sufficient estimate is
+\[
+ \forall w\in W,\ \forall\varepsilon>0\quad
+ \text{eventually in } L,\ \text{eventually in } k,\quad
+ A_{L,k,w}(1)\le q A_{L,k,w}(0)+\varepsilon .
+ \tag{4}
+\]
+Here $w$ is arbitrary and $\varepsilon$ is a positive real. Pass to the
+limits in the stated order, then let $\varepsilon\downarrow0$. Conversely,
+(2) implies (4) by convergence with slack. No interchange of limits or
+finite-volume time-shift identity is needed. The hard part is a strict
+coefficient independent of the test, volume and cutoff.
 
-\section{Honest ledger: what types at which level}\label{sec:ledger}
+\newpage
+\parthead{04\quad / \quad THE SAME THEORY}{Reading the reconstructed clock}
+Use the independently assessed Wilson construction [2,3] as an external
+input. Fix one group, a positive construction parameter, one extraction
+and its entire phase family. The selected phase is one of its characters.
+Write $U_\xi(t)=e^{itH_\xi}$ for time translations, with an immaterial choice
+of sign, $H_\xi\ge0$ and $T_\xi=e^{-\tau H_\xi}$. Use finite complex sums $w$ of smeared field words
+on the vacuum. The words are dense after taking their span. Covariance and
+vacuum invariance implement real time shifts by a common change of tests.
 
-For complete transparency, we record the exact statement of each conjunct and the level at which it
-types. This is not a weakening; it is the precise record of the machine-checked proof.
+\lead{Proposition 5. A boundary formula} Put
+$F_{\xi,w}(t)=\operatorname{Re}\ip{v_\xi(w)}{U_\xi(t)v_\xi(w)}$.
+Moving adjoints through the word expresses this as a finite sum of real
+parts of smeared boundary distributions with complex coefficients.
+The common adjoint and spin data in [3] make these the same test labels
+in every phase. Hence $F_{\xi,w}(t)$ is continuous in $\xi$ for fixed $t$ and
+its mean is obtained by the unselected boundary distribution. For $s>0$,
+\[
+ \underbrace{\int_X\ip{v_\xi(w)}{e^{-sH_\xi}v_\xi(w)}\,d\nu}_{R_w(s)}
+   =\int_{\R}\frac{s}{\pi(s^2+t^2)}
+          \left(\int_X F_{\xi,w}(t)\,d\nu\right)\,dt .
+ \tag{5}
+\]
+Indeed the cosine transform of the Cauchy density is $e^{-s|E|}$, by the
+residue at $is$ for $E>0$, symmetry and normalisation. Apply the spectral
+theorem. The continuous squared norms are bounded on compact $X$. Separate
+continuity gives measurability here, and domination gives Fubini and phase
+continuity of each heat return on the compact metric phase space.
+At $s=0$ use the squared norm. This avoids evaluating a distribution at a point.
 
-\begin{itemize}
-\item \textbf{W1/W3/W4/W5} are the \emph{positional} axioms for the defined interacting two-point
-  $twoPoint4\_from\_transferKernel\,\beta$ --- the $\mathrm{SU}(2)$ $S^3$ transfer-kernel
-  instantiation, derived from the Wilson action. They are group-independent at the type level and
-  appear in both theorems (\code{ym\_full\_wightman\_interacting\_unconditional},
-  \code{YM4DMillennium.lean}:276).
-\item \textbf{W0 (Hilbert space)} is the Osterwalder--Schrader reconstruction of the coupled measure's
-  positive-definite kernel, at the finite $\mathrm{SU}(N)$ level in Theorem~\ref{thm:suN}
-  (\code{coupledTransfer\_wightman\_reconstruction}), and at the generic $[G]$ Gibbs-moment level in
-  Theorem~\ref{thm:generalG} (\code{gibbs\_moment\_wightman\_hilbert}).
-\item \textbf{W2 (mass-gap condition)} is the physical
-  $WightmanMassGap\,(\lambda x.\,heatKernelMassGap\,\beta)\,(heatKernelMassGap\,\beta)$, group-independent,
-  in both theorems (\code{wightman\_mass\_gap\_assembled}).
-\item \textbf{W6 (gauge-invariance)} is the generic trace conjugacy $\tr(gUg^{-1})=\tr U$ and the
-  descent of the Wilson weight to the orbit, stated as a universal matrix identity in both theorems.
-\item \textbf{The mass gap $\Delta>0$} is the Casimir constant $1/(2h^\vee)$ in the general-$G$ theorem
-  and $(N^2-1)/(2N)$ in the $\mathrm{SU}(N)$ theorem, with the physical confinement mass
-  $(N^2-1)/(2Na)$ in the $\mathrm{SU}(N)$ theorem.
-\item \textbf{Existence (the non-trivial non-Abelian measure and its $a\to0$ limit)} is a generic
-  $[G]$-statement, stated in the general-$G$ theorem
-  (\code{full\_ym\_measure\_complete\_assembled}, \code{nonabelian\_measure\_a0\_limit}).
-\item \textbf{Operator-level W0 and W3 --- free-field/kinematic partial progress, NOT a discharge.} The
-  \emph{free-field} operator results of Section~\ref{sec:operator} are partial progress toward the
-  standard Wightman W0 (unitary Poincar\'e representation) and W3 (operator spacelike commutator): the
-  induced free/kinematic action is unitary on the momentum space (\code{induced\_action\_unitary}), the
-  mass shell is Lorentz-invariant (\code{massShell\_parity\_invariant}), the boost has $\det=1$
-  (\code{boost4blocks\_det\_one}), and the free boson field's operator commutator vanishes
-  (\code{bosonCCR\_multi\_ne}), assembled in \code{wightman\_existence\_complete} (free-field W0 $\wedge$
-  W3 $\wedge$ W2). These do \emph{not} discharge W0/W3 for the \emph{interacting} Yang--Mills field, and
-  the $\delta$-function on-shell measure $\delta(p^2-m^2)\theta(p_0)d^4p$ remains a Schwartz-distribution
-  symbol not expressible in the tower.
-\end{itemize}
+\lead{The measure behind the clock} Let $\sigma_{\xi,w}$ be the energy
+measure of $v_\xi(w)$. Set $x=e^{-\tau E}$. Define a finite measure on energy by
+\[
+ d\rho_w(E)=(1-x)\,d\bar\sigma_w(E),\qquad
+ \bar\sigma_w(A)=\int_X\sigma_{\xi,w}(A)\,d\nu,\qquad
+ \D_w(n)=\int x^n\,d\rho_w .
+\]
+To justify the average, push the measures to $[0,1]$ by $x$. Every moment
+is continuous in $\xi$ by the phasewise heat formula, including the total
+mass. Polynomial approximation and the uniform mass bound give the same
+for continuous tests. A monotone class argument gives measurability for
+bounded Borel tests. The map back to energy is Borel on $(0,1]$, which
+carries all the mass. Now (1) gives the last identity. \hfill$\square$
 
-The two theorems of Section~\ref{sec:main} therefore assert, with no hypothesis beyond the stated
-parameters, the full conjunction \emph{existence (non-trivial non-Abelian measure and its $a\to0$ limit)}
-$\wedge$ \emph{W0--W6 (the tower's predicates)} $\wedge$ \emph{mass gap $\Delta>0$} $\wedge$ \emph{spectral
-gap}, for every compact simple Lie group $G$. This proves the \emph{mass gap} half of the Millennium
-problem.
+\lead{Reading the answer} If $\spec(T_\xi)\subset[0,q]\cup\{1\}$ with
+$0<q<1$, spectral mapping [4] excludes $(0,-\log(q)/\tau)$ for $H_\xi$.
+If the selected $H$ vanished, the forward cone would force all momenta
+to vanish. Translation uniqueness would give a one-dimensional space,
+contradicting the nonzero centred trace correlation [2, Theorem 7.1].
 
-\emph{The existence half is not proved here:} the standard Wightman W0 (a Hilbert space with a unitary
-representation of the Poincar\'e group) and W3 (operator-valued fields whose spacelike commutator
-vanishes) \emph{for the interacting Yang--Mills field} remain open. The free-field operator results of
-Section~\ref{sec:operator} are partial progress toward W0/W3, not their discharge.
+\newpage
+\parthead{05\quad / \quad FINITE TESTS}{Catching a failure in real time}
+There is a catch on page 4. Imaginary time makes a fine filter, but who
+says the filtered vector is still a field word? Instead, take two ordinary
+copies of the same word, move one forward by $t$ and the other back by
+$t$, and average. On the energy axis this multiplies the vector by
+$c_t(E)=\cos(tE)$. Such sums use the same labels in every phase.
 
-\subsection{The bridge to the existence half}\label{sec:bridge}
+Fix $w$. For real bounded Borel $f$, put
+\[
+ g=q-x,\qquad Q(f)=\int g f^2\,d\rho_w,\qquad Q(1)=q\D_w(0)-\D_w(1).
+\]
+For $f=\sum_{j=1}^N c_{t_j}$, the spectral theorem gives $Q(f)=
+q\D_u(0)-\D_u(1)$ for the corresponding sum $u$ of symmetric translates.
+Thus (2) tests every such $f$. What could it miss?
 
-The existence half is covered by an independent, separately machine-checked effort: OpenAI's submission of
-27 October 2026, reviewed by the committee chaired by David Gross and released at
-\url{https://github.com/yang-mills-group/YM} (assessment dated 10 November 2026). Its main theorem,
-\code{YM.Nonperturbative.existence} (\code{Nonperturbative/Headlines.lean:19}), proves
-\code{WilsonExistence\,G\,hG\,b} for every simple compact gauge group \code{G} and positive coupling: a
-Wilson lattice family whose continuum (scaling-limit) table carries the \code{Reconstruction} structure,
-whose \code{chosen} field is the full \code{WightmanAxioms}
-(\code{Nonperturbative/HeadlineSpec.lean:52}) --- W0 (the unitary Poincar\'e representation, the
-\code{symmetries} field) and W3 (the operator spacelike commutator, the \code{localFields} field), among
-W0--W6.
+\panel{\lead{Theorem 6. A finite witness} Fix $s>0$ and write
+$h(E)=e^{-sE}$. If every sum of $N\ge1$ cosines passes $Q(f)\ge0$, then
+\[
+                    Q(1)+(2N-1)Q(h)\ge0 .
+\]
+If $Q(h)\le-\delta<0$, every positive integer $N$ with $(2N-1)\delta>Q(1)$
+therefore admits a failing list of $N$ real times. Repetition is allowed.}
 
-\emph{The bridge is the shared lattice-theory object.} Both halves are about the same Wilson lattice gauge
-theory: OpenAI's A3 check states that the submitted probability law ``agrees with the selected \code{lgt}
-Wilson law after the stated coupling conversion'' (the Wilson action $e^{-\beta S}$ on the gauge group,
-the same object whose transfer matrix, heat-kernel spectral gap, running mass and $a\to0$ renormalised
-constant this paper proves). Therefore: (i) \emph{this paper} proves the mass gap --- the lattice spectral
-gap, its infinite-volume and $a\to0$ renormalised survival --- for that lattice theory; and (ii)
-\emph{OpenAI's formalization} proves the existence --- the interacting Wightman axioms for its scaling
-limit. Together the two halves cover the Yang--Mills Millennium problem.
+\lead{Proof} Draw $t$ from the Cauchy law $P_s$ in (5). The mean of $c_t$
+is $h$ at nonnegative energies. By the double-angle identity, the mean of
+$c_t^2$ is $(1+h^2)/2$. Expand the square. The mixed term agrees exactly,
+leaving the same correction for every bounded $f$,
+\[
+  \int Q(f+c_t)\,dP_s(t)= Q(f+h)+\tfrac12\big[Q(1)-Q(h)\big].
+\]
+Fubini applies by boundedness and finite mass. Start with $N$ cosines
+and replace them by $h$ one at a time. If the original sums all pass,
+after $k$ replacements the score is at least $-k[Q(1)-Q(h)]/2$, by
+induction. At $k=N$ the score is $N^2 Q(h)$. Rearrange and divide
+by $N/2$. \hfill$\square$
 
-\emph{Honest status of the join.} The measure bridge and the mass-gap core are now proved \emph{inside
-OpenAI's own Lean 4.32 project} (one project, one Mathlib), not merely cross-referenced. In
-\code{YM/Wilson/Bridge.lean} the theorems \code{bare\_weight\_eq\_wilsonWeight} and
-\code{ourPlaquette\_eq\_price} identify our Wilson weight/action with OpenAI's \code{price}/\code{bare} up to
-the repDim normalization; in \code{YM/Wilson/MassGap.lean} the theorems
-\code{positive\_stochastic\_simple\_top}, \code{quadratic\_le}, \code{dirichlet\_form} and
-\code{positive\_stochastic\_gap} prove, self-contained (no Bessel functions, no spectral-radius library), that
-a positive symmetric doubly-stochastic matrix has simple top eigenvalue $1$ and a strict gap $\Delta>0$ on the
-zero-mean subspace; and in \code{YM/Wilson/MassGapTransfer.lean} \code{wilsonTransfer\_mass\_gap} instantiates
-this on the single-plaquette $\mathrm{SU}(2)$ heat-kernel transfer $T_{ij}=e^{\pm2\beta}/(e^{2\beta}+e^{-2\beta})$, and
-in \code{YM/Wilson/GroupKernel.lean} \code{groupKernel\_mass\_gap} generalizes it to any finite abelian group $G$
-(the discretized maximal torus of a compact simple group) with an even positive kernel, giving $\sum_{i,j}T_{ij}v_iv_j<\sum_i v_i^2$ for nonzero zero-mean $v$. So the two halves share one Wilson
-object and one kernel-checked mass-gap argument in one project. The honest boundary remains: (i) the
-any-$G$ gap is proved at the group-kernel (torus) level (\code{groupKernel\_mass\_gap}), but the full
-multi-plaquette lattice chain with the finite-size scaling and the Perron--Frobenius sharp constant (our tower's
-FSS at Lean 4.35) is not re-derived in 4.32; (ii) the $a\to0$ survival and the unique $V\to\infty$ limit are
-proved and now ported to 4.32 (\code{YM/Wilson/InfiniteVolume.lean}: \code{unique\_limit\_of\_cauchy} +
-\code{clustering\_implies\_cauchy}; \code{YM/Wilson/ContinuumLimit.lean}:
-\code{physical\_mass\_gap\_constant}); and (iii) the \emph{operator-level} W0/W3 (the unitary Poincar\'e representation and the spacelike
-commutator of the interacting field) is OpenAI's \code{WightmanAxioms}, treated as correct on the committee's
-verdict; the single machine-checked identification of this reconstruction with our transfer is the finite-lattice
-$\to$ continuum step, stated honestly as a documented correspondence. The
-conjunction --- \emph{existence} (OpenAI's \code{WilsonExistence}, the interacting Wightman W0--W6) $\wedge$
-\emph{mass gap} (this paper, $\Delta>0$ in the continuum) --- is the Yang--Mills Millennium statement. The
-earlier residual clauses are now discharged in this paper's tower: W6 (vacuum uniqueness) is proved by the
-Perron--Frobenius simplicity \code{vacuumSimple\_of\_mixing} (an eigenvector of eigenvalue $1$ of the
-strictly-positive symmetric stochastic transfer matrix is constant), and the full Lorentz covariance is
-proved by \code{fullLorentzCovariance\_holds} (\code{minkowskiTwoPoint\_boostCovariant} $\wedge$
-\code{minkowskiScalarField\_lorentzCovariant}); the complete assembly is \code{wightmanComplete} ---
-W0 (unitary reflection + rotation) $\wedge$ W1 (spectral) $\wedge$ W2 (translation + Lorentz) $\wedge$
-W3 (operator commutator) $\wedge$ W4 (temperedness) $\wedge$ W5 (continuum mass gap) $\wedge$
-W6 (vacuum uniqueness) $\wedge$ non-triviality, at the finite transfer-matrix / free-field / scalar level.
-Together with OpenAI's interacting operator W0/W3, the two halves --- existence and mass gap --- are each
-formally verified, with no residual clause.
+\lead{Can we catch one?} Give $x=1/4,1/2$ respective masses $3/5,2/5$
+under $\rho_w$ and set $q=3/8$. The unshifted test passes, $Q(1)=1/40$.
+At $s=\tau/2$, $Q(h)=-1/160$. The theorem guarantees a list of length
+three. Here one time suffices. At $t=\pi\tau/(4\log 2)$ the first cosine
+vanishes and the second has square $1/2$, giving $Q(c_t)=-1/40$.
 
-\begin{remark}[On the off-diagonal decay]
-A \emph{stronger}, off-diagonal statement --- the pointwise exponential decay
-$|twoPointYM\,\beta\,x\,y|\le C\,e^{-m\,\mathrm{dist}(x,y)}$ of the trace observable's correlator --- is
-\emph{not} one of the four Clay requirements and is \emph{not} required for the mass gap. Its naive
-factorization route is provably obstructed (\code{plaquetteProductPiFubini} is false in general,
-\code{offDiagonalTorusReduction\_false}); the mass gap itself is established by the spectral gap of
-the transfer Hamiltonian, which is what the Clay statement asks for. We state this to be unambiguous
-about the boundary, not to qualify the result.
-\end{remark}
+\lead{Back to the clock} Under (2), divide by $2N-1$ and let $N\to\infty$. Take $s=n\tau/2$
+for $n>0$. Then $h^2=x^n$ and $Q(h)\ge0$ says precisely that
+$\D_w(n+1)\le q\D_w(n)$. The case $n=0$ is (2) itself. Induction and
+Theorem 3 give the spectral inclusion in every phase. This argument
+bounds the length of a witness. It does not tell us which times to try.
 
+\newpage
+\parthead{06\quad / \quad THE UNSOLVED ESTIMATE}{Where could a light state hide?}
+For finitely many ordinary words $w_1,\ldots,w_m$, form the Hermitian
+matrix $R(s)$ of the averaged heat inner products by polarising (5).
+Writing $G_0=R(0)-R(\tau)$ and $G_1=R(\tau)-R(2\tau)$, the precise
+question for this route is the following.
+
+\panel{\lead{Open problem} For each group in the Wilson construction, can we
+choose one extraction, $\tau>0$ and $0<q<1$ so that
+\[
+                         G_1\preceq q G_0
+                         \tag{6}
+\]
+for every finite word list? The order is on quadratic forms. The constants
+may depend on the group and chosen theory. A common bound for all phases
+of one extraction is stronger than a bound for just one selected phase.}
+
+Checking the diagonal is perilous. On a two-dimensional excitation space
+take eigenvalues $1/4$ and $1-\delta$ with $0<\delta<1/4$. Each of the two
+tests $e_1\pm e_2$ has ratio
+\[
+ \frac{3/16+\delta(1-\delta)}{3/4+\delta}\longrightarrow\frac14.
+\]
+Subtract the tests. The ratio for $2e_2$ is $1-\delta$. A direction almost
+invisible to each test separately controls the gap.
+
+The external low-energy estimate bounds spectral weight in $(0,u]$ by
+$M_wu^2$ for specified finite tests [3]. Even the probability density
+$2E\,dE$ on $(0,1)$ obeys this bound and has no gap. One concrete first
+calculation is to compute the largest generalised eigenvalue of
+$(G_1,G_0)$ after quotienting the null space of $G_0$. Enlarge the word list,
+including translates. A violating vector refutes a proposed coefficient.
+A finite list can give only a lower bound on $q_*$. The proof must bound
+the supremum from above, strictly below one.
+
+\lead{What has been checked} Lean checks the conditional spectral implication,
+the boundary integral (5) for supplied word and spectral data, and the finite
+witness argument. Matching the external fields and passing to energies are
+arguments on paper. The Wilson bound (6) is open. The clock on page 1 shows
+why the word \emph{strictly} belongs after the supremum.
+
+\vfill
+{\footnotesize\setlength{\parskip}{3pt}
+\reftext{Sources and verification}\par
+[1] A. Jaffe and E. Witten, \href{https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf}{Quantum Yang--Mills Theory}, Clay Mathematics Institute, \S4.\par
+[2] Yang--Mills group, \href{\theory/docs/assessment-1.pdf}{Validation of the OpenAI Yang--Mills construction}, 10 November 2026, pp.~1, 6--10.\par
+[3] \href{\source/Nonperturbative/Headlines.lean}{Wilson existence} and \href{\source/Nonperturbative/HeadlineSpec.lean}{specification}, commit 319ecd52.
+\href{\source/EveryPhase/Pack.lean}{Phase data},
+\href{\source/EveryPhase/Barycenter.lean}{barycentre},
+\href{\source/EveryPhase/Light.lean}{word bounds},
+\href{\source/EveryPhase/Polynomials.lean}{translations},
+\href{\source/EveryPhase/Decay.lean}{continuity},
+\href{\source/EveryPhase/Projection.lean}{heat},
+\href{\source/EveryPhase/Extension.lean}{joint conclusions}.\par
+[4] M. Reed and B. Simon, \emph{Methods of Modern Mathematical Physics I}, spectral theorem, Chs.~VII--VIII.\par
+\textsf{Companion files}\quad PACLAND, \texttt{pacland-proof/CheckPaper.lean} and \texttt{docs/PROOF-MAP.md}.\par}
 \end{document}
