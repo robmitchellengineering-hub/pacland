@@ -35,4 +35,22 @@ theorem J_mulVec_injective {R : Type*} [Field R] :
     exact congrArg ((J l R).mulVec) h
   simpa using hvw
 
+/-- **The pairing is alternating: `xᵀJx = 0`.** From `Jᵀ = −J`, the pairing of a vector with itself
+vanishes (char ≠ 2). This is the algebraic reason the symplectic pairings come in "alternating" pairs
+`xᵀJy = −yᵀJx` — the foundation of the symplectic basis. -/
+theorem J_alternating {R : Type*} [Field R] [CharZero R] (x : (l ⊕ l) → R) :
+    dotProduct x ((J l R).mulVec x) = 0 := by
+  have h : dotProduct x ((J l R).mulVec x) = -dotProduct x ((J l R).mulVec x) := by
+    calc
+      dotProduct x ((J l R).mulVec x) = dotProduct x (((J l R)ᵀ).mulVec x) := by
+        exact (Matrix.dotProduct_transpose_mulVec (J l R) x x).symm
+      _ = dotProduct x ((-J l R).mulVec x) := by rw [Matrix.J_transpose]
+      _ = dotProduct x (-(J l R).mulVec x) := by rw [Matrix.neg_mulVec]
+      _ = -dotProduct x ((J l R).mulVec x) := by rw [dotProduct_neg]
+  have h2 : 2 * dotProduct x ((J l R).mulVec x) = 0 := by
+    rw [two_mul]
+    nth_rewrite 2 [h]
+    simp
+  exact (mul_eq_zero.mp h2).resolve_left (by norm_num : (2 : R) ≠ 0)
+
 end PaclandProof
