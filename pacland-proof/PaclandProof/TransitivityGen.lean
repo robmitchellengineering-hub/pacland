@@ -333,6 +333,20 @@ theorem exists_invertible_first_col {R : Type*} [Field R] (v : l → R) (hv : v 
         exact hsum
     exact sub_eq_zero.mp (hker (a - b) (by rw [Matrix.mulVec_sub, hab, sub_self]))
 
+/-- **Every vector is the "default" column of a symmetric matrix.** The symmetric matrix with first
+column `w` (and mirror image first row) — the key for the shear elimination in the reduction: it lets
+a shear `fromBlocks 1 X 0 1` (with `X` symmetric) move the first block of a vector arbitrarily. -/
+theorem exists_symm_first_col {R : Type*} [Field R] (w : l → R) :
+    ∃ X : Matrix l l R, X.IsSymm ∧ X.mulVec (Pi.single default 1) = w := by
+  let X : Matrix l l R := fun i j => if i = default then w j else if j = default then w i else 0
+  refine ⟨X, ?_, ?_⟩
+  · refine Matrix.IsSymm.ext ?_
+    intro i j
+    simp [X]
+    split_ifs <;> simp_all
+  · ext i
+    by_cases hi : i = default <;> simp [X, Matrix.mulVec, dotProduct, Pi.single_apply, hi]
+
 end GLBasisExtension
 
 end PaclandProof
