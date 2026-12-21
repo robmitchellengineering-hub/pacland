@@ -179,4 +179,15 @@ theorem J_restrict_nondegenerate {R : Type*} [Field R] [CharZero R]
   simp [Matrix.mulVec_add, Matrix.mulVec_sub, Matrix.mulVec_smul, dotProduct_add,
     dotProduct_sub, dotProduct_smul, hzx, hzy, hzW']
 
+/-- **The splice identity: pairing the columns equals the matrix entry.** `dotProduct (Sᵀ i)
+(J.mulVec (Sᵀ j)) = (Sᵀ J S) i j` — the pairing of the i-th and j-th columns of `S` is exactly the
+`(i,j)` entry of `Sᵀ J S`. This bridges the "columns form a symplectic basis" view to "`S` is
+symplectic". -/
+theorem dotProduct_col_mulVec_eq_mul {R : Type*} [CommRing R] (S : Matrix (l ⊕ l) (l ⊕ l) R)
+    (i j : l ⊕ l) :
+    dotProduct (Sᵀ i) ((J l R).mulVec (Sᵀ j)) = (Sᵀ * (J l R) * S) i j := by
+  rw [Matrix.dotProduct_mulVec]
+  change dotProduct ((Sᵀ * J l R) i) (Sᵀ j) = (Sᵀ * J l R * S) i j
+  simp [Matrix.mul_apply, dotProduct, Matrix.transpose_apply]
+
 end PaclandProof
