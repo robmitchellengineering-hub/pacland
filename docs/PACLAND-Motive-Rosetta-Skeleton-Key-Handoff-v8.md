@@ -357,9 +357,11 @@ Frobenius alone does not imply separation from 1 (eigenphase 1 on the centred se
 the finite transfer is hypothetical. The actual common-generator/comparison construction and the
 real Wilson sector remain open.
 
-### 23.3 Next action
-(1) Kernel-check the scalar chord inequality `‖exp(i·t·x)−1‖ ≤ |t|·|x|` (the missing rung; the
-coercion/half-angle proof is fiddly but mechanical). (2) Kernel-check the finite companion
+### 23.3 Next action — (1) DONE
+(1) **[DONE — PR #742](https://github.com/robmitchellengineering-hub/pacland/pull/742):** the scalar chord
+inequality `‖exp(i·t·x)−1‖ ≤ |t|·|x|` is kernel-checked as `chord_le_arc`, and the contraction
+transfer as `contraction_of_chord_separation` (chord separation `δ` ⟹ `exp(−s·x) ≤ exp(−s·δ/t)`).
+Remaining: (2) Kernel-check the finite companion
 separation (angular distance `acos(a/(2√q))` for the elliptic curve) and the resulting
 `exp(−s·δ/|t|)` contraction. (3) Then test whether arithmetic supplies a UNIFORM non-vacuum arc
 exclusion comparable to the actual centred Wilson sector. (4) Record any obstruction; do not
