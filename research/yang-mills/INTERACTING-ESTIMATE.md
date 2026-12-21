@@ -1,0 +1,23 @@
+# Quantitative work following the selected-phase theorem
+
+The starting revision is 49dbaf96. Equations (27)–(31) refer to the integrated manuscript there. Retain that witness, its selected actor and its time unit.
+
+## Source audit on the trajectory
+
+The November Yang–Mills comparator adds perturbative matching. Its own description leaves the mass gap open. The pinned October source remains the existence input. In YM/RG/History.lean, Selected.steps pushes the full unnormalised density with a stochastic kernel and Selected.reaches fixes the coarsest beta to Calendar.bar. Calendar.Fits.delayed at zero implies bar > 1. The free parameter in the headline result is the blocking kernel penalty, so choosing that parameter small is not a strong-coupling estimate for the resulting interacting density. Rep.eval contains the path and activity factors. A local upper bound on a single conditional density is insufficient for (27).
+
+The PACLAND off-diagonal test uses open lines. YMElitzur.lean explains how gauge averaging can make them vanish. A zero open-line average supplies no rate on all neutral probes. In the external source FullVolume/Strings.Cluster denotes convergence along grid sequences. ProjectorNext/REAL_REFLECTION_COMPRESSION/Comparison.Gap is a bound for a change of a cell test. Neither supplies long-distance decay of connected correlations.
+
+## Productive input
+
+YM/EveryPhase/Polynomials.finite requires compact support of each test in each word. YM/EveryPhase/Light.light_bound controls spectral mass on (0,u] by M_w u². Decay.inverse_square concerns the usual heat return after the full zero-energy projection is removed. For the response in (28) the filter is sech(E), stationary weight removed by 1−sech(E). A new argument is needed to bound its coefficients. Work with a countable spectral family and an honest positive mixture so one common threshold can be detected with one measure.
+
+## Periodic estimates, 21 December continuation
+
+At j ≥ 0 let n = 2^j and k ≥ 16 n². No cutoff spectrum in [0,1] is assumed for the ratios. The exact fold identity b(z²)(2−b(z)²) = b(z)² gives b(z)^4 ≤ b(z²). Also (1+z)(1−b(z)) ≤ (3/2)(1−z)². Hence C_k ≤ 3 ∫ z^(4n)(1−z)² dμ. Pairing powers about the middle yields (2n+1)z^n ≤ 1+z+⋯+z^(2n) even for z>1. Squaring after multiplication by 1−z gives
+
+    (2n+1)^2 C_k ≤ 3 [R(2n) − 2 R(4n+1) + R(6n+2)].
+
+This is direct on the coupled periodic trace (19). Use fixed times before the three limits. With P the zero-energy weight, a decreasing return and t²(R(t)−P) ≤ A give an eventual (k+1)² C_k ≤ 768 A + ε for k≥16. The constants use k+1≤64n². This applies to the upstream finite real-time words via a diagonal choice of preparations in Proposition 13. It does not assume that an OS point word is a compactly supported Minkowski field. The transfer and approximation steps are mathematical arguments in the manuscript. The power estimate follows in Lean from the explicit return hypotheses.
+
+The dyadic index here is an integer time inside the same trace. It does not change the Wilson coupling or the external time unit. A positive threshold does not follow by taking kth roots of this estimate.

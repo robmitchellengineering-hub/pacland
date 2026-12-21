@@ -1,0 +1,29 @@
+import PaclandProof.QM.WilsonEstimate
+
+#check QM.WilsonReturns.fold_double
+#print axioms QM.WilsonReturns.fold_double
+#check QM.WilsonReturns.fold_dyadic
+#print axioms QM.WilsonReturns.fold_dyadic
+#check QM.WilsonReturns.coeff_antitone
+#print axioms QM.WilsonReturns.coeff_antitone
+#check QM.WilsonReturns.coeff_second
+#print axioms QM.WilsonReturns.coeff_second
+#check QM.WilsonReturns.response_second
+#print axioms QM.WilsonReturns.response_second
+#check QM.WilsonReturns.ordered_response_second
+#print axioms QM.WilsonReturns.ordered_response_second
+#check QM.WilsonReturns.middle_power
+#print axioms QM.WilsonReturns.middle_power
+#check QM.WilsonReturns.wide_scalar
+#print axioms QM.WilsonReturns.wide_scalar
+#check QM.WilsonReturns.wide_coeff
+#print axioms QM.WilsonReturns.wide_coeff
+#check QM.WilsonReturns.response_wide
+#print axioms QM.WilsonReturns.response_wide
+#check QM.WilsonReturns.choose_window
+#print axioms QM.WilsonReturns.choose_window
+#check QM.WilsonReturns.response_inverse_square
+#print axioms QM.WilsonReturns.response_inverse_square
+
+#print QM.WilsonReturns.response_inverse_square
+#print QM.WilsonReturns.response_wide

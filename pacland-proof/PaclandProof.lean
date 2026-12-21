@@ -135,4 +135,5 @@ import PaclandProof.QM.CosineTests
 import PaclandProof.QM.StrictScaling
 import PaclandProof.QM.WordDecay
 import PaclandProof.QM.WilsonReturns
+import PaclandProof.QM.WilsonEstimate
 import PaclandProof.QM.KernelDirichlet

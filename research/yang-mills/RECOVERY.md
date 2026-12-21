@@ -564,3 +564,93 @@ Parent `a38978df1fcff98c9b51d5b313149d5916af6a29`
 - **Resume** Read Theorem 14 and (27) first. Use the exact changes and logs in the offline recovery, then resume the checkpoint watcher in a local checkout.
 
 Monitored files `research/yang-mills/RECOVERY.md`, `research/yang-mills/COMPLETION-PLAN.md`, `research/yang-mills/check_bands.py`.
+
+### 2026-12-21T03:36:55+00:00 · review/yang-mills-continuum-paper
+
+Parent `49dbaf960362c4e4ac05e5a7c2ea901e23c54d6c`
+
+- **Completed** Resume the interacting Wilson bound from 49dbaf96
+- **Finding** Theorem 14 and (27) refer to the selected phase. The inverse-linear estimate (29) is unconditional. The common geometric rate is the remaining target.
+- **Checks** Clean checkout on review/yang-mills-continuum-paper at 49dbaf960362c4e4ac05e5a7c2ea901e23c54d6c. Verified the prior source guide and operator handoff.
+- **Outstanding** Prove a strict physical threshold on the interacting data for every group.
+- **Resume** Inspect the multiscale and spatial estimates on the actual trajectory for quantitative strength, then derive bounds on the coupled return.
+
+Monitored files `research/yang-mills/RECOVERY.md`.
+
+### 2026-12-21T03:41:10+00:00 · review/yang-mills-continuum-paper
+
+Parent `f495f6f54172933a52ea34195fbdc26491064666`
+
+- **Completed** Trace the actual RG trajectory and isolate the useful infrared bound
+- **Finding** The free kernel penalty differs from the coarsest beta. The selected low-energy spectral tail of compactly supported words is bounded by M_w u². That is stronger than generic finite spectral mass and applies to the actual reconstructed fields.
+- **Checks** Read RG/History, RG/Block, Source/Insertion, EveryPhase/Light, Decay and Polynomials at 319ecd52, plus the off-diagonal and Elitzur modules. No new strict rate claimed.
+- **Outstanding** Use the quadratic light bound to improve the Wilson response estimate while preserving coverage of the spectrum.
+- **Resume** Construct a single faithful mixture and prove a quantitative dyadic estimate with explicit constants.
+
+Monitored files `research/yang-mills/RECOVERY.md`, `research/yang-mills/INTERACTING-ESTIMATE.md`.
+
+### 2026-12-21T03:41:56+00:00 · review/yang-mills-continuum-paper
+
+Parent `9c65029abd2a461fe0a336a99192f05c6fdcb07f`
+
+**Timed recovery copy.** In progress. No verification or new result is implied.
+Use the most recent substantive entry for findings and open work.
+Review this commit with `git show --stat` and rerun checks on unfinished files.
+
+Monitored files `research/yang-mills/RECOVERY.md`, `research/yang-mills/INTERACTING-ESTIMATE.md`, `pacland-proof/PaclandProof/QM/WilsonEstimate.lean`, `pacland-proof/CheckWilsonEstimate.lean`, `pacland-proof/PaclandProof.lean`, `docs/INTEGRATED-PAPER-SOURCES.md`, `web/index.json`, `docs/YANG-MILLS-INTEGRATED.tex`, `docs/YANG-MILLS-INTEGRATED.pdf`, `research/yang-mills/check_interacting.py`, `docs/PROOF-MAP.md`.
+
+### 2026-12-21T03:46:56+00:00 · review/yang-mills-continuum-paper
+
+Parent `6c9ea11e8981372fedc82859fec19e756c57f082`
+
+**Timed recovery copy.** In progress. No verification or new result is implied.
+Use the most recent substantive entry for findings and open work.
+Review this commit with `git show --stat` and rerun checks on unfinished files.
+
+Monitored files `research/yang-mills/RECOVERY.md`, `research/yang-mills/INTERACTING-ESTIMATE.md`, `pacland-proof/PaclandProof/QM/WilsonEstimate.lean`, `pacland-proof/CheckWilsonEstimate.lean`, `pacland-proof/PaclandProof.lean`, `docs/INTEGRATED-PAPER-SOURCES.md`, `web/index.json`, `docs/YANG-MILLS-INTEGRATED.tex`, `docs/YANG-MILLS-INTEGRATED.pdf`, `research/yang-mills/check_interacting.py`, `docs/PROOF-MAP.md`.
+
+### 2026-12-21T10:23:05+00:00 · review/ym-selected-wilson-49dbaf96-dec21
+
+Parent `cd5f29f91447b7be5bdac3fe32253c797f995258`
+
+- **Completed** Recover all eight Library sources without replacing the later checkout
+- **Finding** Both bundles verify. fe79d016 is an ancestor of 49dbaf96, which precedes cd5f29f9. The last two timed saves added no proof. Remote feat/continuum-limit still equals 53f0753d. GitHub main 6c21375f and the base diverged at 4b46d346.
+- **Checks** GitHub compare reports 21 changesets ahead and 118 behind. Neither recovered SHA resolved remotely. ZIP CRC and git bundle verify succeeded for both archives.
+- **Outstanding** Publish to this fresh topic only and verify the actual estimate on the selected trajectory.
+- **Resume** Reconcile the two authoritative maps with main, then continue from the substantive finding in 9c65029a.
+
+Monitored files `research/yang-mills/RECOVERY.md`.
+
+### 2026-12-21T10:26:42+00:00 · review/ym-selected-wilson-49dbaf96-dec21
+
+Parent `a55740c30725aa1a6bf12b363ed4253070604e58`
+
+- **Completed** Publish the exact selected-phase tree and prove a finite Wilson estimate
+- **Finding** GitHub 850249aedb476f2dda6c9bb7e095d3bb19a1d6a6 preserves tree f8aba0dca6b94c432306c3406fe7f055c3919c93 of 49dbaf96 on the new topic. The file snapshot has its own Git commit. For k ≥ 4^j, C_k ≤ 3(D_d−D_{d+1}), d=2^j, for the whole measure including reverse ratios. This avoids clipping a non-polynomial multiplier.
+- **Checks** GitHub verified all 59 blobs, exact tree and branch SHA. Read all four ledger and review files and complete integrated paper. Focused build 9057 jobs. Five Check files ran successfully. Lean checked fold_double through ordered_response_second. Sextant lists the main claim as conditional.
+- **Outstanding** Quantitative power bounds alone cannot exclude a positive interior band. No main or concurrent branch changes.
+- **Resume** Use a symmetric geometric sum on both sides of z=1 to pass the three readings to EveryPhase.inverse_square.
+
+Monitored files `research/yang-mills/RECOVERY.md`, `pacland-proof/PaclandProof/QM/WilsonEstimate.lean`.
+
+### 2026-12-21T10:28:05+00:00 · review/ym-selected-wilson-49dbaf96-dec21
+
+Parent `9d409458981f087e5765b9001c83469771d15233`
+
+**Timed recovery copy.** In progress. No verification or new result is implied.
+Use the most recent substantive entry for findings and open work.
+Review this commit with `git show --stat` and rerun checks on unfinished files.
+
+Monitored files `research/yang-mills/RECOVERY.md`, `research/yang-mills/INTERACTING-ESTIMATE.md`, `pacland-proof/PaclandProof/QM/WilsonEstimate.lean`, `pacland-proof/CheckWilsonEstimate.lean`, `pacland-proof/PaclandProof.lean`, `docs/INTEGRATED-PAPER-SOURCES.md`, `web/index.json`, `docs/YANG-MILLS-INTEGRATED.tex`, `docs/YANG-MILLS-INTEGRATED.pdf`, `research/yang-mills/check_interacting.py`, `docs/PROOF-MAP.md`, `docs/TOWER-INDEX.md`, `src/pacland/sextant.py`, `tests/test_yang_mills_audit.py`.
+
+### 2026-12-21T10:29:46+00:00 · review/ym-selected-wilson-49dbaf96-dec21
+
+Parent `4e6a4e98546ff141036c6302778dcfadcca5cae7`
+
+- **Completed** Prove the wide three-time bound and transfer inverse-square decay in Lean
+- **Finding** Checked a bound on all positive ratio measures including z>1. For n=2^j, k≥16 n², (2n+1)² C_k ≤ 3(R_2n−2R_{4n+1}+R_{6n+2}). Under ordered convergence and inverse-square return decay above the stationary atom, (k+1)² C_k ≤ 768 A + ε eventually. The theorem uses the same physical time unit.
+- **Checks** Lean 4.35 lake build PaclandProof.QM.WilsonEstimate succeeded (3128 jobs). CheckWilsonEstimate.lean printed twelve types and axiom lists, with only the standard three. lake env leanchecker --verbose PaclandProof.QM.WilsonEstimate returned 0.
+- **Outstanding** External data integration on paper only. No strict gap asserted. The polynomial rate allows gapless spectra.
+- **Resume** Register these results and the selected-phase theorem in Sextant, verify the physical bridge and investigate the ground-state Dirichlet form without the full-slice minimum.
+
+Monitored files `research/yang-mills/RECOVERY.md`, `research/yang-mills/INTERACTING-ESTIMATE.md`, `pacland-proof/PaclandProof/QM/WilsonEstimate.lean`, `pacland-proof/CheckWilsonEstimate.lean`, `pacland-proof/PaclandProof.lean`.

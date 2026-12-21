@@ -1,0 +1,227 @@
+/-
+Copyright (c) 2026 Rob Mitchell. All rights reserved.
+Released under MIT license as described in the file LICENSE.
+Authors: PACLAND contributors
+-/
+module
+
+public import PaclandProof.QM.WilsonReturns
+
+/-!
+# An estimate on periodic Wilson readings
+
+The positive coefficient is controlled by a second difference even before
+the ordered limits. Ratios above one and non-Hermitian insertions are allowed.
+The resulting power law does not assert exponential decay.
+-/
+
+open Filter MeasureTheory Topology
+
+@[expose] public section
+noncomputable section
+namespace QM.WilsonReturns
+
+/-- Double the separation while keeping a bound valid in both directions. -/
+theorem fold_double {z : ℝ} (hz : 0 ≤ z) : fold z ^ 4 ≤ fold (z ^ 2) := by
+  have h : fold (z ^ 2) * (2 - fold z ^ 2) = fold z ^ 2 := by
+    unfold fold
+    field_simp
+    ring
+  have hd : 0 < 2 - fold z ^ 2 := by
+    obtain ⟨lo, hi⟩ := fold_range hz
+    nlinarith
+  apply le_of_mul_le_mul_right _ hd
+  rw [h]
+  nlinarith only [mul_nonneg (sq_nonneg (fold z)) (sq_nonneg (1 - fold z ^ 2))]
+
+theorem fold_dyadic {z : ℝ} (hz : 0 ≤ z) (j : ℕ) :
+    fold z ^ (4 ^ j) ≤ fold (z ^ (2 ^ j)) := by
+  induction j with
+  | zero => simp
+  | succ j ih =>
+    rw [pow_succ 4, pow_succ 2, pow_mul, pow_mul]
+    exact (pow_le_pow_left₀ (pow_nonneg (fold_range hz).1 _) ih 4).trans
+      (fold_double (pow_nonneg hz _))
+
+theorem coeff_antitone {z : ℝ} (hz : 0 ≤ z) : Antitone (fun k => coeff k z) := by
+  intro k l h
+  obtain ⟨lo, hi⟩ := fold_range hz
+  exact mul_le_mul_of_nonneg_left (pow_le_pow_of_le_one lo hi h)
+    (mul_nonneg (by positivity) (sub_nonneg.mpr hi))
+
+/-- Pointwise control by a second difference. No assumption z ≤ 1. -/
+theorem coeff_second {z : ℝ} (hz : 0 ≤ z) {j k : ℕ} (hk : 4 ^ j ≤ k) :
+    coeff k z ≤ 3 * ((z^(2^j) - z^(2^j+1)) - (z^(2^j+1) - z^(2^j+2))) := by
+  have hw : (1+z)*(1-fold z) ≤ (3/2 : ℝ)*(1-z)^2 := by
+    unfold fold
+    field_simp
+    nlinarith only [mul_nonneg (sq_nonneg (1-z))
+      (show 0 ≤ 3*z^2 - 2*z + 1 by nlinarith [sq_nonneg (z-1)])]
+  have ht : fold z ^ (4 ^ j) ≤ 2*z^(2^j) := by
+    apply (fold_dyadic hz j).trans
+    exact div_le_self (by positivity) (by nlinarith [sq_nonneg (z^(2^j))])
+  refine (coeff_antitone hz hk).trans ?_
+  unfold coeff
+  have hh := mul_le_mul hw ht (pow_nonneg (fold_range hz).1 _) (by positivity)
+  rw [pow_succ z (2^j+1), pow_succ z (2^j)]
+  linarith only [hh]
+
+/-- Directly on the finite trace, with the three indicated moments.
+In particular no convergence of a sharp band projector is needed. -/
+theorem response_second {μ : Measure ℝ} [IsFiniteMeasure μ]
+    (hp : ∀ᵐ z ∂μ, 0 ≤ z) {j k : ℕ} (hk : 4 ^ j ≤ k)
+    (hn : Integrable (fun z => z ^ (2^j)) μ)
+    (ha : Integrable (fun z => z ^ (2^j+1)) μ)
+    (hb : Integrable (fun z => z ^ (2^j+2)) μ) :
+    response μ k ≤ 3 * (diff μ (2^j) - diff μ (2^j+1)) := by
+  have hh := ((hn.sub' ha).sub' (ha.sub' hb)).const_mul (3:ℝ)
+  have hh' : ∀ᵐ z ∂μ, coeff k z ≤
+      3 * ((z^(2^j) - z^(2^j+1)) - (z^(2^j+1) - z^(2^j+2))) := by
+    filter_upwards [hp] with z hz
+    exact coeff_second hz hk
+  have hc : Continuous (coeff k) := by
+    unfold coeff fold
+    fun_prop (disch := intro z; positivity)
+  have hi : Integrable (coeff k) μ := by
+    apply hh.mono' hc.aestronglyMeasurable
+    filter_upwards [hp, hh'] with z hz h
+    rwa [Real.norm_of_nonneg (coeff_nonneg hz k)]
+  unfold response diff moment
+  rw [← integral_sub hn ha, ← integral_sub ha hb, ← integral_sub (hn.sub' ha) (ha.sub' hb),
+    ← integral_const_mul]
+  exact integral_mono_ae hi hh hh'
+
+/-- An upper bound survives passing to a fixed separation first.
+The order of mesh, volume and preparation can be encoded by triple. -/
+theorem ordered_response_second {α : Type*} {l : Filter α}
+    {μ : α → Measure ℝ} [∀ a, IsFiniteMeasure (μ a)] {D : ℕ → ℝ}
+    (h : Readings l μ D) {j k : ℕ} (hk : 4 ^ j ≤ k) {ε : ℝ} (he : 0 < ε) :
+    ∀ᶠ a in l, response (μ a) k ≤ 3 * (D (2^j) - D (2^j+1)) + ε := by
+  have ht := ((h.limit (2^j)).sub (h.limit (2^j+1))).const_mul (3:ℝ)
+  filter_upwards [h.pos, h.finite (2^j), h.finite (2^j+1), h.finite (2^j+2),
+    ht.eventually (gt_mem_nhds (lt_add_of_pos_right _ he))] with a hp hn ha hb hu
+  exact (response_second hp hk hn ha hb).trans hu.le
+
+/-- Pair powers equally far from the middle. This works even for z > 1. -/
+theorem middle_power {z : ℝ} (hz : 0 ≤ z) (n : ℕ) :
+    (2*(n:ℝ)+1) * z^n ≤ ∑ i ∈ Finset.range (2*n+1), z^i := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [show 2*(n+1)+1 = (2*n+1)+1+1 by omega, Finset.sum_range_succ,
+      Finset.sum_range_succ', pow_zero, show 2*n+1+1 = (n+1)*2 by omega, pow_mul]
+    simp only [pow_succ z, ← Finset.sum_mul, Nat.cast_succ]
+    nlinarith only [mul_le_mul_of_nonneg_right ih hz, sq_nonneg (z^n*z-1)]
+
+/-- A centred block of consecutive powers gives a wide second difference. -/
+theorem wide_scalar {z : ℝ} (hz : 0 ≤ z) (n : ℕ) :
+    (2*(n:ℝ)+1)^2 * ((z^(4*n) - z^(4*n+1)) - (z^(4*n+1) - z^(4*n+2))) ≤
+      (z^(2*n) - z^(4*n+1)) - (z^(4*n+1) - z^(6*n+2)) := by
+  have hm := middle_power hz n
+  have hh := mul_le_mul_of_nonneg_left
+    (pow_le_pow_left₀ (by positivity) hm 2) (show 0 ≤ z^(2*n) by positivity)
+  have hs := mul_le_mul_of_nonneg_right hh (sq_nonneg (z-1))
+  conv_rhs at hs => rw [mul_assoc, ← mul_pow, geom_sum_mul]
+  rw [show 6*n+2 = 2*n+(2*n+1)*2 by omega, pow_add z (2*n) ((2*n+1)*2),
+    pow_mul z (2*n+1) 2, show 4*n+2 = 4*n+1+1 by omega, pow_succ z (4*n+1),
+    pow_succ z (4*n), show 4*n = 2*n+2*n by omega, pow_add z (2*n) (2*n)]
+  rw [pow_succ z (2*n), show 2*n = n*2 by omega, pow_mul] at hs
+  rw [show 2*n = n*2 by omega, pow_mul, pow_succ z (n*2), pow_mul]
+  linarith only [hs]
+
+/-- Only three, now widely separated, moments need be supplied. -/
+theorem wide_coeff {z : ℝ} (hz : 0 ≤ z) {j k n : ℕ}
+    (hn : n = 2^j) (hk : 4^(j+2) ≤ k) :
+    (2*(n:ℝ)+1)^2 * coeff k z ≤
+      3 * ((z^(2*n) - z^(4*n+1)) - (z^(4*n+1) - z^(6*n+2))) := by
+  have h := coeff_second hz hk
+  rw [show 2^(j+2) = 4*n by rw [hn, pow_add]; ring] at h
+  linarith only [mul_le_mul_of_nonneg_left h (sq_nonneg (2*(n:ℝ)+1)), wide_scalar hz n]
+
+theorem response_wide {μ : Measure ℝ} [IsFiniteMeasure μ]
+    (hp : ∀ᵐ z ∂μ, 0 ≤ z) {j k n : ℕ} (hn : n = 2^j) (hk : 4^(j+2) ≤ k)
+    (ha : Integrable (fun z => z ^ (2*n)) μ)
+    (hb : Integrable (fun z => z ^ (4*n+1)) μ)
+    (hc : Integrable (fun z => z ^ (6*n+2)) μ) :
+    (2*(n:ℝ)+1)^2 * response μ k ≤
+      3 * ((moment μ (2*n) - moment μ (4*n+1)) -
+        (moment μ (4*n+1) - moment μ (6*n+2))) := by
+  have hu := ((ha.sub' hb).sub' (hb.sub' hc)).const_mul (3:ℝ)
+  have hw : ∀ᵐ z ∂μ, (2*(n:ℝ)+1)^2 * coeff k z ≤
+      3 * ((z^(2*n) - z^(4*n+1)) - (z^(4*n+1) - z^(6*n+2))) := by
+    filter_upwards [hp] with z hz
+    exact wide_coeff hz hn hk
+  have ht : Continuous (fun z => (2*(n:ℝ)+1)^2 * coeff k z) := by
+    unfold coeff fold
+    fun_prop (disch := intro z; positivity)
+  have hi : Integrable (fun z => (2*(n:ℝ)+1)^2 * coeff k z) μ := by
+    apply hu.mono' ht.aestronglyMeasurable
+    filter_upwards [hp, hw] with z hz h
+    exact (Real.norm_of_nonneg
+      (mul_nonneg (sq_nonneg _) (coeff_nonneg hz k))).le.trans h
+  unfold response moment
+  rw [← integral_sub ha hb, ← integral_sub hb hc, ← integral_sub (ha.sub' hb) (hb.sub' hc),
+    ← integral_const_mul, ← integral_const_mul]
+  exact integral_mono_ae hi hu hw
+
+theorem choose_window {k : ℕ} (hk : 16 ≤ k) :
+    ∃ j : ℕ, 4^(j+2) ≤ k ∧ (k:ℝ)+1 ≤ 64 * ((↑(2^j:ℕ):ℝ))^2 := by
+  have h := Nat.pow_log_le_self 4 (show k ≠ 0 by omega)
+  have u := Nat.lt_pow_succ_log_self (show 1 < 4 by decide) k
+  have ha : 2 ≤ Nat.log 4 k := by
+    by_contra! h'
+    have hh := Nat.pow_le_pow_right (show 0 < 4 by decide)
+      (show (Nat.log 4 k).succ ≤ 2 by omega)
+    omega
+  let j := Nat.log 4 k - 2
+  rw [show Nat.log 4 k = j+2 by omega] at h u
+  refine ⟨j, h, ?_⟩
+  have hz : k+1 ≤ 64 * (2^j)^2 := by
+    convert Nat.succ_le_of_lt u using 1
+    rw [← pow_mul, Nat.mul_comm j 2, pow_mul, pow_succ 4 (j+2), pow_add 4 j 2]
+    ring
+  exact_mod_cast hz
+
+/-- Inverse-square heat decay on this vector yields inverse-square decay
+in the coefficient index, on the original finite measures in the ordered
+filter. The heat input may use a word-dependent constant and a nonzero atom. -/
+theorem response_inverse_square {α : Type*} {l : Filter α}
+    {μ : α → Measure ℝ} [∀ a, IsFiniteMeasure (μ a)] {R : ℕ → ℝ}
+    (hp : ∀ᶠ a in l, ∀ᵐ z ∂μ a, 0 ≤ z)
+    (hi : ∀ t : ℕ, ∀ᶠ a in l, Integrable (fun z => z ^ t) (μ a))
+    (hr : ∀ t, Tendsto (fun a => moment (μ a) t) l (𝓝 (R t)))
+    (hm : Antitone R) {P A : ℝ} (hl : ∀ t, P ≤ R t)
+    (decay : ∀ t : ℕ, 0 < t → (t:ℝ)^2 * (R t - P) ≤ A)
+    {k : ℕ} (hk : 16 ≤ k) {ε : ℝ} (he : 0 < ε) :
+    ∀ᶠ a in l, ((k:ℝ)+1)^2 * response (μ a) k ≤ 768*A + ε := by
+  obtain ⟨j,hj,hb⟩ := choose_window hk
+  let n := 2^j
+  have hn : 0 < n := by unfold n; positivity
+  have hlim := ((((hr (2*n)).sub (hr (4*n+1))).sub
+    ((hr (4*n+1)).sub (hr (6*n+2)))).const_mul (3:ℝ)).const_mul
+      (256 * (2*(n:ℝ))^2)
+  have hval : 256 * (2*(n:ℝ))^2 * (3 * ((R (2*n) - R (4*n+1)) -
+      (R (4*n+1) - R (6*n+2)))) ≤ 768*A := by
+    have hd := decay (2*n) (by omega)
+    push_cast at hd
+    have hv := mul_le_mul_of_nonneg_left
+      (show (R (2*n) - R (4*n+1)) - (R (4*n+1) - R (6*n+2)) ≤ R (2*n) - P by
+        linarith [hl (4*n+1), hm (show 4*n+1 ≤ 6*n+2 by omega)]) (sq_nonneg (2*(n:ℝ)))
+    linarith only [hd,hv]
+  have hk' : ((k:ℝ)+1)^2 ≤ 256 * (2*(n:ℝ))^2 * (2*(n:ℝ)+1)^2 := by
+    have hs : (k:ℝ)+1 ≤ 16 * (2*(n:ℝ)) * (2*(n:ℝ)+1) := by
+      change (k:ℝ)+1 ≤ 64*(n:ℝ)^2 at hb
+      nlinarith
+    linarith only [pow_le_pow_left₀ (by positivity) hs 2]
+  filter_upwards [hp,hi (2*n),hi (4*n+1),hi (6*n+2),
+    hlim.eventually (gt_mem_nhds (hval.trans_lt (lt_add_of_pos_right _ he)))] with a h0 ha h1 h2 h3
+  have hc : 0 ≤ response (μ a) k := by
+    apply integral_nonneg_of_ae
+    filter_upwards [h0] with z hz
+    exact coeff_nonneg hz k
+  apply (mul_le_mul_of_nonneg_right hk' hc).trans
+  rw [mul_assoc]
+  exact (mul_le_mul_of_nonneg_left (response_wide h0 (n:=n) rfl hj ha h1 h2)
+    (by positivity)).trans h3.le
+
+end QM.WilsonReturns
