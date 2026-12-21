@@ -154,6 +154,19 @@ theorem trace_sq_eq_closed_walks_two {m : Type*} [Fintype m] [DecidableEq m]
     (A * A).trace = ∑ i, ∑ j, A i j * A j i := by
   simp [Matrix.trace, Matrix.diag, Matrix.mul_apply]
 
+/-- **The generative law (Cayley–Hamilton for the Frobenius companion).** The companion matrix
+`C(a,q) = [[0,−q],[1,a]]` of `X²−aX+q` satisfies `C² = a·C − q·I`. This single relation recursively
+determines every power `Cⁿ` — and hence every power trace `sₙ = Tr(Cⁿ)` via the recurrence
+`s_{n+2} = a·s_{n+1} − q·s_n` (with `s₀ = 2`, `s₁ = a`) — from the two numbers `(a,q)`. This is the
+"shared recurrence engine" of the handoff (§18.1): the *mechanism* that generates all Frobenius power
+traces (including the signed ones of `frobenius_companion_trace_sq`), not an exhaustive catalogue.
+The general Cayley–Hamilton is `Matrix.aeval_self_charpoly`; this is the concrete 2×2 companion case. -/
+theorem companion_charpoly {q a : ℤ} :
+    (!![0, -q; 1, a] : Matrix (Fin 2) (Fin 2) ℤ) * !![0, -q; 1, a]
+      = a • !![0, -q; 1, a] - !![q, 0; 0, q] := by
+  ext i j <;> fin_cases i <;> fin_cases j <;>
+    simp [Fin.sum_univ_two, Matrix.smul_apply, sub_eq_add_neg] <;> ring_nf
+
 /-- **The signed-trace obstruction (the graded correction to the shift).** The Frobenius companion
 matrix `C(a,q) = [[0,−q],[1,a]]` of `X²−aX+q` has `Tr(C²) = a²−2q`. For the elliptic curve
 `y² = x³+x+1` over `F₅` (`a₅ = −3`, `q = 5`), this is `−1 < 0`. A nonnegative (ℕ-valued) adjacency
