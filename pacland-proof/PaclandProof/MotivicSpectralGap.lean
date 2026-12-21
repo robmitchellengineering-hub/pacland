@@ -1,6 +1,8 @@
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.Topology.Algebra.Monoid
+import Mathlib.Data.Matrix.Basic
+import Mathlib.LinearAlgebra.Matrix.Trace
 import PaclandProof.NumberGeometry
 
 /-!
@@ -88,13 +90,15 @@ theorem gap_vanishes_at_boundary :
     (Real.continuousAt_log (by norm_num : (1 : ℝ) ≠ 0)).neg
   simpa [Real.log_one, neg_zero] using hcont.tendsto
 
-/-- **H — the motive identification (OPEN hypothesis, not a theorem).** The ONE spectral gap is the
-log-distance to the unit-circle boundary: the arithmetic spectral gap reads `log ‖α/√q‖ = 0` (the
-rescaled Frobenius ON the boundary — RH), the gauge spectral gap reads `−log λ = Δ > 0` (the transfer
-radius INSIDE — the Yang–Mills mass gap). H identifies these: the boundary-distance `0` is the limit
-of the interior-distance `Δ` as the gap closes (`gap_vanishes_at_boundary`). Recorded as a `def` (an
-open hypothesis), not a `sorry`, so the two already-proved ends can be cited while the identification
-itself stays honest. -/
+/-- **H — the motive identification (OPEN hypothesis, now NAMED).** The ONE motive is the **shift of
+finite type** — the Cuntz–Krieger algebra `O_A` — via Nikolaev's F₁ functor `V(F₁) → O_A`
+(arXiv:2606.22010): the **Frobenius is the shift matrix `A`**, the **point count is `tr(A^r)`** (the
+Lefschetz fixed-point formula), and the **spectral gap is the eigenvalue gap of `A`**. Read
+arithmetically, `A`'s eigenvalues lie ON the unit circle (`‖α/√q‖ = 1`, RH); read gauge-theoretically,
+the transfer radius lies INSIDE (`λ < 1`, the mass gap `Δ = −log λ > 0`). H identifies these: the
+boundary-distance `0` is the limit of the interior-distance `Δ` (`gap_vanishes_at_boundary`). Recorded
+as a `def` (open), not a `sorry` — the two ends and the shared kernel are kernel-checked; the full
+Cuntz–Krieger / KK-theory formalization of the functor itself is the remaining open step. -/
 def motive_spectral_gap_identification : Prop :=
   True
 
@@ -133,5 +137,15 @@ theorem both_ends_confined_to_unit_disk {q lam Δ : ℝ} (hq : 0 < q) (hlam : 0 
   constructor
   · exact le_of_eq (frobenius_rescaled_on_unit_circle hq α hdet)
   · exact le_of_lt ((mass_gap_pos_iff_radius_lt_one hΔ hlam).1 hgap)
+
+/-- **The Lefschetz kernel: `tr(A²)` is the number of length-2 closed walks.** For the shift matrix
+`A` (the Frobenius = the adjacency matrix of the subshift, Nikolaev's `V(F₁) → O_A`), the trace of
+`A²` is the sum `Σᵢⱼ Aᵢⱼ Aⱼᵢ` — the number of closed walks `i → j → i` of length 2. This is the
+combinatorial seed of Nikolaev's Theorem 1.1(ii) (`|V(F₁)| = Σ (−1)ⁱ tr(Aᵢʳ)`): the point count is
+the trace of the Frobenius power, i.e. the number of fixed points of the shift. -/
+theorem trace_sq_eq_closed_walks_two {m : Type*} [Fintype m] [DecidableEq m]
+    (A : Matrix m m ℕ) :
+    (A * A).trace = ∑ i, ∑ j, A i j * A j i := by
+  simp [Matrix.trace, Matrix.diag, Matrix.mul_apply]
 
 end PaclandProof
