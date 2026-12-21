@@ -55,6 +55,8 @@ import PaclandProof.QM.WilsonOscillation
 #print axioms QM.WilsonReturns.cover_rate
 #print axioms QM.WilsonReturns.flat_reset_balance
 #print axioms QM.WilsonReturns.early_flat_tail
+#print axioms QM.WilsonReturns.torus_moment
+#print axioms QM.WilsonReturns.reset_projection
 #check QM.CosineTests.spectrum_of_boundary_readings
 #check QM.CosineTests.spectrum_of_real_translates
 #check QM.BoundaryReturns.word_heat

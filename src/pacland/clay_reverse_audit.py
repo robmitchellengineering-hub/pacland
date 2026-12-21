@@ -62,6 +62,8 @@ PAPER = {
     "QM.WilsonReturns.cover_rate": "An exponential remainder below one with prefactor at least three yields the last inequality of (57). The actual matrix and the trace-log argument are on paper.",
     "QM.WilsonReturns.flat_reset_balance": "Equality of flat exponentials with the same volume and kinetic terms gives the exact difference between the two unnormalised flat sums after division by volume.",
     "QM.WilsonReturns.early_flat_tail": "An anchored exponential budget bounded by d/64 gives a flat tail of size at most 1/(64 d⁵) at cover number at least twice log d. This is summable after the four-volume factor.",
+    "QM.WilsonReturns.torus_moment": "For a finite matrix whose rows and columns sum to zero, minus half its pairing with squared displacement equals its quadratic form on the chart coordinates if the displacement agrees on every nonzero entry. The displacement may be fixed across different anchors. Application to the upstream gauge Hessian is proved on paper.",
+    "QM.WilsonReturns.reset_projection": "For two pairs of absolutely summable real series with equal reference sums, the discrepancy of their primary sums is at most the two summed absolute errors. The two index sets may differ. Equality of the reference sums must be proved independently.",
 }
 # Preserve the previous inventory for the full check. These are search
 # anchors for reviewing the types, never evidence of an implicit composition.

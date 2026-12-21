@@ -972,3 +972,27 @@ Parent `120c62edf5791b02aa307a59087fe2daf9f550ac`
 - **Resume** Resume at pages 51–52, then Rain/Risen.twined, Song/Embassy, Meadow/Fir.compass and the period-lift hypotheses for the actual coefficients. Do not infer equality of reset projections from equality at the flat field.
 
 Monitored files `research/yang-mills/RECOVERY.md`, `docs/CLAY-REVERSE-AUDIT.md`, `docs/INTEGRATED-PAPER-SOURCES.md`, `docs/PROOF-MAP.md`, `docs/REVIEW-MAP.md`, `docs/TOWER-INDEX.md`, `pacland-proof/CheckPaper.lean`, `src/pacland/clay_reverse_audit.py`, `src/pacland/sextant.py`, `tests/test_yang_mills_audit.py`, `web/sextant.html`.
+
+### 2026-12-21T23:03:02+00:00 · review/ym-selected-wilson-49dbaf96-dec21
+
+Parent `5ae536b33ccc4deb830d4642fbeab8cbed0dfe46`
+
+- **Completed** Resume at equation (62) on the existing review branch
+- **Finding** The GitHub snapshot abe37108 has tree 6ddc628e matching 5ae536b3. No merge or reset needed.
+- **Checks** Compared live GitHub refs. Review is 128 ahead and 23 behind main.
+- **Outstanding** Control the short coefficients and collective band.
+- **Resume** Check the fullSong expansion and cross-period projection transport.
+
+Monitored files `research/yang-mills/RECOVERY.md`.
+
+### 2026-12-21T23:07:06+00:00 · review/ym-selected-wilson-49dbaf96-dec21
+
+Parent `bce1608c10603cd13c512308678a1a431d5df823`
+
+- **Completed** Read the coupling through the full source at the same period
+- **Finding** Flat-neighbourhood equality gives a common Hessian. Its displacement moment agrees with the anchored projection up to O_P(d^(-7)) via the six-log cutoff.
+- **Checks** Built both new Lean implications in WilsonEstimate. Upstream application is a paper deduction. Fresh replay pending.
+- **Outstanding** Compare the two different histories and control the collective band.
+- **Resume** Trace the components of fullSong, then insert the proof after (62).
+
+Monitored files `research/yang-mills/RECOVERY.md`, `research/yang-mills/INTERACTING-ESTIMATE.md`, `pacland-proof/PaclandProof/QM/WilsonEstimate.lean`, `pacland-proof/CheckWilsonEstimate.lean`, `pacland-proof/CheckPaper.lean`, `src/pacland/clay_reverse_audit.py`.

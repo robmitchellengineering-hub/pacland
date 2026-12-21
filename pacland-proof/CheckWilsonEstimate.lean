@@ -97,3 +97,10 @@ import PaclandProof.QM.WilsonEstimate
 #print axioms QM.WilsonReturns.early_flat_tail
 
 #print QM.WilsonReturns.early_flat_tail
+
+#check QM.WilsonReturns.torus_moment
+#print axioms QM.WilsonReturns.torus_moment
+#print QM.WilsonReturns.torus_moment
+#check QM.WilsonReturns.reset_projection
+#print axioms QM.WilsonReturns.reset_projection
+#print QM.WilsonReturns.reset_projection

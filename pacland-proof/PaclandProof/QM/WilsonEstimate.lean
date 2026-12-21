@@ -776,4 +776,43 @@ theorem early_flat_tail {ι : Type*} (w : ι → ℝ) (c : ι → ℕ)
       show d^6 * d⁻¹ = d^5 by field_simp] at h₁
     exact h₁
 
+/-- A single displacement matrix reads the anchored quadratic response
+whenever it agrees on the nonzero entries and constants are null. -/
+theorem torus_moment {E : Type*} [Fintype E] (H D : E → E → ℝ) (x : E → ℝ)
+    (row : ∀ i, ∑ j, H i j = 0) (col : ∀ j, ∑ i, H i j = 0)
+    (chart : ∀ i j, H i j ≠ 0 → D i j = (x i - x j) ^ 2) :
+    (-1 / 2 : ℝ) * (∑ i, ∑ j, D i j * H i j) =
+      ∑ i, ∑ j, x i * x j * H i j := by
+  have a : (∑ i, ∑ j, x i ^ 2 * H i j) = 0 := by
+    simp_rw [← Finset.mul_sum, row, mul_zero, Finset.sum_const_zero]
+  have b : (∑ i, ∑ j, x j ^ 2 * H i j) = 0 := by
+    rw [Finset.sum_comm]
+    simp_rw [← Finset.mul_sum, col, mul_zero, Finset.sum_const_zero]
+  have e (i j) : D i j * H i j =
+      x i ^ 2 * H i j + x j ^ 2 * H i j - 2 * (x i * x j * H i j) := by
+    by_cases h : H i j = 0
+    · simp [h]
+    rw [chart i j h]
+    ring
+  simp_rw [e, Finset.sum_sub_distrib, Finset.sum_add_distrib]
+  rw [a, b]
+  simp_rw [← Finset.mul_sum]
+  ring
+
+/-- Compare two anchored projections through their common linear reading.
+Only the error series need to be paid for. The inputs can use unrelated labels. -/
+theorem reset_projection {I J : Type*} (a f : I → ℝ) (b g : J → ℝ)
+    (ha : Summable a) (hf : Summable f) (hb : Summable b) (hg : Summable g)
+    (same : ∑' i, f i = ∑' j, g j) :
+    |(∑' i, a i) - ∑' j, b j| ≤
+      (∑' i, |a i - f i|) + ∑' j, |b j - g j| := by
+  have h : (∑' i, a i) - ∑' j, b j =
+      (∑' i, (a i - f i)) - ∑' j, (b j - g j) := by
+    rw [ha.tsum_sub hf, hb.tsum_sub hg, same]
+    ring
+  rw [h]
+  refine (abs_sub _ _).trans (add_le_add ?_ ?_)
+  · simpa only [Real.norm_eq_abs] using norm_tsum_le_tsum_norm (ha.sub hf).norm
+  · simpa only [Real.norm_eq_abs] using norm_tsum_le_tsum_norm (hb.sub hg).norm
+
 end QM.WilsonReturns
