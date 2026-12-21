@@ -33,7 +33,7 @@ row** (Law II, S-invariance of `|W|`); `(c)` is **not started**. `m = 9`.
 |---|---|---|
 | **the group** | `Sp(b₃,ℤ) × SL(2,ℤ)` acting on the flux pair and the axio-dilaton | **proven** — full-duality 5/5; S and T both preserve `N` by antisymmetry of `J` |
 | **the invariant ring** | `ℂ[N]` — a single generator, the tadpole | **proven** — FFT 5/5 + Uniqueness 6/6 (+ Lean, general *n*) |
-| **the orbits** | over ℝ, transitivity on each tadpole level set (**one orbit per tadpole**); over ℤ, finitely many, labelled by `(N, d)` | **proven** — Completeness. **Note the consequence: the orbit space is a point per tadpole, so observables cannot be *coordinates* on it** |
+| **the orbits** | over ℝ, transitivity on each tadpole level set (**one orbit per tadpole**); over ℤ, finitely many, labelled by `(N, d)` | **proven** — Completeness; the underlying **general-n transitivity `Sp(2l) ↷ {xᵀJy = 1}` is Lean kernel-checked** (`TransitivityGen.lean`, `transitivity_gen`, 23 lemmas). **Note the consequence: the orbit space is a point per tadpole, so observables cannot be *coordinates* on it** |
 | **the covariance table** | `W`, `g_s`, moduli, couplings as covariant functions on the orbit | **in progress** — Law II is row 1 |
 | **the dictionary** | the map from orbit data to the low-energy parameters, with bounds | **not started** |
 | **the deficit** | `m`, counting certified parameters | **9**, audited from the code |
