@@ -85,4 +85,27 @@ theorem frobenius_trace_bound_of_det {q : ℝ} (hq : 0 ≤ q) (α : ℂ)
     ‖α + (starRingEnd ℂ) α‖ ≤ 2 * ‖α‖ := frobenius_trace_le α
     _ = 2 * Real.sqrt q := by rw [hnorm]
 
+/-- **The gauge end: the mass gap is positive iff the transfer radius is below 1.** With the QM
+tower's identification `Δ = −log λ` (the same `Δ` in `QM/SpectralIdentification.lean`'s
+`transfer_eigenvalue_exp_neg_gap`, which then gives `λ = e^(−Δ)`), the Yang–Mills mass gap
+`m = Δ > 0` holds exactly when the transfer-operator spectral radius `λ < 1`. This is the gauge end
+of H, instantiated by the shared kernel `spectral_radius_lt_one_iff_gap_pos`. -/
+theorem mass_gap_pos_iff_radius_lt_one {lam Δ : ℝ} (hΔ : Δ = -Real.log lam) (hlam : 0 < lam) :
+    0 < Δ ↔ lam < 1 := by
+  rw [hΔ]
+  exact (spectral_radius_lt_one_iff_gap_pos hlam).symm
+
+/-- **The joining (kernel-checked form): both ends are confined to the one unit disk.** Given the
+arithmetic determinant `α·ᾱ = q` and the gauge mass gap `Δ > 0`, the rescaled Frobenius `α/√q` and
+the transfer radius `lam` are **both** `≤ 1` — the shared unit disk is the motive's locus: the
+arithmetic spectrum sits *on* it (norm `= 1`), the gauge spectrum *inside* it (`< 1`). This is the
+tractable content of H; the identification that the "on" and the "inside" are the *same* spectrum is
+the remaining open step (`motive_spectral_gap_identification`). -/
+theorem both_ends_confined_to_unit_disk {q lam Δ : ℝ} (hq : 0 < q) (hlam : 0 < lam)
+    (hΔ : Δ = -Real.log lam) (α : ℂ) (hdet : α * (starRingEnd ℂ) α = (q : ℂ)) (hgap : 0 < Δ) :
+    ‖α / (Real.sqrt q : ℂ)‖ ≤ 1 ∧ lam ≤ 1 := by
+  constructor
+  · exact le_of_eq (frobenius_rescaled_on_unit_circle hq α hdet)
+  · exact le_of_lt ((mass_gap_pos_iff_radius_lt_one hΔ hlam).1 hgap)
+
 end PaclandProof
