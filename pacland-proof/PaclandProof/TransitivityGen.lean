@@ -190,4 +190,30 @@ theorem dotProduct_col_mulVec_eq_mul {R : Type*} [CommRing R] (S : Matrix (l ⊕
   change dotProduct ((Sᵀ * J l R) i) (Sᵀ j) = (Sᵀ * J l R * S) i j
   simp [Matrix.mul_apply, dotProduct, Matrix.transpose_apply]
 
+section CanonicalPair
+
+variable {l : Type*} [Fintype l] [DecidableEq l] [Inhabited l]
+
+/-- The canonical vector `e₀` in the first copy of `l`. -/
+def e₀ {R : Type*} [Zero R] [One R] : (l ⊕ l) → R := Pi.single (Sum.inl default) 1
+
+/-- The canonical vector `e₁` in the second copy of `l`. -/
+def e₁ {R : Type*} [Zero R] [One R] : (l ⊕ l) → R := Pi.single (Sum.inr default) 1
+
+/-- `J` sends the first canonical vector to the second: `J·e₀ = e₁`. -/
+theorem J_mulVec_e₀_eq_e₁ {R : Type*} [CommRing R] :
+    (J l R).mulVec (e₀ : (l ⊕ l) → R) = e₁ := by
+  ext i
+  cases i with
+  | inl i => simp [e₀, e₁, J, Matrix.fromBlocks_mulVec, Pi.single]
+  | inr i => simp [e₀, e₁, J, Matrix.fromBlocks_mulVec, Pi.single]
+
+/-- The canonical pair has pairing 1: `e₁ᵀJe₀ = 1`. -/
+theorem e₁_pairing_e₀ {R : Type*} [CommRing R] :
+    dotProduct (e₁ : (l ⊕ l) → R) ((J l R).mulVec e₀) = 1 := by
+  rw [J_mulVec_e₀_eq_e₁]
+  simp [e₁, dotProduct_single]
+
+end CanonicalPair
+
 end PaclandProof
