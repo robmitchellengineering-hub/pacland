@@ -1,16 +1,13 @@
 # The Lean kernel check: `lake build` + the no-sorry/axiom audit.
 #
-# WHY THIS IS A PROBE FIRST AND REQUIRED SECOND
+# This job runs `lake build` and the kernel-level axiom audit so that a broken tower (missing files,
+# missing theorems, a `ring` that no longer closes a goal) is *visible*, not silent — the `tests` job
+# is Python-only and would let a Lean breakage merge unnoticed.
 #
-# The `tests` job is Python-only, so the Lean tower can be broken (missing files, missing theorems)
-# and merge silently — which is exactly what happened: main's PaclandProof.lean imports five files
-# that only exist on foundations/qf0-hinge-ledger, and two theorems are referenced but never defined.
-# This job runs `lake build` and the kernel-level axiom audit so that state is *visible*, not silent.
-#
-# It is deliberately NOT added to the required checks yet: the tower is still red until
-# foundations/qf0-hinge-ledger lands and the two missing theorems are written. Once this job is green
-# on main, add `lean` to the required checks on main (the same probe-then-require sequence the `tests`
-# job followed).
+# STATUS (2026-12-21): this `build` check IS in the required status checks on main
+# (`contexts: ['tests', 'build']`), and the tower builds green — `lake build` completes all 9207
+# jobs after the ring→ring_nf fix (PR #730). If the tower ever goes red again, the required check
+# now blocks the merge instead of letting it land silently.
 name: lean
 
 on:
