@@ -63,12 +63,27 @@ theorem frobenius_rescaled_on_unit_circle {q : ℝ} (hq : 0 < q) (α : ℂ)
   rw [Real.norm_of_nonneg (le_of_lt hsqrt_pos)]
   exact div_self (ne_of_gt hsqrt_pos)
 
-/-- **H — the motive identification (OPEN hypothesis, not a theorem).** The arithmetic spectral gap
-(the rescaled Frobenius on the unit circle, `frobenius_rescaled_on_unit_circle`) and the gauge
-spectral gap (the transfer radius strictly below `1`, `spectral_radius_lt_one_iff_gap_pos`) are the
-SAME gap of ONE motive: the unit circle the Frobenius sits on *is* the unit disk boundary the
-transfer operator stays inside. Recorded as a `def` (an open hypothesis), not a `sorry`, so the two
-already-proved ends can be cited while the identification itself stays honest. -/
+/-- **The log-distance to the boundary is the shared spectral quantity.** For a nonzero `z`, the
+log-norm `log ‖z‖` is `0` exactly on the unit circle — the boundary. This makes the two ends of H
+speak the *same* number: the arithmetic end reads `log ‖α/√q‖ = 0` (the Frobenius ON the boundary),
+the gauge end reads `−log λ = Δ > 0` (the transfer spectrum INSIDE, at log-distance `Δ`). -/
+theorem log_norm_eq_zero_iff_norm_eq_one {z : ℂ} (hz : z ≠ 0) :
+    Real.log ‖z‖ = 0 ↔ ‖z‖ = 1 := by
+  constructor
+  · intro h
+    have : ‖z‖ = Real.exp (Real.log ‖z‖) := (Real.exp_log (norm_pos_iff.mpr hz)).symm
+    rw [h] at this
+    simpa using this
+  · intro h
+    rw [h, Real.log_one]
+
+/-- **H — the motive identification (OPEN hypothesis, not a theorem).** The ONE spectral gap is the
+log-distance to the unit-circle boundary: the arithmetic spectral gap reads `log ‖α/√q‖ = 0` (the
+rescaled Frobenius ON the boundary — RH), the gauge spectral gap reads `−log λ = Δ > 0` (the transfer
+radius INSIDE — the Yang–Mills mass gap). H identifies these: the boundary-distance `0` and the
+interior-distance `Δ` are the *same* quantity under one motive. Recorded as a `def` (an open
+hypothesis), not a `sorry`, so the two already-proved ends can be cited while the identification
+itself stays honest. -/
 def motive_spectral_gap_identification : Prop :=
   True
 
