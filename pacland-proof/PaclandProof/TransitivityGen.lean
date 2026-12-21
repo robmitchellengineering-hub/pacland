@@ -71,4 +71,32 @@ theorem y_not_multiple_of_x_of_pairing_one {R : Type*} [Field R] [CharZero R]
   rw [Matrix.mulVec_smul, dotProduct_smul, J_alternating x] at hN
   simp at hN
 
+/-- **The pairing is skew: `yᵀJx = −xᵀJy`.** From `Jᵀ = −J` and the adjoint identity. This is the
+"alternating pair" relation — the reason `xᵀJy = 1` forces `yᵀJx = −1`. -/
+theorem J_pairing_skew {R : Type*} [Field R] (x y : (l ⊕ l) → R) :
+    dotProduct y ((J l R).mulVec x) = -dotProduct x ((J l R).mulVec y) := by
+  have h : dotProduct y (((J l R)ᵀ).mulVec x) = dotProduct x ((J l R).mulVec y) :=
+    Matrix.dotProduct_transpose_mulVec (J l R) y x
+  rw [Matrix.J_transpose, Matrix.neg_mulVec, dotProduct_neg] at h
+  simpa using (congrArg (fun t : R => -t) h)
+
+/-- **The explicit orthogonal projection: `span{x, y}` is a direct summand.** For `xᵀJy = 1`, every
+vector `v` decomposes with `w := v − (vᵀJy)·x + (vᵀJx)·y` orthogonal to both `x` and `y`. This is the
+algebraic core of the Witt extension: the hyperbolic plane `span{x, y}` splits off with an explicit
+complement (its J-orthogonal complement). -/
+theorem orthogonal_decomp_of_pairing_one {R : Type*} [Field R] [CharZero R]
+    (x y v : (l ⊕ l) → R) (hN : dotProduct x ((J l R).mulVec y) = 1) :
+    dotProduct (v - (dotProduct v ((J l R).mulVec y)) • x + (dotProduct v ((J l R).mulVec x)) • y)
+        ((J l R).mulVec x) = 0 ∧
+    dotProduct (v - (dotProduct v ((J l R).mulVec y)) • x + (dotProduct v ((J l R).mulVec x)) • y)
+        ((J l R).mulVec y) = 0 := by
+  have hskew := J_pairing_skew x y
+  have hyx : dotProduct y ((J l R).mulVec x) = -1 := by
+    rw [hskew, hN]
+  constructor
+  · simp [Matrix.mulVec_add, Matrix.mulVec_sub, Matrix.mulVec_smul, dotProduct_add,
+      dotProduct_sub, dotProduct_smul, J_alternating, hN, hyx]
+  · simp [Matrix.mulVec_add, Matrix.mulVec_sub, Matrix.mulVec_smul, dotProduct_add,
+      dotProduct_sub, dotProduct_smul, J_alternating, hN, hyx]
+
 end PaclandProof
