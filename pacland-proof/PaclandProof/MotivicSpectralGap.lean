@@ -1,5 +1,6 @@
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Analysis.Complex.Basic
+import PaclandProof.NumberGeometry
 
 /-!
 # The motive — the shared spectral-gap kernel (H, the §8 joining)
@@ -70,5 +71,18 @@ transfer operator stays inside. Recorded as a `def` (an open hypothesis), not a 
 already-proved ends can be cited while the identification itself stays honest. -/
 def motive_spectral_gap_identification : Prop :=
   True
+
+/-- **The arithmetic end, fully instantiated: determinant forces the Hasse–Weil trace bound.** If
+the Frobenius eigenvalue `α` satisfies `α·ᾱ = q` (the determinant), then the trace `α + ᾱ` is
+bounded by `2√q` — the Hasse–Weil bound `|a_q| ≤ 2√q` in spectral form, obtained by composing the
+arithmetic kernel (`norm_eq_sqrt_of_self_mul_conj_eq`) with the dictionary's
+`frobenius_trace_le` (trace ≤ 2·radius). -/
+theorem frobenius_trace_bound_of_det {q : ℝ} (hq : 0 ≤ q) (α : ℂ)
+    (h : α * (starRingEnd ℂ) α = (q : ℂ)) :
+    ‖α + (starRingEnd ℂ) α‖ ≤ 2 * Real.sqrt q := by
+  have hnorm : ‖α‖ = Real.sqrt q := norm_eq_sqrt_of_self_mul_conj_eq hq α h
+  calc
+    ‖α + (starRingEnd ℂ) α‖ ≤ 2 * ‖α‖ := frobenius_trace_le α
+    _ = 2 * Real.sqrt q := by rw [hnorm]
 
 end PaclandProof
