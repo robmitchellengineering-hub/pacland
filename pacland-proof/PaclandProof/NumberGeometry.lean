@@ -451,4 +451,14 @@ theorem goldenRatio_isAlgebraic : IsAlgebraic ℚ (goldenRatio : ℝ) := by
       simp [goldenRatio_sq]
     exact haeval
 
+/-- **The Frobenius trace is bounded by twice the spectral radius.** For a conjugate pair `α, ᾱ`
+(the two Frobenius eigenvalues of a curve over a finite field), the trace `α + ᾱ` has norm at most
+`2‖α‖`. This is the kernel of the Hasse–Weil bound `|a_q| ≤ 2√q` — the arithmetic spectral gap —
+the shared structure with the Yang–Mills mass gap (§8). -/
+theorem frobenius_trace_le (α : ℂ) : ‖α + (starRingEnd ℂ) α‖ ≤ 2 * ‖α‖ := by
+  calc
+    ‖α + (starRingEnd ℂ) α‖ ≤ ‖α‖ + ‖(starRingEnd ℂ) α‖ := norm_add_le α ((starRingEnd ℂ) α)
+    _ = ‖α‖ + ‖α‖ := by simp [Complex.norm_conj]
+    _ = 2 * ‖α‖ := by ring
+
 end PaclandProof
