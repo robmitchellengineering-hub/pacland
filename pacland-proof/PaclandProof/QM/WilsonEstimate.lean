@@ -840,4 +840,20 @@ theorem flat_cluster {I : Type*} [DecidableEq I] (s : Finset I)
   rw [critical i hi, mul_zero, zero_add] at hm
   exact hm
 
+/-- Absolute cost of the flat product plus all separate one-position
+responses. No division by a possibly vanishing factor is needed. -/
+theorem cluster_price {I : Type*} [DecidableEq I] (s : Finset I)
+    (a b g : I → ℝ) {R : ℝ} (hR : 0 ≤ R)
+    (ha : ∀ i ∈ s, |a i| ≤ g i) (hb : ∀ i ∈ s, |b i| ≤ R * g i) :
+    |∏ i ∈ s, a i| + (∑ i ∈ s, |b i * ∏ j ∈ s.erase i, a j|) ≤
+      (1 + s.card * R) * ∏ i ∈ s, g i := by
+  have bound (u : Finset I) (hu : u ⊆ s) : |∏ i ∈ u, a i| ≤ ∏ i ∈ u, g i := by
+    rw [Finset.abs_prod]
+    exact Finset.prod_le_prod₀ (fun _ _ => abs_nonneg _) (fun i hi => ha i (hu hi))
+  rw [add_mul, one_mul, mul_assoc, ← nsmul_eq_mul, ← Finset.sum_const]
+  refine add_le_add (bound s le_rfl) (Finset.sum_le_sum fun i hi => ?_)
+  rw [abs_mul, ← Finset.mul_prod_erase s g hi, ← mul_assoc]
+  exact mul_le_mul (hb i hi) (bound _ (Finset.erase_subset i s)) (abs_nonneg _)
+    (mul_nonneg hR ((abs_nonneg _).trans (ha i hi)))
+
 end QM.WilsonReturns

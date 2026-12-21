@@ -107,3 +107,6 @@ import PaclandProof.QM.WilsonEstimate
 #check QM.WilsonReturns.flat_cluster
 #print axioms QM.WilsonReturns.flat_cluster
 #print QM.WilsonReturns.flat_cluster
+#check QM.WilsonReturns.cluster_price
+#print axioms QM.WilsonReturns.cluster_price
+#print QM.WilsonReturns.cluster_price

@@ -21,6 +21,8 @@ Start with the [connected proof map](PROOF-MAP.md) and [integrated manuscript](Y
 
 **The pre-reset flat sum.** Pages 51–52 combine both atlas identities before cutting the flat series. Equations (60)–(62) move the reference correction into one origin sum. The larger budget is enough to control its tail. See flat_reset_balance and early_flat_tail. The signed short comparison in (62) and the collective contribution remain open.
 
+**The full source and the two counts.** Pages 53–58 extend the atlas identity to the Hessian and use a common displacement on the torus. Follow torus_moment and reset_projection to (65). The explicit short paths cancel between periods. For the remaining interacting cluster sum use flat_cluster and cluster_price, then upstream Armada.applies at each tuple length. Equation (67) restricts both length and cover cost. The four Lean results are implications. Their external applications are paper proofs. Comparison of the retained terms in (66) and exclusion of collective weight in (27) remain open.
+
 [Reproducible 49-declaration audit](CLAY-REVERSE-AUDIT.md) · [source guide](INTEGRATED-PAPER-SOURCES.md) · [checkpoint record](../research/yang-mills/RECOVERY.md)
 
 ## Historical record

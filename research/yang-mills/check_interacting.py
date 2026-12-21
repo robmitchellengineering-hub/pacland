@@ -163,7 +163,37 @@ def check_reset():
     return count
 
 
+def check_clusters():
+    """Check the displacement moment and the single-position product rule."""
+    from math import prod
+
+    # Translate a signed three-site stencil through the periodic seam.
+    count = 0
+    for n in (31, 47, 59):
+        for o in range(n):
+            x = [(i-o+n//2) % n - n//2 for i in range(n)]
+            a = {(o-2) % n: -2, o: 1, (o+1) % n: 1}
+            D = lambda i, j: min((i-j) % n, (j-i) % n)**2
+            moment = -sum(D(i, j)*a[i]*a[j] for i in a for j in a)
+            assert moment == 2*sum(x[i]*a[i] for i in a)**2
+            count += 1
+    # Exact polynomials at zero, including repeated positions and vanishing values.
+    for l in range(1, 6):
+        for f in product(((0, 1), (1, -2), (-1, 0), (0, 0)), repeat=l):
+            z, j = 1, 0
+            for a, b in f:
+                z, j = z*a, j*a + z*b
+            terms = [b*prod(a for k,(a,_) in enumerate(f) if k != i)
+                     for i,(_,b) in enumerate(f)]
+            assert j == sum(terms)
+            assert abs(z)+sum(map(abs,terms)) <= (1+2*l)*prod(
+                max(abs(a), F(abs(b),2)) for a,b in f)
+            count += 1
+    return count
+
+
 if __name__ == "__main__":
+    print(check_clusters(), "translated moments and exact cluster products")
     print(check_reset(), "exact nonlinear reset comparisons")
     print(check_cover(), "covering matrices and normalized determinants")
     print(check_blank_margin(), "blank interval and thermal trace checks")

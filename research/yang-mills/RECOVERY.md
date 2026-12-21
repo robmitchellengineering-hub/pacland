@@ -1008,3 +1008,25 @@ Parent `1f108fb8c14e997fc7701b43ca35f7de74e6530c`
 - **Resume** Register three implications and update the existing maps. Check what the absolute cluster majorant buys.
 
 Monitored files `research/yang-mills/RECOVERY.md`, `research/yang-mills/INTERACTING-ESTIMATE.md`, `docs/YANG-MILLS-INTEGRATED.tex`, `docs/YANG-MILLS-INTEGRATED.pdf`, `docs/CLAY-REVERSE-AUDIT.md`, `pacland-proof/PaclandProof/QM/WilsonEstimate.lean`, `pacland-proof/CheckWilsonEstimate.lean`, `pacland-proof/CheckPaper.lean`, `src/pacland/clay_reverse_audit.py`.
+
+### 2026-12-21T23:13:03+00:00 · review/ym-selected-wilson-49dbaf96-dec21
+
+Parent `d63bbe020006b39095cf383bbd5cb13be7e8b40f`
+
+**Timed recovery copy.** In progress. No verification or new result is implied.
+Use the most recent substantive entry for findings and open work.
+Review this commit with `git show --stat` and rerun checks on unfinished files.
+
+Monitored files `research/yang-mills/RECOVERY.md`, `research/yang-mills/INTERACTING-ESTIMATE.md`, `research/yang-mills/check_interacting.py`, `docs/YANG-MILLS-INTEGRATED.tex`, `docs/YANG-MILLS-INTEGRATED.pdf`, `docs/INTEGRATED-PAPER-SOURCES.md`, `docs/TOWER-INDEX.md`, `docs/REVIEW-MAP.md`, `docs/PROOF-MAP.md`, `docs/CLAY-REVERSE-AUDIT.md`, `pacland-proof/PaclandProof/QM/WilsonEstimate.lean`, `pacland-proof/CheckWilsonEstimate.lean`, `pacland-proof/CheckPaper.lean`, `src/pacland/clay_reverse_audit.py`, `src/pacland/sextant.py`, `tests/test_yang_mills_audit.py`, `web/sextant.html`, `web/index.json`.
+
+### 2026-12-21T23:15:33+00:00 · review/ym-selected-wilson-49dbaf96-dec21
+
+Parent `2620ff128b78042fe367c54e5506369225847386`
+
+- **Completed** Bound the joint support and repetition tail and register four verified implications
+- **Finding** Theorem 53 uses the actual Armada tail and charges only one derivative factor. The contribution discarded by (67) is O(d^(-6)(1+log d)^3) per site at each fine level before d^4. Compare the retained clusters in (66).
+- **Checks** Supersedes timed copy 2620ff12. Full build 9217 jobs, Lean replay exit 0, 39 WilsonEstimate checks, 53 paper and 77 combined. All 65 focused tests passed. 121 Sextant entries synchronized. Rendered 60 pages and checked pages 53–58. Upstream applications remain on paper.
+- **Outstanding** No uncontrolled replacement of leaflets by equal-period data. Prove signed o(m^δ) on actual histories and control the collective return in (27).
+- **Resume** Open the end of INTERACTING-ESTIMATE and pages 57–58. Trace Cadre/Tassel.leaflet to fringe and the unmatched incoming labels. Retain the same selected phase.
+
+Monitored files `research/yang-mills/RECOVERY.md`, `research/yang-mills/INTERACTING-ESTIMATE.md`, `research/yang-mills/check_interacting.py`, `docs/YANG-MILLS-INTEGRATED.tex`, `docs/YANG-MILLS-INTEGRATED.pdf`, `docs/INTEGRATED-PAPER-SOURCES.md`, `docs/TOWER-INDEX.md`, `docs/REVIEW-MAP.md`, `docs/PROOF-MAP.md`, `docs/CLAY-REVERSE-AUDIT.md`, `pacland-proof/PaclandProof/QM/WilsonEstimate.lean`, `src/pacland/sextant.py`, `tests/test_yang_mills_audit.py`, `web/sextant.html`.

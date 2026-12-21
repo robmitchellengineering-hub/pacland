@@ -822,6 +822,54 @@ CATALOG: dict[str, dict] = {    "chsh": {
         "tier": "lemma",
         "why": "Equality of flat exponentials with the same volume and kinetic terms gives the exact difference between the two unnormalised flat sums after division by volume."
     },
+    "ym-wilson-torus-moment": {
+        "claim": "For a finite matrix whose rows and columns sum to zero, minus half its pairing with squared displacement equals its quadratic form on the chart coordinates if the displacement agrees on every nonzero entry.",
+        "simulate": None,
+        "theorem": "QM.WilsonReturns.torus_moment",
+        "falsifier": "A finite matrix satisfying both cancellations and the chart condition with unequal readings.",
+        "oracle": [
+            "Lean 4.35 kernel-checked implication in the PACLAND review branch"
+        ],
+        "verdict": "FORCED",
+        "tier": "lemma",
+        "why": "The displacement may be fixed across different anchors. Application to the upstream gauge Hessian is proved on paper."
+    },
+    "ym-wilson-reset-projection": {
+        "claim": "For two pairs of absolutely summable real series with equal reference sums, the discrepancy of their primary sums is at most the two summed absolute errors.",
+        "simulate": None,
+        "theorem": "QM.WilsonReturns.reset_projection",
+        "falsifier": "Four summable series with equal reference totals violating the bound.",
+        "oracle": [
+            "Lean 4.35 kernel-checked implication in the PACLAND review branch"
+        ],
+        "verdict": "FORCED",
+        "tier": "lemma",
+        "why": "The two index sets may differ. Equality of the reference sums must be proved independently."
+    },
+    "ym-wilson-flat-cluster": {
+        "claim": "For a finite product of functions differentiable near zero with vanishing first derivatives there and given second derivatives at zero, the second derivative at zero is the sum with one twice differentiated factor at each position.",
+        "simulate": None,
+        "theorem": "QM.WilsonReturns.flat_cluster",
+        "falsifier": "A finite product satisfying all the hypotheses with a nonzero unaccounted mixed contribution.",
+        "oracle": [
+            "Lean 4.35 kernel-checked implication in the PACLAND review branch"
+        ],
+        "verdict": "FORCED",
+        "tier": "lemma",
+        "why": "The formula allows repeated factors and zero values. The external cluster expansion and gauge criticality are separate inputs."
+    },
+    "ym-wilson-cluster-price": {
+        "claim": "Given absolute value bounds g and response bounds R times g at each position, the product and all absolute single-position responses together cost at most (1 + R times the number of positions) times the product of g.",
+        "simulate": None,
+        "theorem": "QM.WilsonReturns.cluster_price",
+        "falsifier": "A finite family satisfying the pointwise bounds but exceeding the product bound.",
+        "oracle": [
+            "Lean 4.35 kernel-checked implication in the PACLAND review branch"
+        ],
+        "verdict": "FORCED",
+        "tier": "lemma",
+        "why": "The finite estimate is independent of any uniformity in the periods."
+    },
     "ym-wilson-early-tail": {
         "claim": "Given positive d and an absolutely summable budget at exponent at least three with cap d/64, the signed tail at cover number at least twice log d has size at most 1/(64 d⁵).",
         "simulate": None,

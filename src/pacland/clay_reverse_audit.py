@@ -65,6 +65,7 @@ PAPER = {
     "QM.WilsonReturns.torus_moment": "For a finite matrix whose rows and columns sum to zero, minus half its pairing with squared displacement equals its quadratic form on the chart coordinates if the displacement agrees on every nonzero entry. The displacement may be fixed across different anchors. Application to the upstream gauge Hessian is proved on paper.",
     "QM.WilsonReturns.reset_projection": "For two pairs of absolutely summable real series with equal reference sums, the discrepancy of their primary sums is at most the two summed absolute errors. The two index sets may differ. Equality of the reference sums must be proved independently.",
     "QM.WilsonReturns.flat_cluster": "For a finite product of functions differentiable near zero with vanishing first derivatives there and given second derivatives at zero, the second derivative at zero is the sum with one twice differentiated factor at each position. The formula allows repeated factors and zero values. The external cluster expansion and gauge criticality are separate inputs.",
+    "QM.WilsonReturns.cluster_price": "Given absolute value bounds g and response bounds R times g at each position, the product and all absolute single-position responses together cost at most (1 + R times the number of positions) times the product of g. The finite estimate is independent of any uniformity in the periods.",
 }
 # Preserve the previous inventory for the full check. These are search
 # anchors for reviewing the types, never evidence of an implicit composition.

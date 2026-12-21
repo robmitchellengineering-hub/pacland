@@ -1,6 +1,6 @@
 # Yang–Mills reverse audit
 
-**Open.** This run inspects 52 declarations (paper modules). A type and an axiom list cannot establish that two constructions use the same theory.
+**Open.** This run inspects 53 declarations (paper modules). A type and an axiom list cannot establish that two constructions use the same theory.
 
 Read [the connected argument](PROOF-MAP.md) and [the proposed test](RECONSTRUCTION-SINGLE-THEOREM.md).
 
@@ -785,4 +785,15 @@ QM.WilsonReturns.flat_cluster.{u_1} {I : Type u_1} [DecidableEq I] (s : Finset I
   (second : ∀ i ∈ s, HasDerivAt (deriv (f i)) (h i) 0) :
   HasDerivAt (deriv fun t => ∏ i ∈ s, f i t) (∑ i ∈ s, (∏ j ∈ s.erase i, f j 0) * h i) 0
 'QM.WilsonReturns.flat_cluster' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+### `QM.WilsonReturns.cluster_price`
+
+Given absolute value bounds g and response bounds R times g at each position, the product and all absolute single-position responses together cost at most (1 + R times the number of positions) times the product of g. The finite estimate is independent of any uniformity in the periods.
+
+```lean
+QM.WilsonReturns.cluster_price.{u_1} {I : Type u_1} [DecidableEq I] (s : Finset I) (a b g : I → ℝ) {R : ℝ} (hR : 0 ≤ R)
+  (ha : ∀ i ∈ s, |a i| ≤ g i) (hb : ∀ i ∈ s, |b i| ≤ R * g i) :
+  |∏ i ∈ s, a i| + ∑ i ∈ s, |b i * ∏ j ∈ s.erase i, a j| ≤ (1 + ↑s.card * R) * ∏ i ∈ s, g i
+'QM.WilsonReturns.cluster_price' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```

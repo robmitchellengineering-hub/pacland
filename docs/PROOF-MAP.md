@@ -41,6 +41,8 @@ For the original strictly ordered point words, the external hot-vector identity 
 
 **One anchor, (60)–(62).** The raw and installed atlas equalities identify the combined reference and flat value with the complete pre-reset flat sum. Translate it to the origin. The larger budget is still subpolynomial in the denominator, so its discarded tail costs at most 3/(64 d_h). This absorbs the reference into the short comparison without a derivative hypothesis. Keep the original reset projection. The application to the upstream objects on pages 51–52 is on paper. The signed estimate in (62) and the collective return in (27) remain open.
 
+**Through subtraction and between periods, (63)–(67).** On the same atlas, Local.cheap gives the derivatives of (63). The gauge identities in Jets and the finite torus moment give (64) in every short chart. A larger temporary cutoff pays for the matrix size in (65). Now compare fullSong on the actual two histories. Direct terms agree through order two on the lifted cover. The signed sum is over the remaining interacting clusters with one possible second derivative. Theorem 53 uses Armada.applies to bound repeated visits. This leaves the surviving leaflet values and derivatives at the actual inputs, together with the collective part of (27). See the [source guide](INTEGRATED-PAPER-SOURCES.md) for the four kernel-checked intermediate lemmas.
+
 ## Which results cover every G?
 
 **The Wilson existence theorem already has the general group quantifier.** The local list of Casimir constants is a separate calculation. No enumeration of Lie types is required to use the Wilson theorem.
