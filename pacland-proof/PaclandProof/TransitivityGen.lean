@@ -414,6 +414,65 @@ theorem exists_reduce_to_e₁ {R : Type*} [Field R]
   rw [← Matrix.mulVec_mulVec]
   simp [Matrix.fromBlocks_mulVec, hUinv, hXcol, e₁, Matrix.one_mulVec, hcol]
 
+/-- **Reduce the first block to `e₀` while fixing the default row.** For `y₁ default = 1` (the pairing
+condition), the matrix `U·i·j = if i = default then δ_{j,default} else (if j = default then −y₁·i else
+δ_{i,j})` satisfies `U·y₁ = e₀`, `Uᵀ·e₀ = e₀`, and `det U = 1`. This is the direct (non-recursive) first
+half of the `Sp(2l−2)`-stabilizer reduction. -/
+theorem exists_reduce_first_block {R : Type*} [Field R] (y₁ : l → R) (hy : y₁ default = 1) :
+    ∃ U : Matrix l l R, U.mulVec y₁ = Pi.single default 1 ∧
+      Uᵀ.mulVec (Pi.single default 1) = Pi.single default 1 ∧ IsUnit U.det := by
+  let U : Matrix l l R := fun i j =>
+    if i = default then (if j = default then 1 else 0)
+    else (if j = default then -y₁ i else (if i = j then 1 else 0))
+  have hrow_def : ∀ z : l → R, (U.mulVec z) default = z default := by
+    intro z
+    simpa [U, Matrix.mulVec, dotProduct] using
+      (Finset.sum_eq_single (f := fun j => U default j * z j) (a := default)
+        (by intro b _ hbne; simp [U, hbne])
+        (by intro h; simp at h))
+  have hrow_i : ∀ (i : l) (z : l → R), i ≠ default → (U.mulVec z) i = -y₁ i * z default + z i := by
+    intro i z hi
+    have hsum : (∑ j : l, U i j * z j) = -y₁ i * z default + z i := by
+      rw [← Finset.sum_erase_add Finset.univ (fun j => U i j * z j) (a := default) (by simp)]
+      rw [Finset.sum_eq_single i (s := Finset.univ.erase default)]
+      · simp [U, hi, add_comm]
+      · intro b hb hbne
+        have hbdef : b ≠ default := (Finset.mem_erase.mp hb).1
+        by_cases hib : i = b
+        · subst hib
+          exact False.elim (hbne rfl)
+        · simp [U, hi, hbdef, hib]
+      · intro h
+        simp [Finset.mem_erase, hi] at h
+    simpa [U, Matrix.mulVec, dotProduct] using hsum
+  refine ⟨U, ?_, ?_, ?_⟩
+  · ext i
+    by_cases hi : i = default
+    · subst hi
+      simpa [Pi.single_apply, hy] using hrow_def y₁
+    · have h0 : (U.mulVec y₁) i = 0 := by
+        rw [hrow_i i y₁ hi]
+        simp [hy]
+      simpa [Pi.single_apply, hi] using h0
+  · ext i
+    by_cases hi : i = default <;> simp [U, Matrix.transpose, Matrix.mulVec, dotProduct,
+        Pi.single_apply, hi]
+  · rw [← Matrix.isUnit_iff_isUnit_det U, ← Matrix.mulVec_injective_iff_isUnit]
+    intro a b hab
+    ext i
+    by_cases hi : i = default
+    · subst hi
+      have h0 := congrArg (fun z => z default) hab
+      rw [hrow_def a, hrow_def b] at h0
+      exact h0
+    · have hdef : a default = b default := by
+        have h0 := congrArg (fun z => z default) hab
+        rw [hrow_def a, hrow_def b] at h0
+        exact h0
+      have h0 := congrArg (fun z => z i) hab
+      rw [hrow_i i a hi, hrow_i i b hi] at h0
+      simpa [hdef] using h0
+
 end GLBasisExtension
 
 end PaclandProof
