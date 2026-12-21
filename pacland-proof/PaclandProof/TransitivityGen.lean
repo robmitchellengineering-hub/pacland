@@ -473,6 +473,16 @@ theorem exists_reduce_first_block {R : Type*} [Field R] (y₁ : l → R) (hy : y
       rw [hrow_i i a hi, hrow_i i b hi] at h0
       simpa [hdef] using h0
 
+/-- **Lower shear generator.** `fromBlocks 1 0 Y 1` is symplectic iff `Y` is symmetric. -/
+theorem lower_shear_mem {R : Type*} [Field R] (Y : Matrix l l R) (hY : Y.IsSymm) :
+    fromBlocks (1 : Matrix l l R) 0 Y 1 ∈ symplecticGroup l R := by
+  change (fromBlocks (1 : Matrix l l R) 0 Y 1) * J l R *
+      (fromBlocks (1 : Matrix l l R) 0 Y 1).transpose = J l R
+  rw [Matrix.fromBlocks_transpose]
+  simp [Matrix.fromBlocks_multiply, Matrix.J, Matrix.transpose_one, Matrix.transpose_zero]
+  rw [hY]
+  simp
+
 end GLBasisExtension
 
 end PaclandProof
