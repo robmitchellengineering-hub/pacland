@@ -38,6 +38,9 @@ import PaclandProof.QM.WilsonOscillation
 #print axioms QM.WilsonReturns.response_wide
 #print axioms QM.WilsonReturns.response_inverse_square
 #print axioms QM.WilsonReturns.coupled_form
+#print axioms QM.WilsonReturns.band_wide
+#print axioms QM.WilsonReturns.ordered_band_heat
+#print axioms QM.WilsonReturns.ordered_band_quadratic
 #check QM.CosineTests.spectrum_of_boundary_readings
 #check QM.CosineTests.spectrum_of_real_translates
 #check QM.BoundaryReturns.word_heat

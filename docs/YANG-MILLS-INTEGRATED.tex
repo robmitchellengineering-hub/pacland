@@ -73,7 +73,7 @@ a local comparison controls the coupled transfer. The strict bound
 \lead{Reading guide} Pages 2--6 fix the theory and the target.
 Pages 7--12 distinguish the clocks and couple the links. Pages 13--20
 derive the selected-phase test. Pages 21--31 examine the interacting
-estimates. Pages 32--34 return to the original words. Page 35 gives
+estimates. Pages 32--35 return to the original words. Page 36 gives
 the physical interpretation.
 
 \chapterpage{01}{THE COMMON LAW}{Follow one square}
@@ -1480,7 +1480,48 @@ Increasing $M_w$ to cover total mass extends the energy bound to
 $u>1$. Integrating $t e^{-tu}\sigma_w((0,u])$ in $u$ gives the heat
 bound with $A_w=2M_w$, so (32) gives (33). \hfill$\square$
 
-\chapterpage{34}{THE PHYSICS}{Listen for the quietest note}
+\chapterpage{34}{A DIRECT CHECK}{Three readings weigh a whole band}
+There is a way to verify the order of limits in (42) using just
+three times. It costs a larger numerical constant. In particular,
+the method works before deleting any ratios above one.
+
+\lead{Proposition 29} Take the original measures $\mu_\alpha$ of (22),
+where $\alpha$ runs through the ordered limits in (21). Assume that
+their moments at every fixed nonnegative integer time eventually exist
+and converge to $R_n$, a decreasing sequence bounded below by $P$.
+Write $R_{\alpha,n}$ for the finite moments. For $0<r<s<1$ and
+integers $n,h\ge1$ in the available range,
+\[
+ r^n(1-s^h)^2 B_\alpha(r,s)
+ \le R_{\alpha,n}-2R_{\alpha,n+h}+R_{\alpha,n+2h}.
+ \tag{43}
+\]
+If $n^2(R_n-P)\le A$ for all $n\ge1$, then for fixed $0<u\le1$,
+$e^{-u}<s<1$ and $\varepsilon>0$, eventually
+\[
+ B_\alpha(e^{-u},s)\le e^2 A u^2+\varepsilon .
+ \tag{44}
+\]
+
+\lead{Proof} Integrate $z^n(1-z^h)^2$. On the band it is at least
+the factor on the left of (43). Outside the band it stays nonnegative,
+even on the reverse transitions. The limiting right side of (43) is
+at most $R_n-P$, since $R_{n+h}\ge R_{n+2h}$ and $R_{n+h}\ge P$.
+
+Fix $C$ with $r^nC>R_n-P$. First choose a finite $h$ with
+$r^n(1-s^h)^2C>R_n-P$. Only then take the ordered limits at the three
+fixed times. The strict margin gives $B_\alpha(r,s)\le C$ eventually.
+Now put $n=\lceil1/u\rceil$. Since $1\le nu\le2$, we have
+$r^n\ge e^{-2}$ and $R_n-P\le Au^2$. The right side of (44) works
+as $C$. No rate in the preparation index is required. \hfill$\square$
+
+\panel{\lead{What Lean checks} \name{band\_wide},
+\name{ordered\_band\_heat} and \name{ordered\_band\_quadratic}
+prove these steps. Page 34 supplies the heat input on paper.
+Smaller $u$ makes the bound smaller. Equation (27) needs zero
+weight at \emph{fixed} positive $u$ throughout a common interval.}
+
+\chapterpage{35}{THE PHYSICS}{Listen for the quietest note}
 There is a quick way to see why the full word span matters. On a
 two-dimensional excitation space take $T$ with eigenvalues
 $1/4$ and $1-\delta$ in the orthonormal basis $e_1,e_2$, with
@@ -1526,7 +1567,7 @@ to excite the instrument. Mathematics offers something better than
 tapping it in a hundred places. Theorem 2 tells us precisely which
 inequality would cover every way of exciting it at once.}
 
-\chapterpage{35}{READING GUIDE}{Where to check each step}
+\chapterpage{36}{READING GUIDE}{Where to check each step}
 \lead{The question and the construction}
 
 {\small

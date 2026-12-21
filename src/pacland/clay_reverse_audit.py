@@ -45,6 +45,9 @@ PAPER = {
     "QM.WilsonReturns.response_wide": "The differences cancel stationary weight. The test allows complex insertions and needs no large-volume limit.",
     "QM.WilsonReturns.response_inverse_square": "The external heat estimate is applied on paper to compactly supported field words. Polynomial suppression allows positive energies arbitrarily near zero.",
     "QM.WilsonReturns.coupled_form": "The common spatial factor cancels. The Wilson application in (35) is local in the total link displacement. It supplies no global Poincaré constant.",
+    "QM.WilsonReturns.band_wide": "The finite three-moment inequality (43) handles ratios above one.",
+    "QM.WilsonReturns.ordered_band_heat": "Every strict upper bound from a limiting heat return holds eventually for the finite band. No sharp projection limit is assumed.",
+    "QM.WilsonReturns.ordered_band_quadratic": "The three moments in (43) control the actual band even with reverse ratios. The external hypotheses are supplied on paper. A quadratic upper bound permits positive weight in every band.",
 }
 # Preserve the previous inventory for the full check. These are search
 # anchors for reviewing the types, never evidence of an implicit composition.

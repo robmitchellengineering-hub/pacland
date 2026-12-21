@@ -355,4 +355,92 @@ theorem block_clock {B D l δ : ℝ} (hb : 0 ≤ B) (hd : 0 ≤ D)
   rw [mul_assoc, ← Real.exp_add]
   exact mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr (by linarith)) (by norm_num)
 
+/-- Spacing m in the three readings is free. All reversed pairs give
+a nonnegative contribution even for a nonsymmetric insertion. -/
+theorem band_wide {μ : Measure ℝ} [IsFiniteMeasure μ] {r s : ℝ}
+    (hr : 0 < r) (hrs : r < s) (hs : s < 1) (hp : ∀ᵐ z ∂μ, 0 ≤ z)
+    {n m : ℕ} (hn : Integrable (fun z => z ^ n) μ)
+    (ha : Integrable (fun z => z ^ (n+m)) μ)
+    (hb : Integrable (fun z => z ^ (n+m+m)) μ) :
+    r^n * (1-s^m)^2 * band μ r s ≤
+      (moment μ n - moment μ (n+m)) - (moment μ (n+m) - moment μ (n+m+m)) := by
+  have hi : Integrable (window r s) μ :=
+    (integrable_const _).indicator measurableSet_Ioc
+  unfold moment band
+  rw [← integral_sub hn ha, ← integral_sub ha hb, ← integral_sub (hn.sub' ha) (ha.sub' hb),
+    ← integral_const_mul]
+  apply integral_mono_ae (hi.const_mul _) ((hn.sub ha).sub (ha.sub hb))
+  filter_upwards [hp] with z hz
+  change r^n * (1-s^m)^2 * window r s z ≤ (z^n-z^(n+m)) - (z^(n+m)-z^(n+m+m))
+  rw [pow_add z (n+m), pow_add z n,
+    show (z^n-z^n*z^m) - (z^n*z^m-z^n*z^m*z^m) = z^n*(1-z^m)^2 by ring]
+  by_cases h : z ∈ Set.Ioc r s
+  · rw [window, Set.indicator_of_mem h, mul_one]
+    exact mul_le_mul (pow_le_pow_left₀ hr.le h.1.le n)
+      (pow_le_pow_left₀ (sub_nonneg.mpr (pow_le_one₀ (hr.trans hrs).le hs.le))
+        (sub_le_sub_left (pow_le_pow_left₀ hz h.2 _) 1) 2)
+      (sq_nonneg _) (pow_nonneg hz _)
+  · rw [window, Set.indicator_of_notMem h, mul_zero]
+    positivity
+
+/-- No spectral projection limit. Pick the spacing using only the upper
+band endpoint and a strict margin, before taking any finite-volume limit. -/
+theorem ordered_band_heat {α : Type*} {l : Filter α}
+    {μ : α → Measure ℝ} [∀ a, IsFiniteMeasure (μ a)] {R : ℕ → ℝ}
+    (hp : ∀ᶠ a in l, ∀ᵐ z ∂μ a, 0 ≤ z)
+    (hi : ∀ t : ℕ, ∀ᶠ a in l, Integrable (fun z => z ^ t) (μ a))
+    (ht : ∀ t, Tendsto (fun a => moment (μ a) t) l (𝓝 (R t)))
+    (hm : Antitone R) {P : ℝ} (hl : ∀ t, P ≤ R t)
+    {r s : ℝ} (hr : 0 < r) (hrs : r < s) (hs : s < 1)
+    (n : ℕ) {C : ℝ} (hc : R n - P < r^n*C) :
+    ∀ᶠ a in l, band (μ a) r s ≤ C := by
+  have hlim : Tendsto (fun m : ℕ => r^n*(1-s^m)^2*C) atTop (𝓝 (r^n*C)) := by
+    have h := tendsto_pow_atTop_nhds_zero_of_lt_one (hr.trans hrs).le hs
+    simpa using (((h.const_sub 1).pow 2).const_mul (r^n)).mul_const C
+  obtain ⟨m,hmc⟩ := (hlim.eventually (lt_mem_nhds hc)).exists
+  have hv : (R n - R (n+m)) - (R (n+m) - R (n+m+m)) < r^n*(1-s^m)^2*C := by
+    apply lt_of_le_of_lt _ hmc
+    linarith [hl (n+m), hm (show n+m ≤ n+m+m by omega)]
+  have hu := ((ht n).sub (ht (n+m))).sub ((ht (n+m)).sub (ht (n+m+m)))
+  filter_upwards [hp,hi n,hi (n+m),hi (n+m+m),hu.eventually (gt_mem_nhds hv)]
+    with a h0 hn ha hb hf
+  have h := lt_of_le_of_lt (band_wide hr hrs hs h0 hn ha hb) hf
+  exact (lt_of_mul_lt_mul_left h (by positivity)).le
+
+/-- Quantitative low-energy estimate for each original interior band.
+The moments are on the unmodified measures. No density assumption, uniform
+control of the cutoff spectrum or interchange of limits is used. -/
+theorem ordered_band_quadratic {α : Type*} {l : Filter α}
+    {μ : α → Measure ℝ} [∀ a, IsFiniteMeasure (μ a)] {R : ℕ → ℝ}
+    (hp : ∀ᶠ a in l, ∀ᵐ z ∂μ a, 0 ≤ z)
+    (hi : ∀ t : ℕ, ∀ᶠ a in l, Integrable (fun z => z ^ t) (μ a))
+    (ht : ∀ t, Tendsto (fun a => moment (μ a) t) l (𝓝 (R t)))
+    (hm : Antitone R) {P A : ℝ} (hl : ∀ t, P ≤ R t)
+    (decay : ∀ t : ℕ, 0 < t → (t:ℝ)^2 * (R t - P) ≤ A)
+    {u s : ℝ} (hu : 0 < u) (hu' : u ≤ 1) (hrs : Real.exp (-u) < s) (hs : s < 1)
+    {ε : ℝ} (he : 0 < ε) :
+    ∀ᶠ a in l, band (μ a) (Real.exp (-u)) s ≤ Real.exp 2 * A * u^2 + ε := by
+  let n := ⌈1/u⌉₊
+  have hn : 0 < n := Nat.ceil_pos.mpr (by positivity)
+  have hnu : 1 ≤ (n:ℝ)*u := (div_le_iff₀ hu).mp (Nat.le_ceil _)
+  have hnu' : (n:ℝ)*u ≤ 2 := by
+    have h : (n:ℝ) < 1/u + 1 := Nat.ceil_lt_add_one (by positivity)
+    have hv := mul_lt_mul_of_pos_right h hu
+    rw [add_mul, div_mul_cancel₀ _ hu.ne'] at hv
+    linarith
+  have hq : R n - P ≤ A*u^2 := by
+    have h := mul_le_mul_of_nonneg_right (decay n hn) (sq_nonneg u)
+    have h₁ := mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (by norm_num) hnu 2)
+      (sub_nonneg.mpr (hl n))
+    linarith only [h,h₁]
+  have hA : 0 ≤ A :=
+    (mul_nonneg (sq_nonneg _) (sub_nonneg.mpr (hl n))).trans (decay n hn)
+  have hx : 1 ≤ Real.exp (-u)^n * Real.exp 2 := by
+    rw [← Real.exp_nat_mul, ← Real.exp_add, Real.one_le_exp_iff]
+    linarith
+  apply ordered_band_heat hp hi ht hm hl (Real.exp_pos _) hrs hs n
+  rw [mul_add]
+  refine lt_of_le_of_lt (hq.trans ?_) (lt_add_of_pos_right _ (by positivity))
+  linarith only [mul_le_mul_of_nonneg_right hx (show 0 ≤ A*u^2 by positivity)]
+
 end QM.WilsonReturns

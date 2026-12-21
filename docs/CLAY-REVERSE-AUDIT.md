@@ -1,6 +1,6 @@
 # Yang–Mills reverse audit
 
-**Open.** This run inspects 32 declarations (paper modules). A type and an axiom list cannot establish that two constructions use the same theory.
+**Open.** This run inspects 35 declarations (paper modules). A type and an axiom list cannot establish that two constructions use the same theory.
 
 Read [the connected argument](PROOF-MAP.md) and [the proposed test](RECONSTRUCTION-SINGLE-THEOREM.md).
 
@@ -542,4 +542,48 @@ QM.WilsonReturns.coupled_form.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [Measurab
   (hd : MeasureTheory.Integrable (fun t => (f t.1 - f t.2) ^ 2) γ) :
   a * ∫ (t : X × X), (f t.1 - f t.2) ^ 2 ∂γ ≤ (a + 1) ^ 2 * ∫ (t : X × X), L t.1 ∂γ
 'QM.WilsonReturns.coupled_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+### `QM.WilsonReturns.band_wide`
+
+The finite three-moment inequality (43) handles ratios above one.
+
+```lean
+QM.WilsonReturns.band_wide {μ : MeasureTheory.Measure ℝ} [MeasureTheory.IsFiniteMeasure μ] {r s : ℝ} (hr : 0 < r)
+  (hrs : r < s) (hs : s < 1) (hp : ∀ᵐ (z : ℝ) ∂μ, 0 ≤ z) {n m : ℕ} (hn : MeasureTheory.Integrable (fun z => z ^ n) μ)
+  (ha : MeasureTheory.Integrable (fun z => z ^ (n + m)) μ)
+  (hb : MeasureTheory.Integrable (fun z => z ^ (n + m + m)) μ) :
+  r ^ n * (1 - s ^ m) ^ 2 * QM.WilsonReturns.band μ r s ≤
+    QM.WilsonReturns.moment μ n - QM.WilsonReturns.moment μ (n + m) -
+      (QM.WilsonReturns.moment μ (n + m) - QM.WilsonReturns.moment μ (n + m + m))
+'QM.WilsonReturns.band_wide' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+### `QM.WilsonReturns.ordered_band_heat`
+
+Every strict upper bound from a limiting heat return holds eventually for the finite band. No sharp projection limit is assumed.
+
+```lean
+QM.WilsonReturns.ordered_band_heat.{u_1} {α : Type u_1} {l : Filter α} {μ : α → MeasureTheory.Measure ℝ}
+  [∀ (a : α), MeasureTheory.IsFiniteMeasure (μ a)] {R : ℕ → ℝ} (hp : ∀ᶠ (a : α) in l, ∀ᵐ (z : ℝ) ∂μ a, 0 ≤ z)
+  (hi : ∀ (t : ℕ), ∀ᶠ (a : α) in l, MeasureTheory.Integrable (fun z => z ^ t) (μ a))
+  (ht : ∀ (t : ℕ), Filter.Tendsto (fun a => QM.WilsonReturns.moment (μ a) t) l (nhds (R t))) (hm : Antitone R) {P : ℝ}
+  (hl : ∀ (t : ℕ), P ≤ R t) {r s : ℝ} (hr : 0 < r) (hrs : r < s) (hs : s < 1) (n : ℕ) {C : ℝ}
+  (hc : R n - P < r ^ n * C) : ∀ᶠ (a : α) in l, QM.WilsonReturns.band (μ a) r s ≤ C
+'QM.WilsonReturns.ordered_band_heat' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+### `QM.WilsonReturns.ordered_band_quadratic`
+
+The three moments in (43) control the actual band even with reverse ratios. The external hypotheses are supplied on paper. A quadratic upper bound permits positive weight in every band.
+
+```lean
+QM.WilsonReturns.ordered_band_quadratic.{u_1} {α : Type u_1} {l : Filter α} {μ : α → MeasureTheory.Measure ℝ}
+  [∀ (a : α), MeasureTheory.IsFiniteMeasure (μ a)] {R : ℕ → ℝ} (hp : ∀ᶠ (a : α) in l, ∀ᵐ (z : ℝ) ∂μ a, 0 ≤ z)
+  (hi : ∀ (t : ℕ), ∀ᶠ (a : α) in l, MeasureTheory.Integrable (fun z => z ^ t) (μ a))
+  (ht : ∀ (t : ℕ), Filter.Tendsto (fun a => QM.WilsonReturns.moment (μ a) t) l (nhds (R t))) (hm : Antitone R) {P A : ℝ}
+  (hl : ∀ (t : ℕ), P ≤ R t) (decay : ∀ (t : ℕ), 0 < t → ↑t ^ 2 * (R t - P) ≤ A) {u s : ℝ} (hu : 0 < u) (hu' : u ≤ 1)
+  (hrs : Real.exp (-u) < s) (hs : s < 1) {ε : ℝ} (he : 0 < ε) :
+  ∀ᶠ (a : α) in l, QM.WilsonReturns.band (μ a) (Real.exp (-u)) s ≤ Real.exp 2 * A * u ^ 2 + ε
+'QM.WilsonReturns.ordered_band_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```

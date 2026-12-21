@@ -45,3 +45,13 @@ import PaclandProof.QM.WilsonEstimate
 #print axioms QM.WilsonReturns.block_clock
 
 #print QM.WilsonReturns.block_clock
+
+#check QM.WilsonReturns.band_wide
+#print axioms QM.WilsonReturns.band_wide
+#check QM.WilsonReturns.ordered_band_heat
+#print axioms QM.WilsonReturns.ordered_band_heat
+#check QM.WilsonReturns.ordered_band_quadratic
+#print axioms QM.WilsonReturns.ordered_band_quadratic
+
+#print QM.WilsonReturns.ordered_band_quadratic
+#print QM.WilsonReturns.ordered_band_heat

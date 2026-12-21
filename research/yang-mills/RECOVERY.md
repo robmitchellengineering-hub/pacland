@@ -746,3 +746,37 @@ Parent `b6677a7432425a11a6bee082ee8951d428c2b9ac`
 - **Resume** Formalize the direct positive band estimate, keeping the ordered limits. Check final package and audit.
 
 Monitored files `research/yang-mills/RECOVERY.md`, `research/yang-mills/INTERACTING-ESTIMATE.md`, `docs/INTEGRATED-PAPER-SOURCES.md`, `web/index.json`, `docs/YANG-MILLS-INTEGRATED.tex`, `docs/YANG-MILLS-INTEGRATED.pdf`, `docs/PROOF-MAP.md`, `docs/TOWER-INDEX.md`, `src/pacland/sextant.py`, `web/sextant.html`.
+
+### 2026-12-21T10:58:44+00:00 · review/ym-selected-wilson-49dbaf96-dec21
+
+Parent `d19958076f48b076e5e0482d9c7a10d487080807`
+
+- **Completed** Prove a three-moment bound on the actual unmodified Wilson bands
+- **Finding** Proposition 29. For r=exp(-u), 0<u≤1, choose n=ceil(1/u). First choose a finite spacing h from the strict margin. Three fixed returns dominate the finite band, giving exp(2) A u² plus any tolerance in the ordered limit. Neither projection convergence nor a bound on reverse ratios is required.
+- **Checks** Lean 4.35 focused build, checker of all 21 WilsonEstimate declarations, and kernel replay succeeded. 37 pages rendered. Extended audit and site tests still pending. Fixed a Python null literal caught at collection.
+- **Outstanding** The heat assumption is a paper application. Exact zero at fixed u and the global interacting rate remain open.
+- **Resume** Verify 35-declaration audit and tests. Quantify the excited input in (36) using the actual Wilson kernel.
+
+Monitored files `research/yang-mills/RECOVERY.md`, `research/yang-mills/INTERACTING-ESTIMATE.md`, `pacland-proof/PaclandProof/QM/WilsonEstimate.lean`, `pacland-proof/CheckWilsonEstimate.lean`, `docs/YANG-MILLS-INTEGRATED.tex`, `docs/YANG-MILLS-INTEGRATED.pdf`, `docs/PROOF-MAP.md`, `docs/TOWER-INDEX.md`.
+
+### 2026-12-21T10:59:08+00:00 · review/ym-selected-wilson-49dbaf96-dec21
+
+Parent `b1086e68773df6ca9657e3a9992683a9e67210b3`
+
+**Timed recovery copy.** In progress. No verification or new result is implied.
+Use the most recent substantive entry for findings and open work.
+Review this commit with `git show --stat` and rerun checks on unfinished files.
+
+Monitored files `research/yang-mills/RECOVERY.md`, `research/yang-mills/INTERACTING-ESTIMATE.md`, `pacland-proof/PaclandProof/QM/WilsonEstimate.lean`, `pacland-proof/CheckWilsonEstimate.lean`, `pacland-proof/PaclandProof.lean`, `docs/INTEGRATED-PAPER-SOURCES.md`, `web/index.json`, `docs/YANG-MILLS-INTEGRATED.tex`, `docs/YANG-MILLS-INTEGRATED.pdf`, `research/yang-mills/check_interacting.py`, `docs/PROOF-MAP.md`, `docs/TOWER-INDEX.md`, `src/pacland/sextant.py`, `tests/test_yang_mills_audit.py`, `web/sextant.html`, `docs/REVIEW-MAP.md`, `src/pacland/clay_reverse_audit.py`, `docs/CLAY-REVERSE-AUDIT.md`.
+
+### 2026-12-21T11:02:26+00:00 · review/ym-selected-wilson-49dbaf96-dec21
+
+Parent `fec22a26cf63e2f11ce9ca95e36d6e63525852d7`
+
+- **Completed** Register the checked band estimate and derive the two-cube bound on the thermal term
+- **Finding** The K-step to M-step thermal ratio is bounded in logarithm by KM³ times the difference of cubic pressures at the same coupling. Apply Schatten monotonicity along each axis. This removes the unevaluated Perron root from the sufficient upper bound in (37).
+- **Checks** 35 Lean declarations in regenerated reverse audit. 107 Sextant verdicts in sync and 63 targeted tests passed. The cube comparison is a new paper calculation.
+- **Outstanding** The two pressures must use B_{N,p}. A vacuum scalar and coupling correction remain. The full library build is in progress.
+- **Resume** Derive and test the correction using History.partition_eq and FullVolume.strips. Include the thermal estimate in the integrated paper.
+
+Monitored files `research/yang-mills/RECOVERY.md`, `research/yang-mills/INTERACTING-ESTIMATE.md`, `docs/INTEGRATED-PAPER-SOURCES.md`, `web/index.json`, `src/pacland/sextant.py`, `tests/test_yang_mills_audit.py`, `web/sextant.html`, `docs/REVIEW-MAP.md`, `src/pacland/clay_reverse_audit.py`, `docs/CLAY-REVERSE-AUDIT.md`, `pacland-proof/CheckPaper.lean`.

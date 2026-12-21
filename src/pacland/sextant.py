@@ -714,6 +714,18 @@ CATALOG: dict[str, dict] = {    "chsh": {
         "tier": "lemma",
         "why": "The external heat estimate is applied on paper to compactly supported fields. Theorem 28 extends the result to strictly ordered point words. Polynomial suppression permits energies arbitrarily near zero."
     },
+    "ym-wilson-band-weight": {
+        "claim": "On positive finite measures with ordered moment convergence, decreasing limit returns and inverse-square heat decay above a plateau, interior Wilson bands below energy u have weight at most exp(2) A u² plus any tolerance eventually.",
+        "simulate": None,
+        "theorem": "QM.WilsonReturns.ordered_band_quadratic",
+        "falsifier": "A family satisfying all of the moment and heat assumptions violating (44) for a fixed band with 0 < u ≤ 1.",
+        "oracle": [
+            "Lean 4.35 kernel-checked implication in the PACLAND review branch"
+        ],
+        "verdict": "FORCED",
+        "tier": "lemma",
+        "why": "The three moments in (43) control the actual band even with reverse ratios. The external hypotheses are supplied on paper. A quadratic upper bound permits positive weight in every band."
+    },
     "ym-wilson-row-comparison": {
         "claim": "Normalized transition rows with a common positive spatial factor control the displacement form of any matched coupling satisfying the row ratio bound.",
         "simulate": None,
