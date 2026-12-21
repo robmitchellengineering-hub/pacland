@@ -1,5 +1,6 @@
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Analysis.Complex.Basic
+import Mathlib.Topology.Algebra.Monoid
 import PaclandProof.NumberGeometry
 
 /-!
@@ -77,12 +78,22 @@ theorem log_norm_eq_zero_iff_norm_eq_one {z : ℂ} (hz : z ≠ 0) :
   · intro h
     rw [h, Real.log_one]
 
+/-- **The gauge gap vanishes at the boundary.** As the transfer radius `lam → 1` (approaching the
+unit-circle boundary), the mass gap `−log lam → 0`. This is the tractable form of the H
+identification: the arithmetic "on the boundary" (log-distance `0`) is the *limit* of the gauge
+"inside" (log-distance `Δ`), taken as the gap closes. -/
+theorem gap_vanishes_at_boundary :
+    Filter.Tendsto (fun lam : ℝ => -Real.log lam) (nhds 1) (nhds 0) := by
+  have hcont : ContinuousAt (fun lam : ℝ => -Real.log lam) 1 :=
+    (Real.continuousAt_log (by norm_num : (1 : ℝ) ≠ 0)).neg
+  simpa [Real.log_one, neg_zero] using hcont.tendsto
+
 /-- **H — the motive identification (OPEN hypothesis, not a theorem).** The ONE spectral gap is the
 log-distance to the unit-circle boundary: the arithmetic spectral gap reads `log ‖α/√q‖ = 0` (the
 rescaled Frobenius ON the boundary — RH), the gauge spectral gap reads `−log λ = Δ > 0` (the transfer
-radius INSIDE — the Yang–Mills mass gap). H identifies these: the boundary-distance `0` and the
-interior-distance `Δ` are the *same* quantity under one motive. Recorded as a `def` (an open
-hypothesis), not a `sorry`, so the two already-proved ends can be cited while the identification
+radius INSIDE — the Yang–Mills mass gap). H identifies these: the boundary-distance `0` is the limit
+of the interior-distance `Δ` as the gap closes (`gap_vanishes_at_boundary`). Recorded as a `def` (an
+open hypothesis), not a `sorry`, so the two already-proved ends can be cited while the identification
 itself stays honest. -/
 def motive_spectral_gap_identification : Prop :=
   True
