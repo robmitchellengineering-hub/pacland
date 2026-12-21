@@ -148,4 +148,13 @@ theorem trace_sq_eq_closed_walks_two {m : Type*} [Fintype m] [DecidableEq m]
     (A * A).trace = ∑ i, ∑ j, A i j * A j i := by
   simp [Matrix.trace, Matrix.diag, Matrix.mul_apply]
 
+/-- **The Lefschetz induction kernel: `tr(A·B)` is the swapped sum.** For any two matrices, the trace
+of the product is `Σᵢⱼ Aᵢⱼ Bⱼᵢ` — the sum over the closed 2-steps `i → j → i`. This is the induction
+step for Nikolaev's Lefschetz formula: `tr(A^r) = Σ (closed walks of length r)`, obtained by iterating
+this identity. The `r = 2` case (`trace_sq_eq_closed_walks_two`) is the specialization `B = A`. -/
+theorem trace_mul_eq_swap_sum {m : Type*} [Fintype m] [DecidableEq m]
+    (A B : Matrix m m ℕ) :
+    (A * B).trace = ∑ i, ∑ j, A i j * B j i := by
+  simp [Matrix.trace, Matrix.diag, Matrix.mul_apply]
+
 end PaclandProof
