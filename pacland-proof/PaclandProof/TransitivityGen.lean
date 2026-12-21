@@ -525,6 +525,82 @@ theorem exists_reduce_to_e₀_fixing_e₁ {R : Type*} [Field R] (y₁ y₂ : l �
     cases i <;> simp [Matrix.fromBlocks_mulVec, e₁, Pi.single_apply, hcolinl, hVrow',
       Matrix.mulVec_zero, Matrix.one_mulVec, Matrix.zero_mulVec]
 
+/-- **`e₁ᵀ J y = y₁ default`**: pairing `e₁` against `J·(y₁,y₂)` reads off the first block's
+default coordinate. -/
+theorem e₁_dot_J_mulVec {R : Type*} [Field R] (y₁ y₂ : l → R) :
+    dotProduct (e₁ : (l ⊕ l) → R) ((J l R).mulVec (Sum.elim y₁ y₂)) = y₁ default := by
+  have hJy : (J l R).mulVec (Sum.elim y₁ y₂) = Sum.elim (-y₂) y₁ := by
+    rw [J, Matrix.fromBlocks_mulVec]
+    ext i; cases i <;> simp [Matrix.neg_mulVec, Matrix.one_mulVec, Matrix.zero_mulVec]
+  rw [hJy, dotProduct_comm]
+  simpa [e₁, mul_one] using (dotProduct_single (Sum.elim (-y₂) y₁) (1 : R) (Sum.inr default))
+
+/-- **General-n transitivity.** The symplectic group acts transitively on `{xᵀJy = 1}`: given
+`xᵀJy = 1`, there is a symplectic `S` with `S·x = e₁` and `S·y = e₀` (equivalently, `S⁻¹` carries the
+canonical pair to `(x,y)`). So all shadows are ONE orbit of ONE motive. -/
+theorem transitivity_gen {R : Type*} [Field R] [CharZero R]
+    (x y : (l ⊕ l) → R) (hN : dotProduct x ((J l R).mulVec y) = 1) :
+    ∃ S : Matrix (l ⊕ l) (l ⊕ l) R, S ∈ symplecticGroup l R ∧
+      S.mulVec x = (e₁ : (l ⊕ l) → R) ∧ S.mulVec y = (e₀ : (l ⊕ l) → R) := by
+  let x₁ : l → R := x ∘ Sum.inl
+  let x₂ : l → R := x ∘ Sum.inr
+  by_cases hx₂ : x₂ ≠ 0
+  · -- generic case: x₂ ≠ 0
+    obtain ⟨T₁, hT₁, hx⟩ := exists_reduce_to_e₁ x₁ x₂ hx₂
+    have hx' : T₁.mulVec x = (e₁ : (l ⊕ l) → R) := by
+      simpa [x₁, x₂] using hx
+    have hpair : dotProduct (e₁ : (l ⊕ l) → R) ((J l R).mulVec (T₁.mulVec y)) = 1 := by
+      rw [← hx']
+      exact Mitchell.pairing_invariant T₁ hT₁ x y ▸ hN
+    have hy₁ : (T₁.mulVec y ∘ Sum.inl) default = 1 := by
+      have h := e₁_dot_J_mulVec (T₁.mulVec y ∘ Sum.inl) (T₁.mulVec y ∘ Sum.inr)
+      have hdecomp : T₁.mulVec y = Sum.elim (T₁.mulVec y ∘ Sum.inl) (T₁.mulVec y ∘ Sum.inr) := by
+        funext i; cases i <;> rfl
+      rw [← hdecomp] at h
+      exact h.symm.trans hpair
+    obtain ⟨T₂, hT₂, hy₀, he₁⟩ := exists_reduce_to_e₀_fixing_e₁ (T₁.mulVec y ∘ Sum.inl) (T₁.mulVec y ∘ Sum.inr) hy₁
+    refine ⟨T₂ * T₁, (symplecticGroup l R).mul_mem hT₂ hT₁, ?_, ?_⟩
+    · rw [← Matrix.mulVec_mulVec, hx']
+      exact he₁
+    · rw [← Matrix.mulVec_mulVec]
+      simpa using hy₀
+  · -- x₂ = 0: swap with J
+    have hx₁ne : x₁ ≠ 0 := by
+      intro h
+      have hx₂eq : x₂ = 0 := not_ne_iff.mp hx₂
+      have hxzero : x = 0 := by
+        rw [show x = Sum.elim x₁ x₂ by funext i; cases i <;> rfl]
+        simp [h, hx₂eq]
+      have hN0 : dotProduct x ((J l R).mulVec y) = 0 := by
+        simp [hxzero]
+      rw [hN0] at hN
+      exact zero_ne_one hN
+    -- J x = (0, x₁), whose second block x₁ ≠ 0
+    have hJx : (J l R).mulVec x = Sum.elim (-x₂) x₁ := by
+      rw [J, Matrix.fromBlocks_mulVec]
+      ext i; cases i <;> simp [x₁, x₂, Matrix.neg_mulVec, Matrix.one_mulVec, Matrix.zero_mulVec]
+    obtain ⟨T₁, hT₁, hJx₁⟩ := exists_reduce_to_e₁ (-x₂) x₁ hx₁ne
+    have hJx₁' : T₁.mulVec ((J l R).mulVec x) = (e₁ : (l ⊕ l) → R) := by
+      simpa [hJx] using hJx₁
+    have hJ : (J l R) ∈ symplecticGroup l R := Mitchell.J_mem
+    have hpair : dotProduct (e₁ : (l ⊕ l) → R) ((J l R).mulVec (T₁.mulVec ((J l R).mulVec y))) = 1 := by
+      rw [← hJx₁']
+      exact Mitchell.pairing_invariant T₁ hT₁ ((J l R).mulVec x) ((J l R).mulVec y) ▸
+        (Mitchell.pairing_invariant (J l R) hJ x y ▸ hN)
+    have hy₁ : (T₁.mulVec ((J l R).mulVec y) ∘ Sum.inl) default = 1 := by
+      have h := e₁_dot_J_mulVec (T₁.mulVec ((J l R).mulVec y) ∘ Sum.inl) (T₁.mulVec ((J l R).mulVec y) ∘ Sum.inr)
+      have hdecomp : T₁.mulVec ((J l R).mulVec y) = Sum.elim (T₁.mulVec ((J l R).mulVec y) ∘ Sum.inl) (T₁.mulVec ((J l R).mulVec y) ∘ Sum.inr) := by
+        funext i; cases i <;> rfl
+      rw [← hdecomp] at h
+      exact h.symm.trans hpair
+    obtain ⟨T₂, hT₂, hy₀, he₁⟩ := exists_reduce_to_e₀_fixing_e₁ (T₁.mulVec ((J l R).mulVec y) ∘ Sum.inl) (T₁.mulVec ((J l R).mulVec y) ∘ Sum.inr) hy₁
+    refine ⟨T₂ * T₁ * (J l R), (symplecticGroup l R).mul_mem ((symplecticGroup l R).mul_mem hT₂ hT₁) hJ, ?_, ?_⟩
+    · rw [← Matrix.mulVec_mulVec, ← Matrix.mulVec_mulVec]
+      rw [hJx₁']
+      exact he₁
+    · rw [← Matrix.mulVec_mulVec, ← Matrix.mulVec_mulVec]
+      simpa using hy₀
+
 end GLBasisExtension
 
 end PaclandProof
