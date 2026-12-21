@@ -214,6 +214,79 @@ theorem e₁_pairing_e₀ {R : Type*} [CommRing R] :
   rw [J_mulVec_e₀_eq_e₁]
   simp [e₁, dotProduct_single]
 
+/-- **The tangent map of the orbit is surjective (full rank).** For every tangent vector
+`(δx, δy)` to the level set `{xᵀJy = 1}` at `(e₁, e₀)` — i.e. `δxᵀJe₀ + e₁ᵀJδy = 0` — there is a
+Lie-algebra element `X` (`XᵀJ + JX = 0`) with `X e₁ = δx` and `X e₀ = δy`. This is the hard "rank
+`= 4l−1`" half of the orbit-tangent proof of transitivity. -/
+theorem tangent_map_surjective {R : Type*} [Field R]
+    (δx δy : (l ⊕ l) → R)
+    (hT : dotProduct δx ((J l R).mulVec (e₀ : (l ⊕ l) → R)) +
+      dotProduct (e₁ : (l ⊕ l) → R) ((J l R).mulVec δy) = 0) :
+    ∃ X : Matrix (l ⊕ l) (l ⊕ l) R, Xᵀ * (J l R) + (J l R) * X = 0 ∧
+      X.mulVec (e₁ : (l ⊕ l) → R) = δx ∧ X.mulVec (e₀ : (l ⊕ l) → R) = δy := by
+  let δx₁ : l → R := fun i => δx (Sum.inl i)
+  let δx₂ : l → R := fun i => δx (Sum.inr i)
+  let δy₁ : l → R := fun i => δy (Sum.inl i)
+  let δy₂ : l → R := fun i => δy (Sum.inr i)
+  have hcons : δy₁ default + δx₂ default = 0 := by
+    have hx : dotProduct δx ((J l R).mulVec (e₀ : (l ⊕ l) → R)) = δx₂ default := by
+      rw [J_mulVec_e₀_eq_e₁]
+      simpa [δx₂, e₁, mul_one] using (dotProduct_single δx (1 : R) (Sum.inr default))
+    have hy : dotProduct (e₁ : (l ⊕ l) → R) ((J l R).mulVec δy) = δy₁ default := by
+      have hJδy : (J l R).mulVec δy = Sum.elim (-δy₂) δy₁ := by
+        rw [J, Matrix.fromBlocks_mulVec]
+        ext i; cases i <;> simp [δy₁, δy₂, Matrix.neg_mulVec, Matrix.one_mulVec, Matrix.zero_mulVec]
+      rw [hJδy, dotProduct_comm]
+      simpa [δy₁, e₁, mul_one] using (dotProduct_single (Sum.elim (-δy₂) δy₁) (1 : R) (Sum.inr default))
+    simpa [hx, hy, add_comm] using hT
+  let A : Matrix l l R := fun i j => if j = default then δy₁ i else if i = default then -δx₂ j else 0
+  let B : Matrix l l R := fun i j => if i = default then δx₁ j else if j = default then δx₁ i else 0
+  let C : Matrix l l R := fun i j => if i = default then δy₂ j else if j = default then δy₂ i else 0
+  let X : Matrix (l ⊕ l) (l ⊕ l) R := fromBlocks A B C (-Aᵀ)
+  have hB_symm : ∀ i j, B j i = B i j := by
+    intro i j
+    simp [B]
+    split_ifs <;> simp_all
+  have hC_symm : ∀ i j, C j i = C i j := by
+    intro i j
+    simp [C]
+    split_ifs <;> simp_all
+  refine ⟨X, ?_, ?_, ?_⟩
+  · -- XᵀJ + JX = 0 (B and C symmetric)
+    ext i j
+    cases i <;> cases j <;>
+      simp [X, J, Matrix.fromBlocks_multiply, Matrix.fromBlocks_add, sub_eq_add_neg,
+        Matrix.fromBlocks_transpose, hB_symm, hC_symm]
+  · -- X e₁ = δx
+    ext i
+    cases i with
+    | inl i =>
+        dsimp [X]
+        rw [Matrix.fromBlocks_mulVec]
+        simp [e₁, Pi.single, Matrix.mulVec_zero]
+        by_cases hi : i = default <;> simp [B, δx₁, Matrix.mulVec, dotProduct, Function.update_apply, hi]
+    | inr i =>
+        dsimp [X]
+        rw [Matrix.fromBlocks_mulVec]
+        simp [e₁, Pi.single, Matrix.mulVec_zero]
+        by_cases hi : i = default
+        · simp [A, δx₂, Matrix.mulVec, dotProduct, Function.update_apply, Matrix.transpose, hi]
+          exact (eq_neg_of_add_eq_zero_right hcons).symm
+        · simp [A, δx₂, Matrix.mulVec, dotProduct, Function.update_apply, Matrix.transpose, hi]
+  · -- X e₀ = δy
+    ext i
+    cases i with
+    | inl i =>
+        dsimp [X]
+        rw [Matrix.fromBlocks_mulVec]
+        simp [e₀, Pi.single, Matrix.mulVec_zero]
+        by_cases hi : i = default <;> simp [A, δy₁, Matrix.mulVec, dotProduct, Function.update_apply, hi]
+    | inr i =>
+        dsimp [X]
+        rw [Matrix.fromBlocks_mulVec]
+        simp [e₀, Pi.single, Matrix.mulVec_zero]
+        by_cases hi : i = default <;> simp [C, δy₂, Matrix.mulVec, dotProduct, Function.update_apply, hi]
+
 end CanonicalPair
 
 end PaclandProof
