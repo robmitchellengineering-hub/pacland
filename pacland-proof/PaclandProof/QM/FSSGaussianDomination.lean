@@ -691,7 +691,7 @@ theorem laplacian_symbol_1d (k i : ℝ) :
   have hsum : Real.cos (k * (i + 1)) + Real.cos (k * (i - 1)) = 2 * Real.cos (k * i) * Real.cos k := by
     rw [mul_add, mul_sub]
     rw [Real.cos_add, Real.cos_sub]
-    ring
+    ring_nf
   linarith
 
 /-- **`sin(2πn) = 0`** — the sine vanishes at every multiple of `2π`, from its `2π`-periodicity and
@@ -980,7 +980,7 @@ theorem wilson_kernel_covariance {m : ℕ} (θ : Fin m → ℝ) (β : ℝ) (i j 
     wilsonKernel (fun k => θ k + t) β i j = wilsonKernel θ β i j := by
   simp only [wilsonKernel]
   congr 1
-  ring
+  ring_nf
 
 /-- **The OS axioms OS1–OS4 for the Wilson kernel, assembled.** OS1 (covariance, `wilson_kernel_covariance`),
 OS2 (symmetry, `wilson_kernel_symmetric`), OS3 (reflection positivity, `wilson_kernel_posdef`), OS4

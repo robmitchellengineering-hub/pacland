@@ -391,7 +391,7 @@ theorem gaussian_moment_eq_one :
       filter_upwards with x
       ring_nf
     · have hfun : (fun x : ℝ => x ^ 2 * Real.exp (-(x ^ 2) / 2)) = fun x : ℝ => x ^ 2 * Real.exp (-(1 / 2 : ℝ) * x ^ 2) := by
-        ext x; congr 1; ring
+        ext x; congr 1; ring_nf
       simpa [hfun] using (integrable_rpow_mul_exp_neg_mul_sq (b := (1 / 2 : ℝ)) (by norm_num) (s := (2 : ℝ)) (by norm_num))
     · have hfun : (fun x : ℝ => Real.exp (-(x ^ 2) / 2)) = fun x : ℝ => Real.exp (-(1 / 2 : ℝ) * x ^ 2) := by
         ext x; congr 1; ring

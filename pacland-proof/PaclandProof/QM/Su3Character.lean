@@ -108,7 +108,7 @@ lemma abs_exp_sub_exp (θ φ : ℝ) :
   rw [hfac]
   rw [norm_mul]
   rw [su3_exp_unit_norm a, one_mul]
-  rw [show Complex.exp (Complex.I * b) - Complex.exp (-(Complex.I * b)) = Complex.exp ((b : ℂ) * Complex.I) - Complex.exp (-((b : ℂ) * Complex.I)) by ring]
+  rw [show Complex.exp (Complex.I * b) - Complex.exp (-(Complex.I * b)) = Complex.exp ((b : ℂ) * Complex.I) - Complex.exp (-((b : ℂ) * Complex.I)) by ring_nf]
   rw [exp_mul_I_sub_exp_neg_mul_I b]
   rw [norm_mul]
   rw [show ‖(2 : ℂ) * Complex.I‖ = 2 by norm_num [Complex.norm_I]]

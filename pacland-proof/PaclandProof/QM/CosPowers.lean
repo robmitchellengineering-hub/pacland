@@ -68,7 +68,7 @@ theorem cos_product_posdef {m : ℕ} (θ φ : Fin m → ℝ) :
   have heq : (fun i j => Real.cos (θ i - θ j) * Real.cos (φ i - φ j)) = fun i j => (1 / 2) * (Real.cos ((θ i + φ i) - (θ j + φ j)) + Real.cos ((θ i - φ i) - (θ j - φ j))) := by
     funext i j
     rw [cos_mul_cos]
-    ring
+    ring_nf
   rw [heq]
   exact posdef_smul (fun i j => Real.cos ((θ i + φ i) - (θ j + φ j)) + Real.cos ((θ i - φ i) - (θ j - φ j))) (1 / 2) (by norm_num) hsum
 
