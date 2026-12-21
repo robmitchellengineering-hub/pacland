@@ -366,3 +366,21 @@ separation (angular distance `acos(a/(2√q))` for the elliptic curve) and the r
 `exp(−s·δ/|t|)` contraction. (3) Then test whether arithmetic supplies a UNIFORM non-vacuum arc
 exclusion comparable to the actual centred Wilson sector. (4) Record any obstruction; do not
 impose the target contraction as a bridge assumption.
+
+### 23.4 The arithmetic chord separation is NOT uniform — the decisive test is blocked at the source
+**Status:** numerical + established theory (Sato–Tate); a falsifier of the *naive* chord-separation route, not of H.
+
+The chord-separation transfer (PR #742) is a sound CONDITIONAL reduction, but its hypothesis — a
+UNIFORM arithmetic chord separation `δ` from `1` on the non-vacuum sector — is not met by the
+Frobenius data. For `y²=x³+x+1`, the rescaled Frobenius eigenvalues have eigenphase
+`θ_p = acos(a_p/(2√p))`. Computed over primes `p<200` (excluding bad reduction 2, 31), the chord
+`2 sin(θ_p/2)` ranges down to **0.3779** (at `p=167`, `a_p=24`), and the angles are
+equidistributed in `[0,π]` by Sato–Tate — so the chord from `1` is **not** uniformly bounded away
+from `0`; it accumulates at `0`. Hence no uniform `δ>0` can be read off the bare Frobenius spectrum.
+
+This is the handoff §22.2 caveat made concrete ("eigenphase 1 on the centred sector defeats this
+route"). The decisive test therefore needs something *stronger than* the bare modulus-one Frobenius:
+a genuinely compatible unitary family `U_j = exp(i·t_j·D)` (§22.4), a graded/supertrace sector
+separation, or an explicit arithmetic–gauge comparison that excludes the near-1 eigenphases as
+vacuum. The chord-separation kernel is correct and stays in the tower; the missing uniform arc
+exclusion is the real open rung, and it is NOT supplied by RH-for-curves/Hasse–Weil alone.
