@@ -483,6 +483,48 @@ theorem lower_shear_mem {R : Type*} [Field R] (Y : Matrix l l R) (hY : Y.IsSymm)
   rw [hY]
   simp
 
+/-- **Reduce `y = (y₁, y₂)` to `e₀` while fixing `e₁`.** The `Sp(2l−2)`-stabilizer step: with
+`y₁ default = 1`, the diagonal `diag U (U⁻¹)ᵀ` (U from `exists_reduce_first_block`) reduces `y₁ → e₀`,
+then the lower shear `fromBlocks 1 0 X 1` (X symmetric, `X·e₀ = −(U⁻¹)ᵀ·y₂`) eliminates `y₂`. The
+composition fixes `e₁`. -/
+theorem exists_reduce_to_e₀_fixing_e₁ {R : Type*} [Field R] (y₁ y₂ : l → R) (hy : y₁ default = 1) :
+    ∃ S : Matrix (l ⊕ l) (l ⊕ l) R, S ∈ symplecticGroup l R ∧
+      S.mulVec (Sum.elim y₁ y₂) = (e₀ : (l ⊕ l) → R) ∧
+      S.mulVec (e₁ : (l ⊕ l) → R) = (e₁ : (l ⊕ l) → R) := by
+  obtain ⟨U, hUcol, hUrow, hUdet⟩ := exists_reduce_first_block y₁ hy
+  have hUV : Uᵀ * (U⁻¹)ᵀ = 1 := by
+    rw [← Matrix.transpose_mul (U⁻¹) U, Matrix.nonsing_inv_mul U hUdet, Matrix.transpose_one]
+  have hVrow : ((U⁻¹)ᵀ).mulVec (Pi.single default 1) = Pi.single default 1 := by
+    have h := congrArg (fun z => ((U⁻¹)ᵀ).mulVec z) hUrow
+    rw [Matrix.mulVec_mulVec, ← Matrix.transpose_mul U (U⁻¹), Matrix.mul_nonsing_inv U hUdet,
+      Matrix.transpose_one, Matrix.one_mulVec] at h
+    exact h.symm
+  have hdiag : fromBlocks U 0 0 (U⁻¹)ᵀ ∈ symplecticGroup l R := Mitchell.diag_mem U (U⁻¹)ᵀ hUV
+  obtain ⟨X, hXsymm, hXcol⟩ := exists_symm_first_col (-((U⁻¹)ᵀ).mulVec y₂)
+  have hlower : fromBlocks (1 : Matrix l l R) 0 X 1 ∈ symplecticGroup l R := lower_shear_mem X hXsymm
+  let S : Matrix (l ⊕ l) (l ⊕ l) R := fromBlocks (1 : Matrix l l R) 0 X 1 * fromBlocks U 0 0 (U⁻¹)ᵀ
+  have hS : S ∈ symplecticGroup l R := (symplecticGroup l R).mul_mem hlower hdiag
+  have hcol : Matrix.col (1 : Matrix l l R) default = Pi.single default 1 := by
+    ext i
+    by_cases hi : i = default <;> simp [Matrix.col_apply, Pi.single, hi]
+  refine ⟨S, hS, ?_, ?_⟩
+  · dsimp [S]
+    rw [← Matrix.mulVec_mulVec]
+    simp [Matrix.fromBlocks_mulVec, hUcol, hXcol, e₀, hcol, Matrix.one_mulVec, Matrix.zero_mulVec]
+  · dsimp [S]
+    rw [← Matrix.mulVec_mulVec]
+    have hcolinl : (fromBlocks U 0 0 (U⁻¹)ᵀ).col (Sum.inr default) ∘ Sum.inl = 0 := by
+      funext a
+      simp [Matrix.col_apply, Matrix.fromBlocks_apply₁₂]
+    have hVrow' : ∀ val, U⁻¹ default val = (Pi.single default 1 : l → R) val := by
+      intro val
+      have h := congrArg (fun z => z val) hVrow
+      simpa [Matrix.mulVec, dotProduct, Matrix.transpose_apply, Pi.single_apply,
+        Finset.sum_ite_eq'] using h
+    ext i
+    cases i <;> simp [Matrix.fromBlocks_mulVec, e₁, Pi.single_apply, hcolinl, hVrow',
+      Matrix.mulVec_zero, Matrix.one_mulVec, Matrix.zero_mulVec]
+
 end GLBasisExtension
 
 end PaclandProof
