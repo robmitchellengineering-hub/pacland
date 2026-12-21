@@ -248,11 +248,11 @@ CATALOG: dict[str, dict] = {    "chsh": {
         "why": "no linear invariant, no cubic invariant, only N² at quartic — the invariant ring has a single generator (Weyl's FFT, degrees 1–4 machine-checked).",
     },    "completeness": {
         "claim": "no exact invariant selector can single out a vacuum (the tadpole is complete)",
-        "theorem": "Transitivity.transitivity_n1 + Transitivity.symp_iff_det_eq_one",
+        "theorem": "TransitivityGen.transitivity_gen + Transitivity.transitivity_n1 + Transitivity.symp_iff_det_eq_one",
         "falsifier": "a second exact, duality-invariant selector",
         "oracle": ["kernel-checked (Lean)"],
         "verdict": "FORCED",
-        "why": "SᵀJS = det S · J, so symplectic ⟺ det 1, and {xᵀJy = 1} is one SL(2) orbit — the no-go on exact invariant selectors.",
+        "why": "Sp(2l) acts transitively on {xᵀJy = 1} (general-n, kernel-checked: xᵀJy = 1 ⟹ ∃S, S·x = e₁ ∧ S·y = e₀) — every shadow is ONE orbit of ONE motive; the no-go on exact invariant selectors. (n=1: SᵀJS = det S · J ⟹ symplectic ⟺ det 1.)",
     },    "matchgate-seed": {
         "claim": "matchgate amplitudes are Pfaffians — the full even/odd split kernel-checked (2×2 and 4×4 Pf² = det, odd-dim det = 0)",
         "theorem": "QM.Matchgate.det_antisymm_sign + QM.Matchgate.pfaffian2_sq_eq_det + QM.Matchgate.pfaffian4_sq_eq_det + QM.Matchgate.pfaffian6_sq_eq_det + QM.Matchgate.det_antisymm_odd_eq_zero + QM.PfaffianRec.pfaffian_rec_2 + QM.PfaffianRec.pfaffian_rec_4 + QM.PfaffianRec.pfaffian_sq_eq_det_2 + QM.PfaffianRec.pfaffian_sq_eq_det_4 + QM.PfaffianRec.pfaffian_transform_2",
