@@ -2,6 +2,7 @@ import Mathlib.NumberTheory.LegendreSymbol.QuadraticReciprocity
 import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.NumberTheory.Real.Irrational
 import Mathlib.NumberTheory.Zsqrtd.Basic
+import Mathlib.RingTheory.Algebraic.Defs
 
 /-!
 # The mod-5 linkage — the number↔geometry dictionary, first kernel-checked seed
@@ -437,5 +438,17 @@ theorem card_sq_eq_one_add_legendre (q : ℕ) [Fact q.Prime] (hq2 : q ≠ 2) (a 
     · rw [card_sq_nonsquare q hsq]
       rw [(legendreSym.eq_neg_one_iff (p := q) (a := a)).mpr hsq]
       norm_num
+
+/-- **The golden ratio φ is algebraic over ℚ** — a root of `x² − x − 1`. This is the 0-dimensional
+case of the period/shadow story: a period of a 0-dimensional motive is algebraic (the seed of ATG's
+"period bounds"). -/
+theorem goldenRatio_isAlgebraic : IsAlgebraic ℚ (goldenRatio : ℝ) := by
+  refine ⟨Polynomial.X ^ 2 - Polynomial.X - 1, ?_, ?_⟩
+  · intro hp
+    have h := congrArg (fun p : Polynomial ℚ => p.coeff 2) hp
+    norm_num [Polynomial.coeff_sub, Polynomial.coeff_X_pow, Polynomial.coeff_X, Polynomial.coeff_C, Polynomial.coeff_one] at h
+  · have haeval : Polynomial.aeval (goldenRatio : ℝ) (Polynomial.X ^ 2 - Polynomial.X - 1 : Polynomial ℚ) = 0 := by
+      simp [goldenRatio_sq]
+    exact haeval
 
 end PaclandProof
