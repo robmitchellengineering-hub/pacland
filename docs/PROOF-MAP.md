@@ -29,6 +29,8 @@ In (34) the normalized rows of the coupled ground-state transfer share the facto
 
 For each preassigned finite block size and each group, the faithful direct sum on page 30 rescales the normalized trace metric and the adjoint Casimir reciprocally. Choose it once before construction. The resulting estimate (39) controls a conditional variance for every such block. One cannot let the representation vary along the extraction or infer control of a normalized sum of growing support. The source guide records the precise paper and Lean boundaries.
 
+On the actual periodic trace use the initial blank interval from (17) before estimating the second level. With b = floor(m/8), the insertion A = S^b U absorbs the output weight t_k^(-2b) in Jensen's inequality. Shortening the four sides successively bounds the loss by two cubic pressures at the same coupling. Theorem 32 controls W_L(D_C A) including every band. In (48) the level-zero scalar difference must be combined with the integral of mean plaquette cost because the two periods may use different bare couplings. A small fluctuation would still leave (I−D_C)A to treat in (27). These arguments are on pages 36–39.
+
 For the original strictly ordered point words, the external hot-vector identity plus the forward-cone condition gives a joint Schwartz representative. Pages 32–34 derive (42) on the same ordered Wilson measures. Proposition 29 uses `QM.WilsonReturns.ordered_band_quadratic` to check the same quadratic order with a larger constant directly from three finite moments and the heat input. Equation (42) gives M_w times the square of the energy cutoff. For any fixed cutoff this is not a vanishing bound. Equal times enter by density only. Neither the Fourier argument nor the application to the external project is currently checked in PACLAND Lean.
 
 ## Which results cover every G?
@@ -48,7 +50,7 @@ For the original strictly ordered point words, the external hot-vector identity 
 | `QM.clay_millennium_complete_generalG` | An arbitrary group H for the measure and a separate label g for the scalar expression | The type has no identification of the Hamiltonian for H with that scalar. |
 | `QM.CosineTests.spectrum_of_boundary_readings` | Independent of group classification | Spectral inclusion for the supplied operators, conditional on matched data and a strict estimate. |
 
-**What remains for each G.** Keep the group arbitrary and use the same constructed theory throughout. A proof may choose its physical time and strict coefficient separately for each group. They must work for every test combination of that theory. A common bound across groups is unnecessary. The phase-average argument on pages 5–7 is sufficient. Directly treating one qualifying phase per group could also suffice. The external Lean declarations were inspected at the pinned revision and are outside the local 32-declaration check.
+**What remains for each G.** Keep the group arbitrary and use the same constructed theory throughout. A proof may choose its physical time and strict coefficient separately for each group. They must work for every test combination of that theory. A common bound across groups is unnecessary. The phase-average argument on pages 5–7 is sufficient. Directly treating one qualifying phase per group could also suffice. The external Lean declarations were inspected at the pinned revision and are outside the local 35-declaration check.
 
 ## How the existing PACLAND calculations fit
 

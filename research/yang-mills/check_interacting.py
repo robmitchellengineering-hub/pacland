@@ -67,7 +67,42 @@ def check_periodic():
     return count
 
 
+def check_blank_margin():
+    """Test the output cancellation in (47) before the cubic comparison."""
+    import numpy as np
+    rng = np.random.default_rng(221226)
+    count = 0
+    for size, b in product((2, 4, 7), (1, 2)):
+        for _ in range(8):
+            y = rng.uniform(.1, 1, (size, size))
+            S = y @ y.T + np.eye(size)
+            t, V = np.linalg.eigh(S)
+            S /= t[-1]
+            t /= t[-1]
+            h = V[:, -1]
+            D = np.eye(size) - np.outer(h, h)
+            c = 1/(1-t[-2]**2)
+            m, M = 8*b, 32*b
+            L = M - 2*m
+            U = np.linalg.matrix_power(S, m-b) * np.exp(2j*np.pi*rng.random(S.shape))
+            A = np.linalg.matrix_power(S, b) @ U
+            Z = np.sum(t**M)
+            weights = abs(V.T @ A @ V)**2 * t**L / Z
+            R = weights.sum()
+            loss = (weights * (1-t[:, None]**2)).sum()
+            removed = (weights * t[:, None]**(-2*b)).sum()
+            ratio = np.sum(t**(M-2*b))/Z
+            assert abs(removed - (abs(V.T @ U @ V)**2 * t**L).sum()/Z) < 1e-10
+            assert removed <= ratio + 1e-10
+            W = (abs(V.T @ D @ A @ V)**2 * t**L).sum()/Z
+            assert W <= 2*c*loss + 1e-10
+            assert loss <= R*np.log(ratio/R)/b + 1e-10
+            count += 1
+    return count
+
+
 if __name__ == "__main__":
+    print(check_blank_margin(), "blank interval and thermal trace checks")
     print(check_response(), "exact periodic comparisons")
     print(check_rows(), "exact row comparisons and three equality cases")
     print(check_periodic(), "finite matrix form and band checks")

@@ -1074,7 +1074,12 @@ def classify(name: str) -> str:
     ]
     if callable(e.get("simulate")):
         v = e["simulate"]()
-        if isinstance(v, str):
+        if (isinstance(v, tuple) and len(v) == 2
+                and isinstance(v[1], str)):
+            # Lattice diagnostics return (passed, detail), not a CHSH value.
+            label = "passed" if v[0] else "failed or inconclusive"
+            lines.append(f"  simulate:   finite test {label} — {v[1]}")
+        elif isinstance(v, str):
             lines.append(f"  simulate:   {v}")
         else:
             lines.append(f"  simulate:   {v:.6f}  (Phantom, live)  — 2√2 = {2 * math.sqrt(2):.6f}")

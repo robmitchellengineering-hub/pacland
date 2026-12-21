@@ -13,7 +13,9 @@ Start with the [connected proof map](PROOF-MAP.md) and [integrated manuscript](Y
 
 **Original preparations.** Lemma 25 through Theorem 28 on pages 32–34 use the external commutator bound and joint fields to estimate (27) directly. The resulting (42) is on paper. Page 35 verifies the transport at quadratic order with a larger constant from moment convergence and the heat input. In `WilsonEstimate` follow `band_wide` → `ordered_band_heat` → `ordered_band_quadratic`. The auxiliary separation is chosen before all three limits. Strictly ordered words are sufficient for the dense span.
 
-[Reproducible 32-declaration audit](CLAY-REVERSE-AUDIT.md) · [source guide](INTEGRATED-PAPER-SOURCES.md) · [checkpoint record](../research/yang-mills/RECOVERY.md)
+**Thermal comparison.** Pages 36–39 apply (35) to the entire local fluctuation of (17). The bare pressure on two cubes at the same coupling bounds the excited input. The inverse terminal vector and the full section bounds in [the source guide](INTEGRATED-PAPER-SOURCES.md) control the insertion cost. Equations (45)–(48) are on paper. The vacuum correction in (48) and the collective part left by (47) remain to be controlled.
+
+[Reproducible 35-declaration audit](CLAY-REVERSE-AUDIT.md) · [source guide](INTEGRATED-PAPER-SOURCES.md) · [checkpoint record](../research/yang-mills/RECOVERY.md)
 
 ## Historical record
 

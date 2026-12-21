@@ -780,3 +780,25 @@ Parent `fec22a26cf63e2f11ce9ca95e36d6e63525852d7`
 - **Resume** Derive and test the correction using History.partition_eq and FullVolume.strips. Include the thermal estimate in the integrated paper.
 
 Monitored files `research/yang-mills/RECOVERY.md`, `research/yang-mills/INTERACTING-ESTIMATE.md`, `docs/INTEGRATED-PAPER-SOURCES.md`, `web/index.json`, `src/pacland/sextant.py`, `tests/test_yang_mills_audit.py`, `web/sextant.html`, `docs/REVIEW-MAP.md`, `src/pacland/clay_reverse_audit.py`, `docs/CLAY-REVERSE-AUDIT.md`, `pacland-proof/CheckPaper.lean`.
+
+### 2026-12-21T11:09:08+00:00 · review/ym-selected-wilson-49dbaf96-dec21
+
+Parent `ee7fec60951198670443fb9bb6f6124a8935c2c2`
+
+**Timed recovery copy.** In progress. No verification or new result is implied.
+Use the most recent substantive entry for findings and open work.
+Review this commit with `git show --stat` and rerun checks on unfinished files.
+
+Monitored files `research/yang-mills/RECOVERY.md`, `research/yang-mills/INTERACTING-ESTIMATE.md`, `pacland-proof/PaclandProof/QM/WilsonEstimate.lean`, `pacland-proof/CheckWilsonEstimate.lean`, `pacland-proof/PaclandProof.lean`, `docs/INTEGRATED-PAPER-SOURCES.md`, `web/index.json`, `docs/YANG-MILLS-INTEGRATED.tex`, `docs/YANG-MILLS-INTEGRATED.pdf`, `research/yang-mills/check_interacting.py`, `docs/PROOF-MAP.md`, `docs/TOWER-INDEX.md`, `src/pacland/sextant.py`, `tests/test_yang_mills_audit.py`, `web/sextant.html`, `docs/REVIEW-MAP.md`, `src/pacland/clay_reverse_audit.py`, `docs/CLAY-REVERSE-AUDIT.md`.
+
+### 2026-12-21T15:29:08+00:00 · review/ym-selected-wilson-49dbaf96-dec21
+
+Parent `4ba207428edff930fc163c934aedec178bafdfa3`
+
+- **Completed** Complete the output-margin calculation and recover the 41-page draft after the environment stopped
+- **Finding** Theorem 32 uses b empty steps in the actual insertion to control the local fluctuation across every band. Proposition 33 gives the exact coupling correction to the two-volume scalar difference up to bounded terms. See pages 36–39, (45)–(48) and the existing tower. The 21 December manuscript is preserved.
+- **Checks** 41 pages rendered and 30 links. 65 tests passed including the Sextant diagnostic formatting repair. 107 verdicts agree, 48 new thermal matrix checks passed. The prior inverse eigenvalue simulation failed to reach tolerance and carries no proof weight. Lean focused build and replay of WilsonEstimate succeeded, 21 declarations and 35 paper audit entries checked. Full PaclandProof build interrupted after 9186 of 9217 tasks. The external build was not repeated.
+- **Outstanding** The thermal pressure cancellation requires a quantitative estimate. The complementary collective component can still carry low-energy weight. The strict interval (27) is open. The last four equations are on paper.
+- **Resume** Compare incoming user updates with Proposition 33 on page 39 and the collective residual on page 38. Resume lake build PaclandProof from pacland-proof. GitHub snapshot 1c549fa3 corresponds to local ee7fec60. Compare the latest branch tree before changing any ref.
+
+Monitored files `research/yang-mills/RECOVERY.md`, `docs/YANG-MILLS-INTEGRATED.tex`, `docs/YANG-MILLS-INTEGRATED.pdf`, `docs/INTEGRATED-PAPER-SOURCES.md`, `docs/PROOF-MAP.md`, `docs/TOWER-INDEX.md`, `research/yang-mills/INTERACTING-ESTIMATE.md`, `research/yang-mills/check_interacting.py`, `web/index.json`.

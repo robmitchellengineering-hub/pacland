@@ -70,3 +70,12 @@ def test_integrated_wilson_results_are_scoped_and_registered():
     assert "Equation (27) remains open" in sextant.CATALOG["ym-wilson-bands"]["why"]
     assert sextant.CATALOG["ym-millennium"]["verdict"] == "IRREDUCIBLE"
     assert sextant.CATALOG["ym-millennium"]["theorem"] == sextant.CATALOG["ym-wilson-bands"]["theorem"]
+
+
+@pytest.mark.parametrize("passed,label", [(True, "passed"), (False, "failed or inconclusive")])
+def test_lattice_diagnostics_are_not_formatted_as_chsh(monkeypatch, passed, label):
+    name = "ym-orbifold-curvature"
+    monkeypatch.setitem(sextant.CATALOG[name], "simulate", lambda: (passed, "finite sample"))
+    message = sextant.classify(name)
+    assert f"finite test {label} — finite sample" in message
+    assert "2√2" not in message

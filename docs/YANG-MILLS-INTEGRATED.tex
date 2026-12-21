@@ -73,8 +73,8 @@ a local comparison controls the coupled transfer. The strict bound
 \lead{Reading guide} Pages 2--6 fix the theory and the target.
 Pages 7--12 distinguish the clocks and couple the links. Pages 13--20
 derive the selected-phase test. Pages 21--31 examine the interacting
-estimates. Pages 32--35 return to the original words. Page 36 gives
-the physical interpretation.
+estimates. Pages 32--35 return to the original words. Pages 36--39
+bound the thermal contribution. Page 40 gives the physical meaning.
 
 \chapterpage{01}{THE COMMON LAW}{Follow one square}
 Start with an arbitrary compact simple Lie group $G$. Choose a faithful
@@ -1521,7 +1521,172 @@ prove these steps. Page 34 supplies the heat input on paper.
 Smaller $u$ makes the bound smaller. Equation (27) needs zero
 weight at \emph{fixed} positive $u$ throughout a common interval.}
 
-\chapterpage{35}{THE PHYSICS}{Listen for the quietest note}
+\chapterpage{35}{THE FINITE BOX}{A shorter circle without a new theory}
+Can the second level in (36) be controlled with observables already
+in the construction? We can bound its contribution using two cubic
+partition functions. A blank interval at the start of (17) lets us
+control the whole output norm at once.
+
+Write $\mathcal Z_B(d_0,d_1,d_2,d_3)$ for the raw Wilson partition
+function with periodic lengths $d_i$ in lattice units. Here raw means
+probability Haar and the weight $e^{-B S_d}$ in (1), with no
+normalisation of the kinetic convolution. Put
+\[
+ F_d(B)=d^{-4}\log\mathcal Z_B(d,d,d,d).
+\]
+Fix $q<p$, $K=P_qm$, $M=P_pm$ and $B=B_{N,p}$. For any integer
+$K\le d<M$ and $S$ on the spatial $M$ box as in (19), set
+$\Delta=KM^3(F_K(B)-F_M(B))$.
+
+\lead{Lemma 30. The cost of shortening time}
+\[
+ 0\le \log\frac{\Tr S^d}{\Tr S^M}
+ \le \log\frac{\Tr S^K}{\Tr S^M}\le \Delta .
+ \tag{45}
+\]
+
+\lead{Proof} The two lower comparisons follow from $0\le S\le I$.
+For the upper comparison take the transfer $Q_{\rm raw}$ in the time
+direction. Restoring the scalar per step leaves $S$ unchanged. Since
+$\|Q_{\rm raw}\|^M\le\Tr Q_{\rm raw}^M$, the log ratio is at most
+\[
+ \log\mathcal Z_B(K,M,M,M)-\frac KM\log\mathcal Z_B(M,M,M,M).
+\]
+For fixed transverse lengths, slicing along \emph{any} axis gives a
+positive transfer $T$ by the same Haar projection and character
+argument as on page 9. Thus $(\Tr T^j)^{1/j}$ decreases with integer
+$j\ge2$, by monotonicity of the sequence norms of its eigenvalues.
+The log partition per site can only increase when shortening a side.
+Shorten each remaining side from $M$ to $K$ in turn. This proves
+(45). All four changes are at a single bare coupling. \hfill$\square$
+
+\panel{\lead{Why a cube?} The external source gives cubic boxes.
+A rectangular partition function was needed to estimate the trace.
+Inequality (45) puts both ends of the comparison back on cubes.}
+
+\chapterpage{36}{THE ACTUAL INSERTION}{How large can the measured field become?}
+\lead{Lemma 31. Size of an insertion}
+Fix a finite preparation $u$ in (17). For each fixed $p$ and all
+sufficiently fine meshes take $b=\lfloor m/8\rfloor$. We can write
+$A=S^b U$ with
+\[
+ |U(x,y)|\le\Lambda S^{m-b}(x,y),\qquad
+ \Lambda\ge1,\quad \log\Lambda=O_{u,p}(\log m).
+ \tag{46}
+\]
+
+\lead{Proof} The stencil and the margins in Lemma 9 leave the first $b$
+steps empty. Integrate the remaining slab as on page 15, using
+$\Lambda=\max(1,\|A_u\|_\infty)$. The issue is the size of the
+renormalised tokens. For a fixed label of degree $d$, [3],
+\href{\src/YM/Source/Insertion.lean}{\name{initial}}, gives $m^d$ times
+the linear section on the inverse terminal vector, scaled by inverse
+powers of the threshold. By
+\href{\src/YM/Work/D01.lean}{\name{terminal\_ball}} the inverse
+terminal vector has norm $\le m^\epsilon$ eventually for each
+$\epsilon>0$, uniformly in $p$. The coefficient space has fixed
+finite dimension. By \name{Calendar.threshold} its inverse scale
+is at most $\sqrt{\widehat B_N}=O(\sqrt{1+\log m})$, since the
+monitor is at least one. For the section, use
+\href{\src/YM/Extra/WILSON_STARTUP/SourceInk.lean}{\name{whole\_scaled}}
+on all configurations. The power of the inverse threshold is bounded
+by a fixed sum of grades. Consequently each token is bounded by
+$m^{d+o(1)}$ up to a fixed factor. The number of grid tuples
+in a compact test support is $O(m^{4\ell})$, paid for by the mesh
+factor in (17). Sum the finitely many terms. \hfill$\square$
+
+\lead{Theorem 32. A norm bound on the periodic insertion}
+Let $R=W_L(A)$ and $D_C$ be as on page 28. Then
+\[
+ W_L(D_C A)\le
+ \frac{2c_D}{b}\left[R(\Delta+2\log\Lambda)+e^{-1}\right].
+ \tag{47}
+\]
+The same estimate bounds every band of $D_C A$ simultaneously.
+There is no constant depending on the distance to either endpoint.
+
+\chapterpage{37}{THE TWO LEVELS}{Charge the output to its own margin}
+\lead{Proof of Theorem 32} Write $Z=\Tr S^M$. If $R=0$, all columns
+that contribute have zero norm. Otherwise put probability weights
+$t_i^L |A_{ki}|^2/(ZR)$ on $(k,i)$. There is no mass with $t_k=0$
+since $A=S^b U$. From $D_C^2\le2c_D(I-S^2)$ and Jensen,
+\[
+ W_L(D_C A)
+ \le 2c_D R\,\mathbb E(1-t_k^2)
+ \le \frac{2c_D R}{b}\log\mathbb E(t_k^{-2b}).
+\]
+The key cancellation is on the output index. After using the $b$
+empty steps, we have
+\[
+ \begin{aligned}
+ R\,\mathbb E(t_k^{-2b})&\le Z^{-1}\Tr(S^L U^*U)\\
+ &\le\Lambda^2 Z^{-1}\Tr S^{M-2b}
+ \le\Lambda^2 e^\Delta .
+ \end{aligned}
+\]
+The middle inequality expands the trace in position kernels, uses
+(46) twice and glues the resulting positive kernels. This is a bound
+on an integral, without an operator ordering of $U$ and $S^{m-b}$.
+For the last step $M-2b\ge K$, since the periods are distinct multiples
+of four. Apply $-R\log R\le1/e$ to obtain (47). \hfill$\square$
+
+\lead{Consequence at fixed $p$}
+On the representation of Corollary 24 we have $c_D=O(m^{1-\delta})$.
+For fixed $w,j$ the limit in $N$ of the zeroth reading is finite at
+the admitted periods. Thus if $\Delta=o(m^\delta)$ there, the norm
+in (47) tends to zero. By the triangle inequality the square roots
+of all band weights then change by $o(1)$ upon replacing $A$ by
+$(I-D_C)A$. The statement allows $C$ to depend on the box.
+
+\panel[clay]{\lead{What survives} Even perfect control of this local
+fluctuation leaves $(I-D_C)A$. It can still carry a collective
+low-energy excitation. No conclusion about (27) follows from
+dropping that term.}
+
+\chapterpage{38}{THE VACUUM TERM}{The number that cancelled comes back}
+Normalising a Wilson expectation cancels an additive constant in
+the action. Comparing two partition functions brings that constant
+back. Which comparison must we make?
+
+\lead{Proposition 33. The correction at the actual coupling}
+At level zero write $v_{N,p}$ for \name{Rep.v} and put
+$B_p=B_{N,p}$. Let $e_K(t)$ be the mean of the normalised Wilson
+action $S_d$ per site on the $K$ cube at coupling $t$. At fixed $p,q$,
+\[
+ \frac{\Delta}{P_q P_p^3}
+ =v_{N,q}-v_{N,p}
+    -m^4\int_{B_q}^{B_p} e_K(t)\,dt + O_{p,q}(1).
+ \tag{48}
+\]
+
+\lead{Proof} At each period $p$, \name{History.partition\_eq}
+in [3] identifies the fine partition with the integral of the
+level-zero density. Removing its constant factor gives
+\[
+ \log\mathcal Z_{B_p}(M,M,M,M)
+   =P_p^4 v_{N,p}+\log I_{N,p}.
+\]
+Here $I_{N,p}$ is \name{FullVolume.stripped} at level zero.
+\href{\src/YM/FullVolume/Scalar.lean}{\name{saved}} bounds it below
+by a positive constant for fixed $p$. For the upper bound use
+\href{\src/YM/Vac/Shelter.lean}{\name{Rep.exponent\_hi}} and
+\href{\src/YM/SectorNext/VACUUM_NORMALIZATION/Covered.lean}{\name{gas\_le\_one}}.
+The forced allowance is at most one. All remaining level-zero
+budgets are fixed, as is the coupling by \name{Selected.reaches}.
+Hence $\log I_{N,p}=O_p(1)$. Apply this also at $q$. Differentiating
+the finite integral gives $F'_K(t)=-e_K(t)$ by boundedness.
+Substitution into (45)'s definition of $\Delta$ proves (48).
+\hfill$\square$
+
+\panel[clay]{\lead{The unresolved cancellation}
+The fixed-level limits of \name{Upland.winding} concern the activity
+arrays and coupling. The
+\href{\src/YM/UVExtension/Upland/Plinth.lean}{upstream scope note}
+explicitly excludes $v$. We have not bounded the difference in (48)
+at the required rate. Replacing $B_q$ by $B_p$ without the integral
+would discard a term amplified by the four-volume.}
+
+\chapterpage{39}{THE PHYSICS}{Listen for the quietest note}
 There is a quick way to see why the full word span matters. On a
 two-dimensional excitation space take $T$ with eigenvalues
 $1/4$ and $1-\delta$ in the orthonormal basis $e_1,e_2$, with
@@ -1567,7 +1732,7 @@ to excite the instrument. Mathematics offers something better than
 tapping it in a hundred places. Theorem 2 tells us precisely which
 inequality would cover every way of exciting it at once.}
 
-\chapterpage{36}{READING GUIDE}{Where to check each step}
+\chapterpage{40}{READING GUIDE}{Where to check each step}
 \lead{The question and the construction}
 
 {\small
@@ -1629,6 +1794,6 @@ one implication. Theorem 14 gives the selected-phase equivalence.\\
 {\small\raggedright\reftext{Verification}\quad The two Lean modules
 \texttt{WilsonReturns} and \texttt{WilsonEstimate} cover the conditional
 band equivalence, (32)--(34), the integrated row comparison and scalar
-scaling bounds. Operator applications, the representation
-calculation and Lemma 25 through Theorem 28 are on paper. See the source guide.\par}
+scaling bounds, and (43)--(44). Operator applications and the
+arguments of pages 32--34 and 36--39 are on paper. See the source guide.\par}
 \end{document}
