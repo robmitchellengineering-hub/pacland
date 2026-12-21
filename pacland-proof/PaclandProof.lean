@@ -51,6 +51,7 @@ import PaclandProof.Tactic.Cayley
 import PaclandProof.MassGap
 import PaclandProof.NumberGeometry
 import PaclandProof.MotivicSpectralGap
+import PaclandProof.ClosedWalkTrace
 import PaclandProof.QM.CayleyMatching
 import PaclandProof.QM.MajoranaGap
 import PaclandProof.QM.YMMassGap
