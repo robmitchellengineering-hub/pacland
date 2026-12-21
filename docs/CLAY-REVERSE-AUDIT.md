@@ -1,6 +1,6 @@
 # Yang–Mills reverse audit
 
-**Open.** This run inspects 49 declarations (paper modules). A type and an axiom list cannot establish that two constructions use the same theory.
+**Open.** This run inspects 52 declarations (paper modules). A type and an axiom list cannot establish that two constructions use the same theory.
 
 Read [the connected argument](PROOF-MAP.md) and [the proposed test](RECONSTRUCTION-SINGLE-THEOREM.md).
 
@@ -750,4 +750,39 @@ QM.WilsonReturns.early_flat_tail.{u_1} {ι : Type u_1} (w : ι → ℝ) (c : ι 
   have t := fun i => if 2 * Real.log d ≤ ↑(c i) then w i else 0;
   Summable t ∧ d ^ 5 * |∑' (i : ι), t i| ≤ 1 / 64
 'QM.WilsonReturns.early_flat_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+### `QM.WilsonReturns.torus_moment`
+
+For a finite matrix whose rows and columns sum to zero, minus half its pairing with squared displacement equals its quadratic form on the chart coordinates if the displacement agrees on every nonzero entry. The displacement may be fixed across different anchors. Application to the upstream gauge Hessian is proved on paper.
+
+```lean
+QM.WilsonReturns.torus_moment.{u_1} {E : Type u_1} [Fintype E] (H D : E → E → ℝ) (x : E → ℝ)
+  (row : ∀ (i : E), ∑ j, H i j = 0) (col : ∀ (j : E), ∑ i, H i j = 0)
+  (chart : ∀ (i j : E), H i j ≠ 0 → D i j = (x i - x j) ^ 2) :
+  -1 / 2 * ∑ i, ∑ j, D i j * H i j = ∑ i, ∑ j, x i * x j * H i j
+'QM.WilsonReturns.torus_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+### `QM.WilsonReturns.reset_projection`
+
+For two pairs of absolutely summable real series with equal reference sums, the discrepancy of their primary sums is at most the two summed absolute errors. The two index sets may differ. Equality of the reference sums must be proved independently.
+
+```lean
+QM.WilsonReturns.reset_projection.{u_1, u_2} {I : Type u_1} {J : Type u_2} (a f : I → ℝ) (b g : J → ℝ) (ha : Summable a)
+  (hf : Summable f) (hb : Summable b) (hg : Summable g) (same : ∑' (i : I), f i = ∑' (j : J), g j) :
+  |∑' (i : I), a i - ∑' (j : J), b j| ≤ ∑' (i : I), |a i - f i| + ∑' (j : J), |b j - g j|
+'QM.WilsonReturns.reset_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+### `QM.WilsonReturns.flat_cluster`
+
+For a finite product of functions differentiable near zero with vanishing first derivatives there and given second derivatives at zero, the second derivative at zero is the sum with one twice differentiated factor at each position. The formula allows repeated factors and zero values. The external cluster expansion and gauge criticality are separate inputs.
+
+```lean
+QM.WilsonReturns.flat_cluster.{u_1} {I : Type u_1} [DecidableEq I] (s : Finset I) (f : I → ℝ → ℝ) (h : I → ℝ)
+  (smooth : ∀ᶠ (t : ℝ) in nhds 0, ∀ i ∈ s, DifferentiableAt ℝ (f i) t) (critical : ∀ i ∈ s, deriv (f i) 0 = 0)
+  (second : ∀ i ∈ s, HasDerivAt (deriv (f i)) (h i) 0) :
+  HasDerivAt (deriv fun t => ∏ i ∈ s, f i t) (∑ i ∈ s, (∏ j ∈ s.erase i, f j 0) * h i) 0
+'QM.WilsonReturns.flat_cluster' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```

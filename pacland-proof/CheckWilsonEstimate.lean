@@ -104,3 +104,6 @@ import PaclandProof.QM.WilsonEstimate
 #check QM.WilsonReturns.reset_projection
 #print axioms QM.WilsonReturns.reset_projection
 #print QM.WilsonReturns.reset_projection
+#check QM.WilsonReturns.flat_cluster
+#print axioms QM.WilsonReturns.flat_cluster
+#print QM.WilsonReturns.flat_cluster

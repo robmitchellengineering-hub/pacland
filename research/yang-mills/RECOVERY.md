@@ -996,3 +996,15 @@ Parent `bce1608c10603cd13c512308678a1a431d5df823`
 - **Resume** Trace the components of fullSong, then insert the proof after (62).
 
 Monitored files `research/yang-mills/RECOVERY.md`, `research/yang-mills/INTERACTING-ESTIMATE.md`, `pacland-proof/PaclandProof/QM/WilsonEstimate.lean`, `pacland-proof/CheckWilsonEstimate.lean`, `pacland-proof/CheckPaper.lean`, `src/pacland/clay_reverse_audit.py`.
+
+### 2026-12-21T23:11:33+00:00 · review/ym-selected-wilson-49dbaf96-dec21
+
+Parent `1f108fb8c14e997fc7701b43ca35f7de74e6530c`
+
+- **Completed** Cancel explicit paths and isolate the single differentiated position in equation (66)
+- **Finding** An entire connected cover lifts between periods. Only the cubic and quartic direct terms see the incoming beta and their flat two-jets vanish. Leaflet criticality kills all mixed first derivatives.
+- **Checks** Lean replay exit 0, 9217 build jobs, 38 WilsonEstimate checks, 52 paper and 76 combined checks. Pages 53–57 contain the analytical applications. PDF compiled twice.
+- **Outstanding** The difference of actual cluster sums in (66) and the collective transfer contribution in (27).
+- **Resume** Register three implications and update the existing maps. Check what the absolute cluster majorant buys.
+
+Monitored files `research/yang-mills/RECOVERY.md`, `research/yang-mills/INTERACTING-ESTIMATE.md`, `docs/YANG-MILLS-INTEGRATED.tex`, `docs/YANG-MILLS-INTEGRATED.pdf`, `docs/CLAY-REVERSE-AUDIT.md`, `pacland-proof/PaclandProof/QM/WilsonEstimate.lean`, `pacland-proof/CheckWilsonEstimate.lean`, `pacland-proof/CheckPaper.lean`, `src/pacland/clay_reverse_audit.py`.

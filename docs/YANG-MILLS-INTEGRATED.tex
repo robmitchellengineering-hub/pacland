@@ -74,8 +74,8 @@ a local comparison controls the coupled transfer. The strict bound
 Pages 7--12 distinguish the clocks and couple the links. Pages 13--20
 derive the selected-phase test. Pages 21--31 examine the interacting
 estimates. Pages 32--35 return to the original words. Pages 36--39
-bound the thermal contribution. Pages 40--52 compare the two boxes
-at a common coupling. Page 53 gives the physical meaning.
+bound the thermal contribution. Pages 40--57 compare the two boxes
+at a common coupling. Page 58 gives the physical meaning.
 
 \chapterpage{01}{THE COMMON LAW}{Follow one square}
 Start with an arbitrary compact simple Lie group $G$. Choose a faithful
@@ -2256,7 +2256,199 @@ actual histories. There is no separate derivative assumption on the
 reference function. Neither (62) nor the local bound (47) excludes a
 collective low-energy mode.
 
-\chapterpage{52}{THE PHYSICS}{Listen for the quietest note}
+\chapterpage{52}{THE SECOND DERIVATIVE}{Move the field a little}
+A value at a point cannot tell us the curvature there. The identities
+behind (60) give more. We can move the field and keep both identities.
+
+\lead{Lemma 48. A common matrix}
+Fix one history and one level. Write $d=d_i$, $n=P d$, $V=n^4$
+and $t$ for the threshold. Denote the full and installed regular
+functions by $f_s$ and $g_j$. Their index sets may differ. Close to
+the identity,
+\[
+ \sum_s f_s(U)-\sum_j g_j(U)=V b_i . \tag{63}
+\]
+For every link in direction 1, let $e_x$ be the direction supported
+there with unit colour \name{spike} and origin $x$. Write
+$H(f)_{xy}$ for the Hessian of the logarithmic-coordinate germ of $f$
+at zero on $e_x,e_y$. Then $\sum_s H(f_s)=\sum_j H(g_j)$.
+
+\lead{Proof} The finite set of face chords is strictly below the
+positive threshold at $1$. By continuity all flags remain absent on
+a neighbourhood. There every regular mask is open. Apply the two
+identities from Lemma 45 to this same $U$. The common kinetic and
+receipt terms still cancel and both gases still equal one. Taking
+logarithms gives (63).
+
+To differentiate, restrict first to increments of $1$ along $v=e_x$
+or $e_x\pm e_y$ for distinct $x,y$. Each link follows a one-parameter
+subgroup. Differentiation along that curve twice gives the repeated
+left derivative since successive increments along it add. The direction
+$t v$ obeys \name{dirBound} at every anchor. A price $k$ from
+\name{Local.cheap} bounds the function and bounds its first and second
+derivatives along the curve by $k/t$ and $k/t^2$. These majorants
+sum over all labels since the volume is finite. Uniform convergence
+justifies both derivatives. Use \name{hessian\_diag}, symmetry and
+polarization to recover every entry. \hfill$\square$
+
+\panel{\lead{One caution} Each local projection uses a coordinate
+system centred on its own anchor. We cannot apply a different linear
+functional to each summand of a matrix identity.}
+
+\chapterpage{53}{THE TORUS MOMENT}{A ruler with no chosen origin}
+\lead{Lemma 49. One functional for all anchors}
+Let $D(x,y)$ be the square of the shortest displacement in coordinate
+0 between $x$ and $y$, in lattice units. For a regular term $f$
+with address $a$ and nonwrapping expanded support,
+\[
+ L(H(f))=-\frac12\sum_{x,y}D(x,y)H(f)_{xy}
+   =\mathrm{projection}(a,f)_{01,01} . \tag{64}
+\]
+Here $n>20$. This matrix reads the response to a constant infinitesimal
+flux, using just one colour.
+
+\lead{Proof} The matrix entry vanishes unless both links are internal
+to the support, by \name{hessian\_agrees} and bilinearity.
+The sum $\sum_x e_x$ is a constant vector potential. Its curl is zero.
+On the chart it agrees with a gradient, so \name{LinearJet} and
+\name{hessian\_gradient} annihilate it in the first argument. Symmetry
+does the same in the second. All column and row sums vanish.
+
+Write $X_x$ for coordinate 0 lifted relative to the anchor. At any
+nonzero entry both origins lie within $n/10$ of that anchor. Hence
+$D(x,y)=(X_x-X_y)^2$. The two square terms disappear on summation.
+What remains is
+\[
+ L(H(f))=\sum_{x,y} X_x X_y H(f)_{xy}
+ = H(f)\bigl(X,X\bigr).
+\]
+The direction $\sum_x X_x e_x$ is exactly \name{wedge} for axes
+$(0,1)$ by \name{wedge\_field}. This fixes both the sign and the
+normalization in (64). \hfill$\square$
+
+\lead{At one site} Translation permutes both sets of labels and
+translates the matrix indices simultaneously. It preserves $D$.
+Thus the sum of $L$ over entries anchored at zero is the full sum
+divided by $V$ in each listing. These two anchored sums agree by
+Lemma 48. This statement includes the wrapping terms, for which
+$L$ need not agree with the projection.
+
+\chapterpage{54}{THE COST OF WRAPPING}{Change the cutoff twice}
+\lead{Proposition 50. Transport through subtraction}
+Let $\widehat u_i$ be the sum at zero of diagonal projections for the
+full source and $\widehat u_i^<$ its restriction to $c_s<2\log d$.
+At fixed period $P$, uniformly on the fine levels,
+\[
+ |u_i-\widehat u_i|=O_P(d^{-7}),\qquad
+ |u_i-\widehat u_i^<|=O_P(d^{-5}). \tag{65}
+\]
+
+\lead{Proof} A price $k$ bounds each matrix entry by $2k/t^2$ by
+the polarization in Lemma 48. Even without a chart we have
+$|L|\le n^{10} k/t^2$ by counting pairs. The absolute diagonal
+projection is at most $k/t^2$ by \name{projection\_diag}.
+The two anchored budgets with weight $e^{3c_s}$, after division by
+$t^2$, are each eventually at most $d$. Indeed the larger bound in
+Lemma 46 is $O(H_i^{1/20})$, and $t^{-2}\le H_i$.
+
+Keep $c_s<6\log d$ for now. The supports fit by \name{wrap\_lower\_nat}, since
+$10(4B_i+2)(2+6\log d)=o(n)$. Adding the halo of radius two
+preserves the chart. On these terms (64) is exact. In either listing
+the total error replacing $L$ by the projection at the origin is at most
+\[
+ (1+n^{10})d\,e^{-18\log d}=O_P(d^{-7}).
+\]
+Compare both projections with their equal anchored sums of $L$.
+This proves the first estimate. Returning to the original cutoff costs
+at most $d e^{-6\log d}=d^{-5}$ in the full projection. \hfill$\square$
+
+\lead{Consequence} In (62) we can replace $u_i^<$ by
+$\widehat u_i^<$ using the installed tail bound and (65). The
+multiplier $T_i/d_i^4$ stays bounded, and $\sum_{i\ge h}d_i^{-1}$
+tends to zero. The two readings now use the very same labels.
+The couplings along each actual history are unchanged.
+
+\chapterpage{55}{COMPARING THE BOXES}{Which terms cancel exactly?}
+\lead{Lemma 51. The explicit paths cancel}
+Split the complete source as in \name{Song.opus}. For $i\ge h$
+and sufficiently large $N$, the part called \name{sounding} gives
+identical contributions to $F_i^<$ and, separately, to
+$\widehat u_i^<$ across the two periods.
+
+\lead{Proof} Undo the enumeration in \name{plusone}. The outer
+average \name{choir} runs over signed permutations and translations
+with weight $1/(|\mathcal S|V)$, where $\mathcal S$ is the signed
+permutation group. Each direct path also has an inner sum with
+weight $1/|\mathcal S|$. At fixed orientations and inner translation
+there is one outer translation taking the anchor to zero. After
+composition the path is based at zero, independently of the inner
+translation. Its $V$ choices cancel the volume denominator.
+
+For fixed orientations the support is a reduction of the same
+based stencil on $\mathbb Z^4$. The low terms include the ball of
+radius $B_i$ and all slot visits. Each atom includes all walk and
+plaquette visits. A cover by $c<2\log d$ balls has connected union
+of diameter at most $(2B_i+1)c$ by following adjacent balls without
+repeating a centre. This is smaller than a tenth of either side
+eventually. Lift the union about zero. Every unit step stays a unit
+step, and every ball lifts intact. The walks starting at zero must
+follow these lifts, even when the walk length is very large. Reduce
+this cover on the second box. It covers the same stencil there.
+Reversing the argument proves equality of the short tests.
+
+At $1$ the direct prices and all curvature slots vanish. The cubic
+and quartic products also have zero second derivative, so their
+possibly different incoming $\beta$ factors disappear. The low terms
+and quadratic loops carry the common factors $-\alpha_{N,i}$ and
+$-1$ with common path data. On the lifted paths the wedge directions
+agree, so their derivatives agree. Absolute convergence permits the
+regrouping. \hfill$\square$
+
+\chapterpage{56}{THE INTERACTING TERMS}{One place to insert the flux}
+\lead{Proposition 52. The surviving sum}
+Take the actual tuple $C$ in \name{Cadre.Tassel} with positions
+$1,\ldots,l$ including repetitions. Write $w_C$ for its Ursell
+coefficient divided by $l!$. Let $a_j$ be its $j$th \name{leaflet}
+at $1$, and $b_j$ the mean of its six diagonal wedge Hessians
+on a chart for the short union. Define
+\[
+ Z_C=\prod_j a_j,\qquad
+ J_C=\sum_j b_j\prod_{k\ne j}a_k,\qquad
+ \lambda_i=T_i/d_i^4 .
+\]
+With $V_i$ evaluated inside the period difference, we have
+\[
+ \frac{\Delta}{P_qP_p^3}=
+ \sum_{i=h}^{N-1}d_i^4
+ \left[\frac1{V_i}\sum_{C:\ c_C<2\log d_i}
+ w_C\bigl(Z_C-\lambda_i J_C\bigr)\right]+o(m^\delta).
+ \tag{66}
+\]
+
+\lead{Proof}
+By \name{Song.reconnects} the reindexing \name{furrow} preserves
+the union. The outer translation taking the chosen anchor to zero
+is unique for each orientation. The remaining signed average on a
+diagonal wedge is the uniform average on six planes by
+\name{quad\_moves}. A change of anchor adds a constant to the
+potential on the chart and has zero effect by Lemma 49.
+
+Each leaflet is gauge invariant and regular by \name{arrived},
+\name{collective} and the chart argument of \name{gloryBudget}.
+By \name{flat\_critical} its first derivative vanishes. In the
+second derivative of the product all terms with two different
+differentiated positions therefore vanish. This gives $J_C$
+without dividing by any $a_j$. Keep this finite sum together inside
+each absolutely summable cluster term. Finally \name{sequence}
+is \emph{minus} the gas term, giving the sign in (66) by (62),
+Proposition 50 and Lemma 51. \hfill$\square$
+
+\panel[clay]{Two zero positions kill both readings. One can still
+carry a response. The remaining products can depend on the full
+incoming histories. Their signed difference needs an estimate,
+and (27) still requires the collective return.}
+
+\chapterpage{57}{THE PHYSICS}{Listen for the quietest note}
 There is a quick way to see why the full word span matters. On a
 two-dimensional excitation space take $T$ with eigenvalues
 $1/4$ and $1-\delta$ in the orthonormal basis $e_1,e_2$, with
@@ -2302,7 +2494,7 @@ to excite the instrument. Mathematics offers something better than
 tapping it in a hundred places. Theorem 2 tells us precisely which
 inequality would cover every way of exciting it at once.}
 
-\chapterpage{53}{READING GUIDE}{Where to check each step}
+\chapterpage{58}{READING GUIDE}{Where to check each step}
 \lead{The question and the construction}
 
 {\small
@@ -2365,6 +2557,6 @@ one implication. Theorem 14 gives the selected-phase equivalence.\\
 \texttt{WilsonReturns} and \texttt{WilsonEstimate} cover the conditional
 band equivalence, (32)--(34), the integrated row comparison and scalar
 scaling bounds, (43)--(44), and the descent, kernel and summation
-estimates on pages 40--45 and parts of (57)--(58) and (60)--(61). The external
+estimates on pages 40--45 and parts of (57)--(58), (60)--(61) and (64)--(66). The external
 applications and trace series are on paper. See the source guide.\par}
 \end{document}

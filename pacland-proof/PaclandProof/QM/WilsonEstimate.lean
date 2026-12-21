@@ -6,6 +6,8 @@ Authors: PACLAND contributors
 module
 
 public import PaclandProof.QM.WilsonReturns
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import Mathlib.Analysis.Calculus.Deriv.Add
 
 /-!
 # An estimate on periodic Wilson readings
@@ -814,5 +816,28 @@ theorem reset_projection {I J : Type*} (a f : I → ℝ) (b g : J → ℝ)
   refine (abs_sub _ _).trans (add_le_add ?_ ?_)
   · simpa only [Real.norm_eq_abs] using norm_tsum_le_tsum_norm (ha.sub hf).norm
   · simpa only [Real.norm_eq_abs] using norm_tsum_le_tsum_norm (hb.sub hg).norm
+
+/-- A gauge-critical product has only single-position contributions to its
+second derivative. Positions may repeat the same function or have zero value. -/
+theorem flat_cluster {I : Type*} [DecidableEq I] (s : Finset I)
+    (f : I → ℝ → ℝ) (h : I → ℝ)
+    (smooth : ∀ᶠ t in 𝓝 (0 : ℝ), ∀ i ∈ s, DifferentiableAt ℝ (f i) t)
+    (critical : ∀ i ∈ s, deriv (f i) 0 = 0)
+    (second : ∀ i ∈ s, HasDerivAt (deriv (f i)) (h i) 0) :
+    HasDerivAt (deriv (fun t => ∏ i ∈ s, f i t))
+      (∑ i ∈ s, (∏ j ∈ s.erase i, f j 0) * h i) 0 := by
+  have ident : deriv (fun t => ∏ i ∈ s, f i t) =ᶠ[𝓝 (0 : ℝ)]
+      fun t => ∑ i ∈ s, (∏ j ∈ s.erase i, f j t) * deriv (f i) t := by
+    filter_upwards [smooth] with t ht
+    simpa only [smul_eq_mul] using (HasDerivAt.fun_finsetProd
+      (fun i hi => (ht i hi).hasDerivAt)).deriv
+  apply HasDerivAt.congr_of_eventuallyEq _ ident
+  apply HasDerivAt.fun_sum
+  intro i hi
+  have hp := HasDerivAt.fun_finsetProd (u := s.erase i)
+    (fun j hj => (smooth.self_of_nhds j (Finset.mem_of_mem_erase hj)).hasDerivAt)
+  have hm := hp.mul (second i hi)
+  rw [critical i hi, mul_zero, zero_add] at hm
+  exact hm
 
 end QM.WilsonReturns
