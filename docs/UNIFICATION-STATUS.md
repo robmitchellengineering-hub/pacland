@@ -16,7 +16,13 @@ control) vs **asserted** (a hypothesis to test). Never read a tier into another.
    Lean, Constraint-First/FFT 5/5, Full-duality Sp×SL(2,ℤ) 5/5).
 2. **The orbits are classified by (N, d)** — over ℝ one orbit per tadpole (the orbit space is
    a *point*), over ℤ finitely many per tadpole by the content `d = gcd(F,H)`, `d²|N`
-   (Completeness 6 exact + 2 numeric).
+   (Completeness 6 exact + 2 numeric). The underlying **general-n transitivity** — `Sp(2l)`
+   acts transitively on `{xᵀJy = 1}`, so all shadows are ONE orbit of ONE motive — is now
+   **Lean kernel-checked** (`pacland-proof/PaclandProof/TransitivityGen.lean`,
+   `transitivity_gen`, 23 lemmas, no sorry/axiom/admit/native_decide), building on the
+   symplectic-basis (Witt) extension without re-deriving the tower's n=1 transitivity,
+   uniqueness, or the FFT degree slices. The KK-theory functor (`motive_spectral_gap_identification`)
+   stays tiered as an open `def` — the only remaining open step.
 3. **Exact content is three types**: constraint + label + **counting** (the 19 = orbit-space
    dimension, Molien–Weyl + Hilbert–Serre + exact Jacobian rank, three-way certified).
 
