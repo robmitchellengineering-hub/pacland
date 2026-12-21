@@ -345,7 +345,7 @@ lemma intervalIntegral_char (n : ℤ) :
       rw [hftc, h1, h2, sub_self]
     have hmul : ∫ k in (-(Real.pi : ℝ))..(Real.pi : ℝ), c * char n k = 0 := by
       convert hint_zero using 2 with k
-      ring
+      ring_nf
     rw [intervalIntegral.integral_const_mul] at hmul
     simpa [hn] using (mul_eq_zero.mp hmul).resolve_left hc_ne
 

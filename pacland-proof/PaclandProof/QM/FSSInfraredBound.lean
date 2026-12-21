@@ -119,7 +119,7 @@ theorem contraction_iterate_decay {T : ℝ → ℝ} {Δ : ℝ}
         _ = Real.exp (-Δ * ((n : ℝ) + 1)) * |x - y| := by
           rw [← mul_assoc, ← Real.exp_add]
           congr 1
-          ring
+          ring_nf
         _ = Real.exp (-Δ * ((n + 1 : ℕ) : ℝ)) * |x - y| := by
           congr 2
           norm_num [Nat.cast_add, Nat.cast_one]

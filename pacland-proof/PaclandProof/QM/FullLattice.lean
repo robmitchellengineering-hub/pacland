@@ -1534,7 +1534,7 @@ theorem su2_trace_inv_eq (A : Matrix (Fin 2) (Fin 2) ℂ) (hA : A.det = 1) :
   calc
     Matrix.trace (A⁻¹) = Matrix.trace A * 2 - Matrix.trace A := by
       rw [← h]
-      ring
+      ring_nf
     _ = Matrix.trace A := by ring
 
 /-- **The 2×2 Cayley–Hamilton**: `A² = Tr(A)·A − det(A)·I` (for the 2×2 matrices). -/
