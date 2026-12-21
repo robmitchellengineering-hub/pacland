@@ -328,3 +328,39 @@ If several genuinely compatible unitary observations U_j=exp(it_j D) can be cons
 
 ### 22.5 Implication for the skeleton key
 The aim need not be a universal exact reconstruction of every object. It can be *property-specific transport*: characterize what the available observations force over all compatible underlying structures. If a target quantity is not identifiable, compute sharp bounds or identify the extra separating relation required. This matches PACLAND's constraint/count/deficit rule and the underdetermined-wall strategy. A complete solver for all mathematical questions is not promised. The next concrete steps are: (1) formalise the scalar chord inequality and finite companion example using existing #739 work; (2) test whether known arithmetic realisations provide a **uniform** non-vacuum arc exclusion and explicit comparison to the actual centred Wilson sector; (3) use graded traces and mixed-word/Hankel reconstruction to seek coverage and separation, not a new independent ledger; (4) if the arc condition fails, record the obstruction and use the existing alternative routes. No new Lean code or proof of H is claimed by this extension.
+
+## 23. Living addition — relational reconstruction kernel-checked; chord-separation is the decisive-test route (22 December 2026)
+
+**Status:** kernel-checked (Lean, no sorry/axiom/admit/native_decide) unless noted; not a proof of H.
+
+### 23.1 Relational reconstruction (§13.2) is now kernel-checked
+[PR #741](https://github.com/robmitchellengineering-hub/pacland/pull/741) adds
+`pacland-proof/PaclandProof/RelationalReconstruction.lean`: the two pairs `(A,A)` and `(A,B)` with
+`A=diag(1,−1)`, `B=[[0,1],[1,0]]` have IDENTICAL individual power traces (`trace_A_eq_trace_B`,
+`trace_A2_eq_trace_B2`) but DIFFERENT mixed words (`mixed_word_distinguishes`: `tr(A·A)=2` vs
+`tr(A·B)=0`) and the anticommutation `A·B=−B·A` (`anticommute`). This is the §13.2 "relation-first"
+criterion made exact, and it is the complementary mechanism to the common-generator: individual
+traces recover the spectrum, mixed words recover the observable algebra.
+
+### 23.2 The §22 chord-separation route is the decisive-test direction (not yet kernel-checked)
+The branch-independent argument of §22.2 is the concrete next rung. The scalar kernel is the chord
+inequality: for real `t, x`, `‖exp(i·t·x) − 1‖ = 2|sin(t·x/2)| ≤ |t|·|x|` (chord ≤ arc). Under the
+arithmetic chord-separation hypothesis `‖(U−I)v‖ ≥ δ‖v‖` on the centred non-vacuum sector, this
+forces `x ≥ δ/|t|` on the spectrum of `D`, hence `D ≥ (δ/|t|)I` and the contraction
+`‖exp(−s·D)‖ ≤ exp(−s·δ/|t|)`. This is phase-INDEPENDENT (uses the chord from 1, not the phase),
+so it sidesteps the `phase_ambiguity_obstruction`. The known elliptic curve over `F₅` gives angular
+separation ≈ 2.306 from 1, so a hypothetical matched transfer contracts at ≈ 0.0997 — a finite
+illustration, NOT the Wilson operator.
+
+**Honest caveats (§22.2–22.3, unchanged):** this is a CONDITIONAL reduction, not H; modulus-one
+Frobenius alone does not imply separation from 1 (eigenphase 1 on the centred sector defeats it);
+the finite transfer is hypothetical. The actual common-generator/comparison construction and the
+real Wilson sector remain open.
+
+### 23.3 Next action
+(1) Kernel-check the scalar chord inequality `‖exp(i·t·x)−1‖ ≤ |t|·|x|` (the missing rung; the
+coercion/half-angle proof is fiddly but mechanical). (2) Kernel-check the finite companion
+separation (angular distance `acos(a/(2√q))` for the elliptic curve) and the resulting
+`exp(−s·δ/|t|)` contraction. (3) Then test whether arithmetic supplies a UNIFORM non-vacuum arc
+exclusion comparable to the actual centred Wilson sector. (4) Record any obstruction; do not
+impose the target contraction as a bridge assumption.
