@@ -376,6 +376,44 @@ theorem exists_reduce_to_e₁_of_second_ne_zero {R : Type*} [Field R]
   rw [← Matrix.mulVec_mulVec]
   simp [Matrix.fromBlocks_mulVec, hUinv, hXcol, e₁, Matrix.one_mulVec, hcol]
 
+/-- **GL-basis extension (general case): every nonzero vector is a column of an invertible matrix.**
+The nonzero coordinate `v i₀` is moved to `default` by the transposition `P` (default ↔ i₀), then the
+generic construction applies. This is the full "reduce a vector to a basis vector" step. -/
+theorem exists_invertible_first_col_general {R : Type*} [Field R] (v : l → R) (hv : v ≠ 0) :
+    ∃ U : Matrix l l R, U.mulVec (Pi.single default 1) = v ∧ IsUnit U.det := by
+  obtain ⟨i₀, hi₀⟩ := Function.ne_iff.mp hv
+  by_cases hi₀def : i₀ = default
+  · subst hi₀def
+    exact exists_invertible_first_col v (by simpa using hi₀)
+  · let im : l → l := fun i => if i = default then i₀ else if i = i₀ then default else i
+    let P : Matrix l l R := fun i j => if j = im i then 1 else 0
+    have hPv : (P.mulVec v) default = v i₀ := by
+      simp [P, im, Matrix.mulVec, dotProduct, hi₀def, Finset.sum_ite_eq', eq_comm]
+    have him_inv : ∀ i, im (im i) = i := by
+      intro i
+      by_cases hi : i = default <;> by_cases hii₀ : i = i₀ <;>
+        simp [im, hi, hii₀, hi₀def]
+    have hP2 : P * P = 1 := by
+      ext i j
+      rw [Matrix.mul_apply, Matrix.one_apply]
+      simp only [P]
+      rw [Finset.sum_eq_single (f := fun k => (if k = im i then 1 else 0) * (if j = im k then 1 else 0)) (a := im i)]
+      · simp [him_inv i, eq_comm]
+      · intro b _ hbne
+        simp [hbne]
+      · intro h
+        simp at h
+    have hPdet : IsUnit P.det := by
+      have hdet : P.det * P.det = 1 := by
+        rw [← Matrix.det_mul, hP2, Matrix.det_one]
+      exact isUnit_iff_exists_inv.mpr ⟨P.det, hdet⟩
+    obtain ⟨U₀, hU₀col, hU₀det⟩ := exists_invertible_first_col (P.mulVec v) (by simpa [hPv] using hi₀)
+    refine ⟨P * U₀, ?_, ?_⟩
+    · rw [← Matrix.mulVec_mulVec, hU₀col, Matrix.mulVec_mulVec, hP2]
+      exact Matrix.one_mulVec v
+    · rw [Matrix.det_mul]
+      exact IsUnit.mul hPdet hU₀det
+
 end GLBasisExtension
 
 end PaclandProof
