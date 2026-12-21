@@ -167,6 +167,30 @@ theorem companion_charpoly {q a : ℤ} :
   ext i j <;> fin_cases i <;> fin_cases j <;>
     simp [Fin.sum_univ_two, Matrix.smul_apply, sub_eq_add_neg] <;> ring_nf
 
+/-- **The generative recurrence.** The power traces `sₙ = Tr(Cⁿ)` of the companion satisfy
+`s_{n+2} = a·s_{n+1} − q·s_n` (with `s₀ = 2`, `s₁ = a`) — the single recurrence that GENERATES all
+Frobenius power traces from `(a,q)`, by Cayley–Hamilton (`companion_charpoly`) and trace linearity.
+This is the "shared recurrence engine" (§18.1): the mechanism, not an exhaustive catalogue. -/
+theorem companion_trace_recurrence {q a : ℤ} (n : ℕ) :
+    ((!![0, -q; 1, a] : Matrix (Fin 2) (Fin 2) ℤ) ^ (n + 2)).trace =
+      a * ((!![0, -q; 1, a] : Matrix (Fin 2) (Fin 2) ℤ) ^ (n + 1)).trace
+        - q * ((!![0, -q; 1, a] : Matrix (Fin 2) (Fin 2) ℤ) ^ n).trace := by
+  let C : Matrix (Fin 2) (Fin 2) ℤ := !![0, -q; 1, a]
+  have hC : C * C = a • C - q • (1 : Matrix (Fin 2) (Fin 2) ℤ) := by
+    have h := companion_charpoly (q := q) (a := a)
+    have hq : !![q, 0; 0, q] = q • (1 : Matrix (Fin 2) (Fin 2) ℤ) := by
+      ext i j <;> fin_cases i <;> fin_cases j <;> simp [Matrix.smul_apply]
+    simpa [C, hq] using h
+  calc
+    (C ^ (n + 2)).trace = (C ^ n * C ^ 2).trace := by rw [pow_add]
+    _ = (C ^ n * (a • C - q • (1 : Matrix (Fin 2) (Fin 2) ℤ))).trace := by
+        rw [pow_two, hC]
+    _ = (a • C ^ (n + 1) - q • C ^ n).trace := by
+        rw [mul_sub, Matrix.mul_smul, Matrix.mul_smul, pow_succ, mul_one]
+    _ = a * (C ^ (n + 1)).trace - q * (C ^ n).trace := by
+        rw [Matrix.trace_sub, Matrix.trace_smul, Matrix.trace_smul]
+        rfl
+
 /-- **The signed-trace obstruction (the graded correction to the shift).** The Frobenius companion
 matrix `C(a,q) = [[0,−q],[1,a]]` of `X²−aX+q` has `Tr(C²) = a²−2q`. For the elliptic curve
 `y² = x³+x+1` over `F₅` (`a₅ = −3`, `q = 5`), this is `−1 < 0`. A nonnegative (ℕ-valued) adjacency
