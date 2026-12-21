@@ -688,3 +688,37 @@ Parent `8eeda4a0cbe6e1832b43a38d666aa5721024758c`
 - **Resume** Integrate equations (32) through (36) in the paper and persist the comparison in the existing two maps.
 
 Monitored files `research/yang-mills/RECOVERY.md`, `research/yang-mills/check_interacting.py`, `src/pacland/sextant.py`, `tests/test_yang_mills_audit.py`, `web/sextant.html`, `src/pacland/clay_reverse_audit.py`, `docs/CLAY-REVERSE-AUDIT.md`, `pacland-proof/CheckPaper.lean`, `tests/test_yang_mills_checkpoint.py`.
+
+### 2026-12-21T10:43:07+00:00 · review/ym-selected-wilson-49dbaf96-dec21
+
+Parent `c317ad1a3ecaa3b96fb99cc9d23bcc4d4f451966`
+
+- **Completed** Integrate the response and both thermal levels, recover the representation dependence of the running slope
+- **Finding** A direct column estimate retains W_L − r^(2/m) W_{L+2}. The microscopic slope for a faithful direct sum with a tensor power can be made small at any fixed link budget, before choosing the existence witness.
+- **Checks** Confirmed HierarchyBridge.regular, PublicTheory, Gauge/Colors, RG/History, Source/Construction and Lattice/Scale in the pinned external project. The first typesetting of pages 24–29 had one long line on the reading guide. No completed whole-library build yet.
+- **Outstanding** Prove the scaling algebra in Lean and insert the fixed-block conclusion. A local variance estimate does not rule out collective modes.
+- **Resume** Use the scalar inequality (a+1)²/(2a) ≤ 2a for a≥1 and the actual logarithmic slope. Correct the typesetting and cross-reference both results.
+
+Monitored files `research/yang-mills/RECOVERY.md`, `research/yang-mills/INTERACTING-ESTIMATE.md`, `docs/YANG-MILLS-INTEGRATED.tex`, `docs/YANG-MILLS-INTEGRATED.pdf`.
+
+### 2026-12-21T10:44:08+00:00 · review/ym-selected-wilson-49dbaf96-dec21
+
+Parent `2f683560a72eaa80d738e75bbd4fedaf5fc5a447`
+
+**Timed recovery copy.** In progress. No verification or new result is implied.
+Use the most recent substantive entry for findings and open work.
+Review this commit with `git show --stat` and rerun checks on unfinished files.
+
+Monitored files `research/yang-mills/RECOVERY.md`, `research/yang-mills/INTERACTING-ESTIMATE.md`, `pacland-proof/PaclandProof/QM/WilsonEstimate.lean`, `pacland-proof/CheckWilsonEstimate.lean`, `pacland-proof/PaclandProof.lean`, `docs/INTEGRATED-PAPER-SOURCES.md`, `web/index.json`, `docs/YANG-MILLS-INTEGRATED.tex`, `docs/YANG-MILLS-INTEGRATED.pdf`, `research/yang-mills/check_interacting.py`, `docs/PROOF-MAP.md`, `docs/TOWER-INDEX.md`, `src/pacland/sextant.py`, `tests/test_yang_mills_audit.py`, `web/sextant.html`, `docs/REVIEW-MAP.md`, `src/pacland/clay_reverse_audit.py`, `docs/CLAY-REVERSE-AUDIT.md`.
+
+### 2026-12-21T10:47:15+00:00 · review/ym-selected-wilson-49dbaf96-dec21
+
+Parent `71fc9a46f88a6101a91166e97f205d6d43a32af2`
+
+- **Completed** Integrate the fixed-block Casimir estimate and verify the 33-page paper
+- **Finding** For any fixed link budget choose one faithful representation before invoking existence. The slope is then small enough that every bounded-energy vector of the interacting ground-state transfer has vanishing conditional variance on that block. The order of quantifiers is essential. A collective gauge-invariant sum can still have unit variance. The existing Tower Index and Proof Map now include these actual comparisons.
+- **Checks** Lean 4.35 WilsonEstimate, all 18 declarations, and kernel replay passed. Scanned the standard axiom lists and 32-declaration audit. 63 tests and 106 Sextant verdicts agree. Tectonic produced 33 pages without warnings, all pages rendered, 33 bookmarks and 20 links. Full library still building.
+- **Outstanding** For the same selected theory show the collective contribution to (27) vanishes on all subthreshold bands. The proof also needs control of thermal input levels or a direct periodic estimate. No inference from local variance to a global Poincaré inequality is asserted.
+- **Resume** Examine spectral transport of insertions extended by blank time intervals. Quantify the thermal cost and any control already available before changing the criterion. Keep the clock and representation fixed.
+
+Monitored files `research/yang-mills/RECOVERY.md`, `pacland-proof/PaclandProof/QM/WilsonEstimate.lean`, `pacland-proof/CheckWilsonEstimate.lean`, `docs/INTEGRATED-PAPER-SOURCES.md`, `web/index.json`, `docs/YANG-MILLS-INTEGRATED.tex`, `docs/YANG-MILLS-INTEGRATED.pdf`, `docs/PROOF-MAP.md`, `docs/TOWER-INDEX.md`, `docs/REVIEW-MAP.md`.

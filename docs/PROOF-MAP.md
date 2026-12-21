@@ -21,6 +21,14 @@ The [Clay question](https://www.claymath.org/wp-content/uploads/2022/06/yangmill
 
 To isolate the selected phase, use the compression of the **whole reflected pair**. The slot character gives its phase return. Continuous weights concentrate at the designated character by full support. Approximate the resulting vacuum vectors by smooth future tests inside one fixed time slab. Apply the finite periodic identity first, the mesh limit second, the volume limit third and the preparation limit last. These identifications are on paper. The new [Lean theorem](../pacland-proof/PaclandProof/QM/WilsonReturns.lean) gives an exact equivalence once these returns are identified. The band must vanish for every interior window above one common cutoff. The available coefficient estimate decays like an inverse power and does not yield a strict cutoff.
 
+## From the coupled slice to local fluctuations
+
+The [tower index](TOWER-INDEX.md) points to the exact declarations. The same periodic measure gives (32) for every admissible triple of separation times, including ratios above one. Lemma 18 approximates compactly supported real-time words by a diagonal choice of slab preparations. The external inverse-square bound on the selected actor then implies (33). The example on page 26 attains this power with no gap. A bound on small spectral weight still permits a nonempty band.
+
+In (34) the normalized rows of the coupled ground-state transfer share the factor wh. Cancelling it removes the minimum in (13) for local comparisons. Estimate (35) controls changes under a stationary coupling. In (36) the lower endpoint for the output is r^(1/m) times the input level. Retaining the input level produces the term W_L − W_{L+2}. It cannot be set to zero by using the ground state as the input throughout a periodic trace.
+
+For each preassigned finite block size and each group, the faithful direct sum on page 30 rescales the normalized trace metric and the adjoint Casimir reciprocally. Choose it once before construction. The resulting estimate (39) controls a conditional variance for every such block. One cannot let the representation vary along the extraction or infer control of a normalized sum of growing support. The source guide records the precise paper and Lean boundaries.
+
 ## Which results cover every G?
 
 **The Wilson existence theorem already has the general group quantifier.** The local list of Casimir constants is a separate calculation. No enumeration of Lie types is required to use the Wilson theorem.
@@ -38,7 +46,7 @@ To isolate the selected phase, use the compression of the **whole reflected pair
 | `QM.clay_millennium_complete_generalG` | An arbitrary group H for the measure and a separate label g for the scalar expression | The type has no identification of the Hamiltonian for H with that scalar. |
 | `QM.CosineTests.spectrum_of_boundary_readings` | Independent of group classification | Spectral inclusion for the supplied operators, conditional on matched data and a strict estimate. |
 
-**What remains for each G.** Keep the group arbitrary and use the same constructed theory throughout. A proof may choose its physical time and strict coefficient separately for each group. They must work for every test combination of that theory. A common bound across groups is unnecessary. The phase-average argument on pages 5–7 is sufficient. Directly treating one qualifying phase per group could also suffice. The external Lean declarations were inspected at the pinned revision and are outside the local 23-declaration check.
+**What remains for each G.** Keep the group arbitrary and use the same constructed theory throughout. A proof may choose its physical time and strict coefficient separately for each group. They must work for every test combination of that theory. A common bound across groups is unnecessary. The phase-average argument on pages 5–7 is sufficient. Directly treating one qualifying phase per group could also suffice. The external Lean declarations were inspected at the pinned revision and are outside the local 32-declaration check.
 
 ## How the existing PACLAND calculations fit
 

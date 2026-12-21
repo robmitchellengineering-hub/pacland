@@ -18,7 +18,11 @@ Read the [upstream submission](https://github.com/yang-mills-group/YM/tree/319ec
 | 18–20 | [WilsonReturns](../pacland-proof/PaclandProof/QM/WilsonReturns.lean) proves the paired scalar formula, the two moment inequalities, the ordered limits and the exact conditional cutoff equivalence. For (21) specialise to a one-point phase index after conditioning. WordDecay supplies the last spectral implication through PhaseGap. |
 | 21 | [CheckWilsonInputs](../pacland-proof/CheckWilsonInputs.lean) inspects ten historical declarations. The positive physical ratio in tHooftRenormalizable is a hypothesis. It would be circular to supply it using the desired mass. See also EveryPhase/Light.light_bound. |
 | 22–23 | WilsonReturns.response_bounds and bands_of_response prove the two-sided coefficient estimates and sufficiency of a small reading. The clipping argument and identification of the power series radius are on paper. |
-| 24–25 | Spectral meaning, references and scope. The original Clay problem asks for each group separately. No numerical mass or claim about confinement is inferred. |
+| 24–26 | [WilsonEstimate.lean](../pacland-proof/PaclandProof/QM/WilsonEstimate.lean) proves response_wide and response_inverse_square with explicit moment assumptions. EveryPhase/Polynomials.finite, Light.light_bound, Decay.inverse_square and the selected actor enter Lemma 18 and Theorem 19 on paper. For the compact cutoff argument use the doubled word moments of the Wightman theory. |
+| 27–28 | row_chord, row_overlap, cancel_spatial and coupled_form are checked for real functions. Split real and imaginary parts on paper. The operator form uses reversibility under h² times Haar and the predictor Pf. This avoids a whole-slice minimum at bounded BD. |
+| 29 | (36) and (37) are on paper. The extra input-level term is kept, even for a non-self-adjoint insertion. A sublinear logarithmic ratio for a selected component has not been proved. |
+| 30–31 | PublicTheory.GaugeGroup, HierarchyBridge.regular, YM/Gauge/Colors.casimir and slopeConstant, RG/History.Selected.running, Source/Construction.Makes.wilson, Lattice/Scale.scale. The trace calculation and spectral projections are on paper. block_slope and block_clock check the scalar inequalities. Select one representation before using constructed. The fixed-block estimate gives no global bound on the collective variance. |
+| 32–33 | Spectral meaning, references and scope. The original Clay problem asks for each group separately. No numerical mass or claim about confinement is inferred. |
 
 ## Reproduce the checks
 
@@ -26,21 +30,22 @@ Run the following in the review tree with the pinned local Lean toolchain and Ma
 
 ```bash
 python3 research/yang-mills/check_bands.py
+python3 research/yang-mills/check_interacting.py
 mkdir -p /tmp/pacland-ym-review
 tectonic --keep-logs -o /tmp/pacland-ym-review docs/YANG-MILLS-INTEGRATED.tex
 cd pacland-proof
-lake build PaclandProof.QM.WilsonReturns PaclandProof.QM.StrictScaling PaclandProof.QM.CosineTests PaclandProof.QM.KernelDirichlet
+lake build PaclandProof.QM.WilsonEstimate PaclandProof.QM.WilsonReturns PaclandProof.QM.StrictScaling PaclandProof.QM.CosineTests PaclandProof.QM.KernelDirichlet
 for name in BakryEmeryLSI BakryEmery LogSobolev MassGapDiamond GaussianRigidity FSSGaussianDomination FullLattice ConnectedNPoint
 do
   lake build "PaclandProof.QM.$name" || exit 1
 done
-for check in CheckPaper CheckScaling CheckWordDecay CheckWilsonInputs CheckWilsonReturns
+for check in CheckPaper CheckScaling CheckWordDecay CheckWilsonInputs CheckWilsonReturns CheckWilsonEstimate
 do
   lake env lean "$check.lean" || exit 1
 done
 ```
 
-The new [proof checker](../pacland-proof/CheckWilsonReturns.lean) prints 21 public theorem types, axiom lists and selected proof terms. The earlier generated 23-item Clay audit is a narrower inventory. The finite rational tests exercise both signs of a first difference and repeated and zero levels. They do not test the continuum conclusion.
+The new [proof checker](../pacland-proof/CheckWilsonReturns.lean) prints 21 public theorem types, axiom lists and selected proof terms. [CheckWilsonEstimate](../pacland-proof/CheckWilsonEstimate.lean) inspects 18 additional declarations. The updated Clay audit covers a selection of 32 across the modules. The finite rational tests exercise both signs of a first difference and repeated and zero levels. They do not test the continuum conclusion.
 
 ---
 
@@ -95,4 +100,4 @@ lake env lean CheckScaling.lean
 lake env lean CheckPaper.lean
 ```
 
-The new local check covers twelve declarations, including two Bessel inputs and a zero-vector test for the old torus premise. The companion covers 23 declarations. The [generated audit](CLAY-REVERSE-AUDIT.md) is scoped to those 23. None of these commands imports the external 4.32 project or verifies the application of (7) to its fields. The [review map](REVIEW-MAP.md) gives the other targeted checks.
+The new local check covers twelve declarations, including two Bessel inputs and a zero-vector test for the old torus premise. The original 23 declarations are included in the [expanded audit](CLAY-REVERSE-AUDIT.md). None of these commands imports the external 4.32 project or verifies the application of (7) to its fields. The [review map](REVIEW-MAP.md) gives the other targeted checks.

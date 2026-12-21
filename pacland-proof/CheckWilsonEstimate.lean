@@ -38,3 +38,10 @@ import PaclandProof.QM.WilsonEstimate
 #print axioms QM.WilsonReturns.coupled_form
 
 #print QM.WilsonReturns.coupled_form
+
+#check QM.WilsonReturns.block_slope
+#print axioms QM.WilsonReturns.block_slope
+#check QM.WilsonReturns.block_clock
+#print axioms QM.WilsonReturns.block_clock
+
+#print QM.WilsonReturns.block_clock

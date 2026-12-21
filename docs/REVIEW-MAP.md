@@ -7,7 +7,7 @@ PACLAND now proves a conditional spectral criterion in Lean. The common strict b
 ## Start here
 
 1. Read [The gap between two ticks](MILLENNIUM-PAPER.pdf). Page 1 tests the original finite-gap inference. Pages 3–4 prove the criterion. Page 5 identifies the proposed use of the external fields. Page 6 proves a finite witness theorem for real-time translates. Equation (6) on page 7 is the open bound.
-2. Read [the connected proof map](PROOF-MAP.md) for the actual objects at each transition, including the earlier Selberg, FSS, transfer, RG, OS and Wightman work. Use [the reverse audit](CLAY-REVERSE-AUDIT.md) for 23 exact declarations and dependencies.
+2. Read [the connected proof map](PROOF-MAP.md) for the actual objects at each transition, including the earlier Selberg, FSS, transfer, RG, OS and Wightman work. Use [the reverse audit](CLAY-REVERSE-AUDIT.md) for 32 exact declarations and dependencies.
 3. Read [the application specification](RECONSTRUCTION-SINGLE-THEOREM.md) and the latest [recovery entry](../research/yang-mills/RECOVERY.md). Follow the [checkpoint procedure](../research/yang-mills/README.md) when resuming work.
 
 ## How to check the claim
@@ -18,7 +18,9 @@ The [external assessment](https://github.com/yang-mills-group/YM/blob/319ecd5274
 
 ## Start with the combined theorem
 
-Read the type of `QM.CosineTests.spectrum_of_boundary_readings` at the end of the [audit](CLAY-REVERSE-AUDIT.md). It takes the unselected boundary data, spectral representations, translated tests, moment and continuity identities, and a strict inequality. It returns an inclusion for every supplied phase. The type makes it possible to check each proposed external input separately. The Lean 4.35 PACLAND check does not import the separate Lean 4.32 Wilson project.
+Read the type of `QM.CosineTests.spectrum_of_boundary_readings` in the [audit](CLAY-REVERSE-AUDIT.md). It takes the unselected boundary data, spectral representations, translated tests, moment and continuity identities, and a strict inequality. It returns an inclusion for every supplied phase. The type makes it possible to check each proposed external input separately. The Lean 4.35 PACLAND check does not import the separate Lean 4.32 Wilson project.
+
+Read the final rows of the audit for the ordered band theorem, the direct three-time estimate (32), the inverse-square estimate (33) and the integrated row comparison. The [source guide](INTEGRATED-PAPER-SOURCES.md) separates the use of the external construction and the operator arguments from the checked implications. Pages 30–31 specify the fixed choice of faithful representation and the scope of the local variance estimate.
 
 ## Reproduction
 
@@ -27,8 +29,10 @@ Use the pinned Lean toolchain in `pacland-proof/lean-toolchain`. Run from the re
 ```bash
 cd pacland-proof
 lake exe cache get
-lake build PaclandProof.QM.CosineTests PaclandProof.QM.KernelDirichlet
+lake build PaclandProof.QM.CosineTests PaclandProof.QM.KernelDirichlet PaclandProof.QM.StrictScaling PaclandProof.QM.WilsonEstimate
 lake env lean CheckPaper.lean
+lake env lean CheckWilsonReturns.lean
+lake env lean CheckWilsonEstimate.lean
 cd ..
 PYTHONPATH=src python3 -m pacland.clay_reverse_audit --paper > /tmp/pacland-ym-audit.md
 diff -u docs/CLAY-REVERSE-AUDIT.md /tmp/pacland-ym-audit.md

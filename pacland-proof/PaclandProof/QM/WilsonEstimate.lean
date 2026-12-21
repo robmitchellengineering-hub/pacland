@@ -325,4 +325,34 @@ theorem coupled_form {X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y]
   rw [← hm] at hh
   linarith only [hh]
 
+/-- Scalar part of the representation change. The trace calculation
+identifying this scale for the faithful direct sum is on paper. -/
+theorem block_slope {d b D : ℝ} (hd : 1 ≤ d) (hb : 0 < b) (hD : 0 ≤ D) :
+    ∃ r : ℕ, 1 ≤ r ∧ D * (b / ((d + (r:ℝ)*d^r)/(d + d^r))) < 1 := by
+  obtain ⟨r,hr⟩ := exists_nat_gt (2*D*b + 1)
+  have hr1 : 1 ≤ r := by
+    exact_mod_cast (show (1:ℝ) ≤ r by nlinarith)
+  have hd0 : 0 < d := by linarith
+  have hpow : d ≤ d^r := by simpa using pow_le_pow_right₀ hd hr1
+  refine ⟨r,hr1,?_⟩
+  rw [← mul_div_assoc, div_lt_iff₀ (by positivity), one_mul,
+    lt_div_iff₀ (by positivity)]
+  have hh := mul_lt_mul_of_pos_right hr (pow_pos hd0 r)
+  linarith only [hh, mul_le_mul_of_nonneg_left hpow (mul_nonneg hD hb.le),
+    pow_pos hd0 r, hd0]
+
+/-- At displacement D the local comparison factor costs less than one
+inverse time step. The logarithm is fixed by the external mesh. -/
+theorem block_clock {B D l δ : ℝ} (hb : 0 ≤ B) (hd : 0 ≤ D)
+    (h : B*D ≤ (1-δ)*l) :
+    ((Real.exp (B*D)+1)^2 / (2*Real.exp (B*D))) * Real.exp (-l) ≤
+      2 * Real.exp (-(δ*l)) := by
+  have hu : 1 ≤ Real.exp (B*D) := Real.one_le_exp (mul_nonneg hb hd)
+  have hv : (Real.exp (B*D)+1)^2 / (2*Real.exp (B*D)) ≤ 2*Real.exp (B*D) := by
+    rw [div_le_iff₀ (by positivity)]
+    nlinarith
+  apply (mul_le_mul_of_nonneg_right hv (Real.exp_pos _).le).trans
+  rw [mul_assoc, ← Real.exp_add]
+  exact mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr (by linarith)) (by norm_num)
+
 end QM.WilsonReturns

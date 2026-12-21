@@ -66,13 +66,14 @@ within one fixed time slab suffice. Using the vacuum compression algebra
 we approximate returns in the selected phase. We prove that a gap there
 is equivalent to disappearance of specified weights between finite
 transfer levels. The equivalence permits arbitrary weight accumulating
-at the vacuum endpoint. Its application still requires an interacting
-estimate, stated in (27). This is a reduction of the Millennium problem.}
+at the vacuum endpoint. Three returns bound a positive response, and
+a local comparison controls the coupled transfer. The strict bound
+(27) remains open. This is a reduction of the Millennium problem.}
 
 \lead{Reading guide} Pages 2--6 fix the theory and the target.
 Pages 7--12 distinguish the clocks and couple the links. Pages 13--20
-derive the selected-phase test. The last sections examine the available
-estimates and return to the physics.
+derive the selected-phase test. Pages 21--31 examine the interacting
+estimates. Page 32 returns to the physics.
 
 \chapterpage{01}{THE COMMON LAW}{Follow one square}
 Start with an arbitrary compact simple Lie group $G$. Choose a faithful
@@ -423,7 +424,7 @@ integrating the slices recovers the partition integral up to the
 constant normalisations. The same identity holds with slice insertions.
 
 The class function in $K$ makes it commute with $\Pi$. Hence $K\Pi$
-is positive, symmetric and Markov. Its form dominates that of $K$
+is positive, symmetric and Markov. Its Dirichlet form dominates that of $K$
 since $K(I-\Pi)\ge0$. For connected $G$ we can use (11).
 The kernel of $Q$ is continuous and strictly positive. By compactness
 of the integral operator its norm $\lambda>0$ is a top eigenvalue.
@@ -1018,7 +1019,344 @@ A gap gives (30) with any slightly smaller positive mass, by fixing
 $k$ before the limits. A common radius greater than one remains open.
 
 
-\chapterpage{23}{THE PHYSICS}{Listen for the quietest note}
+\chapterpage{23}{THE PERIODIC ESTIMATE}{A sharper bound from three readings}
+A long observation on a circle risks running into its own beginning.
+We can estimate a coefficient of order $k$ using separations of order
+$\sqrt k$. The comparison works in the original periodic experiment,
+before any level has been labelled a vacuum.
+
+\lead{Theorem 17. Three separated times}
+For $n=2^j$, $j\ge0$, and $k\ge16n^2$, the measure (22) satisfies
+\[
+ (2n+1)^2 C_k(\mu)\le
+ 3\big(R_{2n}-2R_{4n+1}+R_{6n+2}\big).
+ \tag{32}
+\]
+Here the period must accommodate the three readings, with $L>(6n+2)m$.
+No symmetry of the insertion is needed.
+
+\lead{Proof} Write $b=b(z)$ from (28). For all $z\ge0$,
+\[
+ b(z^2)(2-b^2)=b^2,\qquad b^4\le b(z^2).
+\]
+The inequality follows from $b^2(2-b^2)\le1$. Iterating gives
+$b^k\le b(z^{4n})\le2z^{4n}$ since $(4n)^2=4^{j+2}$.
+The prefactor satisfies
+\[
+ (1+z)(1-b)=\frac{1+z}{1+z^2}(1-z)^2
+       \le\tfrac32(1-z)^2.
+\]
+Thus the integrand is at most $3z^{4n}(1-z)^2$.
+Pair equally spaced powers on either side of $n$. Each pair sums
+to at least twice $z^n$ by the arithmetic--geometric mean inequality.
+Consequently
+\[
+ (2n+1)z^n\le\sum_{\ell=0}^{2n}z^\ell,\qquad
+ (2n+1)^2z^{4n}(1-z)^2\le z^{2n}(1-z^{2n+1})^2 .
+\]
+The last square expands to exactly the three powers in (32).
+Integration proves the result. \hfill$\square$
+
+\panel{\lead{Why centre the sum?} On the reverse part of the trace,
+$z>1$. The estimate using the last term of a decreasing sequence
+would run backwards there. The middle term comparison survives on
+both sides and annihilates the stationary weight exactly.}
+
+\chapterpage{24}{THE FIELD INPUT}{Bringing a laboratory state to the lattice}
+The external estimate we need is about compactly supported fields in
+real time. The vectors in (21) were planted at Euclidean points. We
+must justify the change of preparation.
+
+\lead{Lemma 18. Approximation of a physical vector}
+For each $v\in\mathcal H$ there are fixed-slab tests $u_j$ with (21)
+holding for $R_v(n)$ at all integer times, along the original extraction.
+
+\lead{Proof} In the selected chamber approximate $Jv$ within $1/j$ by a
+finite linear combination $v_j$ of planted vectors. Enclose its finitely
+many words in one common slab of width $d_j$ and take the corresponding
+linear combination $B_j$ of placements. The argument for (20) applies
+to mixed pairs using $B_w^*E(n)B_{w'}$. The common width ensures
+that these are placements with matching boundaries. Thus the return
+of $B_j a_\ell\Omega_0$ tends as $\ell\to\infty$ to that of $v_j$
+for each fixed $n$. Choose $\ell(j)$ making the errors less than $1/j$
+for $0\le n\le j$. The norms stay bounded by the zero-time comparison.
+
+Use Lemma 9 to approximate $B_j a_{\ell(j)}\Omega_0$ within $1/j$ by
+$u_j$ in the original fixed slab. For any contraction $T$ the change
+in quadratic form from $x$ to $y$ is at most
+$(\|x\|+\|y\|)\|x-y\|$. Apply this twice, then use (18) for each
+fixed $j$. This proves the assertion without a simultaneous limit in
+time and mesh. \hfill$\square$
+
+\lead{A dense family with an actual rate} Take finite linear combinations
+of words in [3] whose real-time smearing functions are smooth and
+compactly supported. Such vectors are dense by cyclicity. Indeed for
+Schwartz tests use smooth cutoffs tending to one on expanding balls.
+Convergence in Schwartz topology gives convergence of the squared
+norm of the error to zero by (2) and continuity of the doubled
+distributions. Finite sums remain in this family.
+
+By \href{\src/YM/EveryPhase/Decay.lean}{\name{EveryPhase.inverse\_square}},
+for such a $v$ there is $A_v<\infty$ with
+\[
+ 0\le R_v(t)-P_v\le A_v/t^2\quad(t\ge1),\qquad
+ P_v=\|\mathbf1_{\{0\}}(H)v\|^2 .
+\]
+The upstream proof uses \href{\src/YM/EveryPhase/Light.lean}{\name{light\_bound}}
+and the full zero-energy projection. The selected actor is among its
+phases. The constant is allowed to depend on the whole preparation.
+
+\chapterpage{25}{THE RATE}{How far the new bound goes}
+\lead{Theorem 19. Inverse-square response}
+Use the tests of Lemma 18 for a compactly supported field preparation
+$v$ on page 25. For each $k\ge16$ and $\varepsilon>0$, eventually
+in the same ordered limits,
+\[
+             (k+1)^2 C_k(\mu)\le768 A_v+\varepsilon .
+ \tag{33}
+\]
+\lead{Proof} Choose $n=2^j$ so $16n^2\le k<64n^2$. For this fixed $n$,
+the bracket in (32) tends to
+\[
+ R_v(2n)-2R_v(4n+1)+R_v(6n+2)
+   \le R_v(2n)-P_v\le A_v/(4n^2),
+\]
+using monotonicity. Since $k+1\le64n^2$, multiplying by
+$3(k+1)^2/(2n+1)^2$ costs at most the factor giving (33).
+The tolerance absorbs the error in these three fixed readings.
+This argument also bounds the limit in (31). \hfill$\square$
+
+\lead{A sharp test of the inference} Revisit the energy density
+$2E\,dE$ on $(0,1)$ from page 21. It has no gap. For this example
+the order of (33) is exact,
+\[
+ \lim_{k\to\infty} k^2 C_k
+  =\int_0^\infty 2u^3 e^{-u^2/2}\,du=4 .
+\]
+Indeed put $E=u/\sqrt k$ in (28), $z=e^{-E}$.
+Then $k(1-\operatorname{sech}E)\to u^2/2$ and
+$\operatorname{sech}^k E\to e^{-u^2/2}$. For $0\le E\le1$,
+$\cosh E\ge1+E^2/2$ gives $1-\operatorname{sech}E\ge E^2/3$.
+Also $1-\operatorname{sech}E\le E^2/2$ by integrating
+$\operatorname{sech}E\tanh E\le E$. Extending the rescaled integrand
+by zero, $2u^3e^{-u^2/3}$ dominates it. Dominated convergence applies.
+
+\panel{\lead{Physical consequence} The estimate controls how much
+weight a preparation can give to slow excitations. The example shows
+that even the correct inverse-square power can coexist with
+excitations at every small positive energy. Finding an empty interval
+requires more information about the interaction.}
+
+\chapterpage{26}{THE INTERACTING ROWS}{Cancel the spatial weight before estimating}
+Return to $Q=WK\Pi W$ on page 9. A lower bound using $\min wh$
+deteriorates over the entire slice. Retain $u=wh$ inside the transition
+law. With $F(x)=\int k(x,y)u(y)\,d\mu(y)=\lambda h(x)/w(x)$,
+the density of the reversible chain $P$ with respect to Haar is
+\[
+                  p_x(y)=k(x,y)u(y)/F(x).
+\]
+Use $d_1(x,x')=\sum_e\|x_e-x'_e\|_{\rm op}$ in the faithful representation.
+When $d_1\le D$, each fixed temporal gauge choice gives a ratio of
+the two products in (12) between $a^{-1}$ and $a$, $a=e^{BD}$.
+Indeed the change of the normalised real trace on a link is at most
+the operator norm of its change, by unitarity. Summing the costs and
+integrating the positive products preserves this comparison.
+
+\lead{Lemma 20. A two-row estimate}
+For $p=p_x$, $q=p_{x'}$, $s=F(x')/F(x)$, the common factor $u$
+cancels, so $sq\le ap$ and $p\le asq$. For any scalars $\alpha,\beta$
+and square-integrable predictor $g$ in both rows,
+\[
+ 2a|\alpha-\beta|^2\le(a+1)^2
+ \int\!\big(p|\alpha-g|^2+q|\beta-g|^2\big)\,d\mu .
+ \tag{34}
+\]
+\lead{Proof} The integrand is at least
+$pq|\alpha-\beta|^2/(p+q)$ by completing the square. Pointwise,
+\[
+ (a+s)(1+as)pq-a(p+s^2q)(p+q)
+       =(ap-sq)(asq-p)\ge0 .
+\]
+Each row integrates to one. The coefficient after integration is at
+least $a(1+s^2)/[(a+s)(1+as)]$. It is at least $2a/(a+1)^2$
+since $(a+1)^2(1+s^2)-2(a+s)(1+as)=(a^2+1)(1-s)^2$.
+Real and imaginary parts add. \hfill$\square$
+
+\lead{Sharpness for abstract rows} On two points choose the rows
+$(a,1)/(a+1)$ and $(1,a)/(a+1)$ and the pointwise minimiser
+$g=(p\alpha+q\beta)/(p+q)$. Equality holds. The unknown ground
+state has disappeared from the constant, though it still determines
+which pairs we can sample with the correct marginals.
+
+\chapterpage{27}{THE DIRICHLET FORM}{A bound on actual coupled modes}
+Let $\gamma$ be a symmetric coupling with both marginals
+$\nu=h^2\mu$, supported on $d_1\le D$. Its Markov operator $C$
+satisfies $\ip{f}{Cf}_\nu=\int\overline{f(x)} f(x')\,d\gamma$.
+For example, propose a Haar-symmetric rotation of a single link by
+at most $D$. Accept with probability $\min(1,h(x')^2/h(x)^2)$,
+otherwise stay put. The accepted flow is symmetric by Haar
+invariance. This specifies a coupling even without a formula for $h$.
+
+\lead{Theorem 21. A local comparison on the interacting slice}
+Put $c_D=1+\cosh(BD)$. For all $f\in L^2(\nu)$,
+\[
+ \begin{aligned}
+ \ip{f}{(I-C)f}_\nu
+ &=\tfrac12\int|f(x)-f(x')|^2\,d\gamma\\
+ &\le c_D\ip{f}{(I-P^2)f}_\nu
+ \le 2c_D\ip{f}{(I-P)f}_\nu .
+ \end{aligned} \tag{35}
+\]
+\lead{Proof} Apply (34) with $\alpha=f(x)$, $\beta=f(x')$ and
+$g=Pf$. Integrate both rows against $\gamma$. Each term gives
+$\mathbb E|f(X)-Pf(Y)|^2$ for a stationary step $X,Y$.
+Reversibility gives $\mathbb E[f(X)\mid Y]=Pf(Y)$.
+Thus each expectation is $\|f\|^2-\|Pf\|^2$. The constant is
+$(a+1)^2/(2a)$. The last comparison follows from $(I-P)^2\ge0$.
+All terms are integrable by stationarity, or one can first use bounded
+functions and pass to the limit. \hfill$\square$
+
+\lead{What this buys on the physical clock}
+Conjugate $C$ by the unitary $f\mapsto hf$ and write $D_C$ for the
+image of $I-C$. Thus $0\le D_C\le2I$ and $D_C\le c_D(I-S^2)$.
+For $E_*=\mathbf1_{[e^{-a_N M_*},1]}(S)$,
+\[
+ \|E_* D_C\|^2=\|E_* D_C^2 E_*\|
+       \le 2c_D(1-e^{-2a_N M_*})\le4 c_D a_N M_* .
+\]
+With $BD$ bounded, the overlap of $D_C f$ with all these slow modes
+vanishes for bounded $\|f\|$. This includes the full gauge average and
+the spatial interaction. It says nothing yet about the cost of writing
+a prescribed renormalised field in this form.
+
+\chapterpage{28}{THE SECOND LEVEL}{What survives around the time circle?}
+In (27) both levels can be excited. We can retain that second level
+in the estimate. Set $Z=\Tr S^{P_pm}$ and
+$W_d(U)=Z^{-1}\sum_{i:t_i>0}t_i^d\|Ue_i\|^2$.
+Denote the band (22) for insertion $A$ by $\mathcal B(A;r,s)$.
+
+\lead{Proposition 22. A periodic bound} For bounded $U$,
+$0<r<s<1$ and $L\ge2$,
+\[
+ \mathcal B(D_C U;r,s)
+ \le 2c_D\big[W_L(U)-r^{2/m} W_{L+2}(U)\big].
+ \tag{36}
+\]
+For fixed $i$ the allowed output levels have $t_k>r^{1/m}t_i$.
+Use the projection calculation on page 28 with this lower endpoint.
+The squared norm of the projected column is at most
+$2c_D(1-r^{2/m}t_i^2)\|Ue_i\|^2$. Sum with the actual weights.
+This proves (36), also for an insertion with no symmetry.
+For $A=D_C U+V$ the triangle inequality adds at most $\sqrt{W_L(V)}$
+to the bound on $\sqrt{\mathcal B}$. \hfill$\square$
+
+\lead{Cost of the excited input}
+For integers $b>0$ with $L-2b\ge2$ and $W_L>0$,
+\[
+ 0\le W_L-W_{L+2}\le
+       \frac{W_L}{b}\log\frac{W_{L-2b}}{W_L}.
+ \tag{37}
+\]
+Normalise the weights $t_i^L\|Ue_i\|^2$ to a probability.
+Use $1-t_i^2\le-2\log t_i$ followed by Jensen's inequality for
+$\log$ applied to $t_i^{-2b}$. All expectations are finite since
+$S$ is Hilbert--Schmidt. If $W_L=0$ the left side vanishes.
+The same $Z$ is used throughout, with no change of Wilson ensemble.
+
+\panel[clay]{\lead{The second level} Suppose $BD$ and $W_L$ stay bounded.
+A bound $\log(W_{L-2m}/W_L)=o(m)$
+would suppress the term in (36). Such suppression for the \emph{whole}
+insertion at every $r$ would erase all finite positive energies.
+A successful use of (35) must leave a component carrying the observed
+positive spectrum and control its weight specifically below a common
+threshold. No such control for the prescribed insertions follows from
+the local comparison.}
+
+\chapterpage{29}{THE CASIMIR}{Choose the instrument before measuring it}
+The Wilson slope is more informative than mere positivity. With the
+normalised trace convention of [3], use the Lie algebra metric
+$g_\rho(X,Y)=-\operatorname{Re}\Tr(d\rho(X)d\rho(Y))/d$.
+For a $g_\rho$-orthonormal basis $X_i$, write
+\[
+ C_\rho=-\frac{\sum_i\Tr(\operatorname{ad}_{X_i}^2)}{\dim\mathfrak g},
+ \qquad b_\rho=\frac{11 C_\rho}{24\pi^2}.
+ \tag{38}
+\]
+Here $C_\rho$ is the adjoint Casimir in this metric. It is positive
+for a compact simple Lie algebra. In [3],
+\href{\src/HierarchyBridge.lean}{\name{regular}} chooses twice the
+one-loop coefficient. Equivalently,
+\href{\src/YM/RG/History.lean}{\name{Selected.running}} at the finest
+level gives $B_{N,p}=\bar B+b_\rho\log m+o(\log m)$ uniformly in $p$.
+The fixed intercept is absorbed by the remainder. This slope concerns
+the normalised coupling $B$, with $m=1/a_N$.
+
+\lead{Proposition 23. Prescribing a finite displacement budget}
+Fix any $D>0$ before applying the existence theorem. Every compact
+simple $G$ admits a faithful representation with $D b_\rho<1$.
+
+\lead{Proof} Start with a faithful $\rho$ of dimension $d$. Consider
+$\rho_r=\rho\oplus\rho^{\otimes r}$, $r\ge1$. The first summand preserves
+faithfulness. The differential of the tensor power inserts $d\rho(X)$
+in each of $r$ positions and sums. Cross terms in the trace pairing
+vanish since $\Tr d\rho(X)=0$ on a perfect Lie algebra. Each diagonal
+term contributes $d^{r-1}$ times the original unnormalised trace.
+Consequently
+\[
+ g_{\rho_r}=s_r g_\rho,\quad s_r=\frac{d+r d^r}{d+d^r}\ge\frac r2,
+ \qquad b_{\rho_r}=b_\rho/s_r .
+\]
+The last equality follows by rescaling the orthonormal basis by
+$s_r^{-1/2}$ in (38). Choose $r>2Db_\rho$. \hfill$\square$
+
+\panel{\lead{Order matters} Fix this one representation and construct
+the Wilson family and selected phase for it. All preceding arguments
+apply to this family. We have used no identification of two continuum
+limits built in different representations. Taking $r$ to infinity
+with the cutoff would invalidate this argument.}
+
+\chapterpage{30}{THE BLOCK ESTIMATE}{A collective motion can be quiet locally}
+\lead{Corollary 24. What happens on a fixed block}
+For each $G$ and each fixed positive integer $K$, make the choice
+on page 30 with $D=2K$. Fix the resulting construction. Write
+$C_J$ for conditional expectation under $\nu$ given the links outside
+a set $J$ of at most $K$ spatial links. It is an orthogonal projection.
+Resample the links in $J$ from their conditional distribution. The
+corresponding coupling has the required marginals, and two unitary
+matrices differ by at most two in operator norm.
+
+Fix any finite $M_*>0$. Let $f$ be a unit vector in the spectral
+subspace of $P$ for $[e^{-a_N M_*},1]$. Uniformly in volume and $J$,
+for some $\delta>0$ and all sufficiently fine meshes,
+\[
+ \mathbb E_\nu\operatorname{Var}(f\mid X_{J^c})
+   =\|(I-C_J)f\|^2\le4 M_* a_N^\delta .
+ \tag{39}
+\]
+Indeed choose $0<\delta<1-Db_{\rho_r}$. Then $BD\le(1-\delta)\log m$
+eventually. By (35) the left side is bounded by
+$(1+\cosh(BD))(1-e^{-2M_*/m})\le 4M_*m^{-\delta}$.
+The same coefficient controls the first term in (36) after splitting
+$1-r^{2/m}t_i^2=(1-r^{2/m})+r^{2/m}(1-t_i^2)$.
+The input term in (37) still requires its own bound. \hfill$\square$
+
+\lead{Why this is not a global variance bound}
+Under product Haar, take $J_0$ disjoint plaquettes with independent
+centred, variance-one real trace observables $Y_i$. Their normalised
+sum $J_0^{-1/2}\sum_i Y_i$ is gauge invariant and has variance one.
+Resampling any $K$ links leaves all but at most $K$ of these terms
+fixed. The expected conditional variance is at most $K/J_0$ by
+independence and the law of total variance. It can vanish locally
+with the total variance unchanged. This example tests the inference
+from (39) alone.
+
+\panel[clay]{\lead{Where the proof stands}
+The two-scale comparison now reaches local fluctuations of the coupled
+transfer for a choice of witness at every $G$. We have yet to control
+the collective contribution of the renormalised words to (27). This
+includes the thermal input in the periodic calculation.}
+
+\chapterpage{31}{THE PHYSICS}{Listen for the quietest note}
 There is a quick way to see why the full word span matters. On a
 two-dimensional excitation space take $T$ with eigenvalues
 $1/4$ and $1-\delta$ in the orthonormal basis $e_1,e_2$, with
@@ -1064,7 +1402,7 @@ to excite the instrument. Mathematics offers something better than
 tapping it in a hundred places. Theorem 2 tells us precisely which
 inequality would cover every way of exciting it at once.}
 
-\chapterpage{24}{READING GUIDE}{Where to check each step}
+\chapterpage{32}{READING GUIDE}{Where to check each step}
 \lead{The question and the construction}
 
 {\small
@@ -1123,8 +1461,9 @@ one implication. Theorem 14 gives the selected-phase equivalence.\\
 \end{tabular}}
 
 \smallskip
-{\small\reftext{Verification}\quad \texttt{CheckWilsonReturns.lean} checks
-21 public results including the conditional band equivalence and (29).
-\texttt{CheckWilsonInputs.lean} checks the historical inputs. The external
-identification (16)--(21) and (31) are proofs on paper. See the source guide.}
+{\small\raggedright\reftext{Verification}\quad The two Lean modules
+\texttt{WilsonReturns} and \texttt{WilsonEstimate} cover the conditional
+band equivalence, (32)--(34), the integrated row comparison and scalar
+scaling bounds. Operator applications, representation theory and the
+external identification are on paper. See the source guide.\par}
 \end{document}

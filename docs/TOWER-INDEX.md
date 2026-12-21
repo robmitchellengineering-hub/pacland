@@ -1,4 +1,19 @@
-# Historical record · TOWER INDEX — check this BEFORE proving anything (live, not stale docs)
+# Yang–Mills tower index
+
+Start with the [connected proof map](PROOF-MAP.md) and [integrated manuscript](YANG-MILLS-INTEGRATED.pdf). The rows below locate the checked statements relevant to the selected phase. The fixed-block estimate is local. The interacting spectral threshold in (27) is open.
+
+| Calculation | Checked declaration or paper argument | Use |
+|---|---|---|
+| Wilson normalisation, Bessel and physical time | `normalizedWilsonLaw_eq`, `StrictScaling.physical_mass_tendsto_sharp`, `StrictScaling.single_mode_strict` | Same finite data and the distinction between the two clocks, pages 2 and 7–12. |
+| Reconstruction and dense tests | `BoundaryReturns.word_heat`, `CosineTests.spectrum_of_boundary_readings`, `WordDecay.spectrum_of_word_readings` | The boundary method and spectral transport with explicit inputs. |
+| Selected periodic measurements | Paper (16)–(22), `WilsonReturns.spectrum_iff_ordered_bands` | The limits of matched measurements are inputs to the checked equivalence. |
+| Actual coefficient estimates | `WilsonReturns.response_bounds`, `response_wide`, `response_inverse_square` | Theorems 17 and 19. See [WilsonEstimate](../pacland-proof/PaclandProof/QM/WilsonEstimate.lean). Lemma 18 applies the external heat bound on paper. |
+| Local comparison | `WilsonReturns.cancel_spatial`, `row_overlap`, `coupled_form` | Arbitrary common tilt. Pages 27–29 apply this to the coupled kernel and retain both thermal energies. |
+| Casimir, slope and time step | `WilsonReturns.block_slope`, `block_clock` | Scalar algebra for pages 30–31. The representation calculation and Corollary 24 are on paper. No estimate of global variance follows from the local conclusion. |
+
+[Reproducible 32-declaration audit](CLAY-REVERSE-AUDIT.md) · [source guide](INTEGRATED-PAPER-SOURCES.md) · [checkpoint record](../research/yang-mills/RECOVERY.md)
+
+## Historical record
 
 The earlier claims below are preserved for provenance. The current [review map](REVIEW-MAP.md) and [recovery log](../research/yang-mills/RECOVERY.md) supersede them. The Wilson spectral estimate remains open.
 
