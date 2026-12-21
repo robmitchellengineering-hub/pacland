@@ -536,7 +536,8 @@ theorem e₁_dot_J_mulVec {R : Type*} [Field R] (y₁ y₂ : l → R) :
   simpa [e₁, mul_one] using (dotProduct_single (Sum.elim (-y₂) y₁) (1 : R) (Sum.inr default))
 
 /-- **General-n transitivity.** The symplectic group acts transitively on `{xᵀJy = 1}`: given
-`xᵀJy = 1`, there is a symplectic `S` with `S·x = e₁` and `S·y = e₀` (equivalently, `S⁻¹` carries the
+`xᵀJy = 1`, there is a symplectic `S` with `S·x = e₁` and `S·y = e₀` (equivalently, `S⁻¹`
+carries the
 canonical pair to `(x,y)`). So all shadows are ONE orbit of ONE motive. -/
 theorem transitivity_gen {R : Type*} [Field R] [CharZero R]
     (x y : (l ⊕ l) → R) (hN : dotProduct x ((J l R).mulVec y) = 1) :
@@ -558,7 +559,8 @@ theorem transitivity_gen {R : Type*} [Field R] [CharZero R]
         funext i; cases i <;> rfl
       rw [← hdecomp] at h
       exact h.symm.trans hpair
-    obtain ⟨T₂, hT₂, hy₀, he₁⟩ := exists_reduce_to_e₀_fixing_e₁ (T₁.mulVec y ∘ Sum.inl) (T₁.mulVec y ∘ Sum.inr) hy₁
+    obtain ⟨T₂, hT₂, hy₀, he₁⟩ :=
+      exists_reduce_to_e₀_fixing_e₁ (T₁.mulVec y ∘ Sum.inl) (T₁.mulVec y ∘ Sum.inr) hy₁
     refine ⟨T₂ * T₁, (symplecticGroup l R).mul_mem hT₂ hT₁, ?_, ?_⟩
     · rw [← Matrix.mulVec_mulVec, hx']
       exact he₁
@@ -583,18 +585,25 @@ theorem transitivity_gen {R : Type*} [Field R] [CharZero R]
     have hJx₁' : T₁.mulVec ((J l R).mulVec x) = (e₁ : (l ⊕ l) → R) := by
       simpa [hJx] using hJx₁
     have hJ : (J l R) ∈ symplecticGroup l R := Mitchell.J_mem
-    have hpair : dotProduct (e₁ : (l ⊕ l) → R) ((J l R).mulVec (T₁.mulVec ((J l R).mulVec y))) = 1 := by
+    have hpair :
+        dotProduct (e₁ : (l ⊕ l) → R) ((J l R).mulVec (T₁.mulVec ((J l R).mulVec y))) = 1 := by
       rw [← hJx₁']
       exact Mitchell.pairing_invariant T₁ hT₁ ((J l R).mulVec x) ((J l R).mulVec y) ▸
         (Mitchell.pairing_invariant (J l R) hJ x y ▸ hN)
     have hy₁ : (T₁.mulVec ((J l R).mulVec y) ∘ Sum.inl) default = 1 := by
-      have h := e₁_dot_J_mulVec (T₁.mulVec ((J l R).mulVec y) ∘ Sum.inl) (T₁.mulVec ((J l R).mulVec y) ∘ Sum.inr)
-      have hdecomp : T₁.mulVec ((J l R).mulVec y) = Sum.elim (T₁.mulVec ((J l R).mulVec y) ∘ Sum.inl) (T₁.mulVec ((J l R).mulVec y) ∘ Sum.inr) := by
+      have h := e₁_dot_J_mulVec (T₁.mulVec ((J l R).mulVec y) ∘ Sum.inl)
+        (T₁.mulVec ((J l R).mulVec y) ∘ Sum.inr)
+      have hdecomp : T₁.mulVec ((J l R).mulVec y) =
+          Sum.elim (T₁.mulVec ((J l R).mulVec y) ∘ Sum.inl)
+            (T₁.mulVec ((J l R).mulVec y) ∘ Sum.inr) := by
         funext i; cases i <;> rfl
       rw [← hdecomp] at h
       exact h.symm.trans hpair
-    obtain ⟨T₂, hT₂, hy₀, he₁⟩ := exists_reduce_to_e₀_fixing_e₁ (T₁.mulVec ((J l R).mulVec y) ∘ Sum.inl) (T₁.mulVec ((J l R).mulVec y) ∘ Sum.inr) hy₁
-    refine ⟨T₂ * T₁ * (J l R), (symplecticGroup l R).mul_mem ((symplecticGroup l R).mul_mem hT₂ hT₁) hJ, ?_, ?_⟩
+    obtain ⟨T₂, hT₂, hy₀, he₁⟩ :=
+      exists_reduce_to_e₀_fixing_e₁ (T₁.mulVec ((J l R).mulVec y) ∘ Sum.inl)
+        (T₁.mulVec ((J l R).mulVec y) ∘ Sum.inr) hy₁
+    refine ⟨T₂ * T₁ * (J l R),
+      (symplecticGroup l R).mul_mem ((symplecticGroup l R).mul_mem hT₂ hT₁) hJ, ?_, ?_⟩
     · rw [← Matrix.mulVec_mulVec, ← Matrix.mulVec_mulVec]
       rw [hJx₁']
       exact he₁
