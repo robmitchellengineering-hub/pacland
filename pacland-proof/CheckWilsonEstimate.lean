@@ -90,3 +90,10 @@ import PaclandProof.QM.WilsonEstimate
 #print axioms QM.WilsonReturns.cover_rate
 
 #print QM.WilsonReturns.cover_diagonal
+
+#check QM.WilsonReturns.flat_reset_balance
+#print axioms QM.WilsonReturns.flat_reset_balance
+#check QM.WilsonReturns.early_flat_tail
+#print axioms QM.WilsonReturns.early_flat_tail
+
+#print QM.WilsonReturns.early_flat_tail

@@ -810,6 +810,30 @@ CATALOG: dict[str, dict] = {    "chsh": {
         "tier": "lemma",
         "why": "An exponential remainder below one with prefactor at least three yields the last inequality of (57). The actual matrix and the trace-log argument are on paper."
     },
+    "ym-wilson-flat-balance": {
+        "claim": "With positive volume and the same remaining exponential factors, equal flat outputs imply that the early sum divided by volume equals the later sum divided by volume plus the subtracted constant.",
+        "simulate": None,
+        "theorem": "QM.WilsonReturns.flat_reset_balance",
+        "falsifier": "Real parameters satisfying the exponential identity and positive volume but violating the balance.",
+        "oracle": [
+            "Lean 4.35 kernel-checked implication in the PACLAND review branch"
+        ],
+        "verdict": "FORCED",
+        "tier": "lemma",
+        "why": "Equality of flat exponentials with the same volume and kinetic terms gives the exact difference between the two unnormalised flat sums after division by volume."
+    },
+    "ym-wilson-early-tail": {
+        "claim": "Given positive d and an absolutely summable budget at exponent at least three with cap d/64, the signed tail at cover number at least twice log d has size at most 1/(64 d⁵).",
+        "simulate": None,
+        "theorem": "QM.WilsonReturns.early_flat_tail",
+        "falsifier": "A weighted summable array obeying the stated cap but exceeding the tail bound.",
+        "oracle": [
+            "Lean 4.35 kernel-checked implication in the PACLAND review branch"
+        ],
+        "verdict": "FORCED",
+        "tier": "lemma",
+        "why": "An anchored exponential budget bounded by d/64 gives a flat tail of size at most 1/(64 d⁵) at cover number at least twice log d. This is summable after the four-volume factor."
+    },
     "ym-wilson-band-weight": {
         "claim": "On positive finite measures with ordered moment convergence, decreasing limit returns and inverse-square heat decay above a plateau, interior Wilson bands below energy u have weight at most exp(2) A u² plus any tolerance eventually.",
         "simulate": None,

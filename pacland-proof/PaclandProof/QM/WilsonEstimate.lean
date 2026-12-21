@@ -734,4 +734,46 @@ theorem cover_rate {η α B z : ℝ} (hz : 2 ≤ z)
   rw [Real.log_mul (Real.exp_pos _).ne' (by norm_num), Real.log_exp, Real.log_one] at ht
   linarith
 
+
+/-- Two expansions of the same flat density. Both include the same
+kinetic and mask factors. Only the sum of the constant and flat terms
+is identified here, not any outgoing coupling. -/
+theorem flat_reset_balance {V p b k x y : ℝ} (hV : 0 < V)
+    (same : Real.exp (p * V - k - x) = Real.exp ((p - b) * V - k - y)) :
+    x / V = b + y / V := by
+  have he := Real.exp_injective same
+  field_simp
+  linarith
+
+/-- A budget growing at most as d/64 still permits a summable error
+after multiplying by the physical four-volume. -/
+theorem early_flat_tail {ι : Type*} (w : ι → ℝ) (c : ι → ℕ)
+    {d a : ℝ} (hd : 0 < d) (ha : 3 ≤ a)
+    (h : Summable fun i => |w i| * Real.exp (a * (c i : ℝ)))
+    (cap : ∑' i, |w i| * Real.exp (a * (c i : ℝ)) ≤ d/64) :
+    let t := fun i => if 2 * Real.log d ≤ (c i : ℝ) then w i else 0
+    Summable t ∧ d^5 * |∑' i, t i| ≤ 1/64 := by
+  intro t
+  let u := fun i => d⁻¹ * w i
+  have hs : Summable fun i => |u i| * Real.exp (a * (c i : ℝ)) := by
+    simpa only [u, abs_mul, abs_of_pos (inv_pos.mpr hd), mul_assoc] using h.mul_left d⁻¹
+  have hc : ∑' i, |u i| * Real.exp (a * (c i : ℝ)) ≤ 1/64 := by
+    simp only [u, abs_mul, abs_of_pos (inv_pos.mpr hd), mul_assoc, tsum_mul_left]
+    rw [inv_mul_le_iff₀ hd]
+    linarith
+  have hh := large_support u c hd ha hs hc
+  have eq : (fun i => if 2 * Real.log d ≤ (c i : ℝ) then u i else 0) =
+      fun i => d⁻¹ * t i := by
+    funext i
+    dsimp [t,u]
+    split <;> simp
+  dsimp only at hh
+  rw [eq] at hh
+  constructor
+  · simpa only [← mul_assoc, mul_inv_cancel₀ hd.ne', one_mul] using hh.1.mul_left d
+  · have h₁ := hh.2
+    rw [tsum_mul_left, abs_mul, abs_of_pos (inv_pos.mpr hd), ← mul_assoc,
+      show d^6 * d⁻¹ = d^5 by field_simp] at h₁
+    exact h₁
+
 end QM.WilsonReturns

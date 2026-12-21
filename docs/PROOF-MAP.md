@@ -39,6 +39,8 @@ For the original strictly ordered point words, the external hot-vector identity 
 
 **From (54) to (59).** Pages 46–50 resolve two parts of the previous residual on paper. A shared expansion index lets Trio.caged put the flat barony on one reference, so its separate dependence on period disappears. For unequal incoming couplings its difference still matters. Proposition 43 uses GrantBodies.glides on the actual blank matrices and a common periodic cover to show that the weighted intensive log determinant difference tends to zero. The last three WilsonEstimate declarations verify the row multiplication, column fibre bound and numerical rate. The upstream application and trace series are analytical arguments. Keep the original short projections and the reevaluated short flat values distinct in (59). The rate there and the collective part left by (47) are unresolved.
 
+**One anchor, (60)–(62).** The raw and installed atlas equalities identify the combined reference and flat value with the complete pre-reset flat sum. Translate it to the origin. The larger budget is still subpolynomial in the denominator, so its discarded tail costs at most 3/(64 d_h). This absorbs the reference into the short comparison without a derivative hypothesis. Keep the original reset projection. The application to the upstream objects on pages 51–52 is on paper. The signed estimate in (62) and the collective return in (27) remain open.
+
 ## Which results cover every G?
 
 **The Wilson existence theorem already has the general group quantifier.** The local list of Casimir constants is a separate calculation. No enumeration of Lie types is required to use the Wilson theorem.

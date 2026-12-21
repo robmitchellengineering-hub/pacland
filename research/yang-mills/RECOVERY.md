@@ -948,3 +948,27 @@ Parent `ff4021010e5b6520c8676c7a8e58e42408c4fcce`
 - **Resume** Inspect the short scalar and projected remainder together using the same incoming curves. Do not replace the original reset history.
 
 Monitored files `research/yang-mills/RECOVERY.md`.
+
+### 2026-12-21T22:07:21+00:00 · review/ym-selected-wilson-49dbaf96-dec21
+
+Parent `ef4a4e5a9519b78db814d09034fa13dddab55944`
+
+- **Completed** Integrate the flat atlas cancellation and anchored estimate through equation (62)
+- **Finding** The two atlas readings agree at the identity. Their exact balance absorbs the reference function. The pre-reset budget grows at most as a small power of H_i and pays the same support cutoff with joint flat error ≤ 3/(64 d_h). The original projected terms are unchanged.
+- **Checks** New focused build and independent WilsonEstimate replay succeeded. 35 checked declarations including flat_reset_balance and early_flat_tail. Inspected the rendered 54-page draft. Expanded inventory, registry tests and final aggregate check in progress.
+- **Outstanding** The signed difference in (62) must be estimated on the actual pair of incoming histories. The collective contribution to (27) remains open. The atlas application is analytic.
+- **Resume** Finish the expanded checks. Trace which short coefficients of fullSong change under period lift, without moving the original reset.
+
+Monitored files `research/yang-mills/RECOVERY.md`, `docs/YANG-MILLS-INTEGRATED.tex`, `docs/YANG-MILLS-INTEGRATED.pdf`, `pacland-proof/PaclandProof/QM/WilsonEstimate.lean`, `pacland-proof/CheckWilsonEstimate.lean`, `research/yang-mills/INTERACTING-ESTIMATE.md`.
+
+### 2026-12-21T22:08:38+00:00 · review/ym-selected-wilson-49dbaf96-dec21
+
+Parent `120c62edf5791b02aa307a59087fe2daf9f550ac`
+
+- **Completed** Verify the expanded PACLAND evidence and register the two new flat estimates in Sextant
+- **Finding** Equation (62) uses the full early flat values at one anchor with the unchanged reset projection. Local support is compatible with period-dependent coefficients. A bound on the signed cross-period sum and control of the collective part remain necessary on this route.
+- **Checks** Final 9217-job build and focused replay passed. 35 WilsonEstimate declarations, 49 paper declarations with propext, Classical.choice and Quot.sound, 73 declarations in the combined inventory. 65 tests passed with one third-party warning. 117 web registry claims in sync. Library PDF text matched all 54 pages. The external construction was read at 319ecd52 and not rebuilt.
+- **Outstanding** The signed short sum in (62) and the collective return in (27) remain open. External instantiations and Proposition 43 are not locally formalized.
+- **Resume** Resume at pages 51–52, then Rain/Risen.twined, Song/Embassy, Meadow/Fir.compass and the period-lift hypotheses for the actual coefficients. Do not infer equality of reset projections from equality at the flat field.
+
+Monitored files `research/yang-mills/RECOVERY.md`, `docs/CLAY-REVERSE-AUDIT.md`, `docs/INTEGRATED-PAPER-SOURCES.md`, `docs/PROOF-MAP.md`, `docs/REVIEW-MAP.md`, `docs/TOWER-INDEX.md`, `pacland-proof/CheckPaper.lean`, `src/pacland/clay_reverse_audit.py`, `src/pacland/sextant.py`, `tests/test_yang_mills_audit.py`, `web/sextant.html`.

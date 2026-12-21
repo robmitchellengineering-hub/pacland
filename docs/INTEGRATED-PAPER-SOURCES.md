@@ -38,7 +38,9 @@ Read the [upstream submission](https://github.com/yang-mills-group/YM/tree/319ec
 | 48 | E6/Issue.GrantBodies.localP and glides, Depot.Port.empty, Shutter.Torch, Resolvent.Allow and scraps, FieldCount.price0, Shell.atEdge and Progress/STATIONARY_SCENES/Green.Rows. cover_rate checks the last numerical inference in (57). |
 | 49 | cover_row_product and cover_diagonal prove the row and fibre inequalities used in (58). The spectral trace expansion, geometry, actual matrix identification and summation over the calendar are on paper. This calculation handles the intensive blank determinant. It does not assert a cross-period bound for interacting field insertions. |
 | 50 | Combine (50), (52), (53), (55) and (58). The residual in (59) contains the newly evaluated short flat terms, the original short projections and one reference evaluated at the actual pair of incoming couplings. |
-| 51–52 | Spectral meaning, references and scope. The original Clay problem asks for each group separately. No numerical mass or claim about confinement is inferred. |
+| 51 | Roof/Moment.patrons, Beam/Docket.travels and Rain/Glazing.sprint give two equal expressions for the same atlas target. Compare VERIFIED_RESET_STEP/Inputs.atlas and Evaluation.earlyValue, RG/Activities.gas_one and Moves. The exponential identity is flat_reset_balance. |
+| 52 | Rain/Risen.twined, E6/IssuePlan.Expense.arrives, Roof/Porch.pan via WorksIn.terms.allot, Rain/Glazing.varnish, Trio/Ninety, Boulevard/Oro.ticket and Boulevard/Dawn.gold. Apply early_flat_tail at the origin. The upstream application and summation in (62) are paper arguments. |
+| 53–54 | Spectral meaning, references and scope. The original Clay problem asks for each group separately. No numerical mass or claim about confinement is inferred. |
 
 ## Reproduce the checks
 
@@ -61,7 +63,7 @@ do
 done
 ```
 
-The new [proof checker](../pacland-proof/CheckWilsonReturns.lean) prints 21 public theorem types, axiom lists and selected proof terms. [CheckWilsonEstimate](../pacland-proof/CheckWilsonEstimate.lean) inspects 33 additional declarations. The updated Clay audit covers a selection of 47 across the modules. The finite rational tests exercise both signs of a first difference and repeated and zero levels. The additional checks use 363 rational reset sequences and 24 covering matrices with an orientation-reversing block. They do not test the continuum conclusion.
+The new [proof checker](../pacland-proof/CheckWilsonReturns.lean) prints 21 public theorem types, axiom lists and selected proof terms. [CheckWilsonEstimate](../pacland-proof/CheckWilsonEstimate.lean) inspects 35 additional declarations. The updated Clay audit covers a selection of 49 across the modules. The finite rational tests exercise both signs of a first difference and repeated and zero levels. The additional checks use 363 rational reset sequences and 24 covering matrices with an orientation-reversing block. They do not test the continuum conclusion.
 
 ---
 

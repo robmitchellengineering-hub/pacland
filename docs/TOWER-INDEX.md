@@ -19,7 +19,9 @@ Start with the [connected proof map](PROOF-MAP.md) and [integrated manuscript](Y
 
 **Periodic cover comparison.** Pages 46–50 identify a common reference for the barony using the same incoming states. The blank determinant contribution in (58) is negligible by the covering argument. The three cover lemmas are checked in PACLAND. The application to the upstream matrices is on paper. The remaining comparison is (59), with no substitution for the coupling history. The collective band problem survives.
 
-[Reproducible 47-declaration audit](CLAY-REVERSE-AUDIT.md) · [source guide](INTEGRATED-PAPER-SOURCES.md) · [checkpoint record](../research/yang-mills/RECOVERY.md)
+**The pre-reset flat sum.** Pages 51–52 combine both atlas identities before cutting the flat series. Equations (60)–(62) move the reference correction into one origin sum. The larger budget is enough to control its tail. See flat_reset_balance and early_flat_tail. The signed short comparison in (62) and the collective contribution remain open.
+
+[Reproducible 49-declaration audit](CLAY-REVERSE-AUDIT.md) · [source guide](INTEGRATED-PAPER-SOURCES.md) · [checkpoint record](../research/yang-mills/RECOVERY.md)
 
 ## Historical record
 

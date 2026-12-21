@@ -69,6 +69,8 @@ def test_integrated_wilson_results_are_scoped_and_registered():
                 "ym-wilson-cover-product",
                 "ym-wilson-cover-diagonal",
                 "ym-wilson-cover-rate",
+                "ym-wilson-flat-balance",
+                "ym-wilson-early-tail",
                 "ym-wilson-row-comparison"):
         row = sextant.CATALOG[key]
         assert row["tier"] == "lemma"

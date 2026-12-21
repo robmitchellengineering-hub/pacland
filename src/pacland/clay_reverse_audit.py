@@ -60,6 +60,8 @@ PAPER = {
     "QM.WilsonReturns.cover_row_product": "A nonnegative submultiplicative weight gives a bound a b on every weighted absolute row sum of a product when the factors have bounds a and b.",
     "QM.WilsonReturns.cover_diagonal": "If a downstairs diagonal entry is the sum of one row over a lifted fibre, the weighted row budget bounds its discrepancy from the distinguished diagonal independently of the covering degree.",
     "QM.WilsonReturns.cover_rate": "An exponential remainder below one with prefactor at least three yields the last inequality of (57). The actual matrix and the trace-log argument are on paper.",
+    "QM.WilsonReturns.flat_reset_balance": "Equality of flat exponentials with the same volume and kinetic terms gives the exact difference between the two unnormalised flat sums after division by volume.",
+    "QM.WilsonReturns.early_flat_tail": "An anchored exponential budget bounded by d/64 gives a flat tail of size at most 1/(64 d⁵) at cover number at least twice log d. This is summable after the four-volume factor.",
 }
 # Preserve the previous inventory for the full check. These are search
 # anchors for reviewing the types, never evidence of an implicit composition.

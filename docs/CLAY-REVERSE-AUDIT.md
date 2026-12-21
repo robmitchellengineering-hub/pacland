@@ -1,6 +1,6 @@
 # Yang–Mills reverse audit
 
-**Open.** This run inspects 47 declarations (paper modules). A type and an axiom list cannot establish that two constructions use the same theory.
+**Open.** This run inspects 49 declarations (paper modules). A type and an axiom list cannot establish that two constructions use the same theory.
 
 Read [the connected argument](PROOF-MAP.md) and [the proposed test](RECONSTRUCTION-SINGLE-THEOREM.md).
 
@@ -728,4 +728,26 @@ An exponential remainder below one with prefactor at least three yields the last
 QM.WilsonReturns.cover_rate {η α B z : ℝ} (hz : 2 ≤ z) (small : Real.exp (-(η * α / 6) * B) * (z + 1) < 1) :
   6 * Real.log 3 < η * α * B
 'QM.WilsonReturns.cover_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+### `QM.WilsonReturns.flat_reset_balance`
+
+Equality of flat exponentials with the same volume and kinetic terms gives the exact difference between the two unnormalised flat sums after division by volume.
+
+```lean
+QM.WilsonReturns.flat_reset_balance {V p b k x y : ℝ} (hV : 0 < V)
+  (same : Real.exp (p * V - k - x) = Real.exp ((p - b) * V - k - y)) : x / V = b + y / V
+'QM.WilsonReturns.flat_reset_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+### `QM.WilsonReturns.early_flat_tail`
+
+An anchored exponential budget bounded by d/64 gives a flat tail of size at most 1/(64 d⁵) at cover number at least twice log d. This is summable after the four-volume factor.
+
+```lean
+QM.WilsonReturns.early_flat_tail.{u_1} {ι : Type u_1} (w : ι → ℝ) (c : ι → ℕ) {d a : ℝ} (hd : 0 < d) (ha : 3 ≤ a)
+  (h : Summable fun i => |w i| * Real.exp (a * ↑(c i))) (cap : ∑' (i : ι), |w i| * Real.exp (a * ↑(c i)) ≤ d / 64) :
+  have t := fun i => if 2 * Real.log d ≤ ↑(c i) then w i else 0;
+  Summable t ∧ d ^ 5 * |∑' (i : ι), t i| ≤ 1 / 64
+'QM.WilsonReturns.early_flat_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
