@@ -101,7 +101,71 @@ def check_blank_margin():
     return count
 
 
+def check_cover():
+    """Trace per coordinate and log determinant on translated block covers.
+
+    These matrices test the covering argument, not a Wilson simulation.
+    A signed block flips the translation, as in the oriented rows.
+    """
+    import numpy as np
+
+    def plate(n):
+        a = np.eye(n)
+        shift = np.roll(a, 1, axis=1)
+        f = a - shift + 0.125 * (a - shift @ shift)
+        r = a[(-np.arange(n)) % n]
+        # This map has a reflected output block. Its Gram commutes with shifts.
+        form = np.vstack((f, (a + shift) @ r / 3))
+        return a + form.T @ form
+
+    count = 0
+    for n, mult, eta in product((3, 5, 7, 11), (2, 3, 4), (0.2, 0.7)):
+        m = n * mult
+        L = np.tile(np.eye(n), (mult, 1))
+        M, H = plate(n), plate(m)
+        assert np.allclose(H @ L, L @ M, rtol=0, atol=1e-12)
+        def price(A):
+            d = np.arange(len(A))
+            dist = np.abs(d[:, None] - d[None, :])
+            return np.max((np.abs(A)*np.exp(eta*np.minimum(dist, len(A)-dist))).sum(1))
+        X = max(price(M), price(H))
+        alpha = 1/X
+        A, U = np.eye(n) - M/X, np.eye(m) - H/X
+        J = int(eta*n/2)
+        for k in range(1, 10):
+            x, y = np.linalg.matrix_power(A, k), np.linalg.matrix_power(U, k)
+            assert np.max(np.abs(np.diag(y @ L @ L.T) - np.diag(y))) <= 2**k*np.exp(-eta*n)+1e-12
+            assert abs(np.trace(x)/n - np.trace(y)/m) <= 2**k*np.exp(-eta*n)+1e-12
+        err = abs(np.linalg.slogdet(M)[1]/n - np.linalg.slogdet(H)[1]/m)
+        assert err <= 2*np.exp(-(1-np.log(2)/2)*eta*n)+2*np.exp(-alpha*(J+1))/(alpha*(J+1))+1e-12
+        count += 1
+    return count
+
+
+def check_reset():
+    """Use rational nonlinear payments, zero divided differences and unequal resets."""
+    count = 0
+    for n in range(1, 6):
+        for e in product((F(-1, 8), F(0), F(1, 5)), repeat=n):
+            d, z, t = [7], [F(0)]*(n+1), F(0)
+            for i in range(n):
+                d.append(d[-1]*(3+2*(i % 2)))
+            for i in reversed(range(n)):
+                z[i] = z[i+1] + e[i]
+            direct, via = F(0), F(0)
+            for i in range(n):
+                x, y = 4+i+z[i+1], F(4+i)
+                direct += d[i]**4*(x*x-y*y)
+                via += t*e[i]
+                t += d[i]**4*(x+y)
+            assert direct == via
+            count += 1
+    return count
+
+
 if __name__ == "__main__":
+    print(check_reset(), "exact nonlinear reset comparisons")
+    print(check_cover(), "covering matrices and normalized determinants")
     print(check_blank_margin(), "blank interval and thermal trace checks")
     print(check_response(), "exact periodic comparisons")
     print(check_rows(), "exact row comparisons and three equality cases")

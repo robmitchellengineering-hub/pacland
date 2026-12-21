@@ -10,7 +10,7 @@
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\sffamily\footnotesize\color{sea}\textbf{PACLAND}\quad /\quad YANG--MILLS}
 \fancyhead[R]{\sffamily\footnotesize\color{ink}THE QUIETEST EXCITATION\quad /\quad RESEARCH DRAFT}
-\fancyfoot[L]{\sffamily\footnotesize\color{ink}Rob Mitchell\quad /\quad 21 December 2026}
+\fancyfoot[L]{\sffamily\footnotesize\color{ink}Rob Mitchell\quad /\quad 22 December 2026}
 \fancyfoot[R]{\sffamily\small\color{sea}\textbf{\thepage}}
 \renewcommand{\headrulewidth}{0.35pt}
 \setlength{\parindent}{0pt}\setlength{\parskip}{6pt plus 1pt minus 1pt}
@@ -74,7 +74,8 @@ a local comparison controls the coupled transfer. The strict bound
 Pages 7--12 distinguish the clocks and couple the links. Pages 13--20
 derive the selected-phase test. Pages 21--31 examine the interacting
 estimates. Pages 32--35 return to the original words. Pages 36--39
-bound the thermal contribution. Page 40 gives the physical meaning.
+bound the thermal contribution. Pages 40--50 compare the two boxes
+at a common coupling. Page 51 gives the physical meaning.
 
 \chapterpage{01}{THE COMMON LAW}{Follow one square}
 Start with an arbitrary compact simple Lie group $G$. Choose a faithful
@@ -1686,7 +1687,485 @@ explicitly excludes $v$. We have not bounded the difference in (48)
 at the required rate. Replacing $B_q$ by $B_p$ without the integral
 would discard a term amplified by the four-volume.}
 
-\chapterpage{39}{THE PHYSICS}{Listen for the quietest note}
+\chapterpage{39}{A COMMON START}{Stop before the tunings separate}
+To compare two instruments, tune both to the same pitch. What if the
+smaller one will no longer play the final note? For a partition function
+we can stop the calculation early. The price of stopping can be counted.
+
+Write $d_i$ for the mesh denominator at level $i$, $m=d_N$,
+$L_i=\log d_i$, $r_i=d_{i+1}/d_i\ge3$ and
+$H_i=\bar\beta+cL_i$ for the scheduled coupling, with $c>0$.
+Fix $0<\theta<\min(1,\delta/4)$ for the $\delta$ of (47). Put
+\[
+ h=\max\{i\le N:L_i\le\theta L_N\}.
+\]
+Then $h<N$ for $N>0$, $h\to\infty$ and $d_h^4\le m^{4\theta}$.
+
+\lead{Lemma 34. An admissible finite descent}
+For sufficiently large $N$, keep the original $p$ history and start
+the $q$ cube at exactly $B_p$. The same recipe produces lawful outputs
+on the latter down to $h$ with its exact scalar updates.
+
+\lead{Proof}
+Use the factor of the funded run in [3].
+\href{\src/YM/FullVolume/Rods.lean}{\name{enroll}} supplies
+\name{Issues} at $q$. Its initial curve gives the bare density
+with $v_N=0$. Restrict its parameter interval to $[B_p,B_p]$ by
+\href{\src/YM/Shoot/Criteria.lean}{\name{Curve.mono}}.
+Keep that same singleton for every use of \name{advances}.
+
+Choose $0<4\epsilon<c\theta$. Eventually the starting error from $H_N$
+is at most $\epsilon L_N$ by \name{Selected.running}, so $B_p$ lies
+in the initial band. At each step $i+1\to i$ with $i\ge h$,
+\name{Relays.drift}, \name{Fits.deep} and \name{Fits.driftSmall}
+give
+\[
+ |(\beta_{i+1}-\beta_i)-(H_{i+1}-H_i)|
+ \le J_{i+1}^{-2}\log r_i\le\epsilon(L_{i+1}-L_i).
+\]
+Descending induction gives $|\beta_i-H_i|\le\epsilon(2L_N-L_i)$.
+For $i>h$ this is less than $H_i/2$, so each required input is in
+$[H_i/2,2H_i]$. The last output only needs \name{Lives}. \hfill$\square$
+
+The auxiliary calculation ends here. It contributes a partition
+function to (45). All field measurements still use the original $p$
+history, physical time and selected phase.
+
+\chapterpage{40}{THE STOPPING ERROR}{One flat configuration is enough}
+Write $P=P_q$ or $P_p$, $V_i=(P d_i)^4$ and $Z_P$ for the raw
+partition function on the cube of side $Pm$ at $B_p$.
+Let $\kappa>0$ be the fixed kernel penalty of the calendar.
+
+\lead{Lemma 35. A moving-level error bound}
+On either history of Lemma 34,
+\[
+ \left|P^{-4}\log Z_P-d_h^4 v_{h,P}\right|
+ \le 8\kappa\beta_{h+1,P}\,d_h^4 .
+ \tag{49}
+\]
+
+\lead{Proof}
+The weight in \href{\src/YM/RG/Block.lean}{\name{StepData.noise}}
+on one link is $e^{-\kappa\beta\,{\rm price}(u)}/Z_\kappa(\beta)$.
+Here $Z_\kappa$ integrates the numerator against probability Haar.
+Since \href{\src/YM/Gauge/MatrixGroup.lean}{\name{price\_range}}
+gives $0\le {\rm price}\le2$, numerator and denominator lie in
+$[e^{-2\kappa\beta},1]$. There are $4V_h$ links. The likelihoods
+are nonnegative and sum to one by \name{chosen}. Therefore the
+last kernel $K$ satisfies, for all inputs $U$,
+\[
+ e^{-a}\le K(U,1)\le e^a,\qquad
+ a=8\kappa\beta_{h+1,P}V_h.
+\]
+The fine input starts positive and integrable. At every step the
+measurable nonnegative kernel has integral one in the output by
+\name{density\_total}. Tonelli and \name{Relays.link} preserve
+the integral $Z_P$ and nonnegativity. Thus the density at the flat
+output lies between $e^{-a} Z_P$ and $e^a Z_P$. By
+\href{\src/YM/SectorNext/VACUUM_NORMALIZATION/Stripped.lean}{\name{flat\_density}}
+and lawfulness it equals $\exp(V_h v_{h,P})$. Take logarithms.
+\hfill$\square$
+
+Use $[f]=f_q-f_p$ on these two histories. Since both incoming
+couplings are at most $2H_N$, (45) and (49) give
+\[
+ \left|\frac{\Delta}{P_qP_p^3}-d_h^4[v_h]\right|
+ \le32\kappa H_N m^{4\theta}=o(m^\delta).
+ \tag{50}
+\]
+The integral in (48) was needed to change the starting coupling.
+Here the two starts agree exactly, including all subleading terms.
+
+\chapterpage{41}{THE RESET}{Count the free links}
+The factor in Lemma 34 is important. The original path has
+\name{Chosen.receipts}. On the auxiliary path each relay of
+\name{still} gives the same kind of \name{Protected} receipt.
+Both expose a \name{Spring} for the step in question. We can use
+\name{moves}, \name{owns} and \name{core} on those very steps.
+
+\lead{Lemma 36. The two scalar updates}
+Use $\ell_i$ for the sum of \name{logRead} at the identity divided
+by $V_i$, and $u_i$ for \name{Averaging.delta} of the same source.
+Let $b_i$ be \name{Meadow.barony} at site zero and flat field, and
+$D_i$ the blank \name{plate} determinant. With $n=\dim\mathfrak g$,
+write $C_i$ for the chart scale times $(2\pi)^{n/2}$. Then
+\[
+\begin{aligned}
+ A_i(t)&=-4\log Z_\kappa(t)
+       +(3r_i^4+1)(\log C_i-\tfrac n2\log t),\\
+ g_i&=\frac{\log D_i}{2V_i}+b_i,\\
+ v_i&=r_i^4 v_{i+1}+A_i(\beta_{i+1})-g_i-\ell_i,\\
+ \beta_i&=\beta_{i+1}+\alpha_{N,i}+u_i .
+\end{aligned}
+\tag{51}
+\]
+The functions $A_i$ and the predictor increments $\alpha_{N,i}$
+are common to both periods. No equality of $g_i$ is assumed.
+
+\lead{Proof} The forest has one root per coarse site. Each other
+fine site uses one trunk edge, and no edge can be used twice since
+the height strictly decreases along the chosen direction. The free
+count is $4V_{i+1}-(V_{i+1}-V_i)=(3r_i^4+1)V_i$.
+In \name{Song.token} the penalty normalisation contributes
+$Z_\kappa^{-4V_i}$, the inherited vacuum contributes
+$\exp(V_{i+1}v_{i+1})$, and \name{deducted} contributes the chart
+factor $C_i t^{-n/2}$ once per free edge and $\exp(-\log D_i/2)$.
+The chart table in \name{Opera.Guide} uses the two calendar stages.
+Take the logarithm per coarse site, subtract the barony in
+\name{stanzaFee}, then $\ell_i$ by \name{Collection.vac}.
+The last line follows from \name{owns} and \name{predictor}.
+\hfill$\square$
+
+\chapterpage{42}{THE COUPLING RESPONSE}{Where the tuning error goes}
+A small reset on one level changes every subsequent payment. We can
+charge all the explicit changes to the level that produced the reset,
+with an exact coefficient.
+
+\lead{Lemma 37. The accumulated response}
+Put $z_i=[\beta_i]$ and let $a_i$ be the divided difference of
+$A_i$ between the two incoming couplings, using the derivative at
+coincidence. Define
+\[
+ T_i=\sum_{k=h}^{i-1} d_k^4 a_k,\qquad
+ C_*=\frac{81}{80}(8\kappa+4n).
+\]
+Then $|T_i|\le C_*d_i^4$ and
+\[
+ d_h^4[v_h]=
+ \sum_{i=h}^{N-1}\left(T_i[u_i]-d_i^4[g_i+\ell_i]\right).
+ \tag{52}
+\]
+
+\lead{Proof}
+The derivative of $-4\log Z_\kappa(t)$ is $4\kappa$ times a mean
+price in $[0,2]$. Both incoming couplings are at least $H_{i+1}/2$
+and $H_{i+1}>1$ by \name{Fits.delayed}. Thus
+\[
+ |a_i|\le 8\kappa+n(3r_i^4+1)/H_{i+1}
+ \le (8\kappa+4n)r_i^4.
+\]
+Multiply by $d_i^4$ and sum backwards from the largest denominator.
+The fourth powers decrease by a factor of at least $81$ at each
+backward step, giving the asserted constant.
+
+Now $z_N=0$, $T_h=0$ and $z_i-z_{i+1}=[u_i]$. Consequently
+\[
+ \sum_{i=h}^{N-1}d_i^4[A_i(\beta_{i+1})]
+ =\sum_{i=h}^{N-1}(T_{i+1}-T_i)z_{i+1}
+ =\sum_{i=h}^{N-1}T_i[u_i].
+\]
+Multiply the vacuum update in (51) by $d_i^4$. Its inherited term
+is exactly $d_{i+1}^4 v_{i+1}$. Subtract the two updates and sum,
+using $v_N=0$ on both cubes. This proves (52). \hfill$\square$
+
+The coefficient $T_i$ uses both full trajectories. Recomputing it
+after removing selected activities could change the answer.
+
+\chapterpage{43}{THE LOCAL BUDGET}{Two uses of the same estimate}
+For a regular address $s$ write $c_s$ for its cover number, $o_s$
+for its anchor and $f_s$ for its \name{logRead}. Split both $\ell_i$
+and $u_i$ into short and long parts. A long term has
+$c_s\ge 2\log d_i$. Use superscripts $<$ and $\ge$ respectively.
+
+\lead{Lemma 38. Both tails are small}
+Along either history,
+\[
+ |\ell_i^\ge|\le\frac{1}{64d_i^6},\qquad
+ |u_i^\ge|\le\frac{1}{64d_i^6}.
+ \tag{53}
+\]
+
+\lead{Proof} By \name{Spring.core}, \name{Local.cheap} and
+\name{Quotes.early} there exist nonnegative $k_s$ such that for
+every anchor $x$,
+\[
+ \sum_{o_s=x} k_s e^{(\sigma_i+3)c_s}
+ \le {\rm forecastE}_i\le H_i^{-11/10}/64,
+ \qquad \sigma_i>0.
+\]
+Here $\sigma_i$ is the support exponent and the last inequality is
+\name{authorized} times the calendar allowance. Flat links are
+healthy, so the empty derivative bound gives $|f_s(1)|\le k_s$.
+For the first tail, restrict to long supports and use
+$e^{3c_s}\ge d_i^6$. Sum over all anchors and divide by $V_i$.
+
+For the second tail, \name{Averaging.delta} sums the $01,01$
+projection at anchor zero. By
+\href{\src/YM/AnalyticBridge/VERIFIED_RESET_STEP/Projection.lean}{\name{projection\_diag}}
+each such term is bounded in absolute value by $k_s/t_i^2$, where
+$t_i$ here denotes the calendar threshold. Since
+\[
+ t_i^2=H_i^{-1}\exp(2(\log\log H_i)^2)\ge H_i^{-1},
+ \qquad {\rm forecastE}_i/t_i^2\le H_i^{-1/10}/64,
+\]
+the same restriction at that single anchor proves (53). All these
+splittings are absolutely summable. \hfill$\square$
+
+By \name{wrap\_lower\_nat}, a wrapping term needs
+$P d_i\le10(4B_i+2)(2+c_s)$ with
+$B_i=\lceil(\log H_i)^2\rceil$. For $i\ge h$ and large $N$ this
+excludes every short term from wrapping around the torus.
+
+\chapterpage{44}{THE COMPARISON}{Which terms can still hear the box?}
+Define the signed residual on the two unaltered finite histories by
+\[
+ {\cal R}_{N,q,p}=\sum_{i=h}^{N-1}
+ \bigl\{T_i[u_i^<]-d_i^4[g_i+\ell_i^<]\bigr\}.
+\]
+
+\lead{Theorem 39. Quantitative separation of the vacuum terms}
+For each fixed pair of periods as above and sufficiently large $N$,
+\[
+ \left|\frac{\Delta}{P_qP_p^3}-{\cal R}_{N,q,p}\right|
+ \le 32\kappa H_N m^{4\theta}
+       +\frac{9(1+C_*)}{256\,d_h^2}.
+ \tag{54}
+\]
+In particular the error is $o(m^\delta)$.
+
+\lead{Proof}
+By (52) and (53) the cost of removing the two pairs of long sums
+is at most
+\[
+ \sum_{i=h}^{N-1}\frac{2(1+C_*)}{64d_i^2}
+ \le\frac{1+C_*}{32 d_h^2}\sum_{a=0}^\infty9^{-a}.
+\]
+Use (50) and $H_N=O(1+\log m)$. \hfill$\square$
+
+\lead{What the inequality buys}
+In (47) one may replace $\Delta$ by $P_qP_p^3{\cal R}_{N,q,p}$
+plus the displayed error times $P_qP_p^3$. The error contributes
+$o(1)$ there since $R$ is bounded at fixed period and $c_D/b=O(m^{-\delta})$.
+No control of the two divergent vacuum energies separately is needed.
+
+\panel[clay]{\lead{What still depends on the period}
+We need $\mathcal R_{N,q,p}=o(m^\delta)$ for this route.
+The determinant and barony in $g_i$ remain, as do
+the short flat values and projections. A small support describes
+which links a function reads. Its coefficient may still know the
+period. The two numerical bounds on the long tails impose no
+relation between the short coefficients in the two boxes.
+Even a successful comparison would leave the collective term in
+(47) to be tested in (27).}
+
+\chapterpage{45}{A SHARED REFERENCE}{Compare one step without changing the history}
+The local constant called \name{barony} in [3] is an average of a
+finite collection of terms. The cutoff used to choose that collection
+can differ across periods. There is a way to synchronise it.
+
+\lead{Lemma 40. One reference function}
+At fixed $N,i$ the two scalars in (51) admit decompositions with
+\[
+ g_i+\ell_i=\frac{\log D_i}{2V_i}
+       +\mathcal B_i(\beta_{i+1})+\widetilde\ell_i .
+ \tag{55}
+\]
+The same continuous function $\mathcal B_i$ works on both input
+couplings. The new flat arrays obey the first bound of (53). Keep
+the \emph{original} $u_i$ in the coupling equation.
+
+\lead{Proof}
+Freeze the two incoming curves, their \name{Embrasure} data and the
+two forests. In the construction of \name{Mallow.faces}, the type
+\name{Rain.Zeal} is indexed by the stage and cutoff, independently of
+the period. Use one such witness for both inputs. By
+\name{Rain.topped} the required bounds hold for all sufficiently
+large truncation indices on each compact interval. Take a single
+index in the intersection. This supplies two additional one-step
+\name{Spring} records. Their output densities are the original pushes
+by the link identity. Evaluation at $1$ and \name{flat\_density}
+give exactly the original scalar on each torus. Use \name{core} for
+the new flat arrays. No new outgoing state enters any later step.
+
+Use the instance of \name{Trio.caged} in \name{Rain.worthy},
+before any subtraction at $1$. Its \name{forks} field identifies
+the flat barony with the value of \name{Zeal.offers} on a fixed
+reference box, at the same coupling. Both fields are flat, hence
+flag-free and identical on the required neighbourhood. The size
+bounds are \name{Roof.volumic} and \name{Trio.highChair}.
+\name{Slide.parses} uses a common cover, so no divisibility between
+the original periods is needed. Evaluate the same reference offer
+at the two input couplings. This defines $\mathcal B_i$. Apply
+\name{attunes} to the identity on the band, extended by clipping to
+the band. The empty derivative of \name{Mild.budget} at the identity
+gives continuity. \hfill$\square$
+
+The two values cancel at $i=N-1$. At earlier steps continuity alone
+supplies no uniform rate for their difference.
+
+\chapterpage{46}{THE BLANK MATRIX}{Repeat the same pattern on a larger box}
+It remains to compare the normalising determinants in (55). They
+are computed at the flat field, even when the incoming law is
+interacting. This distinction allows an exact comparison.
+
+\lead{Lemma 41. Lifting the blank plate}
+At fixed $N,i$, take a third scheduled period divisible by $P_p$ and
+$P_q$. It exists by \name{Factor.floor} applied to their product.
+Use its selected step for matrix bounds only. For each smaller torus
+there are blank matrices $M_s,M_b$ with the prescribed determinants
+on the smaller and covering tori such that
+\[
+ M_b L=L M_s,\qquad L^*L=eI, \tag{56}
+\]
+where $L$ repeats the fine bond and colour coordinates and $e$ is
+the covering degree. Here $s=P d_i$ denotes a coarse side length.
+
+\lead{Proof}
+The blank matrix in \name{Gram.plate} has the form $F^*F+J$.
+By \name{Silhouette.unafraid}, changing the forest preserves its
+determinant at fixed scheduled parameter. Use the same rooted tree
+on every block. Such a tree is obtained by reducing a nonzero
+coordinate of the centred block residue towards zero. The block is
+odd and the height decreases at every step. The calendar, upstream
+path, clip and parameter of \name{prism} agree across periods, by
+\name{ships} and \name{Guide}. The actual incoming beta does not
+occur in the blank matrix.
+
+By \name{Dye.no\_flat} and \name{blank\_all}, $J$ projects onto tree
+coordinates. $F$ first zeros these coordinates. At flat field its
+rows, up to the common signed average factor, are copies of the
+direct curl, cut linear combinations of translated curls, and the
+linearised block prediction. This follows by substituting $1$ in
+\name{orientedRow} and \name{barField}. The replica and transports
+are identities. Rotation of a link direction gives the corresponding
+signed shift. For the prediction use the actual
+\href{\src/YM/PREC/FrameResponse.lean}{\name{probe}}.
+It is a weighted mean of path sums plus the coarse difference of
+\name{fixRoot}, itself a combination of path sums with the same
+patch offsets and weights. Every one of these operations commutes
+with repeating the field. For a countable row this holds term by
+term with identical summands at corresponding sites.
+
+\chapterpage{47}{THE NUMERICAL RECEIPT}{How far can a row reach?}
+\lead{Completion of Lemma 41}
+Let $L'$ repeat the output coordinates. We have $F_bL=L'F_s$.
+The adjoint needs a further argument. Translation by a deck vector
+on input bonds translates each signed block of output rows by the
+correspondingly rotated deck vector. This follows from the same
+path formulas, since an orientation reversal changes an edge base
+by a fixed shift. The two actions are orthogonal permutations.
+Thus $F_b^*L'$ takes values in the invariant input space, exactly
+$\operatorname{im} L$. As $(L')^*L'=eI$, taking inner products
+against $Lx$ gives $F_b^*L'=LF_s^*$. Also $J_b L=LJ_s$ by the
+repeated tree. This proves (56). \hfill$\square$
+
+\lead{Lemma 42. A bound that survives varying stages}
+For the three matrices there are common $\eta>0$, $0<r\le1\le X$
+such that, writing $\alpha=r/X$ and $B=B_i$ of page 44,
+\[
+ rI\le M\le XI,\quad
+ \sup_a\sum_b e^{\eta\,{\rm dist}(a,b)} |M_{ab}|\le X,\quad
+ \eta\alpha B>6\log3 . \tag{57}
+\]
+Distance is the periodic maximum distance between the coarse
+parents of the bond origins. Different coordinates may have distance
+zero.
+
+\lead{Proof}
+In [3] use the common order of the two stages.
+\name{Dye.bowed} verifies the blank input and
+\name{GrantBodies.localP} gives \name{empty.scale} for each forest.
+Its \name{Allow} supplies symmetry, the lower bound and the row price.
+The ordinary row bound gives the upper spectral edge. The ranges
+of $r,X$ are from \name{Torch}.
+
+The useful extra inequality is \name{GrantBodies.glides}.
+In \name{Resolvent} we have
+$\mathrm{retain}=\eta r/(6X)$, $\mathrm{payInv}=2/r$.
+The zeroth term of \name{FieldCount.price0} is one, and the
+coordinate count per coarse site is positive. Thus
+$\mathrm{payE}\ge 2/r$ and
+\[
+ e^{-\eta\alpha B/6}(X\,\mathrm{payE}+1)<1
+ \quad\Longrightarrow\quad \eta\alpha B>6\log 3.
+\]
+No uniform lower estimate on $r$ by itself is needed. \hfill$\square$
+
+\chapterpage{48}{THE TRACE SERIES}{Only paths that return to a copy can tell}
+\lead{Proposition 43. The determinant error is summable}
+In the notation of (51), uniformly over the upper cutoff,
+\[
+ \sum_{i=h}^{N-1}d_i^4
+ \left|\left[\frac{\log D_i}{2V_i}\right]\right|=o(1)
+ \qquad(N\to\infty). \tag{58}
+\]
+
+\lead{Proof}
+Work first with one of the two tori and the common cover. Set
+$U=I-M/X$ on both, and let $\mathrm{tr}$ be the trace divided
+by the number of coordinates. By (57), $0\le U\le(1-\alpha)I$.
+The exponential row bound for $U$ is $2$. For $U^k$ it is at most
+$2^k$ by matrix multiplication and the triangle inequality for
+distance.
+
+For a covering coordinate $a$ over $x$, (56) expresses
+$(U_s^k)_{xx}$ as the sum of $(U_b^k)_{ay}$ over lifts $y$ of $x$.
+Every lift except $a$ has parent at distance at least $s$ from
+the parent of $a$. Subtract the diagonal term and average over $a$.
+All fibres have the same size. Hence
+\[
+ |\mathrm{tr}\,U_s^k-\mathrm{tr}\,U_b^k|
+ \le\min\{2^k e^{-\eta s},\,2(1-\alpha)^k\}.
+\]
+Expand the normalised log determinant as
+$\log X-\sum_{k\ge1}\mathrm{tr}(U^k)/k$ by the eigenvalue formula.
+Split at $j=\lfloor\eta s/2\rfloor$. The two geometric sums bound
+the difference by
+\[
+ 2 e^{-(1-(\log 2)/2)\eta s}
+ +\frac{2e^{-\alpha(j+1)}}{\alpha(j+1)}.
+\]
+By (57) this is $O(e^{-c_0s/B})$ for some absolute $c_0>0$ as
+$s/B\to\infty$. Compare both tori to that same cover. The coordinate
+count per coarse site is $4n r_i^4$. By \name{Gentle},
+$r_i=d_i^{o(1)}$, and $B_i=O(1+(\log\log d_i)^2)$.
+After multiplication by $d_i^4$ the bound is eventually at most
+$d_i^{-2}$, uniformly in $N>i$. Sum using $d_{i+1}\ge3d_i$
+and $h\to\infty$. \hfill$\square$
+
+\chapterpage{49}{THE REMAINING RESPONSE}{What can a small region remember?}
+\lead{Corollary 44. The remaining pressure terms}
+Let $\widetilde\ell_i^<$ be the short flat contribution from
+Lemma 40. Let $u_i^<$ be the original short projection from Lemma 38.
+At fixed periods we now have
+\[
+ \begin{aligned}
+ \frac{\Delta}{P_qP_p^3}
+    &=\sum_{i=h}^{N-1}\bigl\{T_i[u_i^<]
+                   -d_i^4[\widetilde\ell_i^<]\bigr\}\\
+    &\quad-\sum_{i=h}^{N-1} d_i^4
+           [\mathcal B_i(\beta_{i+1})]+o(m^\delta).
+ \end{aligned}\tag{59}
+\]
+Indeed use (55) in (52) before the split in Theorem 39.
+The same tail bounds apply, and (58) absorbs the remaining
+determinant. All limits here are in the mesh at fixed period.
+The order of the limits in (27) has not changed.
+
+\lead{Why keep the two arrays distinct?}
+The flat value is a number fixed by the pushed density. We can
+calculate it with a second expansion without disturbing the next
+step. A change in the outgoing coupling could change that step.
+The $T_i$ therefore use the original histories throughout.
+
+\lead{What the local estimates do not say}
+A nonwrapping support specifies where a term reads the field.
+The coefficient of that term could still depend on the period.
+The common reference rules out that dependence for the barony at
+equal input. For unequal inputs the two values differ by a divided
+difference times $z_{i+1}=\sum_{k=i+1}^{N-1}[u_k]$. A bound for
+a fixed continuous function says little about these divided
+differences as both $N$ and $i$ increase.
+
+\panel[clay]{\lead{The scope of the result}
+We still need to show that the signed sum in (59) is $o(m^\delta)$
+for the pressure route to (47). The time margin would then remove
+the local fluctuation. The collective return could still carry
+weight in the forbidden energy interval. The test for that weight
+is (27) on the original selected Wilson words. No positive
+threshold follows from (59) alone.}
+
+\chapterpage{50}{THE PHYSICS}{Listen for the quietest note}
 There is a quick way to see why the full word span matters. On a
 two-dimensional excitation space take $T$ with eigenvalues
 $1/4$ and $1-\delta$ in the orthonormal basis $e_1,e_2$, with
@@ -1732,7 +2211,7 @@ to excite the instrument. Mathematics offers something better than
 tapping it in a hundred places. Theorem 2 tells us precisely which
 inequality would cover every way of exciting it at once.}
 
-\chapterpage{40}{READING GUIDE}{Where to check each step}
+\chapterpage{51}{READING GUIDE}{Where to check each step}
 \lead{The question and the construction}
 
 {\small
@@ -1794,6 +2273,7 @@ one implication. Theorem 14 gives the selected-phase equivalence.\\
 {\small\raggedright\reftext{Verification}\quad The two Lean modules
 \texttt{WilsonReturns} and \texttt{WilsonEstimate} cover the conditional
 band equivalence, (32)--(34), the integrated row comparison and scalar
-scaling bounds, and (43)--(44). Operator applications and the
-arguments of pages 32--34 and 36--39 are on paper. See the source guide.\par}
+scaling bounds, (43)--(44), and the descent, kernel and summation
+estimates on pages 40--45 and parts of (57)--(58). The external
+applications and trace series are on paper. See the source guide.\par}
 \end{document}

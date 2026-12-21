@@ -714,6 +714,102 @@ CATALOG: dict[str, dict] = {    "chsh": {
         "tier": "lemma",
         "why": "The external heat estimate is applied on paper to compactly supported fields. Theorem 28 extends the result to strictly ordered point words. Polynomial suppression permits energies arbitrarily near zero."
     },
+    "ym-wilson-vacuum-tail": {
+        "claim": "At full depth with two stated scalar recurrences and geometric growth, removing large supports costs at most 9/256 in the corrected difference.",
+        "simulate": None,
+        "theorem": "QM.WilsonReturns.vacuum_truncate",
+        "falsifier": "Data satisfying both recurrences and both tail caps exceeding this bound.",
+        "oracle": [
+            "Lean 4.35 kernel-checked implication in the PACLAND review branch"
+        ],
+        "verdict": "FORCED",
+        "tier": "lemma",
+        "why": "The corrected scalar difference and the sum with the long terms removed differ by at most 9/256. The hypotheses keep all other terms along their given histories."
+    },
+    "ym-wilson-bare-descent": {
+        "claim": "A common starting value can be propagated down a finite interval given a starter, a relay for every reachable admissible point, small drift and sufficient band width.",
+        "simulate": None,
+        "theorem": "QM.WilsonReturns.descent_same_coupling",
+        "falsifier": "An admissible starter and relay meeting all the bounds but failing to reach a level with the prescribed error.",
+        "oracle": [
+            "Lean 4.35 kernel-checked implication in the PACLAND review branch"
+        ],
+        "verdict": "FORCED",
+        "tier": "lemma",
+        "why": "A starter and a relay that can extend each admissible history give a finite descent under the stated drift and width bounds. The upstream application is on paper."
+    },
+    "ym-wilson-flat-kernel": {
+        "claim": "A nonnegative integrable input of positive mass and an integrable weighted input with kernel between exp(-a) and exp(a) give log mass within a of the log flat output.",
+        "simulate": None,
+        "theorem": "QM.WilsonReturns.flat_kernel_error",
+        "falsifier": "A positive input mass and a kernel satisfying every bound whose flat output violates the logarithmic estimate.",
+        "oracle": [
+            "Lean 4.35 kernel-checked implication in the PACLAND review branch"
+        ],
+        "verdict": "FORCED",
+        "tier": "lemma",
+        "why": "For an integrable nonnegative input of positive mass, two-sided kernel bounds and a flat value control the error in log mass. The Wilson kernel bounds are applied on paper."
+    },
+    "ym-wilson-reset-payment": {
+        "claim": "For a shared top coupling and zero initial accumulated coefficient, summing the payment differences gives exactly the sum of the weighted reset differences.",
+        "simulate": None,
+        "theorem": "QM.WilsonReturns.reset_summation",
+        "falsifier": "Finite arrays satisfying the payment and reset identities and both endpoint conditions with unequal sums.",
+        "oracle": [
+            "Lean 4.35 kernel-checked implication in the PACLAND review branch"
+        ],
+        "verdict": "FORCED",
+        "tier": "lemma",
+        "why": "With one top coupling, the full difference of the explicit payments is an exact sum of reset differences weighted by the accumulated divided differences."
+    },
+    "ym-wilson-reset-tail": {
+        "claim": "Two tails of size at most 1/(64 d⁶) per level, geometric growth d ≥ D times 3 to the level and weights of size at most C d⁴ give at most 9 C/(256 D²) in the difference.",
+        "simulate": None,
+        "theorem": "QM.WilsonReturns.weighted_reset_tail",
+        "falsifier": "Two admissible tail sequences and weights giving a larger absolute sum.",
+        "oracle": [
+            "Lean 4.35 kernel-checked implication in the PACLAND review branch"
+        ],
+        "verdict": "FORCED",
+        "tier": "lemma",
+        "why": "For weights bounded by C times the physical volume and two per-step tails bounded by 1/(64 d⁶), the total is at most 9 C/(256 D²) starting at denominator D. The short terms and all implicit effects on the histories remain."
+    },
+    "ym-wilson-cover-product": {
+        "claim": "For a nonnegative submultiplicative weight and row bounds a and b, the weighted row bound of the product is at most a b.",
+        "simulate": None,
+        "theorem": "QM.WilsonReturns.cover_row_product",
+        "falsifier": "Two finite matrices and such a weight whose product violates the stated row bound.",
+        "oracle": [
+            "Lean 4.35 kernel-checked implication in the PACLAND review branch"
+        ],
+        "verdict": "FORCED",
+        "tier": "lemma",
+        "why": "A nonnegative submultiplicative weight gives a bound a b on every weighted absolute row sum of a product when the factors have bounds a and b."
+    },
+    "ym-wilson-cover-diagonal": {
+        "claim": "For a row with absolute weighted sum at most p, a fibre of columns containing the diagonal and weights at least c on the other lifts, c times the difference between the fibre sum and the diagonal is at most p in absolute value for nonnegative c and weights.",
+        "simulate": None,
+        "theorem": "QM.WilsonReturns.cover_diagonal",
+        "falsifier": "A row satisfying those hypotheses with discrepancy larger than p after multiplication by c.",
+        "oracle": [
+            "Lean 4.35 kernel-checked implication in the PACLAND review branch"
+        ],
+        "verdict": "FORCED",
+        "tier": "lemma",
+        "why": "If a downstairs diagonal entry is the sum of one row over a lifted fibre, the weighted row budget bounds its discrepancy from the distinguished diagonal independently of the covering degree."
+    },
+    "ym-wilson-cover-rate": {
+        "claim": "If exp(-η α B / 6) times (z+1) is below one for z at least two, then η α B exceeds 6 log 3.",
+        "simulate": None,
+        "theorem": "QM.WilsonReturns.cover_rate",
+        "falsifier": "A violation of this implication over the reals.",
+        "oracle": [
+            "Lean 4.35 kernel-checked implication in the PACLAND review branch"
+        ],
+        "verdict": "FORCED",
+        "tier": "lemma",
+        "why": "An exponential remainder below one with prefactor at least three yields the last inequality of (57). The actual matrix and the trace-log argument are on paper."
+    },
     "ym-wilson-band-weight": {
         "claim": "On positive finite measures with ordered moment convergence, decreasing limit returns and inverse-square heat decay above a plateau, interior Wilson bands below energy u have weight at most exp(2) A u² plus any tolerance eventually.",
         "simulate": None,

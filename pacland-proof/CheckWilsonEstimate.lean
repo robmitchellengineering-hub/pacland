@@ -72,3 +72,21 @@ import PaclandProof.QM.WilsonEstimate
 #print QM.WilsonReturns.vacuum_truncate
 #print QM.WilsonReturns.descent_same_coupling
 #print QM.WilsonReturns.flat_kernel_error
+
+#check QM.WilsonReturns.reset_summation
+#print axioms QM.WilsonReturns.reset_summation
+#check QM.WilsonReturns.payment_prefix
+#print axioms QM.WilsonReturns.payment_prefix
+#check QM.WilsonReturns.weighted_reset_tail
+#print axioms QM.WilsonReturns.weighted_reset_tail
+
+#print QM.WilsonReturns.weighted_reset_tail
+
+#check QM.WilsonReturns.cover_row_product
+#print axioms QM.WilsonReturns.cover_row_product
+#check QM.WilsonReturns.cover_diagonal
+#print axioms QM.WilsonReturns.cover_diagonal
+#check QM.WilsonReturns.cover_rate
+#print axioms QM.WilsonReturns.cover_rate
+
+#print QM.WilsonReturns.cover_diagonal

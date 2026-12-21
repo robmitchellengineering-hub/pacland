@@ -597,4 +597,141 @@ theorem flat_kernel_error {X : Type*} [MeasurableSpace X] {μ : Measure X}
   rw [Real.log_mul (Real.exp_pos _).ne' mass.ne', Real.log_exp, Real.log_exp] at h₁ h₂
   exact abs_le.mpr ⟨by linarith, by linarith⟩
 
+
+/-- With a shared top coupling z N = 0, a nonlinear payment difference
+(exact divided differences already included in the prefix increments)
+is a sum of local reset differences. No linearisation error occurs. -/
+theorem reset_summation (N : ℕ) (z P a e : ℕ → ℝ)
+    (hz : z N = 0) (hp : P 0 = 0)
+    (pay : ∀ i < N, a i = (P (i+1) - P i) * z (i+1))
+    (reset : ∀ i < N, z i = z (i+1) + e i) :
+    ∑ i ∈ Finset.range N, a i = ∑ i ∈ Finset.range N, P i * e i := by
+  apply sub_eq_zero.mp
+  rw [← Finset.sum_sub_distrib]
+  let f := fun i => P i * z i
+  have ht : ∑ i ∈ Finset.range N, (f (i+1) - f i) = 0 := by
+    rw [Finset.sum_range_sub f]
+    simp [f,hp,hz]
+  rw [← ht]
+  refine Finset.sum_congr rfl ?_
+  intro i hi
+  rw [pay i (Finset.mem_range.mp hi)]
+  dsimp [f]
+  rw [reset i (Finset.mem_range.mp hi)]
+  ring
+
+/-- A fixed fraction of the next physical four-volume pays for all
+earlier derivatives, even with a nonconstant sequence of block sizes. -/
+theorem payment_prefix (d P : ℕ → ℝ) {C : ℝ} (hc : 0 ≤ C)
+    (hp : P 0 = 0) (N : ℕ)
+    (growth : ∀ i < N, 81 * (d i)^4 ≤ (d (i+1))^4)
+    (pay : ∀ i < N, |P (i+1) - P i| ≤ C * (d (i+1))^4) :
+    |P N| ≤ (81/80 * C) * (d N)^4 := by
+  induction N with
+  | zero => rw [hp, abs_zero]; positivity
+  | succ i ih =>
+    have hh := ih (fun k hk => growth k (by omega)) (fun k hk => pay k (by omega))
+    have ht := mul_le_mul_of_nonneg_left (growth i (by omega)) hc
+    have hu := abs_add_le (P (i+1) - P i) (P i)
+    rw [sub_add_cancel] at hu
+    linarith only [hu, ht, hh, pay i (by omega)]
+
+/-- Estimate a weighted relative tail starting at any physical
+denominator D. This applies both to the flat values and to the
+coupling projections, with different multipliers. -/
+theorem weighted_reset_tail (N : ℕ) (d P x y : ℕ → ℝ) {D C : ℝ}
+    (hD : 0 < D) (hc : 0 < C) (hd : ∀ i < N, D * 3^i ≤ d i)
+    (hp : ∀ i < N, |P i| ≤ C * (d i)^4)
+    (hx : ∀ i < N, (d i)^6 * |x i| ≤ 1/64)
+    (hy : ∀ i < N, (d i)^6 * |y i| ≤ 1/64) :
+    D^2 * |∑ i ∈ Finset.range N, P i * (x i - y i)| ≤ C * (9/256) := by
+  let b := fun i => d i / D
+  let t := fun (w : ℕ → ℝ) i => D^6 * P i * w i / (C * (d i)^4)
+  have hb : ∀ i < N, 3^i ≤ b i := by
+    intro i hi
+    exact (le_div_iff₀' hD).mpr (hd i hi)
+  have pos (i) (hi : i < N) : 0 < d i := lt_of_lt_of_le (by positivity) (hd i hi)
+  have cap (w : ℕ → ℝ) (hw : ∀ i < N, (d i)^6 * |w i| ≤ 1/64) (i) (hi : i < N) :
+      b i ^ 6 * |t w i| ≤ 1/64 := by
+    have hj := pos i hi
+    dsimp [b,t]
+    rw [abs_div, abs_mul, abs_mul, abs_of_pos (by positivity : 0 < D^6),
+      abs_of_pos (by positivity : 0 < C * d i ^ 4)]
+    refine le_trans (b := (d i)^6 * |w i|) ?_ (hw i hi)
+    calc
+      _ ≤ (d i / D)^6 * (D^6 * (C * (d i)^4) * |w i| / (C * (d i)^4)) := by
+        gcongr
+        exact hp i hi
+      _ = _ := by field_simp
+  have hh := relative_large_support N b (t x) (t y) hb (cap x hx) (cap y hy)
+  have he : (∑ i ∈ Finset.range N, b i ^ 4 * (t x i - t y i)) =
+      D^2 / C * ∑ i ∈ Finset.range N, P i * (x i - y i) := by
+    rw [Finset.mul_sum]
+    refine Finset.sum_congr rfl ?_
+    intro i hi
+    have hj := pos i (Finset.mem_range.mp hi)
+    dsimp [b,t]
+    field_simp
+  rw [he, abs_mul, abs_of_pos (by positivity : 0 < D^2/C), div_mul_eq_mul_div] at hh
+  exact (div_le_iff₀' hc).mp hh
+
+
+/-- Multiplication propagates exponential row bounds. This is the
+finite-matrix estimate used for powers of the scaled blank matrix. -/
+theorem cover_row_product {ι : Type*} [Fintype ι] (w A B : ι → ι → ℝ) {a b : ℝ}
+    (wn : ∀ i j, 0 ≤ w i j) (wt : ∀ i j k, w i k ≤ w i j * w j k)
+    (ha : ∀ i, ∑ j, w i j * |A i j| ≤ a)
+    (hb : ∀ j, ∑ k, w j k * |B j k| ≤ b) (bp : 0 ≤ b) (i : ι) :
+    ∑ k, w i k * |∑ j, A i j * B j k| ≤ a*b := by
+  calc
+    _ ≤ ∑ k, ∑ j, w i j * |A i j| * (w j k * |B j k|) := by
+      apply Finset.sum_le_sum
+      intro k _
+      apply (mul_le_mul_of_nonneg_left (Finset.abs_sum_le_sum_abs _ _) (wn i k)).trans
+      rw [Finset.mul_sum]
+      apply Finset.sum_le_sum
+      intro j _
+      rw [abs_mul]
+      exact (mul_le_mul_of_nonneg_right (wt i j k) (by positivity : 0 ≤ |A i j| * |B j k|)).trans_eq
+        (by ring)
+    _ ≤ _ := by
+      rw [Finset.sum_comm]
+      apply le_trans _ (mul_le_mul_of_nonneg_right (ha i) bp)
+      rw [Finset.sum_mul]
+      apply Finset.sum_le_sum
+      intro j _
+      rw [← Finset.mul_sum]
+      exact mul_le_mul_of_nonneg_left (hb j) (mul_nonneg (wn i j) (abs_nonneg _))
+
+/-- For an intertwining pair, the downstairs diagonal is the sum along
+the lifted column fibre. Only the other lifts can affect the answer.
+The bound is independent of the number of sheets. -/
+theorem cover_diagonal {ι : Type*} [Fintype ι] (i : ι) (fibre : Finset ι)
+    (row w : ι → ℝ) {c x p : ℝ} (hi : i ∈ fibre) (hrow : ∑ j ∈ fibre, row j = x)
+    (pos : 0 ≤ c) (wn : ∀ j, 0 ≤ w j)
+    (far : ∀ j ∈ fibre, j ≠ i → c ≤ w j)
+    (price : ∑ j, w j * |row j| ≤ p) :
+    c * |x - row i| ≤ p := by
+  classical
+  rw [← hrow, ← Finset.sum_erase_eq_sub hi]
+  apply (mul_le_mul_of_nonneg_left (Finset.abs_sum_le_sum_abs _ _) pos).trans
+  rw [Finset.mul_sum]
+  refine le_trans ?_ price
+  apply le_trans (b := ∑ j ∈ fibre.erase i, w j * |row j|)
+  · exact Finset.sum_le_sum fun j hj => mul_le_mul_of_nonneg_right
+      (far j (Finset.mem_erase.mp hj).2 (Finset.mem_erase.mp hj).1) (abs_nonneg _)
+  exact Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _)
+    (fun j _ _ => mul_nonneg (wn j) (abs_nonneg _))
+
+/-- The numerical consequence of the external locality receipt. -/
+theorem cover_rate {η α B z : ℝ} (hz : 2 ≤ z)
+    (small : Real.exp (-(η*α/6)*B) * (z+1) < 1) :
+    6 * Real.log 3 < η * α * B := by
+  have h : Real.exp (-(η*α/6)*B) * 3 < 1 :=
+    lt_of_le_of_lt (mul_le_mul_of_nonneg_left (by linarith : (3:ℝ) ≤ z+1)
+      (Real.exp_pos _).le) small
+  have ht := Real.log_lt_log (by positivity) h
+  rw [Real.log_mul (Real.exp_pos _).ne' (by norm_num), Real.log_exp, Real.log_one] at ht
+  linarith
+
 end QM.WilsonReturns

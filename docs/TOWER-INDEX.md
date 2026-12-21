@@ -13,9 +13,13 @@ Start with the [connected proof map](PROOF-MAP.md) and [integrated manuscript](Y
 
 **Original preparations.** Lemma 25 through Theorem 28 on pages 32–34 use the external commutator bound and joint fields to estimate (27) directly. The resulting (42) is on paper. Page 35 verifies the transport at quadratic order with a larger constant from moment convergence and the heat input. In `WilsonEstimate` follow `band_wide` → `ordered_band_heat` → `ordered_band_quadratic`. The auxiliary separation is chosen before all three limits. Strictly ordered words are sufficient for the dense span.
 
-**Thermal comparison.** Pages 36–39 apply (35) to the entire local fluctuation of (17). The bare pressure on two cubes at the same coupling bounds the excited input. The inverse terminal vector and the full section bounds in [the source guide](INTEGRATED-PAPER-SOURCES.md) control the insertion cost. Equations (45)–(48) are on paper. The vacuum correction in (48) and the collective part left by (47) remain to be controlled.
+**Thermal comparison.** Pages 36–39 apply (35) to the entire local fluctuation of (17). The bare pressure on two cubes at the same coupling bounds the excited input. The inverse terminal vector and the full section bounds in [the source guide](INTEGRATED-PAPER-SOURCES.md) control the insertion cost. Equations (45)–(48) are on paper. Page 39 identifies the exact correction in (48).
 
-[Reproducible 35-declaration audit](CLAY-REVERSE-AUDIT.md) · [source guide](INTEGRATED-PAPER-SOURCES.md) · [checkpoint record](../research/yang-mills/RECOVERY.md)
+**The vacuum update at the same coupling.** Pages 40–45, Lemmas 34–38 and Theorem 39 use the retained recipe of the same funded run. Equations (49)–(54) control the moving stopping error, sum the bare payment response exactly and remove the long flat and coupling tails at cost at most 9(1+C_*)/(256 d_h²). See [the calculation](../research/yang-mills/INTERACTING-ESTIMATE.md) and the nine supporting results in [WilsonEstimate](../pacland-proof/PaclandProof/QM/WilsonEstimate.lean). The external instantiation is on paper. The next comparison refines this signed short expression.
+
+**Periodic cover comparison.** Pages 46–50 identify a common reference for the barony using the same incoming states. The blank determinant contribution in (58) is negligible by the covering argument. The three cover lemmas are checked in PACLAND. The application to the upstream matrices is on paper. The remaining comparison is (59), with no substitution for the coupling history. The collective band problem survives.
+
+[Reproducible 47-declaration audit](CLAY-REVERSE-AUDIT.md) · [source guide](INTEGRATED-PAPER-SOURCES.md) · [checkpoint record](../research/yang-mills/RECOVERY.md)
 
 ## Historical record
 

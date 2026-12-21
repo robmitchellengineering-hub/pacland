@@ -54,6 +54,12 @@ PAPER = {
     "QM.WilsonReturns.vacuum_truncate": "The corrected scalar difference and the sum with the long terms removed differ by at most 9/256. The hypotheses keep all other terms along their given histories.",
     "QM.WilsonReturns.descent_same_coupling": "A starter and a relay that can extend each admissible history give a finite descent under the stated drift and width bounds. The upstream application is on paper.",
     "QM.WilsonReturns.flat_kernel_error": "For an integrable nonnegative input of positive mass, two-sided kernel bounds and a flat value control the error in log mass. The Wilson kernel bounds are applied on paper.",
+    "QM.WilsonReturns.reset_summation": "With one top coupling, the full difference of the explicit payments is an exact sum of reset differences weighted by the accumulated divided differences.",
+    "QM.WilsonReturns.payment_prefix": "Fourth-power geometric growth keeps that weight below 81/80 times the derivative constant times the current fourth power.",
+    "QM.WilsonReturns.weighted_reset_tail": "For weights bounded by C times the physical volume and two per-step tails bounded by 1/(64 d⁶), the total is at most 9 C/(256 D²) starting at denominator D. The short terms and all implicit effects on the histories remain.",
+    "QM.WilsonReturns.cover_row_product": "A nonnegative submultiplicative weight gives a bound a b on every weighted absolute row sum of a product when the factors have bounds a and b.",
+    "QM.WilsonReturns.cover_diagonal": "If a downstairs diagonal entry is the sum of one row over a lifted fibre, the weighted row budget bounds its discrepancy from the distinguished diagonal independently of the covering degree.",
+    "QM.WilsonReturns.cover_rate": "An exponential remainder below one with prefactor at least three yields the last inequality of (57). The actual matrix and the trace-log argument are on paper.",
 }
 # Preserve the previous inventory for the full check. These are search
 # anchors for reviewing the types, never evidence of an implicit composition.

@@ -47,6 +47,12 @@ import PaclandProof.QM.WilsonOscillation
 #print axioms QM.WilsonReturns.vacuum_truncate
 #print axioms QM.WilsonReturns.descent_same_coupling
 #print axioms QM.WilsonReturns.flat_kernel_error
+#print axioms QM.WilsonReturns.reset_summation
+#print axioms QM.WilsonReturns.payment_prefix
+#print axioms QM.WilsonReturns.weighted_reset_tail
+#print axioms QM.WilsonReturns.cover_row_product
+#print axioms QM.WilsonReturns.cover_diagonal
+#print axioms QM.WilsonReturns.cover_rate
 #check QM.CosineTests.spectrum_of_boundary_readings
 #check QM.CosineTests.spectrum_of_real_translates
 #check QM.BoundaryReturns.word_heat

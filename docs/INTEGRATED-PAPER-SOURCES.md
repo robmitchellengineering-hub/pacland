@@ -27,7 +27,18 @@ Read the [upstream submission](https://github.com/yang-mills-group/YM/tree/319ec
 | 36 | The transfer of (12) with all scalar factors restored applies along each rectangular axis. Monotonicity of eigenvalue sequence norms proves (45) at one fixed coupling. |
 | 37–38 | Source/Insertion.initial and cylinder, Work/D01.terminal_ball, RG/History.Calendar.threshold and Extra/WILSON_STARTUP/SourceInk.whole_scaled control the actual local insertions. Use (35) and the empty steps in (17) for (47). The finite matrix tests check the trace calculation only. |
 | 39 | RG/History.partition_eq, FullVolume/Scalar.strips and saved, Vac/Shelter.Rep.exponent_hi, SectorNext/VACUUM_NORMALIZATION/Covered.gas_le_one. UVExtension/Upland/Summit.winding and Upland/Plinth specify the scope of fixed-level limits. The scalar in (48) is excluded there. No rate on the corrected difference is inferred. |
-| 40–41 | Spectral meaning, references and scope. The original Clay problem asks for each group separately. No numerical mass or claim about confinement is inferred. |
+| 40 | FullVolume/Cross.Run.tuning, FullVolume/Rods.Chosen.receipts, still and enroll, Shoot/Criteria.Curve.mono and Issues, RG/History.Running and Fits. Apply descent_same_coupling after reindexing h as zero. Its predicate records the entire admissible prefix with the singleton curve. No tuning assertion at the auxiliary endpoint. |
+| 41 | RG/Block.penaltyWeight, chosen, density_total, Gauge/MatrixGroup.price_range, SectorNext/VACUUM_NORMALIZATION/Stripped.flat_density. Apply flat_kernel_error with v equal to the extensive scalar and a equal to 8κβV. |
+| 42 | Under PhysicalNext/RG_NEXT_COMPLETE_REPEATABLE_NONLINEAR_STEP use Graces/Eagles, Mallow/Pediment.core, moves and owns, Rain/Glazing.stanzaFee, Roof/Moment.payment, Opera.Guide and Song/Embassy.token. Together with Tree/{Pines,Cut}, Next/FLUCTUATIONS/Sector.prefactor and AnalyticNext/CONNECTED_ACTIVITY_JETS_E6/{Fact,Steam,Peak} these give (51). UVNext/COUPLING_RESET/Advance.predictor fixes the common increment. |
+| 43 | vacuum_step gives the volume factor. reset_summation and payment_prefix apply to the exact divided difference of the explicit payment. The derivative estimate uses the incoming band and price_range. |
+| 44 | AnalyticBridge/VERIFIED_RESET_STEP/{Trays,Quotes,Opening,Tables,Isotropy,Projection,Evaluation}, Push/ABSOLUTE_SUMS/Footprint.Anchored and Trace/Physicalv2/Germ.wrap_lower_nat. Use large_support for both anchored series. The termwise projection cap is projection_diag. |
+| 45 | weighted_reset_tail applies with D=d_h and multipliers 1 and C_*. relative_large_support and vacuum_truncate cover the full-depth scalar version with a common correction. Theorem 39 combines the estimates on paper. Neither UVExtension/Camp/Pear.artistry nor Meadow/Tableau.replay establishes the residual bound under these hypotheses. |
+| 46 | In the repeatable step, match the two uses of Rain/Innings.topped for one Rain/Room.Zeal. Mallow/Pediment.faces gives the template. Apply the untrimmed Trio/Card.caged as instantiated in Rain/Risen.worthy. Its forks property comes from Slide/Echo.parses via Meadow/Tableau.replay. Continuity is Rain/Room.attunes with Shingle/Mild.budget. Keep the old outgoing coupling. |
+| 47 | Repeat/Roost/Foundry.floor and Pane/Divisors.AsDivisors give the common period. Use Pressure/Seeds.ships and proceeds, Sward/Greenbelt.prism, AnalyticNext/CONNECTED_ACTIVITY_JETS_E6 (E6) files Silhouette.unafraid, Dye, Gram, Rod, Carrier, and PREC/FrameResponse.probe. Lift at flat field, including the orientation action and the adjoint. |
+| 48 | E6/Issue.GrantBodies.localP and glides, Depot.Port.empty, Shutter.Torch, Resolvent.Allow and scraps, FieldCount.price0, Shell.atEdge and Progress/STATIONARY_SCENES/Green.Rows. cover_rate checks the last numerical inference in (57). |
+| 49 | cover_row_product and cover_diagonal prove the row and fibre inequalities used in (58). The spectral trace expansion, geometry, actual matrix identification and summation over the calendar are on paper. This calculation handles the intensive blank determinant. It does not assert a cross-period bound for interacting field insertions. |
+| 50 | Combine (50), (52), (53), (55) and (58). The residual in (59) contains the newly evaluated short flat terms, the original short projections and one reference evaluated at the actual pair of incoming couplings. |
+| 51–52 | Spectral meaning, references and scope. The original Clay problem asks for each group separately. No numerical mass or claim about confinement is inferred. |
 
 ## Reproduce the checks
 
@@ -50,7 +61,7 @@ do
 done
 ```
 
-The new [proof checker](../pacland-proof/CheckWilsonReturns.lean) prints 21 public theorem types, axiom lists and selected proof terms. [CheckWilsonEstimate](../pacland-proof/CheckWilsonEstimate.lean) inspects 21 additional declarations. The updated Clay audit covers a selection of 35 across the modules. The finite rational tests exercise both signs of a first difference and repeated and zero levels. They do not test the continuum conclusion.
+The new [proof checker](../pacland-proof/CheckWilsonReturns.lean) prints 21 public theorem types, axiom lists and selected proof terms. [CheckWilsonEstimate](../pacland-proof/CheckWilsonEstimate.lean) inspects 33 additional declarations. The updated Clay audit covers a selection of 47 across the modules. The finite rational tests exercise both signs of a first difference and repeated and zero levels. The additional checks use 363 rational reset sequences and 24 covering matrices with an orientation-reversing block. They do not test the continuum conclusion.
 
 ---
 

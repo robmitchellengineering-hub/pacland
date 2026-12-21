@@ -61,7 +61,15 @@ def test_integrated_wilson_results_are_scoped_and_registered():
     root = Path(__file__).resolve().parents[1]
     html = (root / "web/sextant.html").read_text()
     for key in ("ym-word-decay", "ym-wilson-bands", "ym-wilson-three-times",
-                "ym-wilson-power-bound", "ym-wilson-band-weight", "ym-wilson-row-comparison"):
+                "ym-wilson-power-bound", "ym-wilson-band-weight", "ym-wilson-vacuum-tail",
+                "ym-wilson-bare-descent",
+                "ym-wilson-flat-kernel",
+                "ym-wilson-reset-payment",
+                "ym-wilson-reset-tail",
+                "ym-wilson-cover-product",
+                "ym-wilson-cover-diagonal",
+                "ym-wilson-cover-rate",
+                "ym-wilson-row-comparison"):
         row = sextant.CATALOG[key]
         assert row["tier"] == "lemma"
         assert row["theorem"] in audit.PAPER

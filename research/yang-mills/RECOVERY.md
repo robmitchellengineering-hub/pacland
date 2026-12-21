@@ -860,3 +860,91 @@ Parent `682ef8e34cdfdac1854b5cfcb7faabf6d5e33ce4`
 - **Resume** Separate the free-coordinate terms, sum by parts against the relative drift and verify the module audit.
 
 Monitored files `research/yang-mills/RECOVERY.md`, `research/yang-mills/INTERACTING-ESTIMATE.md`, `pacland-proof/PaclandProof/QM/WilsonEstimate.lean`, `pacland-proof/CheckWilsonEstimate.lean`, `pacland-proof/CheckPaper.lean`, `src/pacland/clay_reverse_audit.py`.
+
+### 2026-12-21T15:48:10+00:00 · review/ym-selected-wilson-49dbaf96-dec21
+
+Parent `896869fe0dfa8354008b0583bb9057aeefc05c6c`
+
+**Timed recovery copy.** In progress. No verification or new result is implied.
+Use the most recent substantive entry for findings and open work.
+Review this commit with `git show --stat` and rerun checks on unfinished files.
+
+Monitored files `research/yang-mills/RECOVERY.md`, `docs/YANG-MILLS-INTEGRATED.tex`, `docs/YANG-MILLS-INTEGRATED.pdf`, `docs/INTEGRATED-PAPER-SOURCES.md`, `docs/PROOF-MAP.md`, `docs/TOWER-INDEX.md`, `research/yang-mills/INTERACTING-ESTIMATE.md`, `research/yang-mills/check_interacting.py`, `web/index.json`, `pacland-proof/PaclandProof/QM/WilsonEstimate.lean`, `pacland-proof/CheckWilsonEstimate.lean`, `pacland-proof/CheckPaper.lean`, `src/pacland/clay_reverse_audit.py`, `docs/CLAY-REVERSE-AUDIT.md`, `src/pacland/sextant.py`, `web/sextant.html`, `tests/test_yang_mills_audit.py`, `docs/REVIEW-MAP.md`.
+
+### 2026-12-21T15:51:27+00:00 · review/ym-selected-wilson-49dbaf96-dec21
+
+Parent `0721151db6ff411788b11ce93c8f25cf9fde1d1a`
+
+- **Completed** Derive the accumulated reset response and prove its weighted tail estimate
+- **Finding** Equations (49) to (54) keep both bare couplings equal. Both long projections and long scalar terms cost at most 9(1+C_*)/(256 d_h²) together. The explicit payment includes every induced beta change by exact summation by parts.
+- **Checks** Focused Lake target and leanchecker replay succeeded. All 30 checked WilsonEstimate declarations report only propext, Classical.choice and Quot.sound. The nine additions cover abstract estimates. No upstream kernel replay. PDF and enlarged paper audit pending.
+- **Outstanding** The period dependence of the short contributions, the determinant and the barony survives. Equation (27) is open.
+- **Resume** Finish PDF, 44-declaration audit, Sextant and test updates. Compare the residual to the available period transport results.
+
+Monitored files `research/yang-mills/RECOVERY.md`, `docs/YANG-MILLS-INTEGRATED.tex`, `research/yang-mills/INTERACTING-ESTIMATE.md`, `pacland-proof/PaclandProof/QM/WilsonEstimate.lean`, `pacland-proof/CheckWilsonEstimate.lean`, `pacland-proof/CheckPaper.lean`, `src/pacland/clay_reverse_audit.py`.
+
+### 2026-12-21T15:53:10+00:00 · review/ym-selected-wilson-49dbaf96-dec21
+
+Parent `e59ba1940241925de0684da15ecd82351ed8a26d`
+
+**Timed recovery copy.** In progress. No verification or new result is implied.
+Use the most recent substantive entry for findings and open work.
+Review this commit with `git show --stat` and rerun checks on unfinished files.
+
+Monitored files `research/yang-mills/RECOVERY.md`, `docs/YANG-MILLS-INTEGRATED.tex`, `docs/YANG-MILLS-INTEGRATED.pdf`, `docs/INTEGRATED-PAPER-SOURCES.md`, `docs/PROOF-MAP.md`, `docs/TOWER-INDEX.md`, `research/yang-mills/INTERACTING-ESTIMATE.md`, `research/yang-mills/check_interacting.py`, `web/index.json`, `pacland-proof/PaclandProof/QM/WilsonEstimate.lean`, `pacland-proof/CheckWilsonEstimate.lean`, `pacland-proof/CheckPaper.lean`, `src/pacland/clay_reverse_audit.py`, `docs/CLAY-REVERSE-AUDIT.md`, `src/pacland/sextant.py`, `web/sextant.html`, `tests/test_yang_mills_audit.py`, `docs/REVIEW-MAP.md`.
+
+### 2026-12-21T15:56:22+00:00 · review/ym-selected-wilson-49dbaf96-dec21
+
+Parent `fcb84d76a8dc3d79db99fcbb542e8b49d604ba88`
+
+- **Completed** Verify full build and isolate the flat barony on a common reference box
+- **Finding** Trio.caged via Slide.parses removes the divisibility restriction for matching flat data. Intersect Rain.topped at the two inputs. Recompute only the scalar decomposition through equal flat outputs, leaving the original reset projection in the coupling history.
+- **Checks** Full Lake build and repeat passed with 9217 jobs. 44 paper and 68 combined declarations inspected. 65 tests passed. Sextant 112 entries in sync including five new scoped lemmas. First 47-page render passes. The common-reference deduction is in the research record and still to enter the paper.
+- **Outstanding** Control the reference function at two close but unequal couplings, the determinant, short terms and collective bands.
+- **Resume** Integrate the common-reference comparison and recheck the paper. Keep altered scalar arrays separate from original coupling readings.
+
+Monitored files `research/yang-mills/RECOVERY.md`, `docs/YANG-MILLS-INTEGRATED.pdf`, `docs/INTEGRATED-PAPER-SOURCES.md`, `docs/PROOF-MAP.md`, `docs/TOWER-INDEX.md`, `research/yang-mills/INTERACTING-ESTIMATE.md`, `docs/CLAY-REVERSE-AUDIT.md`, `src/pacland/sextant.py`, `web/sextant.html`, `tests/test_yang_mills_audit.py`, `docs/REVIEW-MAP.md`.
+
+### 2026-12-21T15:59:57+00:00 · review/ym-selected-wilson-49dbaf96-dec21
+
+Parent `548656722659f43b335865fdaf5c6ffaeabf3998`
+
+- **Completed** Bound the blank log determinant on actual periodic block covers
+- **Finding** The order receipt glides implies η times the relative spectral floor times B exceeds 6 log 3. Comparing normalized trace powers on a common covering torus and summing the log series gives a superpolynomially small relative determinant density. Admissible calendar growth absorbs all volume factors. This is a paper result.
+- **Checks** Traced E6 Issue, Resolvent, Shutter, FieldCount, Depot, Dye, Gram, Rod, Carrier, Silhouette, PREC FrameResponse, Funded Factor and Pane. 24 covering examples with an orientation-reversing row block and 363 exact nonlinear reset comparisons pass.
+- **Outstanding** This controls only the blank determinant. Need the matched short scalar and reset responses, the common reference coupling variation and collective return.
+- **Resume** Integrate the two cover arguments into the paper and check abstract trace estimates separately.
+
+Monitored files `research/yang-mills/RECOVERY.md`, `research/yang-mills/INTERACTING-ESTIMATE.md`, `research/yang-mills/check_interacting.py`.
+
+### 2026-12-21T16:03:10+00:00 · review/ym-selected-wilson-49dbaf96-dec21
+
+Parent `49a3124aa70825c45bdb5aaf331feb9f2642ef6d`
+
+**Timed recovery copy.** In progress. No verification or new result is implied.
+Use the most recent substantive entry for findings and open work.
+Review this commit with `git show --stat` and rerun checks on unfinished files.
+
+Monitored files `research/yang-mills/RECOVERY.md`, `docs/YANG-MILLS-INTEGRATED.tex`, `docs/YANG-MILLS-INTEGRATED.pdf`, `docs/INTEGRATED-PAPER-SOURCES.md`, `docs/PROOF-MAP.md`, `docs/TOWER-INDEX.md`, `research/yang-mills/INTERACTING-ESTIMATE.md`, `research/yang-mills/check_interacting.py`, `web/index.json`, `pacland-proof/PaclandProof/QM/WilsonEstimate.lean`, `pacland-proof/CheckWilsonEstimate.lean`, `pacland-proof/CheckPaper.lean`, `src/pacland/clay_reverse_audit.py`, `docs/CLAY-REVERSE-AUDIT.md`, `src/pacland/sextant.py`, `web/sextant.html`, `tests/test_yang_mills_audit.py`, `docs/REVIEW-MAP.md`.
+
+### 2026-12-21T16:08:10+00:00 · review/ym-selected-wilson-49dbaf96-dec21
+
+Parent `7d69eeb8f6b70d2552c577fcefb8b34418cb6e6b`
+
+**Timed recovery copy.** In progress. No verification or new result is implied.
+Use the most recent substantive entry for findings and open work.
+Review this commit with `git show --stat` and rerun checks on unfinished files.
+
+Monitored files `research/yang-mills/RECOVERY.md`, `docs/YANG-MILLS-INTEGRATED.tex`, `docs/YANG-MILLS-INTEGRATED.pdf`, `docs/INTEGRATED-PAPER-SOURCES.md`, `docs/PROOF-MAP.md`, `docs/TOWER-INDEX.md`, `research/yang-mills/INTERACTING-ESTIMATE.md`, `research/yang-mills/check_interacting.py`, `web/index.json`, `pacland-proof/PaclandProof/QM/WilsonEstimate.lean`, `pacland-proof/CheckWilsonEstimate.lean`, `pacland-proof/CheckPaper.lean`, `src/pacland/clay_reverse_audit.py`, `docs/CLAY-REVERSE-AUDIT.md`, `src/pacland/sextant.py`, `web/sextant.html`, `tests/test_yang_mills_audit.py`, `docs/REVIEW-MAP.md`.
+
+### 2026-12-21T22:02:33+00:00 · review/ym-selected-wilson-49dbaf96-dec21
+
+Parent `ff4021010e5b6520c8676c7a8e58e42408c4fcce`
+
+- **Completed** Recover all timed edits through ff402101 and verify the completed 52-page draft
+- **Finding** Equation (59) combines the original short coupling projections with the reevaluated flat terms and a single reference function. The blank determinant contribution tends to zero by the paper argument of Proposition 43.
+- **Checks** Recovered logs show final 9217-job Lake build, 47 paper and 71 combined declarations, 65 targeted tests and 115 registry entries. Repeated leanchecker on WilsonEstimate after recovery with exit 0. Thirty-three checked module declarations. No rebuild of the upstream project.
+- **Outstanding** Need the signed pressure bound in (59) and the collective Wilson band estimate (27). The application of the cover lemmas to upstream matrices is a paper argument.
+- **Resume** Inspect the short scalar and projected remainder together using the same incoming curves. Do not replace the original reset history.
+
+Monitored files `research/yang-mills/RECOVERY.md`.

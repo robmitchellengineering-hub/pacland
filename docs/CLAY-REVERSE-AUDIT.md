@@ -1,6 +1,6 @@
 # Yang–Mills reverse audit
 
-**Open.** This run inspects 35 declarations (paper modules). A type and an axiom list cannot establish that two constructions use the same theory.
+**Open.** This run inspects 47 declarations (paper modules). A type and an axiom list cannot establish that two constructions use the same theory.
 
 Read [the connected argument](PROOF-MAP.md) and [the proposed test](RECONSTRUCTION-SINGLE-THEOREM.md).
 
@@ -586,4 +586,146 @@ QM.WilsonReturns.ordered_band_quadratic.{u_1} {α : Type u_1} {l : Filter α} {�
   (hrs : Real.exp (-u) < s) (hs : s < 1) {ε : ℝ} (he : 0 < ε) :
   ∀ᶠ (a : α) in l, QM.WilsonReturns.band (μ a) (Real.exp (-u)) s ≤ Real.exp 2 * A * u ^ 2 + ε
 'QM.WilsonReturns.ordered_band_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+### `QM.WilsonReturns.large_support`
+
+Under an absolutely summable exponential budget with exponent at least three, the support cutoff at twice log d has size at most 1/(64 d⁶).
+
+```lean
+QM.WilsonReturns.large_support.{u_1} {ι : Type u_1} (w : ι → ℝ) (c : ι → ℕ) {d a : ℝ} (hd : 0 < d) (ha : 3 ≤ a)
+  (h : Summable fun i => |w i| * Real.exp (a * ↑(c i))) (cap : ∑' (i : ι), |w i| * Real.exp (a * ↑(c i)) ≤ 1 / 64) :
+  have t := fun i => if 2 * Real.log d ≤ ↑(c i) then w i else 0;
+  Summable t ∧ d ^ 6 * |∑' (i : ι), t i| ≤ 1 / 64
+'QM.WilsonReturns.large_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+### `QM.WilsonReturns.vacuum_step`
+
+The exact reset recurrence becomes a difference of extensive scalars after multiplication by the fourth power of the denominator.
+
+```lean
+QM.WilsonReturns.vacuum_step {v u d D b z : ℝ} (hd : 0 < d) (step : v = (D / d) ^ 4 * u + b - z) :
+  d ^ 4 * v - D ^ 4 * u = d ^ 4 * (b - z)
+'QM.WilsonReturns.vacuum_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+### `QM.WilsonReturns.relative_large_support`
+
+Geometric growth and the two per-step bounds sum to at most 9/256 in physical units.
+
+```lean
+QM.WilsonReturns.relative_large_support (N : ℕ) (d x y : ℕ → ℝ) (hd : ∀ j < N, 3 ^ j ≤ d j)
+  (hx : ∀ j < N, d j ^ 6 * |x j| ≤ 1 / 64) (hy : ∀ j < N, d j ^ 6 * |y j| ≤ 1 / 64) :
+  |∑ j ∈ Finset.range N, d j ^ 4 * (x j - y j)| ≤ 9 / 256
+'QM.WilsonReturns.relative_large_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+### `QM.WilsonReturns.vacuum_truncate`
+
+The corrected scalar difference and the sum with the long terms removed differ by at most 9/256. The hypotheses keep all other terms along their given histories.
+
+```lean
+QM.WilsonReturns.vacuum_truncate (N : ℕ) (d v w a b x y : ℕ → ℝ) (correction : ℝ) (h0 : d 0 = 1)
+  (hd : ∀ j < N, 3 ^ j ≤ d j) (hv : v N = 0) (hw : w N = 0)
+  (h₁ : ∀ j < N, v j = (d (j + 1) / d j) ^ 4 * v (j + 1) + a j - x j)
+  (h₂ : ∀ j < N, w j = (d (j + 1) / d j) ^ 4 * w (j + 1) + b j - y j) (hx : ∀ j < N, d j ^ 6 * |x j| ≤ 1 / 64)
+  (hy : ∀ j < N, d j ^ 6 * |y j| ≤ 1 / 64) :
+  |v 0 - w 0 - correction - (∑ j ∈ Finset.range N, d j ^ 4 * (a j - b j) - correction)| ≤ 9 / 256
+'QM.WilsonReturns.vacuum_truncate' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+### `QM.WilsonReturns.descent_same_coupling`
+
+A starter and a relay that can extend each admissible history give a finite descent under the stated drift and width bounds. The upstream application is on paper.
+
+```lean
+QM.WilsonReturns.descent_same_coupling.{u_1} {X : ℕ → Type u_1} (N : ℕ) (P : (i : ℕ) → X i → Prop)
+  (B : (i : ℕ) → X i → ℝ) (H L : ℕ → ℝ) (ε : ℝ) (hε : 0 ≤ ε) (hL : ∀ (i : ℕ), 0 ≤ L i)
+  (wide : ∀ i < N, 4 * ε * L N ≤ H (i + 1)) (start : ∃ x, P N x ∧ |B N x - H N| ≤ ε * L N)
+  (step :
+    ∀ i < N,
+      ∀ (x : X (i + 1)),
+        P (i + 1) x →
+          B (i + 1) x ∈ Set.Icc (H (i + 1) / 2) (2 * H (i + 1)) →
+            ∃ y, P i y ∧ |B (i + 1) x - B i y - (H (i + 1) - H i)| ≤ ε * (L (i + 1) - L i))
+  (i : ℕ) : i ≤ N → ∃ y, P i y ∧ |B i y - H i| ≤ ε * (2 * L N - L i)
+'QM.WilsonReturns.descent_same_coupling' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+### `QM.WilsonReturns.flat_kernel_error`
+
+For an integrable nonnegative input of positive mass, two-sided kernel bounds and a flat value control the error in log mass. The Wilson kernel bounds are applied on paper.
+
+```lean
+QM.WilsonReturns.flat_kernel_error.{u_1} {X : Type u_1} [MeasurableSpace X] {μ : MeasureTheory.Measure X} {f k : X → ℝ}
+  {a v : ℝ} (hf : MeasureTheory.Integrable f μ) (hk : MeasureTheory.Integrable (fun x => k x * f x) μ)
+  (hn : ∀ᵐ (x : X) ∂μ, 0 ≤ f x) (bounds : ∀ᵐ (x : X) ∂μ, k x ∈ Set.Icc (Real.exp (-a)) (Real.exp a))
+  (flat : ∫ (x : X), k x * f x ∂μ = Real.exp v) (mass : 0 < ∫ (x : X), f x ∂μ) : |Real.log (∫ (x : X), f x ∂μ) - v| ≤ a
+'QM.WilsonReturns.flat_kernel_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+### `QM.WilsonReturns.reset_summation`
+
+With one top coupling, the full difference of the explicit payments is an exact sum of reset differences weighted by the accumulated divided differences.
+
+```lean
+QM.WilsonReturns.reset_summation (N : ℕ) (z P a e : ℕ → ℝ) (hz : z N = 0) (hp : P 0 = 0)
+  (pay : ∀ i < N, a i = (P (i + 1) - P i) * z (i + 1)) (reset : ∀ i < N, z i = z (i + 1) + e i) :
+  ∑ i ∈ Finset.range N, a i = ∑ i ∈ Finset.range N, P i * e i
+'QM.WilsonReturns.reset_summation' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+### `QM.WilsonReturns.payment_prefix`
+
+Fourth-power geometric growth keeps that weight below 81/80 times the derivative constant times the current fourth power.
+
+```lean
+QM.WilsonReturns.payment_prefix (d P : ℕ → ℝ) {C : ℝ} (hc : 0 ≤ C) (hp : P 0 = 0) (N : ℕ)
+  (growth : ∀ i < N, 81 * d i ^ 4 ≤ d (i + 1) ^ 4) (pay : ∀ i < N, |P (i + 1) - P i| ≤ C * d (i + 1) ^ 4) :
+  |P N| ≤ 81 / 80 * C * d N ^ 4
+'QM.WilsonReturns.payment_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+### `QM.WilsonReturns.weighted_reset_tail`
+
+For weights bounded by C times the physical volume and two per-step tails bounded by 1/(64 d⁶), the total is at most 9 C/(256 D²) starting at denominator D. The short terms and all implicit effects on the histories remain.
+
+```lean
+QM.WilsonReturns.weighted_reset_tail (N : ℕ) (d P x y : ℕ → ℝ) {D C : ℝ} (hD : 0 < D) (hc : 0 < C)
+  (hd : ∀ i < N, D * 3 ^ i ≤ d i) (hp : ∀ i < N, |P i| ≤ C * d i ^ 4) (hx : ∀ i < N, d i ^ 6 * |x i| ≤ 1 / 64)
+  (hy : ∀ i < N, d i ^ 6 * |y i| ≤ 1 / 64) : D ^ 2 * |∑ i ∈ Finset.range N, P i * (x i - y i)| ≤ C * (9 / 256)
+'QM.WilsonReturns.weighted_reset_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+### `QM.WilsonReturns.cover_row_product`
+
+A nonnegative submultiplicative weight gives a bound a b on every weighted absolute row sum of a product when the factors have bounds a and b.
+
+```lean
+QM.WilsonReturns.cover_row_product.{u_1} {ι : Type u_1} [Fintype ι] (w A B : ι → ι → ℝ) {a b : ℝ}
+  (wn : ∀ (i j : ι), 0 ≤ w i j) (wt : ∀ (i j k : ι), w i k ≤ w i j * w j k) (ha : ∀ (i : ι), ∑ j, w i j * |A i j| ≤ a)
+  (hb : ∀ (j : ι), ∑ k, w j k * |B j k| ≤ b) (bp : 0 ≤ b) (i : ι) : ∑ k, w i k * |∑ j, A i j * B j k| ≤ a * b
+'QM.WilsonReturns.cover_row_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+### `QM.WilsonReturns.cover_diagonal`
+
+If a downstairs diagonal entry is the sum of one row over a lifted fibre, the weighted row budget bounds its discrepancy from the distinguished diagonal independently of the covering degree.
+
+```lean
+QM.WilsonReturns.cover_diagonal.{u_1} {ι : Type u_1} [Fintype ι] (i : ι) (fibre : Finset ι) (row w : ι → ℝ) {c x p : ℝ}
+  (hi : i ∈ fibre) (hrow : ∑ j ∈ fibre, row j = x) (pos : 0 ≤ c) (wn : ∀ (j : ι), 0 ≤ w j)
+  (far : ∀ j ∈ fibre, j ≠ i → c ≤ w j) (price : ∑ j, w j * |row j| ≤ p) : c * |x - row i| ≤ p
+'QM.WilsonReturns.cover_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+### `QM.WilsonReturns.cover_rate`
+
+An exponential remainder below one with prefactor at least three yields the last inequality of (57). The actual matrix and the trace-log argument are on paper.
+
+```lean
+QM.WilsonReturns.cover_rate {η α B z : ℝ} (hz : 2 ≤ z) (small : Real.exp (-(η * α / 6) * B) * (z + 1) < 1) :
+  6 * Real.log 3 < η * α * B
+'QM.WilsonReturns.cover_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
