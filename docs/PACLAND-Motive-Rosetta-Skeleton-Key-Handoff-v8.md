@@ -629,3 +629,18 @@ so the volume shadow is what rejects it — removing any one constraint re-admit
 matched to the trace-Gram reconstruction `m = C·G⁻¹` (PR #762). If they agree, the four shadows certify
 a unique candidate; if they differ, the Hamilton model is falsified. That match — not another shadow —
 is the decisive test, and H stays OPEN.
+
+### 23.16 The spectral shadow — CM Frobenius trace (round 3, kernel-checked)
+**Status:** kernel-checked (PR #763 `SpectralShadow.lean`); spectral shadow is independent of the quaternion oracle AND the Galois shadow; H OPEN.
+
+The SPECTRAL shadow is the point count of the CM curve `y² = x³ + x` (j = 1728, End = Z[i]),
+computed directly over `F_p` — the third independent shadow. Kernel-checked:
+
+- `a₃ = 0` (`frobenius_trace_f3_zero`): `p = 3 ≡ 3 (mod 4)` inert in `Q(i)` ⟹ supersingular ⟹
+  quaternion endomorphism algebra `B_{3,∞}` (Deuring).
+- `a₅ = 2` (`frobenius_trace_f5_eq_two`): `p = 5 ≡ 1 (mod 4)` split ⟹ ordinary (the negative control).
+
+The comparison map **spectral → geometric** is exact: `a_p = 0 ⟺ supersingular ⟺ quaternion
+endomorphism algebra`. The trace Gram + triple tensor (PR #762), the cup product (PR #763 Hilbert
+reciprocity), and the CM Frobenius trace (PR #763 SpectralShadow) are three INDEPENDENT shadows of
+the same rational structure; the remaining certification is the explicit match of their triple tensors.
