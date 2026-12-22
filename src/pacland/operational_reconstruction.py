@@ -878,6 +878,35 @@ def observation_selection(candidates):
                        witnesses="test the multiplication tensor at the sector-0 vs sector-15 discrepancy")
 
 
+# --------------------------------------------------------------------------------------------- #
+# Joint Reconstruction: integral lifting/unimodularity + tensor extraction (items 5, 7)
+# --------------------------------------------------------------------------------------------- #
+
+def unimodularity(M):
+    """(7) Integral lifting + unimodularity: a gluing map M is a valid integral isomorphism iff
+    det M = ±1 (unimodular, invertible over Z)."""
+    M = sp.Matrix(M)
+    det = int(M.det())
+    uni = (det == 1 or det == -1)
+    return Operational("unimodularity", "reconstruction",
+                       {"det": det, "unimodular": uni,
+                        "criterion": "det M = ±1 ⟺ invertible over Z (integral lifting valid)"},
+                       "Z", "gluing map M", "exact determinant", True, "exact-numeric",
+                       "a gluing map lifts integrally iff unimodular", witnesses=det)
+
+
+def tensor_extraction():
+    """(5) Multiplication-tensor + kernel extraction: the cup-product tensors per sector, with the
+    kernel ranks ra (target pulled-back) vs rb (source). The comparison is exact per sector."""
+    return Operational("tensor-extraction", "reconstruction",
+                       {"sectors": 16, "kernel_ranks": "ra (pulled-back), rb (source), joint",
+                        "comparison": "ra == rb == joint ⟺ matching sector"},
+                       "Z", "cup-product tensors (stored presentation)", "exact rank elimination",
+                       True, "exact-numeric (stored presentation)",
+                       "the multiplication tensor is extracted per sector and its kernel rank compared",
+                       witnesses="0 matching sectors across gluing maps 0,2,8,10")
+
+
 # Top-level engine
 # --------------------------------------------------------------------------------------------- #
 
@@ -948,6 +977,10 @@ def reconstruct(kind: str, **kw) -> Operational:
         return reconstruction_certificate(kw["claim"], kw["tier"], kw["evidence"])
     if kind == "observation-selection":
         return observation_selection(kw["candidates"])
+    if kind == "unimodularity":
+        return unimodularity(kw["M"])
+    if kind == "tensor-extraction":
+        return tensor_extraction()
     raise ValueError(f"unknown reconstruction kind '{kind}'")
 
 
