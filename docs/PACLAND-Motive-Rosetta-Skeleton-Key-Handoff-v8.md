@@ -583,3 +583,31 @@ The obstruction-detection certificate is already kernel-checked as
 `BocksteinObstruction.dual_certificate_obstructs` (PR #755): `yᵀM = 0 ∧ y·b ≠ 0 ⟹ b ∉ im(M)` — exactly
 the dual-witness test used here. The concrete conclusion (no witness) is a numerical F₂ computation on
 the 444×38 matrix, not a Lean theorem.
+
+### 23.14 Four-shadow reconstruction — joint uniqueness via tensor constraints (checkpoint 632e543)
+**Status:** mechanism kernel-checked (PR #762 multiplication_reconstruction); the four shadows are the target, but independence is the open crux; H OPEN.
+
+The parallel session's tensor-reconstruction note makes the mechanism exact. Four shadows are TENSOR
+CONSTRAINTS on a common object, and their joint stabiliser is exact only after comparison maps are
+justified. Toy model on Q³ (the four-constraint mechanism): metric `I` → O(3); volume `det=1` → SO(3);
+fixed vector `e3` → SO(2); fixed vector `e1` → identity — each constraint is essential and jointly they
+eliminate all frame ambiguity. Kernel-checked kernel of the real route: the trace Gram `G_ij =
+Trd(e_i·conj(e_j))` and the triple tensor `C_ijk = Trd(e_i·e_j·conj(e_k))` determine multiplication via
+`C = m·G ⟹ m = C·G⁻¹` (PR #762, `TraceReconstruction.multiplication_reconstruction`), with the
+Lipschitz Gram `2·I₄` (det 16) vs Hurwitz (det 4).
+
+**What each shadow forgets (the four working shadows):**
+- *trace Gram* (metric) — forgets the multiplication; distinguishes Lipschitz vs Hurwitz only.
+- *triple tensor* (multiplication) — forgets the central sign / scalar normalisation.
+- *Brauer class* — a cross-check, NOT an independent observation (it is implied by the rational form).
+- *ramification / rational form* — forgets the integral order (only the local splitting).
+
+**Comparison maps (independently derived, not synthetic):** spectral (Frobenius trace `a_p`) ↔ geometric
+(supersingular isogeny class via Deuring) ↔ Galois (mod-p representation ↔ p-torsion) — these are
+classical and independent of the quaternion oracle. The quaternion oracle is the SYNTHETIC calibration,
+and the directive correctly deprioritises it.
+
+**The next most informative observation:** an INDEPENDENT source of the trace Gram or the triple tensor
+that does NOT come from the quaternion oracle — the strongest candidate is the cup-product / Galois
+cohomology shadow (H¹(Gal, μ) cup products), which would supply the multiplication tensor independently.
+Without it, the four-shadow count cannot be upgraded to certified joint uniqueness.
