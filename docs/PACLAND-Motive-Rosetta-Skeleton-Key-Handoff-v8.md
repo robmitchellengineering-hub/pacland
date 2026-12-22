@@ -756,3 +756,18 @@ This is the first application of the information-gain / operational-knowledge ma
 which tower properties are operationally available; the remaining OBSTRUCTED property (the full signed
 4×4 representation) is the concrete next target for a complementary observation, not another same-type
 probe.
+
+### 23.24 Arithmetic descent connection + consolidation capabilities (kernel-checked)
+**Status:** kernel-checked (PR #766 `ArithmeticDescent.lean`); H OPEN.
+
+Item 6 (the arithmetic–representation connection) is kernel-checked: for `B=(−1,−1)` over `Q` with
+splitting field `Q(i)`, the generators `I=diag(i,−i)`, `J=[[0,1],[−1,0]]` satisfy `I²=J²=−1`, `IJ=−JI`,
+and `J·I·J⁻¹=−I` (projective complex-conjugation descent). The cocycle `c(σ,σ)=Jσ(J)=−1` is nontrivial
+because `−1` is not a norm from `Q(i)` (`neg_one_not_norm_from_Q_i`: no rational `a²+b²=−1`). This is
+the connecting map `H¹(K,PGLₙ)→H²(K,Gₘ)` — registered as an EXACT transport relationship, not an
+independent observation of an unknown object.
+
+Consolidation capabilities (operational_reconstruction.py): `operational_closure` (a transformation
+descends iff it preserves `ker M`), `joint_shadow_algebra` (`F/(I₁∩…∩Iₙ)` with per-shadow kernel
+contributions measured, not assumed complete from the count), `filtered_reconstruction` (reduced `F/J`
++ layers `Jᵏ/Jᵏ⁺¹` with the sufficiency/insufficiency caveat), `descent_connection`.
