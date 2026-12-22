@@ -37,7 +37,7 @@ set), the gain of adding the whole finite set `O` to `S` is at most the sum of t
 gains `r(insert j S) − r S`. This is the core telescoping inequality behind the greedy
 `(1 − 1/e)`-rank approximation. -/
 theorem submodular_union_bound {ι : Type*} [DecidableEq ι]
-    (r : Finset ι → ℝ) (hr0 : r ∅ = 0)
+    (r : Finset ι → ℝ)
     (hsub : ∀ ⦃S T⦄, S ⊆ T → ∀ j, r (insert j T) - r T ≤ r (insert j S) - r S)
     (S O : Finset ι) :
     r (O ∪ S) - r S ≤ ∑ j ∈ O, (r (insert j S) - r S) := by
@@ -79,13 +79,13 @@ theorem exists_ge_average {ι : Type*} [DecidableEq ι] {O : Finset ι} (f : ι 
 /-- **Greedy one-step gain.** For a monotone submodular `r`, some `j ∈ O` has marginal gain at least
 `(r O − r S) / |O|` — the core step of the greedy `(1−1/e)` approximation. -/
 theorem greedy_one_step {ι : Type*} [DecidableEq ι]
-    (r : Finset ι → ℝ) (hr0 : r ∅ = 0)
+    (r : Finset ι → ℝ)
     (hmono : ∀ ⦃S T⦄, S ⊆ T → r S ≤ r T)
     (hsub : ∀ ⦃S T⦄, S ⊆ T → ∀ j, r (insert j T) - r T ≤ r (insert j S) - r S)
     (S O : Finset ι) (hO : O.Nonempty) :
     ∃ j ∈ O, (r O - r S) / (O.card : ℝ) ≤ r (insert j S) - r S := by
   have hunion : r (O ∪ S) - r S ≤ ∑ j ∈ O, (r (insert j S) - r S) :=
-    submodular_union_bound r hr0 hsub S O
+    submodular_union_bound r hsub S O
   have hmono' : r O ≤ r (O ∪ S) := hmono (by simp)
   have h : r O - r S ≤ ∑ j ∈ O, (r (insert j S) - r S) := by nlinarith [hmono', hunion]
   exact exists_ge_average (fun j => r (insert j S) - r S) hO h
@@ -102,21 +102,21 @@ theorem greedy_contraction {ι : Type*} [DecidableEq ι]
     r O - r S ≤ (k : ℝ) * (r S' - r S) := by
   have h1 : r O - r S ≤ ∑ j ∈ O, (r (insert j S) - r S) := by
     have hunion : r (O ∪ S) - r S ≤ ∑ j ∈ O, (r (insert j S) - r S) :=
-      submodular_union_bound r (by simp) hsub S O
+      submodular_union_bound r hsub S O
     have hmono' : r O ≤ r (O ∪ S) := hmono (by simp)
     nlinarith [hmono', hunion]
   have h2 : ∑ j ∈ O, (r (insert j S) - r S) ≤ (O.card : ℝ) * (r S' - r S) := by
     have hle : ∑ j ∈ O, (r (insert j S) - r S) ≤ ∑ j ∈ O, (r S' - r S) :=
       Finset.sum_le_sum (fun j hj => hmax j hj)
     have hconst : ∑ j ∈ O, (r S' - r S) = (O.card : ℝ) * (r S' - r S) := by
-      simp [nsmul_eq_mul]
+      rw [Finset.sum_const, nsmul_eq_mul]
     rwa [hconst] at hle
   have h3 : (O.card : ℝ) * (r S' - r S) ≤ (k : ℝ) * (r S' - r S) := by
     have hgain : 0 ≤ r S' - r S := by
       have hmonoS' : r S ≤ r S' := hmono hS'sub
       nlinarith
     have hcast : (O.card : ℝ) ≤ (k : ℝ) := Nat.cast_le.mpr hOcard
-    nlinarith [hcast, hgain]
+    exact mul_le_mul_of_nonneg_right hcast hgain
   nlinarith [h1, h2, h3]
 
 end PaclandProof
