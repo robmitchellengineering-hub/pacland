@@ -1,0 +1,14 @@
+# PACLAND — Joint observable algebra, 22 December 2026
+Companion to Operational Closure and Word Realisation notes; not a competing Tower Index. Baseline ebd918794134e4518a3cde96e03e637a0125de73.
+
+## Previous round
+For certified finite matrices B_p, start with span(I), repeatedly add right products by generators until stable. Dimension <= r²; stability proves closure for the specified generators. Commutant is the solution of XB_p=B_pX. Burnside applies over algebraically closed fields to irreducible representations. Synthetic P=[[1,1],[0,1]], Q=[[1,0],[1,1]] generate M2(Q), since P-I=E12, Q-I=E21 and their products give diagonal units. Dimensions 1,3,4,4. This is not actual prime data. Intertwining requires an invertible solution and compatible marked generators.
+
+## Joint algebra theorem
+For common field k and marked free unital associative algebra F, representations rho_i have two-sided kernels I_i. Joint representation has kernel intersection I_i, hence image is F/intersection I_i. For two shadows the image is the fibre product of F/I and F/J over F/(I+J): compatible representatives a,b satisfy a-b=i+j, so a-i=b+j is a simultaneous lift. Exact dimension formula when finite: dim joint = dim A1 + dim A2 - dim common quotient. For more shadows use iterative intersections, not just pairwise compatibility. Example F=k[x], I=(x), J=(x-1), joint k×k; identical kernels instead give diagonal k. Shared quotient alone is not evidence of a universal physical object.
+
+## New-shadow gain and implementation
+For finite-dimensional candidate algebra A and residual ideal N, a new representation rho reduces N to N intersect ker rho. Gain is rank of rho restricted to N. Positive gain reduces dimension; separation guarantees termination. For a finite set of marked generators and finite representations, build block-diagonal generator matrices, close span of words under right multiplication, record exact basis and multiplication table, projection maps, kernels and common quotient. Compare marked generator relations, not merely abstract algebra dimensions. Verify all generator labels and field identifications; finite truncations require closure or external rank bound. An unobserved new generator is not certified by stability for existing ones.
+
+## Status
+Algebraic deductions only; no Lean verification, no actual PACLAND prime-exchange extraction, no repository changes. Next: recover genuine word-response data and independently certified representations; identify shared quotient and joint faithful action, test cross-field transport. Preserve Tower Index and Proof Map. Universal H identification remains open.
