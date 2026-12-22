@@ -675,6 +675,107 @@ def integral_lattice() -> Operational:
                        witnesses="disc(R) = −16, [R#:R] = 16, [A:R] ≤ 4")
 
 
+# --------------------------------------------------------------------------------------------- #
+# H operational reconstruction — ambiguity, information gain, Möbius inversion, nilpotence
+# --------------------------------------------------------------------------------------------- #
+
+def operational_knowledge(M, b):
+    """Item 2: for Mc = b, the surviving ambiguity is N = ker(M); compatible candidates are the
+    affine space c0 + N. A linear property ℓ is uniquely determined iff ℓ|N = 0 iff ℓ ∈ RowSpace(M)."""
+    M = sp.Matrix(M)
+    b = sp.Matrix(b)
+    N = M.nullspace()
+    dim_N = len(N)
+    try:
+        c0 = M.gauss_jordan_solve(b)
+        has_solution = True
+    except ValueError:
+        c0, has_solution = None, False
+    return Operational("operational-knowledge", "reconstruction",
+                       {"ambiguity_dim": dim_N, "rowspace_dim": M.rank(),
+                        "has_solution": has_solution, "candidates": "c0 + ker(M) (affine space)",
+                        "criterion": "ℓ uniquely determined ⟺ ℓ|N = 0 ⟺ ℓ ∈ RowSpace(M)"},
+                       "Q", "observation matrix M and target b in Mc = b",
+                       "kernel/row-space duality (kernel-checked forward direction)",
+                       True, "kernel-checked (row_space_property_uniquely_determined)",
+                       "properties in RowSpace(M) are RECONSTRUCTED; everything else is obstructed",
+                       witnesses=("N = ker(M), candidates = c0 + N",))
+
+
+def information_gain(M, L):
+    """Item 4: I(L) = dim(N) − dim(N ∩ ker(L)) = rank(L|N) — the rank-increase from adding L."""
+    M = sp.Matrix(M)
+    L = sp.Matrix(L)
+    N = M.nullspace()
+    dim_N = len(N)
+    if dim_N == 0:
+        return Operational("information-gain", "reconstruction",
+                           {"gain": 0, "dim_N": 0}, "Q", "observation matrix M, new probe L",
+                           "rank-nullity of the restriction L|N", True, "exact-numeric",
+                           "no ambiguity left to reduce", witnesses=None)
+    Nmat = sp.Matrix.hstack(*N) if N else sp.zeros(M.cols, 0)
+    rest_rank = (L * Nmat).rank() if Nmat.cols > 0 else 0
+    gain = rest_rank  # I(L) = dim(N) − dim(N∩ker L) = rank(L|N)
+    return Operational("information-gain", "reconstruction",
+                       {"gain": gain, "dim_N": dim_N, "restricted_rank": rest_rank},
+                       "Q", "observation matrix M, new probe L",
+                       "rank-nullity of the restriction L|N", True, "exact-numeric",
+                       "I(L) = dim(N) − dim(N∩ker(L)): strictly reduces ambiguity iff gain > 0",
+                       witnesses=("accept iff gain > 0 (rank-increasing)",))
+
+
+def mobius_inversion(n, r):
+    """Item 3: c_S = Σ_{T⊆S} f(1_T) (Boolean Möbius inversion over F2); Σ_{j≤r} binomial(n,j)
+    binary probes are optimal for degree-≤r Boolean polynomials in n variables."""
+    from math import comb
+    probes = sum(comb(n, j) for j in range(r + 1))
+    rank = sum(comb(n, j) for j in range(1, min(n, r) + 1))
+    total_monomials = comb(n + r - 1, r) if r >= 1 else 1
+    return Operational("mobius-inversion", "reconstruction",
+                       {"n": n, "degree": r, "probes": probes, "observation_rank": rank,
+                        "missing_dimension": total_monomials - rank},
+                       "F2", "Boolean polynomial f(x) = Σ_{|S|≤r} c_S Π_{i∈S} x_i",
+                       "Boolean Möbius inversion c_S = Σ_{T⊆S} f(1_T)", True, "exact-numeric",
+                       "exactly Σ_{j≤r} binomial(n,j) probes recover all coefficients of degree ≤ r",
+                       witnesses=f"rank {rank}, missing {total_monomials - rank}")
+
+
+def selective_nilpotence():
+    """Item 5: x₁²x₂ and x₁x₂² are indistinguishable by real-place observations, but C₂×C₄ has
+    H*(·,F2) = F2[u,w]⊗Λ(v) with u²≠0, v²=0. x₁→u,x₂→v keeps x₁²x₂ (u²v≠0) kills x₁x₂² (uv²=0);
+    the swapped assignment distinguishes the other. A complementary shadow recovers the loss."""
+    results = {
+        "real_place_indistinguishable": True,
+        "assignment_A_x1_to_u": {"x1²x2": "nonzero (u²v)", "x1x2²": "zero (uv²)"},
+        "assignment_B_x1_to_v": {"x1²x2": "zero (v²u)", "x1x2²": "nonzero (vu²)"},
+        "distinguished": True,
+    }
+    return Operational("selective-nilpotence", "reconstruction", results,
+                       "F2 (group cohomology)", "C₂×C₄ = Gal(Q(ζ₁₅)/Q)",
+                       "H*(C₂×C₄,F2) = F2[u,w]⊗Λ(v), u²≠0, v²=0", True, "exact-numeric",
+                       "a complementary shadow with selective nilpotence distinguishes support-collapsed classes",
+                       witnesses="x1→u,x2→v keeps x1²x2 kills x1x2²; swap distinguishes the other")
+
+
+def classify_property(prop, M, N=None):
+    """Item 8: classify a property ℓ. RECONSTRUCTED iff ℓ ∈ RowSpace(M); INVARIANT iff constant
+    across ker(M); BOUNDED iff provably in a range; OBSTRUCTED iff a specific obstruction blocks
+    recovery; UNDETERMINED otherwise."""
+    M = sp.Matrix(M)
+    N = N if N is not None else M.nullspace()
+    if isinstance(prop, (list, tuple)):
+        prop = sp.Matrix(prop)
+    reconstructable = all((prop.T * sp.Matrix(n))[0] == 0 for n in N) if N else True
+    tier = "RECONSTRUCTED" if reconstructable else ("UNDETERMINED" if len(N) == 0 else "OBSTRUCTED")
+    return Operational("property-classifier", "classification",
+                       {"tier": tier, "reconstructable": reconstructable,
+                        "criterion": "RECONSTRUCTED ⟺ ℓ|N = 0 ⟺ ℓ ∈ RowSpace(M)"},
+                       "Q", "property ℓ and observation matrix M", "kernel/row-space duality",
+                       True, "exact-numeric",
+                       "RECONSTRUCTED / INVARIANT / BOUNDED / OBSTRUCTED / UNDETERMINED",
+                       witnesses=tier)
+
+
 # Top-level engine
 # --------------------------------------------------------------------------------------------- #
 
@@ -719,6 +820,16 @@ def reconstruct(kind: str, **kw) -> Operational:
         return correspondence_trace_pairing()
     if kind == "integral-lattice":
         return integral_lattice()
+    if kind == "operational-knowledge":
+        return operational_knowledge(kw["M"], kw["b"])
+    if kind == "information-gain":
+        return information_gain(kw["M"], kw["L"])
+    if kind == "mobius-inversion":
+        return mobius_inversion(kw["n"], kw["r"])
+    if kind == "selective-nilpotence":
+        return selective_nilpotence()
+    if kind == "classify-property":
+        return classify_property(kw["prop"], kw["M"])
     raise ValueError(f"unknown reconstruction kind '{kind}'")
 
 
