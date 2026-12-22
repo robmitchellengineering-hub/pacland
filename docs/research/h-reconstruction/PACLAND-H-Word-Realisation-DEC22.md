@@ -1,0 +1,14 @@
+# PACLAND — H word-response realisation, 22 December 2026
+Companion to PACLAND-H-Operational-Closure-DEC22.md and commit ebd918794134e4518a3cde96e03e637a0125de73. New mathematical derivation; no Lean check or repository edit.
+
+## Finite-rank noncommutative Hankel reconstruction
+Let P be a finite selected prime alphabet, V a vector space over k, T_p linear maps, v a state, and l a linear functional. Use word convention T_uv=T_v T_u. Define h(w)=l(T_w v). Define H[u,w]=h(uw). Its rank is at most dim V. Let R=span{T_u v}; N={x in R: l(T_w x)=0 for all words w}. N is invariant under every T_p. The map x -> (l(T_w x))_w has kernel N and image the row space of H. Thus R/N has dimension rank H. It is reachable and observable, and realises all word responses. Any other reachable observable realisation of the same responses is canonically isomorphic by mapping T_u v to T'_u v; well-definedness follows by testing every suffix. This is standard minimal linear realisation theory, applied here as a proposed PACLAND instrument, not a claim of novelty.
+
+## Constructive finite certificate
+Choose prefixes U and suffixes W of size r with invertible H0=(h(uw)). For each p form Hp=(h(upw)). In row-state coordinates x=(l(T_w state))_{w in W}, the transition is Bp=H0^{-1} Hp, so x -> x Bp. Initial row is (h(w))_W. Output column is H0^{-1}(h(u))_U. If full Hankel rank is r, these reconstruct every word. A finite block alone does not certify global rank; require independent dimension bound plus rank saturation, or verified closure of residuals against all suffixes. Finite alphabet and known finite-dimensional model assumed for termination.
+
+## Algebra and limitations
+Generate span of identity and all products of Bp by linear closure; dimension <=r^2. Compute commutant by solving XBp=BpX. Test commutators, polynomial identities, invariant subspaces on this minimal representation. This identifies observable action up to simultaneous similarity, not invisible summands, full original algebra, or universal H. Arithmetic accessibility of ordered response oracle remains open. No assumption that ordinary prime products retain order. Use independently measured prime-exchange transformations, not invented response data. No claim of Yang–Mills transfer without a proved intertwiner and relevant bounds.
+
+## Sextant implementation
+Add word-response source/provenance, prefix/suffix rank search, exact-field linear algebra, rank certificate, reconstructed matrices, algebra basis and commutant, held-out word tests, and explicit conditional status when global rank is unproved. Integrate with existing Tower Index/Proof Map, preserve previous work and isolate changes. Next: identify actual ordered prime-exchange data and establish finite-rank bounds or detect rank growth.
