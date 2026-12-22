@@ -521,3 +521,26 @@ to scale (a 1-parameter family).
 NOT recover the **integral lattice** (the integer-quaternion structure). That lattice recovery is the
 open rung — it needs the labelled local shadows / Smith-linearisation machinery of v52 §58–59, and it is
 not supplied by the rational Hankel reconstruction. H stays OPEN.
+
+### 23.11 Two-sided integral reconstruction — the residual ambiguity is a finite group (v52 supplement)
+**Status:** executed + verified numerically (index 32 → 4); the two-sided sandwich is elementary; H OPEN.
+
+The v52 two-sided method reduces the integral-lattice ambiguity to a finite arithmetic problem. For
+reconstructed cleared operators `B_i`, integral seeds `β_j`, integral observations `α_j`, and the
+unknown full lattice `L` (stable under `B_i`, containing the seeds, with `α_j` integral on `L`):
+`L_minus = Σ_{w,j} Z·B_w β_j ⊆ L ⊆ L_plus = {x : α_j B_w x ∈ Z ∀j,w}`. Both bounds are `B`-stable;
+full reachability/observability makes both full lattices, so `Q = L_plus/L_minus` is FINITE and the
+candidates are exactly the `B`-invariant subgroups of `Q`.
+
+**Executed (sympy, exact integer arithmetic) on the rank-3 norm-5 model** (cleared generators
+`[[5,0,0],[0,−3,−4],[0,4,−3]]` and its two cyclic conjugates, seed `(1,2,3)`, observation `(2,3,5)`):
+
+- `L_minus` (orbit of the seed under words ≤ 3) has **index 32 in Z³** — matching "cyclic lattice index 32".
+- Adding one calibrated seed (`(1,0,0)`, `(0,1,0)`, `(0,0,1)`, or `(1,1,1)`) reduces the combined index to **4**; three independent seeds give index **1** (the whole `Z³`).
+
+This is the concrete instance of the two-sided reduction: the ambiguity `Q` is a finite group whose
+order drops 32 → 4 → 1 as calibrated observations are added. It connects directly to the
+`BocksteinObstruction.lean` Smith/Bockstein machinery (the invariant factors of the inclusion are the
+Smith factors 1, 4, 8) and to `OperationalReconstruction.lean` (the rational Hankel step that produced
+the `B_i` up to similarity). **Honest limit:** recovering the rotation lattice in the controlled model
+is not the quaternion order or the universal object, and the physical Wilson comparison stays OPEN.
