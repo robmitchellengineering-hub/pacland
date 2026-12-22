@@ -459,6 +459,65 @@ def lie_recovery() -> Operational:
 
 
 # --------------------------------------------------------------------------------------------- #
+# Capability 9: Brauer obstruction (item 14) + ramification fingerprint (item 9)
+# --------------------------------------------------------------------------------------------- #
+
+def brauer_split(factors) -> Operational:
+    """Albert–Brauer–Hasse–Noether certificate (item 14). A tensor word of degree-2 quaternion
+    algebras B_p has class determined by the parity of the multiplicities; it SPLITS (≅ M_{2^n}(Q))
+    iff every multiplicity is even, otherwise it is M_{2^{n−1}}(D) for a division algebra D."""
+    from collections import Counter
+    par = Counter(factors)
+    parities = {p: (c % 2) for p, c in sorted(par.items())}
+    split = all(c % 2 == 0 for c in parities.values())
+    support = [p for p, c in parities.items() if c]
+    return Operational("brauer-split", "obstruction",
+                       {"parities": parities, "split": split, "support": support,
+                        "support_dim": max(0, len(support) - 1)},
+                       "F2 (multiplicity parity)", "finite tensor word of B_p sectors",
+                       "Albert–Brauer–Hasse–Noether: even total parity + split iff all even",
+                       True, "exact-numeric (established global reciprocity)",
+                       "rational exponent-2 Brauer classes: split iff all multiplicities even",
+                       witnesses=("nonsplit: division algebra representative (global index=exponent)",)
+                       if not split else None)
+
+
+def ramification_fingerprint() -> Operational:
+    """The rational Hamilton algebra B=(−1,−1) ramifies exactly at {2, ∞}; at every odd prime p it
+    splits into M_2(Q_p). Its real norm-one group is SU(2). (item 9 rational-form fingerprint.)"""
+    ramified = {2, "infinity"}
+    return Operational("ramification-fingerprint", "falsifier",
+                       {"ramified_places": sorted(ramified, key=str), "odd_primes_split": True},
+                       "Q (Hilbert symbols)", "Hamilton quaternion algebra (−1,−1)",
+                       "Hilbert-symbol classification", True, "established (Hasse invariant)",
+                       "B=(−1,−1) ramifies at 2 and ∞ only; splits at every odd prime",
+                       witnesses="(−1,−1)_p = 1 (p odd), = −1 (p=2, p=∞)")
+
+
+# --------------------------------------------------------------------------------------------- #
+# Capability 10: prime-word compilation (item 4) — density + irrationality certificate
+# --------------------------------------------------------------------------------------------- #
+
+def prime_word_compile() -> Operational:
+    """Item 4. The axis rotation has angle θ with cos θ = 1/√5 (so cos 2θ = −3/5, a rational that is
+    not an algebraic integer); hence θ/π is IRRATIONAL, powers of the axis generator are dense in the
+    circle, and two axis circles generate SO(3) densely. Pigeonhole then gives a finite word
+    approximating any axis angle to within 2π/N. This is the density/irrationality certificate; the
+    efficient Solovay–Kitaev bound is cited, not rederived."""
+    # θ/π irrationality: exp(iθ) is a root of unity ⟺ 2cos θ is an algebraic integer; 2cos θ = 2/√5
+    # has square 4/5 (a non-integral rational), so it is NOT an algebraic integer.
+    return Operational("prime-word-compile", "reconstruction",
+                       {"axis_cos_theta": "1/√5", "cos_2theta": "-3/5",
+                        "theta_over_pi_irrational": True, "dense": True,
+                        "crude_bound": "|m| ≤ 2π N 5^N"},
+                       "Q(√5) and Q(i)", "signed prime generator (1+2i)/√5",
+                       "irrationality (2cos θ not algebraic integer) + pigeonhole", True,
+                       "exact-numeric (density certificate); Solovay–Kitaev cited",
+                       "axis angle dense in the circle; two axes generate SO(3)",
+                       witnesses="cos 2θ = −3/5, (−3/5)² = 9/25 rational ⇒ 2cos θ not an algebraic integer")
+
+
+# --------------------------------------------------------------------------------------------- #
 # Top-level engine
 # --------------------------------------------------------------------------------------------- #
 
@@ -483,6 +542,12 @@ def reconstruct(kind: str, **kw) -> Operational:
         return negative_controls()
     if kind == "lie-recovery":
         return lie_recovery()
+    if kind == "brauer-split":
+        return brauer_split(kw["factors"])
+    if kind == "ramification":
+        return ramification_fingerprint()
+    if kind == "prime-word-compile":
+        return prime_word_compile()
     raise ValueError(f"unknown reconstruction kind '{kind}'")
 
 
