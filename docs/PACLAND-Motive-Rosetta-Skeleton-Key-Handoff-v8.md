@@ -454,3 +454,29 @@ quantitative target; independent arithmetic coercivity, correct vacuum identific
 over families and volumes, physical scaling, and continuum transport all remain OPEN. The proposed
 motive is a tensor correspondence category with an invariant observable algebra, positive state, and
 distinguished dynamical form. H stays OPEN.
+
+### 23.8 Prime-norm quaternion correspondences — continuous nonabelian symmetry + rigidity (§24–25)
+**Status:** the elementary algebra kernel-checked (PR #750); dense generation and spectral gap are cited; H OPEN.
+
+v12 §§24–25 give the prime-generated transformation the user summarises as "continuous nonabelian
+symmetry and quantitative rigidity". The elementary seed is kernel-checked in `PrimeNormQuaternion.lean`:
+`quaternion_normSq_mul` (the quaternion norm-square is multiplicative — the prime-norm correspondence
+`N(q₁q₂)=N(q₁)N(q₂)`, so norm-`p` elements compose to norm-`p²`), and `normSq_five_elements` (the six
+elements `1±2i, 1±2j, 1±2k` have norm-square 5, i.e. are unit quaternions in `SU(2)` after
+`√5`-normalisation).
+
+**Continuous nonabelian symmetry (cited, not proved here):** each axis rotation has `SU(2)` trace
+`2/√5`, whose square `4/5` is a non-integral rational, so `2/√5` is not an algebraic integer and the
+rotation has infinite order; powers are dense in the corresponding circle, and two distinct axis circles
+generate `SU(2)` densely. So the six norm-5 elements generate a dense subgroup of `SU(2)`.
+
+**Quantitative rigidity (cited):** Bourgain–Gamburd (Inventiones 2008) supplies an independent positive
+convolution gap for the symmetric measure `½·uniform(S) + ½·uniform(S')` on `SU(2)`, giving uniform
+expansion across all nontrivial irreducibles by Peter–Weyl. The exact local comparison
+`‖f(s·)−f‖²₂ ≤ ‖X_s‖²‖∇f‖²₂` (FTC + Cauchy–Schwarz) bounds the six-rotation averaging form against the
+free Casimir form; candidate Hecke bound `1−√5/3 ≈ 0.2546` (LPS).
+
+**Honest limits:** the orientation `u` (linking two copies `H, H'=uHu⁻¹`) is an extra datum not determined
+by prime residues or the elliptic Galois representation; the actual arithmetic construction of two linked
+copies is OPEN; this convolution/Haar gap is NOT the Wilson mass, the McKay fusion gap, or the interacting
+ground-state form. The interacting Wilson comparison and physical scaling remain OPEN; H stays OPEN.
