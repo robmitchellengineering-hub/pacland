@@ -254,7 +254,8 @@ theorem powKernel_weighted_decay {ι : Type*} [Fintype ι] [Nonempty ι] [Decida
   have hrow := powKernel_row_norm_le hM hr hd_refl hd hL hstep n x
   have hpt : Real.exp (M * d x y) * powKernel L n x y ≤
       ∑ w, Real.exp (M * d x w) * powKernel L n x w := by
-    exact Finset.single_le_sum (fun w _ => mul_nonneg (Real.exp_pos _).le (powKernel_nonneg hL n x w))
+    exact Finset.single_le_sum (f := fun w => Real.exp (M * d x w) * powKernel L n x w)
+      (fun w _ => mul_nonneg (Real.exp_pos _).le (powKernel_nonneg hL n x w))
       (Finset.mem_univ y)
   exact le_trans hpt hrow
 
