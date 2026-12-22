@@ -916,3 +916,20 @@ The sector decomposition (16 sectors mod 16: one `[3,3,5]`, fourteen `[2,2,4]`, 
 S₄ distinction (4 transitive characters vs 4 vertices of sizes `48,16,16,16` — one fixed large vertex)
 are recorded exactly. The next observation (per `observation_selection`) is a multiplication-kernel
 probe at the sector-0 vs sector-15 discrepancy, which the information-gain criterion selects.
+
+### 23.33 The 81-variable stabilizer EXECUTED — index 8 is infinitesimally less rigid
+**Status:** executed (PR #767 `stabilizer_result` + scripts/h-reconstruction/stabilizer_solver.py); the
+outstanding computation is now DONE, with a distinguishing result; H OPEN.
+
+The 81-variable stabilizer (the infinitesimal-rigidity computation `m·L_D·K = 0`) was EXECUTED with
+exact sympy rational arithmetic on the recovered inputs (ported off `/mnt/data`). Result:
+
+- indices `-1, 0, 2, 10`: Lie algebra dim **22** (constraint rank 59)
+- index **8**: Lie algebra dim **25** (constraint rank 56)
+
+So **index 8 has a 3-dimensionally larger infinitesimal stabilizer** — it is NOT graded-equivalent to
+the other four presentations. The scalar positive control is satisfied (the identity derivation always
+survives); the scalar direction must be removed before interpreting rigidity. This is the first exact
+discriminator that splits the five presentations: `{-1,0,2,10}` (rigid, dim 22) vs `{8}` (less rigid,
+dim 25). The remaining work is the full nonlinear stabilizer and the Lie-bracket comparison of the
+five resulting algebras (dim 22 vs 25), then the integral gluing on the surviving classes.
