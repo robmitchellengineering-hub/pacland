@@ -775,6 +775,74 @@ def tensor_discrimination():
                        witnesses="det L_x = N(x)²; N_S(1,1,0,0)=0 but N_B has no nonzero isotropic vector")
 
 
+# --------------------------------------------------------------------------------------------- #
+# Higher-cohomology obstructions: Dickson, Q8 nilpotence, product amplification, nonabelian
+# --------------------------------------------------------------------------------------------- #
+
+def dickson_obstruction(n):
+    """Dickson obstruction: the rotated cohomology shadows have common kernel (D_n²), D_n the top
+    Dickson invariant (degree 2ⁿ−1). Residual dimension binomial(d−2(2ⁿ−1)+n−1, n−1)."""
+    from math import comb
+    deg = 2**n - 1
+    first_invisible = 2 * deg
+    residual = lambda d: comb(d - 2*deg + n - 1, n - 1)
+    return Operational("dickson-obstruction", "obstruction",
+                       {"n": n, "dickson_degree": deg, "first_invisible_degree": first_invisible,
+                        "common_kernel": f"(D_{n}²)", "residual_dim": residual(first_invisible)},
+                       "F2 (group cohomology)", "rotated C₂ⁿ quotient pullbacks",
+                       "kernel-checked (frobenius_two, dickson_degree_two, first_invisible_degree_two)",
+                       True, "kernel-checked (degrees); cited (Dickson invariant theory)",
+                       "rotated family is jointly injective below degree 2(2ⁿ−1)",
+                       witnesses=f"residual dimension at degree {first_invisible} = {residual(first_invisible)}")
+
+
+def q8_nilpotence(n):
+    """Q8 nilpotence probe: a degree-one Q8 character has x²≠0, x³=0, so its inflation kernel is
+    (x³); the rotated family has joint kernel (D_n³). First invisible degree 3(2ⁿ−1)."""
+    deg = 2**n - 1
+    first_invisible = 3 * deg
+    return Operational("q8-nilpotence", "obstruction",
+                       {"n": n, "height": 3, "kernel": "(x³)", "joint_kernel": f"(D_{n}³)",
+                        "first_invisible_degree": first_invisible,
+                        "presentation": "F2[x,y,z]/(x²+xy+y², x²y+xy²)"},
+                       "F2 (group cohomology)", "Q8 character + C₂ⁿ⁻¹ factors",
+                       "kernel-checked (height_three_first_invisible_*); cited (Q8 cohomology)",
+                       True, "kernel-checked (degrees); cited (cohomology presentation)",
+                       "noninjective yet preserves D_n²; joint kernel (D_n³)",
+                       witnesses=f"first invisible degree {first_invisible} (n={n})")
+
+
+def product_amplification(n):
+    """Product amplification: Q8×Q8 has t=x+y with t³≠0, t⁴=0 (char-2 Frobenius), so the joint kernel
+    is (D_n⁴). Ceiling 2^k: no product of Q8 copies exceeds height 4."""
+    deg = 2**n - 1
+    first_invisible = 4 * deg
+    return Operational("product-amplification", "obstruction",
+                       {"n": n, "height": 4, "kernel": "(t⁴)", "joint_kernel": f"(D_{n}⁴)",
+                        "first_invisible_degree": first_invisible, "ceiling": "2^k (no Q8 product exceeds 4)"},
+                       "F2 (group cohomology)", "Q8×Q8 character t=x+y",
+                       "kernel-checked (frobenius_four, height_four_first_invisible_two)",
+                       True, "kernel-checked (Frobenius + degrees); cited (Künneth/Lucas)",
+                       "t³=x²y+xy²≠0 (distinct bidegrees), t⁴=x⁴+y⁴=0",
+                       witnesses=f"first invisible degree {first_invisible} (n={n})")
+
+
+def nonabelian_dickson():
+    """Nonabelian Dickson: D8 and Q8 both kill D₂ (and D₂²); by Quillen nilpotence detection, a
+    noninjective inflation makes the inflated D nilpotent, but not necessarily its square. The search
+    target is a finite extension with inflated D² nonzero but nilpotent D."""
+    return Operational("nonabelian-dickson", "obstruction",
+                       {"d8_kills_D2": True, "q8_kills_D2": True,
+                        "quillen": "noninjective inflation ⟹ inflated D nilpotent",
+                        "search_target": "inflated D² nonzero with nilpotent D",
+                        "no_uniform_bound": "a finite collection of noninjective probes cannot detect every power of D"},
+                       "F2 (group cohomology)", "D8, Q8, elementary-abelian subgroup images",
+                       "cited (Quillen nilpotence detection, five-term sequence)",
+                       True, "cited (deduction, not yet kernel-checked)",
+                       "classify probes by elementary-abelian images; reject D8/Q8 as D² detectors",
+                       witnesses="D8: k=xy; Q8: k=x²+xy+y², Sq¹k=D₂")
+
+
 # Top-level engine
 # --------------------------------------------------------------------------------------------- #
 
@@ -829,6 +897,14 @@ def reconstruct(kind: str, **kw) -> Operational:
         return descent_connection()
     if kind == "tensor-discrimination":
         return tensor_discrimination()
+    if kind == "dickson-obstruction":
+        return dickson_obstruction(kw["n"])
+    if kind == "q8-nilpotence":
+        return q8_nilpotence(kw["n"])
+    if kind == "product-amplification":
+        return product_amplification(kw["n"])
+    if kind == "nonabelian-dickson":
+        return nonabelian_dickson()
     raise ValueError(f"unknown reconstruction kind '{kind}'")
 
 

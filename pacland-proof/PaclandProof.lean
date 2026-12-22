@@ -65,6 +65,7 @@ import PaclandProof.IntegralCertificates
 import PaclandProof.TraceReconstruction
 import PaclandProof.ArithmeticDescent
 import PaclandProof.TensorDiscrimination
+import PaclandProof.DicksonObstruction
 import PaclandProof.ClosedWalkTrace
 import PaclandProof.QM.CayleyMatching
 import PaclandProof.QM.MajoranaGap
