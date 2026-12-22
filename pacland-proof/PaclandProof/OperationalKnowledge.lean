@@ -1,6 +1,10 @@
 import Mathlib.Algebra.Quaternion
 import Mathlib.Data.Int.Basic
 import Mathlib.Tactic
+import Mathlib.Algebra.Module.LinearMap.Defs
+import Mathlib.Algebra.Module.Submodule.Basic
+import Mathlib.LinearAlgebra.Dimension.RankNullity
+import Mathlib.LinearAlgebra.Dimension.DivisionRing
 
 /-! # Operational knowledge criterion — the certification direction
 
@@ -33,5 +37,16 @@ theorem row_space_property_invariant_on_null {m n : ℕ}
     (Matrix.vecMul r M) ⬝ᵥ n = 0 := by
   rw [← Matrix.dotProduct_mulVec r M n, hn]
   simp
+
+/-- **Information gain (item 4).** For a surviving ambiguity subspace `N` and a new probe `L`, the
+rank-nullity theorem applied to the restriction `L|N` gives
+`rank(range(L|N)) + rank(ker(L|N)) = rank(N)`, i.e. the information gained
+`I(L) = rank(range(L|N)) = rank(N) − rank(ker(L|N)) = dim(N) − dim(N ∩ ker L)`. Each rank-increasing
+probe strictly reduces the ambiguity, so reconstruction terminates after at most `rank N` steps. -/
+theorem information_gain {R V W : Type} [DivisionRing R] [AddCommGroup V] [Module R V]
+    [AddCommGroup W] [Module R W] (L : V →ₗ[R] W) (N : Submodule R V) :
+    Module.rank R (LinearMap.range (L.comp (Submodule.subtype N))) +
+      Module.rank R (LinearMap.ker (L.comp (Submodule.subtype N))) = Module.rank R N :=
+  LinearMap.rank_range_add_rank_ker (L.comp (Submodule.subtype N))
 
 end PaclandProof
