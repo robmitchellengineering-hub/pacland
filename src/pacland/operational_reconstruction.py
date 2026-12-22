@@ -128,6 +128,57 @@ def signed_matrix(q):
                       [d, -c, b, a]])
 
 
+def right_matrix(q):
+    """Right-regular representation R_q(x) = x·q, in basis (1,i,j,k)."""
+    a, b, c, d = q
+    cols = []
+    for x in [(1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0, 1)]:
+        cols.append(sp.Matrix(qmul(x, q)))
+    return sp.Matrix.hstack(*cols)
+
+
+def combined_left_right() -> Operational:
+    """§8 steps 5–8: left/right intersection, the 16 mixed basis operators, arbitrary recovery.
+
+    Returns the intersection (scalars, dim 1), the 16 operators L_e·R_f (rank 16 = M₄), and a
+    certificate that an arbitrary rational 4×4 operator decomposes in this basis.
+    """
+    basis = [(1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0, 1)]
+    L = [signed_matrix(q) for q in basis]
+    R = [right_matrix(q) for q in basis]
+
+    def flatten(m):
+        return sp.Matrix([m[i, j] for i in range(4) for j in range(4)])
+
+    LR = sp.Matrix.hstack(*[flatten(m) for m in L + R])
+    intersection_dim = 8 - LR.rank()          # dim L + dim R − dim(L+R) = 4+4−7 = 1
+
+    mixed = [L[i] * R[j] for i in range(4) for j in range(4)]
+    Mmix = sp.Matrix.hstack(*[flatten(m) for m in mixed])
+    rank16 = Mmix.rank()
+
+    # arbitrary operator recovery: solve A = Σ c_ef L_e R_f
+    A = sp.Matrix([[2, 3, 5, 7], [11, 13, 17, 19], [23, 29, 31, 37], [41, 43, 47, 53]])
+    coeffs = Mmix.solve(flatten(A))
+    recon = sp.zeros(4, 4)
+    for i in range(16):
+        recon = recon + coeffs[i] * mixed[i]
+    recovered = sp.simplify(recon - A).is_zero_matrix
+
+    return Operational(
+        name="combined-left-right",
+        kind="commutant",
+        data={"intersection_dim": intersection_dim, "mixed_rank": rank16,
+              "arbitrary_recovered": recovered},
+        coefficient_domain="Q (4x4 matrices)",
+        calibration="signed left + right regular representations",
+        provenance="exact linear algebra (intersection, span, solve)",
+        source_independent=False,
+        verification="exact-numeric (Lean center_is_scalars)",
+        transport_scope="L(B) ∩ R(B) = scalars; L(B)⊗R(B) ≅ M₄(Q); Spin(4) ≅ SU(2)×SU(2)",
+    )
+
+
 # --------------------------------------------------------------------------------------------- #
 # Capability 1: prime exchange table  (a·b = ± b'·a', 444 relations)
 # --------------------------------------------------------------------------------------------- #
@@ -327,6 +378,8 @@ def reconstruct(kind: str, **kw) -> Operational:
         return sign_obstruction()
     if kind == "commutant":
         return commutant()
+    if kind == "combined-left-right":
+        return combined_left_right()
     if kind == "hankel":
         return hankel_reconstruct(kw["responses"], kw["prefixes"], kw["suffixes"])
     if kind == "bockstein":

@@ -27,4 +27,26 @@ theorem left_commutant_eq_right (X : Quaternion ℤ → Quaternion ℤ)
     X x = X (x * 1) := by rw [mul_one]
     _ = x * X 1 := hX x 1
 
+/-- **§8 step 5 — the left∩right intersection is the scalars.** The centre of the quaternions
+(`a·x = x·a` for all `x`) consists exactly of the scalar quaternions (imaginary part zero). So
+`L(B) ∩ R(B)` is the one-dimensional rational scalars, and the combined `L(B) ⊗ R(B)` is the full
+16-dimensional endomorphism algebra `M₄` (verified numerically as rank 16). -/
+theorem center_is_scalars (a : Quaternion ℤ) (ha : ∀ x, a * x = x * a) :
+    a.imI = 0 ∧ a.imJ = 0 ∧ a.imK = 0 := by
+  have hi := ha ⟨0,1,0,0⟩
+  have hj := ha ⟨0,0,1,0⟩
+  have himJ : a.imJ = 0 := by
+    have hk : -a.imJ = a.imJ := by
+      simpa using (congrArg (fun q : Quaternion ℤ => q.imK) hi)
+    nlinarith
+  have himK : a.imK = 0 := by
+    have hjj : a.imK = -a.imK := by
+      simpa using (congrArg (fun q : Quaternion ℤ => q.imJ) hi)
+    nlinarith
+  have himI : a.imI = 0 := by
+    have hk : a.imI = -a.imI := by
+      simpa using (congrArg (fun q : Quaternion ℤ => q.imK) hj)
+    nlinarith
+  exact ⟨himI, himJ, himK⟩
+
 end PaclandProof
