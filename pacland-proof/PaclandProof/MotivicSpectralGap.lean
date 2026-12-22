@@ -1,4 +1,6 @@
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.Topology.Algebra.Monoid
 import Mathlib.Data.Matrix.Basic
@@ -262,5 +264,66 @@ theorem phase_ambiguity_obstruction (s : ℝ) (hs : 0 < s) :
     · simp
     · rw [Real.exp_lt_one_iff]
       nlinarith [hs, Real.pi_pos]
+
+/-- **The branch-independent chord inequality (`chord ≤ arc`).** The chord distance of the unitary
+`exp(i·t·x)` from `1` is `2|sin(t·x/2)|`, which is at most the arc length `|t|·|x|`. This is the
+phase-INDEPENDENT kernel that sidesteps `phase_ambiguity_obstruction`: it does not choose a lift or
+a generator, so it converts an arithmetic chord separation from `1` into a spectral lower bound
+(§22.2 of the handoff). -/
+theorem chord_le_arc {t x : ℝ} :
+    ‖Complex.exp (↑(t*x) * Complex.I) - 1‖ ≤ |t| * |x| := by
+  rw [Complex.exp_mul_I]
+  rw [← Complex.ofReal_cos (t*x), ← Complex.ofReal_sin (t*x)]
+  let z : ℂ := (↑(Real.cos (t*x)) : ℂ) + (↑(Real.sin (t*x)) : ℂ) * Complex.I - 1
+  have hns : Complex.normSq z = (Real.cos (t*x) - 1)^2 + (Real.sin (t*x))^2 := by
+    rw [Complex.normSq_apply]
+    simp only [z, Complex.add_re, Complex.add_im, Complex.sub_re, Complex.sub_im,
+      Complex.ofReal_re, Complex.ofReal_im, Complex.mul_re, Complex.mul_im,
+      Complex.I_re, Complex.I_im, Complex.one_re, Complex.one_im]
+    ring
+  have hhalf : (Real.cos (t*x) - 1)^2 + (Real.sin (t*x))^2 = (2 * |Real.sin (t*x/2)|)^2 := by
+    have hcos : Real.cos (t*x) = 1 - 2 * Real.sin (t*x/2)^2 := by
+      have h1 := Real.cos_two_mul (t*x/2)
+      have h2 := Real.cos_sq_add_sin_sq (t*x/2)
+      have h3 : Real.cos (t*x) = Real.cos (2 * (t*x/2)) := by congr 1; ring
+      rw [h3, h1]
+      nlinarith
+    have hsin : Real.sin (t*x) = 2 * Real.sin (t*x/2) * Real.cos (t*x/2) := by
+      have h1 := Real.sin_two_mul (t*x/2)
+      have h3 : Real.sin (t*x) = Real.sin (2 * (t*x/2)) := by congr 1; ring
+      rw [h3, h1]
+    rw [hcos, hsin]
+    have h := Real.cos_sq_add_sin_sq (t*x/2)
+    nlinarith [sq_abs (Real.sin (t*x/2))]
+  have hle : 2 * |Real.sin (t*x/2)| ≤ |t| * |x| := by
+    have h1 : |Real.sin (t*x/2)| ≤ |t*x/2| := Real.abs_sin_le_abs
+    have h2 : 2 * |t*x/2| = |t| * |x| := by
+      rw [abs_div, abs_of_nonneg (by norm_num : (0:ℝ) ≤ 2), abs_mul]
+      field_simp
+    nlinarith [h1, h2]
+  have hz : |‖z‖| = ‖z‖ := abs_of_nonneg (norm_nonneg z)
+  have ht : |(|t| * |x|)| = |t| * |x| := abs_of_nonneg (mul_nonneg (abs_nonneg t) (abs_nonneg x))
+  rw [← hz, ← ht]
+  rw [← sq_le_sq]
+  rw [← Complex.normSq_eq_norm_sq, hns, hhalf]
+  nlinarith [hle, mul_nonneg (by norm_num : (0:ℝ) ≤ 2) (abs_nonneg (Real.sin (t*x/2)))]
+
+/-- **The contraction transfer (the decisive-test consequence).** If the arithmetic chord separation
+from `1` is at least `δ` (i.e. `δ ≤ ‖exp(i·t·x) − 1‖`), then `chord_le_arc` forces `x ≥ δ/t`, so the
+gauge contraction satisfies `exp(−s·x) ≤ exp(−s·δ/t)` for `s > 0`, `t > 0`. This is the §22.2
+branch-independent route: a chord separation (phase-free) transfers to a quantitative contraction,
+without choosing a generator or assuming a unique lift. Conditional: it needs an arithmetic chord
+separation on the actual centred sector, which is not supplied here. -/
+theorem contraction_of_chord_separation {s t x δ : ℝ} (hs : 0 < s) (ht : 0 < t) (hx : 0 ≤ x)
+    (hδ : δ ≤ ‖Complex.exp (↑(t*x) * Complex.I) - 1‖) :
+    Real.exp (-(s * x)) ≤ Real.exp (-(s * (δ / t))) := by
+  have hchord := chord_le_arc (t := t) (x := x)
+  have hchord' : ‖Complex.exp (↑(t*x) * Complex.I) - 1‖ ≤ t * x := by
+    simpa [abs_of_nonneg (le_of_lt ht), abs_of_nonneg hx] using hchord
+  have hδtx : δ ≤ t * x := le_trans hδ hchord'
+  have hδxt : δ ≤ x * t := by simpa [mul_comm] using hδtx
+  have hxδ : δ / t ≤ x := (div_le_iff₀ ht).mpr hδxt
+  have hneg : -(s * x) ≤ -(s * (δ / t)) := by nlinarith [hxδ, hs]
+  exact (Real.exp_le_exp.mpr hneg)
 
 end PaclandProof
