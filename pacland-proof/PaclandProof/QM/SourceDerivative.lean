@@ -27,7 +27,7 @@ theorem exp_weight_triangle {M d₁ d₂ d₃ : ℝ} (hM : 0 ≤ M) (hd : d₁ �
   have hle : M * d₁ ≤ M * d₂ + M * d₃ := by
     have h1 : M * d₁ ≤ M * (d₂ + d₃) := mul_le_mul_of_nonneg_left hd hM
     nlinarith [h1]
-  have hexp : Real.exp (M * d₁) ≤ Real.exp (M * d₂ + M * d₃) := Real.exp_le_exp hle
+  have hexp : Real.exp (M * d₁) ≤ Real.exp (M * d₂ + M * d₃) := Real.exp_le_exp.mpr hle
   rwa [Real.exp_add] at hexp
 
 /-- **The geometric tail.** For `0 ≤ r < 1`, `Σ_{n≥1} r^n = r/(1−r)` — the closed form of the
@@ -39,8 +39,9 @@ theorem geometric_tail_closed_form {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r < 1) :
     exact hr1
   calc
     ∑' n : ℕ, r ^ (n + 1) = r * ∑' n : ℕ, r ^ n := by
-      rw [← tsum_mul_right]
-      simp [pow_succ, mul_comm]
+      rw [← tsum_mul_left]
+      refine tsum_congr fun n => ?_
+      rw [pow_succ]
     _ = r * (1 / (1 - r)) := by rw [tsum_geometric_of_norm_lt_one h]
     _ = r / (1 - r) := by rw [mul_one_div]
 
