@@ -791,3 +791,21 @@ Read from `docs/h-reconstruction-handoff-dec22/docs/research/h-reconstruction/`:
   search (inflated `D²` nonzero with nilpotent `D`).
 - **Genuinely new evidence towards H:** the reduced-norm discrimination (kernel-checked) and the
   Dickson/nilpotence residual-degree table (n=2: first invisible degree 6→9→?; n=3: 14→21→?).
+
+### 23.26 Higher-cohomology obstructions integrated (Dickson/Q8/amplification/nonabelian)
+**Status:** kernel-checked (PR #766 `DicksonObstruction.lean`) + 4 Python capabilities; H OPEN.
+
+The h-reconstruction handoff's higher-cohomology obstructions are integrated:
+- `dickson_obstruction` — common kernel `(D_n²)` of the rotated abelian family, residual dimension
+  `binomial(d−2(2ⁿ−1)+n−1, n−1)`; kernel-checked degrees (n=2: first invisible 6).
+- `q8_nilpotence` — Q8 character `x²≠0, x³=0` (kernel `(x³)`), joint kernel `(D_n³)`, first invisible
+  `3(2ⁿ−1)` (n=2,3,4 → 9,21,45); kernel-checked.
+- `product_amplification` — Q8×Q8 `t=x+y` with `t³≠0, t⁴=0` (char-2 Frobenius, kernel-checked), joint
+  `(D_n⁴)`, ceiling `2ᵏ`.
+- `nonabelian_dickson` — D8/Q8 kill `D₂²`; Quillen nilpotence detection (cited): noninjective inflation
+  makes inflated `D` nilpotent but not necessarily its square.
+
+The first-invisible-degree ladder (n=2): 6 → 9 → 12 (abelian → Q8 → Q8×Q8), so progressively deeper
+complementary shadows are required to recover the residual — but no product of Q8 copies exceeds height
+4, so a genuinely new group (character height ≥5) is needed beyond it. Finite-group cohomology ≠
+absolute Galois cohomology throughout.
