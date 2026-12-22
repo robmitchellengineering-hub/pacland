@@ -41,8 +41,8 @@ theorem geometric_tail_closed_form {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r < 1) :
     ∑' n : ℕ, r ^ (n + 1) = r * ∑' n : ℕ, r ^ n := by
       rw [← tsum_mul_left]
       refine tsum_congr fun n => ?_
-      rw [pow_succ]
-    _ = r * (1 / (1 - r)) := by rw [tsum_geometric_of_norm_lt_one h]
-    _ = r / (1 - r) := by rw [mul_one_div]
+      rw [pow_succ, mul_comm]
+    _ = r * (1 - r)⁻¹ := by rw [tsum_geometric_of_norm_lt_one h]
+    _ = r / (1 - r) := by rw [div_eq_mul_inv]
 
 end PaclandProof
