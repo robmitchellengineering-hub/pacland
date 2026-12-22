@@ -384,3 +384,22 @@ a genuinely compatible unitary family `U_j = exp(i·t_j·D)` (§22.4), a graded/
 separation, or an explicit arithmetic–gauge comparison that excludes the near-1 eigenphases as
 vacuum. The chord-separation kernel is correct and stays in the tower; the missing uniform arc
 exclusion is the real open rung, and it is NOT supplied by RH-for-curves/Hasse–Weil alone.
+
+### 23.5 The scalar routes are now exhausted — family route kernel-checked, still Sato–Tate-blocked
+**Status:** kernel-checked (PR #744) + the honest exhaustion conclusion.
+
+`weighted_defect_le` (§22.4 scalar form) is kernel-checked: `Σ_j w_j‖exp(i·t_j·x)−1‖² ≤ (Σ_j w_j t_j²)·x²`
+for `w_j ≥ 0`. So a *family* of partial views constrains `x` better than one. But for the Frobenius
+powers `t_j = r`, the defect is still `∝ θ²` as the eigenphase `θ → 0` — so the weighted defect is
+**not** uniformly bounded away from 0, and the Sato–Tate falsifier of §23.4 applies unchanged.
+
+**Conclusion of the scalar/decisive-test investigation.** Every scalar mechanism is now
+kernel-checked — common-generator, signed-trace obstruction, generative law, phase ambiguity,
+relational reconstruction, chord separation, and the weighted-defect family — and each is either
+insufficient (phase ambiguity) or blocked at the source (Sato–Tate: no uniform arc exclusion). The
+decisive test therefore cannot be discharged by *any* spectral/defect quantity read off the bare
+Frobenius data. The genuinely remaining route is the operator-level KK functor (§22.5 item 3): an
+explicit arithmetic–gauge comparison that provides structure beyond the Frobenius spectrum — a
+graded/supertrace sector identification, or an actual construction of the common generator `D` and
+the centred Wilson sector. H stays OPEN; this is the honest limit of the scalar investigation, not a
+proof.
