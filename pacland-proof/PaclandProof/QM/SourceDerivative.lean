@@ -118,6 +118,26 @@ theorem source_derivative_mean {ι : Type*} [Fintype ι]
   · ext s
     simp [Finset.sum_apply]
 
+/-- **Source derivative, second moment (R26).** The derivative at `s = 0` of `Σᵢ μᵢ·Fᵢ·exp(s·Fᵢ)`
+(the derivative of the derivative) is `Σᵢ μᵢ·Fᵢ²` — the source's second moment. Together with the
+first moment this gives the variance `E[F²] − E[F]²`, and by polarization the covariance. -/
+theorem source_derivative_second_moment {ι : Type*} [Fintype ι]
+    (μ F : ι → ℝ) :
+    HasDerivAt (fun s : ℝ => ∑ i, μ i * F i * Real.exp (s * F i)) (∑ i, μ i * (F i) ^ 2) 0 := by
+  have h_term : ∀ i : ι, HasDerivAt (fun s : ℝ => μ i * F i * Real.exp (s * F i))
+      (μ i * (F i) ^ 2) (0 : ℝ) := by
+    intro i
+    have h_inner : HasDerivAt (fun s : ℝ => s * F i) (F i) 0 := by
+      simpa using (hasDerivAt_id (0 : ℝ)).mul_const (F i)
+    have h_exp : HasDerivAt (fun s : ℝ => Real.exp (s * F i)) (F i) 0 := by
+      change HasDerivAt (Real.exp ∘ fun s : ℝ => s * F i) (F i) 0
+      simpa [zero_mul, Real.exp_zero] using
+        HasDerivAt.comp (0 : ℝ) (Real.hasDerivAt_exp (0 * F i)) h_inner
+    simpa [mul_assoc, pow_two] using h_exp.const_mul (μ i * F i)
+  convert HasDerivAt.sum (fun i (_ : i ∈ (Finset.univ : Finset ι)) => h_term i) using 1
+  · ext s
+    simp [Finset.sum_apply]
+
 /-- **Two-step decay (R27, path-sum core).** If each of two consecutive steps satisfies the weighted
 bound `exp(M·d)·L ≤ r`, then the two-step product decays as `L₁·L₂ ≤ exp(−M·(d₁+d₂))·r²` — the
 telescoping that, summed over paths, gives `Σ Lⁿ ≤ exp(−M·d)·r/(1−r)`. -/
