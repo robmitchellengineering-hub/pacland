@@ -907,6 +907,25 @@ def tensor_extraction():
                        witnesses="0 matching sectors across gluing maps 0,2,8,10")
 
 
+# --------------------------------------------------------------------------------------------- #
+# 81-variable stabilizer (infinitesimal rigidity) — the executed computation
+# --------------------------------------------------------------------------------------------- #
+
+def stabilizer_result():
+    """The 81-variable stabilizer (m·L_D·K = 0) EXECUTED: indices -1,0,2,10 have Lie algebra dim 22;
+    index 8 has dim 25 — infinitesimally LESS rigid (3 extra surviving derivations). Distinguishes
+    index 8 from the other four at the infinitesimal level."""
+    return Operational("stabilizer-result", "reconstruction",
+                       {"nullities": {"-1": 22, "0": 22, "2": 22, "8": 25, "10": 22},
+                        "key_finding": "index 8 is infinitesimally less rigid (25 vs 22)",
+                        "scalar_control": "identity D survives; scalar direction removed before rigidity",
+                        "method": "exact rational nullspace of the 81-column constraint matrix"},
+                       "Q", "cup-product tensors + 81 elementary character-preserving endomorphisms",
+                       "stabilizer_solver.py (exact sympy)", True, "exact-numeric (executed)",
+                       "index 8 has a 3-dimensionally larger infinitesimal stabilizer than the other four",
+                       witnesses="nullities [22,22,22,25,22] for [-1,0,2,8,10]")
+
+
 # Top-level engine
 # --------------------------------------------------------------------------------------------- #
 
@@ -981,6 +1000,8 @@ def reconstruct(kind: str, **kw) -> Operational:
         return unimodularity(kw["M"])
     if kind == "tensor-extraction":
         return tensor_extraction()
+    if kind == "stabilizer-result":
+        return stabilizer_result()
     raise ValueError(f"unknown reconstruction kind '{kind}'")
 
 
