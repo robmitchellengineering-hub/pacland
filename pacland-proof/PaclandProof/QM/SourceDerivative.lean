@@ -203,13 +203,13 @@ theorem two_step_decay {M d₁ d₂ L₁ L₂ r : ℝ} (hL₁ : 0 ≤ L₁) (hL�
 
 /-- **The n-step kernel power (recursive).** `powKernel L 0 = identity`, `powKernel L (n+1) x z =
 Σ_y powKernel L n x y · L y z` — the matrix power of the transfer kernel. -/
-def powKernel {ι : Type*} [Fintype ι] (L : ι → ι → ℝ) (n : ℕ) (x z : ι) : ℝ :=
+def powKernel {ι : Type*} [Fintype ι] [DecidableEq ι] (L : ι → ι → ℝ) (n : ℕ) (x z : ι) : ℝ :=
   match n with
   | 0 => if x = z then 1 else 0
   | n + 1 => ∑ y, powKernel L n x y * L y z
 
 /-- **The matrix power of a nonnegative kernel is nonnegative.** -/
-theorem powKernel_nonneg {ι : Type*} [Fintype ι]
+theorem powKernel_nonneg {ι : Type*} [Fintype ι] [DecidableEq ι]
     {L : ι → ι → ℝ} (hL : ∀ x y, 0 ≤ L x y) :
     ∀ n x y, 0 ≤ powKernel L n x y := by
   intro n
