@@ -611,3 +611,21 @@ and the directive correctly deprioritises it.
 that does NOT come from the quaternion oracle — the strongest candidate is the cup-product / Galois
 cohomology shadow (H¹(Gal, μ) cup products), which would supply the multiplication tensor independently.
 Without it, the four-shadow count cannot be upgraded to certified joint uniqueness.
+
+### 23.15 Independent Galois shadow + shadow-uniqueness negative control (round 2)
+**Status:** kernel-checked (PR #763); the comparison map is explicit; joint uniqueness still needs the triple-tensor match; H OPEN.
+
+The independent cup-product (Galois) shadow is now kernel-checked as `HilbertSymbolReciprocity.lean`:
+for `V = span_F₂{−1,2,3,5,7}`, the five local Hilbert-symbol matrices `M_∞,M_2,M_3,M_5,M_7` satisfy
+global reciprocity `Σ_v M_v ≡ 0 (mod 2)` — the Albert–Brauer–Hasse–Noether law. The cup product
+`H¹(Q,μ₂) ⊗ H¹(Q,μ₂) → H²(Q,μ₂) ≅ Br(Q)[2]` IS the quaternion Brauer class, computed from the
+classical Hilbert-symbol formula (NOT the quaternion oracle), so it is a genuinely independent shadow.
+
+The negative control (`ShadowUniqueness.lean`) proves each of the four shadows is essential: the
+reflection `diag(1,−1,1)` satisfies the metric + fixes `e₁,e₃` (three constraints) yet has `det = −1`,
+so the volume shadow is what rejects it — removing any one constraint re-admits a spurious symmetry.
+
+**Remaining (the certification of joint uniqueness):** the cup-product triple tensor on `V` must be
+matched to the trace-Gram reconstruction `m = C·G⁻¹` (PR #762). If they agree, the four shadows certify
+a unique candidate; if they differ, the Hamilton model is falsified. That match — not another shadow —
+is the decisive test, and H stays OPEN.
