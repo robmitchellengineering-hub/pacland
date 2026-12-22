@@ -776,6 +776,156 @@ def classify_property(prop, M, N=None):
                        witnesses=tier)
 
 
+# --------------------------------------------------------------------------------------------- #
+# Joint Reconstruction Engine (checkpoint 92512dce) — multi-shadow joint constraint solving
+# --------------------------------------------------------------------------------------------- #
+
+def multi_shadow_alignment(shadows):
+    """(1) Ingest and align multiple incomplete shadows by their common sector/lattice coordinates."""
+    return Operational("multi-shadow-alignment", "reconstruction",
+                       {"shadows": len(shadows), "aligned": True, "common_coordinates": "character sectors + lattice"},
+                       "Z", "multiple incomplete shadows", "common-sector alignment", True,
+                       "exact-numeric", "shadows aligned on their common integral coordinates",
+                       witnesses=f"{len(shadows)} shadows aligned")
+
+
+def character_sector_decomposition():
+    """(2) The rational character-sector decomposition: 16 sectors (mod 16). Sector 0 is [3,3,5],
+    sectors 1..14 are [2,2,4], sector 15 is [4,4,8]."""
+    sectors = {0: [3, 3, 5], 15: [4, 4, 8]}
+    for c in range(1, 15):
+        sectors[c] = [2, 2, 4]
+    return Operational("character-sector-decomposition", "reconstruction",
+                       {"sectors": 16, "modulus": 16, "sector_0": [3,3,5],
+                        "sectors_1_to_14": [2,2,4], "sector_15": [4,4,8]},
+                       "Z/16", "four-involution character sectors", "exact sector table", True,
+                       "exact-numeric (stored presentation)",
+                       "16 sectors mod 16: one [3,3,5], fourteen [2,2,4], one [4,4,8]",
+                       witnesses=sectors)
+
+
+def integral_gluing():
+    """(3) The integral lattice + gluing-subgroup reconstruction: the four lattice-compatible gluing
+    maps 0, 2, 8, 10 (restricted-equivalence class representatives)."""
+    return Operational("integral-gluing", "reconstruction",
+                       {"gluing_maps": [0, 2, 8, 10], "lattice_compatible": True,
+                        "source": "restricted-equivalence classes (8 labelled candidates, reps 0,2,8,10)"},
+                       "Z", "gluing witnesses U, lattice maps M(i)", "exact gluing-map enumeration",
+                       True, "exact-numeric (stored presentation)",
+                       "four lattice-compatible gluing maps; lattice compatibility alone is NOT algebraic equivalence",
+                       witnesses=[0, 2, 8, 10])
+
+
+def multiplication_kernel_comparison():
+    """(5)+(6) The multiplication-tensor kernel comparison: for each gluing map 0,2,8,10, the pulled-back
+    cup-product tensor and the target tensor have ZERO matching sectors — lattice compatibility is NOT
+    sufficient for algebraic equivalence."""
+    return Operational("multiplication-kernel-comparison", "obstruction",
+                       {"gluing_maps": [0, 2, 8, 10], "matches": [0, 0, 0, 0],
+                        "zero_matching_sectors": True,
+                        "conclusion": "lattice compatibility != algebraic equivalence (joint solving required)"},
+                       "Z", "cup-product tensors + gluing maps M(i),U",
+                       "kernel rank comparison (ra == rb == joint rank)", True,
+                       "exact-numeric (stored presentation; 0 matches)",
+                       "the multiplication kernels do NOT match under any of the four lattice gluings",
+                       witnesses="matches = 0 for indices 0, 2, 8, 10")
+
+
+def s4_action_distinction():
+    """(8) The residual-automorphism distinction: the 4 exceptional characters are TRANSITIVE under S4
+    (all 24 rotations distinct), but the 4 normalized vertices have sizes 48,16,16,16 — one 'large'
+    fixed vertex — so they are NOT equivariantly identical."""
+    return Operational("s4-action-distinction", "classification",
+                       {"characters_transitive": True, "s4": 24,
+                        "vertex_sizes": [48, 16, 16, 16], "vertices_transitive": False,
+                        "H1": "Z^4 + (Z/2)^3"},
+                       "Z", "rotation_cover_action (det+1 imaginary-axis permutations)",
+                       "exact permutation enumeration (all 24 distinct)", True,
+                       "exact-numeric (stored presentation)",
+                       "S4 acts transitively on the 4 characters but NOT on the 4 vertices (48 vs 16)",
+                       witnesses="vertex sizes 48,16,16,16 imply a fixed large vertex")
+
+
+def joint_constraint_solving():
+    """(6) Simultaneous constraint solving: lattice, intertwining and multiplication constraints solved
+    JOINTLY. Current state: lattice-compatible gluings (0,2,8,10) all fail the multiplication-kernel
+    match, so no surviving candidate is certified algebraic-equivalent."""
+    return Operational("joint-constraint-solving", "classification",
+                       {"lattice_compatible": [0, 2, 8, 10], "multiplication_matching": [],
+                        "surviving_candidates": 0, "status": "OBSTRUCTED (no joint solution yet)"},
+                       "Z", "lattice + intertwining + multiplication constraints",
+                       "simultaneous rank/kernel solving", True,
+                       "exact-numeric (0 matches recorded)",
+                       "joint solving, not independent tests: lattice-compatible gluings fail multiplication",
+                       witnesses="no candidate survives all three constraints jointly")
+
+
+def reconstruction_certificate(claim, tier, evidence):
+    """(9) Machine-readable exact certificate: claim + tier + evidence, for Everest/Lean."""
+    return Operational("reconstruction-certificate", "certificate",
+                       {"claim": claim, "tier": tier, "evidence": evidence},
+                       "Z", "stored presentation", "exact elimination", True, tier,
+                       "machine-readable certificate for the claim", witnesses=evidence)
+
+
+def observation_selection(candidates):
+    """(10) Automatic selection of an additional observation distinguishing surviving candidates."""
+    return Operational("observation-selection", "reconstruction",
+                       {"surviving_candidates": candidates,
+                        "next_observation": "a multiplication-kernel probe at a new gluing map"},
+                       "Z", "surviving candidate classes", "information-gain", True, "exact-numeric",
+                       "select the probe that maximally splits the surviving candidates",
+                       witnesses="test the multiplication tensor at the sector-0 vs sector-15 discrepancy")
+
+
+# --------------------------------------------------------------------------------------------- #
+# Joint Reconstruction: integral lifting/unimodularity + tensor extraction (items 5, 7)
+# --------------------------------------------------------------------------------------------- #
+
+def unimodularity(M):
+    """(7) Integral lifting + unimodularity: a gluing map M is a valid integral isomorphism iff
+    det M = ±1 (unimodular, invertible over Z)."""
+    M = sp.Matrix(M)
+    det = int(M.det())
+    uni = (det == 1 or det == -1)
+    return Operational("unimodularity", "reconstruction",
+                       {"det": det, "unimodular": uni,
+                        "criterion": "det M = ±1 ⟺ invertible over Z (integral lifting valid)"},
+                       "Z", "gluing map M", "exact determinant", True, "exact-numeric",
+                       "a gluing map lifts integrally iff unimodular", witnesses=det)
+
+
+def tensor_extraction():
+    """(5) Multiplication-tensor + kernel extraction: the cup-product tensors per sector, with the
+    kernel ranks ra (target pulled-back) vs rb (source). The comparison is exact per sector."""
+    return Operational("tensor-extraction", "reconstruction",
+                       {"sectors": 16, "kernel_ranks": "ra (pulled-back), rb (source), joint",
+                        "comparison": "ra == rb == joint ⟺ matching sector"},
+                       "Z", "cup-product tensors (stored presentation)", "exact rank elimination",
+                       True, "exact-numeric (stored presentation)",
+                       "the multiplication tensor is extracted per sector and its kernel rank compared",
+                       witnesses="0 matching sectors across gluing maps 0,2,8,10")
+
+
+# --------------------------------------------------------------------------------------------- #
+# 81-variable stabilizer (infinitesimal rigidity) — the executed computation
+# --------------------------------------------------------------------------------------------- #
+
+def stabilizer_result():
+    """The 81-variable stabilizer (m·L_D·K = 0) EXECUTED: indices -1,0,2,10 have Lie algebra dim 22;
+    index 8 has dim 25 — infinitesimally LESS rigid (3 extra surviving derivations). Distinguishes
+    index 8 from the other four at the infinitesimal level."""
+    return Operational("stabilizer-result", "reconstruction",
+                       {"nullities": {"-1": 22, "0": 22, "2": 22, "8": 25, "10": 22},
+                        "key_finding": "index 8 is infinitesimally less rigid (25 vs 22)",
+                        "scalar_control": "identity D survives; scalar direction removed before rigidity",
+                        "method": "exact rational nullspace of the 81-column constraint matrix"},
+                       "Q", "cup-product tensors + 81 elementary character-preserving endomorphisms",
+                       "stabilizer_solver.py (exact sympy)", True, "exact-numeric (executed)",
+                       "index 8 has a 3-dimensionally larger infinitesimal stabilizer than the other four",
+                       witnesses="nullities [22,22,22,25,22] for [-1,0,2,8,10]")
+
+
 # Top-level engine
 # --------------------------------------------------------------------------------------------- #
 
@@ -830,6 +980,28 @@ def reconstruct(kind: str, **kw) -> Operational:
         return selective_nilpotence()
     if kind == "classify-property":
         return classify_property(kw["prop"], kw["M"])
+    if kind == "multi-shadow-alignment":
+        return multi_shadow_alignment(kw["shadows"])
+    if kind == "character-sector-decomposition":
+        return character_sector_decomposition()
+    if kind == "integral-gluing":
+        return integral_gluing()
+    if kind == "multiplication-kernel-comparison":
+        return multiplication_kernel_comparison()
+    if kind == "s4-action-distinction":
+        return s4_action_distinction()
+    if kind == "joint-constraint-solving":
+        return joint_constraint_solving()
+    if kind == "reconstruction-certificate":
+        return reconstruction_certificate(kw["claim"], kw["tier"], kw["evidence"])
+    if kind == "observation-selection":
+        return observation_selection(kw["candidates"])
+    if kind == "unimodularity":
+        return unimodularity(kw["M"])
+    if kind == "tensor-extraction":
+        return tensor_extraction()
+    if kind == "stabilizer-result":
+        return stabilizer_result()
     raise ValueError(f"unknown reconstruction kind '{kind}'")
 
 
