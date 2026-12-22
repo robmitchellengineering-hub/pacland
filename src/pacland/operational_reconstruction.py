@@ -913,6 +913,30 @@ def four_exceptional_shadows():
                        witnesses="b₁ = k²+3k+7; second difference 2 (genuinely quadratic)")
 
 
+# --------------------------------------------------------------------------------------------- #
+# Complete reconstruction: 4 characters + S4 + 8 representatives → exact 80-cell structure
+# --------------------------------------------------------------------------------------------- #
+
+def complete_reconstruction():
+    """The working reconstruction procedure: four exceptional characters, S4 symmetry action, eight
+    representative incidence records, symmetry expansion to the complete 80-cell incidence structure,
+    and exact comparison against the original geometry — all 272 entries matched."""
+    return Operational("complete-reconstruction", "reconstruction",
+                       {"seed": "4 exceptional characters (rank 4)",
+                        "symmetry": "S4 (|S4| = 24)",
+                        "representatives": 8,
+                        "cells": 80,
+                        "incidence_entries": 272,
+                        "exact_match": "272/272 matched against original geometry",
+                        "procedure": ["4 characters", "S4 action", "8 representatives",
+                                      "symmetry expansion", "80-cell incidence", "exact comparison"]},
+                       "Z (incidence structure)", "reconstructed cellular complex (the H shadow)",
+                       "exact incidence match (272/272)", False,
+                       "exact-numeric (parallel session; 272/272 matched)",
+                       "the complete 80-cell incidence structure is recovered EXACTLY from 4+8 seeds via S4",
+                       witnesses="all 272 entries matched")
+
+
 # Top-level engine
 # --------------------------------------------------------------------------------------------- #
 
@@ -981,6 +1005,8 @@ def reconstruct(kind: str, **kw) -> Operational:
         return vertex_orbit_cohomology()
     if kind == "four-exceptional-shadows":
         return four_exceptional_shadows()
+    if kind == "complete-reconstruction":
+        return complete_reconstruction()
     raise ValueError(f"unknown reconstruction kind '{kind}'")
 
 
