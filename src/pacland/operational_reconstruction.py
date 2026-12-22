@@ -675,6 +675,51 @@ def integral_lattice() -> Operational:
                        witnesses="disc(R) = −16, [R#:R] = 16, [A:R] ≤ 4")
 
 
+# --------------------------------------------------------------------------------------------- #
+# Items 6 & 7: prime-generated arithmetic realisation + operational lifting
+# --------------------------------------------------------------------------------------------- #
+
+def cyclotomic_realization():
+    """Item 6: Gal(Q(ζ₁₅)/Q) ≅ (Z/15)ˣ ≅ (Z/3)ˣ × (Z/5)ˣ ≅ C₂ × C₄ (CRT). Prime selection:
+    p ≡ 3 mod 4 → C₂ (order of 2 mod 3 is 2); p ≡ 1 mod 4 → C₄ (2 primitive mod 5); p ≡ 1 mod 2ᵏ
+    → C_{2ᵏ}. Products of distinct primes give ∏ C_{pᵢ−1}."""
+    facts = {
+        "gal_q_zeta15": "C2 × C4",
+        "z3_units": "C2 (2 has order 2 mod 3)",
+        "z5_units": "C4 (2 is primitive mod 5)",
+        "prime_selection": {"p≡3 mod 4": "C2", "p≡1 mod 4": "C4", "p≡1 mod 2^k": "C_{2^k}"},
+        "general": "Gal(Q(ζ_p1,...,ζ_pn)/Q) ≅ ∏ C_{pᵢ−1} for distinct primes pᵢ",
+    }
+    return Operational("cyclotomic-realization", "reconstruction", facts,
+                       "Q (cyclotomic fields)", "Gal(Q(ζ₁₅)/Q) via CRT on unit groups",
+                       "kernel-checked (two_is_primitive_root_mod_five, two_has_order_two_mod_three, zmod_fifteen_crt)",
+                       True, "kernel-checked",
+                       "finite quotient cohomology ≠ absolute Galois cohomology; the measurement gap is item 7",
+                       witnesses="(Z/15)ˣ ≅ (Z/3)ˣ × (Z/5)ˣ ≅ C₂ × C₄")
+
+
+def lifting_test(c, rho, a):
+    """Item 7: for a central extension c ∈ H²(V,A) and probe ρ:G→V, a compatible lift exists iff
+    ρ*c = 0. With an independently accessible reference class a, the modified test ρ*(c−a) = 0
+    converts a VANISHING test into an EQUALITY test (c = a in the cohomology class)."""
+    # c, a are classes; rho is the pullback. Represent classes by their invariant (an integer/bit).
+    pull_c = (rho(c)) % 2
+    pull_c_minus_a = (rho(c) - rho(a)) % 2
+    results = {
+        "lift_exists_iff": "ρ*c = 0",
+        "rho_star_c": pull_c,
+        "rho_star_c_minus_a": pull_c_minus_a,
+        "equality_test": "ρ*(c−a) = 0 ⟺ c = a (in H²(V,A))",
+        "no_circularity": "a must be an independently accessible reference class",
+    }
+    return Operational("lifting-test", "reconstruction", results,
+                       "H²(V,A) (central extension)", "probe ρ:G→V, reference class a",
+                       "pullback of a central extension vanishes iff a lift exists", True,
+                       "established (central-extension classification)",
+                       "vanishing test ρ*c=0 ⟺ equality test ρ*(c−a)=0 via an independent reference",
+                       witnesses="requires independent access to a, else circular")
+
+
 # Top-level engine
 # --------------------------------------------------------------------------------------------- #
 
@@ -719,6 +764,10 @@ def reconstruct(kind: str, **kw) -> Operational:
         return correspondence_trace_pairing()
     if kind == "integral-lattice":
         return integral_lattice()
+    if kind == "cyclotomic-realization":
+        return cyclotomic_realization()
+    if kind == "lifting-test":
+        return lifting_test(kw["c"], kw["rho"], kw["a"])
     raise ValueError(f"unknown reconstruction kind '{kind}'")
 
 
