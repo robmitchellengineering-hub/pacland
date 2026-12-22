@@ -752,6 +752,29 @@ def descent_connection():
                        witnesses="cocycle class [−1] ≠ 0 in H²(C₂, Q(i)ˣ)")
 
 
+# --------------------------------------------------------------------------------------------- #
+# External tensor evidence: the reduced-norm discrimination (DEC22 handoff)
+# --------------------------------------------------------------------------------------------- #
+
+def tensor_discrimination():
+    """External-tensor-evidence DEC22: B=(−1,−1) and S=(1,1)=M₂(Q) have IDENTICAL multiplication-
+    tensor flattenings (same support, 16 entries ±1, equal ranks/singular values/Smith factors), so
+    tensor data alone cannot tell them apart. The reduced norm forms DO: N_B=a²+b²+c²+d² is
+    anisotropic; N_S=a²−b²−c²+d² has the isotropic vector (1,1,0,0). Kernel-checked; the distinction
+    disappears over Q(i), so the rational descent marking must be retained."""
+    return Operational("tensor-discrimination", "falsifier",
+                       {"tensor_flattenings_identical": True,
+                        "normB": "a²+b²+c²+d² (anisotropic)",
+                        "normS": "a²−b²−c²+d² (isotropic vector (1,1,0,0))",
+                        "discriminates": True,
+                        "descent_caveat": "distinction disappears over Q(i); retain rational descent"},
+                       "Q (reduced norms)", "B=(−1,−1) vs S=(1,1) multiplication tensors",
+                       "kernel-checked (normS_has_isotropic_vector, normB_anisotropic)",
+                       True, "kernel-checked",
+                       "the reduced norm (determinant of the left-multiplication slice) separates the two forms",
+                       witnesses="det L_x = N(x)²; N_S(1,1,0,0)=0 but N_B has no nonzero isotropic vector")
+
+
 # Top-level engine
 # --------------------------------------------------------------------------------------------- #
 
@@ -804,6 +827,8 @@ def reconstruct(kind: str, **kw) -> Operational:
         return filtered_reconstruction(kw["nilpotent_ideal"])
     if kind == "descent-connection":
         return descent_connection()
+    if kind == "tensor-discrimination":
+        return tensor_discrimination()
     raise ValueError(f"unknown reconstruction kind '{kind}'")
 
 
