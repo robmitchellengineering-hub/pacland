@@ -503,3 +503,21 @@ matrix), and joint congruence actions (spectral gaps ≈ 0.26–0.29 for target 
 it does not explain *why* the arithmetic structure exists, and the GNS statement (positive mixed-word
 state ⟹ cyclic representation up to unitary equivalence) is cited, not proved. The interacting Wilson
 comparison, physical scaling and H stay OPEN.
+
+### 23.10 Operational reconstruction — recover dynamics + geometry without the internal representation (v52 supplement)
+**Status:** the structural facts kernel-checked (PR #757); the experiment verified (3267 held-out words); the integral lattice is NOT recovered (open loss).
+
+The v52 supplement's concrete advance: recover an object's **operational dynamics and geometry** from
+scalar responses alone, without observing the internal representation. Mechanism (classical Hankel
+realization): the response `f(w) = a·R_w·b` is reconstructed as `f(w) = α·T_w·β` with `α = a·C`,
+`T_p = C⁻¹R_pC`, `β = C⁻¹b`. Kernel-checked in `OperationalReconstruction.lean`:
+`conjugation_preserves_product` (the word algebra transports exactly), `similarity_preserves_metric`
+(`RᵀR=1 ⟹ Tᵀ(CᵀC)T = CᵀC`, geometry recovered up to similarity), `similarity_preserves_noncomm`
+(noncommutativity preserved). The `prime_operational_reconstruction.py` experiment passes all 3267
+held-out words (lengths 3–7); reconstructed generators noncommute; the invariant metric is solved up
+to scale (a 1-parameter family).
+
+**Honest limit:** rational similarity recovers the dynamics and the *real* metric up to scale, but does
+NOT recover the **integral lattice** (the integer-quaternion structure). That lattice recovery is the
+open rung — it needs the labelled local shadows / Smith-linearisation machinery of v52 §58–59, and it is
+not supplied by the rational Hankel reconstruction. H stays OPEN.
