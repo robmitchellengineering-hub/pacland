@@ -27,8 +27,11 @@ theorem dirichlet_form_eq {n : Type*} [Fintype n] [DecidableEq n]
     (F : Matrix n n ℂ) (hF : Matrix.conjTranspose F * F = 1) :
     Matrix.conjTranspose (1 - F) * (1 - F) + F + Matrix.conjTranspose F = (1 : Matrix n n ℂ) + 1 := by
   rw [Matrix.conjTranspose_sub, Matrix.conjTranspose_one]
-  rw [sub_mul, mul_sub]
-  rw [hF]
-  noncomm_ring
+  calc
+    (1 - Matrix.conjTranspose F) * (1 - F) + F + Matrix.conjTranspose F
+        = (1 - F - Matrix.conjTranspose F + Matrix.conjTranspose F * F) + F + Matrix.conjTranspose F := by
+            noncomm_ring
+    _ = (1 - F - Matrix.conjTranspose F + 1) + F + Matrix.conjTranspose F := by rw [hF]
+    _ = (1 : Matrix n n ℂ) + 1 := by noncomm_ring
 
 end PaclandProof
