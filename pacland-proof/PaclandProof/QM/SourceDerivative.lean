@@ -85,4 +85,18 @@ theorem weighted_norm_submultiplicative {ι : Type*} [Fintype ι] [Nonempty ι] 
           exact mul_le_mul_of_nonneg_left (hN1 x) hN2_nonneg
     _ = N1 * N2 := by ring
 
+/-- **Weighted one-step decay (R27).** If the weighted row norm is bounded by `r` (here
+`exp(M·d(x,y))·L(x,y) ≤ r` for a single entry, which follows from `‖L‖_M ≤ r`), then
+`L(x,y) ≤ exp(−M·d(x,y))·r` — the single-step physical-distance decay. Multiplying `exp(−M·d)` cancels
+the weight, giving the `qⁿ`-type decay the ordered-deficit reading needs. -/
+theorem weighted_step_decay {M dxy Lxy r : ℝ} (hM : 0 ≤ M) (hdxy : 0 ≤ dxy) (hLxy : 0 ≤ Lxy)
+    (h : Real.exp (M * dxy) * Lxy ≤ r) :
+    Lxy ≤ Real.exp (-(M * dxy)) * r := by
+  have hexp_pos : 0 ≤ Real.exp (-(M * dxy)) := (Real.exp_pos _).le
+  have h1 : Real.exp (-(M * dxy)) * (Real.exp (M * dxy) * Lxy) ≤
+      Real.exp (-(M * dxy)) * r := mul_le_mul_of_nonneg_left h hexp_pos
+  have h2 : Real.exp (-(M * dxy)) * Real.exp (M * dxy) = 1 := by
+    rw [← Real.exp_add, neg_add_cancel, Real.exp_zero]
+  nlinarith [h1, h2, hLxy]
+
 end PaclandProof
