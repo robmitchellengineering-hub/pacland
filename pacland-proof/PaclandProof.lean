@@ -65,6 +65,7 @@ import PaclandProof.IntegralCertificates
 import PaclandProof.TraceReconstruction
 import PaclandProof.HilbertSymbolReciprocity
 import PaclandProof.ShadowUniqueness
+import PaclandProof.SpectralShadow
 import PaclandProof.ClosedWalkTrace
 import PaclandProof.QM.CayleyMatching
 import PaclandProof.QM.MajoranaGap
