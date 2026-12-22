@@ -1030,3 +1030,27 @@ Parent `2620ff128b78042fe367c54e5506369225847386`
 - **Resume** Open the end of INTERACTING-ESTIMATE and pages 57–58. Trace Cadre/Tassel.leaflet to fringe and the unmatched incoming labels. Retain the same selected phase.
 
 Monitored files `research/yang-mills/RECOVERY.md`, `research/yang-mills/INTERACTING-ESTIMATE.md`, `research/yang-mills/check_interacting.py`, `docs/YANG-MILLS-INTEGRATED.tex`, `docs/YANG-MILLS-INTEGRATED.pdf`, `docs/INTEGRATED-PAPER-SOURCES.md`, `docs/TOWER-INDEX.md`, `docs/REVIEW-MAP.md`, `docs/PROOF-MAP.md`, `docs/CLAY-REVERSE-AUDIT.md`, `pacland-proof/PaclandProof/QM/WilsonEstimate.lean`, `src/pacland/sextant.py`, `tests/test_yang_mills_audit.py`, `web/sextant.html`.
+
+### 2026-12-22T03:18:34+00:00 · review/ym-selected-wilson-49dbaf96-dec21
+
+Parent `5e34ce754ba6f1fc2bde851f30dd9478ec16c922`
+
+- **Completed** Resume at (67) with PR 740, the v45 handoff and PRs 746–754
+- **Finding** On the stationary time cylinder a sum of a slice eigenfunction has limiting variance per slice (1+λ)/(1−λ). A whole-slice conditional variance costs at most (1−λ²)/(1+λ²) by the two-neighbour predictor. This gives a square-root comparison.
+- **Checks** Source inspection, preliminary calculation only. Local 5e34ce75 matches GitHub acbc9f50. No other branch changed.
+- **Outstanding** Distinguish stationary cylinder and periodic trace. No uniform coercivity proved.
+- **Resume** Prove the comparison and trace the effect of small prime moves on the actual interacting law.
+
+Monitored files `research/yang-mills/RECOVERY.md`.
+
+### 2026-12-22T03:21:46+00:00 · review/ym-selected-wilson-49dbaf96-dec21
+
+Parent `d468b2b941a82f163d0ce4d6c5dd45d0248db3b9`
+
+- **Completed** Relate parallel prime updates to the physical transfer through temporal sums
+- **Finding** Six spatial colours suffice at even extent. A two-neighbour predictor gives γ(1+x²) ≤ 6(1−x)², so quadratic sampler scaling can produce linear physical scaling. SU(2) conjugation of a norm-five seed gives exact nonconstant Haar norm 1/√5.
+- **Checks** The three new Lean scalar lemmas built. Replayed both prime tensor and lift scripts. Stationary cylinder argument is analytical.
+- **Outstanding** Prove the sampler rate and remove thermal input in the actual order of limits.
+- **Resume** Bound the surviving band against exactly the same insertion on a shorter time circle. Verify with an exact finite test.
+
+Monitored files `research/yang-mills/RECOVERY.md`, `research/yang-mills/INTERACTING-ESTIMATE.md`, `pacland-proof/PaclandProof/QM/WilsonEstimate.lean`.

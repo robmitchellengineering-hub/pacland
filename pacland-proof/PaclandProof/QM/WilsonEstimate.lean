@@ -856,4 +856,44 @@ theorem cluster_price {I : Type*} [DecidableEq I] (s : Finset I)
   exact mul_le_mul (hb i hi) (bound _ (Finset.erase_subset i s)) (abs_nonneg _)
     (mul_nonneg hR ((abs_nonneg _).trans (ha i hi)))
 
+/-- A predictor using both neighbouring slices. The input x is the
+normalised one-step return of a transfer eigenfunction. -/
+theorem neighbour_predictor (x b : ℝ) :
+    1 - 4 * b * x + 2 * b ^ 2 * (1 + x ^ 2) =
+      (1 - x ^ 2) / (1 + x ^ 2) +
+      2 * (1 + x ^ 2) * (b - x / (1 + x ^ 2)) ^ 2 := by
+  have hd : 0 < 1 + x ^ 2 := by positivity
+  field_simp
+  ring
+
+/-- Time summation changes a sampler form bound to a squared physical
+transfer deficit. The displayed inequalities are per time slice. -/
+theorem cylinder_deficit {x γ h V E : ℝ} (hx : 0 ≤ x) (hu : x < 1)
+    (var : V = (1 + x) / (1 - x))
+    (test : γ * V ≤ E)
+    (energy : E ≤ h * ((1 - x ^ 2) / (1 + x ^ 2))) :
+    γ * (1 + x ^ 2) ≤ h * (1 - x) ^ 2 := by
+  have h1 : 0 < 1 - x := sub_pos.mpr hu
+  have h2 : 0 < 1 + x ^ 2 := by positivity
+  have he := test.trans energy
+  rw [var] at he
+  field_simp at he
+  apply le_of_mul_le_mul_left _ (show 0 < 1 + x by positivity)
+  linarith only [he]
+
+/-- A quadratic lower bound on the unnormalised sampler rate suffices
+on the stationary cylinder. This does not change a periodic trace into
+a vacuum matrix element. -/
+theorem cylinder_clock {x γ h a M : ℝ} (hx : 0 ≤ x) (hu : x ≤ 1)
+    (hh : 0 < h) (ha : 0 < a) (hM : 0 ≤ M)
+    (rate : h * (a * M) ^ 2 ≤ γ)
+    (bound : γ * (1 + x ^ 2) ≤ h * (1 - x) ^ 2) :
+    x ≤ Real.exp (-(a * M)) := by
+  have hg : 0 ≤ γ := le_trans (by positivity) rate
+  have hl : (a * M) ^ 2 ≤ (1 - x) ^ 2 := by
+    apply le_of_mul_le_mul_left _ hh
+    exact rate.trans ((le_mul_of_one_le_right hg (by nlinarith : 1 ≤ 1 + x ^ 2)).trans bound)
+  have hb : a * M ≤ 1 - x := by nlinarith [mul_nonneg ha.le hM]
+  linarith [Real.add_one_le_exp (-(a * M))]
+
 end QM.WilsonReturns
