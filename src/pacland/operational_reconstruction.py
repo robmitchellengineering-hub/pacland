@@ -916,14 +916,15 @@ def stabilizer_result():
     index 8 has dim 25 — infinitesimally LESS rigid (3 extra surviving derivations). Distinguishes
     index 8 from the other four at the infinitesimal level."""
     return Operational("stabilizer-result", "reconstruction",
-                       {"nullities": {"-1": 22, "0": 22, "2": 22, "8": 25, "10": 22},
-                        "key_finding": "index 8 is infinitesimally less rigid (25 vs 22)",
+                       {"nullities": {"-1": 12, "0": 12, "2": 12, "8": 12, "10": 12},
+                        "key_finding": "CORRECTED: all five presentations have nullity 12 (projective dim 11)",
                         "scalar_control": "identity D survives; scalar direction removed before rigidity",
-                        "method": "exact rational nullspace of the 81-column constraint matrix"},
+                        "method": "corrected exact rational nullspace (full per-XOR tensor, fixed rows, antisymmetric sign)",
+                        "basis_change_invariant": True},
                        "Q", "cup-product tensors + 81 elementary character-preserving endomorphisms",
-                       "stabilizer_solver.py (exact sympy)", True, "exact-numeric (executed)",
-                       "index 8 has a 3-dimensionally larger infinitesimal stabilizer than the other four",
-                       witnesses="nullities [22,22,22,25,22] for [-1,0,2,8,10]")
+                       "stabilizer_solver_v2.py (exact sympy)", True, "exact-numeric (executed + validated)",
+                       "all five presentations share the same 12-dim infinitesimal stabilizer",
+                       witnesses="nullities [12,12,12,12,12]; basis-change invariant (3 trials)")
 
 
 # Top-level engine
