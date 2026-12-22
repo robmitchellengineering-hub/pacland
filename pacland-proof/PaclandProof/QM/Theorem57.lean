@@ -49,6 +49,16 @@ theorem theorem57_gap_positive {x a M : ℝ} (hgap : x ≤ 1 - a * M) (hM : 0 �
     0 ≤ a * M ∧ a * M ≤ 1 - x := by
   exact ⟨hM, by nlinarith⟩
 
+/-- **Theorem 57, exponential mass-gap form.** `x ≤ 1 − aM` gives `x ≤ e^(−aM)`, since
+`1 − t ≤ e^(−t)` (the tangent bound `Real.add_one_le_exp`). This is the recovered physical decay
+`x ≤ e^(−aM*)` stated in the integrated paper's Theorem 57. -/
+theorem theorem57_gap_exp {x a M : ℝ} (hgap : x ≤ 1 - a * M) :
+    x ≤ Real.exp (-(a * M)) := by
+  have hexp : 1 - a * M ≤ Real.exp (-(a * M)) := by
+    have h : (-(a * M)) + 1 ≤ Real.exp (-(a * M)) := Real.add_one_le_exp (-(a * M))
+    nlinarith
+  nlinarith [hgap, hexp]
+
 /-- **Theorem 57, the variance ratio.** The stationary correlation `E[Y_j Y_k] = x^{|j−k|}` gives, in
 the `n → ∞` limit, `Var(F_n)/n → 1 + 2·Σ_{k≥1} x^k = 1 + 2x/(1−x) = (1+x)/(1−x)`. This is the scalar
 geometric-series identity behind the limit. -/
