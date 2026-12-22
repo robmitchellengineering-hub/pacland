@@ -480,3 +480,26 @@ free Casimir form; candidate Hecke bound `1−√5/3 ≈ 0.2546` (LPS).
 by prime residues or the elliptic Galois representation; the actual arithmetic construction of two linked
 copies is OPEN; this convolution/Haar gap is NOT the Wilson mass, the McKay fusion gap, or the interacting
 ground-state form. The interacting Wilson comparison and physical scaling remain OPEN; H stays OPEN.
+
+### 23.9 Reconstruction from mixed-word shadows — metric and orientation (§36, the v23 advance)
+**Status:** the metric/orientation identities kernel-checked (PR #754); the general reconstruction theorem is classical invariant theory (cited); H OPEN.
+
+The v23 framing shift — from *identifying* connections between shadows to *which relationships reconstruct
+the object* — is made algebraic in §36 and kernel-checked in `MixedWordReconstruction.lean`. For labelled
+quaternions `q_i = a_i + v_i`: `pair_scalar_part` (`Re(q·r) = q.re·r.re − (v_q·v_r)`) and `gram_identity`
+(`a_i a_j − Re(q_i q_j) = v_i·v_j`) show length-2 signed words recover the **metric** (Gram matrix); the
+held-out example `triple_products`/`orientation_identity` shows `Re(q_i q_k q_j) − Re(q_i q_j q_k) =
+2·det(v_i,v_j,v_k)` recovers the **orientation** (oriented volume). Equal Gram ⟹ orthogonal isometry;
+equal oriented volumes ⟹ orientation-preserving extension; `SO(3)` via unit-quaternion conjugation.
+
+**Related v23 content (numerical, not Lean-checked here):** §§33–35 executed the prime-coloured quaternion
+refactorization (`S_5,S_13,S_17` of sizes 6,14,18 with unique exchange maps — a finite coloured
+Yang–Baxter relation), projective geometry (`S_q → P¹(F_q)` via the rank-one kernel of the norm-q
+matrix), and joint congruence actions (spectral gaps ≈ 0.26–0.29 for target tuples, all within the
+`2√5/6` Ramanujan benchmark). §36's cross-prime held-out prediction (prime 17 distinguishes order where
+13 does not, 37 reverses it) is a reconstruction check, not a motive proof.
+
+**Honest limits:** the reconstruction is up to `SO(3)`-conjugation only (classical invariant theory);
+it does not explain *why* the arithmetic structure exists, and the GNS statement (positive mixed-word
+state ⟹ cyclic representation up to unitary equivalence) is cited, not proved. The interacting Wilson
+comparison, physical scaling and H stay OPEN.
