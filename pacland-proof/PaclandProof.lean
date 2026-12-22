@@ -81,6 +81,7 @@ import PaclandProof.QM.RamanujanTransport
 import PaclandProof.QM.TransferCertificate
 import PaclandProof.QM.CollectiveCoercivity
 import PaclandProof.QM.TwoComponentCoercivity
+import PaclandProof.QM.Theorem57
 import PaclandProof.QM.BakryEmeryLSI
 import PaclandProof.QM.GaugeOrbit
 import PaclandProof.QM.WangCriterion
