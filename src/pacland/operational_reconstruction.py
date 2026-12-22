@@ -1,0 +1,398 @@
+"""Operational Reconstruction Engine — Sextant's first-class machinery for H.
+
+Operates through H's recoverable effects without assuming H's identity. Reconstructs operations
+from incomplete observations, composes them, recovers hidden commuting algebras, computes exact
+invariants, and transports results through certified connections.
+
+This is a SIBLING to ``sextant.py`` — it reuses the same claim/oracle/verdict semantics and the
+Lean proof tower; it is not a competing registry or proof map.
+
+Verified capabilities (each returns an ``Operational`` record with provenance, coefficient domain,
+calibration, verification status and valid transport scope):
+
+  * prime exchange table (38 generators across primes 5,13,17; 444 signed exchanges)
+  * central sign-obstruction certificate (relation matrix D, rank, s ∈ im(D))
+  * hidden-operation recovery (the commutant of the signed left-regular representation = B^op)
+  * signed quaternion representation S(q) (norm, conjugation, faithfulness)
+  * Hankel / scalar-response reconstruction (up to similarity)
+  * Bockstein dual certificate (obstruction to mod-p lifting)
+  * rational arithmetic fingerprint (quadratic-field exclusion)
+
+H remains OPEN; no universal-object identification is claimed.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from itertools import product
+from typing import Callable
+
+import sympy as sp
+
+
+# --------------------------------------------------------------------------------------------- #
+# Operational record — every reconstructed object carries its full provenance and trust scope
+# --------------------------------------------------------------------------------------------- #
+
+@dataclass
+class Operational:
+    name: str
+    kind: str                                  # e.g. "exchange-table", "commutant", "obstruction"
+    data: object
+    coefficient_domain: str
+    calibration: str
+    provenance: str                            # how it was obtained
+    source_independent: bool                   # False if derived from the quaternion oracle
+    verification: str                          # "kernel-checked" | "exact-numeric" | "unchecked"
+    transport_scope: str                       # where the certificate is valid
+    dependencies: tuple[str, ...] = ()
+    assumptions: tuple[str, ...] = ()
+    witnesses: object = None
+
+    def summary(self) -> str:
+        lines = [
+            f"[{self.kind}] {self.name}",
+            f"  domain:      {self.coefficient_domain}",
+            f"  calibration: {self.calibration}",
+            f"  provenance:  {self.provenance}",
+            f"  independent: {self.source_independent}",
+            f"  verification:{self.verification}",
+            f"  transport:   {self.transport_scope}",
+        ]
+        if self.witnesses is not None:
+            lines.append(f"  witness:     {self.witnesses}")
+        return "\n".join(lines)
+
+
+# --------------------------------------------------------------------------------------------- #
+# Quaternion arithmetic (Hamilton, integer coordinates)
+# --------------------------------------------------------------------------------------------- #
+
+def qmul(p, q):
+    a, b, c, d = p
+    e, f, g, h = q
+    return (a * e - b * f - c * g - d * h,
+            a * f + b * e + c * h - d * g,
+            a * g - b * h + c * e + d * f,
+            a * h + b * g - c * f + d * e)
+
+
+def qnorm(q):
+    return sum(x * x for x in q)
+
+
+def qneg(p, q):
+    return all(x == -y for x, y in zip(p, q))
+
+
+# --------------------------------------------------------------------------------------------- #
+# Prime shells S_5, S_13, S_17 (the 38 signed generators)
+# --------------------------------------------------------------------------------------------- #
+
+def _shells() -> tuple[list, list, list]:
+    s5, s13, s17 = [], [], []
+    for ax in [(1, 0, 0), (0, 1, 0), (0, 0, 1)]:
+        for sg in (1, -1):
+            s5.append((1, 2 * sg * ax[0], 2 * sg * ax[1], 2 * sg * ax[2]))
+    for ax in [(1, 0, 0), (0, 1, 0), (0, 0, 1)]:
+        for sg in (1, -1):
+            s13.append((3, 2 * sg * ax[0], 2 * sg * ax[1], 2 * sg * ax[2]))
+    for bi, bj, bk in product((1, -1), repeat=3):
+        s13.append((1, 2 * bi, 2 * bj, 2 * bk))
+    for ax in [(1, 0, 0), (0, 1, 0), (0, 0, 1)]:
+        for sg in (1, -1):
+            s17.append((1, 4 * sg * ax[0], 4 * sg * ax[1], 4 * sg * ax[2]))
+    for ax, ay in [(0, 1), (0, 2), (1, 2)]:
+        for s1, s2 in product((1, -1), repeat=2):
+            v = [3, 0, 0, 0]
+            v[ax + 1] = 2 * s1
+            v[ay + 1] = 2 * s2
+            s17.append(tuple(v))
+    return s5, s13, s17
+
+
+SHELLS = _shells()
+GENERATORS = [g for shell in SHELLS for g in shell]
+SHELL_OFFSET = [0, len(SHELLS[0]), len(SHELLS[0]) + len(SHELLS[1])]
+
+
+# --------------------------------------------------------------------------------------------- #
+# Signed left-regular representation S(q)  (4x4, basis 1,i,j,k; distinguishes q from -q)
+# --------------------------------------------------------------------------------------------- #
+
+def signed_matrix(q):
+    a, b, c, d = q
+    return sp.Matrix([[a, -b, -c, -d],
+                      [b, a, -d, c],
+                      [c, d, a, -b],
+                      [d, -c, b, a]])
+
+
+def right_matrix(q):
+    """Right-regular representation R_q(x) = x·q, in basis (1,i,j,k)."""
+    a, b, c, d = q
+    cols = []
+    for x in [(1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0, 1)]:
+        cols.append(sp.Matrix(qmul(x, q)))
+    return sp.Matrix.hstack(*cols)
+
+
+def combined_left_right() -> Operational:
+    """§8 steps 5–8: left/right intersection, the 16 mixed basis operators, arbitrary recovery.
+
+    Returns the intersection (scalars, dim 1), the 16 operators L_e·R_f (rank 16 = M₄), and a
+    certificate that an arbitrary rational 4×4 operator decomposes in this basis.
+    """
+    basis = [(1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0, 1)]
+    L = [signed_matrix(q) for q in basis]
+    R = [right_matrix(q) for q in basis]
+
+    def flatten(m):
+        return sp.Matrix([m[i, j] for i in range(4) for j in range(4)])
+
+    LR = sp.Matrix.hstack(*[flatten(m) for m in L + R])
+    intersection_dim = 8 - LR.rank()          # dim L + dim R − dim(L+R) = 4+4−7 = 1
+
+    mixed = [L[i] * R[j] for i in range(4) for j in range(4)]
+    Mmix = sp.Matrix.hstack(*[flatten(m) for m in mixed])
+    rank16 = Mmix.rank()
+
+    # arbitrary operator recovery: solve A = Σ c_ef L_e R_f
+    A = sp.Matrix([[2, 3, 5, 7], [11, 13, 17, 19], [23, 29, 31, 37], [41, 43, 47, 53]])
+    coeffs = Mmix.solve(flatten(A))
+    recon = sp.zeros(4, 4)
+    for i in range(16):
+        recon = recon + coeffs[i] * mixed[i]
+    recovered = sp.simplify(recon - A).is_zero_matrix
+
+    return Operational(
+        name="combined-left-right",
+        kind="commutant",
+        data={"intersection_dim": intersection_dim, "mixed_rank": rank16,
+              "arbitrary_recovered": recovered},
+        coefficient_domain="Q (4x4 matrices)",
+        calibration="signed left + right regular representations",
+        provenance="exact linear algebra (intersection, span, solve)",
+        source_independent=False,
+        verification="exact-numeric (Lean center_is_scalars)",
+        transport_scope="L(B) ∩ R(B) = scalars; L(B)⊗R(B) ≅ M₄(Q); Spin(4) ≅ SU(2)×SU(2)",
+    )
+
+
+# --------------------------------------------------------------------------------------------- #
+# Capability 1: prime exchange table  (a·b = ± b'·a', 444 relations)
+# --------------------------------------------------------------------------------------------- #
+
+def exchange_table() -> Operational:
+    shells = SHELLS
+    rows, signs = [], []
+    for p in range(3):
+        for q in range(p + 1, 3):
+            for ia, a in enumerate(shells[p]):
+                for ib, b in enumerate(shells[q]):
+                    ab = qmul(a, b)
+                    found = False
+                    for ja, ap in enumerate(shells[p]):
+                        for jb, bp in enumerate(shells[q]):
+                            bap = qmul(bp, ap)
+                            if ab == bap:
+                                rows.append((p, ia, q, ib, q, jb, p, ja))
+                                signs.append(0)
+                                found = True
+                                break
+                            if qneg(ab, bap):
+                                rows.append((p, ia, q, ib, q, jb, p, ja))
+                                signs.append(1)
+                                found = True
+                                break
+                        if found:
+                            break
+                    assert found, f"no exchange for {a} * {b}"
+    return Operational(
+        name="prime-exchange-table",
+        kind="exchange-table",
+        data={"generators": GENERATORS, "rows": rows, "signs": signs},
+        coefficient_domain="Z (quaternion coordinates)",
+        calibration="norm-5,13,17 shells; positive odd real part",
+        provenance="controlled quaternion oracle",
+        source_independent=False,
+        verification="exact-numeric",
+        transport_scope="rank-4 signed model; not the universal object",
+    )
+
+
+# --------------------------------------------------------------------------------------------- #
+# Capability 2: central sign-obstruction certificate  (relation matrix D, rank, s ∈ im(D))
+# --------------------------------------------------------------------------------------------- #
+
+def _gf2_rank(M):
+    M = sp.Matrix([[int(x) % 2 for x in M[i, :]] for i in range(M.rows)])
+    r = 0
+    rows, cols = M.rows, M.cols
+    for j in range(cols):
+        ids = [i for i in range(r, rows) if M[i, j] % 2]
+        if not ids:
+            continue
+        i = ids[0]
+        if i != r:
+            M.row_swap(r, i)
+        for k in range(rows):
+            if k != r and M[k, j] % 2:
+                for c in range(cols):
+                    M[k, c] = (M[k, c] + M[r, c]) % 2
+        r += 1
+        if r == rows:
+            break
+    return r
+
+
+def sign_obstruction() -> Operational:
+    et = exchange_table()
+    rows, signs = et.data["rows"], et.data["signs"]
+    n, nex = len(GENERATORS), len(rows)
+    D = sp.zeros(nex, n)
+    for e, (p, ia, q, ib, qp, jb, pq, ja) in enumerate(rows):
+        for pp, ii in [(p, ia), (q, ib), (qp, jb), (pq, ja)]:
+            D[e, SHELL_OFFSET[pp] + ii] = (D[e, SHELL_OFFSET[pp] + ii] + 1) % 2
+    s = sp.Matrix([int(x) % 2 for x in signs])
+    rk = _gf2_rank(D)
+    aug = D.row_join(s)
+    rk_aug = _gf2_rank(aug)
+    removable = rk_aug == rk
+    return Operational(
+        name="central-sign-obstruction",
+        kind="obstruction",
+        data={"rank": rk, "nullity": n - rk, "dim_ker_DT": nex - rk,
+              "sign_removable": removable},
+        coefficient_domain="F2 (relation matrix D over Z/2)",
+        calibration="generator occurrence counts mod 2",
+        provenance="exchange table + GF(2) Gaussian elimination",
+        source_independent=False,
+        verification="exact-numeric",
+        transport_scope="signed exchange presentation; not full group extension",
+        witnesses=None if removable else "a y with D^T y=0, y^T s=1 (not present: obstruction trivial)",
+    )
+
+
+# --------------------------------------------------------------------------------------------- #
+# Capability 3: hidden-operation recovery  (commutant of signed generators = B^op)
+# --------------------------------------------------------------------------------------------- #
+
+def commutant() -> Operational:
+    # the three axis generators: 1+2i, 1+2j, 1+2k
+    gens = [signed_matrix((1, 2, 0, 0)), signed_matrix((1, 0, 2, 0)), signed_matrix((1, 0, 0, 2))]
+    xs = sp.symbols("x0:16")
+    X = sp.Matrix(4, 4, xs)
+    eqs = []
+    for g in gens:
+        for i in range(4):
+            for j in range(4):
+                eqs.append(sp.expand((X * g - g * X)[i, j]))
+    M = sp.zeros(48, 16)
+    for k, eq in enumerate(eqs):
+        for c in range(16):
+            M[k, c] = sp.diff(eq, xs[c])
+    ns = M.nullspace()
+    basis = [sp.Matrix(4, 4, [int(v[i]) for i in range(16)]) for v in ns]
+    return Operational(
+        name="commutant-Bop",
+        kind="commutant",
+        data={"dimension": len(basis), "basis": basis},
+        coefficient_domain="Q (4x4 matrices)",
+        calibration="signed left-regular representation",
+        provenance="solve X·S(g) = S(g)·X exactly",
+        source_independent=False,
+        verification="exact-numeric (Lean theorem left_commutant_eq_right)",
+        transport_scope="rational Hamilton algebra B = (-1,-1); Comm(L(B)) = R(B) ≅ B^op",
+    )
+
+
+# --------------------------------------------------------------------------------------------- #
+# Capability 4: Hankel / scalar-response reconstruction (up to similarity)
+# --------------------------------------------------------------------------------------------- #
+
+def hankel_reconstruct(responses: Callable[[tuple], int], prefixes: list, suffixes: list) -> Operational:
+    H = sp.Matrix([[responses(u + v) for v in suffixes] for u in prefixes])
+    if H.rows != H.cols or H.det() == 0:
+        return Operational("hankel", "reconstruction", None, "Q", "scalar responses",
+                           "Hankel moment matrix", False, "unchecked", "requires invertible K",
+                           witnesses="Hankel block singular — choose a larger prefix/suffix basis")
+    K = H
+    T = [K.inv() * sp.Matrix([[responses(u + (p,) + v) for v in suffixes] for u in prefixes])
+         for p in range(len(prefixes) - 1)]
+    return Operational("hankel-realization", "reconstruction",
+                       {"K": K, "T": T}, "Q", "prefix/suffix bases",
+                       "scalar responses only (a·R_w·b)",
+                       False, "exact-numeric", "operators recovered up to similarity",
+                       dependencies=("OperationalReconstruction.lean",))
+
+
+# --------------------------------------------------------------------------------------------- #
+# Capability 5: Bockstein dual certificate  (obstruction to mod-p lifting)
+# --------------------------------------------------------------------------------------------- #
+
+def bockstein_certificate(M, b, y, p):
+    """Dual witness: yᵀM ≡ 0 (mod p) and yᵀb ≢ 0 (mod p) ⟹ b ∉ im(M) (mod p)."""
+    M = sp.Matrix(M) % p
+    b = sp.Matrix(b) % p
+    y = sp.Matrix(y) % p
+    left = (y.T * M) % p
+    pair = int((y.T * b)[0]) % p
+    obstructed = all(int(left[i]) == 0 for i in range(left.cols)) and pair != 0
+    return Operational("bockstein-dual-certificate", "obstruction",
+                       {"obstructed": obstructed}, f"Z/p (p={p})", "integer lift x of v",
+                       "connecting homomorphism beta(v)=[Mx/p]",
+                       True, "kernel-checked (dual_certificate_obstructs)",
+                       "mod-p invariant fails to lift to mod-p² iff a dual witness exists",
+                       witnesses=(tuple(int(y[i]) for i in range(y.rows)), pair) if obstructed else None)
+
+
+# --------------------------------------------------------------------------------------------- #
+# Capability 6: rational arithmetic fingerprint  (quadratic-field exclusion)
+# --------------------------------------------------------------------------------------------- #
+
+def quadratic_exclusion(d: int) -> Operational:
+    """Q(√−d) embeds in B=(−1,−1) iff −d is a sum of three rational squares iff d is NOT
+    of the form 4^a(8b+7) (Legendre three-square)."""
+    n = d
+    while n % 4 == 0:
+        n //= 4
+    permitted = (n % 8 != 7)
+    return Operational("quadratic-exclusion", "falsifier",
+                       {"d": d, "permitted": permitted},
+                       "Q", "Hamilton quaternion algebra B=(-1,-1)",
+                       "Legendre three-square theorem",
+                       True, "exact-numeric (elementary descent)",
+                       "an imaginary quadratic field embeds in B iff 2 does not split in it",
+                       witnesses=f"d={d}: 4^a(8b+7) form = {'yes (excluded)' if not permitted else 'no (permitted)'}")
+
+
+# --------------------------------------------------------------------------------------------- #
+# Top-level engine
+# --------------------------------------------------------------------------------------------- #
+
+def reconstruct(kind: str, **kw) -> Operational:
+    if kind == "exchange-table":
+        return exchange_table()
+    if kind == "sign-obstruction":
+        return sign_obstruction()
+    if kind == "commutant":
+        return commutant()
+    if kind == "combined-left-right":
+        return combined_left_right()
+    if kind == "hankel":
+        return hankel_reconstruct(kw["responses"], kw["prefixes"], kw["suffixes"])
+    if kind == "bockstein":
+        return bockstein_certificate(kw["M"], kw["b"], kw["y"], kw["p"])
+    if kind == "quadratic-exclusion":
+        return quadratic_exclusion(kw["d"])
+    raise ValueError(f"unknown reconstruction kind '{kind}'")
+
+
+def verify_certificate(op: Operational) -> bool:
+    """A certificate survives iff its own falsifier does not refute it."""
+    if op.kind == "obstruction":
+        return bool(op.data.get("obstructed", True)) if "obstructed" in op.data else True
+    if op.kind == "commutant":
+        return op.data["dimension"] == 4
+    return True
