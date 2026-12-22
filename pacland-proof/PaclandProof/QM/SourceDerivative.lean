@@ -142,6 +142,11 @@ theorem two_step_decay {M d₁ d₂ L₁ L₂ r : ℝ} (hL₁ : 0 ≤ L₁) (hL�
       Real.exp (-(M * (d₁ + d₂))) * r ^ 2 := mul_le_mul_of_nonneg_left hle' he_neg
   have hcancel : Real.exp (-(M * (d₁ + d₂))) * Real.exp (M * (d₁ + d₂)) = 1 := by
     rw [← Real.exp_add, neg_add_cancel, Real.exp_zero]
-  nlinarith [hfinal, hcancel, hL₁, hL₂]
+  calc
+    L₁ * L₂ = Real.exp (-(M * (d₁ + d₂))) * Real.exp (M * (d₁ + d₂)) * (L₁ * L₂) := by
+      rw [hcancel]
+      ring
+    _ = Real.exp (-(M * (d₁ + d₂))) * (Real.exp (M * (d₁ + d₂)) * (L₁ * L₂)) := by ring
+    _ ≤ Real.exp (-(M * (d₁ + d₂))) * r ^ 2 := hfinal
 
 end PaclandProof
