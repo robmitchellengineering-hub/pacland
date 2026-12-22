@@ -201,4 +201,11 @@ theorem two_step_decay {M d₁ d₂ L₁ L₂ r : ℝ} (hL₁ : 0 ≤ L₁) (hL�
     _ = Real.exp (-(M * (d₁ + d₂))) * (Real.exp (M * (d₁ + d₂)) * (L₁ * L₂)) := by ring
     _ ≤ Real.exp (-(M * (d₁ + d₂))) * r ^ 2 := hfinal
 
+/-- **The n-step kernel power (recursive).** `powKernel L 0 = identity`, `powKernel L (n+1) x z =
+Σ_y powKernel L n x y · L y z` — the matrix power of the transfer kernel. -/
+def powKernel {ι : Type*} [Fintype ι] (L : ι → ι → ℝ) (n : ℕ) (x z : ι) : ℝ :=
+  match n with
+  | 0 => if x = z then 1 else 0
+  | n + 1 => ∑ y, powKernel L n x y * L y z
+
 end PaclandProof
