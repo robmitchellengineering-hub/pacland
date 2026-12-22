@@ -326,4 +326,28 @@ theorem contraction_of_chord_separation {s t x δ : ℝ} (hs : 0 < s) (ht : 0 < 
   have hneg : -(s * x) ≤ -(s * (δ / t)) := by nlinarith [hxδ, hs]
   exact (Real.exp_le_exp.mpr hneg)
 
+/-- **The weighted defect (the §22.4 family generalization).** For a finite family of compatible
+unitaries `exp(i·t_j·x)` with nonnegative weights `w_j`, the weighted defect
+`K(x) = Σ_j w_j·‖exp(i·t_j·x) − 1‖²` obeys `K(x) ≤ (Σ_j w_j·t_j²)·x²` — a quadratic-form bound
+obtained by summing the per-term `chord_le_arc`. So a family of partial views constrains the spectral
+value `x` even where a single unitary does not. (This does NOT by itself escape the Sato–Tate
+falsifier of §23.4: for Frobenius powers the weighted defect is still `∝ θ²`, so it is not uniformly
+bounded away from 0 as `θ → 0`.) -/
+theorem weighted_defect_le {ι : Type*} [Fintype ι] (w t : ι → ℝ) (x : ℝ) (hw : ∀ j, 0 ≤ w j) :
+    (∑ j, w j * ‖Complex.exp (↑(t j * x) * Complex.I) - 1‖^2) ≤ (∑ j, w j * (t j)^2) * x^2 := by
+  have hchord : ∀ j, ‖Complex.exp (↑(t j * x) * Complex.I) - 1‖^2 ≤ (t j)^2 * x^2 := by
+    intro j
+    have h := chord_le_arc (t := t j) (x := x)
+    have hsq : ‖Complex.exp (↑(t j * x) * Complex.I) - 1‖^2 ≤ (|t j| * |x|)^2 := by
+      nlinarith [h, norm_nonneg (Complex.exp (↑(t j * x) * Complex.I) - 1),
+        mul_nonneg (abs_nonneg (t j)) (abs_nonneg x)]
+    simpa [sq_abs, mul_pow] using hsq
+  calc
+    (∑ j, w j * ‖Complex.exp (↑(t j * x) * Complex.I) - 1‖^2)
+        ≤ ∑ j, w j * ((t j)^2 * x^2) := by
+          exact Finset.sum_le_sum (fun j _ => mul_le_mul_of_nonneg_left (hchord j) (hw j))
+    _ = (∑ j, w j * (t j)^2) * x^2 := by
+          rw [Finset.sum_mul]
+          simp [mul_assoc, mul_left_comm, mul_comm]
+
 end PaclandProof
