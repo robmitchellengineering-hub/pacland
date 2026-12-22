@@ -54,6 +54,7 @@ import PaclandProof.NumberGeometry
 import PaclandProof.MotivicSpectralGap
 import PaclandProof.RelationalReconstruction
 import PaclandProof.HeckeCoercivity
+import PaclandProof.PrimeNormQuaternion
 import PaclandProof.ClosedWalkTrace
 import PaclandProof.QM.CayleyMatching
 import PaclandProof.QM.MajoranaGap
