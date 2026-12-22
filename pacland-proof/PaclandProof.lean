@@ -56,6 +56,7 @@ import PaclandProof.RelationalReconstruction
 import PaclandProof.HeckeCoercivity
 import PaclandProof.PrimeNormQuaternion
 import PaclandProof.MixedWordReconstruction
+import PaclandProof.BocksteinObstruction
 import PaclandProof.ClosedWalkTrace
 import PaclandProof.QM.CayleyMatching
 import PaclandProof.QM.MajoranaGap
