@@ -64,6 +64,7 @@ import PaclandProof.CommutantReconstruction
 import PaclandProof.IntegralCertificates
 import PaclandProof.TraceReconstruction
 import PaclandProof.PrimeArithmetic
+import PaclandProof.OperationalDuality
 import PaclandProof.ClosedWalkTrace
 import PaclandProof.QM.CayleyMatching
 import PaclandProof.QM.MajoranaGap
