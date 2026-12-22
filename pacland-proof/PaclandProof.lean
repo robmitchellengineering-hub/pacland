@@ -57,6 +57,7 @@ import PaclandProof.HeckeCoercivity
 import PaclandProof.PrimeNormQuaternion
 import PaclandProof.MixedWordReconstruction
 import PaclandProof.BocksteinObstruction
+import PaclandProof.ExcursionComparison
 import PaclandProof.OperationalReconstruction
 import PaclandProof.SignedQuaternion
 import PaclandProof.CommutantReconstruction
