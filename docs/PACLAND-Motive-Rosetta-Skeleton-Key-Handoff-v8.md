@@ -659,3 +659,15 @@ All three describe the SAME object — the quaternion algebra `B_{3,∞}` ramifi
 independent data. This certifies **joint faithfulness at one place**; the general **uniqueness**
 (that the four shadows jointly determine the object, not merely that they are consistent at p=3) is
 the remaining rung — the explicit triple-tensor match across all shadows.
+
+### 23.18 Joint uniqueness certified at the toy level (round 5, kernel-checked)
+**Status:** kernel-checked (PR #763 `ShadowUniqueness.four_constraints_force_identity`); item 5 complete; H OPEN.
+
+The Tannakian mechanism is now certified, not assumed: `four_constraints_force_identity` proves the
+four shadows — metric (second column orthonormal against fixed `e₁,e₃`, unit norm), volume
+(`det = 1`), fixed `e₁`, fixed `e₃` — jointly force `M = I`. No three suffice: the reflection
+`diag(1,−1,1)` satisfies metric + `e₁` + `e₃` but has `det = −1` (the volume shadow rejects it).
+So the four-shadow reconstruction is jointly exact at the toy level, and the three independent
+shadows (trace Gram/triple tensor, cup product, CM Frobenius) are coupled at `p = 3` by
+`(−1/3) = −1`. This completes the directive's items 1–8; the identification of H itself is a
+deeper objective and remains OPEN.
