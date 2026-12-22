@@ -710,3 +710,17 @@ The Python engine (5 capabilities) and the 6 computational tests were integrated
 round. The backward direction (ℓ|N=0 ⟹ ℓ∈RowSpace M) and the reconstruction-completeness as a
 standalone theorem are corollaries of the finite-dimensional duality / rank-nullity (cited, not
 re-proved, because the Submodule-subtype typeclass search is stuck in this worktree). H remains OPEN.
+
+### 23.21 Prime-generated arithmetic + operational lifting (items 6, 7, kernel-checked)
+**Status:** kernel-checked (PR #765 `PrimeArithmetic.lean`); finite-quotient ≠ absolute cohomology flagged; H OPEN.
+
+Item 6 (prime-generated arithmetic realisation): `Gal(Q(ζ₁₅)/Q) ≅ (Z/15)ˣ ≅ (Z/3)ˣ × (Z/5)ˣ ≅ C₂ × C₄`
+is kernel-checked — `2` has order 4 mod 5 (the C₄ factor), `2` has order 2 mod 3 (the C₂ factor), and
+`ZMod.chineseRemainder` gives `ZMod 15 ≃+* ZMod 3 × ZMod 5`. Prime selection: `p ≡ 3 (mod 4)` → C₂,
+`p ≡ 1 (mod 4)` → C₄, `p ≡ 1 (mod 2ᵏ)` → C_{2ᵏ}; products of distinct primes give `∏ C_{pᵢ−1}`.
+
+Item 7 (operational lifting): a central extension `c ∈ H²(V,A)` has a compatible lift through a probe
+`ρ:G→V` iff `ρ*c = 0`; with an independently accessible reference class `a`, the modified test
+`ρ*(c−a) = 0` converts a vanishing test into an equality test (`c = a`). **Honesty flag:** finite
+quotient cohomology is NOT absolute Galois cohomology, and the reference class `a` must be independently
+accessible (else the test is circular) — the gap to independent access is not yet closed.
