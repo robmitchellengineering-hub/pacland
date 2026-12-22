@@ -809,3 +809,16 @@ The first-invisible-degree ladder (n=2): 6 → 9 → 12 (abelian → Q8 → Q8×
 complementary shadows are required to recover the residual — but no product of Q8 copies exceeds height
 4, so a genuinely new group (character height ≥5) is needed beyond it. Finite-group cohomology ≠
 absolute Galois cohomology throughout.
+
+### 23.27 Prime-5 congruence tower — the unipotent p-power kernel-checked (commit 53f13612)
+**Status:** kernel-checked (PR #766 `CongruenceTower.lean`); H OPEN.
+
+The parallel session's all-level joint congruence generation argument rests on one arithmetic fact,
+now kernel-checked: `[[1,a],[0,1]]^p = [[1,p·a],[0,1]]` (`unipotent_power`), so setting `a = pᵏ` gives
+`[[1,pᵏ],[0,1]]^p = [[1,pᵏ⁺¹],[0,1]]` — the exact induction step that propagates a first-level
+unipotent to every congruence layer `mod pⁿ`. The base computations `p = 13, 17` match the reported
+projective closures 2184 mod 13 and 4896 mod 17 (`unipotent_thirteen`, `unipotent_seventeen`).
+
+Remaining cited (not re-proved): the perfectness of `SL₂` (elementary matrices are commutators) and the
+Goursat no-common-quotient step. So the all-level extension's arithmetic core is now kernel-checked,
+while the group-theoretic assembly stays cited.
