@@ -259,4 +259,26 @@ theorem powKernel_weighted_decay {ι : Type*} [Fintype ι] [Nonempty ι] [Decida
       (Finset.mem_univ y)
   exact le_trans hpt hrow
 
+/-- **The unweighted n-step decay (R27, geometric consequence).** `Lⁿ(x,y) ≤ exp(−M·d(x,y))·rⁿ` —
+the physical-diameter clustering of the n-step kernel power. -/
+theorem powKernel_decay {ι : Type*} [Fintype ι] [Nonempty ι] [DecidableEq ι]
+    {M r : ℝ} (hM : 0 ≤ M) (hr : 0 ≤ r)
+    {d : ι → ι → ℝ} (hd_refl : ∀ x, d x x = 0) (hd : ∀ x y z, d x z ≤ d x y + d y z)
+    {L : ι → ι → ℝ} (hL : ∀ x y, 0 ≤ L x y)
+    (hstep : ∀ x, ∑ y, Real.exp (M * d x y) * L x y ≤ r) :
+    ∀ n x y, powKernel L n x y ≤ Real.exp (-(M * d x y)) * r ^ n := by
+  intro n x y
+  have hpt := powKernel_weighted_decay hM hr hd_refl hd hL hstep n x y
+  have hexp_pos : 0 ≤ Real.exp (-(M * d x y)) := (Real.exp_pos _).le
+  have h1 : Real.exp (-(M * d x y)) * (Real.exp (M * d x y) * powKernel L n x y) ≤
+      Real.exp (-(M * d x y)) * r ^ n := mul_le_mul_of_nonneg_left hpt hexp_pos
+  have hcancel : Real.exp (-(M * d x y)) * Real.exp (M * d x y) = 1 := by
+    rw [← Real.exp_add, neg_add_cancel, Real.exp_zero]
+  calc
+    powKernel L n x y = Real.exp (-(M * d x y)) * Real.exp (M * d x y) * powKernel L n x y := by
+      rw [hcancel]
+      ring
+    _ = Real.exp (-(M * d x y)) * (Real.exp (M * d x y) * powKernel L n x y) := by ring
+    _ ≤ Real.exp (-(M * d x y)) * r ^ n := h1
+
 end PaclandProof
