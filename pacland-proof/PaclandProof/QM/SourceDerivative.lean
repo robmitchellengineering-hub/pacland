@@ -99,4 +99,22 @@ theorem weighted_step_decay {M dxy Lxy r : ℝ} (hM : 0 ≤ M) (hdxy : 0 ≤ dxy
     rw [← Real.exp_add, neg_add_cancel, Real.exp_zero]
   nlinarith [h1, h2, hLxy]
 
+/-- **Source derivative, first moment (R26).** For a finite source expansion, the derivative at `s = 0`
+of `Σᵢ μᵢ·exp(s·Fᵢ)` is `Σᵢ μᵢ·Fᵢ` — the source derivative equals the mean. This is the first half of
+the cumulant identity: the mixed second derivative of `log` then gives the covariance. -/
+theorem source_derivative_mean {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (μ F : ι → ℝ) :
+    HasDerivAt (fun s : ℝ => ∑ i, μ i * Real.exp (s * F i)) (∑ i, μ i * F i) 0 := by
+  have hsum : HasDerivAt (fun s : ℝ => ∑ i, μ i * Real.exp (s * F i))
+      (∑ i, μ i * (F i)) 0 := by
+    refine HasDerivAt.sum (fun i _ => ?_)
+    have h_inner : HasDerivAt (fun s : ℝ => s * F i) (F i) 0 := by
+      simpa using (hasDerivAt_id (0 : ℝ)).mul_const (F i)
+    have h_exp : HasDerivAt (fun s : ℝ => Real.exp (s * F i)) (Real.exp 0 * F i) 0 :=
+      (Real.hasDerivAt_exp (0 : ℝ)).comp 0 h_inner
+    have h_exp' : HasDerivAt (fun s : ℝ => Real.exp (s * F i)) (F i) 0 := by
+      simpa [Real.exp_zero] using h_exp
+    exact h_exp'.const_mul (μ i)
+  simpa using hsum
+
 end PaclandProof
