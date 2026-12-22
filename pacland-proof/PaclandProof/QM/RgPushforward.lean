@@ -73,4 +73,41 @@ theorem block_sum_invariant (G : Type*) [Group G] [Fintype G] [DecidableEq G] (n
   symm
   exact Equiv.sum_comp (blockCoordEquiv G n).symm f
 
+/-- **The finite-group block-spin effective action** — the counting-measure (finite-group) instance of
+`RgFlow.blockSpinPairEffectiveAction`: `S'(V) = −log Σ_w exp(−β·S(V·w⁻¹, w))`, the honest Gibbs
+pushforward with the `∫ dμ` replaced by the finite sum. -/
+noncomputable def blockSpinPairEffectiveActionFinite {G : Type*} [Group G] [Fintype G] [DecidableEq G]
+    (S : G → G → ℝ) (β : ℝ) : G → ℝ :=
+  fun V => -Real.log (∑ w : G, Real.exp (-β * S (V * w⁻¹) w))
+
+/-- **Exponentiating the effective action recovers the fiber mass.** `exp(−S'(V)) = Σ_w exp(−β·S(V·w⁻¹, w))`
+— the `−log` in the effective action is exactly inverted by `exp`. -/
+theorem blockSpinPairEffectiveActionFinite_exp {G : Type*} [Group G] [Fintype G] [DecidableEq G]
+    [Nonempty G] (S : G → G → ℝ) (β : ℝ) (V : G) :
+    Real.exp (-(blockSpinPairEffectiveActionFinite S β V)) =
+      ∑ w : G, Real.exp (-β * S (V * w⁻¹) w) := by
+  unfold blockSpinPairEffectiveActionFinite
+  have hpos : 0 < ∑ w : G, Real.exp (-β * S (V * w⁻¹) w) :=
+    Finset.sum_pos (fun w _ => Real.exp_pos _) Finset.univ_nonempty
+  rw [neg_neg]
+  exact Real.exp_log hpos
+
+/-- **The finite-group partition-function equality via the Gibbs pushforward (R37).** The fine
+partition function `Σ_{(U0,U1)} exp(−β·S(U0,U1))` equals the coarse partition function
+`Σ_V exp(−S'(V))` where `S' = blockSpinPairEffectiveActionFinite` — the exact RG step, matching
+`RgFlow.blockSpinPairEffectiveAction` on the counting measure. -/
+theorem finite_partition_equal (G : Type*) [Group G] [Fintype G] [DecidableEq G] [Nonempty G]
+    (S : G → G → ℝ) (β : ℝ) :
+    (∑ p : G × G, Real.exp (-β * S p.1 p.2)) =
+      ∑ V : G, Real.exp (-(blockSpinPairEffectiveActionFinite S β V)) := by
+  calc
+    (∑ p : G × G, Real.exp (-β * S p.1 p.2))
+        = ∑ p : G × G, Real.exp (-β * S (p.1 * p.2⁻¹) p.2) := by
+          exact rg_sum_invariant G (fun p => Real.exp (-β * S p.1 p.2))
+    _ = ∑ V : G, ∑ w : G, Real.exp (-β * S (V * w⁻¹) w) := by
+          rw [Finset.sum_product]
+    _ = ∑ V : G, Real.exp (-(blockSpinPairEffectiveActionFinite S β V)) := by
+          refine Finset.sum_congr rfl (fun V _ => ?_)
+          rw [blockSpinPairEffectiveActionFinite_exp G S β V]
+
 end PaclandProof
