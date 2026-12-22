@@ -739,3 +739,20 @@ Together with the forward direction (`row_space_property_uniquely_determined`) a
 theorem (PR #764), this completes the operational-knowledge rung: a linear property is uniquely
 determined by the observation `Mc = b` iff it vanishes on the ambiguity `N = ker M`, iff it lies in the
 row space of `M` — all kernel-checked.
+
+### 23.23 The operational engine applied across the tower (item 9)
+**Status:** integrated (PR #765 `tower_application` capability); H OPEN.
+
+The operational-knowledge classifier is now applied to the existing tower rungs, with explicit tiers:
+- **central sign — RECONSTRUCTED:** `s ∈ im(D)` (`sign_removable=True`), so by the operational
+  knowledge criterion the sign lies in `RowSpace(D)` and is uniquely determined by the exchange
+  observations.
+- **commutant dim 4, center = scalars, norm multiplicativity — RECONSTRUCTED:** kernel-checked
+  (`left_commutant_eq_right`, `center_is_scalars`, `quaternion_normSq_mul`).
+- **full 4×4 signed matrix `S(qr)=S(q)S(r)` — OBSTRUCTED:** the known ring-normalisation tooling gap,
+  not yet kernel-checked.
+
+This is the first application of the information-gain / operational-knowledge machinery to classify
+which tower properties are operationally available; the remaining OBSTRUCTED property (the full signed
+4×4 representation) is the concrete next target for a complementary observation, not another same-type
+probe.
