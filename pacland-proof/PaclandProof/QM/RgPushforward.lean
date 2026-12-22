@@ -110,4 +110,41 @@ theorem finite_partition_equal (G : Type*) [Group G] [Fintype G] [DecidableEq G]
           refine Finset.sum_congr rfl (fun V _ => ?_)
           rw [blockSpinPairEffectiveActionFinite_exp G S β V]
 
+/-- **The single-pair symbolic lift (S∘section).** The canonical section `σ(V) = (V, 1)` — this is the
+per-pair restriction of `RgFlow.blockSpinEffectiveAction`: S evaluated at the section, NOT the Gibbs
+fiber integral. The two constructions genuinely differ. -/
+def blockSpinSymbolicSingle {G : Type*} [One G] (S : G → G → ℝ) : G → ℝ :=
+  fun V => S V 1
+
+@[simp] theorem blockSpinSymbolicSingle_apply {G : Type*} [One G] (S : G → G → ℝ) (V : G) :
+    blockSpinSymbolicSingle S V = S V 1 := rfl
+
+/-- **The obstruction falsifier: the symbolic lift is NOT the Gibbs pushforward (R36).** On any
+2-element group, the constant action `S ≡ 1` gives symbolic value `S(1,1) = 1`, while the Gibbs
+pushforward is `−log Σ_w exp(0) = −log 2 ≠ 1`. So `blockSpinEffectiveAction` (S∘section) and the
+honest fiber integral disagree — the induced interaction is real, not absorbed by the section. -/
+theorem symbolic_ne_gibbs_constant (G : Type*) [Group G] [Fintype G] [DecidableEq G] [Nonempty G]
+    (hcard : Fintype.card G = 2) :
+    blockSpinSymbolicSingle (fun _ _ => (1 : ℝ)) (1 : G) ≠
+      blockSpinPairEffectiveActionFinite (fun _ _ => (1 : ℝ)) 0 (1 : G) := by
+  have hRHS : blockSpinPairEffectiveActionFinite (fun _ _ => (1 : ℝ)) 0 (1 : G) = -Real.log 2 := by
+    unfold blockSpinPairEffectiveActionFinite
+    have hsum : (∑ w : G, Real.exp (-(0 : ℝ) * (1 : ℝ))) = (2 : ℝ) := by
+      have h : (∑ w : G, Real.exp (-(0 : ℝ) * (1 : ℝ))) = ∑ w : G, (1 : ℝ) := by
+        refine Finset.sum_congr rfl (fun w _ => ?_)
+        simp [Real.exp_zero]
+      rw [h, Finset.sum_const, nsmul_eq_mul]
+      simp [hcard]
+    rw [hsum]
+    simp
+  intro h
+  have h' : (1 : ℝ) = -Real.log 2 := by
+    simpa [blockSpinSymbolicSingle, hRHS] using h
+  have hlog : 0 < Real.log 2 := Real.log_pos (by norm_num : (1 : ℝ) < 2)
+  have hlt : -Real.log 2 < (1 : ℝ) := by
+    have : -Real.log 2 < 0 := neg_neg_of_pos hlog
+    linarith
+  rw [← h'] at hlt
+  exact (lt_irrefl (1 : ℝ)) hlt
+
 end PaclandProof
