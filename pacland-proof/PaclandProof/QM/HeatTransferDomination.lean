@@ -35,11 +35,11 @@ theorem heat_transfer_domination_scalar {t c k : ℝ} (ht : 0 < t) (hk : 0 < k) 
     have ha : 0 ≤ (k * c) / 2 := div_nonneg (mul_nonneg (le_of_lt hk) hc) (by norm_num)
     have hb : 0 ≤ 1 - (k * c) / 2 := by nlinarith [hkc]
     have hab : (k * c) / 2 + (1 - (k * c) / 2) = 1 := by ring
-    have hcomb : ((k * c) / 2) * (-(2 * t / k)) + (1 - (k * c) / 2) * (0 : ℝ) = -(t * c) := by
+    have hprod : k * c / 2 * (2 * t / k) = t * c := by
       field_simp [hk.ne']
       ring
     have hconv : Real.exp (-(t * c)) ≤ ((k * c) / 2) * Real.exp (-(2 * t / k)) + (1 - (k * c) / 2) := by
-      simpa [Real.exp_zero, mul_zero, add_zero, hcomb] using
+      simpa [Real.exp_zero, mul_zero, add_zero, hprod] using
         (convexOn_exp.2 (Set.mem_univ (-(2 * t / k))) (Set.mem_univ (0 : ℝ)) ha hb hab)
     have hgoal : 1 - Real.exp (-(t * c)) ≥ (k * c) / 2 * (1 - Real.exp (-(2 * t / k))) := by
       nlinarith
@@ -47,7 +47,11 @@ theorem heat_transfer_domination_scalar {t c k : ℝ} (ht : 0 < t) (hk : 0 < k) 
   · -- monotonicity case: 2 ≤ k·c
     have hmin : min (k * c) 2 = 2 := min_eq_right (by nlinarith [hkc])
     rw [hmin]
-    have hmono : -(t * c) ≤ -(2 * t / k) := by nlinarith [hkc, ht, hk]
+    have hkc' : 2 ≤ k * c := le_of_lt (not_le.mp hkc)
+    have hmono : -(t * c) ≤ -(2 * t / k) := by
+      rw [neg_le_neg_iff]
+      rw [div_le_iff₀ hk]
+      nlinarith [hkc', ht]
     have hexp : Real.exp (-(t * c)) ≤ Real.exp (-(2 * t / k)) := Real.exp_le_exp.mpr hmono
     have hres : 1 - Real.exp (-(2 * t / k)) ≤ 1 - Real.exp (-(t * c)) := by nlinarith [hexp]
     simpa using hres
