@@ -403,3 +403,30 @@ explicit arithmetic–gauge comparison that provides structure beyond the Froben
 graded/supertrace sector identification, or an actual construction of the common generator `D` and
 the centred Wilson sector. H stays OPEN; this is the honest limit of the scalar investigation, not a
 proof.
+
+### 23.6 Hecke–Satake correspondence as the arithmetic coercivity layer (§22.5 item 3, concrete candidate)
+**Status:** two elementary reductions kernel-checked (PR #746); the Ramanujan bound is a cited theorem; the Wilson comparison is OPEN. Not a competing architecture — it supplies the missing §22.5 operator-level structure.
+
+The Sato–Tate falsifier (§23.4) rules out any scalar function of the bare Frobenius spectrum. The
+Hecke–Satake candidate supplies a **correspondence algebra** instead: for a `(q+1)`-regular Ramanujan
+graph the normalised adjacency `M` has nontrivial upper bound `2√q/(q+1)`, so `I−M` has gap
+`(√q−1)²/(q+1) > 0` independent of the tempered Satake phases (it comes from correspondence geometry
++ normalisation, not arc separation). Kernel-checked in `HeckeCoercivity.lean`:
+`ramanujan_gap_pos` (`(√q−1)²/(q+1) > 0` for `q>1`) and `gap_of_ramanujan_bound`
+(`|l| ≤ 2√q/(q+1) ⟹ 1−l ≥ (√q−1)²/(q+1)`).
+
+**Reconciliation with §22.5:** this is the *arithmetic side* of the operator-level comparison, not a
+new ledger. The decisive comparison remains
+`⟨v,(I−T_a)v⟩ ≥ b(a)·⟨J_a v,(I−M)J_a v⟩` with `T_a` the vacuum-normalised Wilson transfer, `J_a` a
+norm-preserving identification of the centred sector with a nontrivial arithmetic sector. The
+Ramanujan gap supplies the *right-hand* coercivity; the *left-hand* comparison, the geometric-Satake
+(tensor-representation) identification, the Langlands-dual group choice, and the continuum scaling
+(with positive `liminf b(a)/a` and volume uniformity) are all OPEN.
+
+**Falsifiers registered (the five):** (1) identical marginals but different relational gaps; (2)
+finite-dimensional relational gaps tending to zero; (3) wrong identification of the common commutant
+with the physical vacuum; (4) KK-equivalent operators with different numerical gaps (ordinary
+KK-equivalence is insufficient — it does not preserve gaps; a supertrace can conceal states by
+cancellation); (5) arithmetic coercivity without a justified Wilson comparison. H stays OPEN until
+the comparison is constructed; finite graph expansion is not continuum Yang–Mills, and tensor
+equivalence does not imply dynamical equivalence.
