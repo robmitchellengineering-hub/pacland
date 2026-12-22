@@ -109,11 +109,10 @@ theorem source_derivative_mean {ι : Type*} [Fintype ι]
     intro i
     have h_inner : HasDerivAt (fun s : ℝ => s * F i) (F i) 0 := by
       simpa using (hasDerivAt_id (0 : ℝ)).mul_const (F i)
-    have h_exp : HasDerivAt (fun s : ℝ => Real.exp (s * F i)) (Real.exp 0 * F i) 0 := by
-      simpa [zero_mul] using HasDerivAt.comp (0 : ℝ) (Real.hasDerivAt_exp (0 * F i)) h_inner
-    have h_exp' : HasDerivAt (fun s : ℝ => Real.exp (s * F i)) (F i) 0 := by
-      simpa [Real.exp_zero] using h_exp
-    exact h_exp'.const_mul (μ i)
+    have h_exp : HasDerivAt (fun s : ℝ => Real.exp (s * F i)) (F i) 0 := by
+      simpa [zero_mul, Real.exp_zero] using
+        HasDerivAt.comp (0 : ℝ) (Real.hasDerivAt_exp (0 * F i)) h_inner
+    exact h_exp.const_mul (μ i)
   convert HasDerivAt.sum (fun i (_ : i ∈ (Finset.univ : Finset ι)) => h_term i) using 1
   · ext s
     simp [Finset.sum_apply]
