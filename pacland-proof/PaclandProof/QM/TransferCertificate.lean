@@ -78,7 +78,8 @@ theorem certificate_polynomial_excludes {z c : ℝ} (hc : 0 ≤ c) (hz1 : z ≤ 
   · right
     exact hz
   · left
-    have h1zpos : 0 < 1 - z := by nlinarith [hz1, hz]
+    have hzlt1 : z < 1 := lt_of_le_of_ne hz1 hz
+    have h1zpos : 0 < 1 - z := by nlinarith [hzlt1]
     have h1cz : 0 ≤ 1 - c - z := nonneg_of_mul_nonneg_right h h1zpos
     nlinarith
 
