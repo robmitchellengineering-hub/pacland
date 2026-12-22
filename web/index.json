@@ -123,6 +123,13 @@
    "title": "The infinite-dimensional issue \u2014 what the engine must find"
   },
   {
+   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/INTERACTING-THERMAL-ESTIMATE.md",
+   "kind": "doc",
+   "path": "docs/INTERACTING-THERMAL-ESTIMATE.md",
+   "summary": "Recovered from the separate Yang\u2013Mills stream (not the motive handover v50). Sources: PACLAND-Morning-Addendum-2026-12-22.md, PACLAND-6.3-Morning-Handoff-2026-12-22.md\u2026",
+   "title": "Interacting thermal estimate \u2014 recovered record (22 Dec 2026)"
+  },
+  {
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/INTERCHANGE-99PCT.md",
    "kind": "doc",
    "path": "docs/INTERCHANGE-99PCT.md",
@@ -450,6 +457,13 @@
    "path": "docs/WIGHTMAN-AXIOMS-STATUS.md",
    "summary": "Authoritative record of where the full W0\u2013W6 stand. All claims are kernel-checked (9206 jobs, no sorry/admit/axiom). The single source of truth is WightmanAxiomsFull.lean.",
    "title": "Wightman Axioms \u2014 Status (the honest boundary)"
+  },
+  {
+   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/YM-MILLENNIUM-STATEMENT.md",
+   "kind": "doc",
+   "path": "docs/YM-MILLENNIUM-STATEMENT.md",
+   "summary": "Single, quotable statement of the kernel-checked boundary. Elaboration and every theorem name live in [PROOF-MAP.md](PROOF-MAP.md), [WIGHTMAN-AXIOMS-STATUS.md](WIGHTMAN-AXIOMS-STATUS.md)\u2026",
+   "title": "The Yang\u2013Mills Millennium problem \u2014 the unambiguous statement"
   },
   {
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/ads-cft-plan.md",
