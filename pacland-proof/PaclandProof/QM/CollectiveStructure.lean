@@ -40,7 +40,7 @@ theorem submodular_union_bound {ι : Type*} [DecidableEq ι]
     (r : Finset ι → ℝ) (hr0 : r ∅ = 0)
     (hsub : ∀ ⦃S T⦄, S ⊆ T → ∀ j, r (insert j T) - r T ≤ r (insert j S) - r S)
     (S O : Finset ι) :
-    r (O ∪ S) - r S ≤ ∑ j in O, (r (insert j S) - r S) := by
+    r (O ∪ S) - r S ≤ ∑ j ∈ O, (r (insert j S) - r S) := by
   classical
   induction O using Finset.induction_on with
   | empty => simp
@@ -52,9 +52,9 @@ theorem submodular_union_bound {ι : Type*} [DecidableEq ι]
           simp [insert_union]
         _ = (r (insert a (O ∪ S)) - r (O ∪ S)) + (r (O ∪ S) - r S) := by ring
         _ ≤ (r (insert a S) - r S) + (r (O ∪ S) - r S) := by nlinarith [hsub_a]
-        _ ≤ (r (insert a S) - r S) + (∑ j in O, (r (insert j S) - r S)) := by
+        _ ≤ (r (insert a S) - r S) + (∑ j ∈ O, (r (insert j S) - r S)) := by
           nlinarith [ih]
-        _ = ∑ j in insert a O, (r (insert j S) - r S) := by
+        _ = ∑ j ∈ insert a O, (r (insert j S) - r S) := by
           rw [Finset.sum_insert haO, add_comm]
 
 end PaclandProof
