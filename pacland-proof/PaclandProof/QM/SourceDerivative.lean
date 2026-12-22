@@ -166,7 +166,7 @@ theorem covariance_polarization {ι : Type*} [Fintype ι]
     simp [Finset.sum_add_distrib, mul_add]
   have h4 : (∑ i, μ i * (F i - G i)) = (∑ i, μ i * F i) - (∑ i, μ i * G i) := by
     simp [Finset.sum_sub_distrib, mul_sub]
-  dsimp only
+  simp only [mul_assoc]
   rw [h1, h2, h3, h4]
   ring
 
