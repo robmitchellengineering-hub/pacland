@@ -31,4 +31,30 @@ theorem collective_obstruction_counterexample :
   · intro h
     norm_num [Fin.sum_univ_four] at h
 
+/-- **Submodularity union bound (the many-shadow telescoping).** For a monotone submodular set
+function `r` (diminishing returns: adding an element to a larger set gains no more than to a smaller
+set), the gain of adding the whole finite set `O` to `S` is at most the sum of the individual marginal
+gains `r(insert j S) − r S`. This is the core telescoping inequality behind the greedy
+`(1 − 1/e)`-rank approximation. -/
+theorem submodular_union_bound {ι : Type*} [DecidableEq ι]
+    (r : Finset ι → ℝ) (hr0 : r ∅ = 0)
+    (hsub : ∀ ⦃S T⦄, S ⊆ T → ∀ j, r (insert j T) - r T ≤ r (insert j S) - r S)
+    (S O : Finset ι) :
+    r (O ∪ S) - r S ≤ ∑ j in O, (r (insert j S) - r S) := by
+  classical
+  induction O using Finset.induction_on with
+  | empty => simp
+  | insert a O haO ih =>
+      have hsub_a : r (insert a (O ∪ S)) - r (O ∪ S) ≤ r (insert a S) - r S :=
+        hsub (by simp) a
+      calc
+        r (insert a O ∪ S) - r S = r (insert a (O ∪ S)) - r S := by
+          simp [insert_union]
+        _ = (r (insert a (O ∪ S)) - r (O ∪ S)) + (r (O ∪ S) - r S) := by ring
+        _ ≤ (r (insert a S) - r S) + (r (O ∪ S) - r S) := by nlinarith [hsub_a]
+        _ ≤ (r (insert a S) - r S) + (∑ j in O, (r (insert j S) - r S)) := by
+          nlinarith [ih]
+        _ = ∑ j in insert a O, (r (insert j S) - r S) := by
+          rw [Finset.sum_insert haO, add_comm]
+
 end PaclandProof
