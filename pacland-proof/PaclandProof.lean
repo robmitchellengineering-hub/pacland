@@ -72,6 +72,7 @@ import PaclandProof.QM.CosPowers
 import PaclandProof.QM.BakryEmery
 import PaclandProof.QM.Su2Curvature
 import PaclandProof.QM.LogSobolev
+import PaclandProof.QM.QuadraticFormDomination
 import PaclandProof.QM.BakryEmeryLSI
 import PaclandProof.QM.GaugeOrbit
 import PaclandProof.QM.WangCriterion
