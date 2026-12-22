@@ -1,0 +1,2 @@
+# Quadruple projection profiles
+Executed gluing_profiles.py with subset orders [4] on the five archived JSON certificates. Each dataset returned 1820 profiles; all ten pairwise comparisons returned zero differences. Total including previous orders 1–3: 12580 profiles. Replay the code in PACLAND-H-Projection-Profiles-DEC23.md with `for k in [4]:`. This is a necessary invariant only. Global blockwise equivalence remains open; no Lean build. Next seek compatible block maps using the mod-2 reduction and lift via linear equations modulo 4.
