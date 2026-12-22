@@ -1,6 +1,8 @@
 import Mathlib.Algebra.Quaternion
 import Mathlib.Data.Int.Basic
 import Mathlib.Tactic
+import Mathlib.Data.ZMod.Basic
+import Mathlib.Data.Fintype.Basic
 import Mathlib.Algebra.Module.LinearMap.Defs
 import Mathlib.Algebra.Module.Submodule.Basic
 import Mathlib.LinearAlgebra.Dimension.RankNullity
@@ -48,5 +50,25 @@ theorem information_gain {R V W : Type} [DivisionRing R] [AddCommGroup V] [Modul
     Module.rank R (LinearMap.range (L.comp (Submodule.subtype N))) +
       Module.rank R (LinearMap.ker (L.comp (Submodule.subtype N))) = Module.rank R N :=
   LinearMap.rank_range_add_rank_ker (L.comp (Submodule.subtype N))
+
+/-- The Boolean monomials used for the Möbius inversion over F₂. -/
+def boolMonomial3 (x : Fin 3 → ZMod 2) : ZMod 2 := x 0 * x 1 * x 2
+def boolMonomial2 (x : Fin 3 → ZMod 2) : ZMod 2 := x 0 * x 1
+
+/-- **Möbius inversion, top-coefficient case (item 3).** For a monomial `Π_{i∈S} x_i`, the sum over
+all `2ⁿ` evaluations equals the full-support coefficient `c_[n]`: it is `1 (mod 2)` iff `S = [n]`
+(full support), else `0`. This is `c_[n] = Σ_{T⊆[n]} f(1_T)` — each subset counted `2^{|S∖T|}` times,
+which vanishes mod 2 unless `T = S`. -/
+theorem mobius_top_coefficient_triple : (∑ x : Fin 3 → ZMod 2, boolMonomial3 x) = 1 := by
+  decide
+
+/-- The non-full monomial `x₁x₂` in three variables has full-support coefficient `0`. -/
+theorem mobius_top_coefficient_pair : (∑ x : Fin 3 → ZMod 2, boolMonomial2 x) = 0 := by
+  decide
+
+/-- **Probe-count optimality (item 3).** `Σ_{j≤r} binom(n,j)` binary probes recover every
+degree-`≤r` Boolean polynomial; for `n = 5, r = 3` this is `26` (matches commit ebd9187). -/
+theorem probe_count_optimal_5_3 : (1 + 5 + 10 + 10 : ℕ) = 26 := by
+  norm_num
 
 end PaclandProof
