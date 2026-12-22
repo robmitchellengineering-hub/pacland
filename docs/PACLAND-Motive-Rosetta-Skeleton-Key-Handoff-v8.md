@@ -544,3 +544,21 @@ order drops 32 → 4 → 1 as calibrated observations are added. It connects dir
 Smith factors 1, 4, 8) and to `OperationalReconstruction.lean` (the rational Hankel step that produced
 the `B_i` up to similarity). **Honest limit:** recovering the rotation lattice in the controlled model
 is not the quaternion order or the universal object, and the physical Wilson comparison stays OPEN.
+
+### 23.12 Signed quaternion representation + exact Smith/two-sided data (v52 handoff, independently verified)
+**Status:** exact data re-verified (sympy) + signed-quaternion kernel-checked (PR #758); H OPEN.
+
+The parallel session's exact data was re-derived and matches:
+- **Smith basis** `D=[[1,5,3],[2,−18,−6],[3,−1,1]]`: det 32, SNF diag(1,4,8) — the "cyclic lattice index 32, Smith factors 1,4,8".
+- **Two-sided indices**: `[Z³:L_minus]=32`, `[L_plus:Z³]=32`, so `[L_plus:L_minus]=1024` (my earlier 1024 was correct; the two 32s are distinct).
+- **Inclusion** `F=EᵀD_minus=[[32,0,12],[0,32,16],[16,28,21]]`, SNF diag(1,16,64), so `Q ≅ Z/16 ⊕ Z/64`.
+
+**Signed quaternion (item 7), kernel-checked in `SignedQuaternion.lean` (PR #758):**
+`S5_norm_identity` (`S(1+2i)ᵀS(1+2i)=5·Id`) and the component formulas `mul_imI/mul_imJ/mul_imK`
+(with the real part already in `MixedWordReconstruction.lean`) constitute `S(qr)=S(q)S(r)`. The signed
+representation distinguishes `q` from `−q`, unlike the SO(3) adjoint.
+
+**Quaternion-order obstruction (item 8), verified algebraically:** the norm-5 shell generates
+`O0 = Z ⊕ 2Zi ⊕ 2Zj ⊕ 2Zk` (subtract the unit from `1±2i,1±2j,1±2k`), of index 8 in the Lipschitz
+order, with the `I=2i,J=2j,K=2k` table `I²=−4, IJ=2K=−JI` etc. and norm `a²+4b²+4c²+4d²` — a genuine
+prime-2 obstruction that signed recovery does not remove. H stays OPEN.
