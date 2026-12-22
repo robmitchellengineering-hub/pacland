@@ -1,0 +1,11 @@
+# Absolute shtuka candidate source map — Dec 22
+
+Source: https://www.ulam.ai/archive/shtukas-over-spec-z.pdf (60 pages, Dec 15 2026), sections 5, 8, 15–18. Scholze clarification: https://mathoverflow.net/questions/518553/would-a-shtuka-over-operatornamespec-bbb-z-prove-effective-results-in-numbe/519575 . Identification is Ulam's inference, not confirmation of Alpoge's unpublished definition.
+
+Concordance: v746865 M32461 arithmetic object; w347031 M69616 Frobenius condition; w877358 M18843 local datum; w536605,w142571 M64137 entropy and paths; v602443 M17294/M64137 heights; v827334 M64137/M17294 local heights; w873584 M64375/M82827 tensor comparison. Construction chain reported in Theorem 8.7: tensor lower bound -> flat comparison -> Liouville structure -> heights -> arithmetic object. The paper does not reprove this chain. No direct Lean source audit yet.
+
+New discriminator: over F_(p^2), for an ordinary subspace S of K^n, rank(A|S)=rank(A^(p)|S) for every matrix A iff S is Frobenius stable. Indeed rank(A^(p)|S)=rank(A|Frob^-1 S); take A with kernel S, forcing Frob^-1 S subset S and equality by dimension. Converse immediate. Over F_p alone the condition is tautological. Use F25 and F289 for meaningful negative controls: line span(1,alpha), alpha outside F_p, and A=(-alpha,1), gives ranks 0 and 1. Rationally defined lines pass. Existing quaternion matrices over F_p are not independent evidence for full arithmetic object.
+
+Further obstruction: a nonzero finite-dimensional W with ordinary normalized dimension cannot realize a nondegenerate continuous Gaussian filtration exactly: only finitely many dimension values are possible. Need asymptotic normalized dimensions or a continuous rank geometry. Candidate test: tensor powers of a filtered two-dimensional space, filtration by Hamming weight, normalized centered weight converges to Gaussian by CLT; this models a single filtration only, not all entropy covariance, independence, local and global axioms. Compare actual source before claiming bridge.
+
+Paper explicitly leaves functor to geometric shtukas open (section 15); categorical enhancement is proposed, not established. No Lean build or main edits. Next retrieve actual modules and compare field-by-field; use existing Sextant registry and Tower Index.
