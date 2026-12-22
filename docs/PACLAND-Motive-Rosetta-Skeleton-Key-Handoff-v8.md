@@ -933,3 +933,20 @@ survives); the scalar direction must be removed before interpreting rigidity. Th
 discriminator that splits the five presentations: `{-1,0,2,10}` (rigid, dim 22) vs `{8}` (less rigid,
 dim 25). The remaining work is the full nonlinear stabilizer and the Lie-bracket comparison of the
 five resulting algebras (dim 22 vs 25), then the integral gluing on the surviving classes.
+
+### 23.34 CORRECTION — the stabilizer nullity is 12, not [22,22,22,25,22]
+**Status:** corrected (PR #767 `stabilizer_solver_v2.py`); the earlier "index 8 distinguished" was a
+bug artifact; H OPEN.
+
+An independent audit found three defects in the original stabilizer solver (misaligned constraint rows
+from bottom padding, dropped antisymmetric sign on reversed pairs, and per-pair kernels missing
+cross-pair cancellation). Reimplemented with fixed global row coordinates, correct antisymmetric
+reordering, and the full multiplication tensor per XOR sector. Validated: domain dim 595, kernel dim
+560 (both independently recomputed), and nullity is invariant under three random invertible
+basis changes.
+
+**Corrected result: all five presentations `[-1,0,2,8,10]` have constraint rank 69 and nullity 12**
+(Lie algebra dim 12; projective dim 11 after removing the scalar). The five presentations are therefore
+NOT distinguished by the infinitesimal stabilizer — the earlier split `{8}` vs the rest was spurious.
+The distinction (if any) must come from the full nonlinear stabilizer, the Lie-bracket structure
+constants of the dim-12 algebra, or the integral gluing.
