@@ -84,6 +84,7 @@ import PaclandProof.QM.TwoComponentCoercivity
 import PaclandProof.QM.Theorem57
 import PaclandProof.QM.CollectiveStructure
 import PaclandProof.QM.SourceDerivative
+import PaclandProof.QM.OperatorTomography
 import PaclandProof.QM.BakryEmeryLSI
 import PaclandProof.QM.GaugeOrbit
 import PaclandProof.QM.WangCriterion
