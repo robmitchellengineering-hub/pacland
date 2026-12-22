@@ -27,10 +27,10 @@ theorem mixed_operator_tomography {d : Type*} [Fintype d] [DecidableEq d]
   rw [hM]
   calc
     X = X * (1 : Matrix d d ℝ) := by simp
-    _ = X * (C * C⁻¹) := by rw [Matrix.mul_nonsing_inv hC]
+    _ = X * (C * C⁻¹) := by rw [← Matrix.mul_nonsing_inv hC]
     _ = (X * C) * C⁻¹ := by rw [Matrix.mul_assoc]
     _ = (1 : Matrix d d ℝ) * (X * C) * C⁻¹ := by simp
-    _ = (O⁻¹ * O) * (X * C) * C⁻¹ := by rw [Matrix.nonsing_inv_mul hO]
+    _ = (O⁻¹ * O) * (X * C) * C⁻¹ := by rw [← Matrix.nonsing_inv_mul hO]
     _ = O⁻¹ * (O * (X * C)) * C⁻¹ := by rw [Matrix.mul_assoc]
     _ = O⁻¹ * (O * X * C) * C⁻¹ := by rw [Matrix.mul_assoc]
 
