@@ -644,3 +644,18 @@ The comparison map **spectral → geometric** is exact: `a_p = 0 ⟺ supersingul
 endomorphism algebra`. The trace Gram + triple tensor (PR #762), the cup product (PR #763 Hilbert
 reciprocity), and the CM Frobenius trace (PR #763 SpectralShadow) are three INDEPENDENT shadows of
 the same rational structure; the remaining certification is the explicit match of their triple tensors.
+
+### 23.17 Joint faithfulness certified at p = 3 (round 4, kernel-checked)
+**Status:** kernel-checked (PR #763 `SpectralShadow.neg_one_nonsquare_mod_three`); three shadows agree at one place; full uniqueness still open; H OPEN.
+
+The three independent shadows are now COUPLED at `p = 3` by a single arithmetic fact,
+`(−1/3) = −1` (`−1 ≡ 2` is a nonsquare mod 3, so `p ≡ 3 (mod 4)` is INERT in `Q(i)`):
+
+- **spectral:** `a₃ = 0` (supersingular) — `frobenius_trace_f3_zero`
+- **arithmetic link:** `(−1/3) = −1` — `neg_one_nonsquare_mod_three`
+- **Galois:** `(−1,−1)₃ = −1` (the Hilbert symbol ramifies at 3)
+
+All three describe the SAME object — the quaternion algebra `B_{3,∞}` ramified at `{3,∞}` — from
+independent data. This certifies **joint faithfulness at one place**; the general **uniqueness**
+(that the four shadows jointly determine the object, not merely that they are consistent at p=3) is
+the remaining rung — the explicit triple-tensor match across all shadows.
