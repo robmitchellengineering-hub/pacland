@@ -724,3 +724,18 @@ Item 7 (operational lifting): a central extension `c ∈ H²(V,A)` has a compati
 `ρ*(c−a) = 0` converts a vanishing test into an equality test (`c = a`). **Honesty flag:** finite
 quotient cohomology is NOT absolute Galois cohomology, and the reference class `a` must be independently
 accessible (else the test is circular) — the gap to independent access is not yet closed.
+
+### 23.22 Operational knowledge criterion — the backward direction (kernel-checked)
+**Status:** kernel-checked (PR #765 `OperationalDuality.lean`); item 3 complete; H OPEN.
+
+The full operational knowledge criterion is now kernel-checked in both directions:
+- `operational_knowledge_backward`: `ker f ≤ ker ℓ ⟹ ∃ g, ℓ = g ∘ f` — the completeness direction
+  (`ℓ|N = 0 ⟹ ℓ ∈ RowSpace f`), via the first isomorphism theorem (`f.quotKerEquivRange`) plus the
+  subspace-extension lemma (`LinearMap.exists_extend`, fields are self-injective).
+- `operational_knowledge_criterion`: `ℓ factors through f ⟺ ker f ≤ ker ℓ` — the full finite-dimensional
+  duality `(ker f)⊥ = range(f†)`.
+
+Together with the forward direction (`row_space_property_uniquely_determined`) and the information-gain
+theorem (PR #764), this completes the operational-knowledge rung: a linear property is uniquely
+determined by the observation `Mc = b` iff it vanishes on the ambiguity `N = ker M`, iff it lies in the
+row space of `M` — all kernel-checked.
