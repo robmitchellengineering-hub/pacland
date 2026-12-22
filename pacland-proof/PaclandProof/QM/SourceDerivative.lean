@@ -138,6 +138,23 @@ theorem source_derivative_second_moment {ι : Type*} [Fintype ι]
   · ext s
     simp [Finset.sum_apply]
 
+/-- **The covariance (finite probability).** `Cov(F,G) = E[FG] − E[F]E[G]` — the connected second
+moment that the mixed source derivative `∂²log E[exp(sF+tG)]/∂s∂t` equals. -/
+def covariance {ι : Type*} (μ F G : ι → ℝ) : ℝ :=
+  (∑ i, μ i * F i * G i) - (∑ i, μ i * F i) * (∑ i, μ i * G i)
+
+/-- **Covariance polarization (R26).** `4·Cov(F,G) = Var(F+G) − Var(F−G)` — the algebraic identity
+that recovers the mixed second moment from the two (diagonal) second moments, which are the source's
+second derivatives. -/
+theorem covariance_polarization {ι : Type*} [Fintype ι]
+    (μ F G : ι → ℝ) :
+    4 * covariance μ F G
+      = covariance μ (fun i => F i + G i) (fun i => F i + G i)
+        - covariance μ (fun i => F i - G i) (fun i => F i - G i) := by
+  unfold covariance
+  simp only [Finset.sum_add_distrib, Finset.sum_sub_distrib, Finset.sum_mul, Finset.mul_sum, pow_two]
+  ring
+
 /-- **Two-step decay (R27, path-sum core).** If each of two consecutive steps satisfies the weighted
 bound `exp(M·d)·L ≤ r`, then the two-step product decays as `L₁·L₂ ≤ exp(−M·(d₁+d₂))·r²` — the
 telescoping that, summed over paths, gives `Σ Lⁿ ≤ exp(−M·d)·r/(1−r)`. -/
