@@ -1,0 +1,9 @@
+# Exact intermediate quaternion orders
+Scope: O0=Z+2Zi+2Zj+2Zk inside Lipschitz OL=Z+Zi+Zj+Zk. H OPEN. Elementary proof, not Lean checked.
+Additive intermediate lattices correspond to subspaces W of F2^3 by imaginary-coordinate reduction. Although O0 is not a two-sided ideal of OL, this additive correspondence is valid. Multiplication closure is equivalent to cross-product closure of W because the scalar term -u dot v is integral and imaginary part of (a,u)(b,v) is av+bu+u cross v.
+Zero and full space are closed. Every line is closed since alternating cross product vanishes on dependent pairs. Seven lines.
+Every plane is n-perp for a unique nonzero n in F2^3. For independent u,v in the plane, u cross v is nonzero and orthogonal to both, hence equals n. Thus plane closed iff n dot n=0, i.e. n has even Hamming weight. Exactly three normals (1,1,0),(1,0,1),(0,1,1). Hence exactly 12 intermediate unital orders (1+7+3+1), out of 16 additive intermediate lattices. Index in OL respectively 8,4,2,1.
+Two independent calibrated imaginary residues u,v force full OL iff n=u cross v has odd weight, equivalently det[u v n]=n dot n=1 mod2. If even, they generate the corresponding index-two order. A third residue outside that plane closes the deficit.
+A single residue cannot generate full OL as a unital algebra over O0: its line is already closed.
+Suggested Lean targets: intermediate_quaternion_order_iff_cross_closed; binary_plane_cross_closed_iff_isotropic_normal; intermediate_lipschitz_orders_count; two_calibrated_residues_generate_iff_odd_normal.
+Caution: classification only inside Lipschitz order, not all rational quaternion overorders or Hurwitz order. O0 not an ideal; do not use quotient ring OL/O0. No universal identification.
