@@ -49,7 +49,7 @@ theorem submodular_union_bound {ι : Type*} [DecidableEq ι]
         hsub (by simp) a
       calc
         r (insert a O ∪ S) - r S = r (insert a (O ∪ S)) - r S := by
-          simp [insert_union]
+          simp
         _ = (r (insert a (O ∪ S)) - r (O ∪ S)) + (r (O ∪ S) - r S) := by ring
         _ ≤ (r (insert a S) - r S) + (r (O ∪ S) - r S) := by nlinarith [hsub_a]
         _ ≤ (r (insert a S) - r S) + (∑ j ∈ O, (r (insert j S) - r S)) := by
