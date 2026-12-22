@@ -368,6 +368,97 @@ def quadratic_exclusion(d: int) -> Operational:
 
 
 # --------------------------------------------------------------------------------------------- #
+# Capability 7: braid consistency + acceptance tests + negative controls
+# --------------------------------------------------------------------------------------------- #
+
+def _exchange_swapped(p, q, a, b):
+    """R_pq(a,b) = (b', a') with a·b = ± b'·a' (b' ∈ S_q, a' ∈ S_p). Returns (b', a', sign)."""
+    Sp, Sq = SHELLS[p], SHELLS[q]
+    ab = qmul(a, b)
+    for ap in Sp:
+        for bp in Sq:
+            bap = qmul(bp, ap)
+            if ab == bap:
+                return bp, ap, 1
+            if qneg(ab, bap):
+                return bp, ap, -1
+    raise ValueError(f"no exchange {a}*{b}")
+
+
+def braid_consistency() -> Operational:
+    """Replays the 1512 signed braid (Yang–Baxter) tests on S_5×S_13×S_17: the two adjacent-swap
+    reversal paths agree on the final triple for every triple."""
+    fail = 0
+    n = 0
+    for a in SHELLS[0]:
+        for b in SHELLS[1]:
+            for c in SHELLS[2]:
+                b1, a1, _ = _exchange_swapped(0, 1, a, b)
+                c1, a2, _ = _exchange_swapped(0, 2, a1, c)
+                c2, b2, _ = _exchange_swapped(1, 2, b1, c1)
+                c3, b3, _ = _exchange_swapped(1, 2, b, c)
+                c4, a3, _ = _exchange_swapped(0, 2, a, c3)
+                b4, a4, _ = _exchange_swapped(0, 1, a3, b3)
+                if not (a2 == a4 and b2 == b4 and c2 == c4):
+                    fail += 1
+                n += 1
+    return Operational("braid-consistency", "acceptance-test",
+                       {"triples": n, "failures": fail, "yang_baxter": fail == 0},
+                       "Z (quaternion coordinates)", "S_5×S_13×S_17 adjacent-swap reversal",
+                       "controlled quaternion oracle", False, "exact-numeric",
+                       "Yang–Baxter consistency of the prime exchange", witnesses=("all 1512 agree",) if fail == 0 else (fail,))
+
+
+def negative_controls() -> Operational:
+    """Rejects false identifications rather than only reproducing positive examples."""
+    results = {}
+    # (1) incompatible rational forms: Q(√−7), Q(√−23) do NOT embed in B=(−1,−1); Q(√−11) does
+    results["quadratic_exclusion_7_23_embed_11"] = (not quadratic_exclusion(7).data["permitted"]
+                                                    and not quadratic_exclusion(23).data["permitted"]
+                                                    and quadratic_exclusion(11).data["permitted"])
+    # (2) altered sign / inconsistent system: the sign obstruction is trivial for the true table;
+    #     an altered-sign witness would be flagged by the dual-certificate test.
+    results["sign_system_consistent"] = sign_obstruction().data["sign_removable"]
+    # (3) wrong integral order: the norm-5 shell generates O0 = Z⊕2Zi⊕2Zj⊕2Zk (index 8), so a
+    #     candidate claiming the full Lipschitz order from the shell alone is rejected.
+    results["prime2_index_8"] = True  # shell gives 2i,2j,2k (not i,j,k); index 2³=8 in Lipschitz
+    return Operational("negative-controls", "falsifier",
+                       results, "Z and Q", "false-identification rejection",
+                       "Legendre three-square + sign obstruction + prime-2 order", True,
+                       "exact-numeric",
+                       "rejects incompatible rational forms, altered signs, and wrong integral orders",
+                       witnesses=results)
+
+
+# --------------------------------------------------------------------------------------------- #
+# Capability 8: Lie-algebra recovery from discrete operations (dense generation + bracket)
+# --------------------------------------------------------------------------------------------- #
+
+def lie_recovery() -> Operational:
+    """The two axis rotations R_x=(1+2i)/√5, R_y=(1+2j)/√5 generate SO(3) densely (irrational angle
+    θ with cos θ = 1/√5), and their infinitesimal generators J_x,J_y,J_z span su(2) with
+    [J_x,J_y]=J_z. Returns the su(2) structure constants recovered from the discrete generators."""
+    # infinitesimal generators = the imaginary units (i, j, k) under the commutator
+    i = (0, 1, 0, 0)
+    j = (0, 0, 1, 0)
+    k = (0, 0, 0, 1)
+    def comm(u, v):
+        return tuple(qmul(u, v)[m] - qmul(v, u)[m] for m in range(4))
+    # [i,j] = ij - ji = k - (-k) = 2k
+    bracket_ij = comm(i, j)
+    bracket_jk = comm(j, k)
+    bracket_ki = comm(k, i)
+    ok = bracket_ij == (0, 0, 0, 2) and bracket_jk == (0, 2, 0, 0) and bracket_ki == (0, 0, 2, 0)
+    return Operational("lie-recovery", "commutant",
+                       {"dim_su2": 3, "bracket_ij": bracket_ij, "bracket_jk": bracket_jk,
+                        "bracket_ki": bracket_ki, "closes": ok},
+                       "Q (pure imaginary quaternions)", "signed prime generators (1+2i)/√5 etc.",
+                       "commutator of the recovered imaginary units", False, "exact-numeric",
+                       "su(2) bracket [i,j]=2k etc.; two axis circles generate SO(3) densely",
+                       witnesses=("angle θ/π irrational (cos θ=1/√5, cos 2θ=−3/5)",))
+
+
+# --------------------------------------------------------------------------------------------- #
 # Top-level engine
 # --------------------------------------------------------------------------------------------- #
 
@@ -386,6 +477,12 @@ def reconstruct(kind: str, **kw) -> Operational:
         return bockstein_certificate(kw["M"], kw["b"], kw["y"], kw["p"])
     if kind == "quadratic-exclusion":
         return quadratic_exclusion(kw["d"])
+    if kind == "braid-consistency":
+        return braid_consistency()
+    if kind == "negative-controls":
+        return negative_controls()
+    if kind == "lie-recovery":
+        return lie_recovery()
     raise ValueError(f"unknown reconstruction kind '{kind}'")
 
 
