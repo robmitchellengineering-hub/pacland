@@ -33,6 +33,25 @@ theorem certificate_gap_scalar {x c : ℝ} (hc : 0 ≤ c) (h : c * x ≤ x ^ 2) 
   · left
     linarith
 
+/-- **The transfer certificate, PSD case.** For a nonnegative eigenvalue `0 ≤ x` (the PSD operator
+`L ≥ 0`), `x² ≥ c·x` forces `x = 0 ∨ c ≤ x` — i.e. the spectrum of `L` is in `{0} ∪ [c, ∞)`, so the
+open interval `(0, c)` is excluded. This is the scalar form of `L² ≥ cL ⟹ gap ≥ c`. -/
+theorem certificate_gap_scalar_of_nonneg {x c : ℝ} (hc : 0 < c) (hx0 : 0 ≤ x) (h : c * x ≤ x ^ 2) :
+    x = 0 ∨ c ≤ x := by
+  rcases certificate_gap_scalar (le_of_lt hc) h with hneg | hpos
+  · left
+    exact le_antisymm hneg hx0
+  · right
+    exact hpos
+
+/-- **The transfer spectrum is excluded from `(1−c, 1)`.** For the transfer eigenvalue `μ = 1 − x`
+with `x` the `L = I − T` eigenvalue, the PSD certificate `c ≤ x ≤ 1` gives `μ ≤ 1 − c` — the transfer
+spectrum cannot lie in the open interval `(1−c, 1)`, separating the vacuum (`μ = 1`, i.e. `x = 0`)
+from the excited sector by the gap `c`. -/
+theorem certificate_transfer_spectrum_excluded {x c μ : ℝ} (hμ : μ = 1 - x) (hc : 0 < c)
+    (hcx : c ≤ x) (hx1 : x ≤ 1) : μ ≤ 1 - c := by
+  nlinarith
+
 /-- **The mass-gap positivity.** For `0 < c < 1`, the certificate's spectral lower bound gives a
 positive mass gap: `−log(1−c) > 0`. (This is the recovered `Δ_G ≥ −log(1−c_G)/τ`, with `τ` the
 physical time scale absorbed into the normalization.) -/
