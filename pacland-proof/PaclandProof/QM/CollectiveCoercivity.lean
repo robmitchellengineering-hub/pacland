@@ -29,7 +29,7 @@ theorem mulVec_sum_eq_zero_iff_of_posSemidef {ι n : Type*} [Fintype ι] [Fintyp
   constructor
   · intro h
     have hsum_dot : v ⬝ᵥ ((∑ i : ι, H i) *ᵥ v) = ∑ i : ι, v ⬝ᵥ (H i) *ᵥ v := by
-      rw [Matrix.sum_mulVec, Matrix.dotProduct_sum]
+      rw [Matrix.sum_mulVec, dotProduct_sum]
     have hdot_zero : ∑ i : ι, v ⬝ᵥ (H i) *ᵥ v = 0 := by
       rw [← hsum_dot, h]
       simp
@@ -37,7 +37,7 @@ theorem mulVec_sum_eq_zero_iff_of_posSemidef {ι n : Type*} [Fintype ι] [Fintyp
     have hi_zero : v ⬝ᵥ (H i) *ᵥ v = 0 := by
       exact (Finset.sum_eq_zero_iff_of_nonneg
         (fun j _ => (hH j).dotProduct_mulVec_nonneg v)).mp hdot_zero i (Finset.mem_univ i)
-    exact (Matrix.dotProduct_mulVec_zero_iff (hH i)).mp hi_zero
+    exact ((hH i).dotProduct_mulVec_zero_iff).mp hi_zero
   · intro h
     rw [Matrix.sum_mulVec]
     simp [h]
