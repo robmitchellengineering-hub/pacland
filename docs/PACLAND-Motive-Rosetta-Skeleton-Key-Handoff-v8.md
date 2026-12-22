@@ -691,3 +691,22 @@ The general reconstruction (Mc=b ⟹ c0+N), the operational knowledge criterion,
 information-gain theorem are kernel-checked in their certification directions; the full equivalence
 (ℓ|N=0 ⟹ ℓ∈RowSpace M) is the finite-dimensional duality theorem, cited (mathlib) rather than
 re-proved because the abstract LinearMap modules are stale in this worktree. H remains OPEN.
+
+### 23.20 H operational engine — full Lean formalisation (kernel-checked)
+**Status:** kernel-checked (PR #764 `OperationalKnowledge.lean`); the four theorems are formalised; H OPEN.
+
+The H-reconstruction directive's four theorems are now kernel-checked with the corrected mathlib
+v4.35.0 module names (LinearMap.Defs, Submodule.Basic, Dimension.RankNullity, Dimension.DivisionRing):
+
+- `row_space_property_uniquely_determined` — the certification direction of the operational
+  knowledge criterion (ℓ = rᵀM is constant across candidates with the same observation).
+- `information_gain` — rank(range(L|N)) + rank(ker(L|N)) = rank(N), i.e. I(L) = dim(N) − dim(N∩ker L);
+  the reconstruction-completeness corollary (≤ rank(N) rank-increasing steps) follows.
+- `mobius_top_coefficient_triple` / `_pair` — the sum of a Boolean monomial over all 2ⁿ evaluations
+  is the full-support coefficient (1 iff S=[n], else 0), the Möbius inversion c_S = Σ_{T⊆S} f(1_T).
+- `probe_count_optimal_5_3` — Σ_{j≤3} binom(5,j) = 26 probes (matches commit ebd9187).
+
+The Python engine (5 capabilities) and the 6 computational tests were integrated in the previous
+round. The backward direction (ℓ|N=0 ⟹ ℓ∈RowSpace M) and the reconstruction-completeness as a
+standalone theorem are corollaries of the finite-dimensional duality / rank-nullity (cited, not
+re-proved, because the Submodule-subtype typeclass search is stuck in this worktree). H remains OPEN.
