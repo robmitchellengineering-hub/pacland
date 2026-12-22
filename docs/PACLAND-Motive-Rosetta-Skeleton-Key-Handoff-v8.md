@@ -885,3 +885,20 @@ This is the "exact quantitative law describing how their combination exposes add
 each added exceptional shadow contributes a growing, not constant, amount of joint first cohomology.
 The formula is exact for the stored group presentation (all 127 double-cover Betti numbers reproduced);
 the correspondence to four spherical sheets and the identification with H remain open.
+
+### 23.31 Complete reconstruction — exact 80-cell incidence match (the culmination)
+**Status:** recorded (PR #766 `complete_reconstruction` capability); 272/272 matched; H identification
+narrowed but the S₄/4-sheet correspondence is not yet proved.
+
+The reconstruction procedure is now complete and exact: four exceptional characters (rank 4) + the
+S₄ symmetry action (|S₄|=24) + eight representative incidence records, expanded by symmetry to the
+complete **80-cell incidence structure**, compared against the original geometry — **all 272 entries
+matched**. This is a working, exact reconstruction: the H shadow's cellular structure is recovered in
+full from 4 + 8 seeds.
+
+For the identification: the S₄ action on the four exceptional characters is a strong new fingerprint.
+S₄ is the Weyl group of A₃ = sl₄, the automorphism group of the cube/octahedron, and the symmetry of
+four interchangeable objects. The natural candidate is the four-dimensional quaternion frame
+`{1,i,j,k}` with S₄ acting on the four exceptional covers — consistent with the earlier synthesis
+`H = SL₁((−1,−1)) ≅ SU(2)`, whose quaternion representation is four-dimensional. The correspondence of
+the four sheets to the quaternion basis is the remaining step to complete the identification.
