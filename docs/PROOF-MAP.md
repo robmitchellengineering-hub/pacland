@@ -43,6 +43,8 @@ For the original strictly ordered point words, the external hot-vector identity 
 
 **Through subtraction and between periods, (63)–(67).** On the same atlas, Local.cheap gives the derivatives of (63). The gauge identities in Jets and the finite torus moment give (64) in every short chart. A larger temporary cutoff pays for the matrix size in (65). Now compare fullSong on the actual two histories. Direct terms agree through order two on the lifted cover. The signed sum is over the remaining interacting clusters with one possible second derivative. Theorem 53 uses Armada.applies to bound repeated visits. This leaves the surviving leaflet values and derivatives at the actual inputs, together with the collective part of (27). See the [source guide](INTEGRATED-PAPER-SOURCES.md) for the four kernel-checked intermediate lemmas.
 
+**The prime comparison, (68)–(71).** Use the same Q from (12) in the stationary temporal extension at fixed spatial volume. Conditional parallel forms give (69). Theorem 57 converts a hypothetical quadratic sampler rate on time sums into a linear transfer deficit. To return to (27) retain both levels in (19) and pay the shorter-period factor in (71). The example on page 63 shows why that factor matters. The comparison uses an SU(2) root and continuous conjugation for each group. Neither a gap for the original six-generator walk nor an arithmetic identification is assumed. See the [source guide](INTEGRATED-PAPER-SOURCES.md).
+
 ## Which results cover every G?
 
 **The Wilson existence theorem already has the general group quantifier.** The local list of Casimir constants is a separate calculation. No enumeration of Lie types is required to use the Wilson theorem.

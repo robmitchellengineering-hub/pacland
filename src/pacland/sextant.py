@@ -858,6 +858,54 @@ CATALOG: dict[str, dict] = {    "chsh": {
         "tier": "lemma",
         "why": "The formula allows repeated factors and zero values. The external cluster expansion and gauge criticality are separate inputs."
     },
+    "ym-wilson-neighbour-predictor": {
+        "claim": "The two-neighbour prediction error quadratic equals its value at x/(1+x²) plus a nonnegative square.",
+        "simulate": None,
+        "theorem": "QM.WilsonReturns.neighbour_predictor",
+        "falsifier": "A real parameter pair violating the polynomial identity.",
+        "oracle": [
+            "Lean 4.35 kernel-checked implication in the PACLAND review branch"
+        ],
+        "verdict": "FORCED",
+        "tier": "lemma",
+        "why": "A stationary eigenfunction supplies the required covariances on paper."
+    },
+    "ym-wilson-cylinder-deficit": {
+        "claim": "For 0 ≤ x < 1, a per-time variance (1+x)/(1−x) and energy between γ times that variance and h(1−x²)/(1+x²) imply γ(1+x²) ≤ h(1−x)².",
+        "simulate": None,
+        "theorem": "QM.WilsonReturns.cylinder_deficit",
+        "falsifier": "Parameters satisfying both bounds but violating the squared deficit.",
+        "oracle": [
+            "Lean 4.35 kernel-checked implication in the PACLAND review branch"
+        ],
+        "verdict": "FORCED",
+        "tier": "lemma",
+        "why": "The lower sampler estimate is an input. The cylinder calculation is in INTERACTING-ESTIMATE."
+    },
+    "ym-wilson-cylinder-clock": {
+        "claim": "The squared deficit and γ ≥ h(aM)² with h positive and x ≤ 1 imply x ≤ exp(−aM).",
+        "simulate": None,
+        "theorem": "QM.WilsonReturns.cylinder_clock",
+        "falsifier": "Real parameters satisfying both hypotheses and violating the exponential bound.",
+        "oracle": [
+            "Lean 4.35 kernel-checked implication in the PACLAND review branch"
+        ],
+        "verdict": "FORCED",
+        "tier": "lemma",
+        "why": "This is the rate conversion only. It supplies no lower bound on γ."
+    },
+    "ym-wilson-thermal-input": {
+        "claim": "If both physical transfer levels are at most q or equal one, a ratio in (r,s] with q < r and s < 1 must have input at most q. Each extra tick then costs a factor q.",
+        "simulate": None,
+        "theorem": "QM.WilsonReturns.thermal_input",
+        "falsifier": "Two such transfer levels violating the weighted inequality.",
+        "oracle": [
+            "Lean 4.35 kernel-checked implication in the PACLAND review branch"
+        ],
+        "verdict": "FORCED",
+        "tier": "lemma",
+        "why": "Summing over a periodic insertion also requires a bound on the shorter trace."
+    },
     "ym-wilson-cluster-price": {
         "claim": "Given absolute value bounds g and response bounds R times g at each position, the product and all absolute single-position responses together cost at most (1 + R times the number of positions) times the product of g.",
         "simulate": None,

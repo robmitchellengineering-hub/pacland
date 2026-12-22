@@ -1054,3 +1054,37 @@ Parent `d468b2b941a82f163d0ce4d6c5dd45d0248db3b9`
 - **Resume** Bound the surviving band against exactly the same insertion on a shorter time circle. Verify with an exact finite test.
 
 Monitored files `research/yang-mills/RECOVERY.md`, `research/yang-mills/INTERACTING-ESTIMATE.md`, `pacland-proof/PaclandProof/QM/WilsonEstimate.lean`.
+
+### 2026-12-22T03:23:33+00:00 · review/ym-selected-wilson-49dbaf96-dec21
+
+Parent `2a1fc37469f117fd4ae4fc289a7ba39a36cd829a`
+
+**Timed recovery copy.** In progress. No verification or new result is implied.
+Use the most recent substantive entry for findings and open work.
+Review this commit with `git show --stat` and rerun checks on unfinished files.
+
+Monitored files `research/yang-mills/RECOVERY.md`, `research/yang-mills/INTERACTING-ESTIMATE.md`, `research/yang-mills/check_interacting.py`, `docs/TOWER-INDEX.md`, `docs/PROOF-MAP.md`, `pacland-proof/PaclandProof/QM/WilsonEstimate.lean`, `pacland-proof/CheckWilsonEstimate.lean`, `pacland-proof/CheckPaper.lean`, `src/pacland/clay_reverse_audit.py`, `src/pacland/sextant.py`, `tests/test_yang_mills_audit.py`, `web/sextant.html`, `docs/CLAY-REVERSE-AUDIT.md`.
+
+### 2026-12-22T03:25:22+00:00 · review/ym-selected-wilson-49dbaf96-dec21
+
+Parent `b78c5e37dc523549facac8097dfee782ca9e70ec`
+
+- **Completed** Average a norm-five proposal through root subgroups and isolate periodic excited inputs
+- **Finding** Averaging the root proposal gives a Haar form gap δ/(2L²) per group on paper. The stationary time-sum test needs a collective lower estimate. An explicit growing bit model retains a band at 3/4 despite stationary physical threshold log 2.
+- **Checks** 9217 build jobs and module replay passed. 24 exact stationary tests and 15 exact periodic checks passed. First test run preceded the refreshed audit and missed its new headings. Rerun after regeneration.
+- **Outstanding** Conditional sampler rate at the running coupling, and periodic control on the actual renormalized insertions.
+- **Resume** Include the deductions in the integrated paper. Recheck all four registry entries and the new audit.
+
+Monitored files `research/yang-mills/RECOVERY.md`, `research/yang-mills/INTERACTING-ESTIMATE.md`, `research/yang-mills/check_interacting.py`, `src/pacland/sextant.py`, `tests/test_yang_mills_audit.py`, `web/sextant.html`.
+
+### 2026-12-22T03:27:24+00:00 · review/ym-selected-wilson-49dbaf96-dec21
+
+Parent `f6ca635bb504f2785be54e8dd4cb864880903f84`
+
+- **Completed** Integrate the prime proposal, cylinder comparison and thermal counterexample into pages 59–63
+- **Finding** The physical clock can use a sampler form lower bound of order a² on time sums. The example at (71) rules out inferring the periodic band exclusion from only a cylinder gap and subpower thermal cost.
+- **Checks** Full Lean build 9217 jobs. Replay exit 0. 43 WilsonEstimate, 57 paper and 81 combined checks overlap. Refreshed audit, 65 tests passed, 125 Sextant entries synchronized. Rendered 65 pages. Group and operator applications are analytical.
+- **Outstanding** Establish the interacting collective lower bound and the periodic insertion control at the selected physical clock. The signed sum in (66) remains open.
+- **Resume** Read the end of INTERACTING-ESTIMATE.md. Test conditional angle bounds on the time sums and a direct estimate of the rectangular trace at (71).
+
+Monitored files `research/yang-mills/RECOVERY.md`, `docs/TOWER-INDEX.md`, `docs/PROOF-MAP.md`, `docs/CLAY-REVERSE-AUDIT.md`, `docs/INTEGRATED-PAPER-SOURCES.md`, `docs/YANG-MILLS-INTEGRATED.tex`, `docs/YANG-MILLS-INTEGRATED.pdf`.

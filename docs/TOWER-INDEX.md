@@ -23,6 +23,8 @@ Start with the [connected proof map](PROOF-MAP.md) and [integrated manuscript](Y
 
 **The full source and the two counts.** Pages 53–58 extend the atlas identity to the Hessian and use a common displacement on the torus. Follow torus_moment and reset_projection to (65). The explicit short paths cancel between periods. For the remaining interacting cluster sum use flat_cluster and cluster_price, then upstream Armada.applies at each tuple length. Equation (67) restricts both length and cover cost. The four Lean results are implications. Their external applications are paper proofs. Comparison of the retained terms in (66) and exclusion of collective weight in (27) remain open.
 
+**Prime updates and physical time.** Pages 59–63 give the continuously conjugated norm-five proposal and a parallel conditional bound. Follow neighbour_predictor → cylinder_deficit → cylinder_clock, then thermal_input in the original periodic trace. See [the calculation](../research/yang-mills/INTERACTING-ESTIMATE.md). The scalar implications are checked. A collective lower bound and the shorter-period insertion estimate remain open.
+
 [Reproducible 49-declaration audit](CLAY-REVERSE-AUDIT.md) · [source guide](INTEGRATED-PAPER-SOURCES.md) · [checkpoint record](../research/yang-mills/RECOVERY.md)
 
 ## Historical record

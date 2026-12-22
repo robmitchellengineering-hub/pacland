@@ -75,7 +75,7 @@ Pages 7--12 distinguish the clocks and couple the links. Pages 13--20
 derive the selected-phase test. Pages 21--31 examine the interacting
 estimates. Pages 32--35 return to the original words. Pages 36--39
 bound the thermal contribution. Pages 40--58 compare the two boxes
-at a common coupling. Page 59 gives the physical meaning.
+at a common coupling. Pages 59--63 test prime updates against physical time. Page 64 gives the physical meaning.
 
 \chapterpage{01}{THE COMMON LAW}{Follow one square}
 Start with an arbitrary compact simple Lie group $G$. Choose a faithful
@@ -2491,7 +2491,207 @@ $O(d^{-6}(1+\log d)^3)$, summable even after multiplication by
 $d^4$. This leaves the dependence of the surviving leaflets on
 the two input histories unresolved. \hfill$\square$
 
-\chapterpage{58}{THE PHYSICS}{Listen for the quietest note}
+\chapterpage{58}{THE PRIME EXPERIMENT}{What the quaternion can move}
+Start with $s=(1+2\mathbf i)/\sqrt5$. Its real part is $1/\sqrt5$.
+In the three-dimensional experiment the rotation has cosine
+$-3/5$. These are the half-angle and full-angle readings. Counting
+fixed tensors in a few powers of the rotation cannot tell us how
+close the other eigenvalues get to one in higher powers.
+
+\lead{Lemma 54. A proposal with a uniform bound}
+Use the Haar conjugate $usu^{-1}$ on $\mathrm{SU}(2)$.
+On the orthogonal complement of constants its averaging operator has
+norm $1/\sqrt5$. In particular its Dirichlet form gap is
+$\delta=1-1/\sqrt5$.
+
+\lead{Proof}
+The class is invariant under inversion. By Schur's lemma and
+Peter--Weyl the eigenvalues on nontrivial irreducibles of dimension
+$n\ge2$ are
+\[
+ \frac{\sin(n\theta)}{n\sin\theta},\qquad
+ \cos\theta=1/\sqrt5,\quad \sin\theta=2/\sqrt5 .
+\]
+Indeed sum the weights $e^{i(n-1-2k)\theta}$ for $0\le k<n$
+in the symmetric power and divide by $n$.
+At $n=2$ the value is $1/\sqrt5$. At $n\ge3$ its modulus is at most
+$\sqrt5/6<1/\sqrt5$. \hfill$\square$
+
+\lead{The change in the experiment}
+We have introduced continuous Haar randomness in the axis.
+On a single link, multiplication on the left by a random element
+with this law commutes in distribution with changing gauge at
+either endpoint. This makes the proposal useful on the interacting
+lattice. It does not compute the norm of the original six-point walk.
+
+\panel{\lead{A test for a false inference} Even a full-rank integer
+constraint matrix of determinant one can have almost invisible real
+directions. The matrix with rows $(1,N)$ and $(0,1)$ takes
+$(-N,1)$ to $(0,1)$. Its smallest singular value is at most
+$1/\sqrt{N^2+1}$, although the matrix is invertible modulo every
+prime power.}
+
+\chapterpage{59}{CONJUGATING THE PROPOSAL}{One root group reaches the others}
+\lead{Proposition 55. Each compact connected simple group}
+Choose a nontrivial root homomorphism $\phi:\mathrm{SU}(2)\to G$.
+It may have central kernel. Average the single element $\phi(s)$
+over conjugation by Haar $g\in G$. The resulting Haar form gap
+is at least
+\[
+                 \delta_G=\delta/(2L_G^2)>0. \tag{68}
+\]
+Here $L_G$ is a finite product length specified below.
+
+\lead{Proof}
+Write $H=\phi(\mathrm{SU}(2))$. The span of the Lie algebras of
+all conjugates of $H$ is a nonzero ideal. Choose finitely many
+spanning conjugates. The multiplication map from their product
+is a submersion at the identities. Its image thus contains a
+symmetric identity neighbourhood. The powers of this neighbourhood
+cover the connected group, and a finite power suffices by compactness.
+Repeating the list gives $H_1\cdots H_{L_G}=G$.
+
+In a unitary representation $\pi$ let $P_g$ project onto vectors
+fixed by $gHg^{-1}$ and put
+$D=\int\|(I-P_g)f\|^2\,dg$. In the proposal replace $g$ by
+$g\phi(u)$, with $u$ independent Haar. This preserves its law.
+At fixed $g$ the inner average now gives the class average of
+Lemma 54 on the restricted representation. Its defect form is at
+least $\delta D$ after integration.
+
+For any $y=h_1\cdots h_{L_G}$ with $h_i\in H_i$, telescope
+$\pi(gyg^{-1})f-f$. The squared norm is at most $L_G$ times
+the sum of the squared displacements by the conjugated factors.
+Each displacement is bounded by twice the distance to its subgroup's
+fixed space. Averaging $g$ gives at most $4L_G^2D$ in total.
+This bound holds pointwise in $y$, so no measurable factorisation
+is needed. Average $y$ next. The left side becomes twice the
+squared distance to the $G$-fixed space. Apply this in the regular
+representation. \hfill$\square$
+
+\smallskip
+{\small For the representation facts see P. Woit, \emph{Quantum
+Theory, Groups and Representations}, on $\mathrm{SU}(2)$ characters,
+and M. Taylor, \emph{Lectures on Lie Groups}, on root injections.}
+
+\chapterpage{60}{THE INTERACTING LAW}{Update a whole colour at once}
+\lead{Lemma 56. Conditional parallel comparison}
+At a fixed spatial slice colour each spatial link by its direction
+and the parity of the sum of its two transverse spatial coordinates.
+There are six colours. On an even box, two distinct spatial links
+with the same colour at the same time share no plaquette. Therefore
+given the other links, including temporal links, the active links
+are independent under the Wilson law.
+
+On each active link make the proposal from Proposition 55. Accept
+with the Metropolis probability for the conditional law and then
+make the kernel lazy by mixing equally with the identity. Update
+the whole colour by the product of these kernels. Write $K$ for
+this parallel update and $V$ for the expected conditional variance
+of $f$ given the inactive links. Then
+\[
+ \frac{\delta_G}{2}e^{-12B} V
+       \le \ip{f}{(I-K)f}\le V. \tag{69}
+\]
+
+\lead{Proof}
+A single active link meets six plaquettes, each with normalized
+real trace in $[-1,1]$. Its conditional density $r$ relative to
+Haar has maximum to minimum ratio at most $e^{12B}$. For a proposal
+$z$ the accepted flow uses $\min(r(x),r(zx))$. Bound this by
+$\inf r$ from below and apply (68). The variance under $r$ is
+at most $\sup r$ times the Haar variance by minimizing over
+constants. Laziness halves the resulting lower bound.
+
+The lazy kernels are positive contractions. On each nonconstant
+tensor sector at least one factor has norm at most
+$1-\delta_G e^{-12B}/2$. The others cost at most one. Constants
+are fixed. Integrate over the inactive links. \hfill$\square$
+
+\panel[clay]{There is no division by the number of links. But
+(69) only controls variance \emph{within} a colour. A lower bound
+on the sum of these variances for a collective excitation remains
+an additional question.}
+
+\chapterpage{61}{THE TWO CLOCKS}{Listen for a long time}
+\lead{Theorem 57. A stationary transfer comparison}
+Fix the mesh $a=1/m$ and spatial box. On the stationary cylinder
+of the chain $P$ in Theorem 21, reinsert the temporal links from
+their conditional laws in (12). In a finite segment the ground-state
+factors telescope to the two endpoints. Interior block conditionals
+are therefore exactly those of Lemma 56.
+
+For a centred real unit eigenfunction $Pf=x f$, $0\le x<1$, put
+$Y_j=f(X_j)$ and $F_n=\sum_{j=1}^n Y_j$. Suppose the sum of the
+parallel forms in (69) over all times and colours is at least
+$\gamma\,\mathrm{Var}(F_n)$ for all these tests and all $n$.
+Then
+\[
+ \gamma(1+x^2)\le 6(1-x)^2 . \tag{70}
+\]
+In particular $\gamma\ge6(aM_*)^2$ implies $x\le e^{-aM_*}$.
+
+\lead{Proof}
+Stationarity gives $\mathbb E Y_jY_k=x^{|j-k|}$. Hence
+\[
+ \frac{\mathrm{Var}(F_n)}n
+  =1+2\sum_{k=1}^{n-1}(1-k/n)x^k
+  \longrightarrow \frac{1+x}{1-x}.
+\]
+Only the $n$ active times contribute. Off a block at time $j$
+we know all other terms and may predict $Y_j$ by
+$b(Y_{j-1}+Y_{j+1})$, including at the endpoints. Its squared
+error in mean is $1-4bx+2b^2(1+x^2)$, with minimum
+$(1-x^2)/(1+x^2)$ at $b=x/(1+x^2)$. Conditional expectation
+can only improve it. Use the upper bound in (69), divide by $n$
+and pass to the limit. Cancelling $1+x$ gives (70).
+Now $1-x\ge aM_*$ for $M_*\ge0$. \hfill$\square$
+
+\lead{Scope} The square root comes from summing the \emph{same}
+excitation over time. A parallel refresh lower bound $\Gamma$
+would give $\gamma=\delta_G e^{-12B}\Gamma/2$ via (69).
+If that input is known directly, applying the argument to refresh
+itself gives the stronger $\gamma=\Gamma$. Neither lower bound
+is established along the physical trajectory.
+
+\chapterpage{62}{THE ORDER OF LIMITS}{An excited input can survive}
+\lead{Corollary 58. Return to the original circle}
+Suppose Theorem 57 gives $t_i^m\in[0,q]\cup\{1\}$ with
+$q=e^{-M_*}$. For $q<r<s<1$ a ratio in $(r,s]$ cannot have
+$t_i^m=1$. Shorten the input by $b$ whole ticks, keeping
+$L-bm\ge2$. With $M=P_pm$ and $Z(d)=\Tr S^d$, positivity gives
+\[
+ \mathcal B(A;r,s)\le q^b\frac{\Tr(S^{L-bm}A^*A)}{Z(M)}
+  =q^b\frac{Z(M-bm)}{Z(M)}R'_0 . \tag{71}
+\]
+Here $R'_0$ uses the very same insertion and spatial box on the
+shorter circle. When $M-bm\ge K$, (45) bounds the ratio by
+$e^\Delta$. Thus it would suffice at each fixed preparation to take
+$b=b(p)\to\infty$ with mesh upper limit of
+$\Delta+\log^+R'_0$ at most $(M_*-\epsilon)b$ eventually for
+some $\epsilon>0$. This is stronger than a subpower mesh estimate.
+
+\lead{Why the extra estimate matters}
+Take $N=\lceil\log m\rceil$ independent pairs of fair bits. On
+each pair the product of two symmetric flip semigroups has unit-time
+eigenvalues $1,x=1/2,y=3/8,xy$. Let $T$ be the full unit-time
+operator. In its product eigenbasis let $O$ exchange $x,y$ at the
+first nonconstant position, killing a first $xy$ and the vacuum.
+Use $S=T^{1/m}$ and $A=T^{1/2}OT^{1/2}$. This nonlocal
+example has $\|A\|\le1$.
+
+At physical period $P>2$ write $D=(1+x^P)(1+y^P)$. Summing
+by the first nonconstant position gives the weight at $y/x$ as
+\[
+ \sum_{\ell=1}^N x^{P-1}y\,D^{-\ell}
+    = x^{P-1}y\,\frac{1-D^{-N}}{D-1}.
+\]
+Mesh first, then volume, gives $3/4$. Reversing the limits gives
+zero. Thus even the stationary gap $\log 2$ permits a surviving
+periodic ratio $3/4$ in this model. The local structure of the actual
+Wilson insertions deserves a separate estimate.
+
+\chapterpage{63}{THE PHYSICS}{Listen for the quietest note}
 There is a quick way to see why the full word span matters. On a
 two-dimensional excitation space take $T$ with eigenvalues
 $1/4$ and $1-\delta$ in the orthonormal basis $e_1,e_2$, with
@@ -2537,7 +2737,7 @@ to excite the instrument. Mathematics offers something better than
 tapping it in a hundred places. Theorem 2 tells us precisely which
 inequality would cover every way of exciting it at once.}
 
-\chapterpage{59}{READING GUIDE}{Where to check each step}
+\chapterpage{64}{READING GUIDE}{Where to check each step}
 \lead{The question and the construction}
 
 {\small
@@ -2600,6 +2800,6 @@ one implication. Theorem 14 gives the selected-phase equivalence.\\
 \texttt{WilsonReturns} and \texttt{WilsonEstimate} cover the conditional
 band equivalence, (32)--(34), the integrated row comparison and scalar
 scaling bounds, (43)--(44), and the descent, kernel and summation
-estimates on pages 40--45 and parts of (57)--(58), (60)--(61) and (64)--(67). The external
+estimates on pages 40--45 and parts of (57)--(58), (60)--(61) and (64)--(67) and (70)--(71). The external
 applications and trace series are on paper. See the source guide.\par}
 \end{document}

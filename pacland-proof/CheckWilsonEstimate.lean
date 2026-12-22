@@ -110,3 +110,16 @@ import PaclandProof.QM.WilsonEstimate
 #check QM.WilsonReturns.cluster_price
 #print axioms QM.WilsonReturns.cluster_price
 #print QM.WilsonReturns.cluster_price
+
+#check QM.WilsonReturns.neighbour_predictor
+#print axioms QM.WilsonReturns.neighbour_predictor
+#print QM.WilsonReturns.neighbour_predictor
+#check QM.WilsonReturns.cylinder_deficit
+#print axioms QM.WilsonReturns.cylinder_deficit
+#print QM.WilsonReturns.cylinder_deficit
+#check QM.WilsonReturns.cylinder_clock
+#print axioms QM.WilsonReturns.cylinder_clock
+#print QM.WilsonReturns.cylinder_clock
+#check QM.WilsonReturns.thermal_input
+#print axioms QM.WilsonReturns.thermal_input
+#print QM.WilsonReturns.thermal_input

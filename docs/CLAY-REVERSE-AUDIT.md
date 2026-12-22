@@ -1,6 +1,6 @@
 # Yang–Mills reverse audit
 
-**Open.** This run inspects 53 declarations (paper modules). A type and an axiom list cannot establish that two constructions use the same theory.
+**Open.** This run inspects 57 declarations (paper modules). A type and an axiom list cannot establish that two constructions use the same theory.
 
 Read [the connected argument](PROOF-MAP.md) and [the proposed test](RECONSTRUCTION-SINGLE-THEOREM.md).
 
@@ -796,4 +796,44 @@ QM.WilsonReturns.cluster_price.{u_1} {I : Type u_1} [DecidableEq I] (s : Finset 
   (ha : ∀ i ∈ s, |a i| ≤ g i) (hb : ∀ i ∈ s, |b i| ≤ R * g i) :
   |∏ i ∈ s, a i| + ∑ i ∈ s, |b i * ∏ j ∈ s.erase i, a j| ≤ (1 + ↑s.card * R) * ∏ i ∈ s, g i
 'QM.WilsonReturns.cluster_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+### `QM.WilsonReturns.neighbour_predictor`
+
+The two-neighbour prediction error quadratic equals its value at x/(1+x²) plus a nonnegative square. A stationary eigenfunction supplies the required covariances on paper.
+
+```lean
+QM.WilsonReturns.neighbour_predictor (x b : ℝ) :
+  1 - 4 * b * x + 2 * b ^ 2 * (1 + x ^ 2) = (1 - x ^ 2) / (1 + x ^ 2) + 2 * (1 + x ^ 2) * (b - x / (1 + x ^ 2)) ^ 2
+'QM.WilsonReturns.neighbour_predictor' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+### `QM.WilsonReturns.cylinder_deficit`
+
+For 0 ≤ x < 1, a per-time variance (1+x)/(1−x) and energy between γ times that variance and h(1−x²)/(1+x²) imply γ(1+x²) ≤ h(1−x)². The lower sampler estimate is an input. The cylinder calculation is in INTERACTING-ESTIMATE.
+
+```lean
+QM.WilsonReturns.cylinder_deficit {x γ h V E : ℝ} (hx : 0 ≤ x) (hu : x < 1) (var : V = (1 + x) / (1 - x))
+  (test : γ * V ≤ E) (energy : E ≤ h * ((1 - x ^ 2) / (1 + x ^ 2))) : γ * (1 + x ^ 2) ≤ h * (1 - x) ^ 2
+'QM.WilsonReturns.cylinder_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+### `QM.WilsonReturns.cylinder_clock`
+
+The squared deficit and γ ≥ h(aM)² with h positive and x ≤ 1 imply x ≤ exp(−aM). This is the rate conversion only. It supplies no lower bound on γ.
+
+```lean
+QM.WilsonReturns.cylinder_clock {x γ h a M : ℝ} (hu : x ≤ 1) (hh : 0 < h) (rate : h * (a * M) ^ 2 ≤ γ)
+  (bound : γ * (1 + x ^ 2) ≤ h * (1 - x) ^ 2) : x ≤ Real.exp (-(a * M))
+'QM.WilsonReturns.cylinder_clock' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+### `QM.WilsonReturns.thermal_input`
+
+If both physical transfer levels are at most q or equal one, a ratio in (r,s] with q < r and s < 1 must have input at most q. Each extra tick then costs a factor q. Summing over a periodic insertion also requires a bound on the shorter trace.
+
+```lean
+QM.WilsonReturns.thermal_input {x y q r s : ℝ} (hx : 0 < x) (hqx : x ≤ q ∨ x = 1) (hqy : y ≤ q ∨ y = 1) (hr : q < r)
+  (hs : s < 1) (b : ℕ) {w : ℝ} (hw : 0 ≤ w) (hq : 0 ≤ q) : w * x ^ b * QM.WilsonReturns.window r s (y / x) ≤ q ^ b * w
+'QM.WilsonReturns.thermal_input' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```

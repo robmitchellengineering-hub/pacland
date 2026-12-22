@@ -66,6 +66,10 @@ PAPER = {
     "QM.WilsonReturns.reset_projection": "For two pairs of absolutely summable real series with equal reference sums, the discrepancy of their primary sums is at most the two summed absolute errors. The two index sets may differ. Equality of the reference sums must be proved independently.",
     "QM.WilsonReturns.flat_cluster": "For a finite product of functions differentiable near zero with vanishing first derivatives there and given second derivatives at zero, the second derivative at zero is the sum with one twice differentiated factor at each position. The formula allows repeated factors and zero values. The external cluster expansion and gauge criticality are separate inputs.",
     "QM.WilsonReturns.cluster_price": "Given absolute value bounds g and response bounds R times g at each position, the product and all absolute single-position responses together cost at most (1 + R times the number of positions) times the product of g. The finite estimate is independent of any uniformity in the periods.",
+    "QM.WilsonReturns.neighbour_predictor": "The two-neighbour prediction error quadratic equals its value at x/(1+x²) plus a nonnegative square. A stationary eigenfunction supplies the required covariances on paper.",
+    "QM.WilsonReturns.cylinder_deficit": "For 0 ≤ x < 1, a per-time variance (1+x)/(1−x) and energy between γ times that variance and h(1−x²)/(1+x²) imply γ(1+x²) ≤ h(1−x)². The lower sampler estimate is an input. The cylinder calculation is in INTERACTING-ESTIMATE.",
+    "QM.WilsonReturns.cylinder_clock": "The squared deficit and γ ≥ h(aM)² with h positive and x ≤ 1 imply x ≤ exp(−aM). This is the rate conversion only. It supplies no lower bound on γ.",
+    "QM.WilsonReturns.thermal_input": "If both physical transfer levels are at most q or equal one, a ratio in (r,s] with q < r and s < 1 must have input at most q. Each extra tick then costs a factor q. Summing over a periodic insertion also requires a bound on the shorter trace.",
 }
 # Preserve the previous inventory for the full check. These are search
 # anchors for reviewing the types, never evidence of an implicit composition.

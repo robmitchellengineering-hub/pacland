@@ -45,7 +45,10 @@ Read the [upstream submission](https://github.com/yang-mills-group/YM/tree/319ec
 | 56 | Repeat/Song/Embassy, Score, Procession and Octet. Check Rows.Low.home, Next/SCHEDULE/Circuit.walkCuts and RG/PathActions. The short path cancellation uses the entire connected cover. |
 | 57 | Repeat/Cadre/Match.Alliance.furrow, Song.reconnects, Cadre/Tassel.arrived, collective and gloryBudget, Push/ABSOLUTE_SUMS/FiniteLog.term, Projection.quad_moves, Jets.flat_critical. The real product derivative is flat_cluster. |
 | 58 | E6/Armada.applies at r, Embroidery.markΦ, Hem.costsD, Tint.a_oneB, Brush.bound, Repeat/Boulevard/Blue.lays and Song/Octet.postage. The absolute product comparison is cluster_price. The joint cutoff and the applications to external functions on pages 53–58 are on paper. |
-| 59–60 | Spectral meaning, references and scope. The original Clay problem asks for each group separately. No numerical mass or claim about confinement is inferred. |
+| 59–60 | [PR 740](https://github.com/robmitchellengineering-hub/pacland/pull/740) and the v45 follow-up, sections 25, 30–32 and 56–58. Compare [prime quaternion seed](https://github.com/robmitchellengineering-hub/pacland/pull/750), [transport](https://github.com/robmitchellengineering-hub/pacland/pull/751), [free heat estimate](https://github.com/robmitchellengineering-hub/pacland/pull/752) and [mixed words](https://github.com/robmitchellengineering-hub/pacland/pull/754). Standard inputs are [Woit on SU(2) characters](https://www.math.columbia.edu/~woit/QMbook/qmbook.pdf#page=133) and [Taylor on roots](https://mtaylor.web.unc.edu/wp-content/uploads/sites/16915/2018/04/m273.pdf#page=150). The proposal is continuously conjugated. |
+| 61–62 | On the original Wilson law use (12), the ground-state transform and the time-sum calculation in [the research notes](../research/yang-mills/INTERACTING-ESTIMATE.md). The conditional update comparison is on paper. neighbour_predictor, cylinder_deficit and cylinder_clock prove the scalar steps of Theorem 57. |
+| 63 | thermal_input proves the summand inequality in (71). The passage to the circle and the counterexample are on paper. The 24 stationary path tests and 15 product spectra are exact finite checks. |
+| 64–65 | Spectral meaning, references and scope. The original Clay problem asks for each group separately. No numerical mass or claim about confinement is inferred. |
 
 ## Reproduce the checks
 
@@ -68,7 +71,7 @@ do
 done
 ```
 
-The new [proof checker](../pacland-proof/CheckWilsonReturns.lean) prints 21 public theorem types, axiom lists and selected proof terms. [CheckWilsonEstimate](../pacland-proof/CheckWilsonEstimate.lean) inspects 39 additional declarations. The updated Clay audit covers a selection of 53 across the modules. The finite rational tests exercise both signs of a first difference and repeated and zero levels. The additional checks use 1,501 displacement and product examples, 363 rational reset sequences and 24 covering matrices with an orientation-reversing block. They do not test the continuum conclusion.
+The new [proof checker](../pacland-proof/CheckWilsonReturns.lean) prints 21 public theorem types, axiom lists and selected proof terms. [CheckWilsonEstimate](../pacland-proof/CheckWilsonEstimate.lean) inspects 43 additional declarations. The updated Clay audit covers a selection of 57 across the modules. The finite rational tests exercise both signs of a first difference and repeated and zero levels. The additional checks use 1,501 displacement and product examples, 363 rational reset sequences and 24 covering matrices with an orientation-reversing block. They do not test the continuum conclusion.
 
 ---
 

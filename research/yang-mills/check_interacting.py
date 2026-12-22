@@ -192,7 +192,55 @@ def check_clusters():
     return count
 
 
+def check_time_sum():
+    """Enumerate stationary binary paths including both end neighbours."""
+    count = 0
+    for x in (F(0), F(1, 4), F(3, 5), F(9, 10)):
+        b = x/(1+x*x)
+        for n in range(1, 7):
+            variance, cost = F(0), F(0)
+            for path in product((-1, 1), repeat=n+2):
+                prob = F(1, 2)
+                for i in range(1, n+2):
+                    prob *= (1+x*path[i-1]*path[i])/2
+                variance += prob*sum(path[1:-1])**2
+                cost += prob*sum((path[i]-b*(path[i-1]+path[i+1]))**2
+                                 for i in range(1, n+1))
+            assert variance == n+2*sum((n-j)*x**j for j in range(1, n))
+            assert cost == n*(1-x*x)/(1+x*x)
+            assert cost/variance >= (1-x)**2/(1+x*x)
+            count += 1
+    return count
+
+
+def check_excited_band():
+    """Sum every product eigenstate and compare to the geometric formula."""
+    from math import prod
+    x, y = F(1, 2), F(3, 8)
+    count = 0
+    for n in range(1, 6):
+        for p in (4, 7, 12):
+            d = 1+x**p+y**p+(x*y)**p
+            mass = {x: F(0), y: F(0)}
+            for state in product((F(1), x, y, x*y), repeat=n):
+                first = next((s for s in state if s != 1), None)
+                if first not in mass:
+                    continue
+                other = y if first == x else x
+                u = prod(state)
+                v = (u/first)*other
+                mass[first] += u**(p-2)*u*v/d**n
+                if F(2, 3) < v/u <= F(4, 5):
+                    assert u <= x and u**(p-2) <= x**(p-3)*u
+            for i, j in ((x,y), (y,x)):
+                assert mass[i] == i**(p-1)*j*(1-d**(-n))/(d-1)
+            count += 1
+    return count
+
+
 if __name__ == "__main__":
+    print(check_time_sum(), "exact stationary time-sum checks")
+    print(check_excited_band(), "exact two-bit product spectra")
     print(check_clusters(), "translated moments and exact cluster products")
     print(check_reset(), "exact nonlinear reset comparisons")
     print(check_cover(), "covering matrices and normalized determinants")

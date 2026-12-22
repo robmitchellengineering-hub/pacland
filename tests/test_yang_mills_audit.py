@@ -73,6 +73,10 @@ def test_integrated_wilson_results_are_scoped_and_registered():
                 "ym-wilson-torus-moment",
                 "ym-wilson-reset-projection",
                 "ym-wilson-flat-cluster",
+                "ym-wilson-neighbour-predictor",
+                "ym-wilson-cylinder-deficit",
+                "ym-wilson-cylinder-clock",
+                "ym-wilson-thermal-input",
                 "ym-wilson-cluster-price",
                 "ym-wilson-early-tail",
                 "ym-wilson-row-comparison"):

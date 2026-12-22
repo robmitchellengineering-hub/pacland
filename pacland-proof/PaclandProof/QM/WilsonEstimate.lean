@@ -884,8 +884,8 @@ theorem cylinder_deficit {x γ h V E : ℝ} (hx : 0 ≤ x) (hu : x < 1)
 /-- A quadratic lower bound on the unnormalised sampler rate suffices
 on the stationary cylinder. This does not change a periodic trace into
 a vacuum matrix element. -/
-theorem cylinder_clock {x γ h a M : ℝ} (hx : 0 ≤ x) (hu : x ≤ 1)
-    (hh : 0 < h) (ha : 0 < a) (hM : 0 ≤ M)
+theorem cylinder_clock {x γ h a M : ℝ} (hu : x ≤ 1)
+    (hh : 0 < h)
     (rate : h * (a * M) ^ 2 ≤ γ)
     (bound : γ * (1 + x ^ 2) ≤ h * (1 - x) ^ 2) :
     x ≤ Real.exp (-(a * M)) := by
@@ -893,7 +893,26 @@ theorem cylinder_clock {x γ h a M : ℝ} (hx : 0 ≤ x) (hu : x ≤ 1)
   have hl : (a * M) ^ 2 ≤ (1 - x) ^ 2 := by
     apply le_of_mul_le_mul_left _ hh
     exact rate.trans ((le_mul_of_one_le_right hg (by nlinarith : 1 ≤ 1 + x ^ 2)).trans bound)
-  have hb : a * M ≤ 1 - x := by nlinarith [mul_nonneg ha.le hM]
+  have hb : a * M ≤ 1 - x := by nlinarith
   linarith [Real.add_one_le_exp (-(a * M))]
+
+/-- For one physical tick, an interior ratio above the vacuum threshold
+must have an excited input. Shortening time by b ticks pays q^b. -/
+theorem thermal_input {x y q r s : ℝ} (hx : 0 < x) (hqx : x ≤ q ∨ x = 1)
+    (hqy : y ≤ q ∨ y = 1) (hr : q < r) (hs : s < 1)
+    (b : ℕ) {w : ℝ} (hw : 0 ≤ w) (hq : 0 ≤ q) :
+    w * x ^ b * window r s (y / x) ≤ q ^ b * w := by
+  by_cases h : y / x ∈ Set.Ioc r s
+  · have hle : x ≤ q := by
+      rcases hqx with hle | h1
+      · exact hle
+      rw [h1, div_one] at h
+      rcases hqy with hlow | heq
+      · exact False.elim ((not_lt.mpr hlow) (hr.trans h.1))
+      · exact False.elim ((ne_of_lt (h.2.trans_lt hs)) heq)
+    rw [window, Set.indicator_of_mem h, mul_one, mul_comm w]
+    exact mul_le_mul_of_nonneg_right (pow_le_pow_left₀ hx.le hle b) hw
+  rw [window, Set.indicator_of_notMem h, mul_zero]
+  exact mul_nonneg (pow_nonneg hq b) hw
 
 end QM.WilsonReturns

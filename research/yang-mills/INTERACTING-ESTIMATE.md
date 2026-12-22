@@ -147,11 +147,19 @@ There is an explicit use for the prime seed. On SU(2) propose left multiplicatio
 
 At any ordinary Wilson link each of the six plaquettes has normalized real trace in [−1,1]. For one-link conditional density r relative to Haar, sup r / inf r ≤ exp(12B). In the Metropolis form the accepted density is min(r(x),r(sx)). Lower-bound this once by inf r. Compare variances by taking the infimum over constants. The lazy half-step therefore dominates d times the conditional variance, d = (1−1/√5) exp(−12B)/2. It is a positive self-adjoint contraction. A non-lazy conditional arithmetic sampler gap should not be multiplied by a second acceptance estimate.
 
+### The same prime seed for each compact connected simple group
+
+Use a nontrivial root homomorphism φ from SU(2) to G, allowed to have central kernel. Propose g φ(s) g⁻¹ for Haar g and the fixed norm-five s. This already averages over each conjugate of the root group because g φ(u) is also Haar for Haar u in SU(2). In any unitary representation the averaged defect dominates δ times the mean of I−P_g, where δ=1−1/√5 and P_g projects onto the fixed vectors of g φ(SU(2)) g⁻¹. Indeed first average over u and apply the SU(2) bound on the restriction. This includes representations factoring through SO(3).
+
+There are finitely many conjugate root groups H_1,...,H_L with H_1···H_L=G. The span of all their Lie algebras is a nonzero ideal and hence the entire Lie algebra. Choose a finite spanning family. Multiplication has surjective differential at the identities, so its image includes a neighbourhood of the identity. A symmetric smaller neighbourhood generates the connected group, and compactness gives a finite power covering it. Repeat the family that many times.
+
+For every y write y=h_1···h_L. Telescoping and Cauchy–Schwarz bound the squared displacement of f under g y g⁻¹ by 4L times the sum over i of the squared distances to the g H_i g⁻¹ fixed spaces. This uses unitarity and cancellation of a fixed vector. Average g first. Every term has the same mean D by Haar invariance. The bound 4L²D is independent of any measurable factorisation of y. Now average y to get twice the squared distance to G-invariants. Thus the proposal has Haar form gap at least δ_G=δ/(2L²)>0. This is an analytical bound per group for a continuously conjugated proposal. It does not give a uniform constant across groups or a gap for the original discrete six generators. Sources for the standard inputs are Peter Woit, Quantum Theory, Groups and Representations (SU(2) characters), and Michael Taylor, Lectures on Lie Groups (root injections and exponentiation).
+
 ### Parallel updates with no volume divisor
 
 For each time slice colour the spatial links by direction and parity of the sum of the two transverse spatial coordinates. Even spatial extent gives six colours. Parallel links sharing a plaquette have opposite parities, and perpendicular links have different directions. At one time and colour, conditioning on all other links makes the active links independent. Tensor the lazy updates just described. Every nonconstant tensor sector has a factor of norm at most 1−d, so the parallel form dominates d times the conditional variance for that whole colour, without dividing by the number of links. Upper-bound the same form by that conditional variance using positivity. This argument works with the actual temporal links conditioned, before gauge integration.
 
-For the time comparison below any positive reversible updates with the same block supports work for every compact simple G, including the exact conditional refresh. The explicit norm-five constant above is for SU(2). Temporal link updates contribute zero on functions of spatial slices. All sums of forms here use rate one per time and colour, never random scan normalized by volume. A bound on the sum of individual variances cannot simply be reused for a sum of parallel refresh forms.
+For the time comparison below any positive reversible updates with the same block supports work for every compact simple G, including the exact conditional refresh. Use d_G = δ_G exp(−12B)/2 in place of d for a general G. Temporal link updates contribute zero on functions of spatial slices. All sums of forms here use rate one per time and colour, never random scan normalized by volume. A bound on the sum of individual variances cannot simply be reused for a sum of parallel refresh forms.
 
 ### The time-sum calculation
 
@@ -163,4 +171,29 @@ by geometric summability. Suppose the sum of the parallel forms is at least γ V
 γ (1+x)/(1−x) ≤ h_c (1−x²)/(1+x²).
 It follows that γ(1+x²) ≤ h_c(1−x)². If γ ≥ h_c(a M)², every such x obeys x ≤ 1−aM ≤ exp(−aM). Compactness supplies the spectral conclusion for the stationary transfer. The key gain is a square root in the rate. These calculations do not identify a sampling eigenvalue with a physical energy.
 
-If the parallel conditional refresh forms separately dominate Γ times the variance on these sums, the SU(2) arithmetic comparison supplies γ=d Γ. The same time argument applied to refresh itself uses γ=Γ, which is stronger when that input is already available. A genuinely independent arithmetic lower bound on the parallel forms could instead be used directly. An estimate of this size at the actual weak couplings is still missing.
+If the parallel conditional refresh forms separately dominate Γ times the variance on these sums, the arithmetic comparison supplies γ=d_G Γ (or d Γ in SU(2)). The same time argument applied to refresh itself uses γ=Γ, which is stronger when that input is already available. A genuinely independent arithmetic lower bound on the parallel forms could instead be used directly. An estimate of this size at the actual weak couplings is still missing.
+
+
+### Back on the actual periodic circle
+
+Use q = exp(−M) for the proposed physical threshold in this paragraph. Keep the spatial box, insertion, law, coupling and mesh of (19) fixed. Suppose the cylinder estimate holds here, so every t_i^m is at most q or equal to one. In the band q<r<(t_k/t_i)^m≤s<1 the input t_i^m cannot be one. For integer b≥0 with L−bm≥2, remove b blank physical ticks from the input. Termwise positivity, with thermal_input applied to x=t_i^m, y=t_k^m, gives
+
+    B(A;r,s) ≤ q^b Tr(S^(L−bm) A* A) / Tr(S^Mbox)
+             = q^b [Z(Mbox−bm)/Z(Mbox)] R'_0 .
+
+Here Mbox=P_p m, L=Mbox−2m and Z(d)=Tr S^d. The prime on R'_0 denotes exactly the original insertion on the shorter rectangular time circle, not a new cubic witness. In particular (45) gives the upper bound exp(Δ−b M) R'_0 when the shortened side is at least K. It suffices at every fixed preparation to take b=b(p) tending to infinity in the volume index with limsup in the mesh of log⁺ R'_0 + Δ at most (M−ε)b eventually, for some ε>0. Then pass to the preparation limit as in (27). A mesh estimate Δ=o(m^δ) alone does not imply this. Likewise a covariance bound with an uncontrolled equal-time contact norm cannot be used on (17).
+
+### A check on swapping limits
+
+This example is a falsifier for an abstract inference only. It is not a Wilson model. A site consists of two independent fair bits with a continuous-time symmetric flip semigroup. In one physical time unit its four eigenvalues are 1, x=1/2, y=3/8 and xy. Take N=ceil(log m) independent copies, one mesh step S the 1/m power of the one-unit product T. In the product eigenbasis let O interchange the first nonconstant coordinate's x and y labels, annihilating a first xy label and the vacuum. This is a self-adjoint partial isometry. Use a buffered insertion A=T^(1/2) O T^(1/2). Its norm is at most one. Input and output in a forward transition have eigenvalue ratio z=y/x=3/4 in physical units. All other nonzero transitions are reverse. The construction is nonlocal.
+
+For physical period P>2 let D=1+x^P+y^P+(xy)^P. Summing by the position l of the first nonconstant coordinate gives forward weight
+
+    Σ_{l=1}^N x^(P−1) y D^(N−l) / D^N
+    = x^(P−1) y (1−D^(−N))/(D−1).
+
+The reverse weight is obtained by swapping x and y. Mesh first, then volume, gives forward weight 3/4 and reverse weight zero. Taking volume first gives zero at each fixed mesh. Thus the stationary vacuum threshold log 2 coexists with a surviving periodic band near 3/4 in the original order. The log partition cost of any fixed shortening is O(log m) at fixed P, smaller than any positive mesh power. Even the pointwise kernel bound costs at most a polynomial in m, since T has every entry at least a fixed positive constant to the power N. These two controls alone do not repair the inference. The example does not exclude a sharper estimate using the local Wilson words. At fixed finite mesh the stationary calculation remains valid.
+
+### Verification and next operation
+
+The scalar Lean statements are neighbour_predictor, cylinder_deficit, cylinder_clock and thermal_input. The stationary conditioning, harmonic analysis, thermodynamic argument and the example above are paper deductions. See check_interacting.py for exact finite checks. Compare the parallel form on time sums against the actual interacting conditional expectations, not against a one-link marginal alone. In parallel bound the rectangular insertion trace in the original order, or prove (27) directly by the short-term comparison in (66)–(67) and a separate collective estimate. No arithmetic identification of the continuum theory or proof of a positive mass gap is asserted.

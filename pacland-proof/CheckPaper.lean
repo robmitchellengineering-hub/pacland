@@ -65,3 +65,8 @@ import PaclandProof.QM.WilsonOscillation
 #check QM.PhaseGap.spectrum_of_three_readings
 #check QM.normalizedWilsonLaw_eq
 #check QM.group_transfer_form_gap
+
+#print axioms QM.WilsonReturns.neighbour_predictor
+#print axioms QM.WilsonReturns.cylinder_deficit
+#print axioms QM.WilsonReturns.cylinder_clock
+#print axioms QM.WilsonReturns.thermal_input
