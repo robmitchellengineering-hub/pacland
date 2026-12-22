@@ -140,7 +140,7 @@ theorem source_derivative_second_moment {ι : Type*} [Fintype ι]
 
 /-- **The covariance (finite probability).** `Cov(F,G) = E[FG] − E[F]E[G]` — the connected second
 moment that the mixed source derivative `∂²log E[exp(sF+tG)]/∂s∂t` equals. -/
-def covariance {ι : Type*} (μ F G : ι → ℝ) : ℝ :=
+def covariance {ι : Type*} [Fintype ι] (μ F G : ι → ℝ) : ℝ :=
   (∑ i, μ i * F i * G i) - (∑ i, μ i * F i) * (∑ i, μ i * G i)
 
 /-- **Covariance polarization (R26).** `4·Cov(F,G) = Var(F+G) − Var(F−G)` — the algebraic identity
