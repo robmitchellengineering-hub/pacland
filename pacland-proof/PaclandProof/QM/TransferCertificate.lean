@@ -61,4 +61,25 @@ theorem mass_gap_of_certificate {c : ℝ} (hc0 : 0 < c) (hc1 : c < 1) :
   have h1clt1 : 1 - c < 1 := by nlinarith [hc0]
   nlinarith [Real.log_neg h1cpos h1clt1]
 
+/-- **The R12 certificate symbol.** `D² − cD` on `D = I − T` has symbol
+`(1−z)(1−c−z) = (1−c) − (2−c)z + z²` — the signed three-return polynomial the Wilson-gap handoff R12
+identifies as the exact expression to estimate from (47)/(67)/(68)–(71). -/
+theorem certificate_polynomial_factorization {z c : ℝ} :
+    (1 - z) * (1 - c - z) = (1 - c) - (2 - c) * z + z ^ 2 := by
+  ring
+
+/-- **The certificate excludes `(1−c, 1)`.** If the transfer eigenvalue `z ≤ 1` satisfies
+`(1−z)(1−c−z) ≥ 0` (the certificate `D² ≥ cD`), then `z ≤ 1−c` or `z = 1` — the transfer spectrum lies
+in `[0, 1−c] ∪ {1}`, matching the existing `spectrum_of_three_readings` conclusion `σ(T) ⊆ Icc 0 q ∪ {1}`
+with `q = 1−c`. -/
+theorem certificate_polynomial_excludes {z c : ℝ} (hc : 0 ≤ c) (hz1 : z ≤ 1)
+    (h : 0 ≤ (1 - z) * (1 - c - z)) : z ≤ 1 - c ∨ z = 1 := by
+  by_cases hz : z = 1
+  · right
+    exact hz
+  · left
+    have h1zpos : 0 < 1 - z := by nlinarith [hz1, hz]
+    have h1cz : 0 ≤ 1 - c - z := nonneg_of_mul_nonneg_right h h1zpos
+    nlinarith
+
 end PaclandProof
