@@ -37,7 +37,6 @@ theorem heat_transfer_domination_scalar {t c k : ℝ} (ht : 0 < t) (hk : 0 < k) 
     have hab : (k * c) / 2 + (1 - (k * c) / 2) = 1 := by ring
     have hprod : k * c / 2 * (2 * t / k) = t * c := by
       field_simp [hk.ne']
-      ring
     have hconv : Real.exp (-(t * c)) ≤ ((k * c) / 2) * Real.exp (-(2 * t / k)) + (1 - (k * c) / 2) := by
       simpa [Real.exp_zero, mul_zero, add_zero, hprod] using
         (convexOn_exp.2 (Set.mem_univ (-(2 * t / k))) (Set.mem_univ (0 : ℝ)) ha hb hab)
