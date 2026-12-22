@@ -25,11 +25,16 @@ collective deficit. -/
 theorem cross_term_coercivity_scalar {A B ρ : ℝ} (hA : 0 ≤ A) (hB : 0 ≤ B) (hρ : 0 ≤ ρ) :
     (1 - ρ) * (A + B) ≤ A + B - 2 * ρ * Real.sqrt (A * B) := by
   have hamgm : 2 * Real.sqrt (A * B) ≤ A + B := by
-    have hsq : 0 ≤ (Real.sqrt A - Real.sqrt B) ^ 2 := sq_nonneg _
-    have hsqA : (Real.sqrt A) ^ 2 = A := Real.sq_sqrt hA
-    have hsqB : (Real.sqrt B) ^ 2 = B := Real.sq_sqrt hB
-    have hsqrtmul : Real.sqrt (A * B) = Real.sqrt A * Real.sqrt B := Real.sqrt_mul hA hB
-    nlinarith [hsq, hsqA, hsqB, hsqrtmul]
+    have hAB : 0 ≤ A * B := mul_nonneg hA hB
+    have hsqrt_nonneg : 0 ≤ 2 * Real.sqrt (A * B) :=
+      mul_nonneg (by norm_num) (Real.sqrt_nonneg _)
+    have hsum_nonneg : 0 ≤ A + B := by nlinarith [hA, hB]
+    have hsq : 0 ≤ (A - B) ^ 2 := sq_nonneg _
+    have hsq_le : (2 * Real.sqrt (A * B)) ^ 2 ≤ (A + B) ^ 2 := by
+      rw [mul_pow, Real.sq_sqrt hAB]
+      nlinarith [hsq]
+    have habs : |2 * Real.sqrt (A * B)| ≤ |A + B| := sq_le_sq.mp hsq_le
+    rwa [abs_of_nonneg hsqrt_nonneg, abs_of_nonneg hsum_nonneg] at habs
   have hρmul : ρ * (2 * Real.sqrt (A * B)) ≤ ρ * (A + B) :=
     mul_le_mul_of_nonneg_left hamgm hρ
   nlinarith [hρmul]

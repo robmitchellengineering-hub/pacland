@@ -17,6 +17,8 @@ finite-dimensional form of `Σ i, H i ≥ c·I` that collectively excludes low-e
 
 noncomputable section
 
+open scoped Matrix
+
 namespace PaclandProof
 
 /-- **Joint-kernel lemma.** For a finite family of PSD matrices, the kernel of the sum is the
