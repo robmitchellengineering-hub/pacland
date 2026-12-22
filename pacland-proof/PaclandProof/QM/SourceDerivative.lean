@@ -208,4 +208,62 @@ def powKernel {ι : Type*} [Fintype ι] (L : ι → ι → ℝ) (n : ℕ) (x z :
   | 0 => if x = z then 1 else 0
   | n + 1 => ∑ y, powKernel L n x y * L y z
 
+/-- **The matrix power of a nonnegative kernel is nonnegative.** -/
+theorem powKernel_nonneg {ι : Type*} [Fintype ι]
+    {L : ι → ι → ℝ} (hL : ∀ x y, 0 ≤ L x y) :
+    ∀ n x y, 0 ≤ powKernel L n x y := by
+  intro n
+  induction n with
+  | zero =>
+      intro x y
+      by_cases hxy : x = y <;> simp [powKernel, hxy]
+  | succ n ih =>
+      intro x y
+      simp [powKernel]
+      exact Finset.sum_nonneg (fun z _ => mul_nonneg (ih x z) (hL z y))
+
+/-- **The weighted row norm of the n-step power is `≤ r^n` (R27, geometric consequence).** By the
+submultiplicativity iterated: `‖Lⁿ‖_M ≤ ‖L‖_Mⁿ ≤ rⁿ`. -/
+theorem powKernel_row_norm_le {ι : Type*} [Fintype ι] [Nonempty ι] [DecidableEq ι]
+    {M r : ℝ} (hM : 0 ≤ M) (hr : 0 ≤ r)
+    {d : ι → ι → ℝ} (hd_refl : ∀ x, d x x = 0) (hd : ∀ x y z, d x z ≤ d x y + d y z)
+    {L : ι → ι → ℝ} (hL : ∀ x y, 0 ≤ L x y)
+    (hstep : ∀ x, ∑ y, Real.exp (M * d x y) * L x y ≤ r) :
+    ∀ n x, ∑ y, Real.exp (M * d x y) * powKernel L n x y ≤ r ^ n := by
+  intro n
+  induction n with
+  | zero =>
+      intro x
+      have hsum : ∑ y, Real.exp (M * d x y) * powKernel L 0 x y = Real.exp (M * d x x) := by
+        rw [Finset.sum_eq_single x]
+        · simp [powKernel]
+        · intro y _ hxy
+          simp [powKernel, hxy]
+        · intro hx
+          exact (hx (Finset.mem_univ x)).elim
+      rw [hsum, hd_refl x, Real.exp_zero]
+      simp
+  | succ n ih =>
+      intro x
+      have hsub := weighted_norm_submultiplicative M hM d (powKernel L n) L
+        (powKernel_nonneg hL n) hL (r ^ n) r
+        (fun z => ih z) hstep
+      simpa [powKernel, pow_succ, mul_comm] using hsub x
+
+/-- **The pointwise n-step decay (R27).** `exp(M·d(x,y))·Lⁿ(x,y) ≤ rⁿ` — a single summand of the
+weighted row norm. Hence `Lⁿ(x,y) ≤ exp(−M·d(x,y))·rⁿ`. -/
+theorem powKernel_weighted_decay {ι : Type*} [Fintype ι] [Nonempty ι] [DecidableEq ι]
+    {M r : ℝ} (hM : 0 ≤ M) (hr : 0 ≤ r)
+    {d : ι → ι → ℝ} (hd_refl : ∀ x, d x x = 0) (hd : ∀ x y z, d x z ≤ d x y + d y z)
+    {L : ι → ι → ℝ} (hL : ∀ x y, 0 ≤ L x y)
+    (hstep : ∀ x, ∑ y, Real.exp (M * d x y) * L x y ≤ r) :
+    ∀ n x y, Real.exp (M * d x y) * powKernel L n x y ≤ r ^ n := by
+  intro n x y
+  have hrow := powKernel_row_norm_le hM hr hd_refl hd hL hstep n x
+  have hpt : Real.exp (M * d x y) * powKernel L n x y ≤
+      ∑ w, Real.exp (M * d x w) * powKernel L n x w := by
+    exact Finset.single_le_sum (fun w _ => mul_nonneg (Real.exp_pos _).le (powKernel_nonneg hL n x w))
+      (Finset.mem_univ y)
+  exact le_trans hpt hrow
+
 end PaclandProof
