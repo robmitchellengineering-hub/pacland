@@ -118,4 +118,30 @@ theorem source_derivative_mean {ι : Type*} [Fintype ι]
   · ext s
     simp [Finset.sum_apply]
 
+/-- **Two-step decay (R27, path-sum core).** If each of two consecutive steps satisfies the weighted
+bound `exp(M·d)·L ≤ r`, then the two-step product decays as `L₁·L₂ ≤ exp(−M·(d₁+d₂))·r²` — the
+telescoping that, summed over paths, gives `Σ Lⁿ ≤ exp(−M·d)·r/(1−r)`. -/
+theorem two_step_decay {M d₁ d₂ L₁ L₂ r : ℝ} (hL₁ : 0 ≤ L₁) (hL₂ : 0 ≤ L₂) (hr : 0 ≤ r)
+    (h1 : Real.exp (M * d₁) * L₁ ≤ r) (h2 : Real.exp (M * d₂) * L₂ ≤ r) :
+    L₁ * L₂ ≤ Real.exp (-(M * (d₁ + d₂))) * r ^ 2 := by
+  have he₁ : 0 ≤ Real.exp (M * d₁) := (Real.exp_pos _).le
+  have he₂ : 0 ≤ Real.exp (M * d₂) := (Real.exp_pos _).le
+  have hmul : (Real.exp (M * d₁) * L₁) * (Real.exp (M * d₂) * L₂) ≤ r * r :=
+    mul_le_mul h1 h2 (mul_nonneg he₂ hL₂) hr
+  have hle : Real.exp (M * d₁) * Real.exp (M * d₂) * (L₁ * L₂) ≤ r ^ 2 := by
+    nlinarith [hmul]
+  have hexp_sum : Real.exp (M * d₁) * Real.exp (M * d₂) = Real.exp (M * (d₁ + d₂)) := by
+    rw [← Real.exp_add]
+    congr 1
+    ring
+  have hle' : Real.exp (M * (d₁ + d₂)) * (L₁ * L₂) ≤ r ^ 2 := by
+    rwa [hexp_sum] at hle
+  have he_neg : 0 ≤ Real.exp (-(M * (d₁ + d₂))) := (Real.exp_pos _).le
+  have hfinal : Real.exp (-(M * (d₁ + d₂))) *
+      (Real.exp (M * (d₁ + d₂)) * (L₁ * L₂)) ≤
+      Real.exp (-(M * (d₁ + d₂))) * r ^ 2 := mul_le_mul_of_nonneg_left hle' he_neg
+  have hcancel : Real.exp (-(M * (d₁ + d₂))) * Real.exp (M * (d₁ + d₂)) = 1 := by
+    rw [← Real.exp_add, neg_add_cancel, Real.exp_zero]
+  nlinarith [hfinal, hcancel, hL₁, hL₂]
+
 end PaclandProof
