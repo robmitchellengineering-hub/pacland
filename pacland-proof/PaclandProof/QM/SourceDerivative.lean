@@ -156,14 +156,17 @@ theorem covariance_polarization {ι : Type*} [Fintype ι]
       (∑ i, μ i * (F i) ^ 2) + 2 * (∑ i, μ i * F i * G i) + (∑ i, μ i * (G i) ^ 2) := by
     ring_nf
     simp [Finset.sum_add_distrib, Finset.sum_mul]
+    abel
   have h2 : (∑ i, μ i * ((F i - G i) * (F i - G i))) =
       (∑ i, μ i * (F i) ^ 2) - 2 * (∑ i, μ i * F i * G i) + (∑ i, μ i * (G i) ^ 2) := by
     ring_nf
     simp [Finset.sum_add_distrib, Finset.sum_sub_distrib, Finset.sum_mul]
+    abel
   have h3 : (∑ i, μ i * (F i + G i)) = (∑ i, μ i * F i) + (∑ i, μ i * G i) := by
     simp [Finset.sum_add_distrib, mul_add]
   have h4 : (∑ i, μ i * (F i - G i)) = (∑ i, μ i * F i) - (∑ i, μ i * G i) := by
     simp [Finset.sum_sub_distrib, mul_sub]
+  dsimp only
   rw [h1, h2, h3, h4]
   ring
 
