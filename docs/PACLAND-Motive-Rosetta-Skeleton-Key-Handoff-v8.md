@@ -902,3 +902,17 @@ four interchangeable objects. The natural candidate is the four-dimensional quat
 `{1,i,j,k}` with S₄ acting on the four exceptional covers — consistent with the earlier synthesis
 `H = SL₁((−1,−1)) ≅ SU(2)`, whose quaternion representation is four-dimensional. The correspondence of
 the four sheets to the quaternion basis is the remaining step to complete the identification.
+
+### 23.32 The Joint Reconstruction Engine (checkpoint 92512dce)
+**Status:** integrated (PR #767, 8 capabilities); the key OBSTRUCTION recorded; H OPEN.
+
+The joint-reconstruction directive's 10 items are implemented. The decisive recorded result is a
+NEGATIVE one that is the correct answer to "solve jointly, not independently": the four
+lattice-compatible gluing maps `0, 2, 8, 10` all have **zero matching multiplication-kernel sectors** —
+so lattice compatibility is NOT algebraic equivalence, and no candidate survives the lattice +
+intertwining + multiplication constraints jointly (`joint_constraint_solving` = OBSTRUCTED).
+
+The sector decomposition (16 sectors mod 16: one `[3,3,5]`, fourteen `[2,2,4]`, one `[4,4,8]`) and the
+S₄ distinction (4 transitive characters vs 4 vertices of sizes `48,16,16,16` — one fixed large vertex)
+are recorded exactly. The next observation (per `observation_selection`) is a multiplication-kernel
+probe at the sector-0 vs sector-15 discrepancy, which the information-gain criterion selects.
