@@ -152,8 +152,7 @@ theorem covariance_polarization {ι : Type*} [Fintype ι]
       = covariance μ (fun i => F i + G i) (fun i => F i + G i)
         - covariance μ (fun i => F i - G i) (fun i => F i - G i) := by
   unfold covariance
-  simp only [Finset.sum_add_distrib, Finset.sum_sub_distrib, Finset.sum_mul, Finset.mul_sum, pow_two]
-  ring
+  ring_nf
 
 /-- **Two-step decay (R27, path-sum core).** If each of two consecutive steps satisfies the weighted
 bound `exp(M·d)·L ≤ r`, then the two-step product decays as `L₁·L₂ ≤ exp(−M·(d₁+d₂))·r²` — the
