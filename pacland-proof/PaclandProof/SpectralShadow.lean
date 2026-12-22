@@ -1,5 +1,6 @@
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Tactic
+import Mathlib.NumberTheory.LegendreSymbol.QuadraticReciprocity
 
 /-! # The spectral shadow — CM Frobenius trace (independent of the quaternion oracle)
 
@@ -44,6 +45,16 @@ theorem affine_point_count_f5 :
 (split in `Q(i)`) — the spectral shadow correctly rejects a supersingular identification there. -/
 theorem frobenius_trace_f5_eq_two :
     (5 + 1 - ((Finset.univ.filter (fun p : ZMod 5 × ZMod 5 => p.2 ^ 2 = p.1 ^ 3 + p.1)).card + 1)) = 2 := by
+  decide
+
+open legendreSym
+
+/-- **The joint-faithfulness link (arithmetic).** `(−1/3) = −1`: `−1 ≡ 2` is a NONsquare mod 3.
+This is the arithmetic fact that couples the three shadows at `p = 3`: the spectral shadow
+(`a₃ = 0`, supersingular) ⟺ the prime is INERT in `Q(i)` (`(−1/p) = −1`) ⟺ the Galois shadow
+(`(−1,−1)_p = −1`, the Hilbert symbol ramifies). All three describe the SAME object — the
+quaternion algebra `B_{3,∞}` ramified at `3` and `∞` — from independent data. -/
+theorem neg_one_nonsquare_mod_three : legendreSym 3 2 = -1 := by
   decide
 
 end PaclandProof
