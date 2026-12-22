@@ -1,0 +1,18 @@
+# PACLAND — active cohomology reconstruction, 22 December 2026
+
+Supplemental research handoff; does not replace Tower Index or Proof Map. Preserve prior Operational Closure, Word Realisation, Joint Algebra and Brauer Reconstruction notes.
+
+## Exact additive reconstruction
+Let V=H^n(G,M), M an abelian G-module, and r_i:V→W_i additive accessible observations. Consistent exact readings define c0+N, N=intersection ker r_i. For finite-dimensional F_q-linear V and linear probes, a new map s reduces ambiguity to N∩ker s, gaining rank(s|N) dimensions. A scalar property is identifiable iff it annihilates N; arbitrary properties iff constant on the fibre. Choose accessible probes by rank gain, not count. If their joint kernel is zero, greedy positive gain terminates in at most dim N steps. This is conditional on actual independent access, not a universal cohomology oracle.
+
+## Calibrated zero tests
+Suppose only Z_s(c,a)=[s(c-a)=0] is accessible for independently constructible reference a. This is an equality query for s(c), not a linear reading. If references cover s(c0+N), at most |s(N)|−1 queries determine the reading by elimination. For scalar F_q probes at most q−1; for binary scalar probes one. If only references from a restricted set are accessible, unrepresented values may remain indistinguishable. Translation cannot repair a common kernel: s(c+n-a)=s(c-a) for n∈N. New maps, not merely new reference values, are necessary to expose N.
+
+## Active selection and example
+For finite candidate set C, each accessible Boolean test partitions C into C_yes and C_no. Worst-case residual size max(|C_yes|,|C_no|); choose a test minimising it (greedy, not globally optimal). Exact reconstruction possible iff tests separate all candidate pairs. Proof: identical test transcripts imply impossibility; otherwise any nonsingleton subset has a separating test and each branch strictly shrinks. Example V=F_2^3, r1=a+b, r2=b+c. Readings (1,0) leave (1,0,0),(0,1,1), N=span(1,1,1). All calibrated tests of r1,r2 fail to distinguish them. A new scalar probe s=a distinguishes in one query. A new probe a+c does not. This is a hand-checked example, not PACLAND data.
+
+## Operational implementation
+Extend existing operational_reconstruction.py, not a competing registry. Store coefficient domain, candidate fibre, actual probe implementation, reference coverage, source independence, verification and transport scope. Return rank gain, residual kernel basis, explicit indistinguishable pair when available, and certified property outputs. For nonlinear probes use candidate partitions rather than pretending rank applies. For nonabelian H^1 use pointed-set equivalence and partitions, not subtraction. Infinite-dimensional cases require separate termination arguments. No fixed number of shadows guarantees reconstruction.
+
+## Continuity and status
+Prior notes cover quaternion oracle (38 generators, 444 exchanges), left/right algebra M4(Q), quadratic embedding fingerprints, and higher Brauer splitting ambiguity. New result clarifies that calibrated subtraction recovers values of existing maps but cannot remove their common kernel. No universal H identification, Lean build, independent experiment or GitHub edit this round. Next: instantiate accessible restriction maps and reference operations on actual finite quotient cohomology; calculate residual kernel and design a separating probe. Do not infer absolute Galois separation from finite quotient calculations.
