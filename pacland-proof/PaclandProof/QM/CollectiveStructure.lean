@@ -29,6 +29,6 @@ theorem collective_obstruction_counterexample :
   · intro i j
     fin_cases i <;> fin_cases j <;> norm_num
   · intro h
-    norm_num at h
+    norm_num [Fin.sum_univ_four] at h
 
 end PaclandProof
