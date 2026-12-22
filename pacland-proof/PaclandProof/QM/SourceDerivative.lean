@@ -234,18 +234,10 @@ theorem powKernel_row_norm_le {ι : Type*} [Fintype ι] [Nonempty ι] [Decidable
   induction n with
   | zero =>
       intro x
-      have hsum : ∑ y, Real.exp (M * d x y) * powKernel L 0 x y = Real.exp (M * d x x) := by
-        rw [Finset.sum_eq_single x]
-        · simp [powKernel]
-        · intro y _ hxy
-          simp [powKernel, hxy]
-        · intro hx
-          exact (hx (Finset.mem_univ x)).elim
-      rw [hsum, hd_refl x, Real.exp_zero]
-      simp
+      simp [powKernel, hd_refl x]
   | succ n ih =>
       intro x
-      have hsub := weighted_norm_submultiplicative M hM d (powKernel L n) L
+      have hsub := weighted_norm_submultiplicative M hM d hd (powKernel L n) L
         (powKernel_nonneg hL n) hL (r ^ n) r
         (fun z => ih z) hstep
       simpa [powKernel, pow_succ, mul_comm] using hsub x
