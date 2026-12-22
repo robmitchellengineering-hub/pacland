@@ -562,3 +562,24 @@ representation distinguishes `q` from `−q`, unlike the SO(3) adjoint.
 `O0 = Z ⊕ 2Zi ⊕ 2Zj ⊕ 2Zk` (subtract the unit from `1±2i,1±2j,1±2k`), of index 8 in the Lipschitz
 order, with the `I=2i,J=2j,K=2k` table `I²=−4, IJ=2K=−JI` etc. and norm `a²+4b²+4c²+4d²` — a genuine
 prime-2 obstruction that signed recovery does not remove. H stays OPEN.
+
+### 23.13 Prime exchange central sign obstruction — executed, trivial (v52 coordination)
+**Status:** executed (exact integer + GF(2) arithmetic); sign obstruction is trivial; H OPEN.
+
+Recovered the signed exchange table from the controlled quaternion oracle: 38 generators
+(S₅=6, S₁₃=14, S₁₇=18), 444 exchanges `a·b = ε·b′·a′` (84 + 108 + 252 for the three prime pairs).
+Built the 444×38 relation matrix `D` over `F₂` (row = the four generators of an exchange, counted
+mod 2) and the sign vector `s`. Results:
+
+- **rank(D) = 32**, nullity 6, so `dim ker(Dᵀ) = 412`.
+- **Sign obstruction is TRIVIAL**: `s ∈ im(D)` (no witness `y` with `Dᵀy = 0` and `yᵀs = 1` exists).
+  So every exchange sign can be removed by a generator sign change `g ↦ (−1)^x·g`; the signed
+  exchange presentation is gauge-equivalent to the unsigned one.
+- **Pairwise**: each prime pair (5,13) rank 15, (5,17) rank 19, (13,17) rank 27 is also sign-removable.
+  The full rank 32 < 15+19+27 = 61 shows the three colour column-spaces overlap heavily, but this
+  overlap does NOT create a collective sign obstruction.
+
+The obstruction-detection certificate is already kernel-checked as
+`BocksteinObstruction.dual_certificate_obstructs` (PR #755): `yᵀM = 0 ∧ y·b ≠ 0 ⟹ b ∉ im(M)` — exactly
+the dual-witness test used here. The concrete conclusion (no witness) is a numerical F₂ computation on
+the 444×38 matrix, not a Lean theorem.
