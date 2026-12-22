@@ -25,7 +25,14 @@ theorem mixed_operator_tomography {d : Type*} [Fintype d] [DecidableEq d]
     (hM : M = O * X * C) :
     X = O⁻¹ * M * C⁻¹ := by
   rw [hM]
-  simp [Matrix.mul_assoc, Matrix.nonsing_inv_mul hO, Matrix.mul_nonsing_inv hC]
+  calc
+    X = X * (1 : Matrix d d ℝ) := by simp
+    _ = X * (C * C⁻¹) := by rw [Matrix.mul_nonsing_inv hC]
+    _ = (X * C) * C⁻¹ := by rw [Matrix.mul_assoc]
+    _ = (1 : Matrix d d ℝ) * (X * C) * C⁻¹ := by simp
+    _ = (O⁻¹ * O) * (X * C) * C⁻¹ := by rw [Matrix.nonsing_inv_mul hO]
+    _ = O⁻¹ * (O * (X * C)) * C⁻¹ := by rw [Matrix.mul_assoc]
+    _ = O⁻¹ * (O * X * C) * C⁻¹ := by rw [Matrix.mul_assoc]
 
 /-- **A nonzero difference has a separating entry.** If `D = X − Y ≠ 0`, some coordinate `(i, j)` has
 `D i j ≠ 0` — a separating mixed experiment. -/
