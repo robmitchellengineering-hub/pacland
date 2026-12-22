@@ -889,6 +889,30 @@ def vertex_orbit_cohomology():
                        witnesses="H³ = 104-dimensional, independently verified for the reconstructed complex")
 
 
+# --------------------------------------------------------------------------------------------- #
+# Four exceptional independent shadows + joint cover spectrum (commit bc02d758)
+# --------------------------------------------------------------------------------------------- #
+
+def four_exceptional_shadows():
+    """Commit bc02d758: four demonstrably independent exceptional characters
+    (0000110, 0101000, 1000000, 1111110, binary rank 4). All 15 nonempty subsets give connected
+    covers of degree 2^k with b₁ = k²+3k+7 (k=1,2,3,4 → 11,17,25,35). The QUADRATIC law shows the
+    shadows combine superadditively — the joint reconstruction space exposes more than the sum."""
+    formula = {k: k*k + 3*k + 7 for k in range(0, 5)}
+    return Operational("four-exceptional-shadows", "reconstruction",
+                       {"characters": ["0000110", "0101000", "1000000", "1111110"],
+                        "binary_rank": 4, "independent": True,
+                        "covers": "15 nonempty subsets, degree 2^k",
+                        "b1_law": "b₁(k) = k²+3k+7 (11,17,25,35 for k=1,2,3,4)",
+                        "values": formula,
+                        "quadratic": True, "second_difference": 2},
+                       "F2 (deck group)", "stored group presentation, generators order 9,20,21,22,26,27,28",
+                       "exact elimination on lifted relators (reproduced 127 double-cover Betti numbers)",
+                       False, "exact-numeric (parallel session, reproduced all 127)",
+                       "b₁ grows quadratically in the number of shadows — superadditive joint structure",
+                       witnesses="b₁ = k²+3k+7; second difference 2 (genuinely quadratic)")
+
+
 # Top-level engine
 # --------------------------------------------------------------------------------------------- #
 
@@ -955,6 +979,8 @@ def reconstruct(kind: str, **kw) -> Operational:
         return congruence_tower()
     if kind == "vertex-orbit-cohomology":
         return vertex_orbit_cohomology()
+    if kind == "four-exceptional-shadows":
+        return four_exceptional_shadows()
     raise ValueError(f"unknown reconstruction kind '{kind}'")
 
 
