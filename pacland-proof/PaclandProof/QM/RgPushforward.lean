@@ -50,4 +50,27 @@ theorem rg_partition_equal (G : Type*) [Group G] [Fintype G] [DecidableEq G]
       ∑ p : G × G, Real.exp (-β * S (p.1 * p.2⁻¹, p.2)) :=
   rg_sum_invariant G (fun p => Real.exp (-β * S p))
 
+/-- **Coarse-observable expectation equality (R37).** A coarse observable `g` of `V` has the same
+expectation under the pushforward (`g(V)` averaged over `(V,w)` with weight `f(V·w⁻¹, w)`) as
+`g(U0·U1)` under the fine measure (`f(U0,U1)`). -/
+theorem rg_observable_expectation (G : Type*) [Group G] [Fintype G] [DecidableEq G]
+    (f : G × G → ℝ) (g : G → ℝ) :
+    (∑ p : G × G, g p.1 * f (p.1 * p.2⁻¹, p.2)) =
+      ∑ p : G × G, g (p.1 * p.2) * f p := by
+  symm
+  simpa [mul_assoc] using rg_sum_invariant G (fun p => g (p.1 * p.2) * f p)
+
+/-- **The n-fold blocking coordinate change.** Each of the `n` disjoint fine-link pairs blocks
+independently via `rgCoordEquiv`, so the product is a bijection of `(G × G)ⁿ` — R37 for any number
+of links, with no factorization assumption. -/
+def blockCoordEquiv (G : Type*) [Group G] (n : ℕ) : (Fin n → G × G) ≃ (Fin n → G × G) :=
+  Equiv.piCongrRight (fun _ => rgCoordEquiv G)
+
+/-- **The n-fold fine sum equals the n-fold coarse sum (R37 generalized).** -/
+theorem block_sum_invariant (G : Type*) [Group G] [Fintype G] [DecidableEq G] (n : ℕ)
+    (f : (Fin n → G × G) → ℝ) :
+    (∑ p : Fin n → G × G, f p) = ∑ p : Fin n → G × G, f ((blockCoordEquiv G n).symm p) := by
+  symm
+  exact Equiv.sum_comp (blockCoordEquiv G n).symm f
+
 end PaclandProof
