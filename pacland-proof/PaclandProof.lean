@@ -78,6 +78,7 @@ import PaclandProof.QM.QuadraticFormDomination
 import PaclandProof.QM.ArithmeticDirichlet
 import PaclandProof.QM.HeatTransferDomination
 import PaclandProof.QM.RamanujanTransport
+import PaclandProof.QM.TransferCertificate
 import PaclandProof.QM.BakryEmeryLSI
 import PaclandProof.QM.GaugeOrbit
 import PaclandProof.QM.WangCriterion
