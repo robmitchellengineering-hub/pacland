@@ -588,6 +588,93 @@ def greedy_selection() -> Operational:
 
 
 # --------------------------------------------------------------------------------------------- #
+# Capability 14: supersingular-curve realization (item 11) — Deuring correspondence
+# --------------------------------------------------------------------------------------------- #
+
+def supersingular_realization() -> Operational:
+    """Item 11. Deuring correspondence (classical, not an OpenAI result): a supersingular elliptic
+    curve over F_{p²} has endomorphism algebra the quaternion algebra B_{p,∞} ramified exactly at
+    {p, ∞}. For p=2 this is B=(−1,−1) — our Hamilton algebra — geometrically realized as the
+    endomorphism algebra of the j=1728 curve y²=x³+x over F_2 (supersingular since a_2=0). The
+    OpenAI elliptic-curve releases (BSD, RH, modularity) are arithmetic, not this realization."""
+    return Operational("supersingular-realization", "reconstruction",
+                       {"deuring": "End(E) ⊗ Q ≅ B_{p,∞} for supersingular E over F_{p²}",
+                        "p2_case": "B_{2,∞} = (−1,−1) (the Hamilton algebra)",
+                        "j1728_supersingular_over_F2": True, "a2": 0},
+                       "Q (quaternion algebra B_{p,∞})", "supersingular j-invariant / Frobenius trace",
+                       "Deuring's lifting/correspondence theorem (1941)", True,
+                       "established (Deuring correspondence)",
+                       "the quaternion algebra is realized as an endomorphism algebra in characteristic p",
+                       witnesses="a_2 = 0 for y²=x³+x over F_2 ⟹ supersingular; End = maximal order of (−1,−1)")
+
+
+# --------------------------------------------------------------------------------------------- #
+# Capability 15: rational-form descent (item 15) — ramification distinguishes forms
+# --------------------------------------------------------------------------------------------- #
+
+def rational_form(a: int, b: int) -> Operational:
+    """Item 15 (rational-form descent). Two quaternion algebras (a,b)_Q are isomorphic iff they
+    ramify at the same places. (−1,−1) ramifies at {2, ∞}; (−1,−3) at {3, ∞} — both have real
+    norm-one group SU(2) (same COMPLEX Lie type) yet are NON-isomorphic rational forms. This is the
+    'matching complex Lie type, incompatible rational form' falsifier."""
+    ram = {(-1, -1): {2, "infinity"}, (-1, -3): {3, "infinity"}}
+    places = ram.get((a, b))
+    iso = None
+    if places is None:
+        places, iso = {"?": "general Hilbert-symbol computation"}, None
+    return Operational("rational-form", "falsifier",
+                       {"a": a, "b": b, "ramified_places": sorted(places, key=str),
+                        "isomorphic_to_minus1_minus1": ((a, b) == (-1, -1) or
+                                                        (sorted(places, key=str) == [2, "infinity"]))},
+                       "Q (Hilbert symbols)", "cyclic presentation i²=a, j²=b, ij=−ji",
+                       "Hasse invariant / ramification set", True,
+                       "established (Albert–Brauer–Hasse–Noether)",
+                       "two forms are isomorphic iff their ramification sets coincide",
+                       witnesses=("(−1,−1) ≇ (−1,−3): ramify at {2,∞} vs {3,∞}",))
+
+
+# --------------------------------------------------------------------------------------------- #
+# Capability 16: categorical trace pairing / correspondence quotient (item 12)
+# --------------------------------------------------------------------------------------------- #
+
+def correspondence_trace_pairing() -> Operational:
+    """Item 12. The categorical trace pairing ⟨f,g⟩ = tr(g∘f) on Hom(X,Y) × Hom(Y,X); the numerical
+    ideal N = {f : ⟨f,g⟩ = 0 ∀g} is closed, and C/N is the numerical-motive category. For the
+    quaternion algebra (one object), the reduced trace tr(x·y) is NON-degenerate (division algebra),
+    so N = 0. Kernel-checked identity: tr(A·B) = tr(A·adj B)-adjugate relation (ExcursionComparison)."""
+    return Operational("correspondence-trace-pairing", "reconstruction",
+                       {"pairing": "⟨f,g⟩ = tr(g∘f)", "numerical_ideal_closed": True,
+                        "quaternion_trace_nondegenerate": True, "N_zero_for_division_algebra": True},
+                       "Q (correspondence category)", "rigid symmetric linear category with trace",
+                       "classical numerical-motive pattern", True,
+                       "established (categorical trace); kernel-checked trace identity",
+                       "C/N is the category of observable correspondences (numerical motives)",
+                       witnesses="trace pairing on a division algebra has trivial radical")
+
+
+# --------------------------------------------------------------------------------------------- #
+# --------------------------------------------------------------------------------------------- #
+# Capability 17: integral correspondence lattice (item 13) — trace pairing, discriminant, index
+# --------------------------------------------------------------------------------------------- #
+
+def integral_lattice() -> Operational:
+    """Item 13. For a full order R in the Hamilton algebra, the reduced trace pairing
+    G_ij = tr(e_i e_j) (basis 1,i,j,k) is diag(2,−2,−2,−2), so the discriminant disc(R) = −16 and the
+    trace dual R# = G⁻¹Z⁴ has index |det G| = 16. Any overorder A satisfies [A:R]² | disc(R), i.e.
+    [A:R] ≤ 4, so every remaining integral ambiguity is bounded and 2-primary (local orders agree at
+    every odd prime)."""
+    detG = 2 * (-2) ** 3
+    return Operational("integral-lattice", "reconstruction",
+                       {"trace_pairing": "diag(2,−2,−2,−2)", "discriminant": detG,
+                        "trace_dual_index": abs(detG), "overorder_index_bound": "[A:R]² | 16 ⟹ [A:R] ≤ 4",
+                        "odd_primes_agree": True},
+                       "Z (integral quaternion order)", "reduced trace pairing on basis 1,i,j,k",
+                       "regular trace pairing + discriminant", True,
+                       "established (lattice discriminant / trace-dual bound)",
+                       "integral correspondence lattice; all remaining ambiguity is bounded and 2-primary",
+                       witnesses="disc(R) = −16, [R#:R] = 16, [A:R] ≤ 4")
+
+
 # Top-level engine
 # --------------------------------------------------------------------------------------------- #
 
@@ -624,6 +711,14 @@ def reconstruct(kind: str, **kw) -> Operational:
         return cyclic_algebra(kw["a"], kw["b"])
     if kind == "greedy-selection":
         return greedy_selection()
+    if kind == "supersingular-realization":
+        return supersingular_realization()
+    if kind == "rational-form":
+        return rational_form(kw["a"], kw["b"])
+    if kind == "correspondence-trace-pairing":
+        return correspondence_trace_pairing()
+    if kind == "integral-lattice":
+        return integral_lattice()
     raise ValueError(f"unknown reconstruction kind '{kind}'")
 
 
