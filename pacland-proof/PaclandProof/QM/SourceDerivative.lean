@@ -45,4 +45,39 @@ theorem geometric_tail_closed_form {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r < 1) :
     _ = r * (1 - r)⁻¹ := by rw [tsum_geometric_of_norm_lt_one h]
     _ = r / (1 - r) := by rw [div_eq_mul_inv]
 
+/-- **Weighted row-norm submultiplicativity (R27).** For nonnegative `L₁, L₂` and a metric `d`
+(triangle inequality), with weighted row-norm bounds `N₁, N₂` (i.e. `∀ x, Σ_y exp(M·d(x,y))·L₁(x,y) ≤ N₁`
+and `∀ y, Σ_z exp(M·d(y,z))·L₂(y,z) ≤ N₂`), the product's weighted row norm is bounded by `N₁·N₂`:
+`∀ x, Σ_z exp(M·d(x,z))·(L₁L₂)(x,z) ≤ N₁·N₂`. -/
+theorem weighted_norm_submultiplicative {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (M : ℝ) (hM : 0 ≤ M) (d : ι → ι → ℝ)
+    (hd : ∀ x y z, d x z ≤ d x y + d y z)
+    (L1 L2 : ι → ι → ℝ) (hL1 : ∀ x y, 0 ≤ L1 x y) (hL2 : ∀ x y, 0 ≤ L2 x y)
+    (N1 N2 : ℝ)
+    (hN1 : ∀ x, ∑ y, Real.exp (M * d x y) * L1 x y ≤ N1)
+    (hN2 : ∀ y, ∑ z, Real.exp (M * d y z) * L2 y z ≤ N2) :
+    ∀ x, ∑ z, Real.exp (M * d x z) * (∑ y, L1 x y * L2 y z) ≤ N1 * N2 := by
+  intro x
+  calc
+    ∑ z, Real.exp (M * d x z) * (∑ y, L1 x y * L2 y z)
+        = ∑ z, ∑ y, Real.exp (M * d x z) * (L1 x y * L2 y z) := by
+          simp [Finset.mul_sum]
+    _ ≤ ∑ z, ∑ y, (Real.exp (M * d x y) * Real.exp (M * d y z)) * (L1 x y * L2 y z) := by
+          refine Finset.sum_le_sum (fun z _ => ?_)
+          refine Finset.sum_le_sum (fun y _ => ?_)
+          have hw := exp_weight_triangle hM (hd x y z)
+          exact mul_le_mul_of_nonneg_right hw (mul_nonneg (hL1 x y) (hL2 y z))
+    _ = ∑ y, Real.exp (M * d x y) * L1 x y * (∑ z, Real.exp (M * d y z) * L2 y z) := by
+          rw [Finset.sum_comm]
+          simp [Finset.mul_sum, Finset.sum_mul, mul_assoc, mul_left_comm, mul_comm]
+    _ ≤ ∑ y, Real.exp (M * d x y) * L1 x y * N2 := by
+          refine Finset.sum_le_sum (fun y _ => ?_)
+          exact mul_le_mul_of_nonneg_left (hN2 y)
+            (mul_nonneg (Real.exp_pos _).le (hL1 x y))
+    _ = N2 * (∑ y, Real.exp (M * d x y) * L1 x y) := by
+          simp [Finset.mul_sum, mul_assoc, mul_comm]
+    _ ≤ N2 * N1 := by
+          exact mul_le_mul_of_nonneg_left (hN1 x) (by positivity)
+    _ = N1 * N2 := by ring
+
 end PaclandProof
