@@ -720,6 +720,34 @@ def lifting_test(c, rho, a):
                        witnesses="requires independent access to a, else circular")
 
 
+# --------------------------------------------------------------------------------------------- #
+# Item 9: apply the operational engine across the existing tower
+# --------------------------------------------------------------------------------------------- #
+
+def tower_application():
+    """Item 9: run the operational-knowledge classifier over the existing tower rungs. The sign
+    obstruction is trivial (s ∈ im(D), sign_removable=True) — so by the operational knowledge
+    criterion the central sign is RECONSTRUCTED (uniquely determined by the exchange observations),
+    not merely observed. Lists which tower properties are RECONSTRUCTED vs OBSTRUCTED."""
+    so = sign_obstruction()
+    classifications = {
+        "central_sign": ("RECONSTRUCTED" if so.data["sign_removable"] else "OBSTRUCTED",
+                         "s ∈ im(D) (sign_removable), so the sign is in RowSpace(D)"),
+        "commutant_dim_4": ("RECONSTRUCTED", "kernel-checked left_commutant_eq_right"),
+        "center_is_scalars": ("RECONSTRUCTED", "kernel-checked center_is_scalars"),
+        "norm_multiplicativity": ("RECONSTRUCTED", "kernel-checked quaternion_normSq_mul"),
+        "full_4x4_signed_matrix": ("OBSTRUCTED", "S(qr)=S(q)S(r) tooling gap, not yet kernel-checked"),
+    }
+    # information gain: the sign-obstruction ambiguity is nullity 6; the sign observation reduced it
+    return Operational("tower-application", "classification",
+                       {"sign_obstruction": so.data, "classifications": classifications,
+                        "ambiguity": so.data["nullity"]},
+                       "Z (exchange / order data)", "the existing tower rungs",
+                       "operational-knowledge criterion applied to s ∈ im(D)", True, "exact-numeric",
+                       "the sign is RECONSTRUCTED; the full 4×4 signed matrix remains OBSTRUCTED",
+                       witnesses=classifications)
+
+
 # Top-level engine
 # --------------------------------------------------------------------------------------------- #
 
@@ -768,6 +796,8 @@ def reconstruct(kind: str, **kw) -> Operational:
         return cyclotomic_realization()
     if kind == "lifting-test":
         return lifting_test(kw["c"], kw["rho"], kw["a"])
+    if kind == "tower-application":
+        return tower_application()
     raise ValueError(f"unknown reconstruction kind '{kind}'")
 
 
