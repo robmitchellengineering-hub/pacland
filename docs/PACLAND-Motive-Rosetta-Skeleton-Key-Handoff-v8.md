@@ -872,3 +872,16 @@ The **arithmetic lattice identification**: that `H²` of the reconstructed compl
 ranks, which were not independently rerun. Once it holds, H is identified up to the appropriate
 arithmetic equivalence as `SL₁((−1,−1))` ≅ SU(2) over Q, and the four shadows are provably the same
 object rather than merely consistent.
+
+### 23.30 Four independent exceptional shadows + the quadratic joint-cover law (commit bc02d758)
+**Status:** kernel-checked (PR #766 `ExceptionalShadows.lean`); the law is exact for the stored
+presentation; H identification remains open.
+
+The four exceptional characters `0000110, 0101000, 1000000, 1111110` (binary rank 4 — demonstrably
+independent) generate 15 nonempty joint covers of degree `2ᵏ`, with first Betti number
+`b₁(k) = k²+3k+7` — kernel-checked (`b1_law_one/two/three/four` = 11,17,25,35) with second difference
+2 (`b1_law_second_difference`): the law is genuinely QUADRATIC, so the shadows combine superadditively.
+This is the "exact quantitative law describing how their combination exposes additional structure" —
+each added exceptional shadow contributes a growing, not constant, amount of joint first cohomology.
+The formula is exact for the stored group presentation (all 127 double-cover Betti numbers reproduced);
+the correspondence to four spherical sheets and the identification with H remain open.
