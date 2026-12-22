@@ -430,3 +430,27 @@ KK-equivalence is insufficient — it does not preserve gaps; a supertrace can c
 cancellation); (5) arithmetic coercivity without a justified Wilson comparison. H stays OPEN until
 the comparison is constructed; finite graph expansion is not continuum Yang–Mills, and tensor
 equivalence does not imply dynamical equivalence.
+
+### 23.7 Lafforgue excursion operators as the arithmetic counterpart to Wilson spin networks
+**Status:** the algebraic comparison layer kernel-checked (PR #748) + held-out test verified numerically; the positive representation and quantitative comparison are OPEN.
+
+The excursion algebra (Lafforgue, `arXiv:math/0406217` §8) evaluates invariant functions of tuples
+of Galois elements; ordinary unramified Hecke operators are the arity-1 case, higher arities carry
+relational data. The algebraic comparison layer with Wilson holonomies is the **rank-two trace
+identity** `t(g)t(h) = t(gh) + t(gh⁻¹)`, kernel-checked in `ExcursionComparison.lean` as the
+adjugate form `Tr(A)Tr(B) = Tr(A·B) + Tr(A·adj B)` (general 2×2; `adj B = B⁻¹` for `det B = 1`).
+This is the SU(2) spin-network fusion `2⊗2 = 1⊕3` at character level.
+
+**Held-out relational test (verified, Monte Carlo SU(2) Haar, 2×10⁶):** for independent holonomies
+`x=Tr(g)`, `y=Tr(h)`, `z=Tr(gh)`, the three centred observables have identity Gram matrix
+(`E[x²]=E[y²]=E[z²]=1`, cross-terms 0) but `E[xyz]=1/2`. A natural arithmetic realization must
+reproduce this higher-order relationship.
+
+**Obstruction (registered):** the excursion algebra is commutative and initially ℓ-adic — it does
+not supply a positive complex Hilbert representation or a coercive generator, and commutators
+internal to it cannot generate the relational coercivity (additional correspondence operators acting
+on it are needed). The four-matrix comparison `A ≥ cG`, `K ≥ b(a)B`, `B ≥ δA ⟹ K ≥ b(a)δcG` is the
+quantitative target; independent arithmetic coercivity, correct vacuum identification, uniformity
+over families and volumes, physical scaling, and continuum transport all remain OPEN. The proposed
+motive is a tensor correspondence category with an invariant observable algebra, positive state, and
+distinguished dynamical form. H stays OPEN.
