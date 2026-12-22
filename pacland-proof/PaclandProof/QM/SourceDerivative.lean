@@ -110,6 +110,7 @@ theorem source_derivative_mean {ι : Type*} [Fintype ι]
     have h_inner : HasDerivAt (fun s : ℝ => s * F i) (F i) 0 := by
       simpa using (hasDerivAt_id (0 : ℝ)).mul_const (F i)
     have h_exp : HasDerivAt (fun s : ℝ => Real.exp (s * F i)) (F i) 0 := by
+      change HasDerivAt (Real.exp ∘ fun s : ℝ => s * F i) (F i) 0
       simpa [zero_mul, Real.exp_zero] using
         HasDerivAt.comp (0 : ℝ) (Real.hasDerivAt_exp (0 * F i)) h_inner
     exact h_exp.const_mul (μ i)
