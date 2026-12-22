@@ -21,14 +21,14 @@ noncomputable section
 
 namespace PaclandProof
 
-/-- **The transfer certificate, scalar core.** If `λ² ≥ c·λ` with `c ≥ 0`, then `λ ≤ 0 ∨ c ≤ λ` —
+/-- **The transfer certificate, scalar core.** If `x² ≥ c·x` with `c ≥ 0`, then `x ≤ 0 ∨ c ≤ x` —
 so the spectrum of `L` under `L² ≥ cL` lies in `{0} ∪ [c, ∞)`. -/
-theorem certificate_gap_scalar {λ c : ℝ} (hc : 0 ≤ c) (h : c * λ ≤ λ ^ 2) :
-    λ ≤ 0 ∨ c ≤ λ := by
-  by_cases hλ : 0 < λ
+theorem certificate_gap_scalar {x c : ℝ} (hc : 0 ≤ c) (h : c * x ≤ x ^ 2) :
+    x ≤ 0 ∨ c ≤ x := by
+  by_cases hx : 0 < x
   · right
-    have hprod : 0 ≤ λ * (λ - c) := by nlinarith [h]
-    have hsub : 0 ≤ λ - c := nonneg_of_mul_nonneg_right hprod hλ
+    have hprod : 0 ≤ x * (x - c) := by nlinarith [h]
+    have hsub : 0 ≤ x - c := nonneg_of_mul_nonneg_right hprod hx
     nlinarith
   · left
     linarith
@@ -40,6 +40,6 @@ theorem mass_gap_of_certificate {c : ℝ} (hc0 : 0 < c) (hc1 : c < 1) :
     0 < -Real.log (1 - c) := by
   have h1cpos : 0 < 1 - c := by nlinarith [hc1]
   have h1clt1 : 1 - c < 1 := by nlinarith [hc0]
-  exact Real.log_neg_of_lt_of_pos h1clt1 h1cpos
+  nlinarith [Real.log_neg h1cpos h1clt1]
 
 end PaclandProof
