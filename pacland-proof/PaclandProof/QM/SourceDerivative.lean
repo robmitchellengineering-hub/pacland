@@ -49,7 +49,7 @@ theorem geometric_tail_closed_form {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r < 1) :
 (triangle inequality), with weighted row-norm bounds `N₁, N₂` (i.e. `∀ x, Σ_y exp(M·d(x,y))·L₁(x,y) ≤ N₁`
 and `∀ y, Σ_z exp(M·d(y,z))·L₂(y,z) ≤ N₂`), the product's weighted row norm is bounded by `N₁·N₂`:
 `∀ x, Σ_z exp(M·d(x,z))·(L₁L₂)(x,z) ≤ N₁·N₂`. -/
-theorem weighted_norm_submultiplicative {ι : Type*} [Fintype ι] [DecidableEq ι]
+theorem weighted_norm_submultiplicative {ι : Type*} [Fintype ι] [Nonempty ι] [DecidableEq ι]
     (M : ℝ) (hM : 0 ≤ M) (d : ι → ι → ℝ)
     (hd : ∀ x y z, d x z ≤ d x y + d y z)
     (L1 L2 : ι → ι → ℝ) (hL1 : ∀ x y, 0 ≤ L1 x y) (hL2 : ∀ x y, 0 ≤ L2 x y)
@@ -57,6 +57,11 @@ theorem weighted_norm_submultiplicative {ι : Type*} [Fintype ι] [DecidableEq �
     (hN1 : ∀ x, ∑ y, Real.exp (M * d x y) * L1 x y ≤ N1)
     (hN2 : ∀ y, ∑ z, Real.exp (M * d y z) * L2 y z ≤ N2) :
     ∀ x, ∑ z, Real.exp (M * d x z) * (∑ y, L1 x y * L2 y z) ≤ N1 * N2 := by
+  have hN2_nonneg : 0 ≤ N2 := by
+    let y0 : ι := Classical.arbitrary ι
+    exact le_trans
+      (Finset.sum_nonneg (fun z _ => mul_nonneg (Real.exp_pos _).le (hL2 y0 z)))
+      (hN2 y0)
   intro x
   calc
     ∑ z, Real.exp (M * d x z) * (∑ y, L1 x y * L2 y z)
@@ -77,7 +82,7 @@ theorem weighted_norm_submultiplicative {ι : Type*} [Fintype ι] [DecidableEq �
     _ = N2 * (∑ y, Real.exp (M * d x y) * L1 x y) := by
           simp [Finset.mul_sum, mul_assoc, mul_comm]
     _ ≤ N2 * N1 := by
-          exact mul_le_mul_of_nonneg_left (hN1 x) (by positivity)
+          exact mul_le_mul_of_nonneg_left (hN1 x) hN2_nonneg
     _ = N1 * N2 := by ring
 
 end PaclandProof
