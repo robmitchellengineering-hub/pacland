@@ -53,6 +53,7 @@ import PaclandProof.MassGap
 import PaclandProof.NumberGeometry
 import PaclandProof.MotivicSpectralGap
 import PaclandProof.RelationalReconstruction
+import PaclandProof.HeckeCoercivity
 import PaclandProof.ClosedWalkTrace
 import PaclandProof.QM.CayleyMatching
 import PaclandProof.QM.MajoranaGap
