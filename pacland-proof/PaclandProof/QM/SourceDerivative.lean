@@ -110,10 +110,12 @@ theorem source_derivative_mean {ι : Type*} [Fintype ι]
     have h_inner : HasDerivAt (fun s : ℝ => s * F i) (F i) 0 := by
       simpa using (hasDerivAt_id (0 : ℝ)).mul_const (F i)
     have h_exp : HasDerivAt (fun s : ℝ => Real.exp (s * F i)) (Real.exp 0 * F i) 0 :=
-      (Real.hasDerivAt_exp (0 : ℝ)).comp h_inner
+      h_inner.comp (Real.hasDerivAt_exp (0 : ℝ))
     have h_exp' : HasDerivAt (fun s : ℝ => Real.exp (s * F i)) (F i) 0 := by
       simpa [Real.exp_zero] using h_exp
     exact h_exp'.const_mul (μ i)
-  simpa [Finset.sum_apply] using HasDerivAt.sum (fun i (_ : i ∈ (Finset.univ : Finset ι)) => h_term i)
+  convert HasDerivAt.sum (fun i (_ : i ∈ (Finset.univ : Finset ι)) => h_term i) using 1
+  · ext s
+    simp [Finset.sum_apply]
 
 end PaclandProof
