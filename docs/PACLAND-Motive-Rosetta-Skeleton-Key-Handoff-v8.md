@@ -771,3 +771,23 @@ Consolidation capabilities (operational_reconstruction.py): `operational_closure
 descends iff it preserves `ker M`), `joint_shadow_algebra` (`F/(I₁∩…∩Iₙ)` with per-shadow kernel
 contributions measured, not assumed complete from the count), `filtered_reconstruction` (reduced `F/J`
 + layers `Jᵏ/Jᵏ⁺¹` with the sufficiency/insufficiency caveat), `descent_connection`.
+
+### 23.25 Reconciliation of the h-reconstruction handoff (15 Library docs)
+**Status:** 12 of 15 docs read + reconciled; tensor-discrimination kernel-checked (PR #766); H OPEN.
+
+Read from `docs/h-reconstruction-handoff-dec22/docs/research/h-reconstruction/`:
+- **Already implemented (reconciled, no rebuild):** operational closure (`operational_closure`),
+  word-response Hankel (`hankel_reconstruct`), joint shadow algebra (`joint_shadow_algebra`),
+  selective nilpotence (`selective_nilpotence`), Brauer (`brauer_split`), cyclotomic/active
+  (`cyclotomic_realization`), descent (`descent_connection`), Möbius/information-gain.
+- **Newly kernel-checked (this round):** the external-tensor-evidence discriminating test —
+  `normS_has_isotropic_vector` (`N_S(1,1,0,0)=0`) and `normB_anisotropic` (`N_B=0 ⟹ a=b=c=d=0`):
+  the marked multiplication tensors of `B=(−1,−1)` and `S=(1,1)` have identical flattenings, but their
+  reduced norms separate them. This is the exact bridge from tensor data to the arithmetic obstruction;
+  it vanishes over `Q(i)`, so the rational descent marking must be retained. NOT independent H evidence.
+- **Needs integration (not yet implemented):** the Dickson obstruction (common kernel `(D_n²)`, residual
+  dimension `binomial(d−2(2ⁿ−1)+n−1,n−1)`), the Q8 nilpotence probe (kernel `(x³)`, joint `(D_n³)`),
+  the product amplification (Q8×Q8 height 4, joint `(D_n⁴)`, ceiling `2^k`), and the nonabelian Dickson
+  search (inflated `D²` nonzero with nilpotent `D`).
+- **Genuinely new evidence towards H:** the reduced-norm discrimination (kernel-checked) and the
+  Dickson/nilpotence residual-degree table (n=2: first invisible degree 6→9→?; n=3: 14→21→?).
