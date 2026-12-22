@@ -49,4 +49,31 @@ theorem theorem57_gap_positive {x a M : ℝ} (hgap : x ≤ 1 - a * M) (hM : 0 �
     0 ≤ a * M ∧ a * M ≤ 1 - x := by
   exact ⟨hM, by nlinarith⟩
 
+/-- **Theorem 57, the variance ratio.** The stationary correlation `E[Y_j Y_k] = x^{|j−k|}` gives, in
+the `n → ∞` limit, `Var(F_n)/n → 1 + 2·Σ_{k≥1} x^k = 1 + 2x/(1−x) = (1+x)/(1−x)`. This is the scalar
+geometric-series identity behind the limit. -/
+theorem theorem57_variance_ratio {x : ℝ} (hx1 : 1 - x ≠ 0) :
+    1 + 2 * (x / (1 - x)) = (1 + x) / (1 - x) := by
+  field_simp [hx1]
+  ring
+
+/-- **Theorem 57, the predictor's minimum value.** The predictor `b(Y_{j−1}+Y_{j+1})` has squared
+error `1 − 4bx + 2b²(1+x²)`; at the optimal `b = x/(1+x²)` this equals the minimum `(1−x²)/(1+x²)`. -/
+theorem theorem57_predictor_min_value {x : ℝ} (h : 1 + x ^ 2 ≠ 0) :
+    1 - 4 * (x / (1 + x ^ 2)) * x + 2 * (x / (1 + x ^ 2)) ^ 2 * (1 + x ^ 2)
+      = (1 - x ^ 2) / (1 + x ^ 2) := by
+  field_simp [h]
+  ring
+
+/-- **Theorem 57, the predictor error is minimised at `b = x/(1+x²)`.** For every `b`, the squared
+prediction error `1 − 4bx + 2b²(1+x²)` is at least `(1−x²)/(1+x²)`; the completed square
+`2·(b(1+x²)−x)²` is the nonnegative remainder. -/
+theorem theorem57_predictor_min {x b : ℝ} (h : 0 < 1 + x ^ 2) :
+    (1 - x ^ 2) / (1 + x ^ 2) ≤ 1 - 4 * b * x + 2 * b ^ 2 * (1 + x ^ 2) := by
+  have hsq : 0 ≤ 2 * (b * (1 + x ^ 2) - x) ^ 2 := by
+    exact mul_nonneg (by norm_num) (sq_nonneg _)
+  have hle : (1 - x ^ 2) ≤ (1 - 4 * b * x + 2 * b ^ 2 * (1 + x ^ 2)) * (1 + x ^ 2) := by
+    nlinarith [hsq]
+  exact (div_le_iff₀ h).mpr hle
+
 end PaclandProof
