@@ -671,3 +671,23 @@ So the four-shadow reconstruction is jointly exact at the toy level, and the thr
 shadows (trace Gram/triple tensor, cup product, CM Frobenius) are coupled at `p = 3` by
 `(−1/3) = −1`. This completes the directive's items 1–8; the identification of H itself is a
 deeper objective and remains OPEN.
+
+### 23.19 The H operational reconstruction engine (kernel-checked + Sextant-integrated)
+**Status:** kernel-checked (PR #764 `OperationalKnowledge.lean`) + Python (PR #764, 5 capabilities, 6 tests); H OPEN.
+
+The H-reconstruction directive's core machinery is integrated. Kernel-checked:
+- `row_space_property_uniquely_determined`: a row-space property ℓ = rᵀM is constant across all
+  candidates with the same observation `Mc = b` — the certification direction of the operational
+  knowledge criterion (ℓ|N = 0 ⟺ ℓ ∈ RowSpace(M)).
+- `row_space_property_invariant_on_null`: every row-space property vanishes on the ambiguity N = ker M.
+
+Sextant capabilities (operational_reconstruction.py):
+- `operational_knowledge` (Mc = b, N = ker M, c0 + N), `information_gain` (I(L) = rank(L|N)),
+  `mobius_inversion` (probe counts match commit ebd9187: n=5→26, 6→42, 7→64),
+  `selective_nilpotence` (C₂×C₄ cohomology F₂[u,w]⊗Λ(v), u²≠0, v²=0 distinguishes x₁²x₂ from x₁x₂²),
+  `classify_property` (RECONSTRUCTED/INVARIANT/BOUNDED/OBSTRUCTED/UNDETERMINED).
+
+The general reconstruction (Mc=b ⟹ c0+N), the operational knowledge criterion, and the
+information-gain theorem are kernel-checked in their certification directions; the full equivalence
+(ℓ|N=0 ⟹ ℓ∈RowSpace M) is the finite-dimensional duality theorem, cited (mathlib) rather than
+re-proved because the abstract LinearMap modules are stale in this worktree. H remains OPEN.
