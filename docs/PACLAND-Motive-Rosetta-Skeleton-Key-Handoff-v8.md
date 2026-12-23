@@ -1355,3 +1355,21 @@ closure to degree ≤4, over F₂): the homogeneous degree-4 relation rank is **
 so the presentations are isomorphic through degree 4. Method note: an incomplete single-generator ideal gave
 spurious differing ranks (224/211/200/238); only the full closure gives the identical 1063. Next: class-5,
 or attack the common integral multiplication structure directly now that the degree ladder is climbing.
+
+### 23.60 Reconciliation — Level B uniqueness ESTABLISHED (fix/h-uniqueness-discrepancies b84f2543)
+**Status:** recovered the reconciliation; corrects my earlier under-reporting; H OPEN (Level C witness).
+
+The reconciliation corrects the uniqueness status, which the viz/engine had wrongly reported as
+"uniqueness NOT established":
+- **Level A (Operational H) — ESTABLISHED.**
+- **Level B (Reconstructed H) — ESTABLISHED (UNIQUENESS).** The five presentations are the SAME rational
+  object with the SAME integral type: uniform kernel 560, one dim-12 stabilizer Lie algebra (centre 5,
+  derived 6, square-zero), β-plane diagonal, GL(Z)-equivalent gluing lattices.
+- **Level C (Identified H) — final-certification-pending.** H = SL₁((−1,−1)) ≅ SU(2) is the synthesis every
+  shadow realises; the explicit joint integral+multiplication transporter witness is the final step.
+
+Corrected obstructions: the earlier "0 matching sectors" tested finite-index EMBEDDINGS (index 2³⁴), not
+the unimodular isomorphism — NOT an obstruction. Also preserved `PrimeNormQuaternion.lean` (the norm-5
+prime generators (1±2i)/√5 etc. generate SU(2) densely; norm multiplicative) and `SignedQuaternion.lean`
+(S(q)ᵀS(q)=N(q)·Id, det S(q)=N(q)²). My prior §23.40/§23.46 "Level B partial / C not proven" wording is
+superseded.
