@@ -927,6 +927,85 @@ def stabilizer_result():
                        witnesses="nullities [12,12,12,12,12]; basis-change invariant (3 trials)")
 
 
+def transporter_solve(C0, Cs):
+    """(D, exact) Fixed-complement unipotent transporter. Solve for integer u (len = len(Cs)) with
+    C0 + Σ u_j Cj integral and det ±1. Efficient six-variable route: a direct integer-linear-system
+    (Smith) over the n² integrality congruences in ≤6 variables — avoids the dense 1225×1225 transform.
+    C0, Cj are n×n rational matrices in the integral lattice coordinates."""
+    import sympy as sp
+    n = C0.rows
+    m = len(Cs)
+    b = sp.Matrix([C0[r, c] for r in range(n) for c in range(n)])
+    A = sp.Matrix.hstack(*[sp.Matrix([Cj[r, c] for r in range(n) for c in range(n)]) for Cj in Cs])
+    N = n * n
+    congruences = []
+    for k in range(N):
+        den = sp.ilcm(*[v.q for v in [b[k]] + [A[k, j] for j in range(m)]])
+        if den == 0:
+            continue
+        Aint = [int(den * A[k, j]) for j in range(m)]
+        rhs = (-int(den * b[k])) % den
+        if den == 1:
+            if rhs != 0:
+                return {"status": "obstruction", "row": k}
+            continue
+        congruences.append((Aint, den, rhs))
+    if not congruences:
+        P = C0
+        if all(v.q == 1 for v in P) and abs(P.det()) == 1:
+            return {"status": "witness", "parameters": [0] * m, "matrix": P}
+        return {"status": "det_failed", "parameters": [0] * m, "det": str(P.det())}
+    K = len(congruences)
+    M = sp.zeros(K, m + K)
+    r = sp.zeros(K, 1)
+    for i, (Aint, den, rhs) in enumerate(congruences):
+        for j in range(m):
+            M[i, j] = Aint[j]
+        M[i, m + i] = -den
+        r[i] = rhs
+    from sympy.polys.matrices import DomainMatrix
+    from sympy.polys.matrices.normalforms import smith_normal_decomp
+    try:
+        D, U, V = smith_normal_decomp(DomainMatrix.from_Matrix(M).convert_to(sp.ZZ))
+        D, U, V = [x.to_Matrix() for x in (D, U, V)]
+    except Exception as e:
+        return {"status": "smith_error", "error": str(e)}
+    y = U * r
+    w = sp.zeros(M.cols, 1)
+    for i in range(min(D.rows, D.cols)):
+        d = D[i, i]
+        if d == 0:
+            if y[i] != 0:
+                return {"status": "obstruction", "row": i}
+        else:
+            if y[i] % d != 0:
+                return {"status": "obstruction", "row": i, "divisor": int(d), "rhs": int(y[i])}
+            w[i] = y[i] / d
+    x = V * w
+    u = x[:m, 0]
+    params = [int(v) for v in u]
+    P = C0 + sum((params[j] * Cs[j] for j in range(m)), sp.zeros(n))
+    if all(v.q == 1 for v in P) and abs(P.det()) == 1:
+        return {"status": "witness", "parameters": params, "matrix": P}
+    return {"status": "det_failed", "parameters": params, "det": str(P.det())}
+
+
+def cross_field_identification():
+    """(H) The quaternionic bridge: H = SL₁((−1,−1)) with i²=j²=−1, ij=−ji, N=a²+b²+c²+d²."""
+    return Operational("cross-field-identification", "classification",
+                       {"candidate": "SL₁((−1,−1)_Q) ≅ SU(2)",
+                        "relations": ["i²=j²=−1", "ij=−ji"],
+                        "norm": "N(a+bi+cj+dk)=a²+b²+c²+d²",
+                        "kernel_checked": ["Igen_sq_neg_one", "Jgen_sq_neg_one", "IJ_anticommute",
+                                           "normB_anisotropic", "descent_JIJ"],
+                        "status": "strongest synthesis; uniqueness NOT yet certified"},
+                       "Q", "reconstructed multiplication object vs quaternionic norm-one group",
+                       "kernel-checked Lean theorems (ArithmeticDescent, TensorDiscrimination)", True,
+                       "kernel-checked (relations); conditional (uniqueness)",
+                       "the reconstructed object satisfies the quaternionic relations + reduced norm",
+                       witnesses="i²=j²=−1, ij=−ji, N=a²+b²+c²+d² (all kernel-checked)")
+
+
 # Top-level engine
 # --------------------------------------------------------------------------------------------- #
 
@@ -1003,6 +1082,10 @@ def reconstruct(kind: str, **kw) -> Operational:
         return tensor_extraction()
     if kind == "stabilizer-result":
         return stabilizer_result()
+    if kind == "transporter-solve":
+        return transporter_solve(kw["C0"], kw["Cs"])
+    if kind == "cross-field-identification":
+        return cross_field_identification()
     raise ValueError(f"unknown reconstruction kind '{kind}'")
 
 
