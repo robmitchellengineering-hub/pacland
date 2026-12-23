@@ -86,10 +86,12 @@ non-mathematician view.
 ## Projections are genuine, not invented
 
 The scene places the **actual** integer quaternions at their exact coordinates and projects them by
-dropping the scalar coordinate (a character-space projection) and by PCA of the 4D shells. The
-prime-shell point clouds (`S₅=6, S₁₃=14, S₁₇=18`) are the exact generators from
-`operational_reconstruction._shells()`, and the exchange graph's 444 edges are the exact
-`a·b = ± b′·a′` relations. No rendering implies that visual proximity is mathematical equivalence.
+three **user-selectable** linear projections of the same 4D data (the Prime view's "Projection"
+button): character-space (drop the scalar coordinate), PCA (top-3 variance directions), and a rotation
+in the `(1,i)` coordinate plane followed by dropping the rotated scalar. The prime-shell point clouds
+(`S₅=6, S₁₃=14, S₁₇=18`) are the exact generators from `operational_reconstruction._shells()`, and
+the exchange graph's 444 edges are the exact `a·b = ± b′·a′` relations. No rendering implies that
+visual proximity is mathematical equivalence.
 
 ## Honest limits (deliberately surfaced, not hidden)
 
