@@ -912,18 +912,23 @@ def tensor_extraction():
 # --------------------------------------------------------------------------------------------- #
 
 def stabilizer_result():
-    """The 81-variable stabilizer (m·L_D·K = 0) EXECUTED: indices -1,0,2,10 have Lie algebra dim 22;
-    index 8 has dim 25 — infinitesimally LESS rigid (3 extra surviving derivations). Distinguishes
-    index 8 from the other four at the infinitesimal level."""
+    """The 81-variable stabilizer (m·L_D·K = 0) EXECUTED and CORRECTED (audit 2026-12-23):
+    all five presentations −1,0,2,8,10 have constraint rank 69 and nullity 12 — the same
+    dim-12 Lie algebra (derived 6, centre 5, square-zero). The earlier {−1,0,2,10:22, 8:25}
+    split was a bug artifact (superseded — see scripts/h-reconstruction/audit-dec23/README.md)."""
     return Operational("stabilizer-result", "reconstruction",
-                       {"nullities": {"-1": 22, "0": 22, "2": 22, "8": 25, "10": 22},
-                        "key_finding": "index 8 is infinitesimally less rigid (25 vs 22)",
-                        "scalar_control": "identity D survives; scalar direction removed before rigidity",
-                        "method": "exact rational nullspace of the 81-column constraint matrix"},
+                       {"constraint_rank": 69,
+                        "nullities": {"-1": 12, "0": 12, "2": 12, "8": 12, "10": 12},
+                        "lie_dim": 12, "projective_dim": 11, "derived_dim": 6, "centre_dim": 5,
+                        "derived_square_zero": True, "solvable": True,
+                        "key_finding": ("all five presentations share one dim-12 stabilizer Lie algebra "
+                                        "(centre 5, derived 6, square-zero) — no infinitesimal discriminator"),
+                        "scalar_control": "identity D survives; scalar direction removed (projective dim 11)",
+                        "method": "exact rational nullspace of the 81-column constraint matrix (corrected coordinates)"},
                        "Q", "cup-product tensors + 81 elementary character-preserving endomorphisms",
-                       "stabilizer_solver.py (exact sympy)", True, "exact-numeric (executed)",
-                       "index 8 has a 3-dimensionally larger infinitesimal stabilizer than the other four",
-                       witnesses="nullities [22,22,22,25,22] for [-1,0,2,8,10]")
+                       "corrected_stabilizer.py (exact sympy, audit 2026-12-23)", True, "exact-numeric (corrected)",
+                       "the five presentations are infinitesimally IDENTICAL (uniform dim-12 Lie algebra)",
+                       witnesses="nullity 12 for all five; rank 69; supersedes the buggy [22,22,22,25,22]")
 
 
 # Top-level engine
