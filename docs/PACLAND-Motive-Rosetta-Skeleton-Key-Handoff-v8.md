@@ -1323,3 +1323,14 @@ structures.
 **Next concentration target (per directive):** the finite class-two quotient is well understood; shift
 toward the **class-three quotient** to recover nested-commutator information the class-2 structure cannot
 see. This is expected to be more informative for identifying H than further compressing the class-2 decoder.
+
+### 23.57 Class-three reconstruction begins — homogeneous cubic relation subspace transports exactly
+**Status:** recovered (commit 28546780); H OPEN.
+
+`MARKED-CUBIC-RELATION-TRANSPORT-DEC24.json`: the homogeneous cubic (degree-3) relation subspace has
+**dimension 97 in all five presentations**, with residual rank 0 — the marked linear transport maps it
+EXACTLY (quadratic corrections cannot change homogeneous cubic transport). `DEGREE3-MAGNUS-ALGEBRA` gives
+the degree-3 truncated mod-2 group algebra. `FILTERED-CUBIC-LINEAR-RESIDUAL`: the filtered (mixed
+quadratic-cubic) part carries a residual (rank 7 for index 0) — this mixed obstruction is the immediate
+next target for class-three reconstruction. Nested-commutator (class-3) information is now being recovered;
+this is the higher-order layer expected to be more informative for identifying H than the class-2 decoder.
