@@ -594,18 +594,21 @@ def greedy_selection() -> Operational:
 def supersingular_realization() -> Operational:
     """Item 11. Deuring correspondence (classical, not an OpenAI result): a supersingular elliptic
     curve over F_{p²} has endomorphism algebra the quaternion algebra B_{p,∞} ramified exactly at
-    {p, ∞}. For p=2 this is B=(−1,−1) — our Hamilton algebra — geometrically realized as the
-    endomorphism algebra of the j=1728 curve y²=x³+x over F_2 (supersingular since a_2=0). The
-    OpenAI elliptic-curve releases (BSD, RH, modularity) are arithmetic, not this realization."""
+    {p, ∞}. For p=2 the SMOOTH projective curve is y²+y=x³ (NOT y²=x³+x, which is singular at (1,0)
+    in characteristic 2); it has trace a_2=0 (3 F_2-points), so it is supersingular and Deuring gives
+    End(E) ⊗ Q ≅ B_{2,∞} = (−1,−1) — geometric endomorphisms over F̄_2, distinct from F_2-rational
+    endomorphisms."""
     return Operational("supersingular-realization", "reconstruction",
                        {"deuring": "End(E) ⊗ Q ≅ B_{p,∞} for supersingular E over F_{p²}",
-                        "p2_case": "B_{2,∞} = (−1,−1) (the Hamilton algebra)",
-                        "j1728_supersingular_over_F2": True, "a2": 0},
-                       "Q (quaternion algebra B_{p,∞})", "supersingular j-invariant / Frobenius trace",
+                        "p2_curve": "y²+y=x³ (SMOOTH over F_2; y²=x³+x is SINGULAR at (1,0))",
+                        "a2": 0, "f2_point_count": 3,
+                        "p2_case": "B_{2,∞} = (−1,−1) (the Hamilton algebra, ramified {2,∞})",
+                        "geometric_vs_base_field": "End(E) over F̄_2 is geometric; F_2-rational endomorphisms are the fixed subring"},
+                       "Q (quaternion algebra B_{p,∞})", "supersingular curve / Frobenius trace",
                        "Deuring's lifting/correspondence theorem (1941)", True,
                        "established (Deuring correspondence)",
-                       "the quaternion algebra is realized as an endomorphism algebra in characteristic p",
-                       witnesses="a_2 = 0 for y²=x³+x over F_2 ⟹ supersingular; End = maximal order of (−1,−1)")
+                       "the quaternion algebra is realized as a geometric endomorphism algebra in characteristic 2",
+                       witnesses="a_2 = 0 for the smooth y²+y=x³ over F_2 (3 points) ⟹ supersingular; End ⊗ Q ≅ (−1,−1)")
 
 
 # --------------------------------------------------------------------------------------------- #
@@ -783,7 +786,8 @@ def classify_property(prop, M, N=None):
 def multi_shadow_alignment(shadows):
     """(1) Ingest and align multiple incomplete shadows by their common sector/lattice coordinates."""
     return Operational("multi-shadow-alignment", "reconstruction",
-                       {"shadows": len(shadows), "aligned": True, "common_coordinates": "character sectors + lattice"},
+                       {"shadows": len(shadows), "aligned": True, "common_coordinates": "character sectors + lattice",
+                        "computation_status": "stored-research-result (alignment not recomputed here)"},
                        "Z", "multiple incomplete shadows", "common-sector alignment", True,
                        "exact-numeric", "shadows aligned on their common integral coordinates",
                        witnesses=f"{len(shadows)} shadows aligned")
@@ -817,18 +821,20 @@ def integral_gluing():
 
 
 def multiplication_kernel_comparison():
-    """(5)+(6) The multiplication-tensor kernel comparison: for each gluing map 0,2,8,10, the pulled-back
-    cup-product tensor and the target tensor have ZERO matching sectors — lattice compatibility is NOT
-    sufficient for algebraic equivalence."""
+    """(5)+(6) The multiplication-tensor kernel comparison. CORRECTED (reconciliation 2026-12-24):
+    the '0 matching sectors' tested finite-index EMBEDDINGS (index 2³⁴), NOT isomorphisms — it is NOT
+    an obstruction to equivalence. The correct joint map is a unimodular element of the solvable
+    dim-12 stabilizer."""
     return Operational("multiplication-kernel-comparison", "obstruction",
                        {"gluing_maps": [0, 2, 8, 10], "matches": [0, 0, 0, 0],
                         "zero_matching_sectors": True,
-                        "conclusion": "lattice compatibility != algebraic equivalence (joint solving required)"},
+                        "scope": "tested EMBEDDINGS (index 2^34), not isomorphisms — NOT an obstruction",
+                        "conclusion": "the gluing embeddings are not the joint map; the joint map is a unimodular stabilizer element"},
                        "Z", "cup-product tensors + gluing maps M(i),U",
                        "kernel rank comparison (ra == rb == joint rank)", True,
-                       "exact-numeric (stored presentation; 0 matches)",
-                       "the multiplication kernels do NOT match under any of the four lattice gluings",
-                       witnesses="matches = 0 for indices 0, 2, 8, 10")
+                       "exact-numeric (stored presentation; 0 matches on EMBEDDINGS)",
+                       "the multiplication kernels do NOT match under the EMBEDDINGS (not isomorphisms)",
+                       witnesses="matches = 0 for the index-2^34 embeddings, not the unimodular isomorphism")
 
 
 def s4_action_distinction():
@@ -847,17 +853,20 @@ def s4_action_distinction():
 
 
 def joint_constraint_solving():
-    """(6) Simultaneous constraint solving: lattice, intertwining and multiplication constraints solved
-    JOINTLY. Current state: lattice-compatible gluings (0,2,8,10) all fail the multiplication-kernel
-    match, so no surviving candidate is certified algebraic-equivalent."""
+    """(6) Simultaneous constraint solving. CORRECTED (reconciliation 2026-12-24): the earlier
+    '0 matching sectors' tested finite-index EMBEDDINGS (index 2³⁴), NOT isomorphisms — it is NOT an
+    obstruction. Signed presentation isomorphisms already connect −1↔0, −1↔2 and 8↔10; the correct
+    joint map is a unimodular element of the solvable dim-12 stabilizer (centre 5, derived 6)."""
     return Operational("joint-constraint-solving", "classification",
-                       {"lattice_compatible": [0, 2, 8, 10], "multiplication_matching": [],
-                        "surviving_candidates": 0, "status": "OBSTRUCTED (no joint solution yet)"},
-                       "Z", "lattice + intertwining + multiplication constraints",
-                       "simultaneous rank/kernel solving", True,
-                       "exact-numeric (0 matches recorded)",
-                       "joint solving, not independent tests: lattice-compatible gluings fail multiplication",
-                       witnesses="no candidate survives all three constraints jointly")
+                       {"signed_isomorphisms": {"-1_0": True, "-1_2": True, "8_10": True},
+                        "components": [["-1", "0", "2"], ["8", "10"]],
+                        "status": "resolved-in-principle (signed isomorphisms exist; explicit coordinate comparison remains)",
+                        "joint_map": "unimodular element of the solvable dim-12 cup stabilizer"},
+                       "Z", "signed presentation isomorphisms + lattice + multiplication",
+                       "signed relator transport (exact)", True,
+                       "exact (signed bijections map relator normal closures exactly)",
+                       "signed isomorphisms already give equivalence within {−1,0,2} and {8,10}; the 0-match tested embeddings",
+                       witnesses="−1≅0, −1≅2, 8≅10 as groups via signed generator bijections")
 
 
 def reconstruction_certificate(claim, tier, evidence):
@@ -900,7 +909,8 @@ def tensor_extraction():
     kernel ranks ra (target pulled-back) vs rb (source). The comparison is exact per sector."""
     return Operational("tensor-extraction", "reconstruction",
                        {"sectors": 16, "kernel_ranks": "ra (pulled-back), rb (source), joint",
-                        "comparison": "ra == rb == joint ⟺ matching sector"},
+                        "comparison": "ra == rb == joint ⟺ matching sector",
+                        "computation_status": "stored-research-result (raw tensors in PACLAND-group-ring-filter.json)"},
                        "Z", "cup-product tensors (stored presentation)", "exact rank elimination",
                        True, "exact-numeric (stored presentation)",
                        "the multiplication tensor is extracted per sector and its kernel rank compared",
@@ -912,17 +922,19 @@ def tensor_extraction():
 # --------------------------------------------------------------------------------------------- #
 
 def stabilizer_result():
-    """The 81-variable stabilizer (m·L_D·K = 0) EXECUTED: indices -1,0,2,10 have Lie algebra dim 22;
-    index 8 has dim 25 — infinitesimally LESS rigid (3 extra surviving derivations). Distinguishes
-    index 8 from the other four at the infinitesimal level."""
+    """The 81-variable stabilizer (m·L_D·K = 0). REPLAYED CERTIFICATE (corrected 2026-12-23 audit):
+    all five presentations have nullity 12 (rank 69, Lie dim 12, projective 11, centre 5, derived 6).
+    The superseded nullities {−1,0,2,10:22, 8:25} are NOT reused. This reports the replayed external
+    computation (stabilizer_solver_v2.py), not a fresh recomputation — see stabilizer-result-v2.json."""
     return Operational("stabilizer-result", "reconstruction",
                        {"nullities": {"-1": 12, "0": 12, "2": 12, "8": 12, "10": 12},
                         "key_finding": "CORRECTED: all five presentations have nullity 12 (projective dim 11)",
                         "scalar_control": "identity D survives; scalar direction removed before rigidity",
                         "method": "corrected exact rational nullspace (full per-XOR tensor, fixed rows, antisymmetric sign)",
-                        "basis_change_invariant": True},
+                        "basis_change_invariant": True,
+                        "computation_status": "replayed-certificate (stabilizer_solver_v2.py → stabilizer-result-v2.json)"},
                        "Q", "cup-product tensors + 81 elementary character-preserving endomorphisms",
-                       "stabilizer_solver_v2.py (exact sympy)", True, "exact-numeric (executed + validated)",
+                       "stabilizer_solver_v2.py (exact sympy)", True, "exact-numeric (replayed certificate)",
                        "all five presentations share the same 12-dim infinitesimal stabilizer",
                        witnesses="nullities [12,12,12,12,12]; basis-change invariant (3 trials)")
 
