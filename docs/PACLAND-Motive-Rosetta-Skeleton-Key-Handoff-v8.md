@@ -1115,3 +1115,15 @@ automorphism group; (2) take its Z-points; (3) test whether any Z-point maps pre
 uniform, β-plane diagonal), one integral type (GL(Z)-equivalent lattices), one solvable symmetry group
 (dim 12). H = SL₁((−1,−1)) ≅ SU(2) is the strongest synthesis; the identification is unique modulo the
 integral-point question above, which remains the single open certification.
+
+### 23.43 The diagonal hyperplanes are primitive — integral intertwiner exists
+**Status:** executed (PR #767 `hyperplane_intertwiner.py`); first concrete integral-equivalence step; H OPEN.
+
+The diagonal β-plane of the 4-dim block corresponds to a hyperplane H (the span of the decompositions of
+the diagonal kernel basis), with normal vector n = H⊥. Concrete normals: `−1≡2 → (−1,1,−1,1)`,
+`0 → (1,1,0,1)`, `8 → (−1,1,0,0)`, `10 → (1,1,1,0)` — four distinct hyperplanes, so the presentations
+split `{−1,2}`, `{0}`, `{8}`, `{10}` by their diagonal β-plane. All four normals are PRIMITIVE (gcd 1),
+and since `GL(4,Z)` acts transitively on primitive vectors of `Z⁴`, an integral (unimodular) map
+realising the diagonal-block intertwiner EXISTS for every pair. So the diagonal part of the simultaneous
+reconstruction is integrally equivalent; the off-diagonal sectors (the remaining compatibility check) are
+the next rung.
