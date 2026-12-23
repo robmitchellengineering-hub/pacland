@@ -41,7 +41,8 @@ for c in range(16):
     Aug=s.Matrix.hstack(s.Matrix.hstack(*Bd), cobd)
     X,params=Aug.gauss_jordan_solve(buildPc(c)*Bc)
     if params: X=X.subs({p:0 for p in params})
-    blocks[(d,c)]=X[:len(Bd),:]
+    Xc = X[:len(Bd),:]  # cohomology rows = pullback (target -> source)
+    blocks[(d,c)]=Xc.inv()  # forward map = inverse of the pullback
 sd=[len(b) for b in Bn]; td=[len(b) for b in B0]
 def off(dd):
     o=[0]
@@ -98,7 +99,17 @@ h1n=[]
 for c in range(16):
     for v in Bn[c]: h1n.append((c,v))
 
+# deck image of each target relator (XOR of generator deck images)
+def relator_deck(rel, a):
+    t = 0
+    for (g, s) in rel:
+        t ^= a[g]
+    return t
+rel_deck_tgt = [relator_deck(r, a0) for r in rel_tgt]
+rel_deck_src = [relator_deck(r, an) for r in rel_src]
+
 # CORRECT naturality at H² level: Qn[c^e].area_{-1} == Qn[c^e].(pulled-back area_0)
+# The H² pullback is character-twisted: for an inverse, the sign is -(-1)^{(c^e)·a_target(relator)}.
 total_mismatch = 0
 for i in range(35):
     ci, ui = h1n[i]
@@ -114,7 +125,12 @@ for i in range(35):
         tgt_area = s.Matrix([area_on_word(w, a0, tci, tcj, gi, gj) for w in rel_tgt])
         pb = s.zeros(36,1)
         for r,(tgt,sg) in enumerate(transport):
-            pb[r,0] = sg * tgt_area[tgt,0]
+            if sg == 1:
+                pb[r,0] = tgt_area[tgt,0]
+            else:
+                # inverse: pullback sign is -(-1)^{(c^e) . a_target(relator)}
+                twist = (-1)**(bin((se) & rel_deck_tgt[tgt]).count('1')%2)
+                pb[r,0] = -twist * tgt_area[tgt,0]
         pb_h2 = Qn[se] * pb
         if s.simplify(src_h2 - pb_h2) != s.zeros(*src_h2.shape):
             total_mismatch += 1
