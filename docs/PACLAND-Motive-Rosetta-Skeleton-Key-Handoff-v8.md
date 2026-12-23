@@ -1095,3 +1095,23 @@ is the "integral points of the algebraic group" problem — an arithmetic-group 
   unproven, and the specific witness U is excluded by the 0-match result.
 This is the exact Level-B/C gap: the identification H = SL₁((−1,−1)) ≅ SU(2) is the strongest synthesis,
 but "uniquely identified" requires the integral point of the automorphism group, which remains open.
+
+### 23.42 The automorphism group is solvable — the integral-point computation is tractable
+**Status:** consolidated (cross-referenced with PR #768's lie_audit); H OPEN.
+
+The dim-12 Lie algebra is SOLVABLE: PR #768's lie_audit reports Killing rank 1 (degenerate form),
+derived_centre 6 (the 6-dim derived algebra is abelian), and centre 5 ⊆ derived. So the automorphism
+group of the cup product is a SOLVABLE algebraic group: an abelian unipotent radical (𝔾_a⁶, from the
+derived) extended by a torus (dim 6, from the quotient L/derived). This makes the remaining question —
+whether the lattice identification is realised by an integral point of this group — a tractable
+arithmetic-group computation (the unipotent part contributes Z⁶, and the torus part is a character
+lattice), rather than a general tensor-isomorphism search.
+
+**The concrete final computation:** (1) exponentiate the solvable Lie algebra to the explicit algebraic
+automorphism group; (2) take its Z-points; (3) test whether any Z-point maps presentation −1 to each of
+{0,2,8,10} while preserving the cup product and the lattice. This closes Level B/C.
+
+**Honest final state:** the reconstruction has fully converged — one rational object (all invariants
+uniform, β-plane diagonal), one integral type (GL(Z)-equivalent lattices), one solvable symmetry group
+(dim 12). H = SL₁((−1,−1)) ≅ SU(2) is the strongest synthesis; the identification is unique modulo the
+integral-point question above, which remains the single open certification.
