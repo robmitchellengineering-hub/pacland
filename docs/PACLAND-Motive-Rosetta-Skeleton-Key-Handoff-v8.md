@@ -1278,3 +1278,13 @@ New verified items:
 Remaining: **full signed group transport is PARTIAL** (8,10 not yet established as group-isomorphic via
 signed relator transport; the class-2 quotient transport is complete), and the **common integral
 multiplication structure is OPEN**. Universal-H identification remains open. These are the next targets.
+
+### 23.53 Full finite group transport COMPLETE — complete lifts, inverse maps, central corrections
+**Status:** recovered (commit 44908a93); the finite group is now fully transported; H OPEN.
+
+`FULL-CLASS2-GROUP-TRANSPORT-DEC24.json`: for each of the five presentations a forward map `f` and an
+inverse `g`, each carrying (i) the seven generator images `m`, (ii) the seven central corrections `c`, and
+(iii) the full 28 central coordinates `C` (seven squares + 21 commutators). This closes the previously
+PARTIAL "full signed group transport": the finite class-two exponent-four quotient (order 2²⁸) is now
+coherently transported across all five with complete lifts and inverse maps. The remaining open items are
+the **common integral multiplication structure** (cup/tensor level) and **universal-H uniqueness**.
