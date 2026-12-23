@@ -1240,3 +1240,23 @@ blocks singular (`det 0`). **The fixed derived-centralizer family has no inverti
 target 2.** This is a family-level obstruction, not a global one — per the directive, the next step is
 to expand the admissible derived-generator identifications and deck-action markings (the fixed
 normalisation was a restricted search). H stays OPEN.
+
+### 23.51 COMMON class-2 quotient reconstructed — order 2²⁸, 120 explicit maps (Level A achieved)
+**Status:** recovered from `research/h-cross-shadow-norm-audit-dec23`; OPERATIONAL object in hand; H OPEN.
+
+The finite class-two exponent-four quotient is **IDENTICAL across all five presentations**:
+- generator rank 7, central dimension 21, **order 2²⁸** (7 squares + 21 commutators, relator span rank 7).
+- Four intrinsic commuting planes (S4-invariant), span rank 7, pair ranks 4, triple ranks 6, cross ranks 4.
+- 384 intrinsic plane maps per presentation → **24 survivors each**, 120 explicit reconstruction maps total.
+- Faithful S4 action on the 24 reference maps (the four-plane S4 symmetry).
+
+**Signed group isomorphisms** (SIGNED-PRESENTATION-ISOMORPHISMS-DEC23): signed generator bijections map the
+normal closures of the filtered relators exactly, so **−1 ≅ 0 and −1 ≅ 2 as groups** (deck kernels + induced
+integral cohomology by functoriality). **8, 10 share the class-2 quotient but full group isomorphism is NOT
+yet established.** Explicit cup-coordinate transport still to compute.
+
+**Level status:** A (operational) is now backed by an explicit common noncommutative object (the class-2
+quotient, order 2²⁸) + 120 maps. B/C (rational tensor equivalence, integral marked equivalence, uniqueness)
+remain open. The cup product is NOT assumed to be quaternion multiplication (CROSS-SHADOW-NORM-AUDIT:
+Hamilton ramifies {2,∞}, B_{3,∞} = (−1,−3) at {3,∞}; reduced norm Nrd(x)=((tr L_x)²−2tr(L_x²))/8 requires a
+verified associative algebra first). H stays OPEN.
