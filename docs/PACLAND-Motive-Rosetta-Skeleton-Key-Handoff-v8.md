@@ -1564,3 +1564,17 @@ fixed the diagonal), coboundary (cob_c ∈ nullspace(A_c) verified ✓), and the
 never executed — and it does NOT yield a cup-preserving transport for c≠0. Next diagnostic: compare R mod 2
 against the CORRECT class-2 commutator transport (FULL-CLASS2-GROUP-TRANSPORT-DEC24.json, 875 checks) to
 see whether the mod-2 cup is already off, which would pin the bug to the P_c pullback for c≠0.
+
+### 23.73 Goal round 4 — area-formula cup-twist bug FOUND and fixed; transport still wrong
+**Status:** a real bug fixed, but R remains non-cup-preserving; H OPEN.
+
+Found and fixed a real defect in the cup-product area formula: the antisymmetrized twisted cup
+`μ(u,v)=u∪v−v∪u` has the twist `χ_c(prefix)` on the **v** factor and `χ_e(prefix)` on the **u** factor, but
+my area used `sign(e)` on v and `sign(c)` on u (SWAPPED). For the trivial character this is invisible
+(hence (0,0) passed); for c≠0 it is wrong. Corrected formula: `area += P·sign(c,t)·v_val − Q·sign(e,t)·u_val`
+with `u_val = u[g]` or `−sign(c,a[g])u[g]`, prefix `P += sign(c,t)u_val`. After the fix, the EXACT naturality
+is still 2910/21420 and the H²-level (direct image word) 279/595. So the area formula was one bug, but the
+**transport R itself remains wrong** for nontrivial characters — the cocycle-transport method
+(COCYCLE-TRANSPORT-FROM-SIGNED-MAPS-DEC24.md, "no numeric 35×35 matrices yet") is numerically incomplete.
+Two candidate next moves: (1) compare R mod 2 against the CORRECT class-2 commutator transport; (2) solve R
+directly from the cup-preservation constraint instead of the pullback-and-solve.
