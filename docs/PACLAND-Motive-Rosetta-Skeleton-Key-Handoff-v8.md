@@ -1345,3 +1345,13 @@ for the reference, nonempty for 0,2,8,10) resolve the mixed quadratic-cubic resi
 across all five presentations. Combined with §23.57 (homogeneous cubic subspace dim 97 transports exactly),
 the class-3 nested-commutator layer is now isomorphic across all five. Next: class-4 / the common integral
 multiplication structure.
+
+### 23.59 Class-4 (degree-4) relation rank 1063 — identical across all five (Sextant-computed)
+**Status:** computed via the recovered Magnus-algebra machinery; H OPEN.
+
+Extending the degree-3 Magnus algebra to degree 4 (complete two-sided ideal, full generator-multiplication
+closure to degree ≤4, over F₂): the homogeneous degree-4 relation rank is **1063 in all five presentations**
+(quotient dim 1338 = 2401 − 1063). This extends the class-3 result (homogeneous cubic dim 97) to class-4,
+so the presentations are isomorphic through degree 4. Method note: an incomplete single-generator ideal gave
+spurious differing ranks (224/211/200/238); only the full closure gives the identical 1063. Next: class-5,
+or attack the common integral multiplication structure directly now that the degree ladder is climbing.
