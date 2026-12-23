@@ -928,66 +928,58 @@ def stabilizer_result():
 
 
 def transporter_solve(C0, Cs):
-    """(D, exact) Fixed-complement unipotent transporter. Solve for integer u (len = len(Cs)) with
-    C0 + Σ u_j Cj integral and det ±1. Efficient six-variable route: a direct integer-linear-system
-    (Smith) over the n² integrality congruences in ≤6 variables — avoids the dense 1225×1225 transform.
-    C0, Cj are n×n rational matrices in the integral lattice coordinates."""
+    """(D, exact) Fixed-complement unipotent transporter — RATIONAL affine coset (corrected).
+    Returns the full coset U = {u : C0 + Σ u_j Cj ∈ M_n(Z)} = u0 + L, preserving every rational
+    parameter (not just integer points). det ±1 is a SEPARATE condition: one determinant failure is
+    not a global obstruction. C0, Cj are n×n rational matrices in the integral lattice coordinates."""
     import sympy as sp
     n = C0.rows
     m = len(Cs)
     b = sp.Matrix([C0[r, c] for r in range(n) for c in range(n)])
     A = sp.Matrix.hstack(*[sp.Matrix([Cj[r, c] for r in range(n) for c in range(n)]) for Cj in Cs])
     N = n * n
-    congruences = []
-    for k in range(N):
-        den = sp.ilcm(*[v.q for v in [b[k]] + [A[k, j] for j in range(m)]])
-        if den == 0:
-            continue
-        Aint = [int(den * A[k, j]) for j in range(m)]
-        rhs = (-int(den * b[k])) % den
-        if den == 1:
-            if rhs != 0:
-                return {"status": "obstruction", "row": k}
-            continue
-        congruences.append((Aint, den, rhs))
-    if not congruences:
-        P = C0
-        if all(v.q == 1 for v in P) and abs(P.det()) == 1:
-            return {"status": "witness", "parameters": [0] * m, "matrix": P}
-        return {"status": "det_failed", "parameters": [0] * m, "det": str(P.det())}
-    K = len(congruences)
-    M = sp.zeros(K, m + K)
-    r = sp.zeros(K, 1)
-    for i, (Aint, den, rhs) in enumerate(congruences):
-        for j in range(m):
-            M[i, j] = Aint[j]
-        M[i, m + i] = -den
-        r[i] = rhs
+    if m == 0:
+        if all(v.q == 1 for v in C0) and abs(C0.det()) == 1:
+            return {"status": "witness", "parameters": [], "matrix": C0}
+        return {"status": "det_failed", "parameters": [], "det": str(C0.det())}
+    # particular rational solution u0 with A u0 = -b (then A u0 + b = 0 ∈ Z^N)
+    try:
+        u0, params = A.gauss_jordan_solve(-b)
+    except ValueError:
+        return {"status": "empty_coset", "reason": "-b not in rational image of A"}
+    u0 = u0.subs({v: 0 for v in params})
+    # lattice L = {u : A u ∈ Z^N}, via Smith normal form after clearing denominators
+    den = sp.ilcm(*[sp.Rational(x).q for x in A])
+    Aint = (A * den).applyfunc(int)
     from sympy.polys.matrices import DomainMatrix
     from sympy.polys.matrices.normalforms import smith_normal_decomp
     try:
-        D, U, V = smith_normal_decomp(DomainMatrix.from_Matrix(M).convert_to(sp.ZZ))
+        D, U, V = smith_normal_decomp(DomainMatrix.from_Matrix(Aint).convert_to(sp.ZZ))
         D, U, V = [x.to_Matrix() for x in (D, U, V)]
     except Exception as e:
         return {"status": "smith_error", "error": str(e)}
-    y = U * r
-    w = sp.zeros(M.cols, 1)
-    for i in range(min(D.rows, D.cols)):
-        d = D[i, i]
-        if d == 0:
-            if y[i] != 0:
-                return {"status": "obstruction", "row": i}
-        else:
-            if y[i] % d != 0:
-                return {"status": "obstruction", "row": i, "divisor": int(d), "rhs": int(y[i])}
-            w[i] = y[i] / d
-    x = V * w
-    u = x[:m, 0]
-    params = [int(v) for v in u]
-    P = C0 + sum((params[j] * Cs[j] for j in range(m)), sp.zeros(n))
-    if all(v.q == 1 for v in P) and abs(P.det()) == 1:
-        return {"status": "witness", "parameters": params, "matrix": P}
-    return {"status": "det_failed", "parameters": params, "det": str(P.det())}
+    diag = [D[i, i] for i in range(m)]
+    rank_ok = all(d != 0 for d in diag)
+    Vinv = V.inv()
+    cols = []
+    for j in range(m):
+        dj = diag[j]
+        if dj == 0:
+            continue  # free rational direction: not a lattice (rank-deficient A)
+        w = sp.zeros(m, 1); w[j] = sp.Rational(1, dj)
+        cols.append(Vinv * w)
+    L = sp.Matrix.hstack(*cols) if cols else sp.zeros(m, 0)
+    # a representative integral witness: u0 (A u0 + b = 0, integral)
+    u = u0
+    P = C0 + sum((u[j] * Cs[j] for j in range(m)), sp.zeros(n))
+    integral = all(v.q == 1 for v in P)
+    det = P.det() if integral else None
+    if integral and abs(det) == 1:
+        return {"status": "witness", "parameters": [str(v) for v in u], "matrix": P,
+                "coset": "u0 + L", "u0": u0, "L": L, "rank_ok": rank_ok}
+    return {"status": "coset_no_det", "parameters": [str(v) for v in u],
+            "integral": bool(integral), "det": str(det), "u0": u0, "L": L, "rank_ok": rank_ok,
+            "note": "det ±1 is a separate condition on the coset; one failure is not an obstruction"}
 
 
 def cross_field_identification():
