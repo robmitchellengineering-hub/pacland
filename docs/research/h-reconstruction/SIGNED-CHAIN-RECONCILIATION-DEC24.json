@@ -1,0 +1,119 @@
+{
+  "sourceBranch": "research/h-cross-shadow-norm-audit-dec23",
+  "checks": [
+    {
+      "file": "cover-chain-certificate-0A.json",
+      "source": -1,
+      "target": 0,
+      "checks": {
+        "source": -1,
+        "target": 0,
+        "map": "A",
+        "checks": "All edge endpoints and all lifted face boundary vectors verified; bijective absolute indices. Chain certificate only."
+      },
+      "bijections": [
+        {
+          "k": "vertices",
+          "n": 16,
+          "distinct": 16,
+          "min": 0,
+          "max": 15
+        },
+        {
+          "k": "edges",
+          "n": 400,
+          "distinct": 400,
+          "min": 1,
+          "max": 400
+        },
+        {
+          "k": "faces",
+          "n": 576,
+          "distinct": 576,
+          "min": 1,
+          "max": 576
+        }
+      ]
+    },
+    {
+      "file": "cover-chain-certificate-2A.json",
+      "source": -1,
+      "target": 2,
+      "checks": {
+        "source": -1,
+        "target": 2,
+        "map": "A",
+        "checks": "All edge endpoints and all lifted face boundary vectors verified; bijective absolute indices. Chain certificate only."
+      },
+      "bijections": [
+        {
+          "k": "vertices",
+          "n": 16,
+          "distinct": 16,
+          "min": 0,
+          "max": 15
+        },
+        {
+          "k": "edges",
+          "n": 400,
+          "distinct": 400,
+          "min": 1,
+          "max": 400
+        },
+        {
+          "k": "faces",
+          "n": 576,
+          "distinct": 576,
+          "min": 1,
+          "max": 576
+        }
+      ]
+    },
+    {
+      "file": "cover-chain-certificate-8-10A.json",
+      "source": 8,
+      "target": 10,
+      "checks": {
+        "source": 8,
+        "target": 10,
+        "map": "A",
+        "checks": "All edge endpoints and all lifted face boundary vectors verified; bijective absolute indices. Chain certificate only."
+      },
+      "bijections": [
+        {
+          "k": "vertices",
+          "n": 16,
+          "distinct": 16,
+          "min": 0,
+          "max": 15
+        },
+        {
+          "k": "edges",
+          "n": 400,
+          "distinct": 400,
+          "min": 1,
+          "max": 400
+        },
+        {
+          "k": "faces",
+          "n": 576,
+          "distinct": 576,
+          "min": 1,
+          "max": 576
+        }
+      ]
+    }
+  ],
+  "components": [
+    [
+      -1,
+      0,
+      2
+    ],
+    [
+      8,
+      10
+    ]
+  ],
+  "scope": "Replayed permutation bijectivity only; source certificates report boundary checks. Signed presentation maps establish isomorphism within components. No claim of inequivalence between components. Prior fixed-Q Magnus audit must be reconciled with exact group maps for 0,2; induced generator expansions may differ from selected marked map or corrections. Inspect existing cross-component Tietze and class-two transport before new search."
+}
