@@ -993,3 +993,15 @@ the Galois (descent cocycle [−1]), the geometric (Deuring supersingular E), th
 the cellular (Betti 1,5,12,104 + S₄), and the finite (PSL₂(Fp) images). The remaining discriminator is
 the JOINT lattice+multiplication map: the lattices are GL(Z)-equivalent but the tested maps break the
 multiplication — the exact task is to find a map preserving both, or certify none exists.
+
+### 23.36 Lie algebra structure — the five presentations are infinitesimally identical
+**Status:** executed (PR #767 `lie_structure.py`); uniform Lie structure; H OPEN.
+
+The Lie bracket structure of the dim-12 stabilizer is IDENTICAL across all five presentations:
+`dim 12, derived dim 6, center dim 2` (for −1, 0, 2, 8, 10). Combined with the uniform image ranks
+(3, 2×14, 4), kernel dim 560, projection profiles (3480) and quadruple profiles (1820), the five
+presentations are indistinguishable at every rational invariant computed so far. The discrimination —
+if it exists — must come from (a) the full nonlinear automorphism group (not just its Lie algebra),
+(b) the joint integral-lattice + multiplication constraint, or (c) higher cohomology (the full ring,
+not just the cup product). The gluing lattices are GL(Z)-equivalent (lift_gluing.py) but the tested
+maps break the multiplication; the exact open question is whether any integral map preserves both.
