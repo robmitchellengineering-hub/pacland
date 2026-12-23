@@ -1439,3 +1439,16 @@ most kinds, `obstruction` defaults true, `commutant` only checks reported dim==4
 interfaces, not verification. Required: typed outcomes verified/refuted/unverified, provenance + input
 hash, exact witnesses + replay, and regression tests (unknown kind / missing evidence / fabricated dim-4
 commutant / inconsistent Mx=b / altered chain boundary all must fail).
+
+### 23.65 Cocycle transport implemented — 35×35 rational R built; β-plane subtlety flagged
+**Status:** implemented the §23.64 method; H OPEN.
+
+Executed COCYCLE-TRANSPORT-FROM-SIGNED-MAPS-DEC24.md for −1→0 (map A, M=[1,4,2,8]): deck compatibility
+`a_target(p(i))=M a_source(i)` verified; signed permutation `P_c` built (det −1); solved `[B_d,cob_d]X=P_c B_c`
+per character with cohomology rows retained; assembled the 35×35 rational transport `R` with **det 1/2** —
+the rational intertwiner (first Level C piece), not yet unimodular. The diagonal sector-0 β-plane check
+FAILS (joint 5 vs target 3), so either (a) the cohomology sector-0 β-plane is a different object from the
+class-2 four-plane β-plane, or (b) the basis/character convention needs reconciliation. The definitive
+test — the FULL cup-kernel transport `Λ²(R)K_{−1}=K_0` (560-dim) — is the immediate next computation.
+Sector dims are `[4, 2×14, 3]` (nullspace-based, total 35); reconcile with the handoff's `[3, 2×14, 4]`
+indexing before trusting the block decomposition.
