@@ -1127,3 +1127,25 @@ and since `GL(4,Z)` acts transitively on primitive vectors of `Z⁴`, an integra
 realising the diagonal-block intertwiner EXISTS for every pair. So the diagonal part of the simultaneous
 reconstruction is integrally equivalent; the off-diagonal sectors (the remaining compatibility check) are
 the next rung.
+
+### 23.44 The exact search frontier — movable blocks {0, 8..14}
+**Status:** localized (PR #767 `full_tensor_compare.py`); the simultaneous reconstruction is reduced to
+a finite structured search; H OPEN.
+
+The full multiplication tensors differ across presentations exactly on: all `(0,e)` pairs, plus a subset
+involving the upper blocks `8..14` (e.g. `(1,8),…,(7,8),(4,9),(4,10),(4,11),(5,10),(6,9)`). This matches
+the flag `0 ⊂ U₉ ⊂ F₂₈ ⊂ V₃₅`: the movable part under the derived action is `{0, 8..14}`; the fixed part
+is `{1..7, 15}`. So the full intertwiner is `Rᵢ = diag(T₀, I₁..₇, T₈, …, T₁₄, I₁₅)` with nontrivial blocks
+only on `{0, 8..14}`.
+
+**The exact unresolved equations (search frontier):**
+- `T₀` (4×4) — CONSTRUCTED and unimodular (det 1), from the primitive hyperplane normal.
+- `T₈..T₁₄` (2×2 each, 7 blocks) — determined by the off-diagonal cup products `(b,c)` with
+  `b ∈ {8..14}`; each must be unimodular (det ±1), and jointly `Λ²(Rᵢ)K₋₁ = Kᵢ` with the integral
+  lattice condition `Jᵢ⁻¹RᵢAᵢ ∈ GL(35,Z)` (mod 16 gluing).
+- The search is over `7 × GL(2,Z)` block parameters (28 integer params, det ±1), a finite structured
+  search — NOT an arbitrary 35×35 search — with the diagonal already fixed.
+
+**Honest status:** the reconstruction has converged (one rational object, one integral type, diagonal
+certified, movable blocks localized). The full simultaneous isomorphism is reduced to the 7 movable
+2×2 blocks, whose integrality is the remaining certification. H stays OPEN.
