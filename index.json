@@ -123,6 +123,13 @@
    "title": "The infinite-dimensional issue \u2014 what the engine must find"
   },
   {
+   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/INTERACTING-THERMAL-ESTIMATE.md",
+   "kind": "doc",
+   "path": "docs/INTERACTING-THERMAL-ESTIMATE.md",
+   "summary": "Recovered from the separate Yang\u2013Mills stream (not the motive handover v50). Sources: PACLAND-Morning-Addendum-2026-12-22.md, PACLAND-6.3-Morning-Handoff-2026-12-22.md\u2026",
+   "title": "Interacting thermal estimate \u2014 recovered record (22 Dec 2026)"
+  },
+  {
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/INTERCHANGE-99PCT.md",
    "kind": "doc",
    "path": "docs/INTERCHANGE-99PCT.md",
@@ -443,6 +450,20 @@
    "path": "docs/WHERE-WE-ARE.md",
    "summary": "Last updated 2026-11-28. This is the anti-drift record: the one place to read before doing more work, so we do not re-derive or over-claim.",
    "title": "Where we are \u2014 the Yang\u2013Mills mass gap (honest state)"
+  },
+  {
+   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/WIGHTMAN-AXIOMS-STATUS.md",
+   "kind": "doc",
+   "path": "docs/WIGHTMAN-AXIOMS-STATUS.md",
+   "summary": "Authoritative record of where the full W0\u2013W6 stand. All claims are kernel-checked (9206 jobs, no sorry/admit/axiom). The single source of truth is WightmanAxiomsFull.lean.",
+   "title": "Wightman Axioms \u2014 Status (the honest boundary)"
+  },
+  {
+   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/YM-MILLENNIUM-STATEMENT.md",
+   "kind": "doc",
+   "path": "docs/YM-MILLENNIUM-STATEMENT.md",
+   "summary": "Single, quotable statement of the kernel-checked boundary. Elaboration and every theorem name live in [PROOF-MAP.md](PROOF-MAP.md), [WIGHTMAN-AXIOMS-STATUS.md](WIGHTMAN-AXIOMS-STATUS.md)\u2026",
+   "title": "The Yang\u2013Mills Millennium problem \u2014 the unambiguous statement"
   },
   {
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/ads-cft-plan.md",
@@ -1080,6 +1101,13 @@
    "path": "docs/grounding.md",
    "summary": "The question: how do we know we are measuring the right things? The honest answer is that only part of the string-theory verification kit transfers. The rest was built for one physics\u2026",
    "title": "The grounding \u2014 what transfers to every discipline, and what was physics-specific"
+  },
+  {
+   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/h-reconstruction-viz.md",
+   "kind": "doc",
+   "path": "docs/h-reconstruction-viz.md",
+   "summary": "reconstruction instrument for H, the candidate common object of the PACLAND / Sextant motive-Rosetta programme. It is built from the actual research, not from invented geometry: every\u2026",
+   "title": "H-reconstruction \u2014 interactive 3D visualisation"
   },
   {
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/h12-25-sampling-wall.md",
@@ -2629,6 +2657,13 @@
    "title": "existence.py"
   },
   {
+   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/scripts/export_h_reconstruction.py",
+   "kind": "script",
+   "path": "scripts/export_h_reconstruction.py",
+   "summary": "Export the H-reconstruction research as a structured, machine-readable dataset.",
+   "title": "export_h_reconstruction.py"
+  },
+  {
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/scripts/extract_observables.py",
    "kind": "script",
    "path": "scripts/extract_observables.py",
@@ -4139,6 +4174,13 @@
    "path": "web/energy.html",
    "summary": "page on this site",
    "title": "energy"
+  },
+  {
+   "href": "./h-reconstruction.html",
+   "kind": "page",
+   "path": "web/h-reconstruction.html",
+   "summary": "page on this site",
+   "title": "h-reconstruction"
   },
   {
    "href": "./index.html",
