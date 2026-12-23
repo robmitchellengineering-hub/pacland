@@ -141,6 +141,7 @@
     <button class="btn" id="btShot">📷 Screenshot</button>
     <button class="btn" id="btExport">⇩ Export data</button>
     <button class="btn" id="btLegend">🎨 Legend</button>
+    <button class="btn" id="btProj">Projection: char</button>
     <button class="btn" id="btMode">Research mode</button>
   </div>
   <div id="readout"><span class="k">drag</span> rotate · <span class="k">scroll</span> zoom · <span class="k">click</span> a feature to explain it</div>
@@ -178,6 +179,7 @@ const MODES = [
 let verifiedOnly = false, assembly = 1 /*1 assembled .. 0 exploded*/, playing = false;
 let currentMode = 'object';
 let CUR = null;   // group that helper adders target (per-mode isolation)
+let projectionMode = 'char';   // char | pca | rotate
 function pr(n){ return 'https://github.com/robmitchellengineering-hub/pacland/pull/' + n; }
 
 /* ============================== scene ============================== */
@@ -314,6 +316,23 @@ function projUser(p, mat4){ // 3x4 linear projection
   const r = [0,0,0];
   for(let i=0;i<3;i++) for(let j=0;j<4;j++) r[i]+=mat4[i][j]*p[j];
   return new THREE.Vector3(r[0],r[1],r[2]);
+}
+const PROJECTION_MODES = {
+  char:   { label:'Character-space', desc:'project each quaternion onto its pure-imaginary part (b,c,d) — drops the scalar/trivial-character coordinate' },
+  pca:    { label:'PCA (top 3)', desc:'principal-component analysis of the 4D shell coordinates, projected onto the 3 largest-variance directions' },
+  rotate: { label:'Rotate (1,i) plane', desc:'rotate in the (scalar, i) coordinate plane, then drop the rotated scalar — a user-selectable linear projection' },
+};
+function projectShellPoints(){
+  const all4 = DATA.prime_shells.flatMap(s => s.points.map(pt => pt.q4));
+  if (projectionMode === 'pca'){
+    const out3 = all4.map(()=>new THREE.Vector3());
+    pca3d(all4, out3); return out3;
+  }
+  if (projectionMode === 'rotate'){
+    const th = Math.PI/6;
+    return all4.map(q => new THREE.Vector3(q[0]*Math.sin(th)+q[1]*Math.cos(th), q[2], q[3]));
+  }
+  return all4.map(q => new THREE.Vector3(q[1], q[2], q[3]));   // char
 }
 
 /* ============================== layer builders ============================== */
@@ -455,20 +474,21 @@ function buildTensor(){
 function buildPrime(){
   const g = new THREE.Group(); root.add(g); CUR = g;
   const colors = [C.orange, C.gold, C.cyan];
+  const proj = projectShellPoints();
+  let pi = 0;
   DATA.prime_shells.forEach((shell,si)=>{
     const col = colors[si];
-    // raw points (pure-imaginary projection)
-    const pts = shell.points.map(pt=>vec3(pt.v3));
     const off = si*3.2 - 3.2;
-    pts.forEach(p=>{
-      const q = p.clone(); q.x += off;
+    for (let k=0;k<shell.count;k++){
+      const q = proj[pi++].clone(); q.x += off;
       const s = sphereAt(q, col, .09);
       s.userData = { clickable:true, color:['orange','gold','cyan'][si], title:`S${shell.prime} point (${shell.count} total)`,
         status:'exact (engine _shells())', body:`A generator of the norm-${shell.prime} shell (|P¹(F_${shell.prime})| = ${shell.count}).`, src:'operational_reconstruction._shells()' };
       s.userData.clickable = true; FEATURES.push(s);
-    });
+    }
     const lbl = textSprite(`S${shell.prime} · ${shell.count} gens`, HEX[['orange','gold','cyan'][si]], .34); lbl.position.set(off, 3.4, 0); g.add(lbl);
   });
+  const plbl = textSprite(`projection: ${PROJECTION_MODES[projectionMode].label}`, '#22d3ee', .26); plbl.position.set(0, 3.0, 0); g.add(plbl);
   // PSL2 labels
   const psl = DATA.group_actions.PSL2_images;
   const lblp = textSprite(`PSL₂: 2184 · 4896 · 12180`, '#fb923c', .34); lblp.position.set(0,-3.2,0); g.add(lblp);
@@ -810,6 +830,16 @@ document.getElementById('btLegend').onclick = function(){
   const open = leg.classList.toggle('open');
   this.classList.toggle('on', open);
   this.textContent = open ? '🎨 Legend (on)' : '🎨 Legend';
+};
+document.getElementById('btProj').onclick = function(){
+  const seq = ['char','pca','rotate'];
+  projectionMode = seq[(seq.indexOf(projectionMode)+1)%seq.length];
+  this.textContent = 'Projection: ' + PROJECTION_MODES[projectionMode].label;
+  buildAll();   // clearRoot() + rebuild every layer (picks up the new projection, clears stale FEATURES)
+  showEvidence({ title:'Projection: ' + PROJECTION_MODES[projectionMode].label,
+    status:'projection method',
+    body:PROJECTION_MODES[projectionMode].desc + '<br><br>All three are genuine linear projections of the SAME 4D quaternion-shell data; visual proximity does not imply mathematical equivalence.',
+    src:'projectShellPoints() in h-reconstruction.html' });
 };
 
 /* ============================== boot ============================== */
