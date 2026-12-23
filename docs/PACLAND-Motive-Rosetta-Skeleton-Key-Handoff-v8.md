@@ -1032,3 +1032,19 @@ invariant that separates the presentations — but it is coordinate-dependent; t
 (whether a change of basis in V₀ maps one kernel to another) is the real, still-open test. This refines
 §23.37: the coarse invariants are uniform, but the diagonal kernel already shows the five are not
 trivially identical in their given coordinates.
+
+### 23.39 The diagonal kernels are all β-planes — GL(4)-equivalent, uniform
+**Status:** executed (PR #767 `decomposable_profile.py` + `ruling.py`); strong evidence of rational
+uniqueness; H OPEN.
+
+The Pfaffian vanishes identically on every diagonal block-0 kernel (det 0), so each kernel is a maximal
+plane (Lagrangian 3-plane) on the Klein quadric Gr(2,4) ⊂ P(Λ²ℚ⁴). The ruling check shows all five are
+**β-planes** (the corresponding 2-planes share a common hyperplane, no common point). Since GL(4) acts
+transitively on each ruling, all five diagonal kernels are **GL(4)-equivalent** — the earlier "col-space
+rank 5" difference was purely coordinate, not an orbit difference.
+
+This completes the rational picture: coarse invariants uniform, Lie structure uniform (12/6/5), and now
+the diagonal kernel GL(4)-orbit uniform (all β-planes). Together with the GL(Z)-equivalent gluing
+lattices, the five candidates are the SAME rational object with the SAME integral type — strong evidence
+that H is unique up to the integral marking. The one remaining certification is the explicit joint
+integral+multiplication map (a single T that is simultaneously unimodular and cup-preserving).
