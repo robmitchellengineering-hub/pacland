@@ -96,7 +96,12 @@ for d,f in zip(data,fox):
     flat = [s.Matrix(g).reshape(total*total,1) for g in brack]
     Bm = s.Matrix.hstack(*flat) if flat else s.Matrix.zeros(total*total,0)
     derived = Bm.rank()
-    # center: g commuting with everything
-    center = sum(1 for a in range(n) if all(br(gens[a],gens[b])==s.zeros(total,total) for b in range(n)))
+    # centre: kernel of the adjoint action D -> ([D, g_b])_b  (nullity, not #central basis elems)
+    adj_cols = []
+    for a in range(n):
+        parts = [s.Matrix(br(gens[a], gens[b])).reshape(total*total,1) for b in range(n)]
+        adj_cols.append(s.Matrix.vstack(*parts))
+    Adj = s.Matrix.hstack(*adj_cols) if adj_cols else s.Matrix.zeros(1,0)
+    center = n - Adj.rank()  # dimension of the centre (kernel of ad)
     # nilpotent check: iterated derived series
     print(f"  index {d['index']}: dim={n}, derived_dim={derived}, center_dim={center}")
