@@ -1288,3 +1288,14 @@ inverse `g`, each carrying (i) the seven generator images `m`, (ii) the seven ce
 PARTIAL "full signed group transport": the finite class-two exponent-four quotient (order 2²⁸) is now
 coherently transported across all five with complete lifts and inverse maps. The remaining open items are
 the **common integral multiplication structure** (cup/tensor level) and **universal-H uniqueness**.
+
+### 23.54 Compressed-measurement decoding — a generalizable Sextant capability
+**Status:** recovered (commit 91bfea11); H OPEN.
+
+`SQUARE-LINEAR-MEASUREMENT-COMPRESSION-DEC24.json`: the square map `x → x²` is INJECTIVE on the 128 binary
+directions (0 collisions, multiplicity `{1:128}`), and **10–11 compressed linear masks** uniquely identify
+all 128 hidden generating directions with a complete 128-entry exact inverse decoding table (tries 2572–3931
+per presentation). This is now a Sextant capability `compressed-measurement-decode`: compressed observations
+→ hidden directions, exact decoding, no statistical uncertainty within the finite quadratic model. It
+generalises to any finite quadratic reconstruction problem with an injective square map. Remaining open:
+common integral multiplication structure + universal H.
