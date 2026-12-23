@@ -1260,3 +1260,21 @@ quotient, order 2²⁸) + 120 maps. B/C (rational tensor equivalence, integral m
 remain open. The cup product is NOT assumed to be quaternion multiplication (CROSS-SHADOW-NORM-AUDIT:
 Hamilton ramifies {2,∞}, B_{3,∞} = (−1,−3) at {3,∞}; reduced norm Nrd(x)=((tr L_x)²−2tr(L_x²))/8 requires a
 verified associative algebra first). H stays OPEN.
+
+### 23.52 Marked transport groupoid + central extension completed (cross-shadow Dec-24)
+**Status:** recovered (research/h-cross-shadow-norm-audit-dec23, c35b882b..5d6d88e5); H OPEN.
+
+New verified items:
+- **Intrinsic symmetry** — faithful S4 on the four intrinsic commuting planes.
+- **Geometric marking alignment** — deck kernels (rank 4) align across all five; each presentation has
+  exactly ONE deck-preserving kernel map (1 "exact" out of 24).
+- **Unique marked linear maps** — the marked map is unique per presentation.
+- **Coherent pairwise transport** — MARKED-TRANSPORT-GROUPOID: pairwise maps + inverses across all five
+  (5 objects, full transport).
+- **Central extension** — nonsplitting cocycle (13,824 checks); four extension classes distinguished by a
+  two-bit discriminator; binary octahedral double cover (order 48) enumerated exactly.
+- **Graded derivation algebra** — nine-dimensional, classified solvable.
+
+Remaining: **full signed group transport is PARTIAL** (8,10 not yet established as group-isomorphic via
+signed relator transport; the class-2 quotient transport is complete), and the **common integral
+multiplication structure is OPEN**. Universal-H identification remains open. These are the next targets.
