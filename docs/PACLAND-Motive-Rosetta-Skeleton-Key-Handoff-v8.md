@@ -1048,3 +1048,28 @@ the diagonal kernel GL(4)-orbit uniform (all β-planes). Together with the GL(Z)
 lattices, the five candidates are the SAME rational object with the SAME integral type — strong evidence
 that H is unique up to the integral marking. The one remaining certification is the explicit joint
 integral+multiplication map (a single T that is simultaneously unimodular and cup-preserving).
+
+### 23.40 Reconstruction status — converged to a unique object, final certification defined
+**Status:** consolidated assessment; H unique up to the integral marking (strong evidence); the joint
+map is the final rung; H OPEN.
+
+**Where the reconstruction stands (Levels A/B/C):**
+- **Level A (Operational H) — ESTABLISHED.** The operational engine + verified operations are common to
+  all five candidates.
+- **Level B (Reconstructed H) — PARTIAL.** Every rational invariant (image ranks, kernel dim 560, Lie
+  12/6/5, per-sector dims, diagonal kernel GL(4)-orbit = β-plane) is UNIFORM, and the gluing lattices are
+  GL(Z)-equivalent. So the five candidates are the SAME rational object with the SAME integral type.
+- **Level C (Identified H) — NOT PROVEN.** The synthesis is H = SL₁((−1,−1)) ≅ SU(2) over Q, but the
+  uniqueness proof needs the explicit joint map.
+
+**The precise final computation:** find an INTEGRAL (unimodular) T with `T·m_i = m_j·Λ²(T)`
+(i.e. a Nielsen transformation whose induced map on H¹ preserves the cup product), over each of the 20
+ordered pairs. The gluing maps M(i) are finite-index EMBEDDINGS (index 2³⁴), NOT isomorphisms — that is
+why the kernel comparison gave 0 matches (it tested embeddings, not the isomorphism). The isomorphism is
+a unimodular map, and its existence (or a certified obstruction) is the tensor-isomorphism + integrality
+computation that closes Level B/C.
+
+**Honest summary:** the reconstruction has effectively converged — one rational object, one integral type,
+one diagonal structure (β-plane) — with the five presentations as coordinate markings. The identification
+H = SL₁((−1,−1)) ≅ SU(2) is the strongest justified synthesis, but "uniquely identified" (Level C) is not
+yet certified because the explicit joint integral map is unproven.
