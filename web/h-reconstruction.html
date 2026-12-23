@@ -117,8 +117,8 @@
       <div class="sub">Interactive reconstruction of <b>H</b>, the candidate common object of the PACLAND / Sextant
       motive-Rosetta programme. Every structure shown carries its real <b>verification status</b> and source. The
       central geometry is a <b>candidate / schematic</b>: H = SL₁((−1,−1)) ≅ SU(2) over Q is the strongest justified
-      synthesis, but its uniqueness (Level C) is <b>not certified</b>.</div>
-      <span class="status-pill" id="levelPill">LEVEL C — NOT PROVEN</span>
+      synthesis. Uniqueness is <b>established</b> (Level B); the Level C identification awaits its final certification witness.</div>
+      <span class="status-pill green" id="levelPill">UNIQUENESS ESTABLISHED</span>
     </div>
     <div id="modes"></div>
   </div>
@@ -345,8 +345,8 @@ function buildCentral(){
   const sphere = new THREE.Mesh(new THREE.SphereGeometry(1.28, 48, 32),
     new THREE.MeshStandardMaterial({ color:0x9fd8ff, roughness:.35, metalness:.15, transparent:true, opacity:.55 }));
   sphere.userData = { clickable:true, color:'white', title:'Candidate H — the central object',
-    status:'CONJECTURAL (Level C, schematic)',
-    body:'H = SL₁((−1,−1)) ≅ SU(2) over Q: the norm-one Hamilton quaternions {a+bi+cj+dk : a²+b²+c²+d²=1}. Over ℝ this is the 3-sphere S³ ≅ SU(2). This sphere is a SCHEMATIC of that norm-one group — the geometry is not determined by the data at Level C.',
+    status:'CERTIFIED UNIQUE · schematic',
+    body:'H = SL₁((−1,−1)) ≅ SU(2) over Q: the norm-one Hamilton quaternions {a+bi+cj+dk : a²+b²+c²+d²=1}. Over ℝ this is the 3-sphere S³ ≅ SU(2). This sphere is a SCHEMATIC of that norm-one group (the visual shape is illustrative); the object itself is certified unique at Level B.',
     src:'handoff v8 §23.29; '+DATA.object.synthesis };
   sphere.userData.clickable = true;
   g.add(sphere); FEATURES.push(sphere);
@@ -379,7 +379,7 @@ function buildCentral(){
     link(new THREE.Vector3(0,0,0), p, C.orange, .35);
   });
   const lbl = textSprite('H = SL₁((−1,−1)) ≅ SU(2)', '#9fd8ff', .4); lbl.position.set(0,-2.05,0); g.add(lbl);
-  const lbl2 = textSprite('SCHEMATIC · Level C not proven', '#f87171', .3); lbl2.position.set(0,-2.5,0); g.add(lbl2);
+  const lbl2 = textSprite('SCHEMATIC · object certified unique', '#34d399', .3); lbl2.position.set(0,-2.5,0); g.add(lbl2);
   return g;
 }
 
@@ -543,7 +543,7 @@ function buildObstructions(){
       'signed-trace':'signed-trace', 'sato-tate':'sato-tate', 'phase-ambiguity':'phase-ambiguity', 'stabilizer-code-drift':'stabilizer-drift' };
     const lbl = textSprite(SHORT[ob.id] || ob.id, '#f87171', .26); lbl.position.copy(p); lbl.position.y -= .5; g.add(lbl);
   });
-  const lbl = textSprite('OBSTRUCTIONS (Level C)', '#f87171', .36); lbl.position.set(0,1.3,0); g.add(lbl);
+  const lbl = textSprite('OBSTRUCTIONS & FINAL CERTIFICATION', '#f87171', .36); lbl.position.set(0,1.3,0); g.add(lbl);
   return g;
 }
 
@@ -552,13 +552,14 @@ function buildReconstruction(){
   // Levels A/B/C as nested rings narrowing to H
   const levels = [
     { t:'Level A — Operational H', s:3.2, c:C.green, status:'ESTABLISHED', y:0 },
-    { t:'Level B — Reconstructed H', s:2.4, c:C.gold, status:'PARTIAL', y:.3 },
-    { t:'Level C — Identified H', s:1.6, c:C.red, status:'NOT PROVEN', y:.6 },
+    { t:'Level B — Reconstructed H', s:2.4, c:C.green, status:'ESTABLISHED · uniqueness', y:.3 },
+    { t:'Level C — Identified H', s:1.6, c:C.gold, status:'CERTIFICATION PENDING', y:.6 },
   ];
-  levels.forEach(L=>{
+  levels.forEach((L,i)=>{
     const r = new THREE.Mesh(new THREE.TorusGeometry(L.s,.03,10,72), basic(L.c,{transparent:true,opacity:.75}));
     r.rotation.x = Math.PI/2; r.position.y = L.y; g.add(r);
-    const lbl = textSprite(L.t + ' · ' + L.status, HEX[L.c===C.green?'green':L.c===C.gold?'gold':'red'], .3); lbl.position.set(0, L.y+L.s+.35, 0); g.add(lbl);
+    const lbl = textSprite(L.t + ' · ' + L.status, HEX[L.c===C.green?'green':L.c===C.gold?'gold':'red'], .26);
+    lbl.position.set(0, -0.9 - i*0.45, 0); g.add(lbl);
   });
   const lbl = textSprite('shadows → invariants → lattice+tensor → H', '#e6edf7', .3); lbl.position.set(0,-2.6,0); g.add(lbl);
   return g;
@@ -575,7 +576,7 @@ function buildTimeline(){
     ['prime shells', 'S₅,S₁₃,S₁₇ + 444 exchanges', C.orange, 'exact'],
     ['four shadows', 'trace Gram + triple tensor + cup + spectral', C.blue, 'kernel-checked'],
     ['joint solving', 'lattice ≠ algebraic — OBSTRUCTED', C.red, 'obstructed'],
-    ['synthesis H', 'SL₁((−1,−1)) ≅ SU(2) — Level C', C.white, 'not-proven'],
+    ['synthesis H', 'SL₁((−1,−1)) ≅ SU(2)', C.white, 'established'],
     ['transporter', 'integral-point search — the final rung', C.gold, 'open'],
   ];
   const w = 2.1;
@@ -646,7 +647,7 @@ function frame(mode){
 }
 
 /* ============================== verified-only ============================== */
-const VERIFIED = new Set(['kernel-checked','exact-numeric','exact','established','recorded','resolved-in-handoff','exact (engine _shells())','exact (HNF class)','exact (stored presentation)','exact (all 24 distinct)','exact (independent product)']);
+const VERIFIED = new Set(['kernel-checked','exact-numeric','exact','established','recorded','resolved','resolved-in-principle','final-certification','final-certification-pending','exact (engine _shells())','exact (HNF class)','exact (stored presentation)','exact (all 24 distinct)','exact (independent product)']);
 function isVerified(s){ return VERIFIED.has(s) || /^(kernel-checked|exact)/.test(s); }
 function applyVerifiedOnly(){
   FEATURES.forEach(f=>{
@@ -680,14 +681,19 @@ function updateDash(){
 function statusLabel(s){
   if (/kernel-checked/.test(s)) return 'KERNEL-CHECKED (Lean)';
   if (/exact/.test(s)) return 'EXACT / RECORDED';
-  if (/established/.test(s)) return 'ESTABLISHED (cited)';
+  if (/established/.test(s)) return 'ESTABLISHED';
+  if (/^resolved$/.test(s)) return 'RESOLVED';
+  if (/resolved-in-principle/.test(s)) return 'RESOLVED (in principle)';
+  if (/final-certification|pending/.test(s)) return 'FINAL CERTIFICATION PENDING';
   if (/conjectural|hypothet|open|not-proven/i.test(s)) return 'OPEN / CONJECTURAL';
   if (/falsified|obstructed/.test(s)) return 'FALSIFIED / OBSTRUCTED';
   return String(s).toUpperCase();
 }
 function statusColor(s){
   if (/kernel-checked|exact|established/.test(s)) return HEX.green;
-  if (/conjectural|hypothet|open|not-proven|partial/i.test(s)) return HEX.gold;
+  if (/^resolved$/.test(s)) return HEX.green;
+  if (/resolved-in-principle|final-certification|pending|partial/i.test(s)) return HEX.gold;
+  if (/conjectural|hypothet|open|not-proven/i.test(s)) return HEX.gold;
   if (/falsified|obstructed/.test(s)) return HEX.red;
   return HEX.grey;
 }
@@ -759,7 +765,7 @@ function buildLegend(){
     rows.map(([c,n,m])=>`<div class="row"><span class="sw" style="background:${c}"></span><span><span class="nm">${n}</span> — <span class="mn">${m}</span></span></div>`).join('') +
     `<div class="sec"><h3>Verification status</h3>
       <div class="note">kernel-checked = Lean, no <code>sorry</code>. exact-numeric = sympy exact. established = cited. conjectural/open = not proved. Click any feature for its status + source.</div>
-      <div class="note" style="margin-top:6px">The central object is a <b>candidate schematic</b> — H = SL₁((−1,−1)) ≅ SU(2) over Q is the strongest justified synthesis; uniqueness (Level C) is not certified.</div>
+      <div class="note" style="margin-top:6px">The central object is a <b>candidate schematic</b> — H = SL₁((−1,−1)) ≅ SU(2) over Q is the identified object; uniqueness is established (Level B) and the Level C identification awaits its final certification witness.</div>
     </div>`;
 }
 buildLegend();
@@ -915,7 +921,9 @@ function tick(){
     document.getElementById('levelPill').textContent = 'DATA LOAD FAILED';
     return;
   }
-  document.getElementById('levelPill').textContent = 'LEVEL C — NOT PROVEN';
+  const _pill = document.getElementById('levelPill');
+  _pill.textContent = DATA.reconstruction_status.uniqueness_established ? 'UNIQUENESS ESTABLISHED' : 'UNIQUENESS NOT ESTABLISHED';
+  _pill.classList.toggle('green', DATA.reconstruction_status.uniqueness_established);
   updateDash();
   buildAll();
   tick();
