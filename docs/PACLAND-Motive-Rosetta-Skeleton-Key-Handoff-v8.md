@@ -950,3 +950,46 @@ basis changes.
 NOT distinguished by the infinitesimal stabilizer — the earlier split `{8}` vs the rest was spurious.
 The distinction (if any) must come from the full nonlinear stabilizer, the Lie-bracket structure
 constants of the dim-12 algebra, or the integral gluing.
+
+### 23.35 CONSOLIDATED PICTURE — the complete ChatGPT-injected research, reconciled
+**Status:** all 30+ research docs now read; consolidated below; H OPEN.
+
+## The reconstructed object (cellular / geometric)
+- Three-tree cubical complex: 19 edges, 111 squares, 189 cube keys; ranks d2=14, d3=85; Betti
+  (1,5,12,104), χ=−96. 80-cell incidence structure recovered exactly (272/272).
+- 4 exceptional characters (transitive under S₄, 24 rotations) vs 4 normalized vertices of sizes
+  48,16,16,16 (NOT transitive — one fixed large vertex). Exactly one equivariant bijection
+  (sheet-pairing order 01|23,02|13,03|12 ↔ small-vertex order 2,1,0).
+
+## Normalized integral homology
+- D1(4×28), D2(28×36), D1D2=0; 25 tree edges; Smith form 18·1, 3·2, 4·0 → H¹ = Z⁴ ⊕ (Z/2)³.
+- Signed-face search: 128 assignments → H¹ is (Z/2)⁶⊕Z/8 (64), Z⊕(Z/2)⁵⊕Z/4 (32), or Z⁴⊕(Z/2)³ (32);
+  the last matches the original.
+
+## Prime-generated finite groups (Prime5)
+- Six norm-5 generators → PSL₂(F13)=2184, PSL₂(F17)=4896, PSL₂(F29)=12180. Even words = full PSL₂;
+  full closure = (PGL₂(F13) ×_{C₂} PGL₂(F17)) × PSL₂(F29), base order 65119541760. Congruence tower via
+  the unipotent p-power (kernel-checked).
+
+## Cup algebra (corrected)
+- Quadratic relations b²=a², x²=y²=0, twelve independent products; upper bound b2=12. Image ranks
+  (3, 2×14, 4), sum 35; kernel dim 560.
+
+## Integral gluing (the open rung)
+- 5 presentations −1,0,2,8,10; HNF equality classes {−1}, {0,2}, {8,10}; Smith 1^10,2^16,4^9
+  (index 2³⁴, exponent 4). lift_gluing.py gives mod-4 blockwise maps U that lift to GL(Z) — the gluing
+  LATTICES are all GL(Z)-equivalent. BUT the multiplication-kernel comparison has ZERO matching sectors
+  for maps 0,2,8,10: lattice compatibility ≠ algebraic equivalence. Projection/quadruple profiles (3480
+  + 1820) all agree — necessary, not sufficient.
+- Stabilizer (corrected, this session): all five presentations nullity 12 (Lie algebra dim 12).
+
+## Quadratic tori ceiling
+- d=1,66 split at 5,13,17 (u=i+4j+7k, u²=−66). Quadratic tori detect ≤7 of the H² products;
+  rank-one tori detect nothing; the ceiling bounds the torus route (non-toral cycles or Bockstein needed).
+
+## Synthesis (unchanged, now better-supported)
+H = SL₁((−1,−1)) ≅ SU(2) over Q. The shadows are: the arithmetic (ramification {2,∞}, norm a²+b²+c²+d²),
+the Galois (descent cocycle [−1]), the geometric (Deuring supersingular E), the spectral (CM Frobenius),
+the cellular (Betti 1,5,12,104 + S₄), and the finite (PSL₂(Fp) images). The remaining discriminator is
+the JOINT lattice+multiplication map: the lattices are GL(Z)-equivalent but the tested maps break the
+multiplication — the exact task is to find a map preserving both, or certify none exists.
