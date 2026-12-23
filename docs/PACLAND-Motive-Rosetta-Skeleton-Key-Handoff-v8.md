@@ -1005,3 +1005,18 @@ if it exists — must come from (a) the full nonlinear automorphism group (not j
 (b) the joint integral-lattice + multiplication constraint, or (c) higher cohomology (the full ring,
 not just the cup product). The gluing lattices are GL(Z)-equivalent (lift_gluing.py) but the tested
 maps break the multiplication; the exact open question is whether any integral map preserves both.
+
+### 23.37 Per-sector kernel dims uniform — the five candidates are rationally isomorphic
+**Status:** executed (PR #767 `sector_invariants.py`); strong evidence of rational uniqueness; H OPEN.
+
+The finer per-XOR-sector kernel dims are IDENTICAL across all five presentations: sector 0 has kernel
+dim 20, sectors 1–15 have 36 each (total 560). The diagonal-block kernels are also uniform: the 4-dim
+block has dim 3 (diagonal cup rank 3), the fourteen 2-dim blocks dim 1 (diagonal cup rank 0 — the
+`x²=y²=0` relations), and the 3-dim block dim 3 (diagonal cup rank 0). This matches the corrected cup
+algebra (`b²=a², x²=y²=0`, twelve independent products).
+
+Combined with the uniform image ranks, Lie structure, and projection profiles, every linear-algebraic
+invariant agrees — strong evidence the five candidates are RATIONALLY isomorphic (the same multiplication
+tensor up to GL(V)). The residual distinction, if any, is purely in the integral marking, and the gluing
+lattices are already GL(Z)-equivalent (lift_gluing.py). The open question narrows to: does the rational
+isomorphism admit an INTEGRAL representative (a map preserving both the lattice and the multiplication)?
