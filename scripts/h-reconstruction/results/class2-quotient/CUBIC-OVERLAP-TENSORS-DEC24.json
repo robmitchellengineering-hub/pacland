@@ -1,0 +1,60 @@
+{
+  "source": "063de3b8531665cb35413610c9c027e133e50be2",
+  "field": "F2",
+  "encoding": "hex bitset, bit 49*i+7*j+k corresponds to tensor basis i,j,k",
+  "method": "Gaussian elimination with dependency tracking on V tensor R and R tensor V; unique nonzero overlap. Independently eliminate three flattenings.",
+  "results": [
+    {
+      "index": -1,
+      "tensor": "c18030e1003060d03831866a000810000030c3800000802061c60020d479c00600011a50c31ab0819c324",
+      "weight": 88,
+      "flatteningRanks": [
+        7,
+        7,
+        7
+      ]
+    },
+    {
+      "index": 0,
+      "tensor": "20ec800264a0fb62b4421760082d204001000004100a002c1a68400042c8012f6402f22a900c0000602448",
+      "weight": 90,
+      "flatteningRanks": [
+        7,
+        7,
+        7
+      ]
+    },
+    {
+      "index": 2,
+      "tensor": "4620d835ebc0082480012800ada04001020000c00006953005e4b02564928af0081324c00a0028000882a2",
+      "weight": 90,
+      "flatteningRanks": [
+        7,
+        7,
+        7
+      ]
+    },
+    {
+      "index": 8,
+      "tensor": "e0002348900001a4488038000111400550048c8800a83a82480056094006643841a800a00000040864004",
+      "weight": 73,
+      "flatteningRanks": [
+        7,
+        7,
+        7
+      ]
+    },
+    {
+      "index": 10,
+      "tensor": "249a0126900926a50103387ce0000100040144900009841c5e9ce0612555d4007001d52d549339417d552c",
+      "weight": 114,
+      "flatteningRanks": [
+        7,
+        7,
+        7
+      ]
+    }
+  ],
+  "consequence": "First and last contractions span R. Invertible marked transport preserves R iff its tensor cube preserves the unique overlap tensor over F2. This implies preservation of all quadratic-generated homogeneous ideal spaces, not arbitrary higher filtered corrections.",
+  "status": "Executed binary computation; marked transports not yet tested; no Lean check."
+}
