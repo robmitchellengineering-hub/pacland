@@ -1416,3 +1416,26 @@ derived 6, one rational object + one integral type); Level C explicit joint witn
 signed maps −1→0, −1→2, 8→10; cover-chain 16/400/576; class-2 group transport; common ten-bit decoder;
 four central extensions; binary octahedral lift 48; rational graded derivation dim 9/128 solvable. The
 degree-4/5 Magnus work does not advance the frontier; do not rerun the projection scripts.
+
+### 23.64 Complete recovery from handoff v53 — the Level C path is now fully specified
+**Status:** recovered (checkpoint 6ab6a4f9, v53 §66–68); H OPEN.
+
+**Corrected degree-4 (supersedes my projection):** DEGREE4-MAGNUS-ALGEBRA-DEC24.json (exact truncated
+two-sided ideal through degree 4, all left/right monomial multiples of total degree ≤2) gives ranks
+`[0,0,7,104,1070]`, quotient dims `[1,8,50,296,1731]` — IDENTICAL across all five → homogeneous degree-4
+rank **966**, full **1070**. My earlier 1063/9359 were projection artifacts (retracted §23.63).
+
+**The Level C path (COCYCLE-TRANSPORT-FROM-SIGNED-MAPS-DEC24.md):** the signed maps `f: g_i → h_{p(i)}^{ε_i}`
+induce, by functoriality, an integral cohomology isomorphism; the explicit 35×35 cup-coordinate transport
+is constructed as: (1) twisted cocycle pullback on the 25 generator coordinates — a signed permutation
+matrix `P_c` per character `c` with `(f*u)_i = u_{p(i)}` for `ε=+1` and `−(−1)^{c·a_target(p(i))} u_{p(i)}`
+for `ε=−1`; (2) solve `[B_d, cob_d] X = P_c B_c` (omit `cob_d` for trivial character), retain cohomology
+rows; (3) assemble the 35×35 rational transport with sector permutation `Mᵀ`. Signed maps: −1→0, −1→2,
+8→10 (SIGNED-PRESENTATION-ISOMORPHISMS-DEC23.md, commits 6d0a52a2/9b9d2c88). The explicit 35×35 matrix is
+the outstanding computation — the method is specified, the numeric matrix is not yet produced.
+
+**Certificate fail-open audit (CERTIFICATE-TRUST-AUDIT-DEC24.md):** `verify_certificate` returns True for
+most kinds, `obstruction` defaults true, `commutant` only checks reported dim==4 — these are reporting
+interfaces, not verification. Required: typed outcomes verified/refuted/unverified, provenance + input
+hash, exact witnesses + replay, and regression tests (unknown kind / missing evidence / fabricated dim-4
+commutant / inconsistent Mx=b / altered chain boundary all must fail).
