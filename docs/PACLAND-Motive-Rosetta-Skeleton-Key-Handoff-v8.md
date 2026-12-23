@@ -1373,3 +1373,13 @@ the unimodular isomorphism — NOT an obstruction. Also preserved `PrimeNormQuat
 prime generators (1±2i)/√5 etc. generate SU(2) densely; norm multiplicative) and `SignedQuaternion.lean`
 (S(q)ᵀS(q)=N(q)·Id, det S(q)=N(q)²). My prior §23.40/§23.46 "Level B partial / C not proven" wording is
 superseded.
+
+### 23.61 Class-5 (degree-5) relation rank 9359 — identical across all five
+**Status:** computed via the recovered Magnus-algebra machinery; H OPEN (Level C witness).
+
+Extending to degree 5 (complete two-sided ideal, full generator-multiplication closure to degree ≤5, over
+F₂): the homogeneous degree-5 relation rank is **9359 in all five presentations** (quotient dim 7448 =
+16807 − 9359). The finite-quotient ladder is now: class-2 order 2²⁸, class-3 dim 97, class-4 rank 1063,
+class-5 rank 9359 — **all identical across the five**, so the presentations are isomorphic through degree 5.
+This continues the finite-quotient (group) track; the remaining Level C item is still the explicit
+integral cup-product (cohomology) transporter witness `P_i ∈ GL(35,Z)`, a different layer.
