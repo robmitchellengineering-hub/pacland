@@ -1184,3 +1184,15 @@ Derived generators (6 square-zero 35×35) + centre (5 diagonal) saved to `group-
 **Honest status:** the machinery is complete and correct (unit-tested). The remaining work is the
 input reconciliation (B_i in character coordinates + R construction) — a well-defined reconstruction,
 not a new algorithm. H stays OPEN until the transporter runs on the five actual presentations.
+
+### 23.47 TASK A correction — the transporter's B_i is the integral lattice basis (not I)
+**Status:** corrected (PR #767 `quotient_intertwiner.py`); H OPEN.
+
+The quotient lattices B_ref and B_8 span the SAME Q-subspace (joint rank 35) but DIFFER as Z-lattices:
+M = B_8·B_ref⁻¹ has det 1 but is NOT integral. So the integral lattices L_i = H¹(G,Z) differ by the
+gluing index 2³⁴ even for the same deck action. This corrects §23.46's `B_char = I`: the transporter's
+`B_ref, B_i` are the gluing.py HNF integral lattice bases (det 2⁵²), which DIFFER. The derived generators
+`N_j` and the rational intertwiner `R_i` must be re-expressed in these same B-coordinates (via the
+unimodular change `U` with `RZ = U·B_ext`), and the transporter then solves `B_i⁻¹ R T (I+Σu_j N_j) B_ref
+∈ GL(35,Z)` — mapping the integral lattices, not the character lattice. The Q-space is shared; the
+Z-lattice is the gluing. H stays OPEN.
