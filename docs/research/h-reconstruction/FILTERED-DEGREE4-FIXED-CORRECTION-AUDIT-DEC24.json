@@ -1,0 +1,52 @@
+{
+  "source": "063de3b8",
+  "method": "Use stored word order and F2 bitsets. Build full target truncated ideal from all left/right multiples of relators of total extra degree <=2. Substitute marked map columns and stored quadratic corrections into source -1 relators. Reduce by target ideal. Build cubic correction columns by replacing either slot of each quadratic monomial with each cubic monomial, retaining linear image in other slot. Stack reduced residuals of all 16 relators and eliminate over F2.",
+  "results": [
+    {
+      "index": -1,
+      "idealRank": 1070,
+      "residualRank": 0,
+      "nonzeroResiduals": 0,
+      "cubicVariables": 2401,
+      "cubicConstraintRank": null,
+      "fixedQuadraticExtension": true
+    },
+    {
+      "index": 0,
+      "idealRank": 1070,
+      "residualRank": 7,
+      "nonzeroResiduals": 16,
+      "cubicVariables": 2401,
+      "cubicConstraintRank": 1664,
+      "fixedQuadraticExtension": false
+    },
+    {
+      "index": 2,
+      "idealRank": 1070,
+      "residualRank": 7,
+      "nonzeroResiduals": 16,
+      "cubicVariables": 2401,
+      "cubicConstraintRank": 1664,
+      "fixedQuadraticExtension": false
+    },
+    {
+      "index": 8,
+      "idealRank": 1070,
+      "residualRank": 7,
+      "nonzeroResiduals": 16,
+      "cubicVariables": 2401,
+      "cubicConstraintRank": 1664,
+      "fixedQuadraticExtension": false
+    },
+    {
+      "index": 10,
+      "idealRank": 1070,
+      "residualRank": 7,
+      "nonzeroResiduals": 16,
+      "cubicVariables": 2401,
+      "cubicConstraintRank": 1664,
+      "fixedQuadraticExtension": false
+    }
+  ],
+  "scope": "Fixed stored quadratic correction only. No obstruction to varying quadratic corrections or full equivalence established. Next recover kernel of degree-three correction system and solve induced degree-four quadratic equations modulo image of cubic correction matrix. No Lean check."
+}
