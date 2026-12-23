@@ -1149,3 +1149,15 @@ only on `{0, 8..14}`.
 **Honest status:** the reconstruction has converged (one rational object, one integral type, diagonal
 certified, movable blocks localized). The full simultaneous isomorphism is reduced to the 7 movable
 2×2 blocks, whose integrality is the remaining certification. H stays OPEN.
+
+### 23.45 Correction — the intertwiner is on the automorphism group G, not a reduced block search
+**Status:** corrected (PR #767 `block8_full.py`); the search space is the solvable group G (dim 12); H OPEN.
+
+Constraining the block-8 intertwiner by ALL fixed pairs `(8,c)` for `c ∈ 1..7` (with blocks 1–7 identity)
+forces `T₈ = 0` (det 0, not invertible). So the assumption "blocks 1–7 carry the identity intertwiner" is
+coordinate-dependent and inconsistent: the presentations use different character bases, so "identity on a
+block" is not well-defined across markings. The simultaneous isomorphism is therefore a FULL block-diagonal
+map over the automorphism group `G` (the solvable dim-12 group, flag `U₉/F₂₈`), NOT the reduced
+`{0,8..14}` search recorded in §23.44. This is the correct (less-flattering) search space: the 12-dim
+solvable automorphism group, whose integral points are the arithmetic subgroup — exactly the arithmetic
+-group computation the directive's section 4 targets.
