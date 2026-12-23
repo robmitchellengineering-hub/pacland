@@ -1383,3 +1383,19 @@ F₂): the homogeneous degree-5 relation rank is **9359 in all five presentation
 class-5 rank 9359 — **all identical across the five**, so the presentations are isomorphic through degree 5.
 This continues the finite-quotient (group) track; the remaining Level C item is still the explicit
 integral cup-product (cohomology) transporter witness `P_i ∈ GL(35,Z)`, a different layer.
+
+### 23.62 Magnus-audit reconciliation — supersingular erratum + 0-match scoped + stored/executable split
+**Status:** executed (research/magnus-quadratic-audit-dec24, commits c2bc7dc9/afa62976/5164695b); H OPEN.
+
+- **Supersingular erratum fixed:** `y²=x³+x` is SINGULAR at (1,0) in characteristic 2; the smooth
+  supersingular curve is `y²+y=x³` (trace 0, 3 F₂-points); Deuring gives geometric `End ⊗ Q ≅ B_{2,∞} =
+  (−1,−1)` — geometric endomorphisms over F̄₂, distinct from F₂-rational ones.
+- **0-match scoped:** the "0 matching sectors" tested finite-index EMBEDDINGS (index 2³⁴), not isomorphisms
+  — NOT an obstruction. Signed presentation isomorphisms already connect `−1↔0`, `−1↔2` and `8↔10`
+  (two components `{−1,0,2}`, `{8,10}`); the joint map is a unimodular element of the dim-12 stabilizer.
+- **Stored vs executable:** `multi_shadow_alignment`, `tensor_extraction`, `stabilizer_result` now carry
+  `computation_status` (stored-research-result / replayed-certificate) instead of implying fresh execution.
+- **Negative result:** the rational class-2 graded-derivation algebra is 9-dim solvable (full 128=9+119),
+  EXCLUDING a nontrivial infinitesimal simple quaternionic automorphism action on that lift — distinct
+  from the dim-12 cup stabilizer. Magnus fixed-Q obstruction concerns only a SELECTED lift, not a general
+  obstruction. Arithmetic erratum: hₙ=7hₙ₋₁−7hₙ₋₂+hₙ₋₃ gives h₆=48756, h₇=284172.
