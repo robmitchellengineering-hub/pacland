@@ -1208,3 +1208,22 @@ mod 101 and extracts the branch `x55(x3−x2)=0`; under `x3=x2`, modular elimina
 The ordered basis is the input needed to derive determinant conditions, eliminate singular branches and
 recover the invertible rational witness `R₂`. Rank-one recovery (projective, 56 block-structured
 parameters, det = ∏a²·∏det(M₂)·det(M₃)) is the outstanding step. H stays OPEN.
+
+### 23.49 Master directive execution — transporter corrected, gluing certificates recovered
+**Status:** executed (PR #767); H OPEN.
+
+Read PACLAND-H-Operational-Master-Directive.md (10-pass consolidation). Actions this round:
+1. **Recovered the raw gluing certificates** from `research/h-integral-gluing-dec23`: decoded
+   `PACLAND-integral-gluing-DEC23.zip.b64` and `PACLAND-gluing-witnesses.zip.b64` (Python base64, the
+   macOS `base64 -d` silently truncated) → gluing.py, gluing-{−1,0,2,8,10}.json (B/M/Smith), lift_gluing.py,
+   gluing-witness-{0,8}.json (U). Committed to `scripts/h-reconstruction/recovered-gluing/`.
+2. **Corrected the transporter** (directive §2): `transporter_solve` was integer-only and missed rational
+   unipotent parameters. Now returns the full rational affine coset `u0 + L` (`L = A⁻¹(Z^N)` via Smith
+   after denominator clearing); `det ±1` is a separate condition (one determinant failure ≠ obstruction).
+   Test: `diag(1/2,1/2)+uI` → `u = −1/2 + Z` (was falsely "obstruction"); `diag(1/2,2)+uI` → empty coset.
+3. **Galois correction** already recorded: (−1,−1) ramifies {2,∞}; B_{3,∞} = (−1,−3) at {3,∞}; common Q(i)
+   splitting ≠ identification.
+
+Remaining from the directive: exact-Q elimination of the target-2 Macaulay system (the mod-101 rank 4451
+is stable but not certified liftable; the 32 forced zeros were spurious), expand the fixed derived
+centralizer family if it fails, and Yang–Mills interacting estimates. H stays OPEN.
