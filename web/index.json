@@ -1103,6 +1103,13 @@
    "title": "The grounding \u2014 what transfers to every discipline, and what was physics-specific"
   },
   {
+   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/h-reconstruction-viz.md",
+   "kind": "doc",
+   "path": "docs/h-reconstruction-viz.md",
+   "summary": "reconstruction instrument for H, the candidate common object of the PACLAND / Sextant motive-Rosetta programme. It is built from the actual research, not from invented geometry: every\u2026",
+   "title": "H-reconstruction \u2014 interactive 3D visualisation"
+  },
+  {
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/h12-25-sampling-wall.md",
    "kind": "doc",
    "path": "docs/h12-25-sampling-wall.md",
@@ -2650,6 +2657,13 @@
    "title": "existence.py"
   },
   {
+   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/scripts/export_h_reconstruction.py",
+   "kind": "script",
+   "path": "scripts/export_h_reconstruction.py",
+   "summary": "Export the H-reconstruction research as a structured, machine-readable dataset.",
+   "title": "export_h_reconstruction.py"
+  },
+  {
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/scripts/extract_observables.py",
    "kind": "script",
    "path": "scripts/extract_observables.py",
@@ -4160,6 +4174,13 @@
    "path": "web/energy.html",
    "summary": "page on this site",
    "title": "energy"
+  },
+  {
+   "href": "./h-reconstruction.html",
+   "kind": "page",
+   "path": "web/h-reconstruction.html",
+   "summary": "page on this site",
+   "title": "h-reconstruction"
   },
   {
    "href": "./index.html",
