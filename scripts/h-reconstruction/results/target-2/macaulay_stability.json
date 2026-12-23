@@ -1,0 +1,8 @@
+{
+  "rank_by_prime": {"101": 4451, "103": 4451, "107": 4451, "109": 4451, "113": 4451, "127": 4451, "131": 4451, "137": 4451},
+  "degree_leq_2_pivots": 371,
+  "degree_leq_1_pivots": 0,
+  "conclusion": "R_p = 4451 stable at 8 primes -> R_Q = 4451 with high confidence (R_p <= R_Q)",
+  "contradiction": "substituting the 32 mod-p forced zeros + block-0 non-singular branch + R15 forces x13=x19=x20=x30=x33=x39=0 (the determinant factors), so either (a) the fixed derived-centralizer family has NO invertible intertwiner for target 2, or (b) the pivot structure does not lift to Q",
+  "resolution_needed": "exact-Q (fraction-free) Macaulay elimination to decide (a) vs (b); then expand the derived identifications if the fixed family is empty"
+}
