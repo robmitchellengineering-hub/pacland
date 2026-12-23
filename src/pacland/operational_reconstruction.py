@@ -1017,6 +1017,26 @@ def class2_quotient():
                        witnesses="order 2^28; 24 survivors/presentation; -1≅0 and -1≅2 as groups")
 
 
+def compressed_measurement_decode():
+    """(Operational, generalizable) Identify hidden generating directions through compressed linear
+    observations. The square map x -> x^2 is injective on the 128 binary directions (0 collisions);
+    10-11 compressed linear masks (bits) uniquely identify all 128 directions, with a complete 128-entry
+    exact inverse decoding table. No statistical uncertainty within this finite quadratic model."""
+    return Operational("compressed-measurement-decode", "reconstruction",
+                       {"square_map": "injective (128 distinct, 0 collisions, multiplicity {1:128})",
+                        "compressed_bits": "10-11 per presentation",
+                        "masks": "10-11 linear measurement masks",
+                        "decoder": "128-entry exact inverse table",
+                        "distinct_signatures": 128,
+                        "generalizes_to": "finite quadratic reconstruction problems (injective square map -> compressed linear decoding)",
+                        "uncertainty": "none within this model (exact decoding tables)"},
+                       "Z/2", "five class-2 exponent-4 quotients (order 2^28)",
+                       "SQUARE-LINEAR-MEASUREMENT-COMPRESSION-DEC24.json", True,
+                       "exact-numeric (128 distinct signatures, 128-entry decoder)",
+                       "compressed observations recover hidden generating directions exactly",
+                       witnesses="square map injective; 10-11 masks decode all 128 directions")
+
+
 # Top-level engine
 # --------------------------------------------------------------------------------------------- #
 
@@ -1099,6 +1119,8 @@ def reconstruct(kind: str, **kw) -> Operational:
         return cross_field_identification()
     if kind == "class2-quotient":
         return class2_quotient()
+    if kind == "compressed-measurement-decode":
+        return compressed_measurement_decode()
     raise ValueError(f"unknown reconstruction kind '{kind}'")
 
 
