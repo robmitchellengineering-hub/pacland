@@ -1020,3 +1020,15 @@ invariant agrees — strong evidence the five candidates are RATIONALLY isomorph
 tensor up to GL(V)). The residual distinction, if any, is purely in the integral marking, and the gluing
 lattices are already GL(Z)-equivalent (lift_gluing.py). The open question narrows to: does the rational
 isomorphism admit an INTEGRAL representative (a map preserving both the lattice and the multiplication)?
+
+### 23.38 The diagonal block-0 kernel is a finer invariant — it differs across presentations
+**Status:** executed (PR #767 `diagonal_block0.py`); first distinguishing invariant (in fixed coords);
+GL(4)-orbit still open; H OPEN.
+
+The diagonal cup product of the 4-dim character block (Λ²(Q⁴) → W₀, dim 6 → 3) has a 3-dim kernel
+subspace of Λ²(Q⁴). In FIXED exterior coordinates the five presentations differ: `−1` and `2` share the
+same kernel subspace (column-space rank 3), while every other pair differs (rank 5). This is the first
+invariant that separates the presentations — but it is coordinate-dependent; the GL(4)-orbit question
+(whether a change of basis in V₀ maps one kernel to another) is the real, still-open test. This refines
+§23.37: the coarse invariants are uniform, but the diagonal kernel already shows the five are not
+trivially identical in their given coordinates.
