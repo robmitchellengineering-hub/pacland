@@ -998,6 +998,25 @@ def cross_field_identification():
                        witnesses="i²=j²=−1, ij=−ji, N=a²+b²+c²+d² (all kernel-checked)")
 
 
+def class2_quotient():
+    """(Operational H, Level A) The common finite class-two exponent-four quotient — IDENTICAL across
+    all five presentations [-1,0,2,8,10]: order 2^28, generator rank 7, central dim 21, four intrinsic
+    commuting planes (S4-invariant), 24 quadratic isomorphisms per presentation (120 total)."""
+    return Operational("class2-quotient", "reconstruction",
+                       {"order": "2^28", "generator_rank": 7, "central_dimension": 21,
+                        "intrinsic_planes": 4, "plane_span_rank": 7,
+                        "survivors_per_presentation": 24, "total_maps": 120,
+                        "s4_action": "faithful on the 4 intrinsic planes",
+                        "signed_group_isomorphisms": {"-1_0": True, "-1_2": True, "-1_8": "open", "-1_10": "open"},
+                        "common_to_all_five": True,
+                        "status": "Level A operational (finite quotient); B/C open"},
+                       "Z/2", "five recovered presentations (Fox + deck + signed relators)",
+                       "CLASS2-*-DEC24.json (research/h-cross-shadow-norm-audit-dec23)", True,
+                       "exact-numeric (order 2^28, 120 maps enumerated)",
+                       "all five presentations share the class-2 exponent-4 quotient of order 2^28",
+                       witnesses="order 2^28; 24 survivors/presentation; -1≅0 and -1≅2 as groups")
+
+
 # Top-level engine
 # --------------------------------------------------------------------------------------------- #
 
@@ -1078,6 +1097,8 @@ def reconstruct(kind: str, **kw) -> Operational:
         return transporter_solve(kw["C0"], kw["Cs"])
     if kind == "cross-field-identification":
         return cross_field_identification()
+    if kind == "class2-quotient":
+        return class2_quotient()
     raise ValueError(f"unknown reconstruction kind '{kind}'")
 
 
