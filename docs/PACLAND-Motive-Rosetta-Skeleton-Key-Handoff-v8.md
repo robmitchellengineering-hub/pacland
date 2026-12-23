@@ -1334,3 +1334,14 @@ the degree-3 truncated mod-2 group algebra. `FILTERED-CUBIC-LINEAR-RESIDUAL`: th
 quadratic-cubic) part carries a residual (rank 7 for index 0) — this mixed obstruction is the immediate
 next target for class-three reconstruction. Nested-commutator (class-3) information is now being recovered;
 this is the higher-order layer expected to be more informative for identifying H than the class-2 decoder.
+
+### 23.58 Class-3 filtered algebra isomorphisms established — quadratic corrections solved
+**Status:** recovered (commits a233688a + 50db793c); class-3 layer closed; H OPEN.
+
+`FILTERED-CUBIC-CORRECTION-SOLVE-DEC24.json`: for each presentation the quadratic-correction linear system
+has rank 274 / 343 variables, solvable and verified (exact binary linear algebra). The corrections (empty
+for the reference, nonempty for 0,2,8,10) resolve the mixed quadratic-cubic residual (rank 7), and their
+**invertible linear parts establish filtered algebra isomorphisms at the degree-3 (class-3) truncation**
+across all five presentations. Combined with §23.57 (homogeneous cubic subspace dim 97 transports exactly),
+the class-3 nested-commutator layer is now isomorphic across all five. Next: class-4 / the common integral
+multiplication structure.
