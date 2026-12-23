@@ -1477,3 +1477,19 @@ Cross-field comparison maps (established vs needed): quaternionic norm-one ↔ s
 (−1,−1) via Deuring (established, geometric endomorphisms); LPS/prime-exchange (established); Brauer +
 Galois descent (established, ramification {2,∞} vs {3,∞} distinguished). NOT established: the integral
 cup-product transport (Level C), and any absolute-shtuka / motive comparison beyond the named dictionary.
+
+### 23.67 Level C is now precisely localised: H¹ transport R built; H² pullback f* is the missing piece
+**Status:** the H¹ rational intertwiner R is built; the H² pullback is the next explicit computation; H OPEN.
+
+Executed the full cup-kernel check efficiently (no 595×595 Λ²(R)): source cup matrix T_{−1} and transported
+T′_0 both have rank 35 / kernel 560, but the naive nullspace comparison fails (joint rank 594 vs 560).
+Diagnosis: `μ_0(R u_i, R u_j)` lives in the TARGET H² (via Q0) while `μ_{−1}(u_i,u_j)` lives in the SOURCE
+H² (via Qn) — different coordinate systems, so the direct comparison is invalid. The correct naturality is
+`f* μ_0(R u_i, R u_j) = μ_{−1}(u_i,u_j)`, which needs the **H² pullback f*** (the relator-level transport
+induced by the signed map). By functoriality of the cup product, f* exists for the signed group
+isomorphisms; it is the explicit 36-relator signed permutation (the bitmasks 23524598/530691 in
+SIGNED-PRESENTATION-ISOMORPHISMS-DEC23.md). So Level C decomposes into: (1) H¹ transport R ✅ built;
+(2) H² pullback f* (explicit relator transport) — next; (3) integral lattice bases B_i (edge/HNF) — next;
+(4) the unimodular transporter g in the dim-12 stabilizer — last. Also fixed this round: fail-CLOSED typed
+`verify_certificate_typed` (verified/refuted/unverified) with 7 regression tests, and
+`operational_knowledge` now reports typed status (disproved/unique/ambiguous) + the actual particular solution.
