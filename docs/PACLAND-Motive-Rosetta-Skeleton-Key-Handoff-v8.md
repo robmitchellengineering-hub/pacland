@@ -1161,3 +1161,26 @@ map over the automorphism group `G` (the solvable dim-12 group, flag `U₉/F₂�
 `{0,8..14}` search recorded in §23.44. This is the correct (less-flattering) search space: the 12-dim
 solvable automorphism group, whose integral points are the arithmetic subgroup — exactly the arithmetic
 -group computation the directive's section 4 targets.
+
+### 23.46 Transporter implemented + derived generators extracted; input reconciliation is the next rung
+**Status:** executed (PR #767 `transporter.py`, `extract_group.py`, `transporter_solve` capability); H OPEN.
+
+Recovered FINAL-TRANSPORTER-HANDOFF.md (PR #768 @2e33362f). Confirmed the group: Lie 12, centre 5,
+derived 6 with **DERIVED SQUARE-ZERO** (N_j N_k = 0), so the unipotent group is exactly `I + Σ u_j N_j`
+(no higher terms). Implemented + unit-tested the transporter (efficient six-variable integer-Smith
+route over the n² integrality congruences) and wired it into Sextant as `reconstruct("transporter-solve")`.
+Derived generators (6 square-zero 35×35) + centre (5 diagonal) saved to `group-extract.json`.
+
+**Exact remaining equations (input reconciliation — the single blocker to running the transporter):**
+- `C0 = B_i⁻¹ R T B_ref`, `Cj = B_i⁻¹ R T N_j B_ref`, solve `C0 + Σ u_j Cj ∈ GL(35,Z)` with det ±1.
+- Need (a) the lattice bases `B_ref`, `B_i` expressed in the SAME character coordinates as the cup
+  tensors and the derived generators (gluing.py's `B` is in edge/HNF coordinates — reconcile via the
+  `rows · Z` map), and (b) the rational intertwiner `R` (the marked cup-product isomorphism `Λ²(R)K_ref = K_i`,
+  deck-action compatible). Deck actions: −1,8,10 share `deck_images`; 0,2 differ — so R is "close to
+  identity" for {8,10} and nontrivial (also remapping the deck action) for {0,2}.
+- Once `R`, `B_i` are in hand, the transporter returns the four witnesses or a certified obstruction
+  per pair (the torus T is the 5 centre scalings, finite sign subgroup).
+
+**Honest status:** the machinery is complete and correct (unit-tested). The remaining work is the
+input reconciliation (B_i in character coordinates + R construction) — a well-defined reconstruction,
+not a new algorithm. H stays OPEN until the transporter runs on the five actual presentations.
