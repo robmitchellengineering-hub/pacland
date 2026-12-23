@@ -1452,3 +1452,28 @@ class-2 four-plane β-plane, or (b) the basis/character convention needs reconci
 test — the FULL cup-kernel transport `Λ²(R)K_{−1}=K_0` (560-dim) — is the immediate next computation.
 Sector dims are `[4, 2×14, 3]` (nullspace-based, total 35); reconcile with the handoff's `[3, 2×14, 4]`
 indexing before trusting the block decomposition.
+
+### 23.66 Competing-hypothesis ledger for H + coordinated-discovery frontier
+**Status:** recorded (checkpoint c1bc2a18/v53 read); H OPEN; no universal identification.
+
+Four maintained hypotheses, each with the required fields:
+- **H1 — SL₁((−1,−1)) ≅ SU(2)** (quaternionic norm-one). Realization: the five presentations' integral cup
+  product on H¹=Z³⁵ with deck (Z/2)⁴. Retains: rational+integral type (Level B, kernel 560, Lie 12/5/6).
+  Lost: the geometric/base-field distinction in the supersingular realization. Remaining ambiguity: the
+  explicit unimodular transporter witness P_i∈GL(35,Z) (Level C). Distinguishing prediction: a unimodular
+  stabilizer element transporting the cup kernel. Falsify: if no integral transport exists between {−1,0,2}
+  and {8,10}.
+- **H2 — prime-generated nonabelian symmetry** (PrimeNormQuaternion: norm-5 (1±2i)/√5 etc. generate SU(2)
+  densely). Realization: §25 arithmetic shadow. Retains: multiplicative norm + dense subgroup. Lost: the
+  integral lattice. Remaining ambiguity: is this H itself or one shadow? Distinguishes H1 only if H is the
+  dense SU(2) generated set rather than the full norm-one group.
+- **H3 — finite class-two quotient (order 2²⁸)**. Operational object only, NOT the full H. Retains:
+  square/commutator structure; the four intrinsic planes. Lost: all higher lower-central-series data.
+  Remaining ambiguity: it is a finite layer, cannot identify H.
+- **H4 — universal H (unidentified)**. The thing behind the shadows. Retains: nothing yet certified.
+  This is the null hypothesis that keeps H1/H2 as hypotheses, not conclusions.
+
+Cross-field comparison maps (established vs needed): quaternionic norm-one ↔ supersingular B_{2,∞} =
+(−1,−1) via Deuring (established, geometric endomorphisms); LPS/prime-exchange (established); Brauer +
+Galois descent (established, ramification {2,∞} vs {3,∞} distinguished). NOT established: the integral
+cup-product transport (Level C), and any absolute-shtuka / motive comparison beyond the named dictionary.
