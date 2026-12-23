@@ -1535,3 +1535,19 @@ exact naturality). **Concrete blocker:** the exact cochain naturality `μ_{−1}
 cup character; (e) direct image-word naturality. Remaining suspects: the nullspace basis vs
 corrected_stabilizer.py basis, or the P_c sign needing the source character d. Until R is cup-preserving,
 B_i and the unimodular g are blocked.
+
+### 23.71 Goal round 2 — deck map + basis verified; off-diagonal bug persists (method may be incomplete)
+**Status:** diagnostics narrowed; H OPEN.
+
+Round-2 diagnostics: (1) deck map M solved DIRECTLY from the compatibility `a_target(p(i))=M a_source(i)`
+→ M(e₀,e₁,e₂,e₃)=(1,4,2,8), confirming the [1,4,2,8] interpretation; (2) `corrected_stabilizer.py` uses the
+SAME nullspace-mod-coboundary basis as my extraction, so the basis is not the bug; (3) the eps=−1 sign
+`−(−1)^{c·a_target(p(i))}` equals `−(−1)^{d·a_source(i)}` (deck compatibility), so the sign is unambiguous.
+The off-diagonal bug PERSISTS: exact naturality fails 2892/21420, H²-level 321/595, with a manual trace
+(relator 11, pair (0,4)) showing lhs=1 vs rhs=−1. Diagonal sector-0 passes; all off-diagonal (sector 0 ×
+c≠0) fail. Since COCYCLE-TRANSPORT says "No numeric 35x35 matrices yet", the method is DESCRIBED but never
+numerically verified — my implementation is the first, and it shows the H¹ pullback transport alone does
+NOT preserve the cup off-diagonally. The correct transport likely needs the H² pullback incorporated into
+the H¹ transport (not verified separately), or a correction on the swapped-character blocks (M swaps bits
+1,2). Next diagnostic: trace a swapped block (d=4,c=2) and check whether the pullback P_c for a swapped
+character needs the transpose.
