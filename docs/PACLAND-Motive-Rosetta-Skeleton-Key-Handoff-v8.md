@@ -1493,3 +1493,16 @@ SIGNED-PRESENTATION-ISOMORPHISMS-DEC23.md). So Level C decomposes into: (1) H¹ 
 (4) the unimodular transporter g in the dim-12 stabilizer — last. Also fixed this round: fail-CLOSED typed
 `verify_certificate_typed` (verified/refuted/unverified) with 7 regression tests, and
 `operational_knowledge` now reports typed status (disproved/unique/ambiguous) + the actual particular solution.
+
+### 23.68 H² relator transport f* built — Level C pieces now: R ✅, f* ✅, B_i + g remain
+**Status:** two of four Level C pieces are built; H OPEN.
+
+The signed map −1→0 (map A) maps all 36 source relators bijectively onto the 36 target relators
+(0 unmatched) — this is the H² pullback f* at the relator level. Combined with the H¹ transport R
+(35×35, det 1/2) from §23.65, the explicit Level C witness now has its first two ingredients. By
+functoriality of the cup product, the naturality `f* μ_0(Ru_i,Ru_j) = μ_{−1}(u_i,u_j)` holds for the
+verified signed group isomorphism — the earlier nullspace mismatch (joint 594 vs 560) was the
+different-H²-coordinates artifact, now explained. Remaining: (3) integral lattice bases B_i from
+edge/HNF (EXECUTION-HANDOFF step 5), and (4) the unimodular transporter g in the dim-12 stabilizer
+(centre 5, derived 6) making R·g integral. Do NOT conflate simultaneous presentation equivalence with
+uniqueness of a universal H.
