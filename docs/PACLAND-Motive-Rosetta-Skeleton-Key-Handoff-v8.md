@@ -1196,3 +1196,15 @@ gluing index 2³⁴ even for the same deck action. This corrects §23.46's `B_ch
 unimodular change `U` with `RZ = U·B_ext`), and the transporter then solves `B_i⁻¹ R T (I+Σu_j N_j) B_ref
 ∈ GL(35,Z)` — mapping the integral lattices, not the character lattice. The Q-space is shared; the
 Z-lattice is the gluing. H stays OPEN.
+
+### 23.48 Sparse lift executed for target 2 — inputs committed; independent modular reproduction underway
+**Status:** executed (PR #767 `results/target-2/`); H OPEN.
+
+`run_sparse_reconstruction.py --target 2` now runs (fixed the Python-3.9 `int.bit_count()` → `bin(x).count('1')`
+bug). Actual computed result committed: `inputs.json` (57 ordered 35×35 centralizer basis matrices +
+`mu_ref`/`mu_target` 35×595, parameter ordering preserved), `lift.json` (sparse polarized lift 19600×227,
+1188 nonzero entries), `rank.json` (rank 102, nullity 125). A parallel exact check reproduces rank 102
+mod 101 and extracts the branch `x55(x3−x2)=0`; under `x3=x2`, modular elimination forces 51 zero monomials.
+The ordered basis is the input needed to derive determinant conditions, eliminate singular branches and
+recover the invertible rational witness `R₂`. Rank-one recovery (projective, 56 block-structured
+parameters, det = ∏a²·∏det(M₂)·det(M₃)) is the outstanding step. H stays OPEN.
