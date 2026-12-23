@@ -1308,3 +1308,18 @@ hidden directions in every one of the five marked groups, transported via the co
 compressed-measurement decoder is strictly common — one decoder for all five, not per-presentation masks.
 The Sextant `compressed-measurement-decode` capability now reflects this. Remaining open: common integral
 multiplication structure + universal H.
+
+### 23.56 Two-stage reconstruction principle + next target: class-three quotient
+**Status:** recovered (commit 686c904b); strategic shift to class-3; H OPEN.
+
+Two-stage reconstruction certificate: `SQUARE-DIFFERENCE-SET-AUDIT-DEC24.json` shows the square map modulo
+the commutator span is LINEAR (7637 pairwise differences, 16 square cosets of size 8, commutator dim 17);
+`TWO-STAGE-SQUARE-DECODER-DEC24.json` decodes in two stages — 4 abelian bits (the square coset) then 6
+within-class bits (448 within-class differences), total 10 bits, verified. This embodies the general
+principle: **recover inexpensive quotient information first, then use richer interaction measurements only
+to resolve the remaining ambiguity** — a reusable strategy that reduces search burden on more complicated
+structures.
+
+**Next concentration target (per directive):** the finite class-two quotient is well understood; shift
+toward the **class-three quotient** to recover nested-commutator information the class-2 structure cannot
+see. This is expected to be more informative for identifying H than further compressing the class-2 decoder.
