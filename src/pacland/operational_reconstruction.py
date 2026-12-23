@@ -1024,8 +1024,8 @@ def compressed_measurement_decode():
     exact inverse decoding table. No statistical uncertainty within this finite quadratic model."""
     return Operational("compressed-measurement-decode", "reconstruction",
                        {"square_map": "injective (128 distinct, 0 collisions, multiplicity {1:128})",
-                        "compressed_bits": "10-11 per presentation",
-                        "masks": "10-11 linear measurement masks",
+                        "compressed_bits": "common 10-bit decoder (one mask set for all five)",
+                        "masks": "10 linear measurement masks (transported across all five)",
                         "decoder": "128-entry exact inverse table",
                         "distinct_signatures": 128,
                         "generalizes_to": "finite quadratic reconstruction problems (injective square map -> compressed linear decoding)",
