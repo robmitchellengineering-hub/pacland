@@ -1073,3 +1073,25 @@ computation that closes Level B/C.
 one diagonal structure (β-plane) — with the five presentations as coordinate markings. The identification
 H = SL₁((−1,−1)) ≅ SU(2) is the strongest justified synthesis, but "uniquely identified" (Level C) is not
 yet certified because the explicit joint integral map is unproven.
+
+### 23.41 The precise obstruction — lattice and cup-product isomorphisms are different maps
+**Status:** consolidated; the residual question is now an arithmetic-group problem; H OPEN.
+
+Reconciling the two computations: the gluing lattices are GL(Z)-equivalent via unimodular witnesses `U`
+(lift_gluing.py, blockwise invertible mod 4), but the kernel comparison (checkpoint 92512dce, reproduced)
+shows these `U` maps give **zero matching multiplication-kernel sectors** — the unimodular LATTICE
+isomorphism does NOT preserve the cup product. Meanwhile the cup products themselves are (rationally)
+the SAME (every invariant uniform, diagonal kernel β-plane).
+
+So the lattice isomorphism `U` and the cup-product isomorphism `T` are genuinely DIFFERENT maps. The
+residual question is precise: does the rational automorphism group of the cup product (Lie algebra dim 12,
+centre 5, derived 6) contain an INTEGRAL (unimodular) element realising the lattice identification? This
+is the "integral points of the algebraic group" problem — an arithmetic-group computation, not a wall.
+
+**Final honest state of the reconstruction:**
+- Rationally: one object (all invariants uniform).
+- Integrally: one lattice type (GL(Z)-equivalent).
+- Jointly: NOT YET certified — the single unimodular map preserving both lattice and cup product is
+  unproven, and the specific witness U is excluded by the 0-match result.
+This is the exact Level-B/C gap: the identification H = SL₁((−1,−1)) ≅ SU(2) is the strongest synthesis,
+but "uniquely identified" requires the integral point of the automorphism group, which remains open.
