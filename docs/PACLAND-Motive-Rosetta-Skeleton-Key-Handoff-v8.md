@@ -1551,3 +1551,16 @@ NOT preserve the cup off-diagonally. The correct transport likely needs the H² 
 the H¹ transport (not verified separately), or a correction on the swapped-character blocks (M swaps bits
 1,2). Next diagnostic: trace a swapped block (d=4,c=2) and check whether the pullback P_c for a swapped
 character needs the transpose.
+
+### 23.72 Goal round 3 — failure localised to nontrivial characters c≠0; bug unresolved
+**Status:** diagnostics exhausted; the transport R is wrong for c≠0, cause not found; H OPEN.
+
+Sector-pair pattern: the naturality passes for the trivial character (0,0) but fails for ALL nontrivial
+characters c≠0 — even same-sector (1,1) 3/36, (2,2) 11/36, (3,3) 10/36, (4,4) 8/36, plus all cross-sector.
+Ruled out as the bug: deck map M (solved directly = [1,4,2,8] ✓), basis (corrected_stabilizer.py uses the
+same nullspace-mod-coboundary ✓), eps=−1 sign (unambiguous by deck compatibility ✓), direction (R=X⁻¹
+fixed the diagonal), coboundary (cob_c ∈ nullspace(A_c) verified ✓), and the base-flip convention (2892 vs
+3926, neither 0). Since COCYCLE-TRANSPORT says "No numeric 35x35 matrices yet", the method is DESCRIBED but
+never executed — and it does NOT yield a cup-preserving transport for c≠0. Next diagnostic: compare R mod 2
+against the CORRECT class-2 commutator transport (FULL-CLASS2-GROUP-TRANSPORT-DEC24.json, 875 checks) to
+see whether the mod-2 cup is already off, which would pin the bug to the P_c pullback for c≠0.
