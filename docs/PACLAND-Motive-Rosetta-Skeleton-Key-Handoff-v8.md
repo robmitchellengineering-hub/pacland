@@ -1299,3 +1299,12 @@ per presentation). This is now a Sextant capability `compressed-measurement-deco
 → hidden directions, exact decoding, no statistical uncertainty within the finite quadratic model. It
 generalises to any finite quadratic reconstruction problem with an injective square map. Remaining open:
 common integral multiplication structure + universal H.
+
+### 23.55 Common ten-bit decoder — a single mask set for all five marked groups
+**Status:** recovered (commit ea8606b4); H OPEN.
+
+`COMMON-TEN-BIT-SQUARE-DECODER-DEC24.json`: a SINGLE set of 10 linear masks (reference 0) decodes all 128
+hidden directions in every one of the five marked groups, transported via the coherent marked maps. So the
+compressed-measurement decoder is strictly common — one decoder for all five, not per-presentation masks.
+The Sextant `compressed-measurement-decode` capability now reflects this. Remaining open: common integral
+multiplication structure + universal H.
