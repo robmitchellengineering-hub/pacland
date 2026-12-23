@@ -8,3 +8,6 @@ Files: corrected_stabilizer.py, five stabilizer-*.json certificates, lie_audit.p
 
 ## Reproduction
 From this directory, create `files/` and copy the two PACLAND input JSON files into it (the original solver expects that subdirectory). Run `python corrected_stabilizer.py`, `python lie_audit.py`, `python representation_audit.py`, `python tensor_audit.py` with SymPy installed. Preserve the committed output for comparison. No fresh checkout rerun or Lean build was performed during upload.
+
+## Multiplication arrangement checkpoint
+Full arrangement audit script and JSON are preserved. The output contains 338 subset ranks per candidate (1690 total). Reported matching rank profiles are necessary, not sufficient, for full multiplication equivalence. Next: explicit compatible intertwiners and integral gluing. Rerun on checkout before promotion.
