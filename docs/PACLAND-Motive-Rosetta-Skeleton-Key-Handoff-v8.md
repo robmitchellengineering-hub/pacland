@@ -1520,3 +1520,18 @@ produces a wrong H¹ map. Candidate bugs (to test next round): (a) the eps=−1 
 (c) the particular solution of `[B_d,cob_d]X=P_cB_c` being wrong in some directions (free-parameter
 choice). This is a genuine negative result that constrains the reconstruction: the correct H¹ transport
 needs a corrected convention, not more numerics.
+
+### 23.70 Goal round 1 — consolidated Level C state and the concrete off-diagonal blocker
+**Status:** 2 of 4 Level C pieces built; the H¹ transport R has an unidentified off-diagonal bug; H OPEN.
+
+Done this round: fail-closed typed `verify_certificate_typed` + 7 regression tests; `operational_knowledge`
+typed status; input-hash in `reconstruction_certificate`; input-driven `observation_selection`. Level C:
+H¹ rational transport R (35×35, det 1/2) and H² relator transport f* (36-relator bijection) are BUILT.
+Direction bug FIXED (R = X⁻¹, the forward map, not the pullback X — diagonal sector-0 now passes the
+exact naturality). **Concrete blocker:** the exact cochain naturality `μ_{−1}(u_i,u_j)[r] =
+μ_0(Ru_i,Ru_j)[f(r)]` fails 2892/21420 — the OFF-DIAGONAL blocks of R do not preserve the cup product
+(e.g. lhs=1 vs rhs=−1). Five debugging attempts did not localise it: (a) eps=−1 sign ±(−1)^{c·a_target};
+(b) deck map d=M c vs Mᵀc; (c) R=X vs X⁻¹ (fixed the diagonal); (d) twisted H² pullback sign with target
+cup character; (e) direct image-word naturality. Remaining suspects: the nullspace basis vs
+corrected_stabilizer.py basis, or the P_c sign needing the source character d. Until R is cup-preserving,
+B_i and the unimodular g are blocked.
