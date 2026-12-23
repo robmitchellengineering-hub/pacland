@@ -1506,3 +1506,17 @@ different-H²-coordinates artifact, now explained. Remaining: (3) integral latti
 edge/HNF (EXECUTION-HANDOFF step 5), and (4) the unimodular transporter g in the dim-12 stabilizer
 (centre 5, derived 6) making R·g integral. Do NOT conflate simultaneous presentation equivalence with
 uniqueness of a universal H.
+
+### 23.69 Negative result — the cocycle transport R fails the cup naturality (354/595)
+**Status:** failed approach, precisely localised; H OPEN.
+
+The H²-level naturality `μ_{−1}(u_i,u_j) = f* μ_0(R u_i, R u_j)` (up to coboundary, projected via Qn) FAILS
+for 354 of 595 pairs. The H² relator transport f* is a correct 36-relator bijection (20 cyclic shifts +1,
+16 inverses −1; 0 unmatched), but the H¹ transport R (det 1/2) does NOT preserve the cup product: the
+sector-0 block R00 does not preserve the diagonal β-plane (joint 5 vs 3), and the naturality holds for the
+first sector-0 pair (0,1) but fails for (0,2),(0,3),(0,4),... So the cocycle transport as implemented
+produces a wrong H¹ map. Candidate bugs (to test next round): (a) the eps=−1 sign convention
+`−(−1)^{c·a_target(p(i))}` vs `+(−1)^{c·a_target}` vs source-character `d`; (b) deck map `M` vs `M⁻¹`;
+(c) the particular solution of `[B_d,cob_d]X=P_cB_c` being wrong in some directions (free-parameter
+choice). This is a genuine negative result that constrains the reconstruction: the correct H¹ transport
+needs a corrected convention, not more numerics.
