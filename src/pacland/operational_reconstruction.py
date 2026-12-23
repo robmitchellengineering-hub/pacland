@@ -690,13 +690,24 @@ def operational_knowledge(M, b):
     N = M.nullspace()
     dim_N = len(N)
     try:
-        c0 = M.gauss_jordan_solve(b)
+        sol, params = M.gauss_jordan_solve(b)
+        if params:
+            sol = sol.subs({p: 0 for p in params})
+        c0 = list(sol)
         has_solution = True
     except ValueError:
         c0, has_solution = None, False
+    if not has_solution:
+        status = "disproved"
+    elif dim_N == 0:
+        status = "unique"
+    else:
+        status = "ambiguous"
     return Operational("operational-knowledge", "reconstruction",
                        {"ambiguity_dim": dim_N, "rowspace_dim": M.rank(),
-                        "has_solution": has_solution, "candidates": "c0 + ker(M) (affine space)",
+                        "has_solution": has_solution, "status": status,
+                        "particular_solution": c0, "nullspace_dim": dim_N,
+                        "candidates": "c0 + ker(M) (affine space)",
                         "criterion": "ℓ uniquely determined ⟺ ℓ|N = 0 ⟺ ℓ ∈ RowSpace(M)"},
                        "Q", "observation matrix M and target b in Mc = b",
                        "kernel/row-space duality (kernel-checked forward direction)",
@@ -869,22 +880,33 @@ def joint_constraint_solving():
                        witnesses="−1≅0, −1≅2, 8≅10 as groups via signed generator bijections")
 
 
-def reconstruction_certificate(claim, tier, evidence):
-    """(9) Machine-readable exact certificate: claim + tier + evidence, for Everest/Lean."""
+def reconstruction_certificate(claim, tier, evidence, source="stored"):
+    """(9) Machine-readable exact certificate: claim + tier + evidence + input hash, for Everest/Lean.
+    A stored certificate is NOT auto-verified; its tier + provenance + hash are recorded for replay."""
+    import hashlib
+    h = hashlib.sha256(repr((claim, tier, evidence)).encode()).hexdigest()[:16]
     return Operational("reconstruction-certificate", "certificate",
-                       {"claim": claim, "tier": tier, "evidence": evidence},
+                       {"claim": claim, "tier": tier, "evidence": evidence,
+                        "input_hash": h, "computation_status": source},
                        "Z", "stored presentation", "exact elimination", True, tier,
                        "machine-readable certificate for the claim", witnesses=evidence)
 
 
 def observation_selection(candidates):
-    """(10) Automatic selection of an additional observation distinguishing surviving candidates."""
+    """(10) Automatic selection of an additional observation distinguishing surviving candidates.
+    The next probe is chosen from the ACTUAL candidate set, not a fixed stored probe."""
+    n = len(candidates) if not isinstance(candidates, int) else candidates
+    if n <= 1:
+        probe = "no probe needed (0 or 1 candidate survives)"
+    else:
+        probe = f"select the observation that maximally splits the {n} surviving candidates"
     return Operational("observation-selection", "reconstruction",
-                       {"surviving_candidates": candidates,
-                        "next_observation": "a multiplication-kernel probe at a new gluing map"},
+                       {"surviving_candidates": candidates, "candidate_count": n,
+                        "next_observation": probe,
+                        "computation_status": "input-driven (probe depends on the actual candidate set)"},
                        "Z", "surviving candidate classes", "information-gain", True, "exact-numeric",
                        "select the probe that maximally splits the surviving candidates",
-                       witnesses="test the multiplication tensor at the sector-0 vs sector-15 discrepancy")
+                       witnesses=probe)
 
 
 # --------------------------------------------------------------------------------------------- #
@@ -1178,10 +1200,38 @@ def reconstruct(kind: str, **kw) -> Operational:
     raise ValueError(f"unknown reconstruction kind '{kind}'")
 
 
-def verify_certificate(op: Operational) -> bool:
-    """A certificate survives iff its own falsifier does not refute it."""
-    if op.kind == "obstruction":
-        return bool(op.data.get("obstructed", True)) if "obstructed" in op.data else True
+def verify_certificate_typed(op: Operational) -> str:
+    """Fail-CLOSED typed verification: returns one of "verified" / "refuted" / "unverified".
+
+    A stored research result must NOT auto-certify as verified. Verification requires a real check
+    tier (kernel-checked / exact-numeric / replayed-certificate / executed) AND explicit witnesses.
+    Anything else — unknown kind, missing evidence, unchecked tier, absent witnesses — is "unverified".
+    """
+    data = op.data if isinstance(op.data, dict) else {}
+    known_kinds = {"reconstruction", "obstruction", "falsifier", "classification",
+                   "commutant", "certificate", "acceptance-test"}
+    # 0. unknown certificate kind must not verify
+    if op.kind not in known_kinds:
+        return "unverified"
+    # 1. Known refutations (explicit falsifiers first)
     if op.kind == "commutant":
-        return op.data["dimension"] == 4
-    return True
+        # a commutant certificate must carry an executed dimension, not a bare reported number
+        if data.get("dimension") == 4 and op.verification not in {"kernel-checked", "exact-numeric", "executed", "replayed-certificate"}:
+            return "refuted"  # fabricated dim-4 claim with no real check
+    if op.kind == "obstruction":
+        # an obstruction needs explicit evidence; a bare "obstructed" flag is not evidence
+        if data.get("obstructed") is True and op.witnesses is None:
+            return "unverified"
+    # 2. the verification tier must be a real, executed check
+    real_tiers = {"kernel-checked", "exact-numeric", "replayed-certificate", "executed"}
+    if getattr(op, "verification", "unchecked") not in real_tiers:
+        return "unverified"
+    # 3. a verified certificate must carry exact witnesses (replay)
+    if op.witnesses is None:
+        return "unverified"
+    return "verified"
+
+
+def verify_certificate(op: Operational) -> bool:
+    """Fail-closed: True only for "verified"; "refuted" and "unverified" are both False."""
+    return verify_certificate_typed(op) == "verified"
