@@ -1,3 +1,6 @@
+# CURRENT SESSION ENTRY POINT — 24 December 2026
+Read sections 66–68 first (latest reconciliation and evidence index), then relevant earlier sections. Do not assume v52 reflects current frontier. Refresh live branches and PRs before new calculations. This is a navigation and recovery handoff, not a claim of exhaustive verification. Library title search returned v50,v51,v52 and unversioned Motive Rosetta handoff, no newer version in those results; other Library files and private session work remain unverified. For YM use authoritative Tower Index/Proof Map plus PACLAND-Connected-Audit-2026-12-21.md, PACLAND-Millennium-Completion-Handoff.md, PACLAND-6.3-Morning-Handoff-2026-12-22.md and selected-phase/word-decay packages (historical recovery names, not verified current Library availability). Physical interacting transfer comparison and same-theory continuum transport must be checked against current tower, not inferred from H. Report exact source and verification status. Preserve concurrent work.
+
 # PACLAND — The object behind the shadows
 ## Living research handover: motive, Rosetta Stone and skeleton key
 22 December 2026 | Initial synthesis | Append findings with source, status and date
