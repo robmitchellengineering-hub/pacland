@@ -1037,6 +1037,44 @@ def compressed_measurement_decode():
                        witnesses="square map injective; 10-11 masks decode all 128 directions")
 
 
+def two_stage_reconstruction():
+    """(Operational, generalizable) Two-stage reconstruction: recover inexpensive quotient information
+    first, then use richer interaction measurements only to resolve the remaining ambiguity. Certified:
+    square map mod commutator span is LINEAR; 4 abelian bits recover the 16 square cosets, then 6
+    within-class bits resolve the 8-fold ambiguity (448 within-class differences). Reduces search burden
+    on more complicated structures."""
+    return Operational("two-stage-reconstruction", "reconstruction",
+                       {"stage1": "4 abelian bits (16 square cosets, cheap quotient)",
+                        "stage2": "6 within-class bits (448 differences, richer interaction)",
+                        "total_bits": 10,
+                        "square_map_linear_mod_commutators": True,
+                        "principle": "cheap quotient first, richer interaction only for residual ambiguity",
+                        "generalizes_to": "higher-order reconstruction of group presentations / other filtered structures"},
+                       "Z/2", "five class-2 exponent-4 quotients",
+                       "TWO-STAGE-SQUARE-DECODER-DEC24.json", True,
+                       "exact-numeric (verified two-stage decode)",
+                       "cheap quotient + targeted interaction reduces the reconstruction search",
+                       witnesses="square map linear mod commutators; 4+6 bit two-stage decode verified")
+
+
+def class3_cubic_transport():
+    """(Operational) Class-three (degree-3) reconstruction: the homogeneous cubic relation subspace has
+    dimension 97 in all five presentations and transports EXACTLY (residual 0); the filtered (mixed
+    quadratic-cubic) residual is resolved by quadratic corrections, establishing filtered algebra
+    isomorphisms at the degree-3 truncation."""
+    return Operational("class3-cubic-transport", "reconstruction",
+                       {"homogeneous_cubic_dim": 97, "residual_rank_homogeneous": 0,
+                        "filtered_cubic_residual_rank": 7,
+                        "correction_system": "rank 274 / 343 variables, solvable + verified",
+                        "filtered_algebra_isomorphism": "degree-3 (class-3) truncation, all five",
+                        "scope": "nested-commutator (class-3) layer; quadratic corrections cannot change homogeneous cubic transport"},
+                       "Z/2", "five recovered presentations (degree-3 truncated mod-2 group algebra)",
+                       "MARKED-CUBIC-RELATION-TRANSPORT-DEC24.json + FILTERED-CUBIC-CORRECTION-SOLVE-DEC24.json",
+                       True, "exact-numeric (binary linear algebra)",
+                       "the class-3 nested-commutator structure is isomorphic across all five",
+                       witnesses="homogeneous cubic dim 97 exact; filtered isomorphisms via quadratic corrections")
+
+
 # Top-level engine
 # --------------------------------------------------------------------------------------------- #
 
@@ -1121,6 +1159,10 @@ def reconstruct(kind: str, **kw) -> Operational:
         return class2_quotient()
     if kind == "compressed-measurement-decode":
         return compressed_measurement_decode()
+    if kind == "two-stage-reconstruction":
+        return two_stage_reconstruction()
+    if kind == "class3-cubic-transport":
+        return class3_cubic_transport()
     raise ValueError(f"unknown reconstruction kind '{kind}'")
 
 
