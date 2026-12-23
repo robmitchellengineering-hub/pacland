@@ -15,6 +15,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "src"))
 
 from pacland.operational_reconstruction import (  # noqa: E402
     Operational,
+    certificate_ingest,
     operational_knowledge,
     reconstruct,
     verify_certificate,
@@ -82,3 +83,16 @@ def test_observation_selection_responds_to_candidate_count():
     assert "no probe needed" in one["next_observation"]
     five = reconstruct("observation-selection", candidates=5).data
     assert "5 surviving" in five["next_observation"]
+
+
+def test_certificate_ingest_missing_is_unverified():
+    op = certificate_ingest("DOES-NOT-EXIST.json")
+    assert op.data["status"] == "unverified"
+    assert verify_certificate(op) is False
+
+
+def test_certificate_ingest_real_certificate_is_replayed():
+    op = certificate_ingest("CLASS2-EXP4-QUOTIENT-DEC24.json")
+    assert op.data["status"] == "replayed-certificate"
+    assert op.data["input_hash"] is not None
+    assert verify_certificate(op) is True

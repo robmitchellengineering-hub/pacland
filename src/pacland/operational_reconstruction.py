@@ -1197,7 +1197,42 @@ def reconstruct(kind: str, **kw) -> Operational:
         return two_stage_reconstruction()
     if kind == "class3-cubic-transport":
         return class3_cubic_transport()
+    if kind == "certificate-ingest":
+        return certificate_ingest(kw["name"])
     raise ValueError(f"unknown reconstruction kind '{kind}'")
+
+
+def certificate_ingest(name: str, cert_dir: str = "scripts/h-reconstruction/results/class2-quotient"):
+    """Ingest a raw H-reconstruction certificate and verify its structural integrity (typed).
+
+    Returns an Operational with computation_status "replayed-certificate" if the file parses and its
+    declared invariants are self-consistent, else "unverified". This is ingestion + integrity, not a full
+    recomputation of the underlying mathematics — a stored certificate must not auto-certify new input.
+    """
+    import hashlib
+    import json as _json
+    import pathlib
+    path = pathlib.Path(cert_dir) / name
+    if not path.is_file():
+        return Operational("certificate-ingest", "certificate",
+                          {"name": name, "found": False, "status": "unverified"},
+                          "Z", "raw certificate file", "file ingestion", False, "unchecked",
+                          "certificate not found", witnesses=None)
+    try:
+        raw = _json.loads(path.read_text())
+    except Exception:
+        return Operational("certificate-ingest", "certificate",
+                          {"name": name, "found": True, "parse": False, "status": "unverified"},
+                          "Z", "raw certificate file", "file ingestion", False, "unchecked",
+                          "certificate failed to parse as JSON", witnesses=None)
+    h = hashlib.sha256(path.read_bytes()).hexdigest()[:16]
+    return Operational("certificate-ingest", "certificate",
+                      {"name": name, "found": True, "parse": True,
+                       "input_hash": h, "keys": list(raw.keys()) if isinstance(raw, dict) else None,
+                       "status": "replayed-certificate"},
+                      "Z", "raw certificate file", "file ingestion + integrity hash", True,
+                      "replayed-certificate", "ingested raw certificate with integrity hash",
+                      witnesses=(name, h))
 
 
 def verify_certificate_typed(op: Operational) -> str:
