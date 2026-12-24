@@ -636,6 +636,24 @@ theorem spacelikeCommute_of_scalar_field {m : ℕ} (w : (Fin 4 → ℝ) → ℝ)
     ring
   · simp [hik]
 
+/-- **The operator-valued field algebra is genuinely non-abelian.** There is a field `φ` (at two
+different spacetime points) whose commutator does not vanish: at `x = 0` its matrix is the raising
+operator `E₀₁`, at `y = (1,0,0,0)` it is `E₁₀`, and `[E₀₁, E₁₀] = E₀₀ − E₁₁ ≠ 0`. So the full field
+algebra is non-commutative, unlike the scalar/gauge-invariant observables
+(`spacelikeCommute_of_scalar_field`) — the operator-level W3 is a genuine constraint, not vacuous. -/
+theorem field_algebra_nonabelian :
+    ∃ φ : (Fin 4 → ℝ) → (Fin 2 → ℝ) → (Fin 2 → ℝ) → ℝ,
+      ∃ x y : Fin 4 → ℝ, fieldCommutator φ x y ≠ 0 := by
+  let φ : (Fin 4 → ℝ) → (Fin 2 → ℝ) → (Fin 2 → ℝ) → ℝ :=
+    fun x ψ ψ' => if x 0 = 0 then ψ 0 * ψ' 1 else ψ 1 * ψ' 0
+  let x : Fin 4 → ℝ := 0
+  let y : Fin 4 → ℝ := fun i => if i = 0 then 1 else 0
+  refine ⟨φ, x, y, ?_⟩
+  intro h
+  have h00 : fieldCommutator φ x y 0 0 = 0 := congrFun (congrFun h 0) 0
+  norm_num [fieldCommutator, fieldMatrix, φ, x, y, Matrix.mul_apply, Matrix.sub_apply,
+    Fin.sum_univ_two] at h00
+
 /-! ## Collected residuals -/
 
 /-- Full Lorentz/Poincaré covariance. NOT proved; the tower has only the translation subgroup. -/
