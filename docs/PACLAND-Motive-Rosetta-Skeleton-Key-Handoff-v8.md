@@ -1925,4 +1925,13 @@ Same deficiency, same abelianization, but the span-3 count differs (8 vs 12). Th
 8,10:        36         36         24
 ```
 
-The degree-3/4 split is **entirely** from the two span-2 relators of `{−1,0,2}`: a length-2 word has no degree-≥3 Magnus part, so they drop the direct rank from 36 to 34 (deg-3) and change it 26 vs 24 (deg-4). This is a **presentation-level** difference (the direct relation rank is presentation-dependent — Tietze moves change it), so it is *not yet* a group invariant. It does confirm the span split propagates to degree 3 and 4 as a computable quantity. The **group-isomorphism** question therefore still stands, and the decisive next check is a genuine group invariant: the Magnus **quotient** dimension (ideal-closed, not the direct relator part) or H₂, computed for −1 vs 8.**
+The degree-3/4 split is **entirely** from the two span-2 relators of `{−1,0,2}`: a length-2 word has no degree-≥3 Magnus part, so they drop the direct rank from 36 to 34 (deg-3) and change it 26 vs 24 (deg-4). This is a **presentation-level** difference (the direct relation rank is presentation-dependent — Tietze moves change it), so it is *not yet* a group invariant. It does confirm the span split propagates to degree 3 and 4 as a computable quantity. The **group-isomorphism** question therefore still stands, and the decisive next check is a genuine group invariant: the Magnus **quotient** dimension (ideal-closed, not the direct relator part) or H₂, computed for −1 vs 8.
+
+### 23.99 Cross-component — cohomology is isomorphic through degree 2 (H₁, H₂, H¹, H², cup all match)
+**Status:** synthesised this session. The two components are **not** connected by a relator-preserving signed isomorphism (span 2/3/4 vs 3/4; no span-2 recombination, §23.96/§23.98), but they **are** cohomologically equivalent through degree 2:
+
+- **H₁** (untwisted) identical: rank 4, torsion [2,2,2] (char-0 profile, verified this session).
+- **H¹, H²** (deck-equivariant) identical: 35-dim each, cup kernel 560 / image 35 (the transporter `P_i` det ±1 certifies H¹; naturality/functoriality carries H² + cup).
+- **H₂** (untwisted) identical: `H²₀ = Hom(H₂,Z) ⊕ Ext(H₁,Z)`, and `H²₀` is the char-0 summand of the identical deck-equivariant H².
+
+So every cohomological invariant up to and including degree 2 is identical; the components are distinguished **only** as presentations (relator span), not by H₁/H₂/H¹/H²/cup. The **open** step is a degree-3 group invariant (H₃ or the class-3 quotient) or a constructed Tietze isomorphism. Given the identical degree-1/2 structure, the two components are very likely **one group in two presentations**; the relator-span split is the presentation-level signature of the two distinct shadow-recovery processes.
