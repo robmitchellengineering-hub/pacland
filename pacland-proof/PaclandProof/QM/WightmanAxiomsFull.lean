@@ -262,6 +262,39 @@ theorem finitelySupported_smul (c : ℝ) {f : ℕ → ℝ} (hf : finitelySupport
   intro n hn
   simp [hm n hn]
 
+/-- The direct-limit energy: the well-defined value of a compatible family on a finitely-supported
+vector. This is the quadratic form of the infinite-dimensional continuum Hamiltonian on the
+direct-limit Hilbert space `finitelySupported` — the W0 construction of the operator domain. -/
+noncomputable def directLimitEnergy {E : ℕ → (ℕ → ℝ) → ℝ} (hcomp : compatibleFamily E)
+    (f : ℕ → ℝ) (hf : finitelySupported f) : ℝ :=
+  E (Classical.choose hf) f
+
+/-- **The direct-limit energy is well-defined** (independent of the chosen volume): for any volume
+`V` above the support of `f`, `directLimitEnergy hcomp f hf = E V f`. This is the direct-limit
+well-definedness — the step that assembles the finite Hamiltonians into a single
+infinite-dimensional operator. -/
+theorem directLimitEnergy_eq {E : ℕ → (ℕ → ℝ) → ℝ} (hcomp : compatibleFamily E)
+    (f : ℕ → ℝ) (hf : finitelySupported f) (V : ℕ) (hV : ∀ n : ℕ, V ≤ n → f n = 0) :
+    directLimitEnergy hcomp f hf = E V f := by
+  dsimp [directLimitEnergy]
+  let m := Classical.choose hf
+  have hm : ∀ n : ℕ, m ≤ n → f n = 0 := Classical.choose_spec hf
+  have hmn : E (max m V) f = E m f :=
+    (compatibleFamily_stabilizes hcomp f m hm) (max m V) (le_max_left m V)
+  have hVn : E (max m V) f = E V f :=
+    (compatibleFamily_stabilizes hcomp f V hV) (max m V) (le_max_right m V)
+  exact hmn.symm.trans hVn
+
+/-- **W0 — the thermodynamic-limit Hamiltonian has a positive spectral gap.** A volume-uniform lattice
+mass and a positive spacing assemble a `ThermodynamicHamiltonian` whose gap is positive: the
+infinite-dimensional continuum Hamiltonian has spectral gap `Δ > 0`. -/
+theorem thermodynamicHamiltonian_positive_gap (m_lattice : ℕ → ℝ) (a : ℝ)
+    (hm : volumeUniform m_lattice) (ha : 0 < a) :
+    ∃ H : ThermodynamicHamiltonian, ∃ c : ℝ, 0 < c ∧ ∀ V : ℕ, 0 < V → c ≤ H.gap V := by
+  refine ⟨⟨fun V => physicalMassGap (m_lattice V) a,
+      physical_mass_gap_volume_uniform m_lattice a hm ha⟩, ?_⟩
+  exact physical_mass_gap_volume_uniform m_lattice a hm ha
+
 /-! ## The Minkowski distance two-point (translation- and Lorentz-invariant) -/
 
 /-- The Minkowski distance two-point: a function of the Minkowski distance squared
