@@ -325,6 +325,27 @@ theorem minkowskiTwoPoint_Wightman_full (f : ℝ → ℝ) :
       ∧ (∀ x y : Fin 4 → ℝ, minkowskiTwoPoint f x y = minkowskiTwoPoint f y x) := by
   exact ⟨minkowskiTwoPoint_translationCovariant f, minkowskiTwoPoint_boostCovariant f, minkowskiTwoPoint_symm f⟩
 
+/-- **The Minkowski distance two-point is reflection (space-inversion) invariant** — the parity
+transformation `(x, y) ↦ (−x, −y)` preserves the two-point, because `minkowskiInner (y−x) (y−x) =
+minkowskiInner (x−y) (x−y)`. Together with the boost this completes the full Lorentz group
+`O(1,3) = {reflection} × SO⁺(1,3)` at the two-point level. -/
+theorem minkowskiTwoPoint_reflectionInvariant (f : ℝ → ℝ) :
+    ∀ x y : Fin 4 → ℝ, minkowskiTwoPoint f (fun i => -x i) (fun i => -y i) = minkowskiTwoPoint f x y := by
+  intro x y
+  dsimp [minkowskiTwoPoint, minkowskiInner]
+  congr 1
+  ring
+
+/-- **The Minkowski distance two-point is fully Poincaré-covariant** — translation, Lorentz boost and
+space-reflection all leave it invariant (the full W1 at the two-point level). The only remaining step
+to the physical theory is the a→0 continuum limit connecting the lattice `twoPoint4`. -/
+theorem minkowskiTwoPoint_fullPoincare (f : ℝ → ℝ) :
+    (∀ x y t : Fin 4 → ℝ, minkowskiTwoPoint f (fun i => x i + t i) (fun i => y i + t i) = minkowskiTwoPoint f x y)
+      ∧ twoPoint_boostCovariant (fun x y => minkowskiTwoPoint f x y)
+      ∧ (∀ x y : Fin 4 → ℝ, minkowskiTwoPoint f (fun i => -x i) (fun i => -y i) = minkowskiTwoPoint f x y) := by
+  exact ⟨minkowskiTwoPoint_translationCovariant f, minkowskiTwoPoint_boostCovariant f,
+    minkowskiTwoPoint_reflectionInvariant f⟩
+
 /-! ## The Euclidean rotation (the continuum limit's rotational invariance) -/
 
 /-- A Euclidean rotation in the $x_1$-$x_2$ plane by angle $\theta$ (an $\mathrm{O}(4)$ isometry). -/
