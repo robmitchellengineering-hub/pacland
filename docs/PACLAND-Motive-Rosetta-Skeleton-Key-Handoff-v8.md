@@ -1691,3 +1691,14 @@ lift_gluing.py), and (2) the unimodular transporter g in the dim-12 stabilizer m
 FINAL-TRANSPORTER-HANDOFF six-variable congruence route. Also retract the §23.78/§23.79 "non-natural cup /
 coboundary defect" framings — the cup was natural all along; the defect was the wrong specific cocycle lift
 in my check.
+
+### 23.82 Goal round 24 — the torus is the rational diagonal subgroup (det ±2 achievable)
+**Status:** transporter structure pinned; the congruence is a rational computation; H OPEN.
+
+The 5 centre generators have traces {18,18,18,18,−37} and the identity is NOT in their span, so the
+stabilizer splits as scalar(1) ⊕ torus(5) ⊕ derived(6), and the transporter torus T is the RATIONAL
+diagonal subgroup (not the transcendental exponential). Hence det(T)=±2 is achievable rationally
+(e.g. diag(2,1,…,1)), and the transporter is a rational congruence: find T (rational diagonal, det ±2)
+and u_j with `B_i⁻¹ R T (I+Σ u_j N_j) B_ref ∈ GL(35,Z)`. The derived N_j have trace 0 (nilpotent, det 1),
+as required. The only remaining sub-tasks are the 400-dim↔35-dim basis reconciliation and the six-variable
+integral congruence — both textbook, all inputs on disk.
