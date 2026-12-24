@@ -1667,3 +1667,15 @@ must be chosen to preserve the cup, not just the class. This is the concrete def
 everything else (deck map, basis, eps, direction, antisymmetrization, /2, twist, base-flip, cyclic
 invariance, convention) is eliminated. Resolution: reconstruct gi with the correct coboundary lift (the
 `X[n_d,:]` coboundary row of `[B_d,cob_d]X=P_c B_c`), not by dropping it.
+
+### 23.80 Goal round 16 — BREAKTHROUGH: the 16-round naturality paradox is RESOLVED
+**Status:** the specific-lift bug is fixed; the cup IS natural; Level C can proceed; H OPEN.
+
+The bug was the SPECIFIC cocycle lift in the naturality check, not the transport or the cup. The correct
+forward image of a source cocycle u is `gi = P_cᵀ u` (the inverse-pullback / forward signed permutation on
+generator coordinates), NOT `to_gen(R[:,i], B0)` (which reconstructs from the cohomology class and DROPS the
+coboundary). With the correct lift the naturality is EXACT: **0/21420 mismatches**. This resolves the
+rounds-5–16 paradox: the polygon-area cup IS natural, the cocycle transport R = X⁻¹ IS correct, and the
+earlier failures were an artifact of the coboundary-dropping lift. Consequence: R (the 35×35 rational
+intertwiner, det 1/2) is now VERIFIED cup-preserving, and the Level C transporter can proceed
+(find the unimodular g in the dim-12 stabilizer with R·g ∈ GL(35,Z)).
