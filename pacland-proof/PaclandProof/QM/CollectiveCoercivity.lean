@@ -54,4 +54,21 @@ theorem collective_coercivity {ι n : Type*} [Fintype ι] [Fintype n] [Decidable
     (mulVec_sum_eq_zero_iff_of_posSemidef H hH v).mp hv
   exact hjoint v hall
 
+
+/-- **R2 — positive definiteness from a trivial kernel.** A symmetric positive-semidefinite matrix
+whose quadratic form has a trivial kernel is **positive definite**: for every nonzero `x`,
+`0 < xᵀ S x`. This is the quantitative step of the collective coercivity — it turns the joint
+separation (`collective_coercivity`) into the strict-positivity that a Poincaré/gap argument needs,
+via Mathlib's `posDef_iff_posSemidef_and_mulVec_injective`. -/
+theorem posDef_of_posSemidef_of_mulVec_injective {n : Type*} [Fintype n]
+    (S : Matrix n n ℝ) (hPSD : S.PosSemidef)
+    (hker : ∀ v : n → ℝ, S *ᵥ v = 0 → v = 0) :
+    S.PosDef := by
+  refine Matrix.posDef_iff_posSemidef_and_mulVec_injective.mpr ⟨hPSD, ?_⟩
+  intro x y hxy
+  have h : S *ᵥ (x - y) = 0 := by
+    rw [Matrix.mulVec_sub, hxy, sub_self]
+  have hxy0 : x - y = 0 := hker (x - y) h
+  exact sub_eq_zero.mp hxy0
+
 end PaclandProof
