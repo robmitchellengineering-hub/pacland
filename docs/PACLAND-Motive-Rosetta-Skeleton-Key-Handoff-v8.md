@@ -1726,3 +1726,16 @@ at 13 negative exponents, and the derived's 3-dimensional reach cannot clear 13 
 formulated, is obstructed. NOT yet a certified obstruction: the full torus is the rational diagonal group
 (t_i = ∏μ_k^{c_{k,i}}, μ_k∈Q*), larger than the powers-of-2 subfamily searched; a certified obstruction
 requires showing no rational μ_k clears the 13 entries within the derived's rank-3 reach.
+
+### 23.85 Goal round 39 — R is primitive (all column gcds 1): the torus det-1/2 is obstructed
+**Status:** strong evidence of a certified obstruction; the final Diophantine step remains; H OPEN.
+
+The forward map R (integer det 2) has ALL column gcds equal to 1 (primitive). Hence for a diagonal torus T,
+R·T integral forces every t_i ∈ Z, so det(T) ∈ Z — making det(T)=1/2 IMPOSSIBLE with a pure torus. The
+derived N_j (rank 3 on the non-integer entries) is the only remaining freedom, and it clears at most 3
+dimensions while the minimal non-integer locus is 13 (the count of negative torus exponents). So the
+transporter P_i = R·T·(I+Σu_jN_j) ∈ GL(35,Z) is obstructed unless the 13 non-integer entries happen to lie
+within the derived's 3-dimensional reach for some rational torus — the one remaining Diophantine check.
+This is the closest the goal has been to a certified Level C obstruction: the witness fails at the integral
+level because R is primitive and the torus must be non-integral to achieve det 1/2, while the derived is too
+small to repair it.
