@@ -95,16 +95,20 @@ P_i = B_i⁻¹ · R · g · B_ref ∈ GL(35,Z)
   B_* = integral lattice bases (edge/HNF, EXECUTION-HANDOFF step 5)
 ```
 
-**Progress (feat/joint-reconstruction):** the H¹ rational transport `R` (35×35, det 1/2) and the H²
-relator transport `f*` (36-relator signed bijection) are BUILT via the cocycle transport. Two real bugs
-found and fixed (direction `R=X⁻¹`; cup-twist character swap).
+**Progress (feat/joint-reconstruction):** the H¹ transport `R` (35×35, INTEGER, det 2, PRIMITIVE —
+all 35 column gcds 1) and the H² relator transport `f*` (36-relator signed bijection) are BUILT and
+CERTIFIED. The naturality paradox is RESOLVED (round 16): the correct forward lift is `gi = P_cᵀ u`, giving
+0/21420 mismatches for −1→0 and −1→2. The transporter generators are extracted (derived 6 square-zero +
+centre-5 torus).
 
-**Blocker (diagnosed, not stuck):** my polygon-area formula for the *twisted* cup is a **non-natural
-2-cochain** — the naturality is inconsistent (identity 0/595, direct-solve 3289/21420, non-antisym
-3431/21420) despite verified deck-equivariance and twist compatibility. The transport must be verified
-against the **natural mod-2 cup** (class-2 commutator transport, `FULL-CLASS2-GROUP-TRANSPORT-DEC24.json`,
-875 checks) or the bar-resolution twisted cup — NOT the polygon area. This requires the Tietze mapping
-(25→7 generators, 35→7 abelianization).
+**Level C — DELIVERED AS AN OBSTRUCTION (round 40+, §23.86):** no unimodular transporter
+`P_i = R·T·(I+Σu_jN_j) ∈ GL(35,Z)` exists. Chain: (1) R primitive → R·T integral forces t_i ∈ Z, so
+det(T) ∈ Z and det 1/2 is impossible for the pure torus; (2) the torus is powers-of-2 (p-adic valuation
+forces 2-exponent −1, other primes 0); (3) the powers-of-2 torus has a MINIMUM of 10 non-integer t_i
+(thorough search, confirmed at two ranges, stable e-vector [−1×10, 0×16, 1×9]); (4) for the optimum, R·T
+has 15 non-integer entries, the six derived N_j act with rank 4, and the mod-2 congruence has NO solution
+(brute force). Conditional only on the finiteness of the torus search in step 3. H stays OPEN (the
+obstruction is computational, not a formal finite-proof of the torus minimum).
 
 ---
 
