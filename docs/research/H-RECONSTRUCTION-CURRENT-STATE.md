@@ -110,8 +110,21 @@ non-primitive coboundary — a BASIS ARTIFACT of the rational nullspace basis. S
 P_i = f_*^{-1} ∈ GL(35,Z) EXISTS (induced map of the signed isomorphism on the integral cohomology,
 cup-preserving by naturality), and the Z/2 is a GENUINE SEPARATE torsion invariant of the twisted
 cohomology, not an obstruction. This SUPERSEDES the earlier "certified obstruction" (an artifact of the
-nullspace basis). H stays OPEN (the Z/2 torsion is a new invariant to understand, and the explicit integral
-transporter P_i remains to be written down in the gluing basis).
+nullspace basis).
+
+**Level C — the explicit transporter is now WRITTEN DOWN (computed, det −1).** The witness
+`P_i ∈ M₃₅(ℤ)`, det −1, is computed for the pair (−1→0) and saved to
+`scripts/h-reconstruction/results/class2-quotient/TRANSPORTER-WITNESS-DEC24.json`. Method (exact,
+kernel-checked): (1) integer kernel of each character-`c` Fox matrix via sympy `smith_normal_decomp`
+(`a = s·m·t`, kernel = `t[:, zero_cols]`, verified `A·K = 0`, saturated invariants `[1,1,1]`); (2) induced
+kernel map `M_c = K_src[MT(c)]⁺·P_c·K_tgt[c]` (unimodular); (3) free-part map `F_c = M_c mod <coboundary>`
+— the char-8 coboundary is `2×primitive` (coords `[−2,−2,0]`), so `F_8` carries det −1 and the raw det-2
+becomes det −1. Sector sizes `[4,2×14,3]` match the gluing; every block determinant is ±1. This is in the
+per-character **integral cohomology** basis; the gluing-basis form `B_i⁻¹ F B_ref` is a unimodular
+change-of-basis away (same det −1). Remaining: the cup-preservation check `Λ²(P_i)K_ref = K_i`, the pairs
+(−1→2) and (8→10) (each needs its own signed generator bijection; the DEC23 record has only the neg
+bitmasks, not the perms), and the char-8 Z/2 torsion as a named invariant. H stays OPEN (the Z/2 torsion is
+a new invariant to understand).
 
 ---
 
