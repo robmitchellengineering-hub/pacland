@@ -1679,3 +1679,15 @@ rounds-5–16 paradox: the polygon-area cup IS natural, the cocycle transport R 
 earlier failures were an artifact of the coboundary-dropping lift. Consequence: R (the 35×35 rational
 intertwiner, det 1/2) is now VERIFIED cup-preserving, and the Level C transporter can proceed
 (find the unimodular g in the dim-12 stabilizer with R·g ∈ GL(35,Z)).
+
+### 23.81 Goal round 16 — naturality VERIFIED for both nontrivial signed maps (0/21420 each)
+**Status:** the cup-preserving transport R is now certified; Level C reduces to B_i + g; H OPEN.
+
+Confirmed the P_cᵀ-lift fix is general: the exact naturality holds with 0/21420 mismatches for BOTH −1→0
+and −1→2 (the two nontrivial signed isomorphisms). The polygon-area cup IS natural, and the cocycle
+transport R = X⁻¹ (35×35 rational, det 1/2) is the CORRECT cup-preserving rational intertwiner. The 16-round
+paradox is fully closed. Remaining Level C: (1) the integral lattice bases B_i (from the MISSING
+lift_gluing.py), and (2) the unimodular transporter g in the dim-12 stabilizer making R·g ∈ GL(35,Z) — the
+FINAL-TRANSPORTER-HANDOFF six-variable congruence route. Also retract the §23.78/§23.79 "non-natural cup /
+coboundary defect" framings — the cup was natural all along; the defect was the wrong specific cocycle lift
+in my check.
