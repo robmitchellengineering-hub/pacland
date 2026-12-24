@@ -1807,3 +1807,17 @@ only raises e_char, never creating new negatives), the minimum over the INTEGER 
 over integer vertices = **10**. This closes the deficit: min = 10 > 6 (max derived rank), so the transporter
 `P_i = R·T·(I+Σu_jN_j)` cannot be made integral — the obstruction is certified by linear algebra and a
 finite vertex enumeration, with no continuous search.
+
+### 23.90 Closeout — the Z/2 is LOCALIZED to the self-conjugate character-8 sector
+**Status:** the transporter obstruction is corrected from a global statement to a precise local one.
+
+Re-computing R block-by-block: all 16 forward blocks have det ±1 EXCEPT the single (d=8, c=8) block
+(det −2). The deck map fixes character 8 (MT(8)=8) — it is the unique self-conjugate non-trivial sector.
+Investigation of the character-8 Fox matrix A_8: Smith invariants [2,2,2,2,0,0,0] (cokernel Z^3 ⊕ (Z/2)^4),
+and the character-8 coboundary `[sign(8,a[g])−1]` has entries {0,−2} (gcd 2, non-primitive) — so H¹_8(Z)
+carries a genuine Z/2. The det −2 is therefore a REAL integral phenomenon of the signed isomorphism on the
+self-conjugate character-8 sector, not a basis artifact. The earlier "min 10 > 6" global statement is
+SUPERSEDED by this sharper local one: the transporter obstruction is a SINGLE Z/2 in the character-8
+sector, arising because the signed map f twists the self-conjugate character-8 cohomology.
+OPEN (to settle definitively): whether that Z/2 lives in the FREE part of H¹_8(Z) (genuine obstruction to
+P_i ∈ GL(35,Z)) or only in the TORSION (a separate invariant, leaving the free-part transporter unimodular).
