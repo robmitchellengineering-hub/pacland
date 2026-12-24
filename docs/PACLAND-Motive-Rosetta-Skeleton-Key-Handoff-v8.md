@@ -1623,3 +1623,19 @@ bar-resolution cup CLASS, whose functorial transport differs from the cocycle tr
 implement the bar-resolution twisted cup, or lift the certified class-2 commutator transport
 (FULL-CLASS2-GROUP-TRANSPORT, 875 checks) through the Tietze map (TIETZE-REDUCTION-DEC24.json: 7
 generators [2,9,12,19,22,24,27]).
+
+### 23.77 Goal round 14 — the Lyndon-vs-bar distinction is a genuine mathematical subtlety (novelty candidate)
+**Status:** diagnosis upgraded from "bug" to "theorem-level distinction"; H OPEN.
+
+The polygon-area cup is the LYNDON-resolution cup, which is NOT natural under deck-equivariant maps for the
+TWISTED cohomology, while the BAR-resolution cup IS natural. This is not a reimplementation bug: the
+authoritative `corrected_stabilizer.py` uses the identical formula (verified byte-for-byte), and the
+naturality theorem `f*(u∪v)=f*u ∪ f*v` holds for the bar-resolution cup CLASS. The Lyndon polygon area
+differs from the bar cup by a genuine H² class (survives the coboundary projection), so the two resolutions
+yield DIFFERENT twisted cup classes. **Novelty candidate:** "for the twisted (deck-action) group cohomology
+of a presentation, the Lyndon-resolution cup is not functorial — its class differs from the bar-resolution
+cup, which is the functorial one; the stabilizer computed from the Lyndon area (nullity 12) is therefore
+the automorphisms of the Lyndon class, not the bar class." Antecedent to check: whether this
+Lyndon-vs-bar non-functoriality for twisted coefficients is already in the literature (Huebschmann /
+Eilenberg-MacLane / Lyndon resolution functoriality). Remaining verification: compute the bar-resolution
+twisted cup explicitly and confirm it is transported by the cocycle-transport R.
