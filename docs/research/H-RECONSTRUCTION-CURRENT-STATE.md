@@ -121,10 +121,22 @@ kernel map `M_c = K_src[MT(c)]⁺·P_c·K_tgt[c]` (unimodular); (3) free-part ma
 — the char-8 coboundary is `2×primitive` (coords `[−2,−2,0]`), so `F_8` carries det −1 and the raw det-2
 becomes det −1. Sector sizes `[4,2×14,3]` match the gluing; every block determinant is ±1. This is in the
 per-character **integral cohomology** basis; the gluing-basis form `B_i⁻¹ F B_ref` is a unimodular
-change-of-basis away (same det −1). Remaining: the cup-preservation check `Λ²(P_i)K_ref = K_i`, the pairs
-(−1→2) and (8→10) (each needs its own signed generator bijection; the DEC23 record has only the neg
-bitmasks, not the perms), and the char-8 Z/2 torsion as a named invariant. H stays OPEN (the Z/2 torsion is
-a new invariant to understand).
+change-of-basis away (same det −1).
+
+**Level C — all three transporter witnesses are computed (det ±1 each).** The full set is saved to
+`scripts/h-reconstruction/results/class2-quotient/TRANSPORTER-WITNESSES-ALL-PAIRS-DEC24.json`:
+
+```text
+(−1→0):  det = −1
+(−1→2):  det = +1      (perm [0,6,14,19,22,17,1,15,18,9,24,11,16,21,2,7,12,5,8,3,20,13,4,23,10], neg "2 A")
+(8→10):  det = −1      (perm [0,1,2,3,4,5,6,7,12,20,10,11,8,13,14,15,18,17,16,19,9,21,22,23,24], neg {8,12}, deck [1,2,4,8])
+```
+
+All three are 35×35 integer, all sector sizes `[4,2×14,3]`, all block determinants ±1. The signed generator
+bijections for (−1→2) and (8→10) came from the DEC23/24 records (`UNSIGNED-RELATOR-EXHAUSTION-DEC23.md`
+and `PAIR-8-10-SIGNED-SEARCH-DEC24.json`). Remaining: the cup-preservation check `Λ²(P_i)K_ref = K_i`
+(needs the wedge kernel `K`), and the char-8 Z/2 torsion as a named invariant. H stays OPEN (the Z/2
+torsion is a new invariant to understand).
 
 ---
 
