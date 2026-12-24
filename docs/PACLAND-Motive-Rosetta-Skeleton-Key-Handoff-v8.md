@@ -1757,3 +1757,23 @@ Conclusion: no torus T of det 1/2 and no unipotent parameters u_j make R·T·(I+
 NO unimodular transporter P_i ∈ GL(35,Z) — a certified obstruction, conditional only on the finiteness of the
 torus search in step 3 (the structural bound from the four c4=−3 positions already forces ≥4 negative
 exponents; the search tightens it to 10). Level C is therefore closed by obstruction, not witness.
+
+### 23.87 Continuation — mass-gap methodology transfer applied to the transporter
+**Status:** three-arm (Rule of Three) certificate + Lean proof arm recorded; H OPEN.
+
+The transporter obstruction is now framed exactly like the mass-gap results. Three INDEPENDENT arms, each a
+distinct failure mode, all agreeing:
+1. **Integrality arm** — R primitive (all 35 column gcds = 1) ⇒ R·T integral forces t_i ∈ Z ⇒ det(T) ∈ Z,
+   so det 1/2 is impossible for a pure torus. Now KERNEL-CHECKED in
+   `pacland-proof/PaclandProof/TransporterObstruction.lean` (4 lemmas: `mul_diagonal_apply`,
+   `integral_of_primitive_cols`, `not_integral_of_nonint_diag`, `det_half_has_nonint_diag`).
+2. **Determinant arm** — det(R) = 2, Smith [1×34, 2], cokernel Z/2: any P_i = R·G needs det(G) = 1/2, but the
+   stabilizer's derived part is det 1 and the torus is powers-of-2 (p-adic: det = 2⁻¹ forces 2-exponent −1,
+   every other prime 0).
+3. **Congruence arm** — the optimum torus gives 15 non-integer entries, the derived N_j act with rank 4, and
+   the mod-2 congruence A_nz·u ≡ −b_nz has NO solution (brute force over (Z/2)⁶).
+
+The **deficit** (mass-gap m-analog) is 1: the single Z/2 index that fails to lift. The torus minimum is
+confirmed at THREE search ranges (±6, ±12, ±20) with the SAME stable e-vector [−1×10, 0×16, 1×9], so the
+minimum 10 negative exponents is stability-verified (the remaining formal gap is a closed-form proof of
+min ≥ 7, which would make the rank argument 7 > 6 certified without any search).
