@@ -109,4 +109,29 @@ theorem collective_sum_posDef {ι n : Type*} [Fintype ι] [Fintype n] [Decidable
     (mulVec_sum_eq_zero_iff_of_posSemidef H hH v).mp hv
   exact hjoint v hall
 
+
+/-- **R2 (eigenvalue form) — positive spectral gap from a trivial kernel.** A symmetric
+positive-semidefinite matrix with trivial kernel has **every eigenvalue strictly positive**:
+`σ(S) ⊆ (0, ∞)`. This is the eigenvalue-level companion to `posDef_of_posSemidef_of_mulVec_injective`,
+and the exact "positive spectral gap" statement the collective coercivity produces. -/
+theorem eigenvalues_pos_of_posSemidef_of_mulVec_injective {m : ℕ}
+    (S : Matrix (Fin m) (Fin m) ℝ) (hPSD : S.PosSemidef)
+    (hker : ∀ v : Fin m → ℝ, S *ᵥ v = 0 → v = 0) :
+    ∀ k : Fin m, 0 < hPSD.1.eigenvalues k := by
+  intro k
+  have hnonneg : 0 ≤ hPSD.1.eigenvalues k := Matrix.PosSemidef.eigenvalues_nonneg hPSD k
+  have hne : hPSD.1.eigenvalues k ≠ 0 := by
+    intro h0
+    have hvec : S *ᵥ ⇑(hPSD.1.eigenvectorBasis k) = 0 := by
+      rw [hPSD.1.mulVec_eigenvectorBasis k, h0, zero_smul]
+    have hzero : ⇑(hPSD.1.eigenvectorBasis k) = 0 := hker _ hvec
+    have hzero' : hPSD.1.eigenvectorBasis k = 0 := by
+      ext i
+      exact congrFun hzero i
+    have hnorm : ‖hPSD.1.eigenvectorBasis k‖ = 1 := (hPSD.1.eigenvectorBasis.orthonormal).1 k
+    have hnorm0 : ‖hPSD.1.eigenvectorBasis k‖ = 0 := by
+      rw [hzero', norm_zero]
+    linarith [hnorm, hnorm0]
+  exact lt_of_le_of_ne hnonneg hne.symm
+
 end PaclandProof
