@@ -1,4 +1,4 @@
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib
 
 /-! # Hecke–Satake arithmetic coercivity — the Ramanujan gap avoids Sato–Tate
 
@@ -35,5 +35,32 @@ theorem gap_of_ramanujan_bound {q l : ℝ} (hq : 0 < q) (hl : |l| ≤ 2 * Real.s
     nlinarith [Real.sq_sqrt hq.le]
   rw [hgap]
   linarith
+
+
+/-- **R3 — the Ramanujan bound instantiates to a spectral gap for the Laplacian.** For a symmetric
+matrix `M` (the normalised adjacency of a `(q+1)`-regular correspondence) whose nontrivial
+eigenvalues obey the Ramanujan bound `|λ| ≤ 2√q/(q+1)`, the Laplacian `I − M` has spectral gap
+`c_q = (√q−1)²/(q+1)` on the nontrivial sector: `c_q ≤ 1 − λ` for every nontrivial eigenvalue. This
+is the arithmetic coercivity constant the transport bridge feeds as `hc`. -/
+theorem ramanujan_spectral_gap {q : ℝ} {m : ℕ} [NeZero m] (M : Matrix (Fin m) (Fin m) ℝ)
+    (hM : M.IsHermitian) (hq : 0 < q)
+    (hbound : ∀ k : Fin m, k ≠ 0 → |hM.eigenvalues k| ≤ 2 * Real.sqrt q / (q + 1)) :
+    ∀ k : Fin m, k ≠ 0 → (Real.sqrt q - 1)^2 / (q + 1) ≤ 1 - hM.eigenvalues k := by
+  intro k hk
+  exact gap_of_ramanujan_bound hq (hbound k hk)
+
+/-- **R3 — the Ramanujan spectral gap is positive.** Under the same Ramanujan bound and `1 < q`, the
+nontrivial eigenvalues of `I − M` are strictly positive: `0 < 1 − λ`. This is the concrete
+`0 < c` the Poincaré/coercivity argument consumes — the arithmetic gap survives the Sato–Tate
+phase accumulation. -/
+theorem ramanujan_spectral_gap_pos {q : ℝ} {m : ℕ} [NeZero m] (M : Matrix (Fin m) (Fin m) ℝ)
+    (hM : M.IsHermitian) (hq : 1 < q)
+    (hbound : ∀ k : Fin m, k ≠ 0 → |hM.eigenvalues k| ≤ 2 * Real.sqrt q / (q + 1)) :
+    ∀ k : Fin m, k ≠ 0 → 0 < 1 - hM.eigenvalues k := by
+  intro k hk
+  have hgap : (Real.sqrt q - 1)^2 / (q + 1) ≤ 1 - hM.eigenvalues k :=
+    gap_of_ramanujan_bound (by nlinarith [hq] : 0 < q) (hbound k hk)
+  have hpos : 0 < (Real.sqrt q - 1)^2 / (q + 1) := ramanujan_gap_pos hq
+  nlinarith
 
 end PaclandProof
