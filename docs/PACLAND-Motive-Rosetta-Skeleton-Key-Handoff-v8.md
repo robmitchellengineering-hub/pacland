@@ -1714,3 +1714,15 @@ lattice-index-2 correction: find T (centre-5 torus, det ±1/2) and u_j (derived-
 GL(35,Z). The reconciliation (B = E·Z·H, the 35→400 Fourier embedding) remains the one uncompleted basis
 change for forming B_i⁻¹·R·T·(…)·B_ref. This materially simplifies Level C: R is already integer and only
 its single index-2 invariant factor must be corrected, not a general rational lift.
+
+### 23.84 Goal round 35 — transporter congruence reaches a concrete mod-2 obstruction
+**Status:** the transporter is reduced to clearing 13 entries, and the derived cannot; H OPEN.
+
+With R integer det 2 and the torus T = diag(2^{f_i}) of det 1/2, R·T has det 1 and only 13 non-integer
+entries (denominator 2; the minimum over the torus's integer-exponent family). The six derived N_j act on
+these 13 entries with rank 3, so the congruence A_nz·u ≡ −b_nz (mod 1) has NO solution (mod-2 brute force
+over 4^6/2^6: none). The torus exponent family f = k·1+Σλ_k c_k (Σ f_i = −1) reaches its structural minimum
+at 13 negative exponents, and the derived's 3-dimensional reach cannot clear 13 — so the transporter, as
+formulated, is obstructed. NOT yet a certified obstruction: the full torus is the rational diagonal group
+(t_i = ∏μ_k^{c_{k,i}}, μ_k∈Q*), larger than the powers-of-2 subfamily searched; a certified obstruction
+requires showing no rational μ_k clears the 13 entries within the derived's rank-3 reach.
