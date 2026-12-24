@@ -3,6 +3,7 @@ import Mathlib
 /-!
 Copyright (c) 2026 Rob Mitchell. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Rob Mitchell
 
 # The transporter obstruction — the primitive-column lemma (Level C)
 
