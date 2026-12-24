@@ -1639,3 +1639,16 @@ the automorphisms of the Lyndon class, not the bar class." Antecedent to check: 
 Lyndon-vs-bar non-functoriality for twisted coefficients is already in the literature (Huebschmann /
 Eilenberg-MacLane / Lyndon resolution functoriality). Remaining verification: compute the bar-resolution
 twisted cup explicitly and confirm it is transported by the cocycle-transport R.
+
+### 23.78 Goal round 15 — REVISION: the Lyndon-vs-bar "novelty" is likely wrong; it is a bug after all
+**Status:** corrected the round-14 overreach; the defect is a sign-level bug, not a theorem; H OPEN.
+
+The cup product on group cohomology (including the twisted deck-action case) is RESOLUTION-INDEPENDENT
+— the Lyndon and bar resolutions yield the same class, so the round-14 "novelty candidate" is retracted.
+The naturality paradox is therefore a genuine BUG, most likely a LOCAL sign error: the manual trace
+(pair (0,4) relator 11) gives lhs=1 vs rhs=−1 (a sign flip), and a global sign of R cannot explain it
+(Λ²(−R)=Λ²(R)). The sign error is therefore in a specific off-diagonal block of the cocycle-transport R or
+the P_c pullback for c≠0. Everything else remains eliminated (deck map, basis, eps, direction, coboundary,
+antisymmetrization, /2, twist, base-flip, cyclic invariance, convention). Next: isolate the sign of a single
+off-diagonal block (d=4,c=2) against the naturality, or derive the bar-resolution twisted cup to get an
+independent natural cup and cross-check.
