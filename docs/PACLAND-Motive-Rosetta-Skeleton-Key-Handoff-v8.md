@@ -1898,3 +1898,20 @@ So −1's `words` are the **filtered** relators (matches its Fox spans 2/3/4), w
 ```
 
 So `{−1,0,2}` carry two length-2 relators (two redundant generators), while `{8,10}` carry none — the precise seat of the span split. This is a **presentation** feature: the abelianization (rank 4, torsion [2,2,2]) and every low-degree group invariant (H¹, Lie algebra 12/6/5, Magnus 1·8·50·296·1731) remain identical, so the two redundant generators are absorbed by the span-3/4 relators differently. The **group-isomorphism** question is therefore still open and is now precisely localised to: does a class-5 (or H₂) invariant separate `{−1,0,2}` from `{8,10}`, or does a Tietze elimination of −1's two span-2 relators land on a 23-generator presentation equivalent to a 23-generator reduction of 8?
+
+### 23.97 Reconciliation — the "filter absent generators" step IS delete-absent-labels (verified)
+**Status:** exact, this session. Filtering the raw words by **deleting** the absent labels `{3,8,23}` (then free-reducing) reproduces the Fox span distribution exactly, for all five:
+
+```text
+−1, 0, 2:  2 span-2 + 8 span-3 + 26 span-4   (36 relators, 25 gens)
+8, 10:     12 span-3 + 24 span-4             (36 relators, 25 gens)
+```
+
+This confirms the DEC23 "filter absent generators" pre-step is the label-deletion operation (not Tietze substitution), and gives the **filtered relator words** for all five for the first time in this session. After eliminating the two span-2 relators from `{−1,0,2}`:
+
+```text
+{−1,0,2} reduced:  8 span-3 + 26 span-4   (34 relators, 23 gens)   deficiency −11
+{8,10}   (filtered): 12 span-3 + 24 span-4 (36 relators, 25 gens)   deficiency −11
+```
+
+Same deficiency, same abelianization, but the span-3 count differs (8 vs 12). The decisive cross-component test is now precisely: **do 8/10's extra four span-3 relators collapse to two span-2 identifications under Tietze/abelianization, matching the reduced `{−1,0,2}` structure — i.e. are the groups isomorphic with only a presentation difference?**
