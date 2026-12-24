@@ -1935,3 +1935,16 @@ The degree-3/4 split is **entirely** from the two span-2 relators of `{−1,0,2}
 - **H₂** (untwisted) identical: `H²₀ = Hom(H₂,Z) ⊕ Ext(H₁,Z)`, and `H²₀` is the char-0 summand of the identical deck-equivariant H².
 
 So every cohomological invariant up to and including degree 2 is identical; the components are distinguished **only** as presentations (relator span), not by H₁/H₂/H¹/H²/cup. The **open** step is a degree-3 group invariant (H₃ or the class-3 quotient) or a constructed Tietze isomorphism. Given the identical degree-1/2 structure, the two components are very likely **one group in two presentations**; the relator-span split is the presentation-level signature of the two distinct shadow-recovery processes.
+
+### 23.100 Cross-component — the class-2 quotient is ABELIAN: the groups are perfect-cored (γ₂ = γ₃), so ALL nilpotent quotients coincide
+**Status:** exact, this session (Smith-form free-part basis). Reducing to the rank-4 free part of H₁ (via `smith_normal_decomp` on the 25×36 exponent-sum transpose, convention `ET = U·S·V`, free coords = last `b1` entries of `U⁻¹eᵢ`):
+
+```text
+         b1   Λ²(H₁) dim   commutator-relation rank   dim(γ₂/γ₃)
+−1,0,2:   4        6                   6                    0
+8,10:     4        6                   6                    0
+```
+
+The commutator relations of the relators **span all of Λ²(H₁)**, so `γ₂/γ₃ = 0`. Hence `γ₂ = γ₃ = γ₄ = …` (the lower central series stabilises at γ₂) and the associated graded Lie algebra is **abelian**: `L₁ = H₁ = Z⁴ ⊕ (Z/2)³`, `L_k = 0` for all k ≥ 2. Therefore **every nilpotent quotient G/γ_k equals the abelianization**, identically across all five. The nilpotent quotients (class 2, 3, 4, …) can **never** distinguish the components — they are all abelian of rank 4.
+
+This is the decisive structural fact for the cross-component question: for a **perfect-cored** group (commutator subgroup perfect), the lower-central-series invariants are exhausted at H₁, and the only remaining finite-degree group invariant is the **Schur multiplier H₂** (the second homology, non-trivial for perfect groups), which §23.99 shows is identical. So the two components share H₁, H₂, H¹, H², cup **and** all nilpotent quotients — every computable low-degree group invariant agrees — and are distinguished solely by their relator presentation. This is the strongest available evidence that `{−1,0,2}` and `{8,10}` are **one perfect-cored group in two presentations** (one whose commutator subgroup is perfect, consistent with the SU(2)/quaternionic target being perfect).
