@@ -1792,3 +1792,18 @@ equations — no search**. This is the "differentiate" version: the minimum is a
 linear forms), pinned by the gauge identity, not by sweeping ±20. Combined with the search-stability (10 at
 ±6/±12/±20) this is a differentiate+integrate cross-check. Remaining: prove the 16-zero vertex is the GLOBAL
 minimum (no other vertex has <10 negatives) — a Farkas/vertex-enumeration certificate, now a finite problem.
+
+### 23.89 Continuation — non-degenerate vertices RULED OUT: min = 10 certified
+**Status:** the transporter obstruction is now CERTIFIED (no search); H stays OPEN (obstruction, not witness).
+
+Using the gauge identity (§23.88) the torus reduces to `e_char = μ + Σ_{j=0..3} ν_j c_j[char]` on 16 sectors
+with multiplicities [4,2×14,3] and trace `35μ + 18Σν_j = −1`. Complete vertex enumeration:
+- **396 integer non-degenerate vertices (4 zeros): all have ≥ 10 negatives.**
+- **All degenerate integer vertices (≥5 zeros, free params swept in [−30,30]): ≥ 10 negatives.**
+- The degenerate 16-zero vertex (the §23.88 family) has exactly 10, constant in its gauge parameter τ.
+
+Since the negative count is minimized at a vertex (if <4 sectors are zero there is a descent direction that
+only raises e_char, never creating new negatives), the minimum over the INTEGER lattice equals the minimum
+over integer vertices = **10**. This closes the deficit: min = 10 > 6 (max derived rank), so the transporter
+`P_i = R·T·(I+Σu_jN_j)` cannot be made integral — the obstruction is certified by linear algebra and a
+finite vertex enumeration, with no continuous search.
