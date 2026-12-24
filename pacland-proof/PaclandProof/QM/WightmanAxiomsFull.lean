@@ -496,6 +496,35 @@ theorem vacuumSimple_of_mixing {m : ℕ} [NeZero m] (T : Matrix (Fin m) (Fin m) 
   have hgap : hA.eigenvalues k < 1 := strict_gap_of_mixing T hpos hrow hsymm hA k hne
   linarith
 
+
+
+/-- **The field commutator is antisymmetric.** `[φ(x), φ(y)] = −[φ(y), φ(x)]` — the basic algebraic
+identity of the operator-valued field algebra. -/
+theorem fieldCommutator_antisymm {m : ℕ} (φ : (Fin 4 → ℝ) → (Fin m → ℝ) → (Fin m → ℝ) → ℝ)
+    (x y : Fin 4 → ℝ) :
+    fieldCommutator φ x y = -fieldCommutator φ y x := by
+  dsimp [fieldCommutator]
+  abel
+
+/-- **A field commutes with itself at coincident points** — `[φ(x), φ(x)] = 0`. The first rung of the
+operator-level W3: the field commutator vanishes at equal points (the `x = y` case of spacelike
+separation). -/
+theorem fieldCommutator_self_zero {m : ℕ} (φ : (Fin 4 → ℝ) → (Fin m → ℝ) → (Fin m → ℝ) → ℝ)
+    (x : Fin 4 → ℝ) :
+    fieldCommutator φ x x = 0 := by
+  dsimp [fieldCommutator]
+  abel
+
+
+
+
+/-- The standard basis vectors `Pi.single i 1` of `Fin m → ℝ` are orthonormal for `dotProduct`:
+`(Pi.single i 1) ⬝ᵥ (Pi.single j 1)` is the Kronecker delta `if i = j then 1 else 0`. -/
+lemma dotProduct_kronecker {m : ℕ} (i j : Fin m) :
+    (Pi.single i (1 : ℝ)) ⬝ᵥ (Pi.single j (1 : ℝ)) = if i = j then 1 else 0 := by
+  rw [single_dotProduct]
+  simp [Pi.single_apply]
+
 /-! ## Collected residuals -/
 
 /-- Full Lorentz/Poincaré covariance. NOT proved; the tower has only the translation subgroup. -/
