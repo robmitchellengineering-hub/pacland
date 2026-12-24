@@ -1777,3 +1777,18 @@ The **deficit** (mass-gap m-analog) is 1: the single Z/2 index that fails to lif
 confirmed at THREE search ranges (±6, ±12, ±20) with the SAME stable e-vector [−1×10, 0×16, 1×9], so the
 minimum 10 negative exponents is stability-verified (the remaining formal gap is a closed-form proof of
 min ≥ 7, which would make the rank argument 7 > 6 certified without any search).
+
+### 23.88 Continuation — "differentiate, don't integrate": the gauge identity pins the minimum
+**Status:** the torus minimum is now DERIVED by linear algebra, not search; H OPEN.
+
+The five centre weights satisfy a **gauge identity**: `Σ_{j=0..4} c_j[i] = 1` for all 35 positions (the five
+torus weights sum to the all-ones weight). Hence the exponent vector `e = k·1 + Σ λ_j c_j` has a 1-dim gauge
+redundancy: the null direction `d = (−1,1,1,1,1,1)` leaves every `e_i` unchanged (`−1 + Σ c_j = 0`), and its
+trace `−35+18+18+18+18−37 = 0` leaves `Σ e_i` unchanged. So the 16 zeros of the optimum (positions 10–25) plus
+the trace constraint `Σ e_i = −1` determine the e-vector UNIQUELY — the 1-parameter family `(k,λ) =
+(1−τ, τ−1, τ−1, τ, τ, τ)` is CONSTANT in `e` (the τ-coefficient `b_i = −1 + Σ c_j[i] = 0` for every i). The
+unique e-vector is `[−1×10, 0×16, 1×9]`, i.e. **exactly 10 negative exponents, found by solving linear
+equations — no search**. This is the "differentiate" version: the minimum is a degenerate vertex (16 vanishing
+linear forms), pinned by the gauge identity, not by sweeping ±20. Combined with the search-stability (10 at
+±6/±12/±20) this is a differentiate+integrate cross-check. Remaining: prove the 16-zero vertex is the GLOBAL
+minimum (no other vertex has <10 negatives) — a Farkas/vertex-enumeration certificate, now a finite problem.
