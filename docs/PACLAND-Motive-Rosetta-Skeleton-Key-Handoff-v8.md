@@ -1607,3 +1607,19 @@ twist `(u∪v)(g,h)=u(g)χ_c(g)v(h)` is natural for a plain G-module twist, but 
 the 16-character-sector structure that the equivariant cup must encode. Next: derive the equivariant cup for
 the (Z/2)⁴ deck action (the character-sector decomposition), or lift the certified class-2 commutator
 transport (FULL-CLASS2-GROUP-TRANSPORT, 875 checks) through the Tietze map.
+
+### 23.76 Goal round 12 — cyclic invariance + convention ruled out; Lyndon vs bar resolution is the diagnosis
+**Status:** naturality paradox fully characterised; every parameter eliminated; H OPEN.
+
+Two more eliminations: (1) the twisted polygon area IS cyclic-invariant (0/36 relators fail under cyclic
+shift, c=e=1), so the relator transport's cyclic matching is not the defect; (2) my round-4 "cup-twist
+swap" was a SPURIOUS correction — `corrected_stabilizer.py` uses the ORIGINAL convention
+(`x=sign(c)u, y=sign(e)v, area=p·y−q·x`), and the two conventions differ only by the antisymmetry
+`μ(u,v)=−μ(v,u)`, which cancels in the naturality (both fail identically). Full elimination list now:
+deck map (solved = [1,4,2,8]), basis, eps sign, direction R=X⁻¹, coboundary, antisymmetrization, /2,
+twist parameter, base-flip, cyclic invariance, convention. The surviving diagnosis: the polygon area is the
+LYNDON-resolution cup, which is NOT the natural BAR-resolution cup; the naturality theorem holds for the
+bar-resolution cup CLASS, whose functorial transport differs from the cocycle transport. Resolution:
+implement the bar-resolution twisted cup, or lift the certified class-2 commutator transport
+(FULL-CLASS2-GROUP-TRANSPORT, 875 checks) through the Tietze map (TIETZE-REDUCTION-DEC24.json: 7
+generators [2,9,12,19,22,24,27]).
