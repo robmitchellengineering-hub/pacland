@@ -1914,4 +1914,15 @@ This confirms the DEC23 "filter absent generators" pre-step is the label-deletio
 {8,10}   (filtered): 12 span-3 + 24 span-4 (36 relators, 25 gens)   deficiency −11
 ```
 
-Same deficiency, same abelianization, but the span-3 count differs (8 vs 12). The decisive cross-component test is now precisely: **do 8/10's extra four span-3 relators collapse to two span-2 identifications under Tietze/abelianization, matching the reduced `{−1,0,2}` structure — i.e. are the groups isomorphic with only a presentation difference?**
+Same deficiency, same abelianization, but the span-3 count differs (8 vs 12). The decisive cross-component test is now precisely: **do 8/10's extra four span-3 relators collapse to two span-2 identifications under Tietze/abelianization, matching the reduced `{−1,0,2}` structure — i.e. are the groups isomorphic with only a presentation difference?
+
+### 23.98 Cross-component — degree-3/4 Magnus relation ranks differ (34 vs 36, 26 vs 24), exactly from the span-2 relators
+**Status:** exact, this session. The **direct** degree-k relation rank (rank of the relators' degree-k Magnus parts, free associative algebra) separates the components at degree 3 and 4:
+
+```text
+           degree-2   degree-3   degree-4
+−1,0,2:      36         34         26
+8,10:        36         36         24
+```
+
+The degree-3/4 split is **entirely** from the two span-2 relators of `{−1,0,2}`: a length-2 word has no degree-≥3 Magnus part, so they drop the direct rank from 36 to 34 (deg-3) and change it 26 vs 24 (deg-4). This is a **presentation-level** difference (the direct relation rank is presentation-dependent — Tietze moves change it), so it is *not yet* a group invariant. It does confirm the span split propagates to degree 3 and 4 as a computable quantity. The **group-isomorphism** question therefore still stands, and the decisive next check is a genuine group invariant: the Magnus **quotient** dimension (ideal-closed, not the direct relator part) or H₂, computed for −1 vs 8.**
