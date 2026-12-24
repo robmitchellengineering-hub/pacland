@@ -108,6 +108,22 @@ against the **natural mod-2 cup** (class-2 commutator transport, `FULL-CLASS2-GR
 
 ---
 
+## 3b. PR #768 — complete audit preserved + the one missing file
+
+PR #768 (`research/h-reconstruction-audit-dec23`, OPEN) is preserved in full into
+`scripts/h-reconstruction/audit-dec23/` (42 files): `FINAL-TRANSPORTER-HANDOFF.md` (the Level C method),
+`corrected_stabilizer.py`, the raw `PACLAND-recovered-presentations.json` + `PACLAND-group-ring-filter.json`,
+the lie/contraction/tensor/multiplication audit scripts + JSONs, the quadratic/polarized/linear lifts, and
+`small_transporter.py`/`unipotent_transporter.py` + the five `stabilizer-*.json`. **Missing (uncommitted in
+the build session):** `lift_gluing.py` and its outputs — the gluing-lift that builds the explicit rational
+intertwiner R_i. This is the one outstanding input to recover before the transporter can run.
+
+The transporter method (FINAL-TRANSPORTER-HANDOFF): compute the algebraic stabilizer of the cup kernel K
+with marked action; derive the connected group (derived N_j, square-zero) + complementary torus T; set
+`C0 = B_i⁻¹ R T B_ref`, `Cj = B_i⁻¹ R T N_j B_ref`; solve `C0 + Σ u_j Cj` integral with det ±1 (the efficient
+six-variable congruence route, not the 1225×1225 Smith transform). "Never infer global obstruction from
+timeout or modular success." The transporter retains the FULL group, not a restricted block ansatz.
+
 ## 4. Certificate inventory (raw, preserved in `scripts/h-reconstruction/results/class2-quotient/`)
 
 CLASS2-EXP4-QUOTIENT, CLASS2-QUADRATIC-ISOMORPHISMS, CLASS2-FOUR-PLANE-RECONSTRUCTION,
