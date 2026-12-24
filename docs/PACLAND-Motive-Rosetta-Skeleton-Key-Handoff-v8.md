@@ -1593,3 +1593,17 @@ explains the 6-round transport blocker: I was verifying the transport against a 
 verify R against the NATURAL mod-2 cup — the class-2 commutator transport
 (FULL-CLASS2-GROUP-TRANSPORT-DEC24.json, 875 checks) — or implement the bar-resolution twisted cup, instead
 of the polygon area.
+
+### 23.75 Goal rounds 7–11 — the twisted-cup defect is fundamental; hypothesised resolution
+**Status:** naturality paradox fully characterised; H OPEN.
+
+Exhaustive cup-formula tests (full/none twist, antisymmetrized/non-antisymmetrized, raw /2, base-flip,
+cup-twist swap, source/target eps) all fail the naturality (279–3431/21420), while the identity transport
+passes (0/595). The H²-level check survives the coboundary projection, so the polygon-area formula computes
+a DIFFERENT cohomology class than the standard twisted cup for c≠0. Hypothesised root cause: the deck action
+is a GROUP action on G (an equivariant structure), so the correct cup is the EQUIVARIANT cup (Borel
+construction / equivariant cohomology), NOT the module-twisted bar-resolution cup I implemented. The module
+twist `(u∪v)(g,h)=u(g)χ_c(g)v(h)` is natural for a plain G-module twist, but the deck action on G carries
+the 16-character-sector structure that the equivariant cup must encode. Next: derive the equivariant cup for
+the (Z/2)⁴ deck action (the character-sector decomposition), or lift the certified class-2 commutator
+transport (FULL-CLASS2-GROUP-TRANSPORT, 875 checks) through the Tietze map.
