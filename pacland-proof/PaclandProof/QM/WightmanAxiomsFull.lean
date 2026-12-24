@@ -525,6 +525,63 @@ lemma dotProduct_kronecker {m : ℕ} (i j : Fin m) :
   rw [single_dotProduct]
   simp [Pi.single_apply]
 
+
+
+
+/-- The field matrix of a scalar (gauge-invariant) observable `φ x ψ ψ' = w x • (ψ ⬝ᵥ ψ')` is the
+diagonal matrix `diag (w x)` (`if i = j then w x else 0`). -/
+lemma fieldMatrix_of_scalar {m : ℕ} (w : (Fin 4 → ℝ) → ℝ) (x : Fin 4 → ℝ) :
+    fieldMatrix (fun (z : Fin 4 → ℝ) (ψ ψ' : Fin m → ℝ) => w z * (ψ ⬝ᵥ ψ')) x =
+      fun i j => if i = j then w x else 0 := by
+  ext i j
+  simp only [fieldMatrix, dotProduct]
+  by_cases hij : i = j
+  · subst j
+    rw [Fintype.sum_eq_single i]
+    · simp
+    · intro k hk
+      simp [hk]
+  · rw [Fintype.sum_eq_single i]
+    · simp [hij]
+    · intro k hk
+      simp [hk]
+
+/-- The product of two diagonal matrices is diagonal with the product of the entries:
+`∑ j, (if i=j then a else 0) • (if j=k then b else 0) = if i = k then a*b else 0`. -/
+lemma diagonal_mul_eq {m : ℕ} (a b : ℝ) (i k : Fin m) :
+    (∑ j : Fin m, (if i = j then a else 0) * (if j = k then b else 0)) = if i = k then a * b else 0 := by
+  by_cases hik : i = k
+  · subst k
+    rw [Fintype.sum_eq_single i]
+    · simp
+    · intro j hj
+      have hij : i ≠ j := Ne.symm hj
+      simp [hij]
+  · rw [Fintype.sum_eq_single i]
+    · simp [hik]
+    · intro j hj
+      have hij : i ≠ j := Ne.symm hj
+      simp [hij]
+
+/-- **W3 (spacelike commutativity) for the scalar (gauge-invariant) observable sector.** A field
+`φ x ψ ψ' = w x • (ψ ⬝ᵥ ψ')` that is a scalar multiple of the inner product — i.e. a gauge-invariant
+trace/Wilson observable — has a vanishing field commutator at *every* pair of points, hence in
+particular at spacelike-separated ones. This is the abelian sector of the operator-valued W3: the
+physical observables commute, so their field commutator is zero. -/
+theorem spacelikeCommute_of_scalar_field {m : ℕ} (w : (Fin 4 → ℝ) → ℝ) :
+    spacelikeCommute (m := m) (fun x (ψ ψ' : Fin m → ℝ) => w x * (ψ ⬝ᵥ ψ')) := by
+  intro x y _
+  dsimp [fieldCommutator]
+  rw [fieldMatrix_of_scalar w x, fieldMatrix_of_scalar w y]
+  ext i k
+  change ((∑ j : Fin m, (if i = j then w x else 0) * (if j = k then w y else 0)) -
+          (∑ j : Fin m, (if i = j then w y else 0) * (if j = k then w x else 0))) = 0
+  rw [diagonal_mul_eq (w x) (w y) i k, diagonal_mul_eq (w y) (w x) i k]
+  by_cases hik : i = k
+  · subst k
+    ring
+  · simp [hik]
+
 /-! ## Collected residuals -/
 
 /-- Full Lorentz/Poincaré covariance. NOT proved; the tower has only the translation subgroup. -/
