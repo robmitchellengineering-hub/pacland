@@ -1887,3 +1887,14 @@ Exact check: the generator set (all five) is the 25 labels `{1..28} ∖ {3,8,23}
 ```
 
 So −1's `words` are the **filtered** relators (matches its Fox spans 2/3/4), while 0/2/8/10's `words` are the **raw** relators (28 labels, all length-4 in the raw alphabet) — which is exactly why their raw lengths read "36×4" while their Fox (derived *after* eliminating 3,8,23) has spans 2/3/4. This is precisely the DEC23 search's "filter absent generators" pre-step, applied already to −1 but not to the others. **Conclusion:** the DEC23 `−1→0`, `−1→2` signed isomorphisms (computed on filtered words) and the transporter (computed on Fox data) are consistent; the earlier "relator length mismatch" was an apples-to-oranges comparison of −1's filtered words against 0's raw words. No relator-word search bug. The Fox relator-span split in §23.94 stands as the correct component-distinguishing invariant.
+
+### 23.96 Cross-component — the span-2 relators pin the presentation difference exactly
+**Status:** exact, this session. The Fox span-2 relators (Tietze-eliminable generator identifications `g_i = g_j`) are:
+
+```text
+−1:    g₁ = g₂ ,  g₅ = g₁₄        (2 identifications)
+0, 2:  g₁ = g₉ ,  g₁₄ = g₂₂       (2 identifications — relabelled by the signed isomorphism)
+8, 10: none                        (0 identifications)
+```
+
+So `{−1,0,2}` carry two length-2 relators (two redundant generators), while `{8,10}` carry none — the precise seat of the span split. This is a **presentation** feature: the abelianization (rank 4, torsion [2,2,2]) and every low-degree group invariant (H¹, Lie algebra 12/6/5, Magnus 1·8·50·296·1731) remain identical, so the two redundant generators are absorbed by the span-3/4 relators differently. The **group-isomorphism** question is therefore still open and is now precisely localised to: does a class-5 (or H₂) invariant separate `{−1,0,2}` from `{8,10}`, or does a Tietze elimination of −1's two span-2 relators land on a 23-generator presentation equivalent to a 23-generator reduction of 8?
