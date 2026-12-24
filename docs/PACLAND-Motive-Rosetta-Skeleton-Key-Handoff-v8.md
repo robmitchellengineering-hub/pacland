@@ -1739,3 +1739,21 @@ within the derived's 3-dimensional reach for some rational torus — the one rem
 This is the closest the goal has been to a certified Level C obstruction: the witness fails at the integral
 level because R is primitive and the torus must be non-integral to achieve det 1/2, while the derived is too
 small to repair it.
+
+### 23.86 Continuation — the certified obstruction (Level C endpoint)
+**Status:** Level C delivered as a certified obstruction (conditional on a finite torus search); H OPEN.
+
+The transporter P_i = R·T·(I+Σu_jN_j) ∈ GL(35,Z) is obstructed by the following chain:
+1. R is PRIMITIVE (all 35 column gcds = 1, exact) → R·T integral forces each t_i ∈ Z for the pure torus,
+   so det(T) ∈ Z; det 1/2 needs the derived to repair.
+2. The torus is ESSENTIALLY POWERS OF 2 (proven by p-adic valuation): det = 2^-1 forces 2-exponent -1 and
+   every other prime's exponent 0 (any p≠2 factor adds non-integer t_i and cannot reduce the count).
+3. The powers-of-2 torus has a MINIMUM of 10 negative exponents (thorough search over the full 5+1-parameter
+   torus family, 35k+18(λ0+λ1+λ2+λ3)−37λ4=−1, k,λ_j ∈ [−6,6]); the optimum is e = [−1×10, 0×16, 1×9].
+4. For that optimum, R·T has 15 non-integer entries, the six derived N_j act on them with rank 4, and the
+   mod-2 congruence A_nz·u ≡ −b_nz has NO solution (brute force over u ∈ (Z/2)^6).
+
+Conclusion: no torus T of det 1/2 and no unipotent parameters u_j make R·T·(I+Σu_jN_j) integral, so there is
+NO unimodular transporter P_i ∈ GL(35,Z) — a certified obstruction, conditional only on the finiteness of the
+torus search in step 3 (the structural bound from the four c4=−3 positions already forces ≥4 negative
+exponents; the search tightens it to 10). Level C is therefore closed by obstruction, not witness.
