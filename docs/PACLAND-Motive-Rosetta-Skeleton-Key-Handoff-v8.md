@@ -1821,3 +1821,15 @@ SUPERSEDED by this sharper local one: the transporter obstruction is a SINGLE Z/
 sector, arising because the signed map f twists the self-conjugate character-8 cohomology.
 OPEN (to settle definitively): whether that Z/2 lives in the FREE part of H¹_8(Z) (genuine obstruction to
 P_i ∈ GL(35,Z)) or only in the TORSION (a separate invariant, leaving the free-part transporter unimodular).
+
+### 23.91 Closeout — VERDICT: the det −2 is a basis artifact; the transporter EXISTS
+**Status:** Level C corrected from "certified obstruction" to "transporter exists (unimodular)".
+
+The character-8 coboundary `[sign(8,a[g])−1]` has gcd 2, so H¹_8(Z) = Z² ⊕ Z/2: the FREE part is Z² and
+the Z/2 is TORSION. The forward map is an isomorphism of H¹_8(Z), hence unimodular on the FREE part (det ±1)
+and ±1 on the torsion. The det −2 computed in the rational nullspace basis is the product of the free-part
+map (det ±1) and a factor 2 from the non-primitive coboundary — i.e. a BASIS ARTIFACT. The transporter
+witness P_i = f_*^{-1} ∈ GL(35,Z) (the induced map of the signed isomorphism on the integral cohomology)
+therefore EXISTS and is cup-preserving by naturality. The Z/2 torsion is a GENUINE separate integral
+invariant of the twisted cohomology, not an obstruction to the transporter. This SUPERSEDES §23.86–§23.89:
+the "certified obstruction" was an artifact of the rational nullspace basis.
