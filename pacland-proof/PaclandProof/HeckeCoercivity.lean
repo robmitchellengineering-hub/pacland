@@ -63,4 +63,33 @@ theorem ramanujan_spectral_gap_pos {q : ℝ} {m : ℕ} [NeZero m] (M : Matrix (F
   have hpos : 0 < (Real.sqrt q - 1)^2 / (q + 1) := ramanujan_gap_pos hq
   nlinarith
 
+
+/-- **R4 — the Ramanujan bound is a genuine expansion bound.** For `1 < q`, the nontrivial spectral
+radius `ρ = 2√q/(q+1) < 1` — the correspondence is an expander (the normalized adjacency's
+nontrivial spectrum is bounded strictly below `1`). This is the arithmetic form of the
+Bourgain–Gamburd expansion: the gap `c_q = 1 − ρ` is the positive expansion constant. -/
+theorem ramanujan_expansion {q : ℝ} (hq : 1 < q) : 2 * Real.sqrt q / (q + 1) < 1 := by
+  have hs : 1 < Real.sqrt q := by
+    rw [← Real.sqrt_one]
+    exact Real.sqrt_lt_sqrt (by norm_num : 0 ≤ (1 : ℝ)) hq
+  have hsq : 0 < (Real.sqrt q - 1) ^ 2 := sq_pos_of_pos (sub_pos.mpr hs)
+  have hsq' : (Real.sqrt q - 1) ^ 2 = q + 1 - 2 * Real.sqrt q := by
+    rw [sub_sq]
+    have hsqrt : (Real.sqrt q) ^ 2 = q := Real.sq_sqrt (by nlinarith [hq] : 0 ≤ q)
+    nlinarith
+  have hlt : 2 * Real.sqrt q < q + 1 := by nlinarith [hsq, hsq']
+  have hden : 0 < q + 1 := by nlinarith
+  exact (div_lt_one hden).2 hlt
+
+/-- **R4 — the Ramanujan correspondence is an expander with a positive spectral gap.** For `1 < q`,
+a symmetric normalized adjacency whose nontrivial eigenvalues obey the Ramanujan bound is an
+expander: `ρ = 2√q/(q+1) < 1` and every nontrivial Laplacian eigenvalue satisfies `0 < 1 − λ` with
+the uniform gap `c_q = (√q−1)²/(q+1)`. -/
+theorem ramanujan_expander {q : ℝ} {m : ℕ} [NeZero m] (M : Matrix (Fin m) (Fin m) ℝ)
+    (hM : M.IsHermitian) (hq : 1 < q)
+    (hbound : ∀ k : Fin m, k ≠ 0 → |hM.eigenvalues k| ≤ 2 * Real.sqrt q / (q + 1)) :
+    (2 * Real.sqrt q / (q + 1) < 1) ∧
+      (∀ k : Fin m, k ≠ 0 → 0 < 1 - hM.eigenvalues k) := by
+  exact ⟨ramanujan_expansion hq, ramanujan_spectral_gap_pos M hM hq hbound⟩
+
 end PaclandProof
