@@ -1578,3 +1578,18 @@ is still 2910/21420 and the H²-level (direct image word) 279/595. So the area f
 (COCYCLE-TRANSPORT-FROM-SIGNED-MAPS-DEC24.md, "no numeric 35×35 matrices yet") is numerically incomplete.
 Two candidate next moves: (1) compare R mod 2 against the CORRECT class-2 commutator transport; (2) solve R
 directly from the cup-preservation constraint instead of the pullback-and-solve.
+
+### 23.74 Goal round 6 — the naturality is INCONSISTENT with my area formula (key negative result)
+**Status:** the transport-verification blocker is explained; H OPEN.
+
+Two decisive experiments: (1) the IDENTITY transport passes the naturality check with 0/595 mismatches, so
+the check itself is correct; (2) solving R DIRECTLY from the u₀-naturality (linear in Ru_j) yields solutions
+for all 34 basis vectors, yet the FULL naturality still fails (3289/21420). Conclusion: the naturality
+equations are INCONSISTENT under my area formula — no R can satisfy them. Since the naturality of the
+antisymmetrized twisted cup `μ=u∪v−v∪u` is a theorem (deck-equivariant f), my polygon-area formula is NOT
+the natural cup: it computes a different 2-cochain that is only trivially natural (identity map), not
+functorial under the non-trivial signed map. The /2 is not the cause (raw area fails 2910/21420). This
+explains the 6-round transport blocker: I was verifying the transport against a NON-natural cup. Next step:
+verify R against the NATURAL mod-2 cup — the class-2 commutator transport
+(FULL-CLASS2-GROUP-TRANSPORT-DEC24.json, 875 checks) — or implement the bar-resolution twisted cup, instead
+of the polygon area.
