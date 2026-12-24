@@ -54,4 +54,59 @@ theorem collective_coercivity {ι n : Type*} [Fintype ι] [Fintype n] [Decidable
     (mulVec_sum_eq_zero_iff_of_posSemidef H hH v).mp hv
   exact hjoint v hall
 
+
+/-- **R2 — positive definiteness from a trivial kernel.** A symmetric positive-semidefinite matrix
+whose quadratic form has a trivial kernel is **positive definite**: for every nonzero `x`,
+`0 < xᵀ S x`. This is the quantitative step of the collective coercivity — it turns the joint
+separation (`collective_coercivity`) into the strict-positivity that a Poincaré/gap argument needs,
+via Mathlib's `posDef_iff_posSemidef_and_mulVec_injective`. -/
+theorem posDef_of_posSemidef_of_mulVec_injective {n : Type*} [Fintype n]
+    (S : Matrix n n ℝ) (hPSD : S.PosSemidef)
+    (hker : ∀ v : n → ℝ, S *ᵥ v = 0 → v = 0) :
+    S.PosDef := by
+  refine Matrix.posDef_iff_posSemidef_and_mulVec_injective.mpr ⟨hPSD, ?_⟩
+  intro x y hxy
+  have h : S *ᵥ (x - y) = 0 := by
+    rw [Matrix.mulVec_sub, hxy, sub_self]
+  have hxy0 : x - y = 0 := hker (x - y) h
+  exact sub_eq_zero.mp hxy0
+
+
+
+/-- **Sum of positive-semidefinite matrices is positive-semidefinite.** -/
+theorem sum_posSemidef {ι n : Type*} [Fintype ι] [Fintype n]
+    (H : ι → Matrix n n ℝ) (hH : ∀ i, (H i).PosSemidef) :
+    (∑ i : ι, H i).PosSemidef := by
+  refine Matrix.PosSemidef.of_dotProduct_mulVec_nonneg ?_ ?_
+  · -- symmetric (IsHermitian)
+    ext a b
+    simp only [Matrix.conjTranspose_apply, Matrix.sum_apply]
+    refine Finset.sum_congr rfl ?_
+    intro i _
+    have hi : (H i)ᴴ a b = (H i) a b := congrFun (congrFun ((hH i).1) a) b
+    simpa [Matrix.conjTranspose, Matrix.transpose_apply] using hi
+  · -- ∀ x, 0 ≤ x ⬝ᵥ ((∑ H) *ᵥ x)
+    intro x
+    have hsum : star x ⬝ᵥ ((∑ i : ι, H i) *ᵥ x) = ∑ i : ι, star x ⬝ᵥ (H i *ᵥ x) := by
+      calc
+        star x ⬝ᵥ ((∑ i : ι, H i) *ᵥ x) = star x ⬝ᵥ (∑ i : ι, H i *ᵥ x) := by
+          rw [Matrix.sum_mulVec Finset.univ H x]
+        _ = ∑ i : ι, star x ⬝ᵥ (H i *ᵥ x) := by
+          rw [dotProduct_sum (star x) Finset.univ (fun i => H i *ᵥ x)]
+    rw [hsum]
+    exact Finset.sum_nonneg (fun i _ => (hH i).dotProduct_mulVec_nonneg x)
+
+/-- **R2 — the collective sum is positive definite.** A finite PSD family that jointly separates
+(only `v = 0` is killed by every member) has a positive-definite sum: `0 < xᵀ (Σ H) x` for every
+nonzero `x`. This is the quantitative form of `collective_coercivity`. -/
+theorem collective_sum_posDef {ι n : Type*} [Fintype ι] [Fintype n] [DecidableEq ι]
+    (H : ι → Matrix n n ℝ) (hH : ∀ i, (H i).PosSemidef)
+    (hjoint : ∀ v : n → ℝ, (∀ i : ι, (H i) *ᵥ v = 0) → v = 0) :
+    (∑ i : ι, H i).PosDef := by
+  refine posDef_of_posSemidef_of_mulVec_injective (∑ i : ι, H i) (sum_posSemidef H hH) ?_
+  intro v hv
+  have hall : ∀ i : ι, (H i) *ᵥ v = 0 :=
+    (mulVec_sum_eq_zero_iff_of_posSemidef H hH v).mp hv
+  exact hjoint v hall
+
 end PaclandProof

@@ -89,6 +89,7 @@ import PaclandProof.QM.ArithmeticDirichlet
 import PaclandProof.QM.HeatTransferDomination
 import PaclandProof.QM.RamanujanTransport
 import PaclandProof.QM.TransferCertificate
+import PaclandProof.QM.TransferCertificateMatrix
 import PaclandProof.QM.CollectiveCoercivity
 import PaclandProof.QM.TwoComponentCoercivity
 import PaclandProof.QM.Theorem57
