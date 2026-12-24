@@ -1702,3 +1702,15 @@ diagonal subgroup (not the transcendental exponential). Hence det(T)=±2 is achi
 and u_j with `B_i⁻¹ R T (I+Σ u_j N_j) B_ref ∈ GL(35,Z)`. The derived N_j have trace 0 (nilpotent, det 1),
 as required. The only remaining sub-tasks are the 400-dim↔35-dim basis reconciliation and the six-variable
 integral congruence — both textbook, all inputs on disk.
+
+### 23.83 Goal round 33 — KEY correction: the forward transporter R is INTEGER, det 2
+**Status:** R's structure is now exact; the transporter reduces to a rational congruence; H OPEN.
+
+Correction to §23.79–§23.82: the FORWARD map R = X⁻¹ (source→target) is an INTEGER matrix with det 2
+(Smith factors [1×34, 2]; cokernel Z/2). The earlier "det 1/2" was the PULLBACK X (target→source), not R.
+Consequently the transporter torus must be det ±1/2 (not ±2), and P_i = R·T·(I+Σu_j N_j) with T a rational
+diagonal torus element of det ±1/2. Since R is integer with a single Z/2 cokernel, the transporter is a
+lattice-index-2 correction: find T (centre-5 torus, det ±1/2) and u_j (derived-6) with R·T·(I+Σu_jN_j) ∈
+GL(35,Z). The reconciliation (B = E·Z·H, the 35→400 Fourier embedding) remains the one uncompleted basis
+change for forming B_i⁻¹·R·T·(…)·B_ref. This materially simplifies Level C: R is already integer and only
+its single index-2 invariant factor must be corrected, not a general rational lift.
