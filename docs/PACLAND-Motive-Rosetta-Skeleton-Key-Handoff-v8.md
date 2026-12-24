@@ -1652,3 +1652,18 @@ the P_c pullback for c≠0. Everything else remains eliminated (deck map, basis,
 antisymmetrization, /2, twist, base-flip, cyclic invariance, convention). Next: isolate the sign of a single
 off-diagonal block (d=4,c=2) against the naturality, or derive the bar-resolution twisted cup to get an
 independent natural cup and cross-check.
+
+### 23.79 Goal round 16 — concrete trace: source cup 1 vs target cup 0, coboundary is the missing piece
+**Status:** the defect is pinned to the coboundary in the transport; H OPEN.
+
+Decisive trace (sector-1 diagonal, relator 12): the deck accumulation is IDENTICAL source/target
+(0→9→9→0→0), the twist is consistent, and `f*(gi)=u` and `f*(gj)=v` BOTH verify — yet the source area
+lhs=1 and the target area rhs=0. Root cause: `gi = to_gen(R[:,i],B0)` reconstructs the target cocycle from
+the COHOMOLOGY class `R[:,i]`, dropping the coboundary. But the cup depends on the SPECIFIC cocycle
+representative, and the pullback `P_1 gi = u + (coboundary)` means `gi = R11 u + (P_1)⁻¹(coboundary)` — the
+coboundary component is nonzero and it carries the cup. The cocycle transport's "retain cohomology rows"
+(drop the coboundary) is therefore INSUFFICIENT: the SPECIFIC generator-coordinate lift of the transport
+must be chosen to preserve the cup, not just the class. This is the concrete defect after 16 rounds —
+everything else (deck map, basis, eps, direction, antisymmetrization, /2, twist, base-flip, cyclic
+invariance, convention) is eliminated. Resolution: reconstruct gi with the correct coboundary lift (the
+`X[n_d,:]` coboundary row of `[B_d,cob_d]X=P_c B_c`), not by dropping it.
