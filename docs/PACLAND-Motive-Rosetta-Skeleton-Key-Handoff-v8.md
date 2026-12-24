@@ -1875,3 +1875,15 @@ But the **Fox-matrix relator spans** (number of distinct generators per relator)
 So the two components are distinguished by their *relator structure* (a presentation invariant), while their *cohomology* is identical. This does **not** yet prove the groups are non-isomorphic (relator spans are presentation-dependent); it proves there is no *relator-preserving* signed isomorphism between the components. The open cross-component question is whether a **group** isomorphism (not relator-preserving) exists.
 
 **Data flag:** the `words` field in `PACLAND-recovered-presentations.json` is INCONSISTENT with the `fox` field for presentations 0 and 2 — their `words` are all length-4 (36×4), while their `fox` matrices have spans 2/3/4 (matching −1). Presentation −1's `words` match its `fox` (2/3/4). The Fox data is the consistent one (it yields the identical profiles); the `words` for 0,2 appear to be a re-derived (all-length-4) version. The transporter uses the Fox data, so it is unaffected; but any relator-word search must reconcile this before trusting the DEC23 "relator multiset equality".
+
+### 23.95 Reconciliation — the "words/fox inconsistency" is a FILTERING-STAGE difference, not a bug
+**Status:** resolves the §23.94 data flag. The DEC23 "relator multiset equality" is consistent after all.
+
+Exact check: the generator set (all five) is the 25 labels `{1..28} ∖ {3,8,23}` — the three **absent** labels are `3, 8, 23`. The `words` field is at *different* filtering stages:
+
+```text
+−1:       words use 25 labels only (absent {3,8,23} already eliminated)
+0,2,8,10: words use all 28 labels (absent {3,8,23} still present)
+```
+
+So −1's `words` are the **filtered** relators (matches its Fox spans 2/3/4), while 0/2/8/10's `words` are the **raw** relators (28 labels, all length-4 in the raw alphabet) — which is exactly why their raw lengths read "36×4" while their Fox (derived *after* eliminating 3,8,23) has spans 2/3/4. This is precisely the DEC23 search's "filter absent generators" pre-step, applied already to −1 but not to the others. **Conclusion:** the DEC23 `−1→0`, `−1→2` signed isomorphisms (computed on filtered words) and the transporter (computed on Fox data) are consistent; the earlier "relator length mismatch" was an apples-to-oranges comparison of −1's filtered words against 0's raw words. No relator-word search bug. The Fox relator-span split in §23.94 stands as the correct component-distinguishing invariant.
