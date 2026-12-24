@@ -101,14 +101,17 @@ CERTIFIED. The naturality paradox is RESOLVED (round 16): the correct forward li
 0/21420 mismatches for −1→0 and −1→2. The transporter generators are extracted (derived 6 square-zero +
 centre-5 torus).
 
-**Level C — DELIVERED AS AN OBSTRUCTION (round 40+, §23.86):** no unimodular transporter
-`P_i = R·T·(I+Σu_jN_j) ∈ GL(35,Z)` exists. Chain: (1) R primitive → R·T integral forces t_i ∈ Z, so
-det(T) ∈ Z and det 1/2 is impossible for the pure torus; (2) the torus is powers-of-2 (p-adic valuation
-forces 2-exponent −1, other primes 0); (3) the powers-of-2 torus has a MINIMUM of 10 non-integer t_i
-(thorough search, confirmed at two ranges, stable e-vector [−1×10, 0×16, 1×9]); (4) for the optimum, R·T
-has 15 non-integer entries, the six derived N_j act with rank 4, and the mod-2 congruence has NO solution
-(brute force). Conditional only on the finiteness of the torus search in step 3. H stays OPEN (the
-obstruction is computational, not a formal finite-proof of the torus minimum).
+**Level C — CORRECTED: the transporter EXISTS, the Z/2 is a separate torsion invariant (§23.90–§23.91).**
+Block-by-block re-verification: the forward map R has det ±1 on 15 of 16 sectors and det −2 on exactly one
+— the self-conjugate character-8 sector (MT(8)=8). Its coboundary `[sign(8,a[g])−1]` has gcd 2, so
+H¹_8(Z) = Z² ⊕ Z/2 (free part Z² + a Z/2 TORSION). The forward map is an isomorphism of H¹_8(Z), hence
+unimodular (det ±1) on the FREE part; the det −2 is the free-part map (±1) times a factor 2 from the
+non-primitive coboundary — a BASIS ARTIFACT of the rational nullspace basis. So the transporter witness
+P_i = f_*^{-1} ∈ GL(35,Z) EXISTS (induced map of the signed isomorphism on the integral cohomology,
+cup-preserving by naturality), and the Z/2 is a GENUINE SEPARATE torsion invariant of the twisted
+cohomology, not an obstruction. This SUPERSEDES the earlier "certified obstruction" (an artifact of the
+nullspace basis). H stays OPEN (the Z/2 torsion is a new invariant to understand, and the explicit integral
+transporter P_i remains to be written down in the gluing basis).
 
 ---
 
