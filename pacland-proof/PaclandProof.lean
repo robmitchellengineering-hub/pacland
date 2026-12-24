@@ -19,6 +19,7 @@ import PaclandProof.SM.Anomaly
 import PaclandProof.SM.Generation
 import PaclandProof.SM.Index
 import PaclandProof.SM.ParameterCount
+import PaclandProof.TransporterObstruction
 import PaclandProof.QM.CHSH
 import PaclandProof.QM.NoCloning
 import PaclandProof.QM.Tsirelson
