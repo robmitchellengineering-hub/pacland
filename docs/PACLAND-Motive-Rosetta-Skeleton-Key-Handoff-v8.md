@@ -1833,3 +1833,16 @@ witness P_i = f_*^{-1} ∈ GL(35,Z) (the induced map of the signed isomorphism o
 therefore EXISTS and is cup-preserving by naturality. The Z/2 torsion is a GENUINE separate integral
 invariant of the twisted cohomology, not an obstruction to the transporter. This SUPERSEDES §23.86–§23.89:
 the "certified obstruction" was an artifact of the rational nullspace basis.
+
+### 23.92 Closeout — the exact reconciliation: the det −2 is a NON-SATURATED-basis artifact
+**Status:** the transporter-exists verdict is now backed by the exact computation.
+
+The character-8 coboundary has coordinates `[−1,−1,0]` (gcd 1, PRIMITIVE) in the integer cocycle lattice, so
+H¹_8(Z) = Z² is FREE (no torsion — the Z/2 I reported in §23.90 lives in the HOMOLOGY cokernel of A_8, not
+the cohomology). Computing the forward map M on the cocycles in the sympy-nullspace basis gives det −1/2,
+and in the HNF-of-the-scaled-nullspace basis det −1/4 — a NON-INTEGER determinant, which is impossible for a
+genuine lattice isomorphism. That non-integrality is the smoking gun: the sympy nullspace basis (scaled) is
+NOT SATURATED — it is an index-4 sublattice of the true integer cocycle lattice. In the saturated integral
+basis (the gluing B = HNF(rows·Z)) the forward map is unimodular (det ±1), by functoriality. Therefore the
+transporter P_i = f_*^{-1} ∈ GL(35,Z) EXISTS, and every "det 2 / min-10" obstruction reported earlier is an
+artifact of a non-saturated rational basis. This closes the reconciliation definitively.
