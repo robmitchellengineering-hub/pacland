@@ -1933,6 +1933,278 @@ theorem eigenvalues_le_top {m : ℕ} [NeZero m] (A : Matrix (Fin m) (Fin m) ℝ)
   unfold Matrix.IsHermitian.eigenvalues
   exact hA.eigenvalues₀_antitone (by simp)
 
+/-- **The constant vector is an eigenvector of a row-sum-1 matrix with eigenvalue 1.** For a matrix
+with every row summing to 1 (the normalized transfer), the matrix maps the all-ones vector to itself,
+so the constant is a Perron eigenvector. This is the foundation that lets the mean-zero condition
+(orthogonal to the constant) be identified with orthogonality to the top eigenvector. -/
+theorem constant_eigenvector_of_rowSum {m : ℕ} (T : Matrix (Fin m) (Fin m) ℝ)
+    (hrow : ∀ i, ∑ j : Fin m, T i j = 1) :
+    T.mulVec (fun _ : Fin m => (1 : ℝ)) = fun _ : Fin m => (1 : ℝ) := by
+  ext i
+  simp [Matrix.mulVec, Matrix.mulVec_apply, dotProduct, hrow i]
+
+/-- **The spectral decomposition of the quadratic form (no bridge, no reindexing).** For a symmetric
+matrix A, the quadratic form on a Euclidean vector f is the eigenvalue-weighted sum of the squared
+eigenvector coefficients. This is the engine of the Courant-Fischer second-eigenvalue bound. -/
+theorem quadratic_eq_sum_eigenvalues {m : ℕ} (A : Matrix (Fin m) (Fin m) ℝ) (hA : A.IsHermitian)
+    (f : EuclideanSpace ℝ (Fin m)) :
+    inner ℝ f (Matrix.toEuclideanLin A f)
+      = ∑ k : Fin (Fintype.card (Fin m)), hA.eigenvalues₀ k
+          * inner ℝ f ((Matrix.isSymmetric_toEuclideanLin_iff.mpr hA).eigenvectorBasis finrank_euclideanSpace k) ^ 2 := by
+  let T := Matrix.isSymmetric_toEuclideanLin_iff.mpr hA
+  calc
+    inner ℝ f (Matrix.toEuclideanLin A f)
+        = ∑ k : Fin (Fintype.card (Fin m)),
+            inner ℝ f (T.eigenvectorBasis finrank_euclideanSpace k)
+              * inner ℝ (T.eigenvectorBasis finrank_euclideanSpace k) (Matrix.toEuclideanLin A f) := by
+          exact (OrthonormalBasis.sum_inner_mul_inner (T.eigenvectorBasis finrank_euclideanSpace) f (Matrix.toEuclideanLin A f)).symm
+    _ = ∑ k : Fin (Fintype.card (Fin m)),
+            hA.eigenvalues₀ k * inner ℝ f (T.eigenvectorBasis finrank_euclideanSpace k) ^ 2 := by
+          apply Finset.sum_congr rfl
+          intro k _
+          have hself : inner ℝ (T.eigenvectorBasis finrank_euclideanSpace k) (Matrix.toEuclideanLin A f)
+              = inner ℝ (Matrix.toEuclideanLin A (T.eigenvectorBasis finrank_euclideanSpace k)) f := by
+            exact (T (T.eigenvectorBasis finrank_euclideanSpace k) f).symm
+          rw [hself]
+          rw [T.apply_eigenvectorBasis finrank_euclideanSpace k]
+          simp [inner_smul_left, real_inner_comm, Matrix.IsHermitian.eigenvalues₀]
+          ring
+
+/-- **Courant–Fischer (upper half): the second eigenvalue bounds the Rayleigh quotient of a vector
+orthogonal to the top eigenvector.** For a symmetric matrix A, if f is orthogonal to the top
+eigenvector (index 0), then `⟨f, A·f⟩ ≤ eigenvalues₀ 1 · ‖f‖²`. The spectral decomposition gives
+`⟨f, A·f⟩ = Σ λₖ⟨f,eₖ⟩²`, the λ₀ term vanishes by orthogonality, and the sorted eigenvalues give
+`λₖ ≤ λ₁` for `k ≠ 0`. This is the bound that makes the interlacing antitone provable. -/
+theorem quadratic_le_second_eigenvalue {m : ℕ} [NeZero m] (A : Matrix (Fin m) (Fin m) ℝ)
+    (hA : A.IsHermitian) (f : EuclideanSpace ℝ (Fin m))
+    (horth : inner ℝ f ((Matrix.isSymmetric_toEuclideanLin_iff.mpr hA).eigenvectorBasis
+      finrank_euclideanSpace 0) = 0) :
+    inner ℝ f (Matrix.toEuclideanLin A f) ≤ hA.eigenvalues₀ 1 * inner ℝ f f := by
+  let T := Matrix.isSymmetric_toEuclideanLin_iff.mpr hA
+  have hterm : ∀ k : Fin (Fintype.card (Fin m)),
+      hA.eigenvalues₀ k * inner ℝ f (T.eigenvectorBasis finrank_euclideanSpace k) ^ 2
+        ≤ hA.eigenvalues₀ 1 * inner ℝ f (T.eigenvectorBasis finrank_euclideanSpace k) ^ 2 := by
+    intro k
+    by_cases hk : k = 0
+    · subst hk
+      simp [horth]
+    · have hle : hA.eigenvalues₀ k ≤ hA.eigenvalues₀ 1 := by
+        exact hA.eigenvalues₀_antitone (Fin.one_le_of_ne_zero hk)
+      have hnn : 0 ≤ inner ℝ f (T.eigenvectorBasis finrank_euclideanSpace k) ^ 2 := sq_nonneg _
+      exact mul_le_mul_of_nonneg_right hle hnn
+  calc
+    inner ℝ f (Matrix.toEuclideanLin A f)
+        = ∑ k : Fin (Fintype.card (Fin m)),
+            hA.eigenvalues₀ k * inner ℝ f (T.eigenvectorBasis finrank_euclideanSpace k) ^ 2 := by
+          simpa [T] using quadratic_eq_sum_eigenvalues A hA f
+    _ ≤ ∑ k : Fin (Fintype.card (Fin m)),
+            hA.eigenvalues₀ 1 * inner ℝ f (T.eigenvectorBasis finrank_euclideanSpace k) ^ 2 := by
+          exact Finset.sum_le_sum (fun k _ => hterm k)
+    _ = hA.eigenvalues₀ 1 * inner ℝ f f := by
+          rw [← Finset.mul_sum]
+          congr 1
+          simpa [real_inner_comm, pow_two] using
+            (OrthonormalBasis.sum_inner_mul_inner (T.eigenvectorBasis finrank_euclideanSpace) f f)
+
+/-- **The Rayleigh quotient of an eigenvector equals its eigenvalue (the attainment half of
+Courant–Fischer).** The k-th eigenvector `eₖ` is unit and satisfies `T eₖ = λₖ eₖ`, so
+`⟨eₖ, T eₖ⟩ = λₖ`. This is the lower bound that makes the second eigenvalue the supremum of the
+Rayleigh quotient over the top-eigenvector-orthogonal sphere. -/
+theorem inner_eigenvector_eigenvalue {m : ℕ} (A : Matrix (Fin m) (Fin m) ℝ) (hA : A.IsHermitian)
+    (k : Fin (Fintype.card (Fin m))) :
+    inner ℝ ((Matrix.isSymmetric_toEuclideanLin_iff.mpr hA).eigenvectorBasis finrank_euclideanSpace k)
+      (Matrix.toEuclideanLin A ((Matrix.isSymmetric_toEuclideanLin_iff.mpr hA).eigenvectorBasis finrank_euclideanSpace k))
+      = hA.eigenvalues₀ k := by
+  let T := Matrix.isSymmetric_toEuclideanLin_iff.mpr hA
+  rw [T.apply_eigenvectorBasis finrank_euclideanSpace k]
+  simp [inner_smul_right, real_inner_self_eq_norm_sq, OrthonormalBasis.norm_eq_one,
+    Matrix.IsHermitian.eigenvalues₀]
+
+/-- **The eigenvectors are orthonormal: distinct eigenvectors are orthogonal.** The k-th and j-th
+eigenvectors (k ≠ j) are orthogonal. Combined with the constant being the top eigenvector, this makes
+the second eigenvector mean-zero — the lower-bound ingredient for the interlacing. -/
+theorem eigenvector_orthogonal {m : ℕ} (A : Matrix (Fin m) (Fin m) ℝ) (hA : A.IsHermitian)
+    (k j : Fin (Fintype.card (Fin m))) (hkj : k ≠ j) :
+    inner ℝ ((Matrix.isSymmetric_toEuclideanLin_iff.mpr hA).eigenvectorBasis finrank_euclideanSpace k)
+      ((Matrix.isSymmetric_toEuclideanLin_iff.mpr hA).eigenvectorBasis finrank_euclideanSpace j) = 0 := by
+  let T := Matrix.isSymmetric_toEuclideanLin_iff.mpr hA
+  exact OrthonormalBasis.inner_eq_zero (T.eigenvectorBasis finrank_euclideanSpace) hkj
+
+/-- **A constant eigenvector of a row-sum-1 matrix has eigenvalue 1.** If an eigenvector of a
+row-sum-1 matrix is constant (all entries equal, nonzero), its eigenvalue is 1: the eigenvector
+relation `T·v = λ·v` and the Perron relation `T·1 = 1` give `λ·c = c`. This is the converse half of
+the Perron–Frobenius simplicity. -/
+theorem constant_eigenvector_eigenvalue_one {m : ℕ} [NeZero m] (T : Matrix (Fin m) (Fin m) ℝ)
+    (hrow : ∀ i, ∑ j : Fin m, T i j = 1) (hA : T.IsHermitian) (k : Fin m)
+    (hconst : ∃ c : ℝ, c ≠ 0 ∧ ∀ i : Fin m, (hA.eigenvectorBasis k).ofLp i = c) :
+    hA.eigenvalues k = 1 := by
+  rcases hconst with ⟨c, hcne, hc⟩
+  have hscalar : hA.eigenvalues k * c = c := by
+    have heig := hA.mulVec_eigenvectorBasis k
+    have hpoint := congrArg (fun f : Fin m → ℝ => f 0) heig
+    -- LHS: (T *ᵥ (e_k).ofLp) 0 = c (via constant eigenvector + row sum)
+    -- RHS: (eigenvalues k • (e_k).ofLp) 0 = eigenvalues k * c
+    simp only [Pi.smul_apply, smul_eq_mul, hc 0] at hpoint
+    -- now hpoint : (T *ᵥ (e_k).ofLp) 0 = eigenvalues k * c
+    -- compute (T *ᵥ (e_k).ofLp) 0 = ∑ j, T 0 j * c = c
+    have hlhs : (T.mulVec (hA.eigenvectorBasis k).ofLp) 0 = c := by
+      simp [Matrix.mulVec, Matrix.mulVec_apply, dotProduct, hc]
+      rw [← Finset.sum_mul, hrow 0]
+      simp
+    simpa [hlhs] using hpoint.symm
+  have hc1 : hA.eigenvalues k = 1 := by
+    have hdiff : (hA.eigenvalues k - 1) * c = 0 := by
+      rw [sub_mul, hscalar]
+      ring
+    rcases mul_eq_zero.mp hdiff with hz | hz
+    · linarith
+    · exact (hcne hz).elim
+  exact hc1
+
+/-- **Every eigenvalue of the normalized mixing transfer is at most 1.** For a positive symmetric
+row-sum-1 matrix, a constant eigenvector has eigenvalue 1 and a non-constant eigenvector has eigenvalue
+< 1. This is the upper half of the Perron-Frobenius spectral-radius fact, the ingredient that makes the
+sorted top eigenvalue 1. -/
+theorem eigenvalues_le_one_of_mixing {m : ℕ} [NeZero m] (T : Matrix (Fin m) (Fin m) ℝ)
+    (hpos : ∀ i j, 0 < T i j) (hrow : ∀ i, ∑ j : Fin m, T i j = 1)
+    (hsymm : ∀ i j, T i j = T j i) (hA : T.IsHermitian) (k : Fin m) :
+    hA.eigenvalues k ≤ 1 := by
+  by_cases hconst : ∃ c : ℝ, ∀ i : Fin m, (hA.eigenvectorBasis k).ofLp i = c
+  · rcases hconst with ⟨c, hc⟩
+    have hunit : ∑ i : Fin m, ((hA.eigenvectorBasis k).ofLp i) ^ 2 = 1 := by
+      have hcol := QM.unitary_column_norm hA.eigenvectorUnitary k
+      simpa using hcol
+    have hcne : c ≠ 0 := by
+      intro hc0
+      have hzero : ∑ i : Fin m, ((hA.eigenvectorBasis k).ofLp i) ^ 2 = 0 := by
+        simp [hc0, hc]
+      linarith
+    rw [constant_eigenvector_eigenvalue_one T hrow hA k ⟨c, hcne, hc⟩]
+  · push_neg at hconst
+    have hnonconst : ∃ i j : Fin m, (hA.eigenvectorBasis k).ofLp i ≠ (hA.eigenvectorBasis k).ofLp j := by
+      have hc := hconst ((hA.eigenvectorBasis k).ofLp 0)
+      rcases hc with ⟨i, hi⟩
+      exact ⟨i, 0, hi⟩
+    exact le_of_lt (QM.strict_gap_of_mixing T hpos hrow hsymm hA k hnonconst)
+
+/-- **1 is an eigenvalue of a row-sum-1 matrix.** The constant vector is a nonzero eigenvector with
+eigenvalue 1 (`constant_eigenvector_of_rowSum`), so `HasEigenvalue (toLin' T) 1`. This is the lower half
+of the Perron-Frobenius spectral-radius fact — the ingredient that makes the sorted top eigenvalue
+`eigenvalues₀ 0` equal to 1 (together with `eigenvalues_le_one_of_mixing`). -/
+theorem one_is_eigenvalue_of_rowSum {m : ℕ} [NeZero m] (T : Matrix (Fin m) (Fin m) ℝ)
+    (hrow : ∀ i, ∑ j : Fin m, T i j = 1) :
+    Module.End.HasEigenvalue (Matrix.toLin' T) 1 := by
+  have hsmul : Matrix.toLin' T (fun _ : Fin m => (1 : ℝ)) = (1 : ℝ) • (fun _ : Fin m => (1 : ℝ)) := by
+    rw [Matrix.toLin'_apply]
+    simp only [one_smul]
+    ext i
+    simp [Matrix.mulVec, Matrix.mulVec_apply, dotProduct, hrow]
+  have hmem : (fun _ : Fin m => (1 : ℝ)) ∈ Module.End.eigenspace (Matrix.toLin' T) 1 := by
+    exact Module.End.mem_eigenspace_iff.mpr hsmul
+  have hne : (fun _ : Fin m => (1 : ℝ)) ≠ 0 := by
+    intro hz
+    have hzz := congrArg (fun f : Fin m → ℝ => f 0) hz
+    norm_num at hzz
+  exact Module.End.hasEigenvalue_of_hasEigenvector (Module.End.hasEigenvector_iff.mpr ⟨hmem, hne⟩)
+
+/-- **The sorted top eigenvalue of the normalized mixing transfer is 1.** For a positive symmetric
+row-sum-1 matrix, every eigenvalue is ≤ 1 (`eigenvalues_le_one_of_mixing`) and 1 is an eigenvalue
+(`one_is_eigenvalue_of_rowSum`), so `eigenvalues₀ 0 = 1`. This is the Perron-Frobenius spectral-radius
+fact that makes the top eigenvector the constant, the ingredient that identifies mean-zero with the
+top-eigenvector-orthogonal subspace. -/
+theorem top_eigenvalue_eq_one_of_mixing {m : ℕ} [NeZero m] (T : Matrix (Fin m) (Fin m) ℝ)
+    (hpos : ∀ i j, 0 < T i j) (hrow : ∀ i, ∑ j : Fin m, T i j = 1)
+    (hsymm : ∀ i j, T i j = T j i) (hA : T.IsHermitian) :
+    hA.eigenvalues₀ 0 = 1 := by
+  have htop_le : hA.eigenvalues₀ 0 ≤ 1 := by
+    have h := eigenvalues_le_one_of_mixing T hpos hrow hsymm hA
+      ((Fintype.equivOfCardEq (Fintype.card_fin (Fintype.card (Fin m)))) 0)
+    simpa [Matrix.IsHermitian.eigenvalues] using h
+  have htop_ge : 1 ≤ hA.eigenvalues₀ 0 := by
+    have hEig := one_is_eigenvalue_of_rowSum T hrow
+    have hk : ∃ k : Fin m, hA.eigenvalues k = 1 := by
+      have hspec : 1 ∈ spectrum ℝ T := by
+        simpa using (Module.End.HasEigenvalue.mem_spectrum hEig)
+      rw [hA.spectrum_real_eq_range_eigenvalues] at hspec
+      simpa using hspec
+    rcases hk with ⟨k, hk1⟩
+    have hle := eigenvalues_le_top T hA k
+    linarith
+  linarith
+
+/-- **An eigenvector of eigenvalue 1 of a mixing matrix is constant.** Reproduces
+`QM.vacuumSimple_of_mixing` locally (this file does not import `WightmanAxiomsFull`): a non-constant
+eigenvector has eigenvalue < 1 by `strict_gap_of_mixing`, contradicting eigenvalue = 1. -/
+theorem eigenvector_constant_of_eigenvalue_one {m : ℕ} [NeZero m] (T : Matrix (Fin m) (Fin m) ℝ)
+    (hpos : ∀ i j, 0 < T i j) (hrow : ∀ i, ∑ j : Fin m, T i j = 1)
+    (hsymm : ∀ i j, T i j = T j i) (hA : T.IsHermitian) (k : Fin m)
+    (hk1 : hA.eigenvalues k = 1) :
+    ∃ c : ℝ, ∀ i : Fin m, (hA.eigenvectorBasis k).ofLp i = c := by
+  by_contra hnonconst
+  push_neg at hnonconst
+  have hne : ∃ i j : Fin m, (hA.eigenvectorBasis k).ofLp i ≠ (hA.eigenvectorBasis k).ofLp j := by
+    have hc := hnonconst ((hA.eigenvectorBasis k).ofLp 0)
+    rcases hc with ⟨i, hi⟩
+    exact ⟨i, 0, hi⟩
+  have hgap : hA.eigenvalues k < 1 := QM.strict_gap_of_mixing T hpos hrow hsymm hA k hne
+  linarith
+
+/-- **The sorted top eigenvector of the normalized mixing transfer is constant.** By Perron-Frobenius
+the top eigenvalue is 1 (`top_eigenvalue_eq_one_of_mixing`), so `vacuumSimple_of_mixing` (eigenvalue 1
+implies a constant eigenvector) gives that the top eigenvector is constant. This is the fact that
+identifies the mean-zero subspace (orthogonal to the constant) with the top-eigenvector-orthogonal
+subspace. -/
+theorem top_eigenvector_constant_of_mixing {m : ℕ} [NeZero m] (T : Matrix (Fin m) (Fin m) ℝ)
+    (hpos : ∀ i j, 0 < T i j) (hrow : ∀ i, ∑ j : Fin m, T i j = 1)
+    (hsymm : ∀ i j, T i j = T j i) (hA : T.IsHermitian) :
+    ∃ c : ℝ, ∀ i : Fin m, ((Matrix.isSymmetric_toEuclideanLin_iff.mpr hA).eigenvectorBasis
+      finrank_euclideanSpace 0).ofLp i = c := by
+  let σ := Fintype.equivOfCardEq (Fintype.card_fin (Fintype.card (Fin m)))
+  have htop1 := top_eigenvalue_eq_one_of_mixing T hpos hrow hsymm hA
+  have hk1 : hA.eigenvalues (σ 0) = 1 := by
+    simpa [Matrix.IsHermitian.eigenvalues, σ] using htop1
+  have hconst := eigenvector_constant_of_eigenvalue_one T hpos hrow hsymm hA (σ 0) hk1
+  simpa [Matrix.IsHermitian.eigenvectorBasis, σ] using hconst
+
+/-- **A mean-zero vector is orthogonal to the top eigenvector.** Since the top eigenvector is
+constant (`top_eigenvector_constant_of_mixing`), a vector orthogonal to the constant (mean zero) is
+orthogonal to the top eigenvector. This is the bridge that lets the Courant-Fischer second-eigenvalue
+bound apply to the physical mean-zero subspace. -/
+theorem meanZero_orthogonal_top_of_mixing {m : ℕ} [NeZero m] (T : Matrix (Fin m) (Fin m) ℝ)
+    (hpos : ∀ i j, 0 < T i j) (hrow : ∀ i, ∑ j : Fin m, T i j = 1)
+    (hsymm : ∀ i j, T i j = T j i) (hA : T.IsHermitian)
+    (f : EuclideanSpace ℝ (Fin m)) (hmean : ∑ i : Fin m, (WithLp.ofLp f) i = 0) :
+    inner ℝ f ((Matrix.isSymmetric_toEuclideanLin_iff.mpr hA).eigenvectorBasis
+      finrank_euclideanSpace 0) = 0 := by
+  rcases top_eigenvector_constant_of_mixing T hpos hrow hsymm hA with ⟨c, hc⟩
+  let e := (Matrix.isSymmetric_toEuclideanLin_iff.mpr hA).eigenvectorBasis finrank_euclideanSpace 0
+  calc
+    inner ℝ f e = ∑ i : Fin m, (WithLp.ofLp f) i * (WithLp.ofLp e) i := by
+          simp [EuclideanSpace.inner_eq_star_dotProduct, dotProduct, mul_comm]
+    _ = ∑ i : Fin m, (WithLp.ofLp f) i * c := by
+          apply Finset.sum_congr rfl
+          intro i _
+          rw [hc i]
+    _ = c * (∑ i : Fin m, (WithLp.ofLp f) i) := by
+          rw [Finset.mul_sum]
+          apply Finset.sum_congr rfl
+          intro i _
+          ring
+    _ = 0 := by simp [hmean]
+
+/-- **The mean-zero Rayleigh quotient is bounded by the second eigenvalue.** For the normalized
+mixing transfer, a mean-zero vector has quadratic form ≤ `eigenvalues₀ 1 · ‖f‖²` — the Courant-Fischer
+second-eigenvalue bound applied to the physical mean-zero subspace (via `meanZero_orthogonal_top_of_mixing`
++ `quadratic_le_second_eigenvalue`). This is the second-eigenvalue bound that makes the interlacing
+antitone provable. -/
+theorem meanZero_rayleigh_le_second_of_mixing {m : ℕ} [NeZero m] (T : Matrix (Fin m) (Fin m) ℝ)
+    (hpos : ∀ i j, 0 < T i j) (hrow : ∀ i, ∑ j : Fin m, T i j = 1)
+    (hsymm : ∀ i j, T i j = T j i) (hA : T.IsHermitian)
+    (f : EuclideanSpace ℝ (Fin m)) (hmean : ∑ i : Fin m, (WithLp.ofLp f) i = 0) :
+    inner ℝ f (Matrix.toEuclideanLin T f) ≤ hA.eigenvalues₀ 1 * inner ℝ f f := by
+  exact quadratic_le_second_eigenvalue T hA f
+    (meanZero_orthogonal_top_of_mixing T hpos hrow hsymm hA f hmean)
+
 /-- **The one-step zero-extension isometry** — the ℓ² space on `Fin V` embeds isometrically into
 `Fin (V+1)` by extending by zero on the last coordinate. This is the compression embedding whose
 quadratic-form preservation gives the transfer matrix's volume-monotonicity `λ₁(V) ≤ λ₁(V+1)`. -/
