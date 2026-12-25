@@ -2132,6 +2132,40 @@ theorem top_eigenvalue_eq_one_of_mixing {m : ℕ} [NeZero m] (T : Matrix (Fin m)
     linarith
   linarith
 
+/-- **An eigenvector of eigenvalue 1 of a mixing matrix is constant.** Reproduces
+`QM.vacuumSimple_of_mixing` locally (this file does not import `WightmanAxiomsFull`): a non-constant
+eigenvector has eigenvalue < 1 by `strict_gap_of_mixing`, contradicting eigenvalue = 1. -/
+theorem eigenvector_constant_of_eigenvalue_one {m : ℕ} [NeZero m] (T : Matrix (Fin m) (Fin m) ℝ)
+    (hpos : ∀ i j, 0 < T i j) (hrow : ∀ i, ∑ j : Fin m, T i j = 1)
+    (hsymm : ∀ i j, T i j = T j i) (hA : T.IsHermitian) (k : Fin m)
+    (hk1 : hA.eigenvalues k = 1) :
+    ∃ c : ℝ, ∀ i : Fin m, (hA.eigenvectorBasis k).ofLp i = c := by
+  by_contra hnonconst
+  push_neg at hnonconst
+  have hne : ∃ i j : Fin m, (hA.eigenvectorBasis k).ofLp i ≠ (hA.eigenvectorBasis k).ofLp j := by
+    have hc := hnonconst ((hA.eigenvectorBasis k).ofLp 0)
+    rcases hc with ⟨i, hi⟩
+    exact ⟨i, 0, hi⟩
+  have hgap : hA.eigenvalues k < 1 := QM.strict_gap_of_mixing T hpos hrow hsymm hA k hne
+  linarith
+
+/-- **The sorted top eigenvector of the normalized mixing transfer is constant.** By Perron-Frobenius
+the top eigenvalue is 1 (`top_eigenvalue_eq_one_of_mixing`), so `vacuumSimple_of_mixing` (eigenvalue 1
+implies a constant eigenvector) gives that the top eigenvector is constant. This is the fact that
+identifies the mean-zero subspace (orthogonal to the constant) with the top-eigenvector-orthogonal
+subspace. -/
+theorem top_eigenvector_constant_of_mixing {m : ℕ} [NeZero m] (T : Matrix (Fin m) (Fin m) ℝ)
+    (hpos : ∀ i j, 0 < T i j) (hrow : ∀ i, ∑ j : Fin m, T i j = 1)
+    (hsymm : ∀ i j, T i j = T j i) (hA : T.IsHermitian) :
+    ∃ c : ℝ, ∀ i : Fin m, ((Matrix.isSymmetric_toEuclideanLin_iff.mpr hA).eigenvectorBasis
+      finrank_euclideanSpace 0).ofLp i = c := by
+  let σ := Fintype.equivOfCardEq (Fintype.card_fin (Fintype.card (Fin m)))
+  have htop1 := top_eigenvalue_eq_one_of_mixing T hpos hrow hsymm hA
+  have hk1 : hA.eigenvalues (σ 0) = 1 := by
+    simpa [Matrix.IsHermitian.eigenvalues, σ] using htop1
+  have hconst := eigenvector_constant_of_eigenvalue_one T hpos hrow hsymm hA (σ 0) hk1
+  simpa [Matrix.IsHermitian.eigenvectorBasis, σ] using hconst
+
 /-- **The one-step zero-extension isometry** — the ℓ² space on `Fin V` embeds isometrically into
 `Fin (V+1)` by extending by zero on the last coordinate. This is the compression embedding whose
 quadratic-form preservation gives the transfer matrix's volume-monotonicity `λ₁(V) ≤ λ₁(V+1)`. -/
