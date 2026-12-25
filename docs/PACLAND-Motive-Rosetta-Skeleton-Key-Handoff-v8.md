@@ -2172,3 +2172,37 @@ quotient is 17 elements. This does not affect the non-isomorphism (which is at c
 towers** over the common class-2 base `(Z/4)⁴ ⊕ (Z/2)³ ⊕ (γ₂/γ₃)` (order `2²⁸`), splitting at class
 3. SU(2) sits above only as the *continuous* completion of the shared class-2 structure; the class-3+
 divergence is a genuine torsion/arithmetic distinction between the two shadow families.
+
+### 23.112 Component grouping + three-way confirmation of the non-isomorphism (GAP NQ)
+**Status:** exact, this session. All five presentations, at **two independent reductions**
+(exponent 4 and exponent 2), class-2 and class-3 nilpotent quotients:
+
+```text
+exponent-4 class-k sizes:                    exponent-2 class-k sizes:
+         class-2      class-3                        class-2      class-3
+−1       2²⁸          2⁹⁹                    −1      2¹⁴          2³²
+0        2²⁸          2⁹⁹                     0       2¹⁴          2³²
+2        2²⁸          2⁹⁹                     2       2¹⁴          2³²
+8        2²⁸          2⁹⁷                     8       2¹²          2²³
+10       2²⁸          2⁹⁷                    10       2¹²          2²³
+```
+
+**Component grouping confirmed:** `{−1,0,2}` and `{8,10}` each have identical class-2/class-3
+quotients at both exponents; the two components differ across. So the five presentations fall into
+exactly two isomorphism classes, matching the transporter-connected components.
+
+**Non-isomorphism confirmed three independent ways (Rule of Three):**
+1. exponent-4 class-3: `2⁹⁹` vs `2⁹⁷` (γ₃/γ₄ = 71 vs 69).
+2. exponent-2 class-3: `2³²` vs `2²³` (γ₃/γ₄ ⊗ F₂ = 18 vs 11).
+3. exponent-2 class-2: `2¹⁴` vs `2¹²` (γ₂/γ₃ ⊗ F₂ = 7 vs 5) — the **simplest** obstruction, already at class 2.
+
+So the mod-2 lower-central-series dimensions are the clean fingerprint:
+
+```text
+            γ₂/γ₃ ⊗ F₂     γ₃/γ₄ ⊗ F₂
+{−1,0,2}:   7              18
+{8,10}:     5              11
+```
+
+The two components are non-isomorphic 2-group towers distinguished from class 2 onward in the mod-2
+LCS, even though their exponent-4 class-2 quotient is the shared `2²⁸`.
