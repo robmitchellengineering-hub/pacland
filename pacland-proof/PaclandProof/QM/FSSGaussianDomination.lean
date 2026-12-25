@@ -1924,6 +1924,33 @@ theorem meanZero_invariant_of_symmetric_rowSum {m : ℕ} (T : Matrix (Fin m) (Fi
     _ = 0 := by
       simpa using hmean
 
+/-- **The spectral decomposition of the quadratic form (no bridge, no reindexing).** For a symmetric
+matrix A, the quadratic form on a Euclidean vector f is the eigenvalue-weighted sum of the squared
+eigenvector coefficients. This is the engine of the Courant-Fischer second-eigenvalue bound. -/
+theorem quadratic_eq_sum_eigenvalues {m : ℕ} (A : Matrix (Fin m) (Fin m) ℝ) (hA : A.IsHermitian)
+    (f : EuclideanSpace ℝ (Fin m)) :
+    inner ℝ f (Matrix.toEuclideanLin A f)
+      = ∑ k : Fin (Fintype.card (Fin m)), hA.eigenvalues₀ k
+          * inner ℝ f ((Matrix.isSymmetric_toEuclideanLin_iff.mpr hA).eigenvectorBasis finrank_euclideanSpace k) ^ 2 := by
+  let T := Matrix.isSymmetric_toEuclideanLin_iff.mpr hA
+  calc
+    inner ℝ f (Matrix.toEuclideanLin A f)
+        = ∑ k : Fin (Fintype.card (Fin m)),
+            inner ℝ f (T.eigenvectorBasis finrank_euclideanSpace k)
+              * inner ℝ (T.eigenvectorBasis finrank_euclideanSpace k) (Matrix.toEuclideanLin A f) := by
+          exact (OrthonormalBasis.sum_inner_mul_inner (T.eigenvectorBasis finrank_euclideanSpace) f (Matrix.toEuclideanLin A f)).symm
+    _ = ∑ k : Fin (Fintype.card (Fin m)),
+            hA.eigenvalues₀ k * inner ℝ f (T.eigenvectorBasis finrank_euclideanSpace k) ^ 2 := by
+          apply Finset.sum_congr rfl
+          intro k _
+          have hself : inner ℝ (T.eigenvectorBasis finrank_euclideanSpace k) (Matrix.toEuclideanLin A f)
+              = inner ℝ (Matrix.toEuclideanLin A (T.eigenvectorBasis finrank_euclideanSpace k)) f := by
+            exact (T (T.eigenvectorBasis finrank_euclideanSpace k) f).symm
+          rw [hself]
+          rw [T.apply_eigenvectorBasis finrank_euclideanSpace k]
+          simp [inner_smul_left, real_inner_comm, Matrix.IsHermitian.eigenvalues₀]
+          ring
+
 /-- **The one-step zero-extension isometry** — the ℓ² space on `Fin V` embeds isometrically into
 `Fin (V+1)` by extending by zero on the last coordinate. This is the compression embedding whose
 quadratic-form preservation gives the transfer matrix's volume-monotonicity `λ₁(V) ≤ λ₁(V+1)`. -/
