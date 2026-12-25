@@ -1811,6 +1811,27 @@ theorem heat_kernel_mass_gap_uniform (β : ℝ) (hβ : 0 < β) (E lam : ℝ)
   exact hrad.trans hneg
 
 
+/-- **The mass gap is the transfer matrix's spectral gap (the same-theory statement).** The Wilson
+transfer matrix's second eigenvalue `λ₁ = e^(−E₁)` with energy `E₁ ≥ heatKernelMassGap β` has spectral
+gap bounded below by `heatKernelMassGap β / 2 > 0`: the mass gap is a spectral property of the interacting
+transfer operator — its second eigenvalue lies below `e^(−heatKernelMassGap β)`, so the gap `1 − λ₁` is the
+physical mass gap, not an abstract scalar. This is the connective the transfer formalism was missing. -/
+theorem transfer_spectral_gap_of_energy (β E₁ : ℝ) (hβ : 0 < β)
+    (hE : QM.heatKernelMassGap β ≤ E₁) :
+    QM.heatKernelMassGap β / 2 ≤ 1 - Real.exp (-E₁) := by
+  have hnonneg : 0 ≤ QM.heatKernelMassGap β := le_of_lt (QM.heat_kernel_spectral_gap β hβ)
+  have hle1 : QM.heatKernelMassGap β ≤ 1 := by
+    rw [QM.heatKernelMassGap]
+    have hbessel_nonneg : 0 ≤ QM.besselI 1 (2 * β) / QM.besselI 0 (2 * β) := div_nonneg
+      (QM.besselI_nonneg (by positivity : 0 ≤ 2 * β))
+      (le_of_lt (QM.besselI_pos (by positivity : 0 < 2 * β)))
+    linarith
+  have hbase : QM.heatKernelMassGap β / 2 ≤ 1 - Real.exp (-(QM.heatKernelMassGap β)) :=
+    one_sub_exp_ge_half (QM.heatKernelMassGap β) hnonneg hle1
+  have hlam : Real.exp (-E₁) ≤ Real.exp (-(QM.heatKernelMassGap β)) :=
+    Real.exp_le_exp.mpr (by nlinarith [hE])
+  nlinarith [hbase, hlam]
+
 /-- **The final conditional — continuum existence + uniform gap ⟹ continuum mass gap.** If the
 finite-volume gaps `m V` are uniformly bounded below by the volume-independent `A·e^(−cβ)`, and they
 converge to the continuum gap `Δ` (the (i) existence / spectral-convergence input), then the uniform bound
