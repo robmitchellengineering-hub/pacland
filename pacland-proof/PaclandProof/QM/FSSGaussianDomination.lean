@@ -2369,6 +2369,55 @@ theorem wilson_transfer_cos_eigenvector {N : ℕ} [NeZero N] (θ : ZMod N → �
           rw [hodd]
           ring
 
+/-- **The sum of cos over the cyclic torus vanishes.** For `N ≥ 2`, `Σⱼ cos(2πj/N) = 0` — the real
+part of the geometric sum of the N-th roots of unity (`Σ exp(2πij/N) = 0`). This is the `cos ⊥ 1`
+(mean-zero) fact that makes the cos mode the first non-constant Fourier mode — a component of the
+discrete spectral identification's eigenvalue-ordering tie. -/
+theorem cos_sum_zero {N : ℕ} (hN : 2 ≤ N) :
+    ∑ j : Fin N, Real.cos (2 * Real.pi * (j : ℝ) / N) = 0 := by
+  let ζ : ℂ := Complex.exp (2 * Real.pi * Complex.I / N)
+  have hζN : ζ ^ N = 1 := by
+    rw [(Complex.exp_nat_mul (2 * Real.pi * Complex.I / N) N).symm]
+    have hdiv : (N : ℂ) * (2 * Real.pi * Complex.I / N) = 2 * Real.pi * Complex.I := by
+      field_simp [show (N : ℂ) ≠ 0 by exact_mod_cast (Nat.ne_of_gt (by omega : 0 < N))]
+    rw [hdiv]
+    simpa using Complex.exp_int_mul_two_pi_mul_I 1
+  have hζne : ζ ≠ 1 := by
+    intro h
+    rw [Complex.exp_eq_one_iff] at h
+    rcases h with ⟨n, hn⟩
+    have hnm : (1 : ℂ) = (N : ℂ) * (n : ℂ) := by
+      have h := congrArg (fun x : ℂ => (N : ℂ) * x) hn
+      field_simp [show (N : ℂ) ≠ 0 by exact_mod_cast (Nat.ne_of_gt (by omega : 0 < N)),
+        show (2 * Real.pi * Complex.I) ≠ 0 by norm_num [Real.pi_ne_zero]] at h
+      exact h
+    have hnat : (N : ℤ) * n = 1 := by
+      exact_mod_cast hnm.symm
+    have hNn : (2 : ℤ) ≤ (N : ℤ) := by exact_mod_cast hN
+    have hNpos : (0 : ℤ) < (N : ℤ) := by omega
+    have hnpos : (0 : ℤ) < n := by nlinarith [hnat, hNpos]
+    have hn1 : (1 : ℤ) ≤ n := by omega
+    have hge : (2 : ℤ) ≤ (N : ℤ) * n := by nlinarith [hNn, hn1]
+    omega
+  have hsum : (∑ j : Fin N, ζ ^ (j : ℕ) : ℂ) = 0 := by
+    have hgeom := geom_sum_eq hζne N
+    rw [hζN] at hgeom
+    simp at hgeom
+    simpa [Fin.sum_univ_eq_sum_range] using hgeom
+  have hre : (∑ j : Fin N, Real.cos (2 * Real.pi * (j : ℝ) / N))
+      = (∑ j : Fin N, ζ ^ (j : ℕ) : ℂ).re := by
+    rw [Complex.re_sum]
+    apply Finset.sum_congr rfl
+    intro j _
+    dsimp [ζ]
+    rw [(Complex.exp_nat_mul (2 * Real.pi * Complex.I / N) (j : ℕ)).symm]
+    have harg : ((j : ℕ) : ℂ) * (2 * Real.pi * Complex.I / N) = (2 * Real.pi * (j : ℝ) / N) * Complex.I := by
+      norm_num
+      ring_nf
+    rw [harg, Complex.exp_re]
+    simp
+  rw [hre, hsum, Complex.zero_re]
+
 /-- **The one-step zero-extension isometry** — the ℓ² space on `Fin V` embeds isometrically into
 `Fin (V+1)` by extending by zero on the last coordinate. This is the compression embedding whose
 quadratic-form preservation gives the transfer matrix's volume-monotonicity `λ₁(V) ≤ λ₁(V+1)`. -/
