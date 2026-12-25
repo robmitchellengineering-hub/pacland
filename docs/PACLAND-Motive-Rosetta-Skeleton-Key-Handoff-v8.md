@@ -1967,3 +1967,23 @@ All three `P_i` have **integral inverses** (so they are genuine `GL(35,ℤ)` ele
 ```
 
 So the defining relators are **not** commutators — the commutator map `C: Λ²(Z^25) → R/[F,R]` has no single-relator image; each `[a,b]` expands as a non-trivial product of conjugates of relators. Consequence: the Schur-multiplier torsion of H₂ (= `ker(∂₁)/im(∂₂)`, with `im(∂₂) = im(C)`) requires the full second-Fox-derivative / word-problem computation over `Z[G]`, which is **not** accessible from the abelianized ranks used throughout (§23.98–§23.100). This pins down the exact remaining step: H₂-torsion is computable in GAP (`SchurMultiplier` / `AbelianInvariantsMultiplier`) but not with sympy's abelianized linear algebra. Until that torsion is computed for −1 vs 8, the group isomorphism stays "certified through every abelianized invariant" but not "certified as group isomorphism".
+
+### 23.103 CORRECTION of §23.100 — γ₂/γ₃ vanishes INTEGRALLY (all 15 binary directions killed)
+**Status:** exact, this session. §23.100 computed only the *free* part `Λ²(Z⁴) = Z⁶` and missed the torsion. The full integral exterior square of `H₁ = Z⁴ ⊕ (Z/2)³` is
+
+```text
+Λ²(Z⁴ ⊕ (Z/2)³) = Λ²(Z⁴) ⊕ (Z⁴ ⊗ (Z/2)³) ⊕ Λ²((Z/2)³) = Z⁶ ⊕ (Z/2)¹² ⊕ (Z/2)³ = Z⁶ ⊕ (Z/2)¹⁵
+```
+
+(the 15 binary directions = 12 mixed `free⊗torsion` + 3 `torsion∧torsion`). Computing the commutator relations of the relators in this FULL module (Smith-form free+torsion coordinates of every generator, then the integral wedge), for **all five** presentations:
+
+```text
+free rank = 6  (spans all of Z⁶)       torsion rank (over F₂) = 15  (spans all of (Z/2)¹⁵)
+⟹  γ₂/γ₃ = Z⁰ ⊕ (Z/2)⁰ = 0   integrally
+```
+
+So the fifteen binary commutator directions **are** all eliminated — the relators' commutator forms span the entire integral exterior square, not just the free part. Hence `γ₂ = γ₃`, and `γ₃ = [G,γ₂] = [G,γ₃] = γ₄`, so by induction **the lower central series stabilises at γ₂**: `γ₁ ⊃ γ₂ = γ₃ = γ₄ = …`, and every nilpotent quotient `G/γ_k = G/γ₂ = H₁ = Z⁴⊕(Z/2)³` is the abelianization.
+
+**Terminology correction:** this is LCS *stabilisation* (`γ₂ = γ₃`), **not** perfectness (`γ₂ = G`). Perfectness would require `H₁ = 0`, which is false here (`H₁ = Z⁴ ⊕ (Z/2)³`). The correct statement: the **commutator subgroup is perfect-cored in the LCS sense** (`[G,G] = [G,[G,G]]`), i.e. the derived subgroup's own derived series is stationary — do not claim `γ₂ = G`.
+
+**Exact-sequence connection:** from `H₂(G,Z) → Λ²(G_ab) → γ₂/γ₃ → 0`, the vanishing `γ₂/γ₃ = 0` means the Hopf map `H₂ → Λ²(G_ab)` is **surjective**, so `H₂` surjects onto `Z⁶ ⊕ (Z/2)¹⁵`. Therefore the *kernel* of `H₂ → Λ²` (the genuine Schur-multiplier torsion) is a **separate** object from the now-resolved `(Z/2)¹⁵`, and is still the one uncertified group invariant (§23.102 — needs GAP / the word problem).
