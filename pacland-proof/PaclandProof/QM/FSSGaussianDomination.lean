@@ -2514,6 +2514,47 @@ theorem cos_sum_zero_of_ne {N k : ℕ} (hk : 0 < k) (hkN : k < N) :
     simp
   rw [hre, hsum, Complex.zero_re]
 
+/-- **The discrete product-orthogonality.** For `1 ≤ n` and `n+2 < N`, `Σⱼ cos((n+1)θⱼ)cos θⱼ = 0`
+(the product-to-sum `cos a cos b = (cos(a+b)+cos(a−b))/2` plus the general root-of-unity sum
+`cos_sum_zero_of_ne` for the modes `n` and `n+2`). This is the discrete orthogonality that makes the
+Jacobi–Anger sum-over-modes vanish in the thermodynamic limit, together with `bessel_tail_tendsto_zero`
+for the aliasing modes. -/
+theorem cos_mul_cos_sum_zero {N n : ℕ} (hn1 : 0 < n) (hnN : n + 2 < N) :
+    ∑ j : Fin N, Real.cos (2 * Real.pi * ((n + 1 : ℕ) : ℝ) * (j : ℝ) / N) * Real.cos (2 * Real.pi * (j : ℝ) / N) = 0 := by
+  have hprod : ∀ j : Fin N, Real.cos (2 * Real.pi * ((n + 1 : ℕ) : ℝ) * (j : ℝ) / N) * Real.cos (2 * Real.pi * (j : ℝ) / N)
+      = (Real.cos (2 * Real.pi * ((n + 2 : ℕ) : ℝ) * (j : ℝ) / N) + Real.cos (2 * Real.pi * (n : ℝ) * (j : ℝ) / N)) / 2 := by
+    intro j
+    have h1 := Real.cos_add (2 * Real.pi * ((n + 1 : ℕ) : ℝ) * (j : ℝ) / N) (2 * Real.pi * (j : ℝ) / N)
+    have h2 := Real.cos_sub (2 * Real.pi * ((n + 1 : ℕ) : ℝ) * (j : ℝ) / N) (2 * Real.pi * (j : ℝ) / N)
+    -- cos(a+b) + cos(a-b) = 2 cos a cos b, so cos a cos b = (cos(a+b) + cos(a-b))/2
+    -- a + b = 2π(n+1)j/N + 2πj/N = 2π(n+2)j/N
+    -- a - b = 2π(n+1)j/N - 2πj/N = 2πnj/N
+    have hab : 2 * Real.pi * ((n + 1 : ℕ) : ℝ) * (j : ℝ) / N + 2 * Real.pi * (j : ℝ) / N = 2 * Real.pi * ((n + 2 : ℕ) : ℝ) * (j : ℝ) / N := by
+      norm_num [Nat.cast_add]
+      ring
+    have hasub : 2 * Real.pi * ((n + 1 : ℕ) : ℝ) * (j : ℝ) / N - 2 * Real.pi * (j : ℝ) / N = 2 * Real.pi * (n : ℝ) * (j : ℝ) / N := by
+      norm_num [Nat.cast_add]
+      ring
+    rw [hab] at h1
+    rw [hasub] at h2
+    linarith [h1, h2]
+  calc
+    (∑ j : Fin N, Real.cos (2 * Real.pi * ((n + 1 : ℕ) : ℝ) * (j : ℝ) / N) * Real.cos (2 * Real.pi * (j : ℝ) / N))
+      = ∑ j : Fin N, (Real.cos (2 * Real.pi * ((n + 2 : ℕ) : ℝ) * (j : ℝ) / N) + Real.cos (2 * Real.pi * (n : ℝ) * (j : ℝ) / N)) / 2 := by
+          apply Finset.sum_congr rfl
+          intro j _
+          exact hprod j
+    _ = (∑ j : Fin N, Real.cos (2 * Real.pi * ((n + 2 : ℕ) : ℝ) * (j : ℝ) / N) + ∑ j : Fin N, Real.cos (2 * Real.pi * (n : ℝ) * (j : ℝ) / N)) / 2 := by
+          rw [← Finset.sum_div]
+          rw [Finset.sum_add_distrib]
+    _ = 0 := by
+          have h1 : ∑ j : Fin N, Real.cos (2 * Real.pi * ((n + 2 : ℕ) : ℝ) * (j : ℝ) / N) = 0 := by
+            exact cos_sum_zero_of_ne (by omega : 0 < n + 2) (by omega : n + 2 < N)
+          have h2 : ∑ j : Fin N, Real.cos (2 * Real.pi * (n : ℝ) * (j : ℝ) / N) = 0 := by
+            exact cos_sum_zero_of_ne hn1 (by omega : n < N)
+          rw [h1, h2]
+          ring
+
 /-- **The one-step zero-extension isometry** — the ℓ² space on `Fin V` embeds isometrically into
 `Fin (V+1)` by extending by zero on the last coordinate. This is the compression embedding whose
 quadratic-form preservation gives the transfer matrix's volume-monotonicity `λ₁(V) ≤ λ₁(V+1)`. -/
