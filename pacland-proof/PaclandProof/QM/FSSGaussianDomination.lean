@@ -2205,6 +2205,56 @@ theorem meanZero_rayleigh_le_second_of_mixing {m : ℕ} [NeZero m] (T : Matrix (
   exact quadratic_le_second_eigenvalue T hA f
     (meanZero_orthogonal_top_of_mixing T hpos hrow hsymm hA f hmean)
 
+/-- **The second eigenvector of the normalized mixing transfer is mean-zero.** The second
+eigenvector `e₁` is orthogonal to the top eigenvector `e₀` (orthonormality), and `e₀` is the constant
+(`top_eigenvector_constant_of_mixing`), so `e₁` has sum zero. This is the lower-bound ingredient that,
+with `meanZero_rayleigh_le_second_of_mixing`, makes the second eigenvalue the supremum of the mean-zero
+Rayleigh quotient — the fact that yields the interlacing antitone. -/
+theorem second_eigenvector_meanZero_of_mixing {m : ℕ} [NeZero m] (h2 : 1 < m)
+    (T : Matrix (Fin m) (Fin m) ℝ)
+    (hpos : ∀ i j, 0 < T i j) (hrow : ∀ i, ∑ j : Fin m, T i j = 1)
+    (hsymm : ∀ i j, T i j = T j i) (hA : T.IsHermitian) :
+    ∑ i : Fin m, ((Matrix.isSymmetric_toEuclideanLin_iff.mpr hA).eigenvectorBasis
+      finrank_euclideanSpace 1).ofLp i = 0 := by
+  let T' := Matrix.isSymmetric_toEuclideanLin_iff.mpr hA
+  rcases top_eigenvector_constant_of_mixing T hpos hrow hsymm hA with ⟨c, hc⟩
+  have hcne : c ≠ 0 := by
+    intro hc0
+    have hunit : ∑ i : Fin m, ((T'.eigenvectorBasis finrank_euclideanSpace 0).ofLp i) ^ 2 = 1 := by
+      have hinner : inner ℝ (T'.eigenvectorBasis finrank_euclideanSpace 0)
+          (T'.eigenvectorBasis finrank_euclideanSpace 0) = 1 :=
+        OrthonormalBasis.inner_eq_one (T'.eigenvectorBasis finrank_euclideanSpace) 0
+      simpa only [EuclideanSpace.inner_eq_star_dotProduct, dotProduct, pow_two, mul_comm, star_trivial] using hinner
+    have hzero : ∑ i : Fin m, ((T'.eigenvectorBasis finrank_euclideanSpace 0).ofLp i) ^ 2 = 0 := by
+      simp [hc, hc0]
+    linarith
+  have hne : (1 : Fin (Fintype.card (Fin m))) ≠ 0 := by
+    intro h
+    have hval : (1 : Fin (Fintype.card (Fin m))).val = 1 := by
+      simp [Fintype.card_fin, Nat.mod_eq_of_lt h2]
+    have hval0 : (0 : Fin (Fintype.card (Fin m))).val = 0 := by simp
+    have h' := congrArg (fun x : Fin (Fintype.card (Fin m)) => x.val) h
+    rw [hval, hval0] at h'
+    omega
+  have horth : inner ℝ (T'.eigenvectorBasis finrank_euclideanSpace 1)
+      (T'.eigenvectorBasis finrank_euclideanSpace 0) = 0 :=
+    eigenvector_orthogonal T hA 1 0 hne
+  have hsum : c * (∑ i : Fin m, ((T'.eigenvectorBasis finrank_euclideanSpace 1).ofLp i)) = 0 := by
+    calc
+      c * (∑ i : Fin m, ((T'.eigenvectorBasis finrank_euclideanSpace 1).ofLp i))
+          = ∑ i : Fin m, ((T'.eigenvectorBasis finrank_euclideanSpace 1).ofLp i) * c := by
+            rw [Finset.mul_sum]
+            apply Finset.sum_congr rfl
+            intro i _
+            ring
+      _ = inner ℝ (T'.eigenvectorBasis finrank_euclideanSpace 1)
+            (T'.eigenvectorBasis finrank_euclideanSpace 0) := by
+            simp [EuclideanSpace.inner_eq_star_dotProduct, dotProduct, hc, mul_comm]
+      _ = 0 := horth
+  rcases mul_eq_zero.mp hsum with hz | hz
+  · exact False.elim (hcne hz)
+  · exact hz
+
 /-- **The one-step zero-extension isometry** — the ℓ² space on `Fin V` embeds isometrically into
 `Fin (V+1)` by extending by zero on the last coordinate. This is the compression embedding whose
 quadratic-form preservation gives the transfer matrix's volume-monotonicity `λ₁(V) ≤ λ₁(V+1)`. -/
