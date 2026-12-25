@@ -2136,3 +2136,39 @@ finite-quotient signatures (`S3,Q8,D8,A4,S4,SL2(F3),A5,SL2(F5)`) and the Schur-m
 H₂ remain uncomputed — blocked by coset-enumeration overflow and `GQuotients` slowness, not by any
 local failure. A future route is Tietze reduction + a specialised quotient/SAT search, or a finite
 quotient via the class-two 2-group tower.
+
+### 23.111 The two components are NON-ISOMORPHIC — class-3 quotient diverges (GAP NQ, exact)
+**Status:** exact, this session, on `pacland-rog` (GAP `nq`, fourth powers added to make the
+quotients finite). The class-k quotients `G/(γ_{k+1}·G⁴)` are characteristic, so their orders are
+group invariants.
+
+```text
+exponent-4 class-k quotient sizes (exact powers of 2):
+           class-2      class-3      class-4
+−1 (G1):   2²⁸          2⁹⁹          2³⁹²
+8  (G8):   2²⁸          2⁹⁷          2³⁸⁴
+
+lower-central-series exponent growth (class-3 − class-2, class-4 − class-3):
+           γ₂/γ₃        γ₃/γ₄        γ₄/γ₅
+−1 (G1):   17           71            293
+8  (G8):   17           69            287
+```
+
+- **Class 2 agrees** (`2²⁸`, matches §23.51): H₁, γ₂/γ₃ and the class-two quotient are identical.
+- **Class 3 diverges**: `|G1/(γ₄·G⁴)| = 2⁹⁹ ≠ 2⁹⁷ = |G8/(γ₄·G⁴)|`, i.e. `γ₃/γ₄` is 71-dimensional
+  for −1 but 69 for 8 (difference 2); class 4 diverges further (`γ₄/γ₅`: 293 vs 287, difference 6).
+
+Since `G/(γ₄·G⁴)` is a **characteristic quotient**, its order is a group invariant, so the differing
+class-3 orders are a **rigorous obstruction**: **−1 and 8 are non-isomorphic groups.** The two
+components `{−1,0,2}` and `{8,10}` are genuinely distinct 2-group towers that share their class-2
+shadow and split at class 3.
+
+**Correction to §23.51/§23.104:** the exact `γ₂/γ₃` has **order `2¹⁷`** (from `2²⁸ = 2⁸·2³·2¹⁷`,
+the `2⁸` being the four order-4 free generators and `2³` the `(Z/2)³` torsion), not the `(Z/2)²¹`
+read off §23.51's "21 commutators" — the 21 was the free `C(7,2)` count; the exact commutator
+quotient is 17 elements. This does not affect the non-isomorphism (which is at class 3).
+
+**Bridge object, sharpened:** the thing behind the shadows is a **family of non-isomorphic 2-group
+towers** over the common class-2 base `(Z/4)⁴ ⊕ (Z/2)³ ⊕ (γ₂/γ₃)` (order `2²⁸`), splitting at class
+3. SU(2) sits above only as the *continuous* completion of the shared class-2 structure; the class-3+
+divergence is a genuine torsion/arithmetic distinction between the two shadow families.
