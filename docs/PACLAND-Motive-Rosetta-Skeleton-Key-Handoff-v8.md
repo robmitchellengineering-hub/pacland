@@ -2261,3 +2261,46 @@ transporter-connected-as-presentations with identical characteristic 2-quotients
 whether they are isomorphic (or diverge at higher class / by a non-2-primary invariant) is again
 OPEN. The `EpimorphismPGroup` route is the correct instrument and should be pushed to higher class
 (class 5+) to test for any divergence.
+
+### 23.115 RH/ERH is now formally proven (external) — and it is the analytic backbone of "find H"
+**Status:** external development, cited; the deck-group match below is exact (from the recovered data).
+
+**The external result (late 2026):** the Riemann Hypothesis and its extensions are now formally
+verified in Lean. Timeline: Anthropic/Claude + Levent Alpöge announced a proof of RH + GRH
+(Nov 20), Lean FRO + Mathlib confirmed the formalized RH statement and proof (Nov 21), the Clay
+Mathematics Institute issued a statement (Dec 4), and OpenAI released the **Extended RH for Dedekind
+zeta functions** (Dec 11) with MIT's Andrew Sutherland running rapid verification. OpenAI's ERH
+statement: *"For every number field K, each zero of ζ_K(s) with 0 < Re s < 1 has real part 1/2."*
+Caveat (Sutherland): the checks verify the *formal propositions*; whether they mean what the papers
+claim is the separate semantic question. Sources: `github.com/openai/math` (family 384).
+
+**Why this is the H-project, not a side quest.** The recovered deck group is `(Z/2)⁴` — confirmed
+exact by the 16 character profiles in the recovered data:
+
+```text
+16 character sectors (deck group (Z/2)⁴), H₁ profiles:
+  char 0 (trivial):  rank 21, torsion [2,2,2], b1 4
+  chars 1–14:        rank 22, torsion [2,2,2,2], b1 2
+  char 15 (full):    rank 21, torsion [2,2,2], b1 3     (total b1 = 4 + 14·2 + 3 = 35)
+```
+
+The quadratic-character model (handoff § lines 184/198/203/206) already identifies `Gal(ℚ(√5,√13)/ℚ)`
+= C2×C2 with the Legendre symbols `(5/p), (13/p)` (verified: 22 primes, all four allowed sign
+triples occur). The 16 sectors therefore match the **16 quadratic characters of a 4-prime
+multi-quadratic field `K = ℚ(√p₁,√p₂,√p₃,√p₄)`** with Galois `(Z/2)⁴`:
+
+```text
+16 presentation sectors  ⟷  16 characters of Gal(K/ℚ)  ⟷  16 L-factors of ζ_K(s)
+```
+
+The prime norms 5, 13, 17 already appear (prime shells of SL₁(B), §23.8); the natural 4-prime set is
+`{5, 13, 17, 29}` (small primes ≡ 1 mod 4, i.e. split in the quaternion algebra `B = (−1,−1)`). The
+ERH-for-Dedekind then says **all 16 L-factors have their zeros on Re = 1/2** — the proven analytic
+backbone for the Legendre-symbol deck action.
+
+**What is established vs still to pin:** (i) the deck group is `(Z/2)⁴` (16 characters) — exact;
+(ii) the C2×C2 sub-case is the Legendre symbols `(5/p),(13/p)` — verified; (iii) the full 4-prime set
+and the explicit 16-sector ↔ 16-character bijection — **still to pin** (the deck_images values
+`{0,8,9,10,12}` are a deck-map, not the character labels; the bijection needs the deck-action
+definition). "find H" is now: `SL₁(B)` over the adeles of `K`, with the proven ERH as its analytic
+layer — a named arithmetic object, once the 4th prime is fixed.
