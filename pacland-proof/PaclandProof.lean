@@ -159,3 +159,4 @@ import PaclandProof.QM.YMOffDiagonalOSChain
 import PaclandProof.QM.YMElitzur
 import PaclandProof.QM.WightmanAxiomsFull
 import PaclandProof.QM.YMClayComplete
+import PaclandProof.Cayley
