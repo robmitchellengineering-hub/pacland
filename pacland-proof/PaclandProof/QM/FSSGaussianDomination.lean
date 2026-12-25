@@ -1924,6 +1924,69 @@ theorem meanZero_invariant_of_symmetric_rowSum {m : ℕ} (T : Matrix (Fin m) (Fi
     _ = 0 := by
       simpa using hmean
 
+/-- **The spectral decomposition of the quadratic form (no bridge, no reindexing).** For a symmetric
+matrix A, the quadratic form on a Euclidean vector f is the eigenvalue-weighted sum of the squared
+eigenvector coefficients. This is the engine of the Courant-Fischer second-eigenvalue bound. -/
+theorem quadratic_eq_sum_eigenvalues {m : ℕ} (A : Matrix (Fin m) (Fin m) ℝ) (hA : A.IsHermitian)
+    (f : EuclideanSpace ℝ (Fin m)) :
+    inner ℝ f (Matrix.toEuclideanLin A f)
+      = ∑ k : Fin (Fintype.card (Fin m)), hA.eigenvalues₀ k
+          * inner ℝ f ((Matrix.isSymmetric_toEuclideanLin_iff.mpr hA).eigenvectorBasis finrank_euclideanSpace k) ^ 2 := by
+  let T := Matrix.isSymmetric_toEuclideanLin_iff.mpr hA
+  calc
+    inner ℝ f (Matrix.toEuclideanLin A f)
+        = ∑ k : Fin (Fintype.card (Fin m)),
+            inner ℝ f (T.eigenvectorBasis finrank_euclideanSpace k)
+              * inner ℝ (T.eigenvectorBasis finrank_euclideanSpace k) (Matrix.toEuclideanLin A f) := by
+          exact (OrthonormalBasis.sum_inner_mul_inner (T.eigenvectorBasis finrank_euclideanSpace) f (Matrix.toEuclideanLin A f)).symm
+    _ = ∑ k : Fin (Fintype.card (Fin m)),
+            hA.eigenvalues₀ k * inner ℝ f (T.eigenvectorBasis finrank_euclideanSpace k) ^ 2 := by
+          apply Finset.sum_congr rfl
+          intro k _
+          have hself : inner ℝ (T.eigenvectorBasis finrank_euclideanSpace k) (Matrix.toEuclideanLin A f)
+              = inner ℝ (Matrix.toEuclideanLin A (T.eigenvectorBasis finrank_euclideanSpace k)) f := by
+            exact (T (T.eigenvectorBasis finrank_euclideanSpace k) f).symm
+          rw [hself]
+          rw [T.apply_eigenvectorBasis finrank_euclideanSpace k]
+          simp [inner_smul_left, real_inner_comm, Matrix.IsHermitian.eigenvalues₀]
+          ring
+
+/-- **Courant–Fischer (upper half): the second eigenvalue bounds the Rayleigh quotient of a vector
+orthogonal to the top eigenvector.** For a symmetric matrix A, if f is orthogonal to the top
+eigenvector (index 0), then `⟨f, A·f⟩ ≤ eigenvalues₀ 1 · ‖f‖²`. The spectral decomposition gives
+`⟨f, A·f⟩ = Σ λₖ⟨f,eₖ⟩²`, the λ₀ term vanishes by orthogonality, and the sorted eigenvalues give
+`λₖ ≤ λ₁` for `k ≠ 0`. This is the bound that makes the interlacing antitone provable. -/
+theorem quadratic_le_second_eigenvalue {m : ℕ} [NeZero m] (A : Matrix (Fin m) (Fin m) ℝ)
+    (hA : A.IsHermitian) (f : EuclideanSpace ℝ (Fin m))
+    (horth : inner ℝ f ((Matrix.isSymmetric_toEuclideanLin_iff.mpr hA).eigenvectorBasis
+      finrank_euclideanSpace 0) = 0) :
+    inner ℝ f (Matrix.toEuclideanLin A f) ≤ hA.eigenvalues₀ 1 * inner ℝ f f := by
+  let T := Matrix.isSymmetric_toEuclideanLin_iff.mpr hA
+  have hterm : ∀ k : Fin (Fintype.card (Fin m)),
+      hA.eigenvalues₀ k * inner ℝ f (T.eigenvectorBasis finrank_euclideanSpace k) ^ 2
+        ≤ hA.eigenvalues₀ 1 * inner ℝ f (T.eigenvectorBasis finrank_euclideanSpace k) ^ 2 := by
+    intro k
+    by_cases hk : k = 0
+    · subst hk
+      simp [horth]
+    · have hle : hA.eigenvalues₀ k ≤ hA.eigenvalues₀ 1 := by
+        exact hA.eigenvalues₀_antitone (Fin.one_le_of_ne_zero hk)
+      have hnn : 0 ≤ inner ℝ f (T.eigenvectorBasis finrank_euclideanSpace k) ^ 2 := sq_nonneg _
+      exact mul_le_mul_of_nonneg_right hle hnn
+  calc
+    inner ℝ f (Matrix.toEuclideanLin A f)
+        = ∑ k : Fin (Fintype.card (Fin m)),
+            hA.eigenvalues₀ k * inner ℝ f (T.eigenvectorBasis finrank_euclideanSpace k) ^ 2 := by
+          simpa [T] using quadratic_eq_sum_eigenvalues A hA f
+    _ ≤ ∑ k : Fin (Fintype.card (Fin m)),
+            hA.eigenvalues₀ 1 * inner ℝ f (T.eigenvectorBasis finrank_euclideanSpace k) ^ 2 := by
+          exact Finset.sum_le_sum (fun k _ => hterm k)
+    _ = hA.eigenvalues₀ 1 * inner ℝ f f := by
+          rw [← Finset.mul_sum]
+          congr 1
+          simpa [real_inner_comm, pow_two] using
+            (OrthonormalBasis.sum_inner_mul_inner (T.eigenvectorBasis finrank_euclideanSpace) f f)
+
 /-- **The one-step zero-extension isometry** — the ℓ² space on `Fin V` embeds isometrically into
 `Fin (V+1)` by extending by zero on the last coordinate. This is the compression embedding whose
 quadratic-form preservation gives the transfer matrix's volume-monotonicity `λ₁(V) ≤ λ₁(V+1)`. -/
