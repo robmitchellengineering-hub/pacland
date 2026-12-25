@@ -2111,3 +2111,28 @@ forms. The **norm signature** is the next observation, and it eliminates the res
 intersected by the derivation-algebra observation, and the norm observation sends it to `{pt}`.
 The engine now records: (i) dimension, (ii) Lie structure, (iii) the residual ambiguity left by an
 observation, and (iv) the observation that eliminates it.
+
+### 23.110 Cross-component GAP results — H₁ confirmed, H₂/GQuotients not computable (limitations recorded)
+**Status:** exact, this session, run on `pacland-rog` (GAP installed there; studio-linux2 stayed down).
+
+```text
+AbelianInvariants(G1) = [ 0, 0, 0, 0, 2, 2, 2 ]   ⟹  H₁(−1) = Z⁴ ⊕ (Z/2)³
+AbelianInvariants(G8) = [ 0, 0, 0, 0, 2, 2, 2 ]   ⟹  H₁(8)  = Z⁴ ⊕ (Z/2)³
+```
+
+— the abelianization `H₁ = Z⁴⊕(Z/2)³` is now **GAP-confirmed identical** for −1 and 8 (matching the
+sympy result). The two further GAP computations hit real limitations:
+
+- **`AbelianInvariantsMultiplier` (the Schur multiplier H₂)** aborts with *"the coset enumeration has
+  defined more than 4096000 cosets"* — the group is infinite, and GAP's coset-enumeration for the
+  multiplier overflows. So the H₂ torsion is **not** obtainable by this GAP route.
+- **`GQuotients` for S3 (order 6)** does not finish in 120 s on the 25-generator presentation — the
+  enumeration of homomorphisms onto even the smallest nonabelian finite group is too slow for a
+  25-generator, 36-relator presentation (the length-2 relators only reduce it to 23 generators).
+
+So the cross-component identification now rests on: `H₁` identical (GAP-confirmed), `γ₂/γ₃ ≅ (Z/2)²¹`
+/ class-two quotient order 2²⁸ identical (§23.51), and H¹/H²/cup identical through degree 2. The
+finite-quotient signatures (`S3,Q8,D8,A4,S4,SL2(F3),A5,SL2(F5)`) and the Schur-multiplier torsion of
+H₂ remain uncomputed — blocked by coset-enumeration overflow and `GQuotients` slowness, not by any
+local failure. A future route is Tietze reduction + a specialised quotient/SAT search, or a finite
+quotient via the class-two 2-group tower.
