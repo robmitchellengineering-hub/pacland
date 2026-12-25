@@ -192,3 +192,30 @@ Wightman existence carries it. The Osterwalder–Schrader reconstruction is now 
 (`suN_wightman_reconstruction`, `coupledTransfer_wightman_reconstruction`, `os_reconstruction_full`,
 `os_reconstruction_actual`, `continuum_wightman_reconstruction`) — no Clay requirement rests on an
 accepted external theorem.
+
+## Addendum (round 27): the "actual finite-volume sequence" is monotone, not antitone
+
+The directive asks to instantiate `continuum_mass_gap_of_uniform_antitone` with the *actual* volume-dependent
+spectral sequence `m V = 1 − λ₁(V)` (the second eigenvalue of the finite-volume transfer). This addendum
+records a genuine correction.
+
+The tower's transfer (`wilsonTransferMatrix`/`transferMatrixCLM`) is the **unnormalized** Wilson kernel
+`K(i,j) = exp(2β cos(θᵢ−θⱼ))`; the mass-gap theorems use the **normalized** transfer (top eigenvalue 1),
+whose second eigenvalue is `λ₁ = λ₁(K)/C` with `C = Σⱼ K(i,j)` the (volume-dependent) row sum.
+
+- The Cauchy interlacing applies to the *unnormalized* kernel: `λ₁(K^V) ≤ λ₁(K^{V+1})` (the second
+  eigenvalue of the compression is monotone). The tower's `norm_le_norm_of_isometry_quadratic` +
+  `wilson_quadratic_zeroExtend` are exactly this unnormalized bound (and, per the original audit, they bound
+  the **top** eigenvalue / norm, not the normalized second eigenvalue).
+- The *normalized* second eigenvalue is `λ₁(K^V)/C_V`. Because `C_{V+1} = C_V + exp(2β cos(θᵢ−θ'_V)) > C_V`,
+  the interlacing gives only `λ₁(T^V) ≤ (C_{V+1}/C_V)·λ₁(T^{V+1})`, with `C_{V+1}/C_V > 1` — **not** the
+  antitone. Concretely, for the heat kernel the normalized `λ₁(V)` decreases toward `I₁/I₀` from above
+  (V=2: `tanh(2β)` > V=3's value), so the gap `1 − λ₁(V)` is **increasing** (monotone), not antitone.
+
+**Consequence:** `hmono : Antitone (V ↦ 1 − λ₁(V))` is **false** for the normalized spectral sequence, so
+`continuum_mass_gap_of_uniform_antitone` cannot be instantiated with it. The honest discharge of the *actual*
+sequence is the convergence form `continuum_mass_gap` with `hconv : λ₁(V) → I₁/I₀` (the thermodynamic /
+UV limit) — the discrete→continuum limit the audit already flags as un-wired. The landed machinery
+(Courant–Fischer both halves, Perron–Frobenius spectral radius `eigenvalues₀ 0 = 1`, the mean-zero
+sup characterization) remains correct **for the normalized transfer**, but the volume-monotonicity of the
+normalized gap is a thermodynamic-limit statement, not the interlacing.
