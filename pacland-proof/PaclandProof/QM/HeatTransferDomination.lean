@@ -1,4 +1,5 @@
 import Mathlib
+import PaclandProof.QM.FSSGaussianDomination
 
 /-!
 Copyright (c) 2026 Rob Mitchell. All rights reserved.
@@ -74,3 +75,33 @@ theorem heat_transfer_domination_operator
     ∀ f, b * E_L f ≤ E_H f := by
   intro f
   exact le_trans (mul_le_mul_of_nonneg_left (hL f) hb) (hH f)
+
+
+/-- **The operator heat-transfer domination (the spectral lift of `heat_transfer_domination_scalar`).**
+For a Hermitian `C` with non-negative eigenvalues `cᵢ`, the heat semigroup `I − exp(−tC)` dominates
+`b(t)·min(kC, 2)` in form sense: on each eigenspace the scalar core gives
+`1 − exp(−t·cᵢ) ≥ b(t)·min(k·cᵢ, 2)`, and summing over the orthonormal eigenbasis (the spectral
+decomposition `quadratic_eq_sum_eigenvalues`) lifts it to the operator. This is exactly the `hH` input
+of `heat_transfer_domination_operator` — the heat-kernel Dirichlet form dominates `b·min(k·E_C, 2·norm²)`.
+With it, the ONLY remaining input of the H-machinery's `hdom` is the Bourgain–Gamburd bound `hL`. -/
+theorem heat_transfer_domination_spectral
+    {m : ℕ} [NeZero m] (C : Matrix (Fin m) (Fin m) ℝ) (hC : C.IsHermitian) (t k : ℝ)
+    (ht : 0 < t) (hk : 0 < k) (hc : ∀ i, 0 ≤ hC.eigenvalues₀ i) :
+    ∀ f : EuclideanSpace ℝ (Fin m),
+      (∑ i : Fin (Fintype.card (Fin m)),
+        (1 - Real.exp (-(t * hC.eigenvalues₀ i))) * (inner ℝ f ((Matrix.isSymmetric_toEuclideanLin_iff.mpr hC).eigenvectorBasis finrank_euclideanSpace i))^2)
+        ≥ ((1 - Real.exp (-(2 * t / k))) / 2) * (∑ i : Fin (Fintype.card (Fin m)),
+          min (k * hC.eigenvalues₀ i) 2 * (inner ℝ f ((Matrix.isSymmetric_toEuclideanLin_iff.mpr hC).eigenvectorBasis finrank_euclideanSpace i))^2) := by
+  intro f
+  let e := (Matrix.isSymmetric_toEuclideanLin_iff.mpr hC).eigenvectorBasis finrank_euclideanSpace
+  have hper : ∀ i : Fin (Fintype.card (Fin m)),
+      ((1 - Real.exp (-(2 * t / k))) / 2) * min (k * hC.eigenvalues₀ i) 2 * (inner ℝ f (e i))^2
+        ≤ (1 - Real.exp (-(t * hC.eigenvalues₀ i))) * (inner ℝ f (e i))^2 := by
+    intro i
+    have hs := PaclandProof.heat_transfer_domination_scalar (t := t) (c := hC.eigenvalues₀ i) (k := k) ht hk (hc i)
+    exact mul_le_mul_of_nonneg_right hs (sq_nonneg _)
+  have hsum : (∑ i : Fin (Fintype.card (Fin m)), ((1 - Real.exp (-(2 * t / k))) / 2) * (min (k * hC.eigenvalues₀ i) 2 * (inner ℝ f (e i))^2))
+      ≤ ∑ i : Fin (Fintype.card (Fin m)), (1 - Real.exp (-(t * hC.eigenvalues₀ i))) * (inner ℝ f (e i))^2 := by
+    exact Finset.sum_le_sum (fun i _ => by simpa [mul_assoc] using hper i)
+  rw [← Finset.mul_sum] at hsum
+  simpa [e, mul_assoc] using hsum
