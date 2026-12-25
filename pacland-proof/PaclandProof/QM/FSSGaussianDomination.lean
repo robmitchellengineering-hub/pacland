@@ -1870,6 +1870,31 @@ theorem continuum_mass_gap_of_uniform_antitone
   have hconv : Filter.Tendsto m Filter.atTop (nhds Δ) := unique_limit_of_antitone_subseq hmono hsubseq
   exact continuum_mass_gap m Δ A c β huniform hconv hA hc hβ
 
+/-- **Uniqueness of the infinite-volume limit from monotonicity (the MONOTONE half).** A monotone
+(increasing) sequence with a subsequential limit converges to that unique limit — Mathlib's
+`tendsto_iff_tendsto_subseq_of_monotone`. This is the correct companion to `unique_limit_of_antitone_subseq`
+for the actual finite-volume mass sequence, which is monotone (increasing), not antitone. -/
+theorem unique_limit_of_monotone_subseq {m : ℕ → ℝ} {Δ : ℝ}
+    (hmono : Monotone m)
+    (hsubseq : ∃ φ : ℕ → ℕ, StrictMono φ ∧ Filter.Tendsto (fun n => m (φ n)) Filter.atTop (nhds Δ)) :
+    Filter.Tendsto m Filter.atTop (nhds Δ) := by
+  rcases hsubseq with ⟨φ, hφmono, hφconv⟩
+  exact (tendsto_iff_tendsto_subseq_of_monotone hmono hφmono.tendsto_atTop).mpr hφconv
+
+/-- **The mass gap from monotonicity + uniform bound + subsequential existence (the MONOTONE half).**
+If the finite-volume gaps are monotone (increasing), uniformly bounded below by `A·e^(−cβ)`, and have a
+subsequential limit `Δ`, then the continuum mass gap is positive: `0 < Δ`. This is the correct form for
+the actual finite-volume spectral sequence `V ↦ 1 − λ₁(V)`, which is monotone, not antitone. -/
+theorem continuum_mass_gap_of_uniform_monotone
+    (m : ℕ → ℝ) (Δ A c β : ℝ)
+    (hmono : Monotone m)
+    (huniform : ∀ V : ℕ, A * Real.exp (-c * β) ≤ m V)
+    (hsubseq : ∃ φ : ℕ → ℕ, StrictMono φ ∧ Filter.Tendsto (fun n => m (φ n)) Filter.atTop (nhds Δ))
+    (hA : 0 < A) (hc : 0 < c) (hβ : 0 < β) :
+    0 < Δ := by
+  have hconv : Filter.Tendsto m Filter.atTop (nhds Δ) := unique_limit_of_monotone_subseq hmono hsubseq
+  exact continuum_mass_gap m Δ A c β huniform hconv hA hc hβ
+
 /-- **Step 1 (abstract): operator-norm monotonicity under an isometric embedding.** If a symmetric
 operator `T` on `E` embeds isometrically into a symmetric operator `S` on `F` preserving the quadratic form
 (`reApplyInnerSelf`), then `‖T‖ ≤ ‖S‖` — the smaller space's spectral radius does not exceed the larger's.
