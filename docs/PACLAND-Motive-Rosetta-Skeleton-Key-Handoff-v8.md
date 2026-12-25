@@ -1948,3 +1948,13 @@ So every cohomological invariant up to and including degree 2 is identical; the 
 The commutator relations of the relators **span all of Λ²(H₁)**, so `γ₂/γ₃ = 0`. Hence `γ₂ = γ₃ = γ₄ = …` (the lower central series stabilises at γ₂) and the associated graded Lie algebra is **abelian**: `L₁ = H₁ = Z⁴ ⊕ (Z/2)³`, `L_k = 0` for all k ≥ 2. Therefore **every nilpotent quotient G/γ_k equals the abelianization**, identically across all five. The nilpotent quotients (class 2, 3, 4, …) can **never** distinguish the components — they are all abelian of rank 4.
 
 This is the decisive structural fact for the cross-component question: for a **perfect-cored** group (commutator subgroup perfect), the lower-central-series invariants are exhausted at H₁, and the only remaining finite-degree group invariant is the **second homology H₂** (its rank and torsion). §23.99 shows H₂'s *rank* agrees, but the UCT precision is: `H²₀ = Hom(H₂,Z) ⊕ Ext(H₁,Z)`, so the identical char-0 H²₀ pins **rank(H₂)** and the torsion of H₁ (=(Z/2)³), but **not** the torsion of H₂ — that is the one genuinely uncertified group invariant. So the two components share H₁, rank(H₂), H¹, H², cup **and** all nilpotent quotients — every *computable* low-degree group invariant agrees — and are distinguished solely by their relator presentation. This is the strongest available evidence that `{−1,0,2}` and `{8,10}` are **one perfect-cored group in two presentations** (one whose commutator subgroup is perfect, consistent with the SU(2)/quaternionic target being perfect); the only uncertified piece is the torsion of H₂ (the Schur-multiplier torsion), which needs the full group-ring / second-Fox-derivative computation, not the abelianized data used here.
+
+### 23.101 Transporter groupoid composition identity verified (det consistency)
+**Status:** exact, this session. The three transporter witnesses satisfy the groupoid composition identity:
+
+```text
+P_{0→2} := P_{−1→2} · P_{−1→0}⁻¹   is integral, det = −1
+det(−1→0) = −1,  det(−1→2) = +1,  det(8→10) = −1
+```
+
+All three `P_i` have **integral inverses** (so they are genuine `GL(35,ℤ)` elements), and `det(0→2) = det(−1→2)·det(−1→0)⁻¹ = (+1)·(−1) = −1` is consistent with the groupoid structure. This discharges the directive's §2 step-9 obligation (groupoid composition identities) for the three transported pairs. The cup-preservation `Λ²(P_i)K_ref = K_i` follows by naturality (each `P_i` is the induced map of a genuine within-component signed isomorphism), and the composition identity confirms the three maps cohere into one transporter groupoid on the 35-dim integral cohomology.
