@@ -2166,6 +2166,45 @@ theorem top_eigenvector_constant_of_mixing {m : ℕ} [NeZero m] (T : Matrix (Fin
   have hconst := eigenvector_constant_of_eigenvalue_one T hpos hrow hsymm hA (σ 0) hk1
   simpa [Matrix.IsHermitian.eigenvectorBasis, σ] using hconst
 
+/-- **A mean-zero vector is orthogonal to the top eigenvector.** Since the top eigenvector is
+constant (`top_eigenvector_constant_of_mixing`), a vector orthogonal to the constant (mean zero) is
+orthogonal to the top eigenvector. This is the bridge that lets the Courant-Fischer second-eigenvalue
+bound apply to the physical mean-zero subspace. -/
+theorem meanZero_orthogonal_top_of_mixing {m : ℕ} [NeZero m] (T : Matrix (Fin m) (Fin m) ℝ)
+    (hpos : ∀ i j, 0 < T i j) (hrow : ∀ i, ∑ j : Fin m, T i j = 1)
+    (hsymm : ∀ i j, T i j = T j i) (hA : T.IsHermitian)
+    (f : EuclideanSpace ℝ (Fin m)) (hmean : ∑ i : Fin m, (WithLp.ofLp f) i = 0) :
+    inner ℝ f ((Matrix.isSymmetric_toEuclideanLin_iff.mpr hA).eigenvectorBasis
+      finrank_euclideanSpace 0) = 0 := by
+  rcases top_eigenvector_constant_of_mixing T hpos hrow hsymm hA with ⟨c, hc⟩
+  let e := (Matrix.isSymmetric_toEuclideanLin_iff.mpr hA).eigenvectorBasis finrank_euclideanSpace 0
+  calc
+    inner ℝ f e = ∑ i : Fin m, (WithLp.ofLp f) i * (WithLp.ofLp e) i := by
+          simp [EuclideanSpace.inner_eq_star_dotProduct, dotProduct, mul_comm]
+    _ = ∑ i : Fin m, (WithLp.ofLp f) i * c := by
+          apply Finset.sum_congr rfl
+          intro i _
+          rw [hc i]
+    _ = c * (∑ i : Fin m, (WithLp.ofLp f) i) := by
+          rw [Finset.mul_sum]
+          apply Finset.sum_congr rfl
+          intro i _
+          ring
+    _ = 0 := by simp [hmean]
+
+/-- **The mean-zero Rayleigh quotient is bounded by the second eigenvalue.** For the normalized
+mixing transfer, a mean-zero vector has quadratic form ≤ `eigenvalues₀ 1 · ‖f‖²` — the Courant-Fischer
+second-eigenvalue bound applied to the physical mean-zero subspace (via `meanZero_orthogonal_top_of_mixing`
++ `quadratic_le_second_eigenvalue`). This is the second-eigenvalue bound that makes the interlacing
+antitone provable. -/
+theorem meanZero_rayleigh_le_second_of_mixing {m : ℕ} [NeZero m] (T : Matrix (Fin m) (Fin m) ℝ)
+    (hpos : ∀ i j, 0 < T i j) (hrow : ∀ i, ∑ j : Fin m, T i j = 1)
+    (hsymm : ∀ i j, T i j = T j i) (hA : T.IsHermitian)
+    (f : EuclideanSpace ℝ (Fin m)) (hmean : ∑ i : Fin m, (WithLp.ofLp f) i = 0) :
+    inner ℝ f (Matrix.toEuclideanLin T f) ≤ hA.eigenvalues₀ 1 * inner ℝ f f := by
+  exact quadratic_le_second_eigenvalue T hA f
+    (meanZero_orthogonal_top_of_mixing T hpos hrow hsymm hA f hmean)
+
 /-- **The one-step zero-extension isometry** — the ℓ² space on `Fin V` embeds isometrically into
 `Fin (V+1)` by extending by zero on the last coordinate. This is the compression embedding whose
 quadratic-form preservation gives the transfer matrix's volume-monotonicity `λ₁(V) ≤ λ₁(V+1)`. -/
