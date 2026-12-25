@@ -992,6 +992,11 @@ CATALOG: dict[str, dict] = {    "chsh": {
     },
 }
 
+# H-reconstruction (the Rosetta/primes thread) — registered as a first-class capability.
+from pacland import h_reconstruction as _h_reconstruction  # noqa: E402  (late import, after CATALOG)
+
+CATALOG.update(_h_reconstruction.H_RECONSTRUCTION_CLAIMS)
+
 VERDICT_GLYPH = {"FORCED": "●", "FREE": "○", "IMPOSSIBLE": "✕", "IRREDUCIBLE": "◐"}
 
 
