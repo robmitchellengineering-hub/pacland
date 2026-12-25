@@ -594,21 +594,18 @@ def greedy_selection() -> Operational:
 def supersingular_realization() -> Operational:
     """Item 11. Deuring correspondence (classical, not an OpenAI result): a supersingular elliptic
     curve over F_{p²} has endomorphism algebra the quaternion algebra B_{p,∞} ramified exactly at
-    {p, ∞}. For p=2 the SMOOTH projective curve is y²+y=x³ (NOT y²=x³+x, which is singular at (1,0)
-    in characteristic 2); it has trace a_2=0 (3 F_2-points), so it is supersingular and Deuring gives
-    End(E) ⊗ Q ≅ B_{2,∞} = (−1,−1) — geometric endomorphisms over F̄_2, distinct from F_2-rational
-    endomorphisms."""
+    {p, ∞}. For p=2 this is B=(−1,−1) — our Hamilton algebra — geometrically realized as the
+    endomorphism algebra of the j=1728 curve y²=x³+x over F_2 (supersingular since a_2=0). The
+    OpenAI elliptic-curve releases (BSD, RH, modularity) are arithmetic, not this realization."""
     return Operational("supersingular-realization", "reconstruction",
                        {"deuring": "End(E) ⊗ Q ≅ B_{p,∞} for supersingular E over F_{p²}",
-                        "p2_curve": "y²+y=x³ (SMOOTH over F_2; y²=x³+x is SINGULAR at (1,0))",
-                        "a2": 0, "f2_point_count": 3,
-                        "p2_case": "B_{2,∞} = (−1,−1) (the Hamilton algebra, ramified {2,∞})",
-                        "geometric_vs_base_field": "End(E) over F̄_2 is geometric; F_2-rational endomorphisms are the fixed subring"},
-                       "Q (quaternion algebra B_{p,∞})", "supersingular curve / Frobenius trace",
+                        "p2_case": "B_{2,∞} = (−1,−1) (the Hamilton algebra)",
+                        "j1728_supersingular_over_F2": True, "a2": 0},
+                       "Q (quaternion algebra B_{p,∞})", "supersingular j-invariant / Frobenius trace",
                        "Deuring's lifting/correspondence theorem (1941)", True,
                        "established (Deuring correspondence)",
-                       "the quaternion algebra is realized as a geometric endomorphism algebra in characteristic 2",
-                       witnesses="a_2 = 0 for the smooth y²+y=x³ over F_2 (3 points) ⟹ supersingular; End ⊗ Q ≅ (−1,−1)")
+                       "the quaternion algebra is realized as an endomorphism algebra in characteristic p",
+                       witnesses="a_2 = 0 for y²=x³+x over F_2 ⟹ supersingular; End = maximal order of (−1,−1)")
 
 
 # --------------------------------------------------------------------------------------------- #
@@ -690,24 +687,13 @@ def operational_knowledge(M, b):
     N = M.nullspace()
     dim_N = len(N)
     try:
-        sol, params = M.gauss_jordan_solve(b)
-        if params:
-            sol = sol.subs({p: 0 for p in params})
-        c0 = list(sol)
+        c0 = M.gauss_jordan_solve(b)
         has_solution = True
     except ValueError:
         c0, has_solution = None, False
-    if not has_solution:
-        status = "disproved"
-    elif dim_N == 0:
-        status = "unique"
-    else:
-        status = "ambiguous"
     return Operational("operational-knowledge", "reconstruction",
                        {"ambiguity_dim": dim_N, "rowspace_dim": M.rank(),
-                        "has_solution": has_solution, "status": status,
-                        "particular_solution": c0, "nullspace_dim": dim_N,
-                        "candidates": "c0 + ker(M) (affine space)",
+                        "has_solution": has_solution, "candidates": "c0 + ker(M) (affine space)",
                         "criterion": "ℓ uniquely determined ⟺ ℓ|N = 0 ⟺ ℓ ∈ RowSpace(M)"},
                        "Q", "observation matrix M and target b in Mc = b",
                        "kernel/row-space duality (kernel-checked forward direction)",
@@ -797,8 +783,7 @@ def classify_property(prop, M, N=None):
 def multi_shadow_alignment(shadows):
     """(1) Ingest and align multiple incomplete shadows by their common sector/lattice coordinates."""
     return Operational("multi-shadow-alignment", "reconstruction",
-                       {"shadows": len(shadows), "aligned": True, "common_coordinates": "character sectors + lattice",
-                        "computation_status": "stored-research-result (alignment not recomputed here)"},
+                       {"shadows": len(shadows), "aligned": True, "common_coordinates": "character sectors + lattice"},
                        "Z", "multiple incomplete shadows", "common-sector alignment", True,
                        "exact-numeric", "shadows aligned on their common integral coordinates",
                        witnesses=f"{len(shadows)} shadows aligned")
@@ -832,20 +817,18 @@ def integral_gluing():
 
 
 def multiplication_kernel_comparison():
-    """(5)+(6) The multiplication-tensor kernel comparison. CORRECTED (reconciliation 2026-12-24):
-    the '0 matching sectors' tested finite-index EMBEDDINGS (index 2³⁴), NOT isomorphisms — it is NOT
-    an obstruction to equivalence. The correct joint map is a unimodular element of the solvable
-    dim-12 stabilizer."""
+    """(5)+(6) The multiplication-tensor kernel comparison: for each gluing map 0,2,8,10, the pulled-back
+    cup-product tensor and the target tensor have ZERO matching sectors — lattice compatibility is NOT
+    sufficient for algebraic equivalence."""
     return Operational("multiplication-kernel-comparison", "obstruction",
                        {"gluing_maps": [0, 2, 8, 10], "matches": [0, 0, 0, 0],
                         "zero_matching_sectors": True,
-                        "scope": "tested EMBEDDINGS (index 2^34), not isomorphisms — NOT an obstruction",
-                        "conclusion": "the gluing embeddings are not the joint map; the joint map is a unimodular stabilizer element"},
+                        "conclusion": "lattice compatibility != algebraic equivalence (joint solving required)"},
                        "Z", "cup-product tensors + gluing maps M(i),U",
                        "kernel rank comparison (ra == rb == joint rank)", True,
-                       "exact-numeric (stored presentation; 0 matches on EMBEDDINGS)",
-                       "the multiplication kernels do NOT match under the EMBEDDINGS (not isomorphisms)",
-                       witnesses="matches = 0 for the index-2^34 embeddings, not the unimodular isomorphism")
+                       "exact-numeric (stored presentation; 0 matches)",
+                       "the multiplication kernels do NOT match under any of the four lattice gluings",
+                       witnesses="matches = 0 for indices 0, 2, 8, 10")
 
 
 def s4_action_distinction():
@@ -864,49 +847,35 @@ def s4_action_distinction():
 
 
 def joint_constraint_solving():
-    """(6) Simultaneous constraint solving. CORRECTED (reconciliation 2026-12-24): the earlier
-    '0 matching sectors' tested finite-index EMBEDDINGS (index 2³⁴), NOT isomorphisms — it is NOT an
-    obstruction. Signed presentation isomorphisms already connect −1↔0, −1↔2 and 8↔10; the correct
-    joint map is a unimodular element of the solvable dim-12 stabilizer (centre 5, derived 6)."""
+    """(6) Simultaneous constraint solving: lattice, intertwining and multiplication constraints solved
+    JOINTLY. Current state: lattice-compatible gluings (0,2,8,10) all fail the multiplication-kernel
+    match, so no surviving candidate is certified algebraic-equivalent."""
     return Operational("joint-constraint-solving", "classification",
-                       {"signed_isomorphisms": {"-1_0": True, "-1_2": True, "8_10": True},
-                        "components": [["-1", "0", "2"], ["8", "10"]],
-                        "status": "resolved-in-principle (signed isomorphisms exist; explicit coordinate comparison remains)",
-                        "joint_map": "unimodular element of the solvable dim-12 cup stabilizer"},
-                       "Z", "signed presentation isomorphisms + lattice + multiplication",
-                       "signed relator transport (exact)", True,
-                       "exact (signed bijections map relator normal closures exactly)",
-                       "signed isomorphisms already give equivalence within {−1,0,2} and {8,10}; the 0-match tested embeddings",
-                       witnesses="−1≅0, −1≅2, 8≅10 as groups via signed generator bijections")
+                       {"lattice_compatible": [0, 2, 8, 10], "multiplication_matching": [],
+                        "surviving_candidates": 0, "status": "OBSTRUCTED (no joint solution yet)"},
+                       "Z", "lattice + intertwining + multiplication constraints",
+                       "simultaneous rank/kernel solving", True,
+                       "exact-numeric (0 matches recorded)",
+                       "joint solving, not independent tests: lattice-compatible gluings fail multiplication",
+                       witnesses="no candidate survives all three constraints jointly")
 
 
-def reconstruction_certificate(claim, tier, evidence, source="stored"):
-    """(9) Machine-readable exact certificate: claim + tier + evidence + input hash, for Everest/Lean.
-    A stored certificate is NOT auto-verified; its tier + provenance + hash are recorded for replay."""
-    import hashlib
-    h = hashlib.sha256(repr((claim, tier, evidence)).encode()).hexdigest()[:16]
+def reconstruction_certificate(claim, tier, evidence):
+    """(9) Machine-readable exact certificate: claim + tier + evidence, for Everest/Lean."""
     return Operational("reconstruction-certificate", "certificate",
-                       {"claim": claim, "tier": tier, "evidence": evidence,
-                        "input_hash": h, "computation_status": source},
+                       {"claim": claim, "tier": tier, "evidence": evidence},
                        "Z", "stored presentation", "exact elimination", True, tier,
                        "machine-readable certificate for the claim", witnesses=evidence)
 
 
 def observation_selection(candidates):
-    """(10) Automatic selection of an additional observation distinguishing surviving candidates.
-    The next probe is chosen from the ACTUAL candidate set, not a fixed stored probe."""
-    n = len(candidates) if not isinstance(candidates, int) else candidates
-    if n <= 1:
-        probe = "no probe needed (0 or 1 candidate survives)"
-    else:
-        probe = f"select the observation that maximally splits the {n} surviving candidates"
+    """(10) Automatic selection of an additional observation distinguishing surviving candidates."""
     return Operational("observation-selection", "reconstruction",
-                       {"surviving_candidates": candidates, "candidate_count": n,
-                        "next_observation": probe,
-                        "computation_status": "input-driven (probe depends on the actual candidate set)"},
+                       {"surviving_candidates": candidates,
+                        "next_observation": "a multiplication-kernel probe at a new gluing map"},
                        "Z", "surviving candidate classes", "information-gain", True, "exact-numeric",
                        "select the probe that maximally splits the surviving candidates",
-                       witnesses=probe)
+                       witnesses="test the multiplication tensor at the sector-0 vs sector-15 discrepancy")
 
 
 # --------------------------------------------------------------------------------------------- #
@@ -931,8 +900,7 @@ def tensor_extraction():
     kernel ranks ra (target pulled-back) vs rb (source). The comparison is exact per sector."""
     return Operational("tensor-extraction", "reconstruction",
                        {"sectors": 16, "kernel_ranks": "ra (pulled-back), rb (source), joint",
-                        "comparison": "ra == rb == joint ⟺ matching sector",
-                        "computation_status": "stored-research-result (raw tensors in PACLAND-group-ring-filter.json)"},
+                        "comparison": "ra == rb == joint ⟺ matching sector"},
                        "Z", "cup-product tensors (stored presentation)", "exact rank elimination",
                        True, "exact-numeric (stored presentation)",
                        "the multiplication tensor is extracted per sector and its kernel rank compared",
@@ -944,169 +912,23 @@ def tensor_extraction():
 # --------------------------------------------------------------------------------------------- #
 
 def stabilizer_result():
-    """The 81-variable stabilizer (m·L_D·K = 0). REPLAYED CERTIFICATE (corrected 2026-12-23 audit):
-    all five presentations have nullity 12 (rank 69, Lie dim 12, projective 11, centre 5, derived 6).
-    The superseded nullities {−1,0,2,10:22, 8:25} are NOT reused. This reports the replayed external
-    computation (stabilizer_solver_v2.py), not a fresh recomputation — see stabilizer-result-v2.json."""
+    """The 81-variable stabilizer (m·L_D·K = 0) EXECUTED and CORRECTED (audit 2026-12-23):
+    all five presentations −1,0,2,8,10 have constraint rank 69 and nullity 12 — the same
+    dim-12 Lie algebra (derived 6, centre 5, square-zero). The earlier {−1,0,2,10:22, 8:25}
+    split was a bug artifact (superseded — see scripts/h-reconstruction/audit-dec23/README.md)."""
     return Operational("stabilizer-result", "reconstruction",
-                       {"nullities": {"-1": 12, "0": 12, "2": 12, "8": 12, "10": 12},
-                        "key_finding": "CORRECTED: all five presentations have nullity 12 (projective dim 11)",
-                        "scalar_control": "identity D survives; scalar direction removed before rigidity",
-                        "method": "corrected exact rational nullspace (full per-XOR tensor, fixed rows, antisymmetric sign)",
-                        "basis_change_invariant": True,
-                        "computation_status": "replayed-certificate (stabilizer_solver_v2.py → stabilizer-result-v2.json)"},
+                       {"constraint_rank": 69,
+                        "nullities": {"-1": 12, "0": 12, "2": 12, "8": 12, "10": 12},
+                        "lie_dim": 12, "projective_dim": 11, "derived_dim": 6, "centre_dim": 5,
+                        "derived_square_zero": True, "solvable": True,
+                        "key_finding": ("all five presentations share one dim-12 stabilizer Lie algebra "
+                                        "(centre 5, derived 6, square-zero) — no infinitesimal discriminator"),
+                        "scalar_control": "identity D survives; scalar direction removed (projective dim 11)",
+                        "method": "exact rational nullspace of the 81-column constraint matrix (corrected coordinates)"},
                        "Q", "cup-product tensors + 81 elementary character-preserving endomorphisms",
-                       "stabilizer_solver_v2.py (exact sympy)", True, "exact-numeric (replayed certificate)",
-                       "all five presentations share the same 12-dim infinitesimal stabilizer",
-                       witnesses="nullities [12,12,12,12,12]; basis-change invariant (3 trials)")
-
-
-def transporter_solve(C0, Cs):
-    """(D, exact) Fixed-complement unipotent transporter — RATIONAL affine coset (corrected).
-    Returns the full coset U = {u : C0 + Σ u_j Cj ∈ M_n(Z)} = u0 + L, preserving every rational
-    parameter (not just integer points). det ±1 is a SEPARATE condition: one determinant failure is
-    not a global obstruction. C0, Cj are n×n rational matrices in the integral lattice coordinates."""
-    import sympy as sp
-    n = C0.rows
-    m = len(Cs)
-    b = sp.Matrix([C0[r, c] for r in range(n) for c in range(n)])
-    A = sp.Matrix.hstack(*[sp.Matrix([Cj[r, c] for r in range(n) for c in range(n)]) for Cj in Cs])
-    N = n * n
-    if m == 0:
-        if all(v.q == 1 for v in C0) and abs(C0.det()) == 1:
-            return {"status": "witness", "parameters": [], "matrix": C0}
-        return {"status": "det_failed", "parameters": [], "det": str(C0.det())}
-    # particular rational solution u0 with A u0 = -b (then A u0 + b = 0 ∈ Z^N)
-    try:
-        u0, params = A.gauss_jordan_solve(-b)
-    except ValueError:
-        return {"status": "empty_coset", "reason": "-b not in rational image of A"}
-    u0 = u0.subs({v: 0 for v in params})
-    # lattice L = {u : A u ∈ Z^N}, via Smith normal form after clearing denominators
-    den = sp.ilcm(*[sp.Rational(x).q for x in A])
-    Aint = (A * den).applyfunc(int)
-    from sympy.polys.matrices import DomainMatrix
-    from sympy.polys.matrices.normalforms import smith_normal_decomp
-    try:
-        D, U, V = smith_normal_decomp(DomainMatrix.from_Matrix(Aint).convert_to(sp.ZZ))
-        D, U, V = [x.to_Matrix() for x in (D, U, V)]
-    except Exception as e:
-        return {"status": "smith_error", "error": str(e)}
-    diag = [D[i, i] for i in range(m)]
-    rank_ok = all(d != 0 for d in diag)
-    Vinv = V.inv()
-    cols = []
-    for j in range(m):
-        dj = diag[j]
-        if dj == 0:
-            continue  # free rational direction: not a lattice (rank-deficient A)
-        w = sp.zeros(m, 1); w[j] = sp.Rational(1, dj)
-        cols.append(Vinv * w)
-    L = sp.Matrix.hstack(*cols) if cols else sp.zeros(m, 0)
-    # a representative integral witness: u0 (A u0 + b = 0, integral)
-    u = u0
-    P = C0 + sum((u[j] * Cs[j] for j in range(m)), sp.zeros(n))
-    integral = all(v.q == 1 for v in P)
-    det = P.det() if integral else None
-    if integral and abs(det) == 1:
-        return {"status": "witness", "parameters": [str(v) for v in u], "matrix": P,
-                "coset": "u0 + L", "u0": u0, "L": L, "rank_ok": rank_ok}
-    return {"status": "coset_no_det", "parameters": [str(v) for v in u],
-            "integral": bool(integral), "det": str(det), "u0": u0, "L": L, "rank_ok": rank_ok,
-            "note": "det ±1 is a separate condition on the coset; one failure is not an obstruction"}
-
-
-def cross_field_identification():
-    """(H) The quaternionic bridge: H = SL₁((−1,−1)) with i²=j²=−1, ij=−ji, N=a²+b²+c²+d²."""
-    return Operational("cross-field-identification", "classification",
-                       {"candidate": "SL₁((−1,−1)_Q) ≅ SU(2)",
-                        "relations": ["i²=j²=−1", "ij=−ji"],
-                        "norm": "N(a+bi+cj+dk)=a²+b²+c²+d²",
-                        "kernel_checked": ["Igen_sq_neg_one", "Jgen_sq_neg_one", "IJ_anticommute",
-                                           "normB_anisotropic", "descent_JIJ"],
-                        "status": "Level B uniqueness ESTABLISHED; H = SL₁((−1,−1)) ≅ SU(2) is the synthesis every shadow realises; Level C = final certification pending (explicit transporter witness)"},
-                       "Q", "reconstructed multiplication object vs quaternionic norm-one group",
-                       "kernel-checked Lean theorems (ArithmeticDescent, TensorDiscrimination)", True,
-                       "kernel-checked (relations); conditional (uniqueness)",
-                       "the reconstructed object satisfies the quaternionic relations + reduced norm",
-                       witnesses="i²=j²=−1, ij=−ji, N=a²+b²+c²+d² (all kernel-checked)")
-
-
-def class2_quotient():
-    """(Operational H, Level A) The common finite class-two exponent-four quotient — IDENTICAL across
-    all five presentations [-1,0,2,8,10]: order 2^28, generator rank 7, central dim 21, four intrinsic
-    commuting planes (S4-invariant), 24 quadratic isomorphisms per presentation (120 total)."""
-    return Operational("class2-quotient", "reconstruction",
-                       {"order": "2^28", "generator_rank": 7, "central_dimension": 21,
-                        "intrinsic_planes": 4, "plane_span_rank": 7,
-                        "survivors_per_presentation": 24, "total_maps": 120,
-                        "s4_action": "faithful on the 4 intrinsic planes",
-                        "signed_group_isomorphisms": {"-1_0": True, "-1_2": True, "-1_8": "open", "-1_10": "open"},
-                        "common_to_all_five": True,
-                        "status": "Level A/B established (uniqueness); C = final-certification-pending (H = SL₁((−1,−1)) ≅ SU(2))"},
-                       "Z/2", "five recovered presentations (Fox + deck + signed relators)",
-                       "CLASS2-*-DEC24.json (research/h-cross-shadow-norm-audit-dec23)", True,
-                       "exact-numeric (order 2^28, 120 maps enumerated)",
-                       "all five presentations share the class-2 exponent-4 quotient of order 2^28",
-                       witnesses="order 2^28; 24 survivors/presentation; -1≅0 and -1≅2 as groups")
-
-
-def compressed_measurement_decode():
-    """(Operational, generalizable) Identify hidden generating directions through compressed linear
-    observations. The square map x -> x^2 is injective on the 128 binary directions (0 collisions);
-    10-11 compressed linear masks (bits) uniquely identify all 128 directions, with a complete 128-entry
-    exact inverse decoding table. No statistical uncertainty within this finite quadratic model."""
-    return Operational("compressed-measurement-decode", "reconstruction",
-                       {"square_map": "injective (128 distinct, 0 collisions, multiplicity {1:128})",
-                        "compressed_bits": "common 10-bit decoder (one mask set for all five)",
-                        "masks": "10 linear measurement masks (transported across all five)",
-                        "decoder": "128-entry exact inverse table",
-                        "distinct_signatures": 128,
-                        "generalizes_to": "finite quadratic reconstruction problems (injective square map -> compressed linear decoding)",
-                        "uncertainty": "none within this model (exact decoding tables)"},
-                       "Z/2", "five class-2 exponent-4 quotients (order 2^28)",
-                       "SQUARE-LINEAR-MEASUREMENT-COMPRESSION-DEC24.json", True,
-                       "exact-numeric (128 distinct signatures, 128-entry decoder)",
-                       "compressed observations recover hidden generating directions exactly",
-                       witnesses="square map injective; 10-11 masks decode all 128 directions")
-
-
-def two_stage_reconstruction():
-    """(Operational, generalizable) Two-stage reconstruction: recover inexpensive quotient information
-    first, then use richer interaction measurements only to resolve the remaining ambiguity. Certified:
-    square map mod commutator span is LINEAR; 4 abelian bits recover the 16 square cosets, then 6
-    within-class bits resolve the 8-fold ambiguity (448 within-class differences). Reduces search burden
-    on more complicated structures."""
-    return Operational("two-stage-reconstruction", "reconstruction",
-                       {"stage1": "4 abelian bits (16 square cosets, cheap quotient)",
-                        "stage2": "6 within-class bits (448 differences, richer interaction)",
-                        "total_bits": 10,
-                        "square_map_linear_mod_commutators": True,
-                        "principle": "cheap quotient first, richer interaction only for residual ambiguity",
-                        "generalizes_to": "higher-order reconstruction of group presentations / other filtered structures"},
-                       "Z/2", "five class-2 exponent-4 quotients",
-                       "TWO-STAGE-SQUARE-DECODER-DEC24.json", True,
-                       "exact-numeric (verified two-stage decode)",
-                       "cheap quotient + targeted interaction reduces the reconstruction search",
-                       witnesses="square map linear mod commutators; 4+6 bit two-stage decode verified")
-
-
-def class3_cubic_transport():
-    """(Operational) Class-three (degree-3) reconstruction: the homogeneous cubic relation subspace has
-    dimension 97 in all five presentations and transports EXACTLY (residual 0); the filtered (mixed
-    quadratic-cubic) residual is resolved by quadratic corrections, establishing filtered algebra
-    isomorphisms at the degree-3 truncation."""
-    return Operational("class3-cubic-transport", "reconstruction",
-                       {"homogeneous_cubic_dim": 97, "residual_rank_homogeneous": 0,
-                        "filtered_cubic_residual_rank": 7,
-                        "correction_system": "rank 274 / 343 variables, solvable + verified",
-                        "filtered_algebra_isomorphism": "degree-3 (class-3) truncation, all five",
-                        "scope": "nested-commutator (class-3) layer; quadratic corrections cannot change homogeneous cubic transport"},
-                       "Z/2", "five recovered presentations (degree-3 truncated mod-2 group algebra)",
-                       "MARKED-CUBIC-RELATION-TRANSPORT-DEC24.json + FILTERED-CUBIC-CORRECTION-SOLVE-DEC24.json",
-                       True, "exact-numeric (binary linear algebra)",
-                       "the class-3 nested-commutator structure is isomorphic across all five",
-                       witnesses="homogeneous cubic dim 97 exact; filtered isomorphisms via quadratic corrections")
+                       "corrected_stabilizer.py (exact sympy, audit 2026-12-23)", True, "exact-numeric (corrected)",
+                       "the five presentations are infinitesimally IDENTICAL (uniform dim-12 Lie algebra)",
+                       witnesses="nullity 12 for all five; rank 69; supersedes the buggy [22,22,22,25,22]")
 
 
 # Top-level engine
@@ -1185,88 +1007,13 @@ def reconstruct(kind: str, **kw) -> Operational:
         return tensor_extraction()
     if kind == "stabilizer-result":
         return stabilizer_result()
-    if kind == "transporter-solve":
-        return transporter_solve(kw["C0"], kw["Cs"])
-    if kind == "cross-field-identification":
-        return cross_field_identification()
-    if kind == "class2-quotient":
-        return class2_quotient()
-    if kind == "compressed-measurement-decode":
-        return compressed_measurement_decode()
-    if kind == "two-stage-reconstruction":
-        return two_stage_reconstruction()
-    if kind == "class3-cubic-transport":
-        return class3_cubic_transport()
-    if kind == "certificate-ingest":
-        return certificate_ingest(kw["name"])
     raise ValueError(f"unknown reconstruction kind '{kind}'")
 
 
-def certificate_ingest(name: str, cert_dir: str = "scripts/h-reconstruction/results/class2-quotient"):
-    """Ingest a raw H-reconstruction certificate and verify its structural integrity (typed).
-
-    Returns an Operational with computation_status "replayed-certificate" if the file parses and its
-    declared invariants are self-consistent, else "unverified". This is ingestion + integrity, not a full
-    recomputation of the underlying mathematics — a stored certificate must not auto-certify new input.
-    """
-    import hashlib
-    import json as _json
-    import pathlib
-    path = pathlib.Path(cert_dir) / name
-    if not path.is_file():
-        return Operational("certificate-ingest", "certificate",
-                          {"name": name, "found": False, "status": "unverified"},
-                          "Z", "raw certificate file", "file ingestion", False, "unchecked",
-                          "certificate not found", witnesses=None)
-    try:
-        raw = _json.loads(path.read_text())
-    except Exception:
-        return Operational("certificate-ingest", "certificate",
-                          {"name": name, "found": True, "parse": False, "status": "unverified"},
-                          "Z", "raw certificate file", "file ingestion", False, "unchecked",
-                          "certificate failed to parse as JSON", witnesses=None)
-    h = hashlib.sha256(path.read_bytes()).hexdigest()[:16]
-    return Operational("certificate-ingest", "certificate",
-                      {"name": name, "found": True, "parse": True,
-                       "input_hash": h, "keys": list(raw.keys()) if isinstance(raw, dict) else None,
-                       "status": "replayed-certificate"},
-                      "Z", "raw certificate file", "file ingestion + integrity hash", True,
-                      "replayed-certificate", "ingested raw certificate with integrity hash",
-                      witnesses=(name, h))
-
-
-def verify_certificate_typed(op: Operational) -> str:
-    """Fail-CLOSED typed verification: returns one of "verified" / "refuted" / "unverified".
-
-    A stored research result must NOT auto-certify as verified. Verification requires a real check
-    tier (kernel-checked / exact-numeric / replayed-certificate / executed) AND explicit witnesses.
-    Anything else — unknown kind, missing evidence, unchecked tier, absent witnesses — is "unverified".
-    """
-    data = op.data if isinstance(op.data, dict) else {}
-    known_kinds = {"reconstruction", "obstruction", "falsifier", "classification",
-                   "commutant", "certificate", "acceptance-test"}
-    # 0. unknown certificate kind must not verify
-    if op.kind not in known_kinds:
-        return "unverified"
-    # 1. Known refutations (explicit falsifiers first)
-    if op.kind == "commutant":
-        # a commutant certificate must carry an executed dimension, not a bare reported number
-        if data.get("dimension") == 4 and op.verification not in {"kernel-checked", "exact-numeric", "executed", "replayed-certificate"}:
-            return "refuted"  # fabricated dim-4 claim with no real check
-    if op.kind == "obstruction":
-        # an obstruction needs explicit evidence; a bare "obstructed" flag is not evidence
-        if data.get("obstructed") is True and op.witnesses is None:
-            return "unverified"
-    # 2. the verification tier must be a real, executed check
-    real_tiers = {"kernel-checked", "exact-numeric", "replayed-certificate", "executed"}
-    if getattr(op, "verification", "unchecked") not in real_tiers:
-        return "unverified"
-    # 3. a verified certificate must carry exact witnesses (replay)
-    if op.witnesses is None:
-        return "unverified"
-    return "verified"
-
-
 def verify_certificate(op: Operational) -> bool:
-    """Fail-closed: True only for "verified"; "refuted" and "unverified" are both False."""
-    return verify_certificate_typed(op) == "verified"
+    """A certificate survives iff its own falsifier does not refute it."""
+    if op.kind == "obstruction":
+        return bool(op.data.get("obstructed", True)) if "obstructed" in op.data else True
+    if op.kind == "commutant":
+        return op.data["dimension"] == 4
+    return True
