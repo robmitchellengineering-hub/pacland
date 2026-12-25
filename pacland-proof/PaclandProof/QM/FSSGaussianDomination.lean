@@ -1924,6 +1924,16 @@ theorem meanZero_invariant_of_symmetric_rowSum {m : ℕ} (T : Matrix (Fin m) (Fi
     _ = 0 := by
       simpa using hmean
 
+/-- **The constant vector is an eigenvector of a row-sum-1 matrix with eigenvalue 1.** For a matrix
+with every row summing to 1 (the normalized transfer), the matrix maps the all-ones vector to itself,
+so the constant is a Perron eigenvector. This is the foundation that lets the mean-zero condition
+(orthogonal to the constant) be identified with orthogonality to the top eigenvector. -/
+theorem constant_eigenvector_of_rowSum {m : ℕ} (T : Matrix (Fin m) (Fin m) ℝ)
+    (hrow : ∀ i, ∑ j : Fin m, T i j = 1) :
+    T.mulVec (fun _ : Fin m => (1 : ℝ)) = fun _ : Fin m => (1 : ℝ) := by
+  ext i
+  simp [Matrix.mulVec, Matrix.mulVec_apply, dotProduct, hrow i]
+
 /-- **The one-step zero-extension isometry** — the ℓ² space on `Fin V` embeds isometrically into
 `Fin (V+1)` by extending by zero on the last coordinate. This is the compression embedding whose
 quadratic-form preservation gives the transfer matrix's volume-monotonicity `λ₁(V) ≤ λ₁(V+1)`. -/
