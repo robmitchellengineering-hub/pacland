@@ -2449,6 +2449,71 @@ theorem cos_mode_eigenvalue_lt_top {N : ℕ} (hN : 2 ≤ N) (β : ℝ) :
     exact Finset.sum_pos (fun j _ => hKpos j) ⟨j1, Finset.mem_univ j1⟩
   exact (div_lt_one hden_pos).mpr hsum_lt
 
+/-- **The general root-of-unity sum vanishes.** For `0 < k < N`, `Σⱼ cos(2πkj/N) = 0` — the real
+part of the geometric sum of the k-th powers of the N-th roots of unity. This is the DISCRETE
+orthogonality that makes the Jacobi–Anger aliasing terms (modes `n+1 ≥ N`) vanish in the thermodynamic
+limit, together with `bessel_tail_tendsto_zero`. -/
+theorem cos_sum_zero_of_ne {N k : ℕ} (hk : 0 < k) (hkN : k < N) :
+    ∑ j : Fin N, Real.cos (2 * Real.pi * (k : ℝ) * (j : ℝ) / N) = 0 := by
+  let ζ : ℂ := Complex.exp (2 * Real.pi * Complex.I * (k : ℝ) / N)
+  have hζN : ζ ^ N = 1 := by
+    rw [(Complex.exp_nat_mul (2 * Real.pi * Complex.I * (k : ℝ) / N) N).symm]
+    have hdiv : (N : ℂ) * (2 * Real.pi * Complex.I * (k : ℝ) / N) = 2 * Real.pi * Complex.I * (k : ℝ) := by
+      field_simp [show (N : ℂ) ≠ 0 by exact_mod_cast (Nat.ne_of_gt (by omega : 0 < N))]
+    rw [hdiv]
+    have hkint : 2 * Real.pi * Complex.I * (k : ℝ) = ((k : ℤ) : ℂ) * (2 * Real.pi * Complex.I) := by
+      norm_num
+      ring
+    rw [hkint]
+    exact Complex.exp_int_mul_two_pi_mul_I (k : ℤ)
+  have hζne : ζ ≠ 1 := by
+    intro h
+    have hcos : Real.cos (2 * Real.pi * (k : ℝ) / N) = 1 := by
+      have hz := congrArg Complex.re h
+      dsimp [ζ] at hz
+      simp [Complex.exp_re] at hz
+      exact hz
+    have hzero : 2 * Real.pi * (k : ℝ) / N = 0 := by
+      have hlt1 : -(2 * Real.pi) < 2 * Real.pi * (k : ℝ) / N := by
+        have hk' : (0 : ℝ) < (k : ℝ) := by exact_mod_cast hk
+        have hN' : (0 : ℝ) < N := by exact_mod_cast (by omega : 0 < N)
+        have hpos : 0 < 2 * Real.pi * (k : ℝ) / N := by
+          exact div_pos (mul_pos (mul_pos (by norm_num : (0 : ℝ) < 2) Real.pi_pos) hk') hN'
+        linarith [Real.pi_pos]
+      have hlt2 : 2 * Real.pi * (k : ℝ) / N < 2 * Real.pi := by
+        have hNpos : (0 : ℝ) < N := by exact_mod_cast (by omega : 0 < N)
+        have hklt : (k : ℝ) < N := by exact_mod_cast hkN
+        rw [div_lt_iff₀ hNpos]
+        nlinarith [Real.pi_pos, hklt]
+      exact (Real.cos_eq_one_iff_of_lt_of_lt hlt1 hlt2).mp hcos
+    have hkzero : (k : ℝ) = 0 := by
+      have hNpos : (0 : ℝ) < N := by exact_mod_cast (by omega : 0 < N)
+      have h2pk : 2 * Real.pi * (k : ℝ) = 0 := by
+        rcases (div_eq_zero_iff.mp hzero) with h | h
+        · exact h
+        · exact False.elim (hNpos.ne' h)
+      nlinarith [h2pk, Real.pi_pos]
+    have hkpos : (0 : ℝ) < (k : ℝ) := by exact_mod_cast hk
+    linarith
+  have hsum : (∑ j : Fin N, ζ ^ (j : ℕ) : ℂ) = 0 := by
+    have hgeom := geom_sum_eq hζne N
+    rw [hζN] at hgeom
+    simp at hgeom
+    simpa [Fin.sum_univ_eq_sum_range] using hgeom
+  have hre : (∑ j : Fin N, Real.cos (2 * Real.pi * (k : ℝ) * (j : ℝ) / N))
+      = (∑ j : Fin N, ζ ^ (j : ℕ) : ℂ).re := by
+    rw [Complex.re_sum]
+    apply Finset.sum_congr rfl
+    intro j _
+    dsimp [ζ]
+    rw [show (Complex.exp (2 * Real.pi * Complex.I * (k : ℂ) / N)) ^ (j : ℕ) = Complex.exp ((j : ℕ) * (2 * Real.pi * Complex.I * (k : ℂ) / N)) by exact (Complex.exp_nat_mul (2 * Real.pi * Complex.I * (k : ℂ) / N) (j : ℕ)).symm]
+    have harg : ((j : ℕ) : ℂ) * (2 * Real.pi * Complex.I * (k : ℂ) / N) = (2 * Real.pi * (k : ℝ) * (j : ℝ) / N) * Complex.I := by
+      norm_num
+      ring_nf
+    rw [harg, Complex.exp_re]
+    simp
+  rw [hre, hsum, Complex.zero_re]
+
 /-- **The one-step zero-extension isometry** — the ℓ² space on `Fin V` embeds isometrically into
 `Fin (V+1)` by extending by zero on the last coordinate. This is the compression embedding whose
 quadratic-form preservation gives the transfer matrix's volume-monotonicity `λ₁(V) ≤ λ₁(V+1)`. -/
