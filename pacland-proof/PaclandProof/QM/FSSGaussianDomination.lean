@@ -2418,6 +2418,37 @@ theorem cos_sum_zero {N : ℕ} (hN : 2 ≤ N) :
     simp
   rw [hre, hsum, Complex.zero_re]
 
+/-- **The cos mode's eigenvalue is strictly below the top.** For `N ≥ 2`, the weighted average
+`(Σⱼ exp(2β cos θⱼ)·cos θⱼ)/(Σⱼ exp(2β cos θⱼ)) < 1` — since `cos θ ≤ 1` with strict inequality at
+`θ = 2π/N`, the positive weights `exp(2β cos θ) > 0` give a strict weighted average below 1. This is the
+strict-gap half of the Fourier-ordering tie: the cos eigenvalue is not the vacuum. -/
+theorem cos_mode_eigenvalue_lt_top {N : ℕ} (hN : 2 ≤ N) (β : ℝ) :
+    (∑ j : Fin N, Real.exp (2 * β * Real.cos (2 * Real.pi * (j : ℝ) / N)) * Real.cos (2 * Real.pi * (j : ℝ) / N))
+      / (∑ j : Fin N, Real.exp (2 * β * Real.cos (2 * Real.pi * (j : ℝ) / N))) < 1 := by
+  let K : Fin N → ℝ := fun j => Real.exp (2 * β * Real.cos (2 * Real.pi * (j : ℝ) / N))
+  let j1 : Fin N := Fin.mk 1 (by omega)
+  have hKpos : ∀ j, 0 < K j := by intro j; exact Real.exp_pos _
+  have hcos_le : ∀ j, K j * Real.cos (2 * Real.pi * (j : ℝ) / N) ≤ K j := by
+    intro j
+    simpa using mul_le_mul_of_nonneg_left (Real.cos_le_one (2 * Real.pi * (j : ℝ) / N)) (le_of_lt (hKpos j))
+  have hstrict : K j1 * Real.cos (2 * Real.pi * (j1 : ℝ) / N) < K j1 := by
+    have hlt : Real.cos (2 * Real.pi * (1 : ℝ) / N) < 1 := by
+      have hNr : (2 : ℝ) ≤ (N : ℝ) := by exact_mod_cast hN
+      have hNpos' : (0 : ℝ) < N := by exact_mod_cast (by omega : 0 < N)
+      have hle : 2 * Real.pi * (1 : ℝ) / N ≤ Real.pi := by
+        rw [div_le_iff₀ hNpos']
+        nlinarith [hNr, Real.pi_pos]
+      have hpos : 0 < 2 * Real.pi * (1 : ℝ) / N := by positivity
+      have h := Real.cos_lt_cos_of_nonneg_of_le_pi (by norm_num : (0 : ℝ) ≤ 0) hle hpos
+      simpa [Real.cos_zero] using h
+    simpa [j1] using mul_lt_mul_of_pos_left hlt (hKpos j1)
+  have hsum_lt : (∑ j : Fin N, K j * Real.cos (2 * Real.pi * (j : ℝ) / N)) < ∑ j : Fin N, K j := by
+    exact Finset.sum_lt_sum (fun j _ => hcos_le j) (by
+      refine ⟨j1, Finset.mem_univ _, hstrict⟩)
+  have hden_pos : 0 < ∑ j : Fin N, K j := by
+    exact Finset.sum_pos (fun j _ => hKpos j) ⟨j1, Finset.mem_univ j1⟩
+  exact (div_lt_one hden_pos).mpr hsum_lt
+
 /-- **The one-step zero-extension isometry** — the ℓ² space on `Fin V` embeds isometrically into
 `Fin (V+1)` by extending by zero on the last coordinate. This is the compression embedding whose
 quadratic-form preservation gives the transfer matrix's volume-monotonicity `λ₁(V) ≤ λ₁(V+1)`. -/
