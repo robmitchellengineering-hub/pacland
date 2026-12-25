@@ -2304,3 +2304,24 @@ and the explicit 16-sector ↔ 16-character bijection — **still to pin** (the 
 `{0,8,9,10,12}` are a deck-map, not the character labels; the bijection needs the deck-action
 definition). "find H" is now: `SL₁(B)` over the adeles of `K`, with the proven ERH as its analytic
 layer — a named arithmetic object, once the 4th prime is fixed.
+
+### 23.116 Class-5 characteristic p-quotient — still identical across all five (no divergence)
+**Status:** exact, this session (`EpimorphismPGroup`, the characteristic quotient). Extending §23.114:
+
+```text
+characteristic 2-quotients G/(γ_{k+1}·G²) — IDENTICAL across all five (−1,0,2,8,10):
+  class-1   class-2   class-3   class-4   class-5
+  2⁷        2²⁸       2¹¹³      2⁴⁷⁸      2²¹⁸⁷
+
+mod-2 LCS dims d_k = dim(γ_k/γ_{k+1} ⊗ F₂):
+  (7, 21, 85, 365, 1709)     — identical across all five
+```
+
+So through class 5 there is **no divergence** between `{−1,0,2}` and `{8,10}`: every characteristic
+2-quotient computed so far agrees. The group is free pro-2 through class 2 (`d = 7, 21` = the full
+`C(7,2)` exterior square) and has relations from class 3 (`85 < 112` free, deficit 27; class-4
+deficit 223; class-5 deficit 1652 vs free `588, 3361`). The dimension sequence
+`(7, 21, 85, 365, 1709, …)` is the exact fingerprint of the (single, shared) pro-2 completion — a
+candidate new pro-2 group if it matches no known restricted Lie algebra (literature check open).
+The cross-component isomorphism question remains **OPEN**, with the evidence now pointing to a single
+shared pro-2 shadow rather than two distinct ones.
