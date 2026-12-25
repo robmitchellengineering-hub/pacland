@@ -1915,6 +1915,22 @@ theorem sum_ite_castSucc {V : ℕ} (g : Fin (V+1) → ℝ) :
   simp only [Fin.castSucc, Fin.last, Fin.val_last, Fin.val_castSucc]
   simp
 
+/-- The zero-extension on `Fin`: append a zero coordinate. This is the underlying function of the
+`zeroExtendSucc` isometry. -/
+def finZeroExtend {V : ℕ} (f : Fin V → ℝ) : Fin (V+1) → ℝ :=
+  fun i => if h : (i : ℕ) < V then f ⟨i, h⟩ else 0
+
+/-- **The zero-extension preserves mean-zero.** The zero-extension of a mean-zero vector (sum zero)
+has sum zero in the larger space: the appended coordinate is zero, so the total sum is unchanged. This
+is the second half of "`zeroExtendSucc` maps the mean-zero subspace into the mean-zero subspace" — the
+ingredient, with `meanZero_invariant_of_symmetric_rowSum`, that grounds the antitone (interlacing) of
+the finite-volume spectral gap. -/
+theorem finZeroExtend_meanZero {V : ℕ} (f : Fin V → ℝ) (hmean : ∑ i : Fin V, f i = 0) :
+    ∑ i : Fin (V+1), finZeroExtend f i = 0 := by
+  rw [Fin.sum_univ_castSucc]
+  simp [finZeroExtend]
+  exact hmean
+
 /-- **The Wilson quadratic form is preserved by the zero-extension.** -/
 theorem wilson_quadratic_zeroExtend {V : ℕ}
     (θ : Fin V → ℝ) (θ' : Fin (V+1) → ℝ) (β : ℝ)
