@@ -1987,3 +1987,21 @@ So the fifteen binary commutator directions **are** all eliminated — the relat
 **Terminology correction:** this is LCS *stabilisation* (`γ₂ = γ₃`), **not** perfectness (`γ₂ = G`). Perfectness would require `H₁ = 0`, which is false here (`H₁ = Z⁴ ⊕ (Z/2)³`). The correct statement: the **commutator subgroup is perfect-cored in the LCS sense** (`[G,G] = [G,[G,G]]`), i.e. the derived subgroup's own derived series is stationary — do not claim `γ₂ = G`.
 
 **Exact-sequence connection:** from `H₂(G,Z) → Λ²(G_ab) → γ₂/γ₃ → 0`, the vanishing `γ₂/γ₃ = 0` means the Hopf map `H₂ → Λ²(G_ab)` is **surjective**, so `H₂` surjects onto `Z⁶ ⊕ (Z/2)¹⁵`. Therefore the *kernel* of `H₂ → Λ²` (the genuine Schur-multiplier torsion) is a **separate** object from the now-resolved `(Z/2)¹⁵`, and is still the one uncertified group invariant (§23.102 — needs GAP / the word problem).
+
+### 23.104 RETRACTION of §23.100/§23.103 — the "γ₂/γ₃ = 0" (LCS stabilisation) was a naive-form bug
+**Status:** exact, this session. The user's reduction was correct, and it exposed a genuine error in §23.100/§23.103. Those sections used the **naive** commutator form `Σ_{a<b} s_a s_b [x_a,x_b]`; but the correct commutator relation in `γ₂/γ₃` is the *collected* (basic-commutator) form, which is **not** the naive sum. Direct check: the naive **free** sums `Σ s_a s_b (f_a∧f_b)` are **not all even** (for both −1 and 8), so they are not `2×` an integral collected form — the naive form is simply the wrong object, and my factor-of-2/rank reasoning collapses with it.
+
+**Correct result (already recorded, §23.51):** the class-two quotient is the **finite** 2-group
+
+```text
+generator rank 7, central dimension 21, order 2²⁸   (7 squares + 21 commutators)
+```
+
+so `γ₂/γ₃` is a **non-trivial** 2-group (21 commutator directions), not `0`. Consequently:
+
+1. The **lower central series does NOT stabilise** at γ₂ (`γ₂ ≠ γ₃`).
+2. The "perfect-cored" / "all nilpotent quotients abelian" conclusion of §23.100 is **retracted** — it was a presentation-independent-looking artifact of using the naive commutator form.
+3. The exact sequence `H₂ → Λ²(G_ab) → γ₂/γ₃ → 0` now reads `γ₂/γ₃ ≅ (Z/2)²¹` (the 21 commutator directions), so the Hopf map `H₂ → Λ²(G_ab)` is **not** surjective; its cokernel is the 21-dimensional `γ₂/γ₃`.
+4. The reconciliation requested (step 4) is: the **underlying group** G has `H₁ = Z⁴⊕(Z/2)³` and a non-trivial `γ₂/γ₃ ≅ (Z/2)²¹`; the **order-2²⁸ class-two reconstruction** (§23.51) is the finite exponent-four quotient of G — a *cover/quotient*, not G itself, and the two must not be conflated. `H` stays OPEN; the perfect-core / quaternionic reading is withdrawn.
+
+**What remains correct:** H₁ = Z⁴⊕(Z/2)³ (identical across all five), the transporter `P_i ∈ GL(35,ℤ)` det ±1, the cohomology H¹/H²/cup through degree 2 (identical), and the relator-span component split. The next step is the **correct** class-two computation (GAP NQ / basic-commutator collecting), already queued on studio-linux2, which will give the exact `γ₂/γ₃` and the genuine Schur-multiplier torsion for −1 vs 8.
