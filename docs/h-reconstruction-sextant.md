@@ -42,3 +42,5 @@ The catalogue gives the recorded verdict. REPLAYED indicates successful executio
 | universal-h | Open arithmetic identification and uniqueness |
 
 For P₁=G and Pₙ₊₁=Pₙ²[Pₙ,G], the second layer includes squares. The exponent-two quotient instead has order 2⁷. See the [GAP reference](https://docs.gap-system.org/doc/ref/chap47.html#s14).
+
+The [projective replay](../scripts/h-reconstruction/results/deck-prime-bridge/EXCHANGES.md#identifying-the-six-finite-permutation-groups) identifies the norm-5 actions on 13 and 17 as PGL₂. On the trial 29 shell the 5 and 13 moves generate PSL₂ with 12 of the 24 rotations. The 17 moves generate PGL₂ with all 24. These are predicted permutation actions within the calibrated model.

@@ -49,3 +49,22 @@ The four pairs *together* have 91 translates. Their stabilizer inside K equals t
 Take the ordered right action of K on points. For each translated collection F choose the lexicographically first representative r taking the original collection to F. A move m determines the next representative r' and a unique h in the stabilizer with r m = h r'. This gives a local permutation of the four coordinates. Composition follows by cancellation of the intermediate representative. The replay checks all 91 × 6 × 6 = 3,276 two-step paths. Changing representatives changes the local labelling.
 
 The next discriminating observation is an independently specified prime action on the recovered presentation or its cover. Predict its change of collection and the induced deck permutation around closed paths, then compare up to one simultaneous change of labels. Retain central sign data separately. The current calculation does not show that any such measured action coincides with this construction. Universal H remains open.
+
+## Identifying the six finite permutation groups
+
+The norm-5 action on the fourteen norm-13 elements is PGL₂(F₁₃). Its order is 2,184. The index-two subgroup PSL₂(F₁₃) has order 1,092. Likewise, the norm-5 action on the norm-17 shell is PGL₂(F₁₇). This corrects the PSL naming in the early summary of §23.35.
+
+For each target prime p choose u with u² = −1 in Fₚ. Use the matrix with rows (a+ub, c+ud) and (−c+ud, a−ub) for the quaternion (a,b,c,d). Its determinant is the reduced norm. Each element of norm p reduces to a nonzero rank-one matrix. Its column space labels a point of the projective line. The replay verifies that the p+1 elements label distinct points. A generator of another prime norm acts on these lines by its invertible matrix. Right multiplication by an invertible matrix leaves the column space unchanged. The central sign cancels as well. This gives an explicit labelling of each exchange action, checked on every input.
+
+| Acting norm | Target | Group | Order | Rotations in group |
+|---|---|---|---:|---:|
+| 5 | 13 | PGL₂ | 2,184 | 24 |
+| 5 | 17 | PGL₂ | 4,896 | 24 |
+| 13 | 17 | PSL₂ | 2,448 | 24 |
+| 5 | 29 | PSL₂ | 12,180 | 12 |
+| 13 | 29 | PSL₂ | 12,180 | 12 |
+| 17 | 29 | PGL₂ | 24,360 | 24 |
+
+The matrix action places the generated permutations in PGL₂. Counting ordered independent columns and dividing by p−1 scalar choices gives order p(p²−1). Square determinant classes form the subgroup PSL₂ of half that order. In each case exhaustive generation reaches the corresponding bound, so equality follows. Intersections are checked by comparing permutations of the same labelled points.
+
+On the trial 29 shell, both 5 and 13 have square determinant, so combining them still gives only PSL₂. The 17 moves alone recover all of PGL₂ and all 24 rotations. This provides a test of a proposed marked 29 action. It cannot determine whether 29 is the correct fourth prime.

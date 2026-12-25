@@ -42,3 +42,5 @@ class DeckBridgeTest(unittest.TestCase):
         self.assertIn("3276 two-step transports", report)
         self.assertIn("444 engine rows", report)
         self.assertIn("Frames 91 stabilizer 24", report)
+        self.assertIn("29 root 12 PGL 24360", report)
+        self.assertIn("29 root 12 PSL 12180", report)

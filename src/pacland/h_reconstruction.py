@@ -26,7 +26,7 @@ _EXPECTED = {
     "verify.py": "PASS three corrupted maps rejected",
     "integral.py": "PASS all five integral Smith profiles",
     "bridge.py": "PASS index 2 and closure of both orders",
-    "exchange.py": "PASS 8 equivariant maps, 4 onto, one modulo the diagonal, one sparse in marking 0",
+    "exchange.py": "PASS all six projective actions and rotation intersections",
 }
 
 

@@ -277,3 +277,64 @@ for index,q in enumerate(primes):
     if q == 17:
         check_pair_action(table, rotations)
 check_presentation_module()
+
+def projective_model(p, source):
+    """Identify moves by left multiplication on image lines over F_p."""
+    root = next(x for x in range(p) if (x*x+1)%p==0)
+
+    def matrix(q):
+        a,b,c,d = q
+        return ((a+root*b)%p,(c+root*d)%p,(-c+root*d)%p,(a-root*b)%p)
+
+    def line(x,y):
+        assert (x%p,y%p) != (0,0)
+        return (x*pow(y,-1,p)%p, 1) if y%p else (1,0)
+
+    def point(q):
+        a,b,c,d = matrix(q)
+        assert (a*d-b*c)%p == 0
+        return line(a,c) if a or c else line(b,d)
+
+    def compose_matrix(A,B):
+        a,b,c,d = A
+        e,f,g,h = B
+        return tuple(x%p for x in (a*e+b*g,a*f+b*h,c*e+d*g,c*f+d*h))
+
+    images = {b: point(b) for b in shell(p)}
+    assert len(set(images.values())) == p+1
+    moves = []
+    for g in shell(source):
+        a,b,c,d = matrix(g)
+        assert (a*d-b*c)%p == source%p
+        pi = []
+        for q,(x,y) in images.items():
+            assert matrix(multiply(g,q)) == compose_matrix(matrix(g),matrix(q))
+            dest = line(a*x+b*y,c*x+d*y)
+            assert dest == images[table[g,q][0]]
+            pi.append(list(images.values()).index(dest))
+        moves.append(tuple(pi))
+    identity = tuple(range(p+1))
+    generated, todo = {identity}, [identity]
+    while todo:
+        current = todo.pop()
+        for move in moves:
+            t = tuple(move[i] for i in current)
+            if t not in generated:
+                generated.add(t)
+                todo.append(t)
+    shell_points = list(images)
+    subgroup = {tuple(shell_points.index(rot[b]) for b in shell_points)
+                for rot in rotation_map(shell_points).values()}
+    assert len(subgroup) == 24
+    common = len(subgroup & generated)
+    assert common == (12 if p == 29 and source in (5,13) else 24)
+    print("Rotation intersection", source, "acting on",p,common)
+    square = pow(source,(p-1)//2,p)==1
+    assert len(generated) == p*(p*p-1)//(2 if square else 1)
+    print("PASS projective action",p,"root",root,"PSL" if square else "PGL",len(generated))
+
+
+for i,p in enumerate(primes):
+    for source in primes[:i]:
+        projective_model(p, source)
+print("PASS all six projective actions and rotation intersections")
