@@ -56,3 +56,21 @@ theorem heat_transfer_domination_scalar {t c k : ℝ} (ht : 0 < t) (hk : 0 < k) 
     simpa using hres
 
 end PaclandProof
+
+
+/-- **The operator heat-transfer domination (the `hdom` discharge).** If the heat kernel Dirichlet form
+`E_H = I − exp(−tC)` dominates `b·min(k·E_C, 2·norm²)` in form sense (`hH` — the per-eigenspace lift of
+`heat_transfer_domination_scalar` through the Casimir decomposition), and the norm-5 averaging form `E_L`
+satisfies the Bourgain–Gamburd bound `E_L ≤ min(k·E_C, 2·norm²)` (`hL` — the cited arithmetic expansion),
+then `b·E_L ≤ E_H` — the gauge form dominates the arithmetic form by `κ = b(t)`. This is EXACTLY the
+`hdom` input of `QM.poincare_of_ramanujan_gap_domination`, so this theorem turns the two named analytic
+inputs (`hH` the operator scalar-core lift, `hL` the BG bound) into the transport's domination hypothesis.
+The remaining OPEN bits are therefore precisely `hH` and `hL` — nothing else. -/
+theorem heat_transfer_domination_operator
+    {α : Type*} [Fintype α]
+    (E_H E_L E_C norm2 : (α → ℝ) → ℝ) (b k : ℝ) (hb : 0 ≤ b)
+    (hH : ∀ f, b * min (k * E_C f) (2 * norm2 f) ≤ E_H f)
+    (hL : ∀ f, E_L f ≤ min (k * E_C f) (2 * norm2 f)) :
+    ∀ f, b * E_L f ≤ E_H f := by
+  intro f
+  exact le_trans (mul_le_mul_of_nonneg_left (hL f) hb) (hH f)
