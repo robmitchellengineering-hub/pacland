@@ -1,0 +1,13 @@
+{
+  "method": "Complete degree-4 two-sided ideal of the reduced 7-generator presentation (full generator-multiplication closure to degree <=4), over F2",
+  "degree4_words": 2401,
+  "results": [
+    {"index": -1, "homogeneous_relation_rank": 1063, "quotient_dim": 1338},
+    {"index": 0,  "homogeneous_relation_rank": 1063, "quotient_dim": 1338},
+    {"index": 2,  "homogeneous_relation_rank": 1063, "quotient_dim": 1338},
+    {"index": 8,  "homogeneous_relation_rank": 1063, "quotient_dim": 1338},
+    {"index": 10, "homogeneous_relation_rank": 1063, "quotient_dim": 1338}
+  ],
+  "conclusion": "The degree-4 (class-4) homogeneous relation rank is IDENTICAL (1063) across all five presentations, quotient dim 1338. Extends class-3 (dim 97) to class-4. NOTE: an INCOMPLETE (single-generator) ideal gave spurious differing ranks; the full closure gives identical rank 1063.",
+  "H": "OPEN"
+}
