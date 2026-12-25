@@ -2296,6 +2296,31 @@ theorem second_eigenvalue_mem_Icc_of_mixing {m : ℕ} [NeZero m] (h2 : 1 < m) (T
       ((Fintype.equivOfCardEq (Fintype.card_fin (Fintype.card (Fin m)))) 1)
     simpa [Matrix.IsHermitian.eigenvalues] using hle
 
+/-- **The odd part of the Wilson kernel vanishes.** On the cyclic torus (angles odd under negation),
+`Σⱼ exp(2β cos θⱼ)·sin θⱼ = 0` — the kernel is even in `cos` and `sin` is odd, so the paired terms cancel.
+This is the ingredient that makes `cos θ` an eigenvector of the circulant Wilson transfer (the discrete
+spectral identification). -/
+theorem wilson_odd_part_vanishes {N : ℕ} [NeZero N] (θ : ZMod N → ℝ) (β : ℝ)
+    (hoddθ : ∀ j : ZMod N, θ (-j) = -θ j) :
+    ∑ j : ZMod N, Real.exp (2 * β * Real.cos (θ j)) * Real.sin (θ j) = 0 := by
+  let f : ZMod N → ℝ := fun j => Real.exp (2 * β * Real.cos (θ j)) * Real.sin (θ j)
+  have hneg : ∀ j, f (-j) = - f j := by
+    intro j
+    dsimp [f]
+    rw [hoddθ j]
+    simp [Real.cos_neg, Real.sin_neg, mul_comm, mul_assoc]
+  have hsub : (∑ j : ZMod N, f j) = ∑ j : ZMod N, f (-j) := by
+    exact Fintype.sum_equiv (Equiv.neg (G := ZMod N)) (fun j => f j) (fun j => f (-j)) (by intro x; simp)
+  have hzero : (∑ j : ZMod N, f j) = - (∑ j : ZMod N, f j) := by
+    calc
+      (∑ j : ZMod N, f j) = ∑ j : ZMod N, f (-j) := hsub
+      _ = ∑ j : ZMod N, - f j := by
+        apply Finset.sum_congr rfl
+        intro j _
+        exact hneg j
+      _ = - (∑ j : ZMod N, f j) := by rw [Finset.sum_neg_distrib]
+  linarith
+
 /-- **The one-step zero-extension isometry** — the ℓ² space on `Fin V` embeds isometrically into
 `Fin (V+1)` by extending by zero on the last coordinate. This is the compression embedding whose
 quadratic-form preservation gives the transfer matrix's volume-monotonicity `λ₁(V) ≤ λ₁(V+1)`. -/
