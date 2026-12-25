@@ -106,6 +106,78 @@ def split_table():
     return {(a, b): decompose(matmul(B[a], B[b])) for a in range(4) for b in range(4)}
 
 
+def derivation_lie_invariants(mult, n):
+    """Full Lie structure of the derivation algebra: returns
+    (dim, derived_rank, centre_dim, killing_form_det). The bracket is the matrix commutator
+    [D,E] = D∘E − E∘D.  A non-degenerate Killing form (det ≠ 0) ⟹ semisimple (Cartan)."""
+    def idx(a, b):
+        return a * n + b
+    rows = []
+    for i in range(n):
+        for j in range(n):
+            mij = mult[(i, j)]
+            for l in range(n):
+                row = [0] * (n * n)
+                for k in range(n):
+                    row[idx(k, l)] += mij[k]
+                for p in range(n):
+                    row[idx(i, p)] -= mult[(p, j)][l]
+                for q in range(n):
+                    row[idx(j, q)] -= mult[(i, q)][l]
+                rows.append(row)
+    M = s.Matrix(rows)
+    null = M.nullspace()
+    d = len(null)
+    if d == 0:
+        return 0, 0, 0, 0
+    # reshape each null vector to an n×n matrix (a derivation D)
+    Dm = []
+    for k in range(d):
+        v = null[k]
+        mat = s.zeros(n, n)
+        for r in range(n):
+            for c in range(n):
+                mat[r, c] = v[r * n + c]
+        Dm.append(mat)
+    # basis matrix (n^2 × d)
+    Basis = s.Matrix.hstack(*[s.Matrix(n * n, 1, lambda r, c: null[k][r]) for k in range(d)])
+    # derived subalgebra [g,g] = span of all brackets
+    brackets = []
+    for i in range(d):
+        for j in range(d):
+            if i < j:
+                br = Dm[i] * Dm[j] - Dm[j] * Dm[i]
+                brackets.append(s.Matrix(n * n, 1, lambda r, c: br[r // n, r % n]))
+    derived_rank = s.Matrix.hstack(*brackets).rank() if brackets else 0
+    # centre: kernel of the adjoint representation
+    Arows = []
+    for j in range(d):
+        for k in range(d):
+            row = [0] * d
+            for i in range(d):
+                br = Dm[i] * Dm[j] - Dm[j] * Dm[i]
+                coords = Basis.pinv() * s.Matrix(n * n, 1, lambda r, c: br[r // n, r % n])
+                row[i] = s.simplify(coords[k])
+            Arows.append(row)
+    A = s.Matrix(Arows)
+    centre_dim = d - A.rank()
+    # Killing form K_ij = Tr(ad_i ad_j)
+    def adj(i):
+        Ai = s.zeros(d, d)
+        for j in range(d):
+            br = Dm[i] * Dm[j] - Dm[j] * Dm[i]
+            coords = Basis.pinv() * s.Matrix(n * n, 1, lambda r, c: br[r // n, r % n])
+            for k in range(d):
+                Ai[j, k] = s.simplify(coords[k])
+        return Ai
+    K = s.zeros(d, d)
+    for i in range(d):
+        Ai = adj(i)
+        for j in range(d):
+            K[i, j] = (Ai * adj(j)).trace()
+    return d, derived_rank, centre_dim, s.simplify(K.det())
+
+
 def main():
     oct = table_from_mul(omul, 8)
     H = table_from_mul(lambda x, y: qmul(x, y), 4)
@@ -122,6 +194,15 @@ def main():
     print(f"Compact quaternions H:        derivation dim = {d_H}    (expect 3 = so(3))")
     print(f"Split quaternions ≅ M₂(ℝ):    derivation dim = {d_split}  (expect 3 = sl(2,ℝ))")
     print(f"M₂(ℝ):                        derivation dim = {d_M2}    (expect 3 = inner derivs)")
+    print()
+
+    # Full Lie structure of the recovered octonion derivation algebra (G₂ simplicity test)
+    dg, derived, centre, kdet = derivation_lie_invariants(oct, 8)
+    print("=== G₂ simplicity check ===")
+    print(f"dimension        = {dg}")
+    print(f"[g₂,g₂] rank     = {derived}   (perfect ⟺ 14)")
+    print(f"centre Z(g₂)     = {centre}   (centerless ⟺ 0)")
+    print(f"Killing det      = {kdet}   (non-degenerate ⟺ ≠0)")
     print()
 
     # Octonion composition: the norm N(x)=Σx_i² is multiplicative
