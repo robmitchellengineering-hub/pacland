@@ -2321,6 +2321,54 @@ theorem wilson_odd_part_vanishes {N : ℕ} [NeZero N] (θ : ZMod N → ℝ) (β 
       _ = - (∑ j : ZMod N, f j) := by rw [Finset.sum_neg_distrib]
   linarith
 
+/-- **The cos eigenvector relation of the circulant Wilson transfer.** On the cyclic torus, the
+`cos θ` mode is an eigenvector of the Wilson transfer: `Σⱼ exp(2β cos(θᵢ−θⱼ))·cos θⱼ = λ·cos θᵢ` with
+`λ = Σⱼ exp(2β cos θⱼ)·cos θⱼ` (the first Fourier coefficient). Proof: substitute `j ↦ i−j`
+(`Equiv.subLeft`), apply the angle-addition `cos(a−b)`, and the odd part vanishes
+(`wilson_odd_part_vanishes`). This is the DISCRETE spectral identification — the key that makes the
+second eigenvalue the discrete Fourier ratio, whose monotone/Riemann-sum convergence `→ I₁/I₀` is the
+thermodynamic limit. -/
+theorem wilson_transfer_cos_eigenvector {N : ℕ} [NeZero N] (θ : ZMod N → ℝ) (β : ℝ)
+    (hθ : ∀ a b : ZMod N, θ (a + b) = θ a + θ b)
+    (i : ZMod N) :
+    (∑ j : ZMod N, Real.exp (2 * β * Real.cos (θ i - θ j)) * Real.cos (θ j))
+      = (∑ j : ZMod N, Real.exp (2 * β * Real.cos (θ j)) * Real.cos (θ j)) * Real.cos (θ i) := by
+  have h0 : θ 0 = 0 := by
+    have h := hθ 0 0
+    rw [zero_add] at h
+    linarith
+  have hneg : ∀ j : ZMod N, θ (-j) = -θ j := by
+    intro j
+    have h := hθ j (-j)
+    have hj : j + (-j) = 0 := by simp
+    rw [hj, h0] at h
+    linarith
+  have hθsub : ∀ a b : ZMod N, θ (a - b) = θ a - θ b := by
+    intro a b
+    rw [sub_eq_add_neg, hθ a (-b), hneg b]
+    ring
+  have hodd := wilson_odd_part_vanishes θ β hneg
+  calc
+    (∑ j : ZMod N, Real.exp (2 * β * Real.cos (θ i - θ j)) * Real.cos (θ j))
+        = ∑ m : ZMod N, Real.exp (2 * β * Real.cos (θ m)) * Real.cos (θ (i - m)) := by
+          exact Fintype.sum_equiv (Equiv.subLeft i)
+            (fun j => Real.exp (2 * β * Real.cos (θ i - θ j)) * Real.cos (θ j))
+            (fun m => Real.exp (2 * β * Real.cos (θ m)) * Real.cos (θ (i - m)))
+            (by intro j; simp only [Equiv.subLeft_apply]; rw [hθsub i j, sub_sub_cancel])
+    _ = Real.cos (θ i) * (∑ j : ZMod N, Real.exp (2 * β * Real.cos (θ j)) * Real.cos (θ j))
+          + Real.sin (θ i) * (∑ j : ZMod N, Real.exp (2 * β * Real.cos (θ j)) * Real.sin (θ j)) := by
+          rw [show (∑ m : ZMod N, Real.exp (2 * β * Real.cos (θ m)) * Real.cos (θ (i - m)))
+              = ∑ m : ZMod N, Real.exp (2 * β * Real.cos (θ m)) * (Real.cos (θ i) * Real.cos (θ m) + Real.sin (θ i) * Real.sin (θ m)) by
+            apply Finset.sum_congr rfl
+            intro m _
+            rw [hθsub i m, Real.cos_sub]]
+          simp only [mul_add]
+          rw [Finset.sum_add_distrib]
+          congr 1 <;> rw [Finset.mul_sum] <;> apply Finset.sum_congr rfl <;> intro j _ <;> ring
+    _ = (∑ j : ZMod N, Real.exp (2 * β * Real.cos (θ j)) * Real.cos (θ j)) * Real.cos (θ i) := by
+          rw [hodd]
+          ring
+
 /-- **The one-step zero-extension isometry** — the ℓ² space on `Fin V` embeds isometrically into
 `Fin (V+1)` by extending by zero on the last coordinate. This is the compression embedding whose
 quadratic-form preservation gives the transfer matrix's volume-monotonicity `λ₁(V) ≤ λ₁(V+1)`. -/
