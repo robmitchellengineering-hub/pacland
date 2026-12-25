@@ -100,3 +100,48 @@ external" caveat.
 - offDiagonalTorusReduction_false    YMOffDiagonalFinalAssembly.lean:92  the torus shortcut is FALSE (diagonal exp β ≠ 1)
 - traceObservable_diagonal / coupledIntegral_diagonal  YMCoupledTwoPoint.lean  coupled two-point = 4N on the diagonal
 - Su2TorusTruncation (traceObservable_torus, torusSU2Matrix_trace_re)  Su2TorusTruncation.lean  Re Tr(U U⁻¹) = 2 cos on the torus
+
+## The motive / H track — arithmetic ↔ gauge (the Rosetta stone; rungs kernel-checked, H OPEN)
+
+The CROSS-FIELD join: is the arithmetic spectral gap (Frobenius ON the unit circle → RH) and the
+gauge spectral gap (Wilson transfer INSIDE the disk → YM mass gap) the SAME self-adjoint nonnegative
+generator D, via exp(itD) (unitary) / exp(−sD) (contractive)? The rungs below are kernel-checked
+(no sorry/admit/axiom); the operator-level join (the KK-theory functor) is OPEN. Cross-ref
+`docs/PROOF-MAP.md` CHAIN 8 and the Sextant registry entries `motive-spectral-gap` /
+`mass-gap-arithmetic-shadow`.
+
+### Common-generator scalar kernel — MotivicSpectralGap.lean
+- motive_spectral_gap_identification         MotivicSpectralGap.lean:105  the SUBSTANTIVE H (∀ s t x: ‖exp(itx)‖=1 ∧ exp(−sx)≤1 ∧ (exp(−sx)<1 ⟺ 0<x))
+- motive_spectral_gap_identification_holds   MotivicSpectralGap.lean:240  discharges the scalar content of H
+- spectral_radius_lt_one_iff_gap_pos         MotivicSpectralGap.lean:25   the shared kernel (0 < lam ⟺ spectral radius < 1)
+- frobenius_rescaled_on_unit_circle          MotivicSpectralGap.lean:60   ‖α/√q‖ = 1 (arithmetic ON the circle)
+- frobenius_trace_bound_of_det               MotivicSpectralGap.lean:116  α·ᾱ=q ⟹ |α+ᾱ| ≤ 2√q (Hasse–Weil, spectral form)
+- mass_gap_pos_iff_radius_lt_one             MotivicSpectralGap.lean:129  Δ>0 ⟺ λ<1 (the gauge end of H)
+- both_ends_confined_to_unit_disk            MotivicSpectralGap.lean:140  arithmetic ON, gauge INSIDE — the tractable join
+- unitary_realisation_on_circle              MotivicSpectralGap.lean:215  ‖exp(i·t·x)‖ = 1 (arithmetic end)
+- contractive_realisation_inside_disk        MotivicSpectralGap.lean:222  exp(−s·x) ≤ 1 (gauge end, INSIDE)
+- strict_contraction_iff_positive_gap        MotivicSpectralGap.lean:232  exp(−s·x) < 1 ⟺ x > 0 (the gap = vacuum removal)
+
+### Generative law + the blocker — MotivicSpectralGap.lean
+- companion_charpoly                         MotivicSpectralGap.lean:164  C² = a·C − q·I (Cayley–Hamilton)
+- companion_trace_recurrence                 MotivicSpectralGap.lean:174  s_{n+2} = a·s_{n+1} − q·s_n (the recurrence engine)
+- frobenius_companion_trace_sq               MotivicSpectralGap.lean:200  Tr(C²) = a² − 2q
+- elliptic_frobenius_trace_sq_neg            MotivicSpectralGap.lean:207  Tr(C(−3,5)²) = −1 (SIGNED — rejects nonnegative adjacency)
+- phase_ambiguity_obstruction                MotivicSpectralGap.lean:256  D=0 vs D=2π: same exp(iD), different gaps (single unitary ≠ D)
+
+### Relational reconstruction — RelationalReconstruction.lean
+- trace_A_eq_trace_B / trace_A2_eq_trace_B2  RelationalReconstruction.lean:19,:23  same power traces, invisible to the spectrum
+- mixed_word_distinguishes                   RelationalReconstruction.lean:28   tr(A·A)=2 vs tr(A·B)=0 (mixed words recover the algebra)
+- anticommute                                RelationalReconstruction.lean:33   A·B = −B·A
+
+### Arithmetic seed — NumberGeometry.lean
+- card_sq_eq_one_add_legendre                NumberGeometry.lean:427  #points = q + Σχ (the finite seed of the Rosetta trace)
+- zsqrtd_frobenius / zsqrtd_sqrtd_sq         NumberGeometry.lean:116,:109  √d^q ≡ (d/q)·√d (Frobenius = the linking number)
+- goldenRatio_sq / sqrt_five_irrational      NumberGeometry.lean:103,:87   the period of Q(√5)
+
+### OPEN (do not claim H — the operator-level join is unconstructed)
+- The actual Frobenius (shift) and Wilson (transfer) operators are NOT built as exp(itD)/exp(−sD) for
+  one D. The missing operator identity is ‖T(s)(I−P₀)‖ = exp(−s·inf σ(D|ker D⊥)) with P₀ the kernel
+  projection. Arithmetic unitarity alone does not force a positive gap (multiplication by x on L²[0,1]).
+  The absolute-shtuka / spectral-projection route N(E)=τ(1_(0,E](D)) is unformalized (Deninger / Weil
+  flow; Alpöge's shtuka unconfirmed).

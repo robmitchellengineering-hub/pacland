@@ -126,6 +126,45 @@ clay_millennium_final (N L) (hN : 2 ≤ N) (a c β) :
   ∧ (0 < 1 − e^(−N·e^(−cβ)))
 ```
 
+## CHAIN 8 — the motive / H cross-field track (rungs kernel-checked; H OPEN)
+
+NOT part of the mass-gap proof (CHAINS 1–7) — this is the cross-field conjecture that the arithmetic
+spectral gap (Frobenius ON the unit circle) and the gauge spectral gap (Wilson transfer INSIDE the
+disk) are two realisations of ONE self-adjoint nonnegative generator D. It lives in the Sextant
+registry (`motive-spectral-gap`, `mass-gap-arithmetic-shadow`), NOT in the Clay certificate. Legend:
+PROVED = kernel-checked Lean; OPEN = a registered falsifier, not a result.
+
+```
+frobenius_trace_bound_of_det (α·ᾱ=q ⟹ |α+ᾱ| ≤ 2√q)                    [MotivicSpectralGap.lean]
+   → unitary_realisation_on_circle (‖exp(itx)‖=1, arithmetic ON)       [MotivicSpectralGap.lean]
+   → contractive_realisation_inside_disk (exp(−sx)≤1, gauge INSIDE)    [MotivicSpectralGap.lean]
+   → strict_contraction_iff_positive_gap (exp(−sx)<1 ⟺ x>0)            [MotivicSpectralGap.lean]
+   → motive_spectral_gap_identification_holds (the SCALAR common-generator kernel)
+
+companion_charpoly (C²=aC−qI) → companion_trace_recurrence (s_{n+2}=a·s_{n+1}−q·s_n)
+   → frobenius_companion_trace_sq (Tr(C²)=a²−2q) → elliptic_frobenius_trace_sq_neg (Tr(C²)=−1)
+   → phase_ambiguity_obstruction (D=0 vs D=2π: same exp(iD), different gaps)
+
+mixed_word_distinguishes (tr(A·A)=2 vs tr(A·B)=0) + anticommute        [RelationalReconstruction.lean]
+   → individual traces recover the spectrum; mixed words recover the observable algebra
+```
+
+**OPEN residuals (each a registered falsifier — the actual solve, not yet done):**
+
+1. **Operator-level H (the KK-theory functor).** The actual Frobenius (shift) and Wilson (transfer)
+   operators are NOT constructed as exp(itD)/exp(−sD) for one D — only the scalar/eigenvalue content
+   is kernel-checked. The missing rung is the operator identity ‖T(s)(I−P₀)‖ = exp(−s·inf σ(D|ker D⊥)),
+   with P₀ the kernel projection.
+2. **Unitarity alone does not force a positive gap.** Multiplication by x on L²([0,1]) is a
+   unitary-flow counterexample with no spectral gap. A comparison must independently exclude low
+   positive energies. The chord-separation route (PR #742: `chord_le_arc`, `contraction_of_chord_separation`)
+   is the candidate, but an actual arithmetic chord separation δ on the centred Wilson sector is NOT
+   yet supplied.
+3. **The absolute-shtuka / spectral-projection third realisation.** N(E) = τ(1_(0,E](D)) for a
+   faithful finite trace τ vanishes exactly where that spectral projection vanishes; whether arithmetic
+   structure forces a nonzero exclusion interval (Deninger's dynamical systems, absolute shtukas, the
+   Weil flow) is open and unformalized (Alpöge's shtuka definition unconfirmed).
+
 ## THE FULL PICTURE
 
 **Existence** (CHAIN 2) is proved. **Mass gap** (CHAINS 1 + 4 + 5 + 6 + 7) is proved: the finite Casimir gap,

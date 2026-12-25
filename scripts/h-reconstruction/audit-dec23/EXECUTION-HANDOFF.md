@@ -1,0 +1,9 @@
+# Execution handoff — H reconstruction
+Read repository rules and existing FINAL-TRANSPORTER-HANDOFF.md first. Preserve concurrent work.
+All files in this directory are inputs, not automatically certified results.
+1. Replay corrected stabilizer and actual alignment scripts. Verify raw matrices, character dimensions, derived generator identifications and reported ranks. Recompute identity/full/quotient comparisons rather than trusting JSON summaries.
+2. Recover full rational linear families for each admissible character map and derived generator scaling. Fixed normalization is only a restricted search.
+3. Recover exact multiplication matrices in the same coordinates. Start with target 2 as a heuristic, then 8,10,0. Use quadratic_kernel_system.py, quadratic_linear_lift.py and polarized_lift.py. Optimize by character blocks, sparse rational elimination, and incremental rank. Compare row spaces of independent constructions. Record ranks, nullspaces and reproducible logs. Do not interpret a nonzero lifted nullspace as a rank-one solution.
+4. Recover rational r with Z=rr^T and det R !=0. Verify full multiplication equation and marked deck action with tensor_intertwiner_verify.py. If restricted search fails, expand scaling and marking choices. No global obstruction without exhaustive proof.
+5. Recover B_i from edge/HNF and character coordinates modulo coboundaries. Verify integral lattice and gluing. Apply small_transporter.py and affine_congruence.py for fixed complements. Prove full arithmetic group coverage, including components, before claiming global obstruction.
+6. Export four full R and P matrices, quotient maps, lattice bases, exact checks and replay logs or certified obstructions. Update existing registry/proof map; integrate reusable Sextant functionality only after tests. H stays OPEN until justified. Do not conflate simultaneous equivalence of these presentations with uniqueness of an underlying universal object.

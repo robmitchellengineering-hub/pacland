@@ -1,0 +1,28 @@
+{
+ "computation": "81-variable stabilizer (infinitesimal rigidity), m L_D K = 0",
+ "presentations": {
+  "-1": {
+   "rank": 59,
+   "nullity": 22
+  },
+  "0": {
+   "rank": 59,
+   "nullity": 22
+  },
+  "2": {
+   "rank": 59,
+   "nullity": 22
+  },
+  "8": {
+   "rank": 56,
+   "nullity": 25
+  },
+  "10": {
+   "rank": 59,
+   "nullity": 22
+  }
+ },
+ "key_finding": "index 8 has Lie algebra dim 25 vs 22 for the other four \u2014 infinitesimally LESS rigid (3 extra surviving derivations beyond the scalar)",
+ "scalar_control": "identity D survives (nullity >= 1); scalar removed before rigidity interpretation",
+ "note": "exact sympy rational arithmetic; distinguishes index 8 at the infinitesimal level"
+}

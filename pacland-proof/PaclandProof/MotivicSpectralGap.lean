@@ -1,4 +1,6 @@
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.Topology.Algebra.Monoid
 import Mathlib.Data.Matrix.Basic
@@ -154,6 +156,43 @@ theorem trace_sq_eq_closed_walks_two {m : Type*} [Fintype m] [DecidableEq m]
     (A * A).trace = ∑ i, ∑ j, A i j * A j i := by
   simp [Matrix.trace, Matrix.diag, Matrix.mul_apply]
 
+/-- **The generative law (Cayley–Hamilton for the Frobenius companion).** The companion matrix
+`C(a,q) = [[0,−q],[1,a]]` of `X²−aX+q` satisfies `C² = a·C − q·I`. This single relation recursively
+determines every power `Cⁿ` — and hence every power trace `sₙ = Tr(Cⁿ)` via the recurrence
+`s_{n+2} = a·s_{n+1} − q·s_n` (with `s₀ = 2`, `s₁ = a`) — from the two numbers `(a,q)`. This is the
+"shared recurrence engine" of the handoff (§18.1): the *mechanism* that generates all Frobenius power
+traces (including the signed ones of `frobenius_companion_trace_sq`), not an exhaustive catalogue.
+The general Cayley–Hamilton is `Matrix.aeval_self_charpoly`; this is the concrete 2×2 companion case. -/
+theorem companion_charpoly {q a : ℤ} :
+    (!![0, -q; 1, a] : Matrix (Fin 2) (Fin 2) ℤ) * !![0, -q; 1, a]
+      = a • !![0, -q; 1, a] - !![q, 0; 0, q] := by
+  ext i j <;> fin_cases i <;> fin_cases j <;>
+    simp [Fin.sum_univ_two, Matrix.smul_apply, sub_eq_add_neg] <;> ring_nf
+
+/-- **The generative recurrence.** The power traces `sₙ = Tr(Cⁿ)` of the companion satisfy
+`s_{n+2} = a·s_{n+1} − q·s_n` (with `s₀ = 2`, `s₁ = a`) — the single recurrence that GENERATES all
+Frobenius power traces from `(a,q)`, by Cayley–Hamilton (`companion_charpoly`) and trace linearity.
+This is the "shared recurrence engine" (§18.1): the mechanism, not an exhaustive catalogue. -/
+theorem companion_trace_recurrence {q a : ℤ} (n : ℕ) :
+    ((!![0, -q; 1, a] : Matrix (Fin 2) (Fin 2) ℤ) ^ (n + 2)).trace =
+      a * ((!![0, -q; 1, a] : Matrix (Fin 2) (Fin 2) ℤ) ^ (n + 1)).trace
+        - q * ((!![0, -q; 1, a] : Matrix (Fin 2) (Fin 2) ℤ) ^ n).trace := by
+  let C : Matrix (Fin 2) (Fin 2) ℤ := !![0, -q; 1, a]
+  have hC : C * C = a • C - q • (1 : Matrix (Fin 2) (Fin 2) ℤ) := by
+    have h := companion_charpoly (q := q) (a := a)
+    have hq : !![q, 0; 0, q] = q • (1 : Matrix (Fin 2) (Fin 2) ℤ) := by
+      ext i j <;> fin_cases i <;> fin_cases j <;> simp [Matrix.smul_apply]
+    simpa [C, hq] using h
+  calc
+    (C ^ (n + 2)).trace = (C ^ n * C ^ 2).trace := by rw [pow_add]
+    _ = (C ^ n * (a • C - q • (1 : Matrix (Fin 2) (Fin 2) ℤ))).trace := by
+        rw [pow_two, hC]
+    _ = (a • C ^ (n + 1) - q • C ^ n).trace := by
+        rw [mul_sub, Matrix.mul_smul, Matrix.mul_smul, pow_succ, mul_one]
+    _ = a * (C ^ (n + 1)).trace - q * (C ^ n).trace := by
+        rw [Matrix.trace_sub, Matrix.trace_smul, Matrix.trace_smul]
+        rfl
+
 /-- **The signed-trace obstruction (the graded correction to the shift).** The Frobenius companion
 matrix `C(a,q) = [[0,−q],[1,a]]` of `X²−aX+q` has `Tr(C²) = a²−2q`. For the elliptic curve
 `y² = x³+x+1` over `F₅` (`a₅ = −3`, `q = 5`), this is `−1 < 0`. A nonnegative (ℕ-valued) adjacency
@@ -208,5 +247,107 @@ theorem motive_spectral_gap_identification_holds :
   · intro hx
     exact contractive_realisation_inside_disk (le_of_lt hs) hx
   · exact strict_contraction_iff_positive_gap hs
+
+/-- **The phase ambiguity — the obstruction to the decisive test.** Two generators `D = 0` and
+`D = 2π` give the **same** unitary realisation `exp(iD) = 1`, but **different** contractions:
+`exp(−s·0) = 1` (no gap) while `exp(−s·2π) < 1` for `s > 0` (positive gap). So a single Frobenius
+(a single unitary) does NOT determine the gauge gap — the common-generator model needs a full
+one-parameter unitary group or a canonical spectral lift plus a physical time scale, which the
+arithmetic data does not supply. This is the exact reason a transferred gap bound (the decisive test)
+is not discharged by the scalar kernel alone. -/
+theorem phase_ambiguity_obstruction (s : ℝ) (hs : 0 < s) :
+    Complex.exp (↑(0 : ℝ) * Complex.I) = Complex.exp (↑(2 * Real.pi) * Complex.I) ∧
+    Real.exp (-(s * 0)) = 1 ∧ Real.exp (-(s * (2 * Real.pi))) < 1 := by
+  constructor
+  · simp [Complex.exp_two_pi_mul_I]
+  · constructor
+    · simp
+    · rw [Real.exp_lt_one_iff]
+      nlinarith [hs, Real.pi_pos]
+
+/-- **The branch-independent chord inequality (`chord ≤ arc`).** The chord distance of the unitary
+`exp(i·t·x)` from `1` is `2|sin(t·x/2)|`, which is at most the arc length `|t|·|x|`. This is the
+phase-INDEPENDENT kernel that sidesteps `phase_ambiguity_obstruction`: it does not choose a lift or
+a generator, so it converts an arithmetic chord separation from `1` into a spectral lower bound
+(§22.2 of the handoff). -/
+theorem chord_le_arc {t x : ℝ} :
+    ‖Complex.exp (↑(t*x) * Complex.I) - 1‖ ≤ |t| * |x| := by
+  rw [Complex.exp_mul_I]
+  rw [← Complex.ofReal_cos (t*x), ← Complex.ofReal_sin (t*x)]
+  let z : ℂ := (↑(Real.cos (t*x)) : ℂ) + (↑(Real.sin (t*x)) : ℂ) * Complex.I - 1
+  have hns : Complex.normSq z = (Real.cos (t*x) - 1)^2 + (Real.sin (t*x))^2 := by
+    rw [Complex.normSq_apply]
+    simp only [z, Complex.add_re, Complex.add_im, Complex.sub_re, Complex.sub_im,
+      Complex.ofReal_re, Complex.ofReal_im, Complex.mul_re, Complex.mul_im,
+      Complex.I_re, Complex.I_im, Complex.one_re, Complex.one_im]
+    ring
+  have hhalf : (Real.cos (t*x) - 1)^2 + (Real.sin (t*x))^2 = (2 * |Real.sin (t*x/2)|)^2 := by
+    have hcos : Real.cos (t*x) = 1 - 2 * Real.sin (t*x/2)^2 := by
+      have h1 := Real.cos_two_mul (t*x/2)
+      have h2 := Real.cos_sq_add_sin_sq (t*x/2)
+      have h3 : Real.cos (t*x) = Real.cos (2 * (t*x/2)) := by congr 1; ring
+      rw [h3, h1]
+      nlinarith
+    have hsin : Real.sin (t*x) = 2 * Real.sin (t*x/2) * Real.cos (t*x/2) := by
+      have h1 := Real.sin_two_mul (t*x/2)
+      have h3 : Real.sin (t*x) = Real.sin (2 * (t*x/2)) := by congr 1; ring
+      rw [h3, h1]
+    rw [hcos, hsin]
+    have h := Real.cos_sq_add_sin_sq (t*x/2)
+    nlinarith [sq_abs (Real.sin (t*x/2))]
+  have hle : 2 * |Real.sin (t*x/2)| ≤ |t| * |x| := by
+    have h1 : |Real.sin (t*x/2)| ≤ |t*x/2| := Real.abs_sin_le_abs
+    have h2 : 2 * |t*x/2| = |t| * |x| := by
+      rw [abs_div, abs_of_nonneg (by norm_num : (0:ℝ) ≤ 2), abs_mul]
+      field_simp
+    nlinarith [h1, h2]
+  have hz : |‖z‖| = ‖z‖ := abs_of_nonneg (norm_nonneg z)
+  have ht : |(|t| * |x|)| = |t| * |x| := abs_of_nonneg (mul_nonneg (abs_nonneg t) (abs_nonneg x))
+  rw [← hz, ← ht]
+  rw [← sq_le_sq]
+  rw [← Complex.normSq_eq_norm_sq, hns, hhalf]
+  nlinarith [hle, mul_nonneg (by norm_num : (0:ℝ) ≤ 2) (abs_nonneg (Real.sin (t*x/2)))]
+
+/-- **The contraction transfer (the decisive-test consequence).** If the arithmetic chord separation
+from `1` is at least `δ` (i.e. `δ ≤ ‖exp(i·t·x) − 1‖`), then `chord_le_arc` forces `x ≥ δ/t`, so the
+gauge contraction satisfies `exp(−s·x) ≤ exp(−s·δ/t)` for `s > 0`, `t > 0`. This is the §22.2
+branch-independent route: a chord separation (phase-free) transfers to a quantitative contraction,
+without choosing a generator or assuming a unique lift. Conditional: it needs an arithmetic chord
+separation on the actual centred sector, which is not supplied here. -/
+theorem contraction_of_chord_separation {s t x δ : ℝ} (hs : 0 < s) (ht : 0 < t) (hx : 0 ≤ x)
+    (hδ : δ ≤ ‖Complex.exp (↑(t*x) * Complex.I) - 1‖) :
+    Real.exp (-(s * x)) ≤ Real.exp (-(s * (δ / t))) := by
+  have hchord := chord_le_arc (t := t) (x := x)
+  have hchord' : ‖Complex.exp (↑(t*x) * Complex.I) - 1‖ ≤ t * x := by
+    simpa [abs_of_nonneg (le_of_lt ht), abs_of_nonneg hx] using hchord
+  have hδtx : δ ≤ t * x := le_trans hδ hchord'
+  have hδxt : δ ≤ x * t := by simpa [mul_comm] using hδtx
+  have hxδ : δ / t ≤ x := (div_le_iff₀ ht).mpr hδxt
+  have hneg : -(s * x) ≤ -(s * (δ / t)) := by nlinarith [hxδ, hs]
+  exact (Real.exp_le_exp.mpr hneg)
+
+/-- **The weighted defect (the §22.4 family generalization).** For a finite family of compatible
+unitaries `exp(i·t_j·x)` with nonnegative weights `w_j`, the weighted defect
+`K(x) = Σ_j w_j·‖exp(i·t_j·x) − 1‖²` obeys `K(x) ≤ (Σ_j w_j·t_j²)·x²` — a quadratic-form bound
+obtained by summing the per-term `chord_le_arc`. So a family of partial views constrains the spectral
+value `x` even where a single unitary does not. (This does NOT by itself escape the Sato–Tate
+falsifier of §23.4: for Frobenius powers the weighted defect is still `∝ θ²`, so it is not uniformly
+bounded away from 0 as `θ → 0`.) -/
+theorem weighted_defect_le {ι : Type*} [Fintype ι] (w t : ι → ℝ) (x : ℝ) (hw : ∀ j, 0 ≤ w j) :
+    (∑ j, w j * ‖Complex.exp (↑(t j * x) * Complex.I) - 1‖^2) ≤ (∑ j, w j * (t j)^2) * x^2 := by
+  have hchord : ∀ j, ‖Complex.exp (↑(t j * x) * Complex.I) - 1‖^2 ≤ (t j)^2 * x^2 := by
+    intro j
+    have h := chord_le_arc (t := t j) (x := x)
+    have hsq : ‖Complex.exp (↑(t j * x) * Complex.I) - 1‖^2 ≤ (|t j| * |x|)^2 := by
+      nlinarith [h, norm_nonneg (Complex.exp (↑(t j * x) * Complex.I) - 1),
+        mul_nonneg (abs_nonneg (t j)) (abs_nonneg x)]
+    simpa [sq_abs, mul_pow] using hsq
+  calc
+    (∑ j, w j * ‖Complex.exp (↑(t j * x) * Complex.I) - 1‖^2)
+        ≤ ∑ j, w j * ((t j)^2 * x^2) := by
+          exact Finset.sum_le_sum (fun j _ => mul_le_mul_of_nonneg_left (hchord j) (hw j))
+    _ = (∑ j, w j * (t j)^2) * x^2 := by
+          rw [Finset.sum_mul]
+          simp [mul_assoc, mul_left_comm, mul_comm]
 
 end PaclandProof
