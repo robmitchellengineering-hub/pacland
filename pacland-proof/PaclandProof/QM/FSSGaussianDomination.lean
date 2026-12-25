@@ -1924,6 +1924,21 @@ theorem meanZero_invariant_of_symmetric_rowSum {m : ℕ} (T : Matrix (Fin m) (Fi
     _ = 0 := by
       simpa using hmean
 
+/-- The mean-zero projection: subtract the mean, `P f = f − (mean f)·1`. This is the projection onto
+the mean-zero subspace `{f | ∑ f = 0}`, the object whose composition with the transfer gives the
+second eigenvalue (`‖P·T·P‖ = λ₁`). -/
+def meanZeroProjection {m : ℕ} [NeZero m] (f : Fin m → ℝ) : Fin m → ℝ :=
+  fun i => f i - (∑ j : Fin m, f j) / m
+
+/-- **The mean-zero projection maps every vector to a mean-zero vector.** `∑ (P f) = ∑ f − m·(mean f) = 0`.
+This is the defining property of the projection, the ingredient for `‖P·T·P‖ = λ₁`. -/
+theorem meanZeroProjection_meanZero {m : ℕ} [NeZero m] (f : Fin m → ℝ) :
+    ∑ i : Fin m, meanZeroProjection f i = 0 := by
+  simp [meanZeroProjection, Finset.sum_sub_distrib, Finset.sum_const, nsmul_eq_mul]
+  have hm : (m : ℝ) ≠ 0 := by exact_mod_cast (Nat.ne_of_gt (Nat.pos_of_neZero m))
+  field_simp [hm]
+  ring
+
 /-- **The one-step zero-extension isometry** — the ℓ² space on `Fin V` embeds isometrically into
 `Fin (V+1)` by extending by zero on the last coordinate. This is the compression embedding whose
 quadratic-form preservation gives the transfer matrix's volume-monotonicity `λ₁(V) ≤ λ₁(V+1)`. -/
