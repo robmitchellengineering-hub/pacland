@@ -1924,6 +1924,26 @@ theorem meanZero_invariant_of_symmetric_rowSum {m : ℕ} (T : Matrix (Fin m) (Fi
     _ = 0 := by
       simpa using hmean
 
+/-- **1 is an eigenvalue of a row-sum-1 matrix.** The constant vector is a nonzero eigenvector with
+eigenvalue 1 (`constant_eigenvector_of_rowSum`), so `HasEigenvalue (toLin' T) 1`. This is the lower half
+of the Perron-Frobenius spectral-radius fact — the ingredient that makes the sorted top eigenvalue
+`eigenvalues₀ 0` equal to 1 (together with `eigenvalues_le_one_of_mixing`). -/
+theorem one_is_eigenvalue_of_rowSum {m : ℕ} [NeZero m] (T : Matrix (Fin m) (Fin m) ℝ)
+    (hrow : ∀ i, ∑ j : Fin m, T i j = 1) :
+    Module.End.HasEigenvalue (Matrix.toLin' T) 1 := by
+  have hsmul : Matrix.toLin' T (fun _ : Fin m => (1 : ℝ)) = (1 : ℝ) • (fun _ : Fin m => (1 : ℝ)) := by
+    rw [Matrix.toLin'_apply]
+    simp only [one_smul]
+    ext i
+    simp [Matrix.mulVec, Matrix.mulVec_apply, dotProduct, hrow]
+  have hmem : (fun _ : Fin m => (1 : ℝ)) ∈ Module.End.eigenspace (Matrix.toLin' T) 1 := by
+    exact Module.End.mem_eigenspace_iff.mpr hsmul
+  have hne : (fun _ : Fin m => (1 : ℝ)) ≠ 0 := by
+    intro hz
+    have hzz := congrArg (fun f : Fin m → ℝ => f 0) hz
+    norm_num at hzz
+  exact Module.End.hasEigenvalue_of_hasEigenvector (Module.End.hasEigenvector_iff.mpr ⟨hmem, hne⟩)
+
 /-- **The one-step zero-extension isometry** — the ℓ² space on `Fin V` embeds isometrically into
 `Fin (V+1)` by extending by zero on the last coordinate. This is the compression embedding whose
 quadratic-form preservation gives the transfer matrix's volume-monotonicity `λ₁(V) ≤ λ₁(V+1)`. -/
