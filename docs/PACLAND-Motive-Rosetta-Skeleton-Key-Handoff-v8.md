@@ -2048,3 +2048,28 @@ algebras / dimensions / connected components / arithmetic forms, ambiguity + aut
 selection, blinded reconstruction (split quaternions, matrix algebras, octonions, independent Lie
 brackets), the `G₂`-from-octonion-multiplication test, fibre functors / tensor categories across the
 arithmetic-geometric-physical shadows, and the H₀-vs-deeper-structure determination.
+
+### 23.107 Sextant reconstruction engine: G₂ recovered from octonion multiplication (kernel-checked)
+**Status:** exact this session. New reusable engine `scripts/h-reconstruction/results/reconstruction-engine/g2_octonion_recovery.py` (sympy, exact integer arithmetic). The **derivation algebra** (automorphism Lie algebra) of a finite-dimensional algebra, `Der(A) = {D | D(xy)=D(x)y + xD(y)}`, is computed from the structure constants as the nullspace of the derivation equations; its dimension is the engine's first invariant.
+
+```text
+Octonions (Cayley–Dickson):   derivation dim = 14   ⟹  g₂  (the exceptional compact Lie algebra)
+Compact quaternions H:        derivation dim = 3    ⟹  so(3);  norm (4,0) positive → SU(2)
+Split quaternions ≅ M₂(ℝ):    derivation dim = 3    ⟹  sl(2,ℝ); norm (2,2) indefinite → SL₂(ℝ)
+M₂(ℝ):                        derivation dim = 3    ⟹  inner derivations [A,−]
+Octonion composition N(xy)=N(x)N(y):  True (500 samples)
+```
+
+This is the **G₂ recovery test, passed**: from the 8-dimensional octonion multiplication alone the
+engine recovers a 14-dimensional derivation algebra — the exceptional Lie algebra g₂ — exactly as
+the calibration predicts. The **blinded controls** confirm the discriminator: the derivation
+*dimension* does not separate the real forms (so(3) vs sl(2,ℝ) are both 3), but the **norm
+signature** (positive vs indefinite) does — so the joint stabilizer (commutant + norm) recovers
+SU(2) for H and SL₂(ℝ) for the split case, not merely a dimension match. This is the engine's
+calibrated behaviour on the quaternionic target and its first independent recovery of exceptional
+symmetry; it is **not** a claim about universal `H`.
+
+**Engine generalization still open:** joint stabilizers of arbitrary operators/tensors, the full
+Lie-algebra structure (bracket/simple/derived) beyond dimension, ambiguity + automatic observation
+selection, the fibre-functor/Tannakian layer across the arithmetic-geometric-physical shadows, and
+the H₀-vs-deeper determination.
