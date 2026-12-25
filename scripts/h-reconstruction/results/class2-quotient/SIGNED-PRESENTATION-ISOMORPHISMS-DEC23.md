@@ -1,0 +1,7 @@
+# Signed presentation isomorphisms
+Using four unsigned maps in UNSIGNED-RELATOR-EXHAUSTION-DEC23.md, executed exact sign constraint search. For each mapped source relator enumerate target cyclic shifts and inverses with same unsigned sequence, derive partial binary sign assignments, join consistent assignments, enumerate free bits, verify final full signed canonical relator multiset equality (36 each). Exactly one sign solution per map. Negative TARGET zero-based generator indices:
+0 A: [1,2,4,5,6,7,10,12,13,14,15,17,18,21,22,24]
+0 B: [0,1,8,11,12,19]
+2 A: [1,2,4,5,6,7,10,12,13,14,15,16,17,21,22,24]
+2 B: [0,1,11,19]
+Bitmasks 23524598,530691,23327990,526339 respectively. Signed generator bijection is free group automorphism between labeled free groups and maps normal closures of displayed filtered relators exactly, hence gives group isomorphism of these presentations. Deck compatibility follows from prior verified maps and exponent2 deck group (inversion irrelevant). Thus reference and targets0,2 have isomorphic deck kernels and induced integral group cohomology rings by functoriality; explicit cup coordinate transport still to compute, and geometric space cohomology identification needs appropriate hypotheses. Does not establish equivalence with 8,10 or universal H. No Lean replay.
