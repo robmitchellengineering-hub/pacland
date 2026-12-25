@@ -2232,3 +2232,32 @@ heavily-related quotient — a candidate NEW pro-2 group (literature-novelty che
 This is the concrete answer to "find H": the object behind the shadows is, at the 2-adic level,
 **two specific pro-2 groups**, now identified by their exact restricted-Lie-algebra dimension
 sequences.
+
+### 23.114 RETRACTION of §23.111–§23.113 — the "non-isomorphism" was an artifact (non-characteristic quotient)
+**Status:** correction, this session. The `x_i^p = 1` relations used in §23.111–§23.113 adjoin the
+**generators'** p-th powers, giving the subgroup `⟨x_i^p⟩`, which is **NOT** the verbal subgroup
+`G^p = ⟨x^p : x ∈ G⟩`. Hence `G/(γ_k·⟨x_i^p⟩)` is **not characteristic**, and its order is not a
+group invariant — the differing sizes (`2⁹⁹` vs `2⁹⁷`, `2¹⁴` vs `2¹²`, the `(7,7,18,45,123,332)`
+vs `(7,5,11,23,53,118)` sequences) were a generating-set artifact, not an obstruction.
+
+**Correct computation** — `EpimorphismPGroup(G, 2, k)` = `G/(γ_{k+1}·G²)`, the characteristic
+p-quotient (verbal subgroup):
+
+```text
+class-1   class-2   class-3   class-4
+2⁷        2²⁸       2¹¹³      2⁴⁷⁸        (IDENTICAL across all five −1,0,2,8,10)
+
+true mod-2 LCS dims d_k = dim(γ_k/γ_{k+1} ⊗ F₂):
+(7, 21, 85, 365, …)     — identical across all five
+```
+
+- `d₂ = 21` **confirms §23.51's "21 commutators"** (the free `C(7,2)` exterior square); the §23.111
+  "correction" to `2¹⁷` was the same artifact, also retracted.
+- The group is free pro-2 through class 2 (`d = 7, 21`) and has relations from class 3 (`85 < 112`).
+
+**Re-opened:** there is now **no known invariant separating `{−1,0,2}` from `{8,10}`** — H₁,
+γ₂/γ₃, γ₃/γ₄, γ₄/γ₅ are all identical (correctly computed). The two components remain
+transporter-connected-as-presentations with identical characteristic 2-quotients through class 4;
+whether they are isomorphic (or diverge at higher class / by a non-2-primary invariant) is again
+OPEN. The `EpimorphismPGroup` route is the correct instrument and should be pushed to higher class
+(class 5+) to test for any divergence.
