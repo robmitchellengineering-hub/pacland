@@ -2255,6 +2255,22 @@ theorem second_eigenvector_meanZero_of_mixing {m : ℕ} [NeZero m] (h2 : 1 < m)
   · exact False.elim (hcne hz)
   · exact hz
 
+/-- **The second eigenvalue of a PSD normalized mixing transfer is in [0,1].** For a positive
+symmetric row-sum-1 PSD matrix, `0 ≤ eigenvalues₀ 1 ≤ 1`: nonnegativity from positive semidefiniteness
+and the upper bound from `eigenvalues_le_one_of_mixing`. This is the `hbounded` input that makes the
+actual mass sequence `V ↦ 1 − eigenvalues₀ 1` a bounded sequence in [0,1]. -/
+theorem second_eigenvalue_mem_Icc_of_mixing {m : ℕ} [NeZero m] (h2 : 1 < m) (T : Matrix (Fin m) (Fin m) ℝ)
+    (hpos : ∀ i j, 0 < T i j) (hrow : ∀ i, ∑ j : Fin m, T i j = 1)
+    (hsymm : ∀ i j, T i j = T j i) (hA : T.IsHermitian) (hpsd : T.PosSemidef) :
+    hA.eigenvalues₀ 1 ∈ Set.Icc (0 : ℝ) 1 := by
+  constructor
+  · have hnonneg := hpsd.eigenvalues_nonneg
+      ((Fintype.equivOfCardEq (Fintype.card_fin (Fintype.card (Fin m)))) 1)
+    simpa [Matrix.IsHermitian.eigenvalues] using hnonneg
+  · have hle := eigenvalues_le_one_of_mixing T hpos hrow hsymm hA
+      ((Fintype.equivOfCardEq (Fintype.card_fin (Fintype.card (Fin m)))) 1)
+    simpa [Matrix.IsHermitian.eigenvalues] using hle
+
 /-- **The one-step zero-extension isometry** — the ℓ² space on `Fin V` embeds isometrically into
 `Fin (V+1)` by extending by zero on the last coordinate. This is the compression embedding whose
 quadratic-form preservation gives the transfer matrix's volume-monotonicity `λ₁(V) ≤ λ₁(V+1)`. -/
