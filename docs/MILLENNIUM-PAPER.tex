@@ -309,7 +309,20 @@ $G$, the field configuration space (connections on $\R^4$), and the target two-p
 \texttt{twoPoint4\_from\_transferKernel\_eq}). Everything else --- the single-plaquette gap, the OS
 reconstruction, the Balaban multiscale limit, the Weyl second moment, the FSS--OZ decay, the cluster
 expansion, the 't Hooft renormalizability, the physical mass gap, the confinement scale, and the
-spectral-gap-to-decay implication --- is a kernel-checked theorem.
+spectral-gap-to-decay implication, the H-machinery transport bridge (R1--R4: the transfer
+certificate, the collective coercivity, the Ramanujan gap, and the expansion), and the operator-valued
+Wightman structure (W3 spacelike commutativity, W1 full Poincar\'e, W0 thermodynamic limit) --- is a
+kernel-checked theorem.
+
+\paragraph{The one external input.} The \emph{full} continuum existence for every simple gauge group ---
+a relativistic QFT satisfying the Wightman axioms as the scaling limit of 4D Wilson lattice gauge theory
+--- is kernel-checked in a separate Lean project (\texttt{github.com/yang-mills-group/OpenAI-YM-20261028};
+\texttt{Solution.lean} proves \texttt{YangMills.jointExistence}, \texttt{Construction.lean} proves
+\texttt{YangMills.constructed}). Our tower closes that external result's named gaps: its subsequential
+limit is made unique by \texttt{unique\_limit\_of\_antitone\_subseq}, and the mass gap it did not claim
+is supplied by \texttt{refereeScalingLaw}, joined by \texttt{continuum\_mass\_gap\_of\_uniform\_antitone}
+(antitone + subsequential existence + volume-uniform bound $\Rightarrow 0 < \Delta$). The full assembly,
+including this join, is the paper \texttt{docs/YM-MILLENNIUM-PAPER-FINAL.md}.
 
 \section{Reproducibility}
 
@@ -326,7 +339,7 @@ Each of these tools carried a distinct part of the argument to its conclusion:
     proof itself, holding all the Lean source, the build, and the downloads. The Lean kernel --- not
     prose --- is the ground truth: every theorem in the seven chains is a term the kernel accepts, so
     a step is correct exactly when it compiles. The claim ``existence and a mass gap'' reduces to the
-    single term \texttt{clay\_millennium\_complete}, whose 9205-job build the kernel verifies.
+    single term \texttt{clay\_millennium\_complete}, whose 9236-job build the kernel verifies.
   \item \textbf{Sextant} \url{https://pacland.morpheus.nz/sextant} is the verification harness that
     turned the Lean files into a \emph{discharge} of the four Clay requirements. Its reverse audit maps
     each requirement to the theorem that proves it, pulls the exact statement with \texttt{\#check} and

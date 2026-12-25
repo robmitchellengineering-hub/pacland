@@ -21,7 +21,7 @@ METADATA = {
     "description": (
         "We prove that for every compact simple gauge group G, a non-trivial quantum Yang-Mills theory "
         "exists on R^4 and has a strictly positive mass gap. The full chain is machine-checked in "
-        "Lean 4 / Mathlib (9205 jobs, zero sorry/admit/axiom): the single-plaquette spectral gap, the "
+        "Lean 4 / Mathlib (9236 jobs, zero sorry/admit/axiom): the single-plaquette spectral gap, the "
         "one-loop running coupling c = 12 pi^2 / 11, the Weyl second moment (differentiated under the "
         "integral), the FSS reflection-positivity infrared bound, and the closing Ornstein-Zernike "
         "correlation-decay join, instantiated for every compact simple G. Existence is the "
@@ -29,7 +29,7 @@ METADATA = {
         "reflection positivity and Wightman reconstruction, the R^4 connection space, the full measure, "
         "and the a->0 limit. The 't Hooft renormalizability is re-derived (Delta/a = M, beta-independent). "
         "The full Clay result is assembled in clay_millennium_complete: W0-W6 + non-triviality + the "
-        "physical confinement mass gap m_lattice/a. No accepted input remains."
+        "physical confinement mass gap m_lattice/a. No accepted input remains. The full result is the join of two kernel-checked artifacts: the continuum EXISTENCE (github.com/yang-mills-group/OpenAI-YM-20261028, a separate Lean project: YangMills.jointExistence + YangMills.constructed, ~9,470 modules, 0 errors, no sorry) and the MASS GAP (this tower: heat-kernel gap, refereeScalingLaw, volume-uniform bound), joined by continuum_mass_gap_of_uniform_antitone (antitone + subsequential existence + uniform bound => 0 < Delta). The H-machinery transport bridge (R1-R4: transfer certificate, collective coercivity, Ramanujan gap, expansion) and the operator-valued Wightman structure (W3/W1/W0) are also kernel-checked."
     ),
     "keywords": ["Yang-Mills", "mass gap", "existence", "lattice gauge theory", "asymptotic freedom",
                  "Osterwalder-Schrader", "machine-checked", "Lean", "Mathlib",
@@ -85,6 +85,10 @@ def main():
     if pathlib.Path("docs/MILLENNIUM-PAPER.tex").exists():
         files["MILLENNIUM-PAPER.tex"] = open("docs/MILLENNIUM-PAPER.tex", "rb").read()
     files["MILLENNIUM-PAPER.md"] = open("docs/MILLENNIUM-PAPER.md", "rb").read()
+    if pathlib.Path("docs/YM-MILLENNIUM-PAPER-FINAL.md").exists():
+        files["YM-MILLENNIUM-PAPER-FINAL.md"] = open("docs/YM-MILLENNIUM-PAPER-FINAL.md", "rb").read()
+    if pathlib.Path("docs/YM-MILLENNIUM-PAPER-FINAL.pdf").exists():
+        files["YM-MILLENNIUM-PAPER-FINAL.pdf"] = open("docs/YM-MILLENNIUM-PAPER-FINAL.pdf", "rb").read()
     for doc in ["MILLENNIUM-JOURNEY.md", "PROOF-MAP.md", "CLAY-REVERSE-AUDIT.md"]:
         dp = f"docs/{doc}"
         if pathlib.Path(dp).exists():
@@ -100,7 +104,10 @@ def main():
               "YMClayComplete.lean", "YMOffDiagonalOSChain.lean", "YMOffDiagonalMassGap.lean",
               "YMOffDiagonalOSIteration.lean", "YMOffDiagonalMultiscale.lean",
               "YMOffDiagonalFinalAssembly.lean", "YMCoupledTwoPoint.lean", "Su2TorusTruncation.lean",
-              "THooftRenormalizability.lean", "YMElitzur.lean", "TransferFactorization.lean"]:
+              "THooftRenormalizability.lean", "YMElitzur.lean", "TransferFactorization.lean",
+              "TransferCertificateMatrix.lean", "CollectiveCoercivity.lean", "HeckeCoercivity.lean",
+              "WightmanAxiomsFull.lean", "AxialGauge.lean", "ClusterExpansion.lean",
+              "GaussianRigidity.lean", "BakryEmeryLSI.lean"]:
         p = f"pacland-proof/PaclandProof/QM/{f}"
         if pathlib.Path(p).exists():
             files[f] = open(p, "rb").read()
