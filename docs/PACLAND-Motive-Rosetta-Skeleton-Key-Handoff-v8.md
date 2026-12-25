@@ -2092,3 +2092,22 @@ simple Lie algebra). So the engine does not merely recover a 14-dimensional deri
 recovers a **simple exceptional Lie algebra**, completing the G₂-from-octonion-multiplication test
 rigorously (dimension + perfectness + centerless + non-degenerate Killing form). The engine's
 second invariant (the full Lie structure) is now implemented and verified on the octonion target.
+
+### 23.109 Ambiguity selection — g₂ has two real forms; the norm signature is the discriminating observation
+**Status:** exact, this session. The engine's third capability (automatic observation selection) is
+demonstrated on a genuine ambiguity. The **split octonions** (Cayley–Dickson doubling of the split
+quaternions `H_s`, `i²=−1, j²=+1, k²=+1`) have:
+
+```text
+derivation algebra dim = 14   (the split real form of g₂)   — same as the compact octonions
+norm signature: compact octonions (8,0) positive definite  vs  split octonions (4,4) indefinite
+```
+
+So the derivation algebra `g₂` (dimension **and** full Lie structure: perfect, centerless,
+non-degenerate Killing form) is an **incomplete invariant**: it does not separate the two real
+forms. The **norm signature** is the next observation, and it eliminates the residual ambiguity
+(compact vs split). This is the concrete instance of the standing selection principle
+`I(L) = dim N − dim(N ∩ ker L)`: the ambiguity `N` (the two real forms, dim-2 discrete here) is not
+intersected by the derivation-algebra observation, and the norm observation sends it to `{pt}`.
+The engine now records: (i) dimension, (ii) Lie structure, (iii) the residual ambiguity left by an
+observation, and (iv) the observation that eliminates it.
