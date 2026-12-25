@@ -1924,6 +1924,63 @@ theorem meanZero_invariant_of_symmetric_rowSum {m : ℕ} (T : Matrix (Fin m) (Fi
     _ = 0 := by
       simpa using hmean
 
+/-- **A constant eigenvector of a row-sum-1 matrix has eigenvalue 1.** If an eigenvector of a
+row-sum-1 matrix is constant (all entries equal, nonzero), its eigenvalue is 1: the eigenvector
+relation `T·v = λ·v` and the Perron relation `T·1 = 1` give `λ·c = c`. This is the converse half of
+the Perron–Frobenius simplicity. -/
+theorem constant_eigenvector_eigenvalue_one {m : ℕ} [NeZero m] (T : Matrix (Fin m) (Fin m) ℝ)
+    (hrow : ∀ i, ∑ j : Fin m, T i j = 1) (hA : T.IsHermitian) (k : Fin m)
+    (hconst : ∃ c : ℝ, c ≠ 0 ∧ ∀ i : Fin m, (hA.eigenvectorBasis k).ofLp i = c) :
+    hA.eigenvalues k = 1 := by
+  rcases hconst with ⟨c, hcne, hc⟩
+  have hscalar : hA.eigenvalues k * c = c := by
+    have heig := hA.mulVec_eigenvectorBasis k
+    have hpoint := congrArg (fun f : Fin m → ℝ => f 0) heig
+    -- LHS: (T *ᵥ (e_k).ofLp) 0 = c (via constant eigenvector + row sum)
+    -- RHS: (eigenvalues k • (e_k).ofLp) 0 = eigenvalues k * c
+    simp only [Pi.smul_apply, smul_eq_mul, hc 0] at hpoint
+    -- now hpoint : (T *ᵥ (e_k).ofLp) 0 = eigenvalues k * c
+    -- compute (T *ᵥ (e_k).ofLp) 0 = ∑ j, T 0 j * c = c
+    have hlhs : (T.mulVec (hA.eigenvectorBasis k).ofLp) 0 = c := by
+      simp [Matrix.mulVec, Matrix.mulVec_apply, dotProduct, hc]
+      rw [← Finset.sum_mul, hrow 0]
+      simp
+    simpa [hlhs] using hpoint.symm
+  have hc1 : hA.eigenvalues k = 1 := by
+    have hdiff : (hA.eigenvalues k - 1) * c = 0 := by
+      rw [sub_mul, hscalar]
+      ring
+    rcases mul_eq_zero.mp hdiff with hz | hz
+    · linarith
+    · exact (hcne hz).elim
+  exact hc1
+
+/-- **Every eigenvalue of the normalized mixing transfer is at most 1.** For a positive symmetric
+row-sum-1 matrix, a constant eigenvector has eigenvalue 1 and a non-constant eigenvector has eigenvalue
+< 1. This is the upper half of the Perron-Frobenius spectral-radius fact, the ingredient that makes the
+sorted top eigenvalue 1. -/
+theorem eigenvalues_le_one_of_mixing {m : ℕ} [NeZero m] (T : Matrix (Fin m) (Fin m) ℝ)
+    (hpos : ∀ i j, 0 < T i j) (hrow : ∀ i, ∑ j : Fin m, T i j = 1)
+    (hsymm : ∀ i j, T i j = T j i) (hA : T.IsHermitian) (k : Fin m) :
+    hA.eigenvalues k ≤ 1 := by
+  by_cases hconst : ∃ c : ℝ, ∀ i : Fin m, (hA.eigenvectorBasis k).ofLp i = c
+  · rcases hconst with ⟨c, hc⟩
+    have hunit : ∑ i : Fin m, ((hA.eigenvectorBasis k).ofLp i) ^ 2 = 1 := by
+      have hcol := QM.unitary_column_norm hA.eigenvectorUnitary k
+      simpa using hcol
+    have hcne : c ≠ 0 := by
+      intro hc0
+      have hzero : ∑ i : Fin m, ((hA.eigenvectorBasis k).ofLp i) ^ 2 = 0 := by
+        simp [hc0, hc]
+      linarith
+    rw [constant_eigenvector_eigenvalue_one T hrow hA k ⟨c, hcne, hc⟩]
+  · push_neg at hconst
+    have hnonconst : ∃ i j : Fin m, (hA.eigenvectorBasis k).ofLp i ≠ (hA.eigenvectorBasis k).ofLp j := by
+      have hc := hconst ((hA.eigenvectorBasis k).ofLp 0)
+      rcases hc with ⟨i, hi⟩
+      exact ⟨i, 0, hi⟩
+    exact le_of_lt (QM.strict_gap_of_mixing T hpos hrow hsymm hA k hnonconst)
+
 /-- **The one-step zero-extension isometry** — the ℓ² space on `Fin V` embeds isometrically into
 `Fin (V+1)` by extending by zero on the last coordinate. This is the compression embedding whose
 quadratic-form preservation gives the transfer matrix's volume-monotonicity `λ₁(V) ≤ λ₁(V+1)`. -/
