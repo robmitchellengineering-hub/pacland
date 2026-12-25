@@ -1870,6 +1870,39 @@ theorem norm_le_norm_of_isometry_quadratic
   rw [hray]
   exact S.rayleighQuotient_le_norm (ι f)
 
+/-- **The mean-zero subspace is invariant under a symmetric row-sum-1 transfer.** For a symmetric
+matrix `T` with row sum `1` (the normalized Wilson transfer), if `f` has mean zero then `T·f` has mean
+zero: `⟨T·f, 1⟩ = ⟨f, T·1⟩ = ⟨f, 1⟩ = 0`. This is the invariance that makes the second eigenvalue the
+norm of `T` restricted to the mean-zero subspace — the foundation for the interlacing (antitone) of the
+finite-volume spectral gap. -/
+theorem meanZero_invariant_of_symmetric_rowSum {m : ℕ} (T : Matrix (Fin m) (Fin m) ℝ)
+    (hsymm : ∀ i j, T i j = T j i) (hrow : ∀ i, ∑ j : Fin m, T i j = 1)
+    (f : Fin m → ℝ) (hmean : ∑ i : Fin m, f i = 0) :
+    ∑ i : Fin m, (T.mulVec f) i = 0 := by
+  calc
+    ∑ i : Fin m, (T.mulVec f) i = ∑ i : Fin m, ∑ j : Fin m, T i j * f j := by
+      simp [Matrix.mulVec, Matrix.mulVec_apply, dotProduct]
+    _ = ∑ j : Fin m, f j * (∑ i : Fin m, T i j) := by
+      rw [Finset.sum_comm]
+      apply Finset.sum_congr rfl
+      intro j _
+      rw [← Finset.sum_mul]
+      ring
+    _ = ∑ j : Fin m, f j * (∑ i : Fin m, T j i) := by
+      apply Finset.sum_congr rfl
+      intro j _
+      congr 1
+      apply Finset.sum_congr rfl
+      intro i _
+      exact hsymm i j
+    _ = ∑ j : Fin m, f j := by
+      apply Finset.sum_congr rfl
+      intro j _
+      rw [hrow j]
+      simp
+    _ = 0 := by
+      simpa using hmean
+
 /-- **The one-step zero-extension isometry** — the ℓ² space on `Fin V` embeds isometrically into
 `Fin (V+1)` by extending by zero on the last coordinate. This is the compression embedding whose
 quadratic-form preservation gives the transfer matrix's volume-monotonicity `λ₁(V) ≤ λ₁(V+1)`. -/
