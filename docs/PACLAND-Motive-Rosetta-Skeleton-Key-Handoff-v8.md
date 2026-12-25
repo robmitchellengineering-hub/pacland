@@ -1958,3 +1958,12 @@ det(−1→0) = −1,  det(−1→2) = +1,  det(8→10) = −1
 ```
 
 All three `P_i` have **integral inverses** (so they are genuine `GL(35,ℤ)` elements), and `det(0→2) = det(−1→2)·det(−1→0)⁻¹ = (+1)·(−1) = −1` is consistent with the groupoid structure. This discharges the directive's §2 step-9 obligation (groupoid composition identities) for the three transported pairs. The cup-preservation `Λ²(P_i)K_ref = K_i` follows by naturality (each `P_i` is the induced map of a genuine within-component signed isomorphism), and the composition identity confirms the three maps cohere into one transporter groupoid on the 35-dim integral cohomology.
+
+### 23.102 H₂-torsion status — the commutator map is non-relator, so H₂ needs the word problem (GAP)
+**Status:** exact, this session. Checking the "commutator relator" data: **0 of 300** commutator words `[a,b] = a b a⁻¹ b⁻¹` (over generator pairs `{a,b}`) are equal to a relator up to cyclic permutation and inversion, for every presentation:
+
+```text
+−1: 0/300    8: 0/300    (and identically 0, 2, 10)
+```
+
+So the defining relators are **not** commutators — the commutator map `C: Λ²(Z^25) → R/[F,R]` has no single-relator image; each `[a,b]` expands as a non-trivial product of conjugates of relators. Consequence: the Schur-multiplier torsion of H₂ (= `ker(∂₁)/im(∂₂)`, with `im(∂₂) = im(C)`) requires the full second-Fox-derivative / word-problem computation over `Z[G]`, which is **not** accessible from the abelianized ranks used throughout (§23.98–§23.100). This pins down the exact remaining step: H₂-torsion is computable in GAP (`SchurMultiplier` / `AbelianInvariantsMultiplier`) but not with sympy's abelianized linear algebra. Until that torsion is computed for −1 vs 8, the group isomorphism stays "certified through every abelianized invariant" but not "certified as group isomorphism".
