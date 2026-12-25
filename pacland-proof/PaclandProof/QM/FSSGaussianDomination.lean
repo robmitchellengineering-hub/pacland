@@ -1924,6 +1924,15 @@ theorem meanZero_invariant_of_symmetric_rowSum {m : ℕ} (T : Matrix (Fin m) (Fi
     _ = 0 := by
       simpa using hmean
 
+/-- **Every eigenvalue is bounded by the top eigenvalue `eigenvalues₀ 0`.** Since `eigenvalues₀` is
+antitone (decreasing), `eigenvalues k = eigenvalues₀ (σ k) ≤ eigenvalues₀ 0` for the reindexing `σ`.
+This is the first half of the sorted-eigenvalue bookkeeping the Courant–Fischer second-eigenvalue bound
+needs. -/
+theorem eigenvalues_le_top {m : ℕ} [NeZero m] (A : Matrix (Fin m) (Fin m) ℝ) (hA : A.IsHermitian) (k : Fin m) :
+    hA.eigenvalues k ≤ hA.eigenvalues₀ 0 := by
+  unfold Matrix.IsHermitian.eigenvalues
+  exact hA.eigenvalues₀_antitone (by simp)
+
 /-- **The one-step zero-extension isometry** — the ℓ² space on `Fin V` embeds isometrically into
 `Fin (V+1)` by extending by zero on the last coordinate. This is the compression embedding whose
 quadratic-form preservation gives the transfer matrix's volume-monotonicity `λ₁(V) ≤ λ₁(V+1)`. -/
