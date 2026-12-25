@@ -277,6 +277,13 @@
    "title": "The open rungs \u2014 CLOSED (2026-12-01)"
   },
   {
+   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/PACLAND-Motive-Rosetta-Skeleton-Key-Handoff-v8.md",
+   "kind": "doc",
+   "path": "docs/PACLAND-Motive-Rosetta-Skeleton-Key-Handoff-v8.md",
+   "summary": "22 December 2026 | Initial synthesis | Append findings with source, status and date",
+   "title": "PACLAND \u2014 The object behind the shadows"
+  },
+  {
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/PROOF-MAP.md",
    "kind": "doc",
    "path": "docs/PROOF-MAP.md",
@@ -1103,6 +1110,13 @@
    "title": "The grounding \u2014 what transfers to every discipline, and what was physics-specific"
   },
   {
+   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/h-reconstruction-sextant.md",
+   "kind": "doc",
+   "path": "docs/h-reconstruction-sextant.md",
+   "summary": "This is the consolidated, honest ledger of the H-reconstruction programme (the \"Rosetta Stone\" thread that started with the primes). It is the single entry point for the discipline\u2026",
+   "title": "H-reconstruction \u2014 the Sextant capability for the hidden object H"
+  },
+  {
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/h-reconstruction-viz.md",
    "kind": "doc",
    "path": "docs/h-reconstruction-viz.md",
@@ -1164,6 +1178,27 @@
    "path": "docs/joint-structure.md",
    "summary": "The swing that landed, after the first test missed.",
    "title": "The structure is joint, not marginal \u2014 W0 is random alone but correlated with the gauge couplings"
+  },
+  {
+   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/k2-integer-orbits.md",
+   "kind": "doc",
+   "path": "docs/k2-integer-orbits.md",
+   "summary": "the classical elementary-divisor / Wall transitivity (cited, not re-proven).",
+   "title": "k=2 integer orbits: the content and the elementary divisors"
+  },
+  {
+   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/k2-joint-invariant-ring.md",
+   "kind": "doc",
+   "path": "docs/k2-joint-invariant-ring.md",
+   "summary": "Extends the Constraint-First theorem (the $k=1$ case) to two flux sectors.",
+   "title": "The k=2 joint invariant ring: four exact observables"
+  },
+  {
+   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/k3-joint-invariant-ring.md",
+   "kind": "doc",
+   "path": "docs/k3-joint-invariant-ring.md",
+   "summary": "ring (PR #408) is the 4-observable case; k=3 introduces a genuinely new kind of observable.",
+   "title": "The k=3 joint invariant ring: thirteen exact observables, with a sextic"
   },
   {
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/known-positives.md",
@@ -2125,6 +2160,13 @@
    "title": "causal_battery.py"
   },
   {
+   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/scripts/cayley_cubic.py",
+   "kind": "script",
+   "path": "scripts/cayley_cubic.py",
+   "summary": "Extract the SL(2)-invariants of 3 copies of Sym^2(C^2) \u2014 the mixed part of k=3.",
+   "title": "cayley_cubic.py"
+  },
+  {
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/scripts/certify_vacuum.py",
    "kind": "script",
    "path": "scripts/certify_vacuum.py",
@@ -2893,6 +2935,13 @@
    "path": "scripts/issue_vvs.py",
    "summary": "Issue Valiant Verification certificates for every part that PASSES, and a freshness manifest.",
    "title": "issue_vvs.py"
+  },
+  {
+   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/scripts/k2_integer.py",
+   "kind": "script",
+   "path": "scripts/k2_integer.py",
+   "summary": "k=2 integer orbit structure \u2014 verify the content/elementary-divisor relationships.",
+   "title": "k2_integer.py"
   },
   {
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/scripts/killing_tests.py",
@@ -3747,6 +3796,20 @@
    "path": "scripts/validate_jaxvacua.py",
    "summary": "Run JAXVacua on a Linux node and check flux-vacua invariants through guards.",
    "title": "validate_jaxvacua.py"
+  },
+  {
+   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/scripts/validate_joint_fast.py",
+   "kind": "script",
+   "path": "scripts/validate_joint_fast.py",
+   "summary": "Fast joint Sp(2n) x SL(2) invariant dimensions via prime-modular rank (numpy).",
+   "title": "validate_joint_fast.py"
+  },
+  {
+   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/scripts/validate_k2_joint.py",
+   "kind": "script",
+   "path": "scripts/validate_k2_joint.py",
+   "summary": "The k>=1 joint invariant ring of Sp(2n) x SL(2) on flux pairs \u2014 Weyl FFT at the pairings level.",
+   "title": "validate_k2_joint.py"
   },
   {
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/scripts/validate_ktheory_torsion.py",
