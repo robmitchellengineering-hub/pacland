@@ -2107,6 +2107,31 @@ theorem one_is_eigenvalue_of_rowSum {m : ℕ} [NeZero m] (T : Matrix (Fin m) (Fi
     norm_num at hzz
   exact Module.End.hasEigenvalue_of_hasEigenvector (Module.End.hasEigenvector_iff.mpr ⟨hmem, hne⟩)
 
+/-- **The sorted top eigenvalue of the normalized mixing transfer is 1.** For a positive symmetric
+row-sum-1 matrix, every eigenvalue is ≤ 1 (`eigenvalues_le_one_of_mixing`) and 1 is an eigenvalue
+(`one_is_eigenvalue_of_rowSum`), so `eigenvalues₀ 0 = 1`. This is the Perron-Frobenius spectral-radius
+fact that makes the top eigenvector the constant, the ingredient that identifies mean-zero with the
+top-eigenvector-orthogonal subspace. -/
+theorem top_eigenvalue_eq_one_of_mixing {m : ℕ} [NeZero m] (T : Matrix (Fin m) (Fin m) ℝ)
+    (hpos : ∀ i j, 0 < T i j) (hrow : ∀ i, ∑ j : Fin m, T i j = 1)
+    (hsymm : ∀ i j, T i j = T j i) (hA : T.IsHermitian) :
+    hA.eigenvalues₀ 0 = 1 := by
+  have htop_le : hA.eigenvalues₀ 0 ≤ 1 := by
+    have h := eigenvalues_le_one_of_mixing T hpos hrow hsymm hA
+      ((Fintype.equivOfCardEq (Fintype.card_fin (Fintype.card (Fin m)))) 0)
+    simpa [Matrix.IsHermitian.eigenvalues] using h
+  have htop_ge : 1 ≤ hA.eigenvalues₀ 0 := by
+    have hEig := one_is_eigenvalue_of_rowSum T hrow
+    have hk : ∃ k : Fin m, hA.eigenvalues k = 1 := by
+      have hspec : 1 ∈ spectrum ℝ T := by
+        simpa using (Module.End.HasEigenvalue.mem_spectrum hEig)
+      rw [hA.spectrum_real_eq_range_eigenvalues] at hspec
+      simpa using hspec
+    rcases hk with ⟨k, hk1⟩
+    have hle := eigenvalues_le_top T hA k
+    linarith
+  linarith
+
 /-- **The one-step zero-extension isometry** — the ℓ² space on `Fin V` embeds isometrically into
 `Fin (V+1)` by extending by zero on the last coordinate. This is the compression embedding whose
 quadratic-form preservation gives the transfer matrix's volume-monotonicity `λ₁(V) ≤ λ₁(V+1)`. -/
