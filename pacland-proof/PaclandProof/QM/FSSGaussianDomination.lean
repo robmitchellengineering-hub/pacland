@@ -2555,6 +2555,38 @@ theorem cos_mul_cos_sum_zero {N n : ℕ} (hn1 : 0 < n) (hnN : n + 2 < N) :
           rw [h1, h2]
           ring
 
+/-- **The diagonal of the discrete cos-mode.** For `N ≥ 3`, `Σⱼ cos²(2πj/N) = N/2` (the
+power-reduction `cos² = (1+cos 2θ)/2` plus `cos_sum_zero_of_ne` for the mode `2`). This is the `n = 0`
+diagonal in the Jacobi–Anger sum-over-modes: the cos mode's squared norm, which makes the discrete Fourier
+coefficient `(Σⱼ K·cos)/N → I₁(2β)` in the thermodynamic limit. -/
+theorem cos_sq_sum {N : ℕ} (hN : 3 ≤ N) :
+    ∑ j : Fin N, (Real.cos (2 * Real.pi * (j : ℝ) / N)) ^ 2 = (N : ℝ) / 2 := by
+  have hsq : ∀ j : Fin N, (Real.cos (2 * Real.pi * (j : ℝ) / N)) ^ 2 = (1 + Real.cos (2 * (2 * Real.pi * (j : ℝ) / N))) / 2 := by
+    intro j
+    rw [Real.cos_sq]
+    ring
+  calc
+    (∑ j : Fin N, (Real.cos (2 * Real.pi * (j : ℝ) / N)) ^ 2)
+      = ∑ j : Fin N, (1 + Real.cos (2 * (2 * Real.pi * (j : ℝ) / N))) / 2 := by
+          apply Finset.sum_congr rfl
+          intro j _
+          exact hsq j
+    _ = (∑ j : Fin N, (1 : ℝ) + ∑ j : Fin N, Real.cos (2 * (2 * Real.pi * (j : ℝ) / N))) / 2 := by
+          rw [← Finset.sum_div]
+          rw [Finset.sum_add_distrib]
+    _ = (N : ℝ) / 2 := by
+          have hone : ∑ j : Fin N, (1 : ℝ) = (N : ℝ) := by
+            simp [Fin.sum_univ_eq_sum_range, Finset.sum_const, Finset.card_range]
+          have hcos : ∑ j : Fin N, Real.cos (2 * (2 * Real.pi * (j : ℝ) / N)) = 0 := by
+            -- cos(4πj/N) = cos(2π·2·j/N), and 0 < 2 < N
+            have hrew : (fun j : Fin N => Real.cos (2 * (2 * Real.pi * (j : ℝ) / N))) = (fun j : Fin N => Real.cos (2 * Real.pi * (2 : ℝ) * (j : ℝ) / N)) := by
+              funext j
+              ring_nf
+            rw [hrew]
+            exact cos_sum_zero_of_ne (by norm_num : 0 < 2) (by omega : 2 < N)
+          rw [hone, hcos]
+          ring
+
 /-- **The one-step zero-extension isometry** — the ℓ² space on `Fin V` embeds isometrically into
 `Fin (V+1)` by extending by zero on the last coordinate. This is the compression embedding whose
 quadratic-form preservation gives the transfer matrix's volume-monotonicity `λ₁(V) ≤ λ₁(V+1)`. -/
