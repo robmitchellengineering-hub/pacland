@@ -68,6 +68,22 @@ def calculate(g):
     A = Matrix([a for a, c in rel])
     D, U, V = smith_normal_decomp(A, domain=ZZ)
     assert U * A * V == D and abs(U.det()) == abs(V.det()) == 1
+    if n == 7:
+        # P2/P3 of the free group has 7 squares and 21 commutators.
+        # All relators already lie in P2, central and elementary abelian mod P3.
+        pivots = {}
+        for a, c in rel:
+            assert all(x % 2 == 0 for x in a)
+            vector = [x // 2 for x in a] + c
+            row = sum((int(x) % 2) << k for k, x in enumerate(vector))
+            while row:
+                pivot = row.bit_length() - 1
+                if pivot not in pivots:
+                    pivots[pivot] = row
+                    break
+                row ^= pivots[pivot]
+        assert len(pivots) == 7
+        print("PASS", g["index"], "P2/P3 dimension 21, G/P3 order 2^28")
     rows = []
     for a, c in rel:
         for i in range(n):
@@ -85,5 +101,8 @@ def calculate(g):
     assert [abs(x) for x in C.diagonal() if abs(x) != 1] == [2] * 14 + [0] * 3
     print(g['index'], n, len(W), max(map(len, W)), list(D.diagonal()), collections.Counter(C.diagonal()))
 if __name__ == '__main__':
+    from verify import indices
+    assert [g["index"] for g in data] == indices
     for g in data:
         calculate(g)
+    print("PASS all five integral Smith profiles")

@@ -5,7 +5,16 @@
 > below without first locating the cited certificate. `H` stays OPEN until a certified
 > uniqueness/obstruction; shared finite invariants do **not** identify a universal H.
 
-Last reconciled: 2026-12-24 (main audit `00e71023`, PR #771).
+## Current result · 26 December 2026
+
+This entry supersedes the older open cross-component question, the class-two model and the claim that a 35 × 35 transporter finishes universal identification. See [Sextant replay](../h-reconstruction-sextant.md).
+
+- [Word maps, commit 9cacf95f](../../scripts/h-reconstruction/results/deck-prime-bridge/README.md) certify all five presentations over one deck group, including the move between 0 and 8. All functorial quotients agree. A selected earlier matrix or correction still needs its own verification.
+- Integral γ₂/γ₃ is Z³ ⊕ (Z/2)¹⁴. The p-class two quotient has order 2²⁸. Sections 23.114–116 of the v8 handoff describe the p-central increments incorrectly as ordinary lower-central dimensions.
+- [Prime comparison, commit ad60b9fb](../../scripts/h-reconstruction/results/deck-prime-bridge/EXCHANGES.md) gives the 24-element stabilizer of a four-dimensional space with 91 translates. All 444 signed model rows match. A fixed linear deck quotient of the tested exchange modules is impossible, including the trial 29 extension.
+- The universal identification requires independently marked arithmetic observations and a uniqueness argument. The Hamilton construction is conditional on the chosen symmetry action.
+
+The branch inventory and historical calculations below originate in the 24 December audit (`00e71023`, PR #771).
 
 ---
 
@@ -56,7 +65,7 @@ my degree-4/5 *projection* ranks 1063/9359 → correct **966 (homogeneous) / 107
   rational object + ONE integral type (uniform kernel 560, Lie 12/centre 5/derived 6, GL(Z)-equivalent
   gluing lattices).
 - **Signed presentation isomorphisms:** `−1≅0`, `−1≅2`, `8≅10` (signed generator bijections mapping
-  relator normal closures exactly). Two connected components `{−1,0,2}` and `{8,10}`.
+  relator normal closures exactly). Two components for signed permutations alone. Word maps connect them.
 - **Full class-2 group transport** (commit `44908a93`): forward `f` + inverse `g` maps with generator
   images `m`, central corrections `c`, full central coords `C` (875 checks). `MARKED-TRANSPORT-GROUPOID`
   connects all five pairwise.
@@ -83,10 +92,9 @@ my degree-4/5 *projection* ranks 1063/9359 → correct **966 (homogeneous) / 107
 
 ---
 
-## 3. The outstanding Level C obligation (the transporter)
+## 3. Historical transporter work within the signed families
 
-`H = SL₁((−1,−1)) ≅ SU(2)` is the synthesis every shadow realises; the explicit **unimodular transporter
-witness** is the final certification.
+The matrix problem records the chosen cohomology coordinates. The group isomorphisms now have an independent word-level certificate.
 
 ```text
 P_i = B_i⁻¹ · R · g · B_ref ∈ GL(35,Z)
@@ -187,18 +195,12 @@ automatic obstruction localization, Hilbert-series analysis, next-observation se
 
 ---
 
-## 6. Genuine proof obligations (open)
+## 6. Open obligations
 
-1. **Level C transporter** — the explicit unimodular `P_i ∈ GL(35,Z)` (blocked on the natural-cup verification).
-2. **The non-natural twisted-cup formula** — resolve the paradox (subtle bug or a resolution subtlety);
-   use the class-2 commutator transport as the alternative.
-3. **Higher-order structural theorem** — prove the degree-4/5 commonality from the signed isomorphisms
-   (functoriality), not by re-computation.
-4. **Cross-component map** — the explicit `{−1,0,2} ↔ {8,10}` transport (the two components are not yet
-   connected by a certified map).
-5. **Universal-H uniqueness** — still OPEN; no universal identification from shared finite invariants.
-
----
+1. Obtain an independently marked prime operation or closed path on the cover. Compare its predicted transport in the 91 translated spaces, with one global calibration.
+2. Check the central sign and whether different lifts are equivalent under the allowed changes of marking.
+3. State the admissible arithmetic objects and prove uniqueness or produce inequivalent compatible examples. The fourth prime is unassigned.
+4. Formalize the word certificate and integral comparison in Lean. Keep the exact Python replay distinct from kernel checking.
 
 ## 7. Cross-references
 

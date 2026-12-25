@@ -1,0 +1,44 @@
+"""Regression checks for the S4 and deck-marked group replay."""
+import pathlib
+import sys
+import unittest
+from unittest.mock import patch
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "src"))
+
+from pacland import h_reconstruction as h, sextant
+from pacland.operational_reconstruction import class2_quotient
+
+
+class DeckBridgeTest(unittest.TestCase):
+    def test_words_and_deck(self):
+        report = sextant.verify("h-deck-isomorphism")
+        self.assertIn("[REPLAYED]", report)
+        self.assertIn("576 products", report)
+        self.assertNotIn("kernel-checked", report)
+
+    def test_quotient_semantics(self):
+        self.assertEqual(sextant.CATALOG["bridge-object"]["verdict"], "IMPOSSIBLE")
+        self.assertEqual(sextant.CATALOG["mod2-lcs"]["verdict"], "IRREDUCIBLE")
+        self.assertTrue(class2_quotient().data["deck_word_isomorphisms_all_five"])
+        self.assertNotIn("kernel-checked", sextant.classify("mod2-lcs"))
+
+    def test_universal_and_missing_inputs(self):
+        self.assertIn("[UNVERIFIED]", sextant.verify("universal-h"))
+        with patch.object(h, "REPLAY_DIR", pathlib.Path(__file__)):
+            self.assertIn("[UNVERIFIED]", sextant.verify("h-prime-exchange"))
+
+    def test_empty_replay_is_not_evidence(self):
+        with patch.object(h.subprocess, "run") as call:
+            call.return_value.returncode = 0
+            call.return_value.stdout = "PASS partial output"
+            call.return_value.stderr = ""
+            self.assertEqual(h.replay("h-deck-isomorphism")[0], "UNVERIFIED")
+
+    @unittest.skipIf(sys.version_info < (3,10), "SymPy 1.14 replay requires Python 3.10+")
+    def test_exchange_and_subquotient(self):
+        report = sextant.verify("h-linear-deck")
+        self.assertIn("[REPLAYED]", report)
+        self.assertIn("3276 two-step transports", report)
+        self.assertIn("444 engine rows", report)
+        self.assertIn("Frames 91 stabilizer 24", report)

@@ -1004,6 +1004,9 @@ def classify(name: str) -> str:
     """Render the verdict + certificate for a named claim."""
     e = CATALOG[name]
     g = VERDICT_GLYPH[e["verdict"]]
+    badge = "  (kernel-checked)"
+    if name in _h_reconstruction.H_RECONSTRUCTION_CLAIMS and name != "quaternion-reconstruction":
+        badge = ""
     lines = [
         f"{g} {name}  →  {e['verdict']}",
         f"  claim:      {e['claim']}",
@@ -1015,7 +1018,7 @@ def classify(name: str) -> str:
         else:
             lines.append(f"  simulate:   {v:.6f}  (Phantom, live)  — 2√2 = {2 * math.sqrt(2):.6f}")
     lines += [
-        f"  theorem:    {e['theorem']}  (kernel-checked)",
+        f"  theorem:    {e['theorem']}{badge}",
         f"  falsifier:  {e['falsifier']}",
         f"  oracle:     {', '.join(e['oracle'])}",
         f"  why:        {e['why']}",
@@ -1096,6 +1099,9 @@ def verify(name: str) -> str:
     """Run a claim's falsifier and report whether the claim survives it."""
     e = CATALOG[name]
     g = VERDICT_GLYPH[e["verdict"]]
+    if name in _h_reconstruction.H_RECONSTRUCTION_CLAIMS:
+        status, evidence = _h_reconstruction.replay(name)
+        return f"{classify(name)}\n  [{status}] {evidence}"
     if name in phantom.FALSIFIERS:
         survived, evidence = phantom.FALSIFIERS[name]()
         status = "SURVIVES" if survived else "REFUTED"
@@ -1118,10 +1124,21 @@ def verify_all() -> str:
     """Run every claim's falsifier; a claim survives iff its falsifier fails."""
     lines = []
     survived = 0
+    replay_status = {}
     for name in CATALOG:
         e = CATALOG[name]
         g = VERDICT_GLYPH[e["verdict"]]
-        if name in phantom.FALSIFIERS:
+        if name in _h_reconstruction.H_RECONSTRUCTION_CLAIMS:
+            if name in _h_reconstruction.REPLAYS:
+                script = _h_reconstruction.REPLAYS[name]
+                if script not in replay_status:
+                    replay_status[script] = _h_reconstruction.replay(name)[0]
+                status = replay_status[script]
+            else:
+                status = "UNVERIFIED (no local replay)"
+            lines.append(f"{g} {name:<22} {status}")
+            survived += int(status == "REPLAYED")
+        elif name in phantom.FALSIFIERS:
             ok, _ = phantom.FALSIFIERS[name]()
             lines.append(f"{g} {name:<22} {'SURVIVES' if ok else 'REFUTED'}")
             if ok:

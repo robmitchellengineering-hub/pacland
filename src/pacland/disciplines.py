@@ -103,13 +103,12 @@ DISCIPLINES: tuple[Discipline, ...] = (
     Discipline(
         slug="h-reconstruction",
         name="H-reconstruction (the Rosetta / primes thread)",
-        status="built — 10 Sextant claims registered; H₀ calibrated (SU(2)), H₁ reconstructed (shared pro-2 shadow), H∞ OPEN",
+        status="built — one deck-marked group, arithmetic comparison in progress, universal H open",
         package="pacland.h_reconstruction",
         docs="docs/h-reconstruction-sextant.md",
-        blurb="The hidden object H behind the five marked shadow presentations. Calibrated H₀ = SL₁(B) ≅ SU(2) "
-              "(kernel-checked); operational H₁ = the deck group (Z/2)⁴ with H₁ = Z⁴⊕(Z/2)³, class-2 quotient 2²⁸, "
-              "and the shared pro-2 shadow (mod-2 LCS 7,21,85,365,1709); universal H∞ OPEN. The primes thread is the "
-              "ERH-for-Dedekind backbone (externally verified) over K = ℚ(√5,√13,√17,√29).",
+        blurb="Explicit maps connect all five presentations over (Z/2)⁴. The lifted S₄ action "
+              "recovers a rotation lattice and Hamilton quaternions. In the 5–13 exchange model "
+              "S₄ stabilizes one of 91 four-dimensional spaces. The measured arithmetic action remains open.",
     ),
 )
 

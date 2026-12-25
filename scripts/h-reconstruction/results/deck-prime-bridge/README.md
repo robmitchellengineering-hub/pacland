@@ -4,6 +4,10 @@
 
 **Result.** The five filtered presentations give one group with a fixed map to the same four-bit deck group. A representative is presentation 0 with its stored deck map. The certificate gives mutually inverse generator substitutions. A lifted S4 action on this representative recovers a rational rotation space and a lattice whose norm-4 shell gives precisely the six unit-shifted norm-5 quaternions of the prime construction. The remaining question is whether the measured prime operations and deck marking arise from the same arithmetic construction. Universal uniqueness remains open.
 
+## Update on the prime comparison
+
+[Signed exchanges and deck action](EXCHANGES.md) supersedes the initial next steps below. All 444 calibrated exchange rows match. A linear obstruction and a positive construction on 91 translated copies of the four-bit space are now available.
+
 ## Replay
 
 Work inside this directory in the PACLAND checkout. Use ordinary Python with assertions enabled. The main check uses only the Python 3.10+ standard library. Additional calculations were run with Python 3.12 and SymPy 1.14.0.
@@ -15,6 +19,7 @@ cmp certificate.json regenerated.json
 python3 integral.py
 python3 integral.py --direct
 python3 bridge.py
+python3 exchange.py
 ```
 
 The three inputs come from [the PR data directory](https://github.com/robmitchellengineering-hub/pacland/tree/a6b50ff3a59bf37de838c6baf5634a8cbf2e03ba/scripts/h-reconstruction/results/class2-quotient). The verifier pins their SHA-256 digests. To check the original files in a checkout, pass the absolute path to that directory as the sole argument of verify.py. The inputs are PACLAND-recovered-presentations.json, PACLAND-group-ring-filter.json and nq-pquot.g. The latter is read as text only. The verification scope excludes GAP execution and Lean kernel checking.
@@ -36,6 +41,8 @@ The 24 additional substitutions on 0 induce the 24 coordinate permutations on th
 ## 2. Correcting the quotient claims
 
 The maximal exponent-two quotient is elementary abelian of rank seven. In a group of exponent two, xy equals its inverse yx. The [GAP operation](https://docs.gap-system.org/doc/ref/chap47.html#s14) computes a quotient of bounded p-class. For p = 2 use P1 = G and P(n+1) = P(n)^2 [P(n),G]. The layers can contain squares and commutators. The reported successive base-two order increments are not automatically the dimensions of the ordinary lower central factors modulo 2. The isomorphisms above transfer any correct quotient computation to the other inputs at every depth, independently of the reported sizes.
+
+The independent finite calculation in integral.py uses the seven-generator reduction. All relator exponent sums are even. Modulo P₃, the free second layer has seven squares and 21 commutators. Collection reduces the square coordinates by halving the exponent sums modulo two, and retains the 21 commutator parities. The relators are central in this quotient. They have rank seven in these 28 coordinates, leaving 21 and giving total order 2²⁸.
 
 For the ordinary integral calculation, collect free class-two words as (a,c) with central multiplication correction a_j b_i for i < j. First include all commutators of each defining relator with each generator as central relations. The relators now commute with everything. A product of relators is in the commutator module exactly when its exponent vector is an integral syzygy of their abelianized rows. The unimodular left transform in Smith decomposition supplies a full integral basis of these syzygies. Collect their products as additional central relations and take Smith form again.
 
@@ -69,7 +76,7 @@ In the Clifford convention v² = −q(v), products of distinct orthonormal axes 
 
 Its index in O₀ is two. This equality concerns integral spans of products, not an assertion about generation of every element as a single word. A choice of orientation can reverse multiplication without changing the symmetric shell or the order. A different lift of the deck action has not been classified.
 
-## 4. Next discriminating work for PACLAND
+## 4. Initial work plan before the exchange replay
 
 1. Replay the generator certificate against the pinned inputs and add it to Sextant. Replace the open cross-component claim. Retire the unrestricted class-two model and correct the lower 2-central terminology. Keep universal H open.
 2. Test the arithmetic identification on data withheld from this construction. Freeze one orientation, lattice identification and labelling. Use the recovered shell to predict the actual marked 5–13 and 5–17 exchange permutations and sign data modulo the allowed changes of sign. Require one simultaneous intertwiner, with no independent refitting of each prime.
