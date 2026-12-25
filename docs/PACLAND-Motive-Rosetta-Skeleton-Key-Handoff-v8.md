@@ -2016,3 +2016,35 @@ so `γ₂/γ₃` is a **non-trivial** 2-group (21 commutator directions), not `0
 **Prepared certificate:** `scripts/h-reconstruction/results/class2-quotient/NONABELIAN-FINITE-SHADOW-QUOTIENTS.g` — loads the two filtered presentations (−1, 8), then for each of the eight groups runs `GQuotients`, printing the **number of epimorphisms** and, for each surviving kernel, its **order and abelian invariants** (the complete signature, not just the quotient order). This is the exact `GQuotients` computation the workstream needs; it is queued against studio-linux2 (same node as the H₂ job) and will run the moment the node pulls.
 
 **Method note:** any *mismatch* in `#(G₁ onto Q)` vs `#(G₈ onto Q)`, or in a kernel's order/abelian invariants, is a **rigorous obstruction** to group isomorphism. If all eight signatures match, that is additional retained evidence, **not** a claim of uniqueness. Sextant integration (recursive finite-shadow reconstruction + automatic next-representation selection) and profinite/representation-category reconstruction are the follow-on tasks.
+
+### 23.106 Quaternionic reconstruction theorem formalized in Lean (joint stabilizer = SL₁(B))
+**Status:** kernel-checked this session (`lake build` clean, no `sorry`/`axiom`/`admit`). New file `pacland-proof/PaclandProof/JointStabilizerQuaternion.lean`.
+
+The calibration theorem is formalized exactly as stated:
+
+```text
+(1) Commutant:   T(x·b) = T(x)·b ∀x,b   ⟹   T(x) = T(1)·x        (right_mul_commutant_is_left_mul)
+(2) Norm:        normSq(q·x) = normSq(x) ∀x  ⟹  normSq(q) = 1    (normSq_eq_one_of_left_mul_preserves_normSq)
+(3) Joint:       stabilizer of (right-regular action + normSq) = {L_q | normSq q = 1} = SL₁(B)   (joint_stabilizer_is_slOne)
+```
+
+Each of (1) and (2) is the `x = 1` specialisation of its hypothesis; (3) assembles them into the
+`↔`-statement that the joint stabilizer is precisely `SL₁(B) = {q : Quaternion ℝ | normSq q = 1}` ≅ SU(2).
+`normSq` multiplicativity (`map_mul Quaternion.normSq`) is the only nontrivial algebra fact used.
+
+**Reconciliation of existing certificates (checked before writing anything new):**
+- `PrimeNormQuaternion.lean` (branch `feat/prime-norm-quaternion`): `normSq` multiplicative + the six norm-5 generators `(1±2i, 1±2j, 1±2k)/√5` have norm-square 5.
+- `SignedQuaternion.lean` (branch `feat/signed-quaternion`): the signed left-multiplication matrix `S(1+2i)`, `SᵀS = 5·Id` (=`N(q)·Id`), and the three component formulas of quaternion multiplication.
+- The new `JointStabilizerQuaternion.lean` closes the loop: the *commutant + norm* theorem that turns those pieces into the recovery of `SL₁(B)`.
+
+**Connection to recovered data:** the recovered signed representation `S(q)` and the norm identity
+`S(q)ᵀS(q) = N(q)·Id` are exactly the two hypotheses of theorem (3): the left-regular action
+(`S` = left multiplication) and the norm. Hence the reconstruction recovers `SL₁(B) ≅ SU(2)` as the
+joint stabilizer — this is the **calibrated H₀** (Level A/B), NOT a proof of universal `H`/`H∞`.
+The two must not be conflated (the user's standing instruction).
+
+**Generalization (Sextant engine) — open:** joint stabilizers of arbitrary operators/tensors, Lie
+algebras / dimensions / connected components / arithmetic forms, ambiguity + automatic observation
+selection, blinded reconstruction (split quaternions, matrix algebras, octonions, independent Lie
+brackets), the `G₂`-from-octonion-multiplication test, fibre functors / tensor categories across the
+arithmetic-geometric-physical shadows, and the H₀-vs-deeper-structure determination.
