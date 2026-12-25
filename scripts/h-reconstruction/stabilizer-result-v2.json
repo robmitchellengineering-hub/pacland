@@ -1,0 +1,37 @@
+[
+ {
+  "index": -1,
+  "rank": 69,
+  "nullity": 12,
+  "domain_dim": 595,
+  "kernel_dim": 560
+ },
+ {
+  "index": 0,
+  "rank": 69,
+  "nullity": 12,
+  "domain_dim": 595,
+  "kernel_dim": 560
+ },
+ {
+  "index": 2,
+  "rank": 69,
+  "nullity": 12,
+  "domain_dim": 595,
+  "kernel_dim": 560
+ },
+ {
+  "index": 8,
+  "rank": 69,
+  "nullity": 12,
+  "domain_dim": 595,
+  "kernel_dim": 560
+ },
+ {
+  "index": 10,
+  "rank": 69,
+  "nullity": 12,
+  "domain_dim": 595,
+  "kernel_dim": 560
+ }
+]

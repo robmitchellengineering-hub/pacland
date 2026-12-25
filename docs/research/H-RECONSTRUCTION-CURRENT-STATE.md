@@ -1,0 +1,211 @@
+# H-RECONSTRUCTION CURRENT STATE — authoritative entry point
+
+> **Every subsequent H-research session starts here.** This ledger supersedes scattered handoffs.
+> Read this first, then the branch-specific records it points to. Do not recompute something listed
+> below without first locating the cited certificate. `H` stays OPEN until a certified
+> uniqueness/obstruction; shared finite invariants do **not** identify a universal H.
+
+Last reconciled: 2026-12-24 (main audit `00e71023`, PR #771).
+
+---
+
+## 1. Branch heads (verified at reconciliation)
+
+| branch | head | role |
+|---|---|---|
+| `research/h-cross-shadow-norm-audit-dec23` | `063de3b8` | class-2/3/4 reconstruction, signed maps, transports, decoders |
+| `research/magnus-quadratic-audit-dec24` | `6ab6a4f9` | v53 checkpoint, reconciliation, Magnus scope correction |
+| `research/h-reconstruction-audit-dec23` | `6782ea42` | corrected stabilizer, execution handoff (PR #768, OPEN) |
+| `research/h-integral-gluing-dec23` | `92512dce` | integral gluing, multiplication kernel comparison |
+| `research/h-derived-reconstruction-dec23` | `c3442bf1` | derived generators, spectral comparison |
+| `research/sextant-joint-reconstruction-handoff-dec23` | `88b260cf` | joint reconstruction handoff |
+| `feat/joint-reconstruction` (mine) | integration | Sextant engine + preserved certificates (PR #767) |
+| `docs/motive-rosetta-living-additions` (mine) | integration | running handoff v8 §23.33–§23.74 |
+
+**Key commits:** `063de3b8` (DEGREE4-MAGNUS), `c1bc2a18` (v53 consolidation), `6ab6a4f9` (v53 front page),
+`b84f2543` (uniqueness reconciliation), `afa62976` (signed-chain transport), `5164695b` (engine audit),
+`686c904b` (two-stage decoder), `28546780` (marked cubic transport), `50db793c` (quadratic corrections),
+`91bfea11`/`ea8606b4` (compressed decoders), `44908a93` (full class-2 group transport).
+
+---
+
+## 2. Verified mathematical status
+
+### Corrected core invariants (uniform across all five presentations −1,0,2,8,10)
+
+| invariant | value |
+|---|---|
+| H¹ dimension | **35** |
+| Λ² dimension | **595** |
+| cup kernel | **560** |
+| cup image ranks | 3, 2×14, 4 |
+| stabilizer nullity | **12** (projective 11) — ⚠️ supersedes the erroneous 22/25 |
+| Lie algebra | dim 12 / derived 6 / centre 5 (square-zero derived) |
+| canonical flag | 0 ⊂ U₉ ⊂ F₂₈ ⊂ V₃₅ |
+| active characters | {0,3,5,6,9,10,12}, paired by XOR 15 as (3,12),(5,10),(6,9) |
+
+**Superseded (do NOT reuse):** stabilizer nullities `{−1,0,2,10:22, 8:25}` → corrected to uniform **12**
+(three defects: misaligned rows, dropped antisymmetric sign, missing cross-pair kernels). Also retracted:
+my degree-4/5 *projection* ranks 1063/9359 → correct **966 (homogeneous) / 1070 (full)** and 8365 (degree-5).
+
+### Established results (Level A + B)
+
+- **Level A (operational):** the class-two exponent-four quotient, order **2²⁸**, generator rank 7,
+  central dim 21, four intrinsic commuting planes (S4-invariant), faithful S4 action.
+- **Level B (reconstructed / uniqueness) — ESTABLISHED** (PR #770): the five presentations are ONE
+  rational object + ONE integral type (uniform kernel 560, Lie 12/centre 5/derived 6, GL(Z)-equivalent
+  gluing lattices).
+- **Signed presentation isomorphisms:** `−1≅0`, `−1≅2`, `8≅10` (signed generator bijections mapping
+  relator normal closures exactly). Two connected components `{−1,0,2}` and `{8,10}`.
+- **Full class-2 group transport** (commit `44908a93`): forward `f` + inverse `g` maps with generator
+  images `m`, central corrections `c`, full central coords `C` (875 checks). `MARKED-TRANSPORT-GROUPOID`
+  connects all five pairwise.
+- **Compressed decoder:** square map injective (128 distinct, 0 collisions); common 10-bit decoder
+  (one mask set for all five), complete inverse table.
+- **Two-stage reconstruction** (commit `686c904b`): 4 abelian bits (square coset) + 6 within-class bits.
+- **Marked cubic transport** (commit `28546780`): homogeneous cubic relation subspace **dim 97** in all
+  five, transported exactly (residual 0). Filtered (mixed quadratic-cubic) resolved by quadratic
+  corrections (commit `50db793c`), establishing **filtered algebra isomorphisms at degree 3**.
+- **Degree-4 Magnus** (commit `063de3b8`, `DEGREE4-MAGNUS-ALGEBRA-DEC24.json`): exact truncated two-sided
+  ideal ranks `[0,0,7,104,1070]`, quotient dims `[1,8,50,296,1731]` — **identical across all five**
+  (homogeneous degree-4 rank **966**, full **1070**).
+- **Central-extension discrimination:** four central extensions distinguished by even/odd involution
+  squares; ordinary rotation action blind to all four; binary octahedral lift order 48; 2-bit
+  discriminator (`S4-FOUR-EXTENSION-DISCRIMINATOR-DEC24.json`).
+- **Rational graded derivation classification:** 9-dim solvable (full 128 = 9+119) — a NEGATIVE result
+  excluding a simple quaternionic infinitesimal action on that lift (distinct from the dim-12 cup stabilizer).
+
+### Negative results (recorded, not refuted-as-false — they constrain H)
+
+- **The Magnus fixed-Q obstruction concerns only a SELECTED lift** — NOT a general obstruction (the
+  signed isomorphisms already imply augmentation-algebra equivalence within components).
+- **The rational class-2 derivation obstruction** excludes one proposed continuous quaternionic action.
+
+---
+
+## 3. The outstanding Level C obligation (the transporter)
+
+`H = SL₁((−1,−1)) ≅ SU(2)` is the synthesis every shadow realises; the explicit **unimodular transporter
+witness** is the final certification.
+
+```text
+P_i = B_i⁻¹ · R · g · B_ref ∈ GL(35,Z)
+  R  = rational intertwiner  Λ²(R)K_ref = K_i   (exists by Level B)
+  g  = unimodular element of the dim-12 stabilizer (centre 5, derived 6)
+  B_* = integral lattice bases (edge/HNF, EXECUTION-HANDOFF step 5)
+```
+
+**Progress (feat/joint-reconstruction):** the H¹ transport `R` (35×35, INTEGER, det 2, PRIMITIVE —
+all 35 column gcds 1) and the H² relator transport `f*` (36-relator signed bijection) are BUILT and
+CERTIFIED. The naturality paradox is RESOLVED (round 16): the correct forward lift is `gi = P_cᵀ u`, giving
+0/21420 mismatches for −1→0 and −1→2. The transporter generators are extracted (derived 6 square-zero +
+centre-5 torus).
+
+**Level C — CORRECTED: the transporter EXISTS, the Z/2 is a separate torsion invariant (§23.90–§23.91).**
+Block-by-block re-verification: the forward map R has det ±1 on 15 of 16 sectors and det −2 on exactly one
+— the self-conjugate character-8 sector (MT(8)=8). Its coboundary `[sign(8,a[g])−1]` has gcd 2, so
+H¹_8(Z) = Z² ⊕ Z/2 (free part Z² + a Z/2 TORSION). The forward map is an isomorphism of H¹_8(Z), hence
+unimodular (det ±1) on the FREE part; the det −2 is the free-part map (±1) times a factor 2 from the
+non-primitive coboundary — a BASIS ARTIFACT of the rational nullspace basis. So the transporter witness
+P_i = f_*^{-1} ∈ GL(35,Z) EXISTS (induced map of the signed isomorphism on the integral cohomology,
+cup-preserving by naturality), and the Z/2 is a GENUINE SEPARATE torsion invariant of the twisted
+cohomology, not an obstruction. This SUPERSEDES the earlier "certified obstruction" (an artifact of the
+nullspace basis).
+
+**Level C — the explicit transporter is now WRITTEN DOWN (computed, det −1).** The witness
+`P_i ∈ M₃₅(ℤ)`, det −1, is computed for the pair (−1→0) and saved to
+`scripts/h-reconstruction/results/class2-quotient/TRANSPORTER-WITNESS-DEC24.json`. Method (exact,
+kernel-checked): (1) integer kernel of each character-`c` Fox matrix via sympy `smith_normal_decomp`
+(`a = s·m·t`, kernel = `t[:, zero_cols]`, verified `A·K = 0`, saturated invariants `[1,1,1]`); (2) induced
+kernel map `M_c = K_src[MT(c)]⁺·P_c·K_tgt[c]` (unimodular); (3) free-part map `F_c = M_c mod <coboundary>`
+— the char-8 coboundary is `2×primitive` (coords `[−2,−2,0]`), so `F_8` carries det −1 and the raw det-2
+becomes det −1. Sector sizes `[4,2×14,3]` match the gluing; every block determinant is ±1. This is in the
+per-character **integral cohomology** basis; the gluing-basis form `B_i⁻¹ F B_ref` is a unimodular
+change-of-basis away (same det −1).
+
+**Level C — all three transporter witnesses are computed (det ±1 each).** The full set is saved to
+`scripts/h-reconstruction/results/class2-quotient/TRANSPORTER-WITNESSES-ALL-PAIRS-DEC24.json`:
+
+```text
+(−1→0):  det = −1
+(−1→2):  det = +1      (perm [0,6,14,19,22,17,1,15,18,9,24,11,16,21,2,7,12,5,8,3,20,13,4,23,10], neg "2 A")
+(8→10):  det = −1      (perm [0,1,2,3,4,5,6,7,12,20,10,11,8,13,14,15,18,17,16,19,9,21,22,23,24], neg {8,12}, deck [1,2,4,8])
+```
+
+All three are 35×35 integer, all sector sizes `[4,2×14,3]`, all block determinants ±1. The signed generator
+bijections for (−1→2) and (8→10) came from the DEC23/24 records (`UNSIGNED-RELATOR-EXHAUSTION-DEC23.md`
+and `PAIR-8-10-SIGNED-SEARCH-DEC24.json`). Remaining: the cup-preservation check `Λ²(P_i)K_ref = K_i`
+(needs the wedge kernel `K`), and the char-8 Z/2 torsion as a named invariant. H stays OPEN (the Z/2
+torsion is a new invariant to understand).
+
+---
+
+## 3b. PR #768 — complete audit preserved + the one missing file
+
+PR #768 (`research/h-reconstruction-audit-dec23`, OPEN) is preserved in full into
+`scripts/h-reconstruction/audit-dec23/` (42 files): `FINAL-TRANSPORTER-HANDOFF.md` (the Level C method),
+`corrected_stabilizer.py`, the raw `PACLAND-recovered-presentations.json` + `PACLAND-group-ring-filter.json`,
+the lie/contraction/tensor/multiplication audit scripts + JSONs, the quadratic/polarized/linear lifts, and
+`small_transporter.py`/`unipotent_transporter.py` + the five `stabilizer-*.json`. **Missing (uncommitted in
+the build session):** `lift_gluing.py` and its outputs — the gluing-lift that builds the explicit rational
+intertwiner R_i. This is the one outstanding input to recover before the transporter can run.
+
+The transporter method (FINAL-TRANSPORTER-HANDOFF): compute the algebraic stabilizer of the cup kernel K
+with marked action; derive the connected group (derived N_j, square-zero) + complementary torus T; set
+`C0 = B_i⁻¹ R T B_ref`, `Cj = B_i⁻¹ R T N_j B_ref`; solve `C0 + Σ u_j Cj` integral with det ±1 (the efficient
+six-variable congruence route, not the 1225×1225 Smith transform). "Never infer global obstruction from
+timeout or modular success." The transporter retains the FULL group, not a restricted block ansatz.
+
+## 4. Certificate inventory (raw, preserved in `scripts/h-reconstruction/results/class2-quotient/`)
+
+CLASS2-EXP4-QUOTIENT, CLASS2-QUADRATIC-ISOMORPHISMS, CLASS2-FOUR-PLANE-RECONSTRUCTION,
+CLASS2-S4-ACTION-CERTIFICATE, ALL-FIVE-CLASS2-MARKED-TRANSPORT, MARKED-TRANSPORT-GROUPOID,
+FULL-CLASS2-GROUP-TRANSPORT, COMMON-TEN-BIT-SQUARE-DECODER, TWO-STAGE-SQUARE-DECODER,
+SQUARE-DIFFERENCE-SET-AUDIT, DEGREE3-MAGNUS-ALGEBRA, **DEGREE4-MAGNUS-ALGEBRA**, MARKED-CUBIC-RELATION-TRANSPORT,
+FILTERED-CUBIC-CORRECTION-SOLVE, CUBIC-OVERLAP-TENSORS, CENTRAL-EXTENSION-AMBIGUITY-FALSIFIER,
+S4-FOUR-EXTENSION-DISCRIMINATOR, BINARY-OCTAHEDRAL-EXACT-LIFT, RATIONAL-GRADED-DERIVATION-CLASSIFICATION,
+CLASS2-SQUARE-FIBER-FINGERPRINT, SQUARE-LINEAR-MEASUREMENT-COMPRESSION, + reconciliation files
+(CROSS-SHADOW-RECONCILIATION, SIGNED-CHAIN-RECONCILIATION, OPERATIONAL-ENGINE-RECONCILIATION,
+COCYCLE-TRANSPORT-FROM-SIGNED-MAPS, CERTIFICATE-TRUST-AUDIT, SIGNED-PRESENTATION-ISOMORPHISMS).
+
+Retracted (marked `.RETRACTED`): my DEGREE4-MAGNUS-CLASS4 / DEGREE5-MAGNUS-CLASS5 projection ranks.
+
+---
+
+## 5. Sextant integration status (`src/pacland/operational_reconstruction.py`)
+
+Implemented and dispatchable via `reconstruct(...)`:
+`transporter-solve` (rational coset), `cross-field-identification`, `class2-quotient`,
+`compressed-measurement-decode`, `two-stage-reconstruction`, `class3-cubic-transport`,
+`certificate-ingest` (integrity hash + typed replay), `operational-knowledge` (typed status),
+`information-gain`, plus the fail-CLOSED `verify_certificate_typed` (verified/refuted/unverified) with
+9 regression tests.
+
+**Not yet Sextant capabilities:** higher-order relation-space comparison (degree-4/5 Magnus),
+filtered-algebra reconstruction, marked-transport verification, central-extension discrimination,
+automatic obstruction localization, Hilbert-series analysis, next-observation selection (partially done).
+
+---
+
+## 6. Genuine proof obligations (open)
+
+1. **Level C transporter** — the explicit unimodular `P_i ∈ GL(35,Z)` (blocked on the natural-cup verification).
+2. **The non-natural twisted-cup formula** — resolve the paradox (subtle bug or a resolution subtlety);
+   use the class-2 commutator transport as the alternative.
+3. **Higher-order structural theorem** — prove the degree-4/5 commonality from the signed isomorphisms
+   (functoriality), not by re-computation.
+4. **Cross-component map** — the explicit `{−1,0,2} ↔ {8,10}` transport (the two components are not yet
+   connected by a certified map).
+5. **Universal-H uniqueness** — still OPEN; no universal identification from shared finite invariants.
+
+---
+
+## 7. Cross-references
+
+- Tower Index: `docs/TOWER-INDEX.md` (YM mass-gap chain). Proof Map: `docs/PROOF-MAP.md` (9195 jobs, 0 sorry).
+- Sextant registry: `scripts/build_sextant_claims.py`.
+- Master directive: `docs/research/H-RECONSTRUCTION-MASTER-DIRECTIVE.md`.
+- Running handoff: `docs/PACLAND-Motive-Rosetta-Skeleton-Key-Handoff-v8.md` §23.33–§23.74.
+- v53 checkpoint: `docs/research/h-reconstruction/PACLAND-Motive-Rosetta-Skeleton-Key-Handoff-v53.md` (§66–68).
+- Lean proofs: `pacland-proof/PaclandProof/PrimeNormQuaternion.lean`, `SignedQuaternion.lean`.
+- Execution handoff: `scripts/h-reconstruction/audit-dec23/EXECUTION-HANDOFF.md` (research/h-reconstruction-audit-dec23).
