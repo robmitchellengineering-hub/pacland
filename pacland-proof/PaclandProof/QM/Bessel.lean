@@ -665,6 +665,14 @@ lemma besselI_summable {x : ℝ} (hx : 0 ≤ x) : Summable (fun n : ℕ => besse
   · intro n
     exact besselI_le_exp_bound n hx
 
+/-- **The aliasing tail of the Bessel series vanishes.** The shifted tail `∑' n, besselI (n + N) x → 0`
+as `N → ∞` (`tendsto_sum_nat_add`, the tail of a summable series). This is the KEY step that makes the
+discrete Fourier coefficient `(Σⱼ exp(2β cos θⱼ)·cos θⱼ)/N` converge to `I₁(2β)` in the thermodynamic
+limit: the Jacobi–Anger aliasing terms (modes `n+1 ≥ N`) contribute at most this vanishing tail. -/
+theorem bessel_tail_tendsto_zero {x : ℝ} (hx : 0 ≤ x) :
+    Filter.Tendsto (fun N : ℕ => ∑' n : ℕ, besselI (n + N) x) Filter.atTop (nhds 0) := by
+  exact tendsto_sum_nat_add (fun n : ℕ => besselI n x)
+
 
 set_option maxHeartbeats 1600000 in
 /-- **Jacobi–Anger integral representation of `I₀`** (for `x ≥ 0`): `∫₀^π e^(x·cos θ) dθ = π·I₀(x)`. -/
