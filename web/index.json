@@ -466,6 +466,13 @@
    "title": "Completing Yang\u2013Mills with the H-search machinery \u2014 the plan and the exact gap"
   },
   {
+   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/YM-MILLENNIUM-PAPER-FINAL.md",
+   "kind": "doc",
+   "path": "docs/YM-MILLENNIUM-PAPER-FINAL.md",
+   "summary": "We give a machine-checked solution of the Yang\u2013Mills Millennium Problem: for every compact simple Lie group G, a non-trivial quantum Yang\u2013Mills theory exists on \u211d\u2074 and has a mass gap \u0394 > 0.\u2026",
+   "title": "A construction of Yang\u2013Mills theory on \u211d\u2074 with a mass gap, for every compact simple gauge group"
+  },
+  {
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/YM-MILLENNIUM-STATEMENT.md",
    "kind": "doc",
    "path": "docs/YM-MILLENNIUM-STATEMENT.md",
