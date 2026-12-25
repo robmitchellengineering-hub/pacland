@@ -1924,6 +1924,30 @@ theorem meanZero_invariant_of_symmetric_rowSum {m : ℕ} (T : Matrix (Fin m) (Fi
     _ = 0 := by
       simpa using hmean
 
+/-- **The Rayleigh quotient of an eigenvector equals its eigenvalue (the attainment half of
+Courant–Fischer).** The k-th eigenvector `eₖ` is unit and satisfies `T eₖ = λₖ eₖ`, so
+`⟨eₖ, T eₖ⟩ = λₖ`. This is the lower bound that makes the second eigenvalue the supremum of the
+Rayleigh quotient over the top-eigenvector-orthogonal sphere. -/
+theorem inner_eigenvector_eigenvalue {m : ℕ} (A : Matrix (Fin m) (Fin m) ℝ) (hA : A.IsHermitian)
+    (k : Fin (Fintype.card (Fin m))) :
+    inner ℝ ((Matrix.isSymmetric_toEuclideanLin_iff.mpr hA).eigenvectorBasis finrank_euclideanSpace k)
+      (Matrix.toEuclideanLin A ((Matrix.isSymmetric_toEuclideanLin_iff.mpr hA).eigenvectorBasis finrank_euclideanSpace k))
+      = hA.eigenvalues₀ k := by
+  let T := Matrix.isSymmetric_toEuclideanLin_iff.mpr hA
+  rw [T.apply_eigenvectorBasis finrank_euclideanSpace k]
+  simp [inner_smul_right, real_inner_self_eq_norm_sq, OrthonormalBasis.norm_eq_one,
+    Matrix.IsHermitian.eigenvalues₀]
+
+/-- **The eigenvectors are orthonormal: distinct eigenvectors are orthogonal.** The k-th and j-th
+eigenvectors (k ≠ j) are orthogonal. Combined with the constant being the top eigenvector, this makes
+the second eigenvector mean-zero — the lower-bound ingredient for the interlacing. -/
+theorem eigenvector_orthogonal {m : ℕ} (A : Matrix (Fin m) (Fin m) ℝ) (hA : A.IsHermitian)
+    (k j : Fin (Fintype.card (Fin m))) (hkj : k ≠ j) :
+    inner ℝ ((Matrix.isSymmetric_toEuclideanLin_iff.mpr hA).eigenvectorBasis finrank_euclideanSpace k)
+      ((Matrix.isSymmetric_toEuclideanLin_iff.mpr hA).eigenvectorBasis finrank_euclideanSpace j) = 0 := by
+  let T := Matrix.isSymmetric_toEuclideanLin_iff.mpr hA
+  exact OrthonormalBasis.inner_eq_zero (T.eigenvectorBasis finrank_euclideanSpace) hkj
+
 /-- **The one-step zero-extension isometry** — the ℓ² space on `Fin V` embeds isometrically into
 `Fin (V+1)` by extending by zero on the last coordinate. This is the compression embedding whose
 quadratic-form preservation gives the transfer matrix's volume-monotonicity `λ₁(V) ≤ λ₁(V+1)`. -/
