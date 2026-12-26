@@ -5,6 +5,12 @@
 > below without first locating the cited certificate. `H` stays OPEN until a certified
 > uniqueness/obstruction; shared finite invariants do **not** identify a universal H.
 
+## Round 4 · 26 Dec — marking deficit and scope correction (read first)
+
+[Exact operational marking audit](../../scripts/h-reconstruction/results/deck-prime-bridge/MARKING-DEFICIT.md) supersedes the determinant-order and full-generation claims in Rounds 2–3 and the old height interpretation. The five-group word certificate remains valid; its 24 S4 lifts imply every invariant pairwise deck graph must be empty or complete. Independent class-two collection tests all 30 presentation/pair combinations: 48 distinct commutators (none zero), rank eight, eight distinct squares per fiber and 64 distinct joint tuples. No intrinsic P4 can be extracted from S4-invariant statistics, even at higher depth. An independently supplied path would leave two markings, with a single labelled vertex eliminating the reflection. Until then all 24 coordinate bijections remain. The trial fourth prime 29 is only the least candidate above 17 under the stated reciprocity constraints: 96 residue classes modulo 4420 give alternatives 61, 181, 269, etc.
+
+Exact calibrated projective orders 12,16,14 and the isolation powers are re-established by eigenvalue ratios, not determinant characters. Full permutation generation comes from the exchange replay. Both rotation-lattice cosets lie in the rotation space; prime-norm parity excludes the odd coset only under the unit-scalar assumption. Minimal height remains conditional. The certified S4 automorphism action is split and cannot itself be lifted homomorphically to the binary octahedral double cover. Independent marked arithmetic operations and extension data are the next targets. Replay: `python3 scripts/h-reconstruction/results/deck-prime-bridge/marking_obstruction.py`. Universal H remains OPEN.
+
 ## Current result · 26 December 2026
 
 This entry supersedes the older open cross-component question, the class-two model and the claim that a 35 × 35 transporter finishes universal identification. See [Sextant replay](../h-reconstruction-sextant.md).
