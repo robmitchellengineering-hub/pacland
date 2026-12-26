@@ -55,3 +55,7 @@ PYTHONPATH=src python3 -m pacland.sextant verify h-cross-prime-kernel
 ```
 
 The [ternary conic reconstruction](../scripts/h-reconstruction/results/deck-prime-bridge/CONIC.md) replays with `PYTHONPATH=src python3 -m pacland.sextant verify h-conic-lift`. It distinguishes least-denominator uniqueness from unconstrained lifting and provides concrete tests at 17 and 29.
+
+## Marking deficit (26 December)
+
+[Exact marking audit](../scripts/h-reconstruction/results/deck-prime-bridge/MARKING-DEFICIT.md): any intrinsic invariant pair signature is constant under the certified S4 action. The new checker independently computes 30 identical square/commutator profiles from the five presentations. The Legendre path still requires an independent symmetry-breaking operation; even a matching path leaves a reflection. Determinant character alone does not prove projective order or full group generation. Replay with `python3 scripts/h-reconstruction/results/deck-prime-bridge/marking_obstruction.py` from the repository root. This is an exact Python check, not a Lean proof or a FORCED universal-H verdict.
