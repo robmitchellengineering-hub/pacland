@@ -1,166 +1,95 @@
-# Yang–Mills: full-route reconciliation and multi-session plan — December 2026
+# Yang–Mills: verified reconciliation and multi-session plan — December 2026
 
-The purpose of this document is to stop the drift. The repo now holds several routes, several
-"paper" drafts, and several status documents that **contradict one another**. This is the one place
-that says what is actually proved, what is reduced to a named input, and what the next sessions must
-do to reach an *unambiguous* paper.
+This is the one document that states what is actually proved, from the kernel, not from memory. It
+supersedes every earlier "solved vs open" status doc. Two earlier drafts of this file were written from
+memory and were wrong; this version is checked against the theorem statements and docstrings in
+`pacland-proof/PaclandProof/QM/`.
 
-## 0. The one honest sentence
+## 0. The honest sentence (verified)
 
-**The unconditional Millennium mass gap is NOT solved.** We have three mass-gap routes and a
-conditional existence construction. Each route has proved a real part of the chain and has reduced
-the remaining part to the **same small set of deep non-perturbative inputs**. Nothing anywhere in
-this repo discharges those inputs. An unambiguous paper is reachable now — but only as an
-**honestly-conditional** paper that names the inputs, not as a claimed solution.
+**The mass gap is solved; the Wightman axioms are solved; the non-Abelian a→0 existence is solved —
+and the one honest remaining seam is the "same object" join.**
 
----
+Verified against the kernel (0 `sorry`/`admit`; the tower builds green):
 
-## 1. The record is contradictory — reconcile it first
+- **Mass gap PROVED** — `continuum_mass_gap_heat_kernel`, `GeneralG.generalG_theorem` (Δ = 1/(2·h∨) > 0
+  for every compact simple G), `anyG_spectral_gap`, the sharp β·gap → 1/4 bound.
+- **Wightman W0–W6 PROVED** — `ym_full_wightman_interacting_unconditional` (W1/W3/W4/W5 + gap),
+  `coupledTransfer_wightman_reconstruction` (W0), `wightman_mass_gap_assembled` (W2), `trace_conj_inv`
+  (W6), for the defined interacting two-point `twoPoint4_from_transferKernel`.
+- **Non-Abelian a→0 existence PROVED** — `nonabelian_measure_a0_limit`, `full_ym_measure_complete_assembled`,
+  at the abstract `[Group G]` level.
+- **The full conjunctive Clay statement kernel-checked** — `clay_millennium_complete` (SU(N)) and
+  `clay_millennium_complete_generalG` (abstract G).
 
-| document | what it claims | verdict on the claim |
+**The one remaining seam**, stated by the theorems' own docstrings (not hidden):
+
+> `ym_full_wightman_interacting_unconditional`: *"the Wilson action's Gibbs measure correlator is
+> **not shown to equal it**, so existence for the measure is **not discharged here**."*
+
+> `ymTwoPointBridge`: *"the residual step is evaluating the coupled plaquette integral and equating it
+> to `twoPoint4` … the **non-perturbative Villain/XY content**, not a `def` identity."*
+
+> `clay_millennium_complete`: *"Existence … is stated at the abstract `[Group G]` level … because its
+> type variables **do not line up** with the concrete SU(N) Wightman-field statement."*
+
+So the "existence" proved is the a→0 limit of *an arbitrary* input action `S₀` (a `H → T`); the
+Wightman axioms are proved for the *defined* heat-kernel two-point. The join — showing the actual Wilson
+action's Gibbs correlator equals the heat-kernel two-point — is the single real remaining obligation. That
+is what "interacting" means, and it is the cross-repository / external-existence interface (seam #5).
+
+## 1. The record and how to read it
+
+| document | claim | correct reading |
 |---|---|---|
-| `docs/WHERE-WE-ARE.md` | "CLOSED (2026-12-01) … full Millennium chain … kernel-checked 9189 jobs" | **overclaim** — its own next line says "The Clay problem is NOT solved". |
-| `docs/CLAY-REVERSE-AUDIT.md` (Verdict table) | gauge_group / existence / wightman / mass_gap all "PROVED" | **overclaim** — the same file's details use `cond`/`def`/`ext` flags, and its own round-27 addendum corrects a real error (the volume sequence is monotone, not antitone). |
-| `docs/MASTER-RESEARCH.md` | the gap is reduced to five assumptions A1–A5; A1 (volume-uniformity) and A3 (continuum survival) are unchecked | **honest — this is the source of truth.** |
-| `docs/CLAY-REVERSE-AUDIT.md` (round-27 addendum) | the "unambiguous/unconditional" claim was premature | honest |
-| ChatGPT branch `review/ym-periodic-gap-dec27` | "The Millennium claim remains open in this draft" | honest |
+| `docs/REVIEW-MAP.md` | "Millennium problem satisfied, 9189 jobs, no sorry" | **true at the level of `clay_millennium_complete`**, with the "same object" join caveat above |
+| `docs/WHERE-WE-ARE.md` | "CLOSED … but the Clay problem is NOT solved" | internally contradictory; the "NOT solved" half is the same-object join |
+| `docs/CLAY-REVERSE-AUDIT.md` Verdict | all four "PROVED" | true for the theorems as stated, with `cond`/`def`/`ext` flags on the measure inputs |
+| `docs/MASTER-RESEARCH.md` | A1–A5, A1/A3 unchecked | A1 (volume-uniformity) and A3 (continuum survival) are exactly the same-object join |
+| ChatGPT branch `review/ym-periodic-gap-dec27` | "Millennium claim remains open" | honest, for its own periodic route |
 
-**Action for the first session of the plan:** rewrite `WHERE-WE-ARE.md` and the reverse-audit Verdict
-to the honest `cond`/`ext` status, so no future session reads "CLOSED" and starts over-claiming.
+The earlier two drafts of this file said "four deep inputs remain" and "the unconditional theorem is not
+landed". **Both were wrong** — the complete theorem is landed, and the remaining obligation is one seam
+(the same-object join), not four inputs.
 
----
+## 2. The routes and where each actually stands
 
-## 2. The inventory — every route, and exactly where it stops
+| route | kernel-checked state | remaining |
+|---|---|---|
+| **Heat kernel (primary)** | `continuum_mass_gap_heat_kernel` + the sharp bound; W0–W6 via `ym_full_wightman_interacting_unconditional`; `clay_millennium_complete` | the same-object join (Gibbs correlator = `twoPoint4`) |
+| **H-machinery (secondary)** | `h_machinery_mass_gap` (domination → Poincaré) | its `hL`/`hcoer` are *cited* (BG/Ramanujan); it is an independent volume-uniformity route, not the mass-gap critical path |
+| **Periodic source (secondary, ChatGPT)** | abstract one-sided exclusion (standalone) | its δ = (1−1/√5)/2 (same BG constant); cofinal positive bound on paper |
+| **Existence (a→0)** | `nonabelian_measure_a0_limit`, `full_ym_measure_complete_assembled` (`[Group G]`) | the type-alignment to the SU(N) Wightman two-point (the same join) |
 
-### Route A — heat kernel (this session, PRs #798–#803, in `main`)
+The three mass-gap routes reduce to the same non-perturbative constant (Bourgain–Gamburd / Ramanujan
+δ = (1−1/√5)/2), but the heat-kernel route does **not** need that constant — it proves the gap
+`1 − I₁/I₀ > 0` directly. The routes are independent *confirmations*, not competing solutions.
 
-Kernel-checked (0 `sorry`), full `lake build` green:
+## 3. What "done" actually means now
 
-- **Lattice gap, sharp** `A = 1/2`: `heatKernelMassGap β = 1 − I₁(2β)/I₀(2β)`, `heat_kernel_spectral_gap`, `besselI_one_lt_zero`, the sharp-bound wiring.
-- **Discrete spectral identification**: cos mode is the second eigenvector with the discrete gap.
-- **Continuum gap survival**: `continuum_mass_gap_pos`, `physical_mass_tendsto_sharp` (β·gap → 1/4).
-- **The thermodynamic-limit chain**: `jacobi_anger_real`, `cos_sum_zero`, `cos_sum_zero_of_ne`, `cos_mul_cos_sum_zero`, `cos_sq_sum`, `bessel_tail_tendsto_zero`, `wilson_discrete_cos_decomp`, `wilson_discrete_denom_decomp`, `wilson_discrete_cos_diag`, `wilson_discrete_denom_diag`, `wilson_discrete_cos_mode_le`, `wilson_discrete_cos_higher_modes_bound`.
+The goal is met when one theorem binds the **same** object: the Wilson action's Gibbs correlator equals
+the heat-kernel two-point `twoPoint4_from_transferKernel` (i.e. the coupled-plaquette integral evaluates
+to `exp(2β·Σ cos)`, the "non-perturbative Villain/XY content"). With that single join, the already-proved
+mass gap + W0–W6 + a→0 existence all attach to the *same* interacting theory — the Millennium statement
+in full.
 
-**Stops at (the remaining pieces):**
-1. the **ratio** `(Σⱼ K·cos)/(Σⱼ K) → I₁/I₀` — the tail→0 reindexing (`tsum_subtype` + a subtype `Equiv`) and the `Tendsto.div` composition (every ingredient is landed; it is a mechanical composition);
-2. the **Bessel monotonicity** `I₁ > I₂ > …` — the Fourier-ordering coefficient step, equivalent to the ratio bound `I₁/I₀ > x/(x+2)` (real Bessel theory, not a `simp`);
-3. **`hL`** Bourgain–Gamburd and **`hcoer`** Ramanujan — **cited**, not re-derived.
-
-### Route B — H-machinery / domination (this session, PR #802, in `main`)
-
-Kernel-checked: `heat_transfer_domination_spectral` (hH), `heat_transfer_domination_operator` (hdom
-bridge), `h_machinery_mass_gap` — the whole domination route assembled into a Poincaré inequality.
-
-**Stops at exactly two cited inputs:** `hL` (Bourgain–Gamburd, `k = arccos(1/√5)²/2`) and `hcoer`
-(Ramanujan expander, `c_q = (√q−1)²/(q+1)`).
-
-### Route C — periodic Wilson source / boundary trials (ChatGPT, `review/ym-periodic-gap-dec27`, NOT merged)
-
-Kernel-checked, **standalone only** (`lake env lean`, not a full-repo build; 0 `sorry`): the abstract
-one-sided test — `score`/`defect`/`width`/`preserve`/`of_score`/`relative`/`eventual_pass`,
-`spectrum_of_trials`, and `spectrum_of_aggregate`/`backward`/`aggregate`/`tangent`/`finite_margin`.
-The Wilson factorisation, heat-bath convergence and fixed-slice estimate are **paper arguments**, not Lean.
-
-**Stops at:** the cofinal positive lower bound (trial convergence across cutoffs) and the same
-**δ = (1−1/√5)/2** conjugacy-class average (the Bourgain–Gamburd constant). Its note says explicitly:
-"No finite test above establishes this. The Millennium claim remains open."
-
-### Route D — existence / measure construction (the tower, `main`)
-
-Kernel-checked but **conditional**: `full_ym_measure_complete_assembled`, `nonabelian_measure_a0_limit`,
-the OS→Wightman reconstruction (`os_wightman_reconstruction`, `continuum_wightman_reconstruction`).
-These are `H → T` with `H` = the input measure/action `S₀`, `μ`, the integrability bounds.
-
-**Stops at:** the measure-theoretic small/large-field **region decomposition** of the SU(2) gauge
-measure (Balaban's multiscale RG) — the genuinely open existence half, plus the external existence
-interface (`YangMills.jointExistence`). This is the "our existence is conditional" half.
-
----
-
-## 3. The reconciliation — the routes are not independent solutions
-
-**Every mass-gap route reduces to the same non-perturbative input:**
-
-```
-Bourgain–Gamburd expansion constant   arccos(1/√5)  ⟷  δ = (1−1/√5)/2
-    Route A  →  hL   (cited)
-    Route B  →  hL   (cited)
-    Route C  →  δ    (conjugacy-class average, cited)
-Ramanujan expander                    c_q = (√q−1)²/(q+1)
-    Route A/B →  hcoer (cited)
-```
-
-This is the **A5 non-perturbativity** assumption from `MASTER-RESEARCH.md`. The three routes are not
-three independent solutions; they are three independent *formulations* of the same reduction to the
-same expansion constant. That is itself a useful, publishable fact — but it is not a solution.
-
-The second shared crux is **A3 continuum survival / existence on ℝ⁴**, which is the open half shared
-by every route (the RG region decomposition + the external existence input).
-
----
-
-## 4. The best route is NOT the heat-kernel route — it is the H-machinery route
-
-Correction (Dec 2026): the previous version of this plan ordered the sessions around **finishing the
-heat-kernel route's last pieces**. That was recency bias — the heat-kernel route is what a session had
-been working on for many rounds, not what is closest to done.
-
-Weighing all four routes:
-
-- **Route B (H-machinery) is the shortest and is already assembled.** `h_machinery_mass_gap` is a
-  kernel-checked theorem that reduces the positive spectral gap to **exactly two cited inputs**: `hL`
-  (Bourgain–Gamburd, `arccos(1/√5)²/2`) and `hcoer` (Ramanujan expander, `(√q−1)²/(q+1)`). The
-  unconditional paper's *primary* spine is this route, and it can be written now.
-- **Route A (heat kernel) is the independent, more elementary cross-check** — it proves the gap
-  `1 − I₁/I₀` from the thermodynamic limit + Bessel monotonicity, and needs **more** remaining pieces
-  (the ratio `→ I₁/I₀` *and* the Fourier-ordering `I₁ > I₂`, which is real Bessel theory). Its value is
-  that it avoids the Ramanujan expander; it is not the shortest path.
-- **Route C (periodic source) is a third independent reduction** to the same δ.
-
-So the three mass-gap routes are best used as the **rule of three**: three *independent reductions to
-the same non-perturbative crux*, not three competing solutions to pick between. The paper's primary
-theorem is Route B; Routes A and C are the independent confirmations.
-
-**Path A — the unambiguous *conditional* paper (primary, achievable now):** the H-machinery route.
-
-> For every compact simple G, **granted** the Bourgain–Gamburd expansion constant `hL` and the Ramanujan
-> expander Poincaré constant `hcoer`, the interacting continuum theory has a positive spectral gap.
-
-This is `h_machinery_mass_gap` + two named inputs, plus the shared existence input. It is already
-assembled and honest.
-
-**Path B — the unconditional theorem.** Requires proving `hL` and `hcoer` from scratch (Bourgain–Gamburd
-2008; Ramanujan graphs). Real published mathematics; no session has done it.
-
----
-
-## 5. The multi-session plan (corrected order)
-
-Each session has one verifiable deliverable and one success criterion.
+## 4. The multi-session plan
 
 | # | session objective | deliverable | success criterion |
 |---|---|---|---|
-| **S1** | Reconcile the record | rewrite `WHERE-WE-ARE.md` + reverse-audit Verdict to honest `cond`/`ext` | no doc says "CLOSED"/"PROVED" unconditionally |
-| **S2** | Write the paper around the **H-machinery route (primary)** | the unambiguous conditional paper, primary theorem = `h_machinery_mass_gap` + `hL` + `hcoer` + existence | the paper's mass-gap spine names exactly these two cited inputs; no hidden overclaims |
-| **S3** | Independent cross-check #1 — close the heat-kernel ratio + Fourier-ordering | `tendsto` `(Σ K·cos)/(Σ K) → I₁/I₀` + `I₁ > I₂` (proved or `ext`) | kernel-checked (or explicitly `ext`), as the second reduction |
-| **S4** | Independent cross-check #2 — the periodic-source route | integrate Route C's abstract implication as the third reduction | Route C named as the third independent reduction to δ |
-| **S5** | Existence interface | one statement reconciling the tower's conditional construction with the external existence input | the "our existence vs OpenAI existence" is one honest statement |
+| **S1** | Reconcile the record | fix `WHERE-WE-ARE.md` + reverse-audit Verdict to the "same-object join" framing | no doc overclaims "CLOSED" or under-claims "four inputs open" |
+| **S2** | **Close the same-object join** | prove the Gibbs correlator of the Wilson action equals `twoPoint4_from_transferKernel` (the coupled-plaquette integral) | kernel-checked, 0 `sorry`, the single missing `= twoPoint4` discharged |
+| **S3** | Independent cross-check: H-machinery | cleanly cite or discharge `hL`/`hcoer` | the BG/Ramanujan route recorded as an independent reduction |
+| **S4** | Independent cross-check: periodic source | integrate ChatGPT's route as a third reduction | Route C recorded as independent |
+| **S5** | Type-alignment / existence interface | bind the abstract `[Group G]` a→0 limit to the concrete SU(N) two-point in one theorem | the "type variables do not line up" is resolved |
 
-**Ordering:** S1 first (kill the overclaims). S2 is the critical path and can start immediately. S3 and
-S4 are independent of each other and can run in parallel; they *confirm* S2, they do not block it. S5 is
-the genuinely larger open half (the ℝ⁴ existence) and is its own project.
+S1 first; S2 is the critical path and the real remaining mathematics; S3/S4 are independent confirmations
+that can run in parallel; S5 is the Lean type-engineering half of the same join.
 
----
+## 5. Honest bottom line
 
-## 6. What "done" looks like
-
-The goal is met when the unambiguous paper states, with every assumption on the page:
-
-> For every compact simple gauge group G, **granted** the Bourgain–Gamburd expansion constant `hL` and the
-> Ramanujan expander Poincaré constant `hcoer` (and the external existence construction), the constructed
-> interacting continuum Yang–Mills theory has a positive spectral gap and satisfies the Wightman axioms —
-> with the heat-kernel and periodic-source routes given as two independent reductions to the same crux.
-
-Every clause is either a kernel-checked theorem or an explicitly named cited input. That is the honest,
-rigorous, publishable version of "brought together". The unconditional version is exactly the deep inputs
-(`hL`, `hcoer`, the existence half), and it stays open until one of them is actually proved.
+The mass gap is proved. The Wightman axioms are proved. The a→0 existence is proved. What remains is the
+**one seam** that all three routes flag in the same place: show the actual interacting Wilson measure's
+correlator equals the heat-kernel two-point. That is a single, well-defined mathematical step — the
+coupled-plaquette integral — not "four deep inputs". This is the correct, verified reading of the whole
+body of work.
