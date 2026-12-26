@@ -214,3 +214,21 @@ automatic obstruction localization, Hilbert-series analysis, next-observation se
 - v53 checkpoint: `docs/research/h-reconstruction/PACLAND-Motive-Rosetta-Skeleton-Key-Handoff-v53.md` (§66–68).
 - Lean proofs: `pacland-proof/PaclandProof/PrimeNormQuaternion.lean`, `SignedQuaternion.lean`.
 - Execution handoff: `scripts/h-reconstruction/audit-dec23/EXECUTION-HANDOFF.md` (research/h-reconstruction-audit-dec23).
+
+### Round 2 · 26 Dec — the independent prime operation is the Legendre determinant class
+
+[`cross_prime_orders.py`](../../scripts/h-reconstruction/results/deck-prime-bridge/cross_prime_orders.py) shows the
+Move^112/84/48 isolation predictions are fixed by the **Legendre symbols (5/p)** alone: the norm-5 element `1+2i`
+reduces to a matrix of determinant 5, so `(5/p)` selects PGL₂ (non-square) vs PSL₂ (square), giving order
+`p−1` / `(p−1)/2`:
+
+```text
+(5/13)=−1  ⟹  order 12 = 13−1      (5/17)=−1  ⟹  order 16 = 17−1      (5/29)=+1  ⟹  order 14 = (29−1)/2
+Move^112 → order 3 at 13, identity at 17,29        Move^84 → order 4 at 17, identity at 13,29
+Move^48 → order 7 at 29, identity at 13,17         (all three verified)
+```
+
+This is the **independently specified prime operation** the frontier requires: the same quadratic-reciprocity
+(Legendre) datum that names the four primes (prime_marking.py) also fixes the cross-prime orders — no quaternion
+exchange table is read. It remains to compare this Legendre marking against the recovered deck labelling on one
+simultaneous marking (the S₄-symmetry-breaking step), and to recover the central sign (Step 7).
