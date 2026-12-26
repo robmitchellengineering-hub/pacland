@@ -154,6 +154,12 @@ def main():
     print("PASS five real core slopes including both roots of t^2=3, two full completions")
     patterns = {f:pair_patterns(rows) for f,(rows,_) in survivors.items()}
     assert len(patterns[T-2])==40
+    swap = ((0,1,1,0),(0,1,1,0))
+    assert patterns[T-2]-patterns[T-3]=={swap}
+    def singles(f):
+        return {(x==v,y==a) for x,y,a,v in survivors[f][0]}
+    assert singles(T-2)==singles(T-3)=={(True,True),(False,False)}
+    print("PASS two rows suffice when a full completion is independently guaranteed")
     assert patterns[T-2] <= patterns[T-3] | patterns[T+QQ(1,2)]
     assert {f:len(list(find_patterns(rows))) for f,(rows,_) in survivors.items()}=={
         T-2:24,T-3:0,T+QQ(1,2):0,T*T-3:0}
@@ -162,6 +168,10 @@ def main():
     raw = json.loads((HERE/"marked_exchanges.json").read_text())["rows"]
     core = [r for r in raw if r[0]<6 and 6<=r[1]<20]
     assert len(core)==84 and pair_patterns(core)==patterns[T-2]
+    swaps = scan(core)["swap_rows_requiring_full_completion"]
+    assert len(swaps)==24 and (0,18,14,1) in swaps and (1,14,18,0) in swaps
+    assert not scan(survivors[T-3][0])["swap_rows_requiring_full_completion"]
+    assert scan(survivors[T+QQ(1,2)][0])["swap_rows_requiring_full_completion"]
     examples = set(find_patterns(core))
     assert len(examples)==24 and (0,2,1,10,18,14) in examples
     assert scan([[2,10,18,1],[0,18,14,1],[0,14,10,2]])["witnesses"]==[(0,2,1,10,18,14)]
