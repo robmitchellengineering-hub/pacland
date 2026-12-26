@@ -4,6 +4,12 @@ The five recovered presentations describe one group over a fixed four-bit deck g
 
 26 December 2026 • [Current research ledger](research/H-RECONSTRUCTION-CURRENT-STATE.md) • [Group certificate](../scripts/h-reconstruction/results/deck-prime-bridge/README.md) • [Prime exchanges](../scripts/h-reconstruction/results/deck-prime-bridge/EXCHANGES.md)
 
+## Real-slope discriminator
+
+[Three-row theorem](../scripts/h-reconstruction/results/deck-prime-bridge/THREE-ROW.md) · [Observation scanner](../scripts/h-reconstruction/results/deck-prime-bridge/row_probe.py)
+
+In the fixed real family both t=2 and t=3 can complete all 444 projective exchanges. Only 2 realizes the three unsigned rows uy = av, xa = bv and xb = yu with x,u,v distinct and y,a,b distinct in their respective colours. The archived calibration contains 24 such witnesses. The scanner accepts independently supplied observations without loading the calibration. The theorem and its minimum observation counts are conditional on the hypotheses in the proof.
+
 ## Intrinsic deck and ordered path recovery
 
 [Characteristic quotient and proof](../scripts/h-reconstruction/results/deck-prime-bridge/INTRINSIC-DECK.md) · [640 exact ranks](../scripts/h-reconstruction/results/deck-prime-bridge/intrinsic_deck.json)
@@ -39,6 +45,7 @@ PYTHONPATH=src python3 -m pacland.sextant verify h-orbit-selection
 PYTHONPATH=src python3 -m pacland.sextant verify h-holonomy-kernel
 PYTHONPATH=src python3 -m pacland.sextant verify h-intrinsic-deck
 PYTHONPATH=src python3 -m pacland.sextant verify h-path-deck
+PYTHONPATH=src python3 -m pacland.sextant verify h-three-row
 PYTHONPATH=src python3 -m pacland.sextant verify universal-h
 ```
 
@@ -61,6 +68,7 @@ The catalogue gives the recorded verdict. REPLAYED indicates successful executio
 | h-holonomy-kernel | Exact deck projection of the kernel and separating loop |
 | h-intrinsic-deck | Unmarked recovery and comparison with 125 stored labels |
 | h-path-deck | Ordered path decoder, eight-state lower bound and 32-sheet refinement |
+| h-three-row | Real slope selection, two possible full completions and minimal observation counts |
 | universal-h | Open arithmetic identification and uniqueness |
 
 For P₁=G and Pₙ₊₁=Pₙ²[Pₙ,G], the second layer includes squares. The exponent-two quotient instead has order 2⁷. See the [GAP reference](https://docs.gap-system.org/doc/ref/chap47.html#s14).
