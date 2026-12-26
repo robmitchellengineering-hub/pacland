@@ -5,6 +5,16 @@
 > below without first locating the cited certificate. `H` stays OPEN until a certified
 > uniqueness/obstruction; shared finite invariants do **not** identify a universal H.
 
+## Round 6 · 26 Dec 2026 — characteristic deck quotient recovered
+
+Start with [the intrinsic quotient and path decoder](../../scripts/h-reconstruction/results/deck-prime-bridge/INTRINSIC-DECK.md) on #806. The missing three bits in Round 5 are now recovered from ordered steps. They remain impossible to recover from a single endpoint.
+
+* **Unmarked group calculation.** Using only the GAP relators, compute the rational first cohomology dimension b for each of the 128 sign characters. The 16 characters with b=0 form an affine four-space Z. Its difference space D gives the exact deck quotient, invariant under every automorphism. All 125 generator labels agree up to coordinate permutations using the specified minimum-support basis. Commits 6ff38534 and 1dd9c87f contain the checker and ranks.
+* Seven of 11,811 four-dimensional character spaces maximize the first Betti number at 35. Only D intersects all six other maximizers in dimension three. P = D ∪ Z gives the only elementary abelian double extension of that quotient preserving 35. The other six give 59. In the t=2 model, adjoining norm-13 parity to the deck realizes P.
+* **Cell calculation.** Opposite-edge classes of sizes 3,3,3,3,6,10 recover D from the four triples and P from all six. Ordered t=2 quaternion edges recover all four coordinates with exactly three extra bits beyond the running quaternion. Commits 88fff56f and c14770d9 include the decoder and arithmetic comparison. See the [Sextant guide](../h-reconstruction-sextant.md).
+
+**Discrimination test.** All five complete-exchange slopes have the same norm character space. Even the prime-labelled parities coincide at 2 and 3. Use the independent loop comparison from Round 5 rather than repeating a parity search. The quotient does not canonically name four prime labels, prove faithfulness or determine universal H. The new arguments and exact Python replays have no Lean check.
+
 ## Round 5 · 26 Dec 2026 — dense representation, conditional selection and exact deck loss
 
 Start with the [proof and replay](../../scripts/h-reconstruction/results/deck-prime-bridge/FLAT-HOLONOMY.md) and [Sextant commands](../h-reconstruction-sextant.md) on #806, stacked on #805 and #804. This supersedes the proposed nonabelian map through abelianization and its kernel description. The Round 4 marking obstruction stands.
