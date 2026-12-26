@@ -5,9 +5,11 @@ import json
 import subprocess
 import sys
 
+from sympy import Rational, factorint
+
 from discover import data, deck, extend, fil, links, sub, tree
-from flat_holonomy import (G, HERE, conjugate, multiply, norm, primitive,
-                           projective)
+from flat_holonomy import (G, HERE, conjugate, family, multiply, norm, primitive,
+                           projective, reconstruct, word)
 from holonomy_kernel import WITNESS
 from intrinsic_deck import columns, span
 
@@ -121,6 +123,30 @@ def check_extension(g,r,images):
             assert chars[5]==chi(13)
 
 
+def compare_slopes(r):
+    axes,_ = reconstruct()
+    paths = tree(G)
+    # All five survivors of complete exchange, before the primitive product test.
+    expected = {"-3":([5,11],37), "-2":([5],37), "-1/2":([3,5],13),
+                "2":([5,17],13), "3":([5,17],13)}
+    spaces = set()
+    extra = set()
+    for name,(parity_primes,other) in expected.items():
+        t = Rational(name)
+        edges = {x:primitive([int(z*t.q**2) for z in v])
+                 for x,v in family(axes,t).items()}
+        norms = [factorint(norm(word(edges,paths[x]))) for x in G["generators"]]
+        chars = {p:sum((v.get(p,0)%2)<<i for i,v in enumerate(norms))
+                 for p in sorted(set.union(*(set(v) for v in norms)))}
+        assert [p for p,c in chars.items() if c==r["parity"]]==parity_primes
+        assert [p for p,c in chars.items() if c not in (0,r["parity"])]==[other]
+        assert chars[other] in r["zero"]
+        extra.add(chars[other])
+        spaces.add(span(chars.values()))
+    assert len(extra)==len(spaces)==1 and len(next(iter(spaces)))==4
+    print("PASS five exchange slopes share the same norm character space")
+
+
 def main():
     subprocess.run([sys.executable,str(HERE/"verify.py")],check=True)
     raw = json.loads((HERE/"flat_holonomy.json").read_text())
@@ -129,6 +155,7 @@ def main():
     check_cells(z)
     cert = json.loads((HERE/"certificate.json").read_text())
     intrinsic = json.loads((HERE/"intrinsic_deck.json").read_text())
+    compare_slopes(intrinsic["0"])
     paths = tree(G)
     def read(w,reverse=False):
         return decode((z[x] for x in sub(paths,w)),reverse)
