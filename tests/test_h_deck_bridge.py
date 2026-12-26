@@ -58,6 +58,7 @@ class DeckBridgeTest(unittest.TestCase):
     @unittest.skipIf(sys.version_info < (3,10), "Requires Python 3.10+ and SymPy 1.14")
     def test_holonomy_and_marking(self):
         for key, expected in (
+            ("h-orbit-selection", "25 orbit pairs, five rational solutions"),
             ("h-flat-holonomy", "four S4-equivariant lifts"),
             ("h-holonomy-kernel", "all eight even masks"),
             ("h-simultaneous-marking", "each high-count coordinate"),
