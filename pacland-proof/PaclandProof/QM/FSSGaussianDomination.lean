@@ -2765,6 +2765,68 @@ theorem wilson_discrete_denom_diag {N : ℕ} (hN : 3 ≤ N) {β : ℝ} (hβ : 0 
     ring
   · rw [if_neg h]
 
+/-- **The pointwise higher-mode bound.** For each mode `n`, the `n`-th aliasing contribution is bounded by
+`(if N-2 ≤ n then Iₙ₊₁(2β) else 0)·N`: the `n=0` term vanishes, the orthogonality `cos_mul_cos_sum_zero`
+kills `1 ≤ n < N-2`, and the aliasing `n ≥ N-2` is bounded by `|Σ cos·cos| ≤ N`. -/
+lemma wilson_discrete_cos_mode_le {N : ℕ} (hN : 3 ≤ N) {β : ℝ} (hβ : 0 ≤ β) (n : ℕ) :
+    |(if n = 0 then 0 else besselI (n + 1) (2 * β) * (∑ j : Fin N, Real.cos ((n + 1 : ℝ) * (2 * Real.pi * (j : ℝ) / N)) * Real.cos (2 * Real.pi * (j : ℝ) / N)))|
+      ≤ (if N - 2 ≤ n then besselI (n + 1) (2 * β) else 0) * (N : ℝ) := by
+  by_cases hn0 : n = 0
+  · subst hn0
+    rw [if_neg (show ¬ N - 2 ≤ 0 by omega)]
+    norm_num
+  · have hnpos : 0 < n := Nat.pos_of_ne_zero hn0
+    by_cases hnlt : n < N - 2
+    · have hortho : ∑ j : Fin N, Real.cos ((n + 1 : ℝ) * (2 * Real.pi * (j : ℝ) / N)) * Real.cos (2 * Real.pi * (j : ℝ) / N) = 0 := by
+        rw [show (∑ j : Fin N, Real.cos ((n + 1 : ℝ) * (2 * Real.pi * (j : ℝ) / N)) * Real.cos (2 * Real.pi * (j : ℝ) / N)) = ∑ j : Fin N, Real.cos (2 * Real.pi * ((n + 1 : ℕ) : ℝ) * (j : ℝ) / N) * Real.cos (2 * Real.pi * (j : ℝ) / N) by
+          apply Finset.sum_congr rfl
+          intro j _
+          simp only [Nat.cast_add]
+          ring]
+        exact cos_mul_cos_sum_zero hnpos (by omega : n + 2 < N)
+      simp [if_neg hn0, if_neg (by omega : ¬ N ≤ n + 2), hortho]
+    · have hsumle : |∑ j : Fin N, Real.cos ((n + 1 : ℝ) * (2 * Real.pi * (j : ℝ) / N)) * Real.cos (2 * Real.pi * (j : ℝ) / N)| ≤ (N : ℝ) := by
+        calc |∑ j : Fin N, Real.cos ((n + 1 : ℝ) * (2 * Real.pi * (j : ℝ) / N)) * Real.cos (2 * Real.pi * (j : ℝ) / N)|
+            ≤ ∑ j : Fin N, |Real.cos ((n + 1 : ℝ) * (2 * Real.pi * (j : ℝ) / N)) * Real.cos (2 * Real.pi * (j : ℝ) / N)| := Finset.abs_sum_le_sum_abs _ _
+          _ ≤ ∑ j : Fin N, (1 : ℝ) := by
+              apply Finset.sum_le_sum
+              intro j _
+              rw [abs_mul]
+              calc |Real.cos ((n + 1 : ℝ) * (2 * Real.pi * (j : ℝ) / N))| * |Real.cos (2 * Real.pi * (j : ℝ) / N)|
+                  ≤ 1 * 1 := mul_le_mul (abs_le.mpr ⟨Real.neg_one_le_cos _, Real.cos_le_one _⟩) (abs_le.mpr ⟨Real.neg_one_le_cos _, Real.cos_le_one _⟩) (abs_nonneg _) (by norm_num)
+                _ = 1 := by ring
+          _ = (N : ℝ) := by simp [Fin.sum_univ_eq_sum_range, Finset.sum_const, Finset.card_range]
+      simp [if_neg hn0, hsumle]
+      rw [if_pos (by omega : N ≤ n + 2)]
+      rw [abs_of_nonneg (besselI_nonneg (by positivity : 0 ≤ 2 * β))]
+      exact mul_le_mul_of_nonneg_left hsumle (besselI_nonneg (by positivity : 0 ≤ 2 * β))
+
+set_option maxHeartbeats 8000000 in
+theorem wilson_discrete_cos_higher_modes_bound {N : ℕ} (hN : 3 ≤ N) {β : ℝ} (hβ : 0 ≤ β) :
+    |(∑' n : ℕ, if n = 0 then 0 else besselI (n + 1) (2 * β) * (∑ j : Fin N, Real.cos ((n + 1 : ℝ) * (2 * Real.pi * (j : ℝ) / N)) * Real.cos (2 * Real.pi * (j : ℝ) / N)))|
+      ≤ (N : ℝ) * (∑' n : ℕ, if N - 2 ≤ n then besselI (n + 1) (2 * β) else 0) := by
+  have hsumm_tail : Summable (fun n : ℕ => if N - 2 ≤ n then besselI (n + 1) (2 * β) else 0) := by
+    refine Summable.of_norm_bounded (g := fun n => besselI (n + 1) (2 * β)) ?_ ?_
+    · exact (besselI_summable (by positivity : 0 ≤ 2 * β)).comp_injective Nat.succ_injective
+    · intro n
+      split_ifs with h
+      · rw [Real.norm_of_nonneg (besselI_nonneg (by positivity : 0 ≤ 2 * β))]
+      · simp
+        exact besselI_nonneg (by positivity : 0 ≤ 2 * β)
+  have hsumm_g : Summable (fun n : ℕ => (if N - 2 ≤ n then besselI (n + 1) (2 * β) else 0) * (N : ℝ)) := Summable.mul_right (N : ℝ) hsumm_tail
+  have hsumm_abs : Summable (fun n : ℕ => |if n = 0 then 0 else besselI (n + 1) (2 * β) * (∑ j : Fin N, Real.cos ((n + 1 : ℝ) * (2 * Real.pi * (j : ℝ) / N)) * Real.cos (2 * Real.pi * (j : ℝ) / N))|) := by
+    refine Summable.of_norm_bounded (g := fun n => (if N - 2 ≤ n then besselI (n + 1) (2 * β) else 0) * (N : ℝ)) hsumm_g ?_
+    intro n
+    simpa [Real.norm_eq_abs] using wilson_discrete_cos_mode_le hN hβ n
+  have hsumm_norm : Summable (fun n : ℕ => ‖if n = 0 then 0 else besselI (n + 1) (2 * β) * (∑ j : Fin N, Real.cos ((n + 1 : ℝ) * (2 * Real.pi * (j : ℝ) / N)) * Real.cos (2 * Real.pi * (j : ℝ) / N))‖) := by
+    simpa [← Real.norm_eq_abs] using hsumm_abs
+  calc |∑' n, (if n = 0 then 0 else besselI (n + 1) (2 * β) * (∑ j : Fin N, Real.cos ((n + 1 : ℝ) * (2 * Real.pi * (j : ℝ) / N)) * Real.cos (2 * Real.pi * (j : ℝ) / N)))|
+      ≤ ∑' n, |if n = 0 then 0 else besselI (n + 1) (2 * β) * (∑ j : Fin N, Real.cos ((n + 1 : ℝ) * (2 * Real.pi * (j : ℝ) / N)) * Real.cos (2 * Real.pi * (j : ℝ) / N))| := by simpa [Real.norm_eq_abs] using norm_tsum_le_tsum_norm hsumm_norm
+    _ ≤ ∑' n, (if N - 2 ≤ n then besselI (n + 1) (2 * β) else 0) * (N : ℝ) := Summable.tsum_le_tsum (wilson_discrete_cos_mode_le hN hβ) hsumm_abs hsumm_g
+    _ = (N : ℝ) * (∑' n : ℕ, if N - 2 ≤ n then besselI (n + 1) (2 * β) else 0) := by
+        rw [Summable.tsum_mul_right (N : ℝ) hsumm_tail]
+        ring
+
 /-- **The one-step zero-extension isometry** — the ℓ² space on `Fin V` embeds isometrically into
 `Fin (V+1)` by extending by zero on the last coordinate. This is the compression embedding whose
 quadratic-form preservation gives the transfer matrix's volume-monotonicity `λ₁(V) ≤ λ₁(V+1)`. -/
