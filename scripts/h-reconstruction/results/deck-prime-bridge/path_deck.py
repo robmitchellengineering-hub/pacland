@@ -9,7 +9,7 @@ from discover import data, deck, extend, fil, links, sub, tree
 from flat_holonomy import (G, HERE, conjugate, multiply, norm, primitive,
                            projective)
 from holonomy_kernel import WITNESS
-from intrinsic_deck import columns
+from intrinsic_deck import columns, span
 
 if not __debug__:
     raise SystemExit("Run without -O")
@@ -95,6 +95,32 @@ def check_cells(z):
     print("PASS four triples of opposite edges, 12 pair equalities each witnessed twice")
 
 
+def check_extension(g,r,images):
+    b = {int(k):v for k,v in r["betti"].items()}
+    D = frozenset(r["deck"])
+    Z = frozenset(r["zero"])
+    P = D|Z
+    def coset_scores(V):
+        cosets = {frozenset(c^v for v in V) for c in b}
+        return sorted(sum(b[x] for x in S) for S in cosets)
+    assert coset_scores(D)==[0,24,24,24,24,24,24,35]
+    assert coset_scores(P)==[35,48,48,48]
+    assert sum(b.values())==179
+    def chi(p):
+        return sum(valuation_bit(norm(images[str(x)]),p)<<i for i,x in enumerate(g["generators"]))
+    assert chi(5)==chi(17)==r["parity"]
+    assert chi(13) in Z and span(list(D)+[chi(13)])==P
+    if g["index"]!=-1:
+        parts = opposition(g)
+        paths = tree(g)
+        chars = [sum((sum(abs(x) in part for x in paths[y])%2)<<i
+                     for i,y in enumerate(g["generators"])) for part in parts]
+        assert span(chars[:4])==D and span(chars)==P
+        assert chars[4]==r["parity"] and chars[5] in Z
+        if g["index"]==0:
+            assert chars[5]==chi(13)
+
+
 def main():
     subprocess.run([sys.executable,str(HERE/"verify.py")],check=True)
     raw = json.loads((HERE/"flat_holonomy.json").read_text())
@@ -117,6 +143,7 @@ def main():
             assert read(back[-x])==(m,conjugate(q))
             masks.append(m)
         assert masks==record["deck_images"]
+        check_extension(g,intrinsic[idx],raw["images"][idx])
         coords = intrinsic[idx]["coordinates"]
         assert sum(columns(p)==masks for p in permutations(coords))==1
         if idx!="-1":  # -1 is supplied only as collapsed relators.
@@ -124,6 +151,7 @@ def main():
             assert sum(columns(p)==local for p in permutations(coords))==1
         for w in fil(g):
             assert read(sub(back,w))==(0,(1,0,0,0))
+    print("PASS characteristic 32-sheet cover from opposite edges and norm-13 parity")
     print("PASS three-bit register recovers 125 marked generators, 125 inverses and 180 relations")
     assert sum(read(w,True)[0]!=0 for w in fil(G))==24
     assert read(WITNESS)==(5,(1,0,0,0))
