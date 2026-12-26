@@ -29,7 +29,11 @@ def find_patterns(rows):
 
 def scan(rows):
     witnesses = sorted(find_patterns(rows),key=repr)
-    return {"pattern_present":bool(witnesses), "witnesses":witnesses}
+    data = set(map(tuple,rows))
+    swaps = [(x,y,a,v) for x,y,a,v in data
+             if x!=v and y!=a and (v,a,y,x) in data]
+    return {"pattern_present":bool(witnesses), "witnesses":witnesses,
+            "swap_rows_requiring_full_completion":sorted(swaps,key=repr)}
 
 
 if __name__=="__main__":
