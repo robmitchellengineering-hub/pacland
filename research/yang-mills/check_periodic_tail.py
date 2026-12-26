@@ -108,6 +108,46 @@ def controls():
     print("Mixed, singular, shrinking-weight and 1000 exact gapless controls passed")
 
 
+def source_check():
+    """Exhaust the periodic paths independently of the transfer implementation.
+
+    Reflection about site zero takes the measured site 1 to -1. The source
+    difference is O(1)-O(2). All probability and Hessian arithmetic is exact.
+    """
+    counts = [0,0,0]
+    for rows,M in product(([[4,1],[1,2]],[[5,1],[1,5]],[[4,2],[2,3]]),(8,9,10,11,12)):
+        obs = (-2,3)
+        S = np.array(rows,dtype=object)
+        O = np.diag(np.array(obs,dtype=object))
+        powS = lambda n: np.linalg.matrix_power(S,n)
+        Z = int(np.trace(powS(M)))
+        # Integer-weight sums give the coefficients of log Z at zero.
+        paths = []
+        for path in product(range(2),repeat=M):
+            wt = 1
+            for i in range(M):
+                wt *= rows[path[i-1]][path[i]]
+            paths.append((wt,[obs[x] for x in path]))
+        assert sum(w for w,_ in paths)==Z
+        R = [F(int(np.trace(powS(M-2-n)@O@powS(n+2)@O)),Z) for n in range(M-3)]
+        B = [a-2*b+c for a,b,c in zip(R,R[1:],R[2:])]
+        assert B==B[::-1]
+        for h,q in product(range(M-6),(F(1,4),F(1,2),F(4,5))):
+            alpha = beta = cross = 0
+            for w,o in paths:
+                f = o[-1]-o[-2]
+                g = q*(o[h+1]-o[h+2])-(o[h+2]-o[h+3])
+                alpha += w*f
+                beta += w*g
+                cross += w*f*g
+            assert alpha == beta == 0
+            hessian = F(cross,Z)-F(alpha*beta,Z*Z)
+            assert hessian==q*B[h]-B[h+1]
+            counts[0 if hessian<0 else 1 if hessian==0 else 2] += 1
+    assert counts[0] and counts[2]
+    print("Exact mixed source signs (negative, zero, positive)", counts)
+
+
 def coupled():
     """One spatial site, three loops, S3 permutation representation and site gauge."""
     G = list(permutations(range(3)))
@@ -169,4 +209,5 @@ if __name__ == "__main__":
     else:
         exact()
         controls()
+        source_check()
         coupled()
