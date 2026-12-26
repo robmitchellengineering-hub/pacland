@@ -54,3 +54,19 @@ class DeckBridgeTest(unittest.TestCase):
         self.assertIn("264 rotations checked", conic)
         self.assertIn("5127 -2564 32860225", conic)
         self.assertIn("conic matches all 91 exchange frames", conic)
+
+    @unittest.skipIf(sys.version_info < (3,10), "Requires Python 3.10+ and SymPy 1.14")
+    def test_holonomy_and_marking(self):
+        for key, expected in (
+            ("h-flat-holonomy", "four S4-equivariant lifts"),
+            ("h-holonomy-kernel", "all eight even masks"),
+            ("h-simultaneous-marking", "each high-count coordinate"),
+            ("h-prime-dynamics", "determinant classes and ambient bounds"),
+            ("h-height-bound", "Conditional minimal prime norm"),
+        ):
+            with self.subTest(key=key):
+                report = sextant.verify(key)
+                self.assertIn("[REPLAYED]", report)
+                self.assertIn(expected, report)
+                self.assertNotIn("kernel-checked", report)
+        self.assertIn("[UNVERIFIED]", sextant.verify("universal-h"))
