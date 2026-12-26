@@ -44,6 +44,24 @@ In each of the four uncollapsed square presentations, identify opposite unorient
 
 For the t=2 assignment on presentation 0 the corresponding primitive quaternion norms are 17 on the four triples, 5 on the six edges and 13 on the ten. For rational projective quaternion values, prime valuation parity of the norm survives rescaling and adds on multiplication. All five presentations give χ₅=χ₁₇ equal to the character of b=3, with χ₁₃ in Z. Thus adjoining χ₁₃ to the deck gives exactly the characteristic 32-sheet quotient. This identifies a coset, not a unique representative of that coset or an intrinsically named prime.
 
+## What this tells us about the five slopes
+
+In presentation 0 let d be deck parity and e the ten-edge character. The norm polynomials F, B, C in the [family](FLAT-HOLONOMY.md) are constant on the ten-edge class, the union of four triples and the six-edge class respectively. On a based path returning to the centre, the latter two counts agree modulo two because every crossing changes sides. Hence for any rational t and prime p the norm character is
+
+    (v_p(F) mod 2) e + (v_p(B C) mod 2) d.
+
+Passing to primitive representatives only removes square factors from norms. Computing directly on all 25 generators gives the following nonzero characters for the five complete-exchange candidates.
+
+| t | Primes giving d | Primes giving e |
+|---|---|---|
+| −3 | 5, 11 | 37 |
+| −2 | 5 | 37 |
+| −1/2 | 3, 5 | 13 |
+| 2 | 5, 17 | 13 |
+| 3 | 5, 17 | 13 |
+
+Thus the unlabelled norm character space is the same plane throughout these five cases. Even the prime-labelled parity data coincide for 2 and 3. Recovering the intrinsic flag D ⊂ P does not independently justify the primitive product condition. An independently marked holonomy on the separating loop would test more than these characters.
+
 ## Reading a based path with three extra bits
 
 Use the t=2 ordered quaternion edge steps in the fixed tetrahedral convention of [flat holonomy](FLAT-HOLONOMY.md). Start at the vertex of valence 26. For every step choose its primitive positive-real representative for reading the direction. The running quaternion product can retain its actual central sign. Write the tetrahedral vectors in order as
