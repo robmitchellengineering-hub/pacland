@@ -51,3 +51,21 @@ The exact domains, kernels, images and compatibility conditions between these re
 certified. The single discriminating measurement that separates them is an **independently marked**
 prime action (Step 5) — the Move^112/84/48 predictions — plus the **central sign** recovery (Step 7),
 neither of which finite projective agreement settles.
+
+## What is now pinned down (this round)
+
+- **Prime dynamics are independent.** The Legendre symbols `(5/p)` fix the determinant class of
+  `1+2i` (det 5), hence the orders 12, 16, 14 and the Move^112/84/48 → 3/4/7 isolation
+  (`cross_prime_orders.py`) — a quadratic-reciprocity datum, not the quaternion table.
+- **Height is intrinsic up to a minimization.** The six norm-5 generators are `1 + (minimal even-coset
+  vector)` of `Λ = 2Z³ + Z(1,1,1)`; the even coset is the even Clifford algebra `B` (`HEIGHT.md`).
+  The residual "minimal-norm" choice is the one still-imposed selection.
+- **Central sign is the binary octahedral lift.** The presentation's S₄ action carries central-extension
+  class `(b, p) = (1, 0)` = 2O (`CENTRAL-SIGN.md`), *calibrated* by `B = (−1,−1)`, not independently
+  observed.
+
+**The honest summary:** the reconstructed operational object `H₁ = G` is a discrete group; the
+calibrated `H₀ = SL₁(B) = SU(2)` sits above it through a map with infinite kernel; the prime dynamics,
+height and central sign are all *calibrated* or *independently-fixed-by-Legendre* pieces, but the
+**universal identification `H∞`** — and the choice among the four candidate categories above — remains
+**OPEN** pending an independently marked observation and a uniqueness argument.
