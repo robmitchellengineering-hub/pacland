@@ -56,6 +56,18 @@ class DeckBridgeTest(unittest.TestCase):
         self.assertIn("conic matches all 91 exchange frames", conic)
 
     @unittest.skipIf(sys.version_info < (3,10), "Requires Python 3.10+ and SymPy 1.14")
+    def test_intrinsic_and_path_deck(self):
+        for key, markers in (
+            ("h-intrinsic-deck", ("640 exact twisted ranks", "125 deck labels")),
+            ("h-path-deck", ("characteristic 32-sheet cover", "eight distinct outputs", "optimal three extra bits")),
+        ):
+            with self.subTest(key=key):
+                report = sextant.verify(key)
+                self.assertIn("[REPLAYED]", report)
+                for marker in markers:
+                    self.assertIn(marker, report)
+
+    @unittest.skipIf(sys.version_info < (3,10), "Requires Python 3.10+ and SymPy 1.14")
     def test_holonomy_and_marking(self):
         for key, expected in (
             ("h-orbit-selection", "25 orbit pairs, five rational solutions"),
