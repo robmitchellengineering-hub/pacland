@@ -2739,6 +2739,32 @@ theorem wilson_discrete_denom_decomp {N : ℕ} (hN : 3 ≤ N) {β : ℝ} (hβ : 
           intro n
           rw [← Finset.mul_sum]
 
+/-- **The discrete constant-mode diagonal (denominator).** The discrete partition function has the exact form
+`Σⱼ exp(2β·cos θⱼ) = I₀(2β)·N + 2·(aliasing modes)`, where the aliasing modes are the `n+1 ≥ N` terms
+`Iₙ₊₁(2β)·Σⱼ cos((n+1)θⱼ)`. The modes `n+1 < N` vanish via `cos_sum_zero_of_ne`. Together with
+`bessel_tail_tendsto_zero`, this gives `(Σⱼ K)/N → I₀(2β)` — the denominator of the thermodynamic-limit ratio. -/
+theorem wilson_discrete_denom_diag {N : ℕ} (hN : 3 ≤ N) {β : ℝ} (hβ : 0 ≤ β) :
+    (∑ j : Fin N, Real.exp (2 * β * Real.cos (2 * Real.pi * (j : ℝ) / N)))
+      = besselI 0 (2 * β) * (N : ℝ)
+        + 2 * (∑' n : ℕ, if n + 1 < N then 0 else besselI (n + 1) (2 * β) * (∑ j : Fin N, Real.cos ((n + 1 : ℝ) * (2 * Real.pi * (j : ℝ) / N)))) := by
+  rw [wilson_discrete_denom_decomp hN hβ]
+  congr 1
+  congr 1
+  apply tsum_congr
+  intro n
+  by_cases h : n + 1 < N
+  · rw [if_pos h]
+    have hzero : ∑ j : Fin N, Real.cos ((n + 1 : ℝ) * (2 * Real.pi * (j : ℝ) / N)) = 0 := by
+      rw [show (∑ j : Fin N, Real.cos ((n + 1 : ℝ) * (2 * Real.pi * (j : ℝ) / N))) = ∑ j : Fin N, Real.cos (2 * Real.pi * ((n + 1 : ℕ) : ℝ) * (j : ℝ) / N) by
+        apply Finset.sum_congr rfl
+        intro j _
+        norm_num [Nat.cast_add]
+        ring]
+      exact cos_sum_zero_of_ne (by omega : 0 < n + 1) h
+    rw [hzero]
+    ring
+  · rw [if_neg h]
+
 /-- **The one-step zero-extension isometry** — the ℓ² space on `Fin V` embeds isometrically into
 `Fin (V+1)` by extending by zero on the last coordinate. This is the compression embedding whose
 quadratic-form preservation gives the transfer matrix's volume-monotonicity `λ₁(V) ≤ λ₁(V+1)`. -/
