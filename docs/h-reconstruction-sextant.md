@@ -4,6 +4,12 @@ The five recovered presentations describe one group over a fixed four-bit deck g
 
 26 December 2026 • [Current research ledger](research/H-RECONSTRUCTION-CURRENT-STATE.md) • [Group certificate](../scripts/h-reconstruction/results/deck-prime-bridge/README.md) • [Prime exchanges](../scripts/h-reconstruction/results/deck-prime-bridge/EXCHANGES.md)
 
+## Intrinsic deck and ordered path recovery
+
+[Characteristic quotient and proof](../scripts/h-reconstruction/results/deck-prime-bridge/INTRINSIC-DECK.md) · [640 exact ranks](../scripts/h-reconstruction/results/deck-prime-bridge/intrinsic_deck.json)
+
+The unmarked GAP relators determine the deck quotient via the differences of sign characters whose first cohomology vanishes. The 32-sheet elementary abelian refinement preserving the first Betti number is also intrinsic. The t=2 norm-13 character realizes the added direction. Ordered quaternion steps recover the deck using three extra bits alongside the running product. The endpoint alone gives only parity.
+
 ## Direct representation from squares
 
 The [flat holonomy construction](../scripts/h-reconstruction/results/deck-prime-bridge/FLAT-HOLONOMY.md) maps the operational group into SU(2) using products along based paths. The image is dense and nonabelian. A rational family survives all 36 square equations. Exhausting 25 pairs of orbit unions gives five rational solutions with a complete exchange. Only t=2 also has primitive products of the form conjugate(x)y for distinct labels within each orbit. This selects the grouping and recovers norms 5, 13 and 17 under explicit extra assumptions.
@@ -31,6 +37,8 @@ PYTHONPATH=src python3 -m pacland.sextant verify h-linear-deck
 PYTHONPATH=src python3 -m pacland.sextant verify h-flat-holonomy
 PYTHONPATH=src python3 -m pacland.sextant verify h-orbit-selection
 PYTHONPATH=src python3 -m pacland.sextant verify h-holonomy-kernel
+PYTHONPATH=src python3 -m pacland.sextant verify h-intrinsic-deck
+PYTHONPATH=src python3 -m pacland.sextant verify h-path-deck
 PYTHONPATH=src python3 -m pacland.sextant verify universal-h
 ```
 
@@ -51,6 +59,8 @@ The catalogue gives the recorded verdict. REPLAYED indicates successful executio
 | h-flat-holonomy | Signed relators, 38 directions, 444 exchanges and sign lifts |
 | h-orbit-selection | Conditional classification over 25 disjoint orbit pairs |
 | h-holonomy-kernel | Exact deck projection of the kernel and separating loop |
+| h-intrinsic-deck | Unmarked recovery and comparison with 125 stored labels |
+| h-path-deck | Ordered path decoder, eight-state lower bound and 32-sheet refinement |
 | universal-h | Open arithmetic identification and uniqueness |
 
 For P₁=G and Pₙ₊₁=Pₙ²[Pₙ,G], the second layer includes squares. The exponent-two quotient instead has order 2⁷. See the [GAP reference](https://docs.gap-system.org/doc/ref/chap47.html#s14).
