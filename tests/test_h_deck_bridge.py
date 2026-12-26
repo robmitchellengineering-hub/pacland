@@ -44,3 +44,8 @@ class DeckBridgeTest(unittest.TestCase):
         self.assertIn("Frames 91 stabilizer 24", report)
         self.assertIn("29 root 12 PGL 24360", report)
         self.assertIn("29 root 12 PSL 12180", report)
+        geometry = sextant.verify("h-cross-prime-kernel")
+        self.assertIn("[REPLAYED]", geometry)
+        self.assertIn("4095 intersection checks", geometry)
+        self.assertIn("24 closed paths agree", geometry)
+        self.assertIn("kernel at 13 of size 29816640", geometry)

@@ -44,3 +44,12 @@ The catalogue gives the recorded verdict. REPLAYED indicates successful executio
 For P₁=G and Pₙ₊₁=Pₙ²[Pₙ,G], the second layer includes squares. The exponent-two quotient instead has order 2⁷. See the [GAP reference](https://docs.gap-system.org/doc/ref/chap47.html#s14).
 
 The [projective replay](../scripts/h-reconstruction/results/deck-prime-bridge/EXCHANGES.md#identifying-the-six-finite-permutation-groups) identifies the norm-5 actions on 13 and 17 as PGL₂. On the trial 29 shell the 5 and 13 moves generate PSL₂ with 12 of the 24 rotations. The 17 moves generate PGL₂ with all 24. These are predicted permutation actions within the calibrated model.
+
+## Reconstruction from intersections
+
+The [91-space graph certificate](../scripts/h-reconstruction/results/deck-prime-bridge/GEOMETRY.md) recovers PGL₂(F₁₃), the four-pair spaces and, with a chosen root and six distinct moves at every vertex, the prime-5 action. The joint projective image has 29,816,640 elements acting trivially at 13. Powers 84 and 48 distinguish the model actions at 17 and trial 29 respectively.
+
+```sh
+PYTHONPATH=src python3 -m pacland.sextant verify h-91-geometry
+PYTHONPATH=src python3 -m pacland.sextant verify h-cross-prime-kernel
+```

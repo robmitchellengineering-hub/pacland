@@ -12,6 +12,7 @@ This entry supersedes the older open cross-component question, the class-two mod
 - [Word maps, commit 9cacf95f](../../scripts/h-reconstruction/results/deck-prime-bridge/README.md) certify all five presentations over one deck group, including the move between 0 and 8. All functorial quotients agree. A selected earlier matrix or correction still needs its own verification.
 - Integral γ₂/γ₃ is Z³ ⊕ (Z/2)¹⁴. The p-class two quotient has order 2²⁸. Sections 23.114–116 of the v8 handoff describe the p-central increments incorrectly as ordinary lower-central dimensions.
 - [Prime comparison, commit ad60b9fb](../../scripts/h-reconstruction/results/deck-prime-bridge/EXCHANGES.md) gives the 24-element stabilizer of a four-dimensional space with 91 translates. All 444 signed model rows match. A fixed linear deck quotient of the tested exchange modules is impossible, including the trial 29 extension.
+- [Intersection reconstruction](../../scripts/h-reconstruction/results/deck-prime-bridge/GEOMETRY.md) recovers the full 2,184-element group and all 24 returns on the four pairs. The 91-space action leaves a kernel of size 29,816,640 in the joint projective image. Test powers 84 and 48 on independent 17 and trial 29 markings.
 - The universal identification requires independently marked arithmetic observations and a uniqueness argument. The Hamilton construction is conditional on the chosen symmetry action.
 
 The branch inventory and historical calculations below originate in the 24 December audit (`00e71023`, PR #771).

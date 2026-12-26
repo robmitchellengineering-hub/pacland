@@ -11,6 +11,8 @@ import sys
 
 REPLAY_DIR = Path(__file__).resolve().parents[2] / "scripts/h-reconstruction/results/deck-prime-bridge"
 REPLAYS = {
+    "h-91-geometry": "geometry.py",
+    "h-cross-prime-kernel": "compare_geometry.py",
     "h1-abelianization": "integral.py",
     "deck-group": "verify.py",
     "h-deck-isomorphism": "verify.py",
@@ -23,6 +25,8 @@ REPLAYS = {
 
 
 _EXPECTED = {
+    "geometry.py": "PASS all 24 loop permutations, shortest lengths 0/3/6/7",
+    "compare_geometry.py": "PASS joint projective image 65119541760, kernel at 13 of size 29816640",
     "verify.py": "PASS three corrupted maps rejected",
     "integral.py": "PASS all five integral Smith profiles",
     "bridge.py": "PASS index 2 and closure of both orders",
@@ -102,6 +106,24 @@ H_RECONSTRUCTION_CLAIMS: dict[str, dict] = {
         "verdict": "FORCED",
         "tier": "identity",
         "why": "The even order has index two in the prime-5 order. Universal arithmetic identification is open.",
+    },
+    "h-91-geometry": {
+        "claim": "the 91-space intersection graph has full automorphism group PGL₂(F₁₃) and recovers a unique six-move set per root under the stated conditions",
+        "theorem": "geometry.py exhausts ordered anchor images and small root-stabilizer conjugacy orbits",
+        "falsifier": "an additional automorphism or second invariant set of six moves giving six distinct other vertices at every vertex",
+        "oracle": ["exact finite graph and permutation replay"],
+        "verdict": "FORCED",
+        "tier": "identity",
+        "why": "The graph reconstructs the 14 points and all four-pair spaces. Input adjacency comes from the calibrated model.",
+    },
+    "h-cross-prime-kernel": {
+        "claim": "the joint 13,17,29 projective action of the six norm-5 generators has a kernel of order 29,816,640 on projection to 13",
+        "theorem": "compare_geometry.py reconciles recovered moves and generates each supported PSL factor by explicit words",
+        "falsifier": "a different support, subgroup order or determinant parity",
+        "oracle": ["exact projective permutations in the calibrated model"],
+        "verdict": "FORCED",
+        "tier": "identity",
+        "why": "Identical 91-space motion can coexist with distinct actions at 17 and trial prime 29.",
     },
     "h-prime-exchange": {
         "claim": "444 signed model rows agree and the four-pair stabilizer in the 2184-element action is the lifted S₄",
