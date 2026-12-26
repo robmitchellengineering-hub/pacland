@@ -5,7 +5,18 @@
 > below without first locating the cited certificate. `H` stays OPEN until a certified
 > uniqueness/obstruction; shared finite invariants do **not** identify a universal H.
 
-## Round 4 · 26 Dec — marking deficit and scope correction (read first)
+## Round 5 · 26 Dec 2026 — dense representation, conditional selection and exact deck loss
+
+Start with the [proof and replay](../../scripts/h-reconstruction/results/deck-prime-bridge/FLAT-HOLONOMY.md) and [Sextant commands](../h-reconstruction-sextant.md) on #806, stacked on #805 and #804. This supersedes the proposed nonabelian map through abelianization and its kernel description. The Round 4 marking obstruction stands.
+
+* The 36 ordered squares admit a one-parameter family of flat quaternion assignments for a fixed tetrahedral rotation action. At t=2 the resulting nonabelian map of the operational group has dense image in SU(2). All five presentations have explicit signed generator values. See 51283621 and cc0cbb02.
+* **Conditional selection.** Checker 4513d6d8 exhausts all 25 disjoint pairs of nonempty orbit unions in the rational finite-slope family. Complete exchange leaves five rational possibilities. Primitivity of conjugate(x)y for distinct labels within each orbit leaves only t=2 and the six-by-fourteen grouping. This uses no named prime. The primitive test was chosen after inspecting alternatives. A separate argument fixes the grouping and uses primitive parity. Neither set of extra conditions follows here from the 36 faces.
+* The reconstructed norm shells start at 6, 14 and 12 directions. Exact completion adds six norm-17 directions. All 38 directions and 444 signed exchanges agree with the calibrated engine, including 144 negative signs (6438c067). Comparison with shared data is a consistency check. Four equivariant sign lifts remain.
+* **Exact loss.** Only total deck parity factors through this holonomy. The kernel projects onto all eight even masks (e303df3b). The loop `[-7,-14,20,1]` in presentation 0 has mask 5, infinite order and image +1. Its square is a nontrivial element invisible even to the combined deck and holonomy. Dense image does not identify the operational group with SU(2).
+
+**Next independent test.** Obtain a separately marked comparison on the original cells, record the tree convention and check the based loop above before fitting the model. Within the nontrivial finite-slope family scalar holonomy on this loop forces t=2. A nonscalar value rules out this candidate with that marking. It is not a relator of G. For full deck recovery, seek an additional observation separating all eight masks in a parity fibre. Universal H, the full kernel and a fourth prime remain open. These checks use exact Python arithmetic and mathematical arguments. No Lean verification is claimed for Round 5.
+
+## Round 4 · 26 Dec — marking deficit and scope correction
 
 [Exact operational marking audit](../../scripts/h-reconstruction/results/deck-prime-bridge/MARKING-DEFICIT.md) supersedes the determinant-order and full-generation claims in Rounds 2–3 and the old height interpretation. The five-group word certificate remains valid; its 24 S4 lifts imply every invariant pairwise deck graph must be empty or complete. Independent class-two collection tests all 30 presentation/pair combinations: 48 distinct commutators (none zero), rank eight, eight distinct squares per fiber and 64 distinct joint tuples. No intrinsic P4 can be extracted from S4-invariant statistics, even at higher depth. An independently supplied path would leave two markings, with a single labelled vertex eliminating the reflection. Until then all 24 coordinate bijections remain. The trial fourth prime 29 is only the least candidate above 17 under the stated reciprocity constraints: 96 residue classes modulo 4420 give alternatives 61, 181, 269, etc.
 
