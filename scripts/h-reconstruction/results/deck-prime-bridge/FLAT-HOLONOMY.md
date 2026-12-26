@@ -6,7 +6,7 @@
 
 Write G for operational presentation 0 and δ for its four-bit deck map. There is an explicit nonabelian homomorphism ρ from G to the unit Hamilton quaternions SU(2). It is equivariant for the 24 certified substitutions and their chosen tetrahedral rotation action. Its image is dense, even on ker δ. It has an infinite kernel. Its projective rational directions recover all three calibrated colours after exchange completion. The construction transports through the verified word maps to each of the other four presentations.
 
-The square equations allow a real parameter. The uniqueness result below concerns **projective edge values in a fixed equivariant model**. It uses rationality, integral parity and a complete unique exchange rule for two sets of directions. The last two are additional conditions. No measured fourth prime is used. This leaves the universal object, the full kernel and an independent justification of the completion conditions open.
+The square equations allow a real parameter. Both uniqueness results below concern **projective edge values in a fixed equivariant model**. The first uses primitive parity and a prescribed exchange pair. The second derives the pair using an exchange condition and a test of primitive products. Both impose extra assumptions on rational solutions. No measured fourth prime is used. This leaves the universal object, the full kernel and an independent justification of the completion conditions open.
 
 ## From cells to axes
 
@@ -50,6 +50,27 @@ Consider just the product for edges 11 and 1. For each of the 84 possible revers
 
 Thus **t=2 is unique under these conditions**, without a minimum-height assumption. Closure alone admits two other rational slopes. This classification fixes the cell action, rotation convention, edge model and orbit grouping. It does not classify arbitrary representations of G or prove that the operational group forces those conditions.
 
+## Selecting the grouping without prescribing colours
+
+[Exhaustive checker](orbit_selection.py) · [Sextant guide](../../../../docs/h-reconstruction-sextant.md)
+
+Keep the fixed rotation action and the rational finite-slope family. Drop both the prescribed grouping and the parity assumption. Consider these two conditions.
+
+1. **Complete exchange.** Some two nonempty disjoint unions of the four seed orbits have exactly as many distinct projective products as ordered pairs of labels, and reversing the order gives the same set. Count one label for each distinct oriented axis vector per orbit before specialising. Multiple edges giving the same vector within one orbit supply one label. This fixes the required product count even at a degenerate slope.
+2. **Primitive products.** In each seed orbit, take the primitive integer representatives q(x) of its labels. For any two different labels x and y, the four coordinates of conjugate(q(x)) q(y) have gcd 1. Changing the sign of either representative leaves the gcd unchanged. This is an arithmetic condition on edge directions, irrespective of whether the edges form a path.
+
+The orbit sizes after removing repeated vectors are 8, 12, 6, 6 for seeds 1, 2, 11, 4. Each orbit goes to the left, right or neither. Excluding either side empty and forgetting the order gives (3⁴ − 2·2⁴ + 1)/2 = 25 pairs. For each pair the code finds a forward product for which every candidate reverse match has a nonzero polynomial gcd of its minors. Any rational solution must occur among the rational roots of one of those gcds. The checker evaluates the full product sets at every candidate. This is a finite exhaustion with no bound on denominators. The five passing cases are below. The last column counts ordered violations of condition 2 among 248 pairs across the four orbits.
+
+| Seed sets | t | Distinct primitive norms across all orbits | Violations |
+|---|---|---|---|
+| {2} and {11} | −3 | 10, 22, 37, 148 | 98 |
+| {2} and {11} | −2 | 5, 9, 37 | 24 |
+| {11} and {1,4} | −1/2 | 3, 5, 13 | 24 |
+| {11} and {1,4} | 2 | 5, 13, 17 | 0 |
+| {11} and {1,4} | 3 | 10, 13, 34, 52 | 98 |
+
+For example, at −2 and −1/2 the pair of signed edges (−25,5) gives content 3. At ±3 the pair (−18,−14) gives content 4. Thus **both t=2 and the 6 by 14 grouping follow under these two conditions**. No prime, norm bound, parity convention or grouping is supplied. This also shows why allowing any grouping while retaining parity alone would leave −2. The primitive test was chosen after inspecting alternatives. Its ability to discriminate here does not establish that independent observations require it.
+
 ## Completing the arithmetic data
 
 At t=2 the three norm polynomials give 13, 17 and 5. Ignoring central signs gives 6, 14 and 12 distinct directions for norms 5, 13 and 17. To complete the last shell, for each of the 72 products ab with norms 5 and 17, test the six possible norm-5 right factors d. The primitive direction of ab conjugate(d) has norm 17 for exactly one choice. This adds the six directions 1±4i, 1±4j, 1±4k, each with four witnesses. The enlarged sets give exactly 84+108+252 = 444 unique exchanges.
@@ -87,6 +108,7 @@ The based word w above expands to [−7,3,−14,20,3,1] before tree collapse. Th
 From the repository root with Python 3.10+ and SymPy 1.14, assertions enabled, run
 
     cd scripts/h-reconstruction/results/deck-prime-bridge
+    python3 orbit_selection.py
     python3 complete_holonomy.py
     python3 holonomy_kernel.py
     python3 flat_holonomy.py --export | tail -1 | cmp - flat_holonomy.json
