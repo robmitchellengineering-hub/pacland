@@ -24,6 +24,7 @@ REPLAYS = {
     "h-linear-deck": "exchange.py",
     "h-height-bound": "height_constraint.py",
     "h-prime-dynamics": "complete_prime_dynamics.py",
+    "h-faithfulness": "joint_kernel.py",
 }
 
 
@@ -37,6 +38,7 @@ _EXPECTED = {
     "exchange.py": "PASS all six projective actions and rotation intersections",
     "height_constraint.py": "CONCLUSION: the sign line",
     "complete_prime_dynamics.py": "ALL SIX DETERMINANT CLASSES FIXED BY LEGENDRE SYMBOLS",
+    "joint_kernel.py": "NONTRIVIAL joint-kernel element: True",
 }
 
 
@@ -243,6 +245,33 @@ H_RECONSTRUCTION_CLAIMS: dict[str, dict] = {
         "verdict": "IMPOSSIBLE",
         "tier": "conditional",
         "why": "the earlier 'bit3↔5 / S₃' was a presentation-basis artifact; the deck quotient is S₄-symmetric.",
+    },
+    "h-faithfulness": {
+        "claim": "the joint map (δ,ρ): G → (Z/2)⁴ × SU(2) is NOT injective — a nontrivial word has δ=0 and ρ=1",
+        "theorem": "joint_kernel.py: the product of three orbit witnesses of [-7,-14,20,1] with deck masks 5⊕12⊕9=0 is a length-16 word with ρ=(1,0,0,0) and δ=0",
+        "falsifier": "a proof that (δ,ρ) is injective (no joint-kernel word)",
+        "oracle": ["exact word and quaternion arithmetic"],
+        "verdict": "FORCED",
+        "tier": "conditional",
+        "why": "G is not the embedded dense subgroup of (Z/2)⁴ × SU(2); the category is forced to the pro-2 completion or the Tannakian category.",
+    },
+    "h-uniqueness": {
+        "claim": "H is determined up to exactly one ℤ/2 reflection (5↔17)(13↔29) within the flat equivariant model",
+        "theorem": "UNIQUENESS.md: degenerate slopes t=−1 and t=(1±√5)/2 collapse scalar parts (out of the finite-slope chart); t=2 is the unique non-degenerate slope; marking_obstruction.py gives 24→12→2 bijections",
+        "falsifier": "a second non-degenerate slope or a marking with no reflection",
+        "oracle": ["exact polynomial gcds and deck bijections"],
+        "verdict": "FORCED",
+        "tier": "conditional",
+        "why": "one independent order measurement (12 at 13 vs 14 at 29) removes the reflection; universal uniqueness (no other object) remains open.",
+    },
+    "h-category": {
+        "claim": "the category of H is the pro-2 completion Ĝ₂ or the Tannakian / representation category, not an arithmetic lattice or the algebraic group",
+        "theorem": "CATEGORY.md: ρ not injective and H₁=ℤ⁴⊕(ℤ/2)³ rule out arithmetic lattice; G discrete rules out the algebraic group",
+        "falsifier": "an injective realization of G in (Z/2)⁴ × SU(2)",
+        "oracle": ["faithfulness (joint_kernel.py)"],
+        "verdict": "IRREDUCIBLE",
+        "tier": "conditional",
+        "why": "the choice between Ĝ₂ and the Tannakian category is not yet decided by any tested shadow.",
     },
     "universal-h": {
         "claim": "the hidden object H is uniquely identified (Level C: H = SL₁((−1,−1)) ≅ SU(2))",
