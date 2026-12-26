@@ -1,3 +1,4 @@
+import Mathlib.Analysis.PSeries
 import PaclandProof.QM.PeriodicGap
 
 /-!
@@ -144,7 +145,59 @@ theorem spectrum_of_aggregate {E : Type*} [NormedAddCommGroup E]
   have small' := mul_lt_mul_of_pos_left hbad (Nat.cast_pos.mpr hp)
   linarith only [hc, big, small']
 
+
+def fourth (n : ℕ) : ℝ :=
+  ((n:ℝ)+1) * ((n:ℝ)+2) * ((n:ℝ)+3) * ((n:ℝ)+4)
+
+/-- If the weighted readings are bounded then every coefficient c below
+four is attained along a cofinal sequence. The loss c/(n+5) tends to zero. -/
+theorem fourth_drop (A : ℕ → ℝ) (ha : ∀ n, 0 < A n)
+    {K c : ℝ} (bound : ∀ n, fourth n * A n ≤ K) (hc : c < 4) :
+    ∃ᶠ (n : ℕ) in atTop, ((n:ℝ)+5)*A (n+1) < ((n:ℝ)+5-c)*A n := by
+  by_contra h
+  have bad : ∀ᶠ (n : ℕ) in atTop, ((n:ℝ)+5-c)*A n ≤ ((n:ℝ)+5)*A (n+1) := by
+    simpa only [Filter.Frequently, not_not, not_lt] using h
+  obtain ⟨m,hm⟩ := eventually_atTop.mp bad
+  let D := fun n => fourth n * A n
+  have hp (n : ℕ) : 0 < D n := by
+    unfold D fourth
+    have := ha n
+    positivity
+  have step (n : ℕ) (hn : m ≤ n) :
+      (4-c)*D n ≤ ((n:ℝ)+1)*(D (n+1)-D n) := by
+    have u := mul_le_mul_of_nonneg_left (hm n hn) (show 0 ≤ fourth n by unfold fourth; positivity)
+    unfold D fourth
+    rw [Nat.cast_add_one]
+    unfold fourth at u
+    linarith only [u]
+  have mono (n : ℕ) (hn : m ≤ n) : D m ≤ D n := by
+    induction n, hn using Nat.le_induction with
+    | base => exact le_rfl
+    | succ n hn ih =>
+      have pos := (mul_pos (sub_pos.mpr hc) (hp n)).trans_le (step n hn)
+      exact ih.trans (sub_nonneg.mp (nonneg_of_mul_nonneg_right pos.le (by positivity)))
+  let b := (4-c)*D m
+  have bp : 0 < b := mul_pos (sub_pos.mpr hc) (hp m)
+  let H := fun n : ℕ => ∑ i ∈ Finset.range n, (1:ℝ)/((i:ℝ)+1)
+  have aux (n : ℕ) (hn : m ≤ n) : b * (H n - H m) ≤ D n - D m := by
+    induction n, hn using Nat.le_induction with
+    | base => simp
+    | succ n hn ih =>
+      have w : b / ((n:ℝ)+1) ≤ D (n+1) - D n := by
+        rw [div_le_iff₀ (by positivity), mul_comm (D (n+1)-D n)]
+        exact (mul_le_mul_of_nonneg_left (mono n hn) (sub_nonneg.mpr hc.le)).trans (step n hn)
+      rw [show H (n+1) = H n + 1/((n:ℝ)+1) by exact Finset.sum_range_succ _ n]
+      rw [show b/((n:ℝ)+1) = b * (1/((n:ℝ)+1)) by ring] at w
+      linarith only [ih,w]
+  have divg : Tendsto H atTop atTop := Real.tendsto_sum_range_one_div_nat_succ_atTop
+  obtain ⟨n,hn,hbig⟩ := ((eventually_ge_atTop m).and
+    (divg.eventually (eventually_gt_atTop (H m + K/b)))).exists
+  have hh := (div_lt_iff₀ bp).mp (show K/b < H n-H m by linarith only [hbig])
+  have up : D n ≤ K := bound n
+  linarith only [hh, aux n hn, up, hp m]
+
 end QM.PeriodicTail
+#print axioms QM.PeriodicTail.fourth_drop
 #print axioms QM.PeriodicTail.pair_square
 #print axioms QM.PeriodicTail.finite_steps
 #print axioms QM.PeriodicTail.finite_margin
