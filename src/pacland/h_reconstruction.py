@@ -11,6 +11,7 @@ import sys
 
 REPLAY_DIR = Path(__file__).resolve().parents[2] / "scripts/h-reconstruction/results/deck-prime-bridge"
 REPLAYS = {
+    "h-three-row": "three_row.py",
     "h-intrinsic-deck": "intrinsic_deck.py",
     "h-path-deck": "path_deck.py",
     "h-orbit-selection": "orbit_selection.py",
@@ -34,6 +35,7 @@ REPLAYS = {
 
 
 _EXPECTED = {
+    "three_row.py": "PASS 24 calibrated witnesses, three unsigned exchange rows select t=2",
     "intrinsic_deck.py": "PASS characteristic deck quotient from unmarked GAP relations in all five groups",
     "path_deck.py": "PASS optimal three extra bits for ordered quaternion paths",
     "orbit_selection.py": "PASS 25 orbit pairs, five rational solutions, only t=2 with primitive nonreturn products",
@@ -255,6 +257,15 @@ H_RECONSTRUCTION_CLAIMS: dict[str, dict] = {
         "verdict": "FORCED",
         "tier": "identity",
         "why": "The stored generator counts cannot intrinsically pin prime 5.",
+    },
+    "h-three-row": {
+        "claim": "Within the nondegenerate real tetrahedral edge family, the three-row pattern selects t=2 without prime labels.",
+        "theorem": "THREE-ROW.md and three_row.py eliminate all competing real parameters",
+        "falsifier": "another nondegenerate slope realizing the same unsigned equalities",
+        "oracle": ["exact polynomial gcds and exchange incidence"],
+        "verdict": "FORCED",
+        "tier": "conditional",
+        "why": "The calibrated rows contain the pattern. An independent observation of the extra equality is still needed.",
     },
     "h-intrinsic-deck": {
         "claim": "The vanishing locus of sign-twisted first cohomology determines the four-bit quotient in all five presentations.",
