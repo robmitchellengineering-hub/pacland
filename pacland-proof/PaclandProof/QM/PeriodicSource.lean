@@ -63,6 +63,23 @@ theorem of_score {q : ℝ} (hq : 0 < q) (u v f g b r : V)
   rw [defect q u v f g b r hb hr]
   exact add_nonneg (add_nonneg pass (sq_nonneg _)) (sq_nonneg _)
 
+/-- No choice of q in the measurements. Test the unit source and use
+an upper bound on the diagonal from an additional residual w. -/
+theorem relative (u v f g b t w : V) {δ : ℝ} (hp : 0 ≤ δ)
+    (hb : ⟪(2:ℝ) • u - v,b⟫ = ⟪(2:ℝ) • f - g,b⟫)
+    (ht : ⟪t,g⟫ = ‖g‖^2) (hw : ⟪w,f⟫ = ‖f‖^2)
+    (pass : 4*δ*‖w‖^2 ≤ score ((2:ℝ) • u - v) b t) :
+    ⟪f,g⟫ ≤ (1-δ)*‖f‖^2 := by
+  have h := sq_nonneg ‖w-f‖
+  rw [norm_sub_sq_real, hw] at h
+  have le : ‖f‖^2 ≤ ‖w‖^2 := by linarith only [h]
+  have hb' : ⟪(2*(1:ℝ)) • u - v,b⟫ = ⟪(2*(1:ℝ)) • f - g,b⟫ := by simpa
+  have d := defect 1 u v f g b t hb' ht
+  rw [mul_one] at d
+  simp only [mul_one, one_mul] at d
+  linarith only [pass, d, mul_le_mul_of_nonneg_left le hp,
+    sq_nonneg ‖(2:ℝ) • f - g - b‖, sq_nonneg ‖t-g‖]
+
 /-- A strictly positive sign eventually has positive trial scores if both
 errors vanish, with no requirement on the rate across cutoffs. -/
 theorem eventual_pass {q : ℝ} (hq : 0 < q) (u v f g : V) (b r : ℕ → V)
@@ -119,5 +136,6 @@ end QM.PeriodicSource
 #print axioms QM.PeriodicSource.width
 #print axioms QM.PeriodicSource.preserve
 #print axioms QM.PeriodicSource.of_score
+#print axioms QM.PeriodicSource.relative
 #print axioms QM.PeriodicSource.eventual_pass
 #print axioms QM.PeriodicSource.spectrum_of_trials
