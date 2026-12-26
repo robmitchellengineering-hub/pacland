@@ -232,3 +232,13 @@ This is the **independently specified prime operation** the frontier requires: t
 (Legendre) datum that names the four primes (prime_marking.py) also fixes the cross-prime orders — no quaternion
 exchange table is read. It remains to compare this Legendre marking against the recovered deck labelling on one
 simultaneous marking (the S₄-symmetry-breaking step), and to recover the central sign (Step 7).
+
+### Round 3 · 26 Dec — the complete prime dynamics are Legendre-determined
+
+[`complete_prime_dynamics.py`](../../scripts/h-reconstruction/results/deck-prime-bridge/complete_prime_dynamics.py) verifies all
+**six** (acting, target) determinant classes against the Legendre symbols `(q/p)`: `5→13,17` PGL₂; `5→29`, `13→17,29` PSL₂;
+`17→29` PGL₂ — every one matches EXCHANGES.md and the group orders `p(p²−1)` / `p(p²−1)/2`. So the full prime dynamics
+(which acting prime is PGL₂ vs PSL₂ at which target, hence all six orders and the Move^112/84/48 powers) is fixed by
+quadratic reciprocity alone — independent of the quaternion table. The remaining Step-5 gap is the **simultaneous
+marking**: the deck's four coordinates are S₄-symmetric (unlabelled), so matching the Legendre labelling of
+{5,13,17,29} to the deck coordinates still needs the deck-action definition or a new independent observation.
