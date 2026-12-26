@@ -53,3 +53,5 @@ The [91-space graph certificate](../scripts/h-reconstruction/results/deck-prime-
 PYTHONPATH=src python3 -m pacland.sextant verify h-91-geometry
 PYTHONPATH=src python3 -m pacland.sextant verify h-cross-prime-kernel
 ```
+
+The [ternary conic reconstruction](../scripts/h-reconstruction/results/deck-prime-bridge/CONIC.md) replays with `PYTHONPATH=src python3 -m pacland.sextant verify h-conic-lift`. It distinguishes least-denominator uniqueness from unconstrained lifting and provides concrete tests at 17 and 29.

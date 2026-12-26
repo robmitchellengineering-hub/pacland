@@ -49,3 +49,8 @@ class DeckBridgeTest(unittest.TestCase):
         self.assertIn("4095 intersection checks", geometry)
         self.assertIn("24 closed paths agree", geometry)
         self.assertIn("kernel at 13 of size 29816640", geometry)
+        conic = sextant.verify("h-conic-lift")
+        self.assertIn("[REPLAYED]", conic)
+        self.assertIn("264 rotations checked", conic)
+        self.assertIn("5127 -2564 32860225", conic)
+        self.assertIn("conic matches all 91 exchange frames", conic)

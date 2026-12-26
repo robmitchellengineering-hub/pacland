@@ -11,6 +11,7 @@ import sys
 
 REPLAY_DIR = Path(__file__).resolve().parents[2] / "scripts/h-reconstruction/results/deck-prime-bridge"
 REPLAYS = {
+    "h-conic-lift": "compare_conic.py",
     "h-91-geometry": "geometry.py",
     "h-cross-prime-kernel": "compare_geometry.py",
     "h1-abelianization": "integral.py",
@@ -25,6 +26,7 @@ REPLAYS = {
 
 
 _EXPECTED = {
+    "compare_conic.py": "PASS conic matches all 91 exchange frames and six moves",
     "geometry.py": "PASS all 24 loop permutations, shortest lengths 0/3/6/7",
     "compare_geometry.py": "PASS joint projective image 65119541760, kernel at 13 of size 29816640",
     "verify.py": "PASS three corrupted maps rejected",
@@ -106,6 +108,15 @@ H_RECONSTRUCTION_CLAIMS: dict[str, dict] = {
         "verdict": "FORCED",
         "tier": "identity",
         "why": "The even order has index two in the prime-5 order. Universal arithmetic identification is open.",
+    },
+    "h-conic-lift": {
+        "claim": "the conic model at 13 gives the 91 frames and unique least-denominator rational rotations at denominator 5",
+        "theorem": "compare_conic.py exhausts all 264 proper rotations through denominator five and exhibits higher lifts",
+        "falsifier": "a smaller or tied rotation lift, or failure of the single conic alignment",
+        "oracle": ["integer enumeration and projective permutations"],
+        "verdict": "FORCED",
+        "tier": "identity",
+        "why": "The result uses the normalized ternary coordinates and six-neighbour condition. Without minimization, norm 137 gives the same moves at 13.",
     },
     "h-91-geometry": {
         "claim": "the 91-space intersection graph has full automorphism group PGL₂(F₁₃) and recovers a unique six-move set per root under the stated conditions",
