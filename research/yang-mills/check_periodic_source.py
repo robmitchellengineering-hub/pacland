@@ -251,6 +251,17 @@ def four_d(base,M,s):
         prob = left if step%2==0 else right
         avg = np.sum(z * prob[...,None],axis=1)
         assert np.max(abs(avg-np.stack((f,g),axis=-1))) < 1e-10
+        if step==1:
+            # Measured unit-source lower bound. No input threshold is used.
+            w,t = z[...,0],z[...,1]
+            b = 2*w[:,0,:]-t[:,0,:]
+            den = 4*np.sum(law[:,None,:]*prob*w*w)
+            unit_lo = np.sum(law[:,None,:]*prob*
+                             (2*(2*w-t)*b[:,None,:]-b[:,None,:]**2-t*t))
+            estimate = unit_lo/den
+            exact = float(1-ex_cross/ex_diag)
+            assert estimate <= exact+1e-10
+            print(f"relative base {base} M {M} trial {estimate:+.7g} exact {exact:+.7g}")
         for q in qs:
             if q in seen:
                 continue
