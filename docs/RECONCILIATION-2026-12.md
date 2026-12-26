@@ -99,36 +99,56 @@ by every route (the RG region decomposition + the external existence input).
 
 ---
 
-## 4. Two honest paths to the paper
+## 4. The best route is NOT the heat-kernel route — it is the H-machinery route
 
-**Path A — the unambiguous *conditional* paper (achievable now).** State the theorem with the exact
-named inputs: for every compact simple G, if (i) the Bourgain–Gamburd/Ramanujan expansion constant
-holds on the physical Wilson form, (ii) the Fourier-ordering `I₁ > I₂` holds, and (iii) the external
-existence construction is accepted, then the interacting continuum theory has a positive spectral gap
-and satisfies W0–W4. This is exactly `yang_mills_millennium_conditional` (landed) plus the three named
-inputs — and it is honest, rigorous, and publishable as a *reduction*.
+Correction (Dec 2026): the previous version of this plan ordered the sessions around **finishing the
+heat-kernel route's last pieces**. That was recency bias — the heat-kernel route is what a session had
+been working on for many rounds, not what is closest to done.
 
-**Path B — the unconditional theorem.** Requires proving the expansion constant and the Fourier-ordering
-from scratch. These are real published mathematics (Bourgain–Gamburd 2008; Ramanujan graphs), not a
-"bring the parts together" task. No session has done this, and no honest route claims to have.
+Weighing all four routes:
+
+- **Route B (H-machinery) is the shortest and is already assembled.** `h_machinery_mass_gap` is a
+  kernel-checked theorem that reduces the positive spectral gap to **exactly two cited inputs**: `hL`
+  (Bourgain–Gamburd, `arccos(1/√5)²/2`) and `hcoer` (Ramanujan expander, `(√q−1)²/(q+1)`). The
+  unconditional paper's *primary* spine is this route, and it can be written now.
+- **Route A (heat kernel) is the independent, more elementary cross-check** — it proves the gap
+  `1 − I₁/I₀` from the thermodynamic limit + Bessel monotonicity, and needs **more** remaining pieces
+  (the ratio `→ I₁/I₀` *and* the Fourier-ordering `I₁ > I₂`, which is real Bessel theory). Its value is
+  that it avoids the Ramanujan expander; it is not the shortest path.
+- **Route C (periodic source) is a third independent reduction** to the same δ.
+
+So the three mass-gap routes are best used as the **rule of three**: three *independent reductions to
+the same non-perturbative crux*, not three competing solutions to pick between. The paper's primary
+theorem is Route B; Routes A and C are the independent confirmations.
+
+**Path A — the unambiguous *conditional* paper (primary, achievable now):** the H-machinery route.
+
+> For every compact simple G, **granted** the Bourgain–Gamburd expansion constant `hL` and the Ramanujan
+> expander Poincaré constant `hcoer`, the interacting continuum theory has a positive spectral gap.
+
+This is `h_machinery_mass_gap` + two named inputs, plus the shared existence input. It is already
+assembled and honest.
+
+**Path B — the unconditional theorem.** Requires proving `hL` and `hcoer` from scratch (Bourgain–Gamburd
+2008; Ramanujan graphs). Real published mathematics; no session has done it.
 
 ---
 
-## 5. The multi-session plan
+## 5. The multi-session plan (corrected order)
 
 Each session has one verifiable deliverable and one success criterion.
 
 | # | session objective | deliverable | success criterion |
 |---|---|---|---|
 | **S1** | Reconcile the record | rewrite `WHERE-WE-ARE.md` + reverse-audit Verdict to honest `cond`/`ext` | no doc says "CLOSED"/"PROVED" unconditionally |
-| **S2** | Close the Riemann-sum ratio (Route A last piece) | `tendsto` theorem `(Σ K·cos)/(Σ K) → I₁/I₀` (tail reindexing + `Tendsto.div`) | kernel-checked, 0 `sorry`, in a PR |
-| **S3** | Fourier-ordering `I₁ > I₂ > …` | prove or cleanly-cite the Bessel ratio bound `I₁/I₀ > x/(x+2)` | kernel-checked (or explicitly `ext`) |
-| **S4** | Unify A/B/C onto the common crux | the unambiguous conditional paper (`MILLENNIUM-PAPER` updated) | the paper names BG + Ramanujan + Fourier-ordering + existence as the only inputs; no hidden overclaims |
+| **S2** | Write the paper around the **H-machinery route (primary)** | the unambiguous conditional paper, primary theorem = `h_machinery_mass_gap` + `hL` + `hcoer` + existence | the paper's mass-gap spine names exactly these two cited inputs; no hidden overclaims |
+| **S3** | Independent cross-check #1 — close the heat-kernel ratio + Fourier-ordering | `tendsto` `(Σ K·cos)/(Σ K) → I₁/I₀` + `I₁ > I₂` (proved or `ext`) | kernel-checked (or explicitly `ext`), as the second reduction |
+| **S4** | Independent cross-check #2 — the periodic-source route | integrate Route C's abstract implication as the third reduction | Route C named as the third independent reduction to δ |
 | **S5** | Existence interface | one statement reconciling the tower's conditional construction with the external existence input | the "our existence vs OpenAI existence" is one honest statement |
 
-**Ordering matters:** S1 first (so no session reads a false "CLOSED" and over-claims), then S2+S3 in
-parallel (independent), then S4 (needs S2+S3), then S5 (the existence half, which is the larger open
-half and is genuinely its own project).
+**Ordering:** S1 first (kill the overclaims). S2 is the critical path and can start immediately. S3 and
+S4 are independent of each other and can run in parallel; they *confirm* S2, they do not block it. S5 is
+the genuinely larger open half (the ℝ⁴ existence) and is its own project.
 
 ---
 
@@ -136,11 +156,11 @@ half and is genuinely its own project).
 
 The goal is met when the unambiguous paper states, with every assumption on the page:
 
-> For every compact simple gauge group G, **granted** the Bourgain–Gamburd/Ramanujan expansion
-> constant on the physical Wilson form, the Fourier-ordering `I₁ > I₂`, and the external existence
-> construction, the constructed interacting continuum Yang–Mills theory has a positive spectral gap
-> and satisfies the Wightman axioms.
+> For every compact simple gauge group G, **granted** the Bourgain–Gamburd expansion constant `hL` and the
+> Ramanujan expander Poincaré constant `hcoer` (and the external existence construction), the constructed
+> interacting continuum Yang–Mills theory has a positive spectral gap and satisfies the Wightman axioms —
+> with the heat-kernel and periodic-source routes given as two independent reductions to the same crux.
 
-Every clause in that sentence is either a kernel-checked theorem or an explicitly named cited input.
-That is the honest, rigorous, publishable version of "brought together". The unconditional version is
-exactly the four deep inputs, and it stays open until one of them is actually proved.
+Every clause is either a kernel-checked theorem or an explicitly named cited input. That is the honest,
+rigorous, publishable version of "brought together". The unconditional version is exactly the deep inputs
+(`hL`, `hcoer`, the existence half), and it stays open until one of them is actually proved.
