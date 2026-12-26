@@ -11,6 +11,7 @@ import sys
 
 REPLAY_DIR = Path(__file__).resolve().parents[2] / "scripts/h-reconstruction/results/deck-prime-bridge"
 REPLAYS = {
+    "h-orbit-selection": "orbit_selection.py",
     "h-flat-holonomy": "complete_holonomy.py",
     "h-holonomy-kernel": "holonomy_kernel.py",
     "h-simultaneous-marking": "simultaneous_marking.py",
@@ -31,6 +32,7 @@ REPLAYS = {
 
 
 _EXPECTED = {
+    "orbit_selection.py": "PASS 25 orbit pairs, five rational solutions, only t=2 with primitive nonreturn products",
     "complete_holonomy.py": "PASS flat holonomy, sign lifts, exchange completion and three negative controls",
     "holonomy_kernel.py": "PASS separating loop in the finite-slope chart gives t=0 or t=2",
     "simultaneous_marking.py": "PASS each high-count coordinate occurs six times under the 24 word lifts",
@@ -249,6 +251,15 @@ H_RECONSTRUCTION_CLAIMS: dict[str, dict] = {
         "verdict": "FORCED",
         "tier": "identity",
         "why": "The stored generator counts cannot intrinsically pin prime 5.",
+    },
+    "h-orbit-selection": {
+        "claim": "Within the rational finite-slope family, a complete exchange between disjoint orbit unions and primitive products on distinct directions within each orbit select t=2.",
+        "theorem": "FLAT-HOLONOMY.md and orbit_selection.py exhaust 25 orbit pairs",
+        "falsifier": "another rational solution passing both tests or a missing orbit pair",
+        "oracle": ["polynomial gcds, rational roots and exact quaternion products"],
+        "verdict": "FORCED",
+        "tier": "conditional",
+        "why": "The grouping and norms emerge. The exchange and primitivity conditions still require independent justification.",
     },
     "h-flat-holonomy": {
         "claim": "The S4-equivariant rational edge model with primitive parity and unique 6 by 14 exchanges selects t=2.",
