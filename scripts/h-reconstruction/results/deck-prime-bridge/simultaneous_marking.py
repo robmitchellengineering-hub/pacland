@@ -1,58 +1,30 @@
-#!/usr/bin/env python3
-"""
-Simultaneous marking — verify the deck map's {bit3} vs {bits 0,1,2} split and the S₃ symmetry.
-
-The deck map is canonical across all five presentations (bit usage [3,3,3,15]); the relator
-structure pins the S₃ symmetry: each of the three weight-2 deck images (1001,1010,1100) appears in
-exactly six relators, while 1000 (bit3) appears in seventeen.  Hence bit3 ↔ prime 5 (the acting
-norm) is pinned, and {bits 0,1,2} ↔ {13,17,29} carries a genuine S₃ ambiguity.
-"""
+"""Check how the four bit counts change under certified generator substitutions."""
+from discover import data, deck
+G = data[1]
 import json
-from collections import Counter
+from pathlib import Path
 
 
-def main():
-    d = json.load(open('../class2-quotient/PACLAND-recovered-presentations.json'))
-    # 1. bit usage identical across all five
-    usages = []
-    for p in d:
-        deck = p['deck_images']
-        u = [0, 0, 0, 0]
-        for di in deck:
-            for i in range(4):
-                if di & (1 << i):
-                    u[i] += 1
-        usages.append(tuple(u))
-    print("bit usage per presentation (bit0..bit3):", usages)
-    assert all(u == (3, 3, 3, 15) for u in usages), "bit usage not canonical"
-    print("PASS bit usage [3,3,3,15] canonical across all five presentations")
-    print()
-
-    # 2. relator symmetry: each weight-2 deck image appears in exactly six relators
-    p = d[0]
-    gens = p['generators']
-    deck = p['deck_images']
-    words = p['words']
-    rel_sig = Counter()
-    for w in words:
-        sig = tuple(sorted(set(deck[gens.index(abs(x))] for x in w)))
-        rel_sig[sig] += 1
-    # count relators involving each non-trivial deck image
-    per_image = Counter()
-    for sig, cnt in rel_sig.items():
-        for di in sig:
-            if di != 0:
-                per_image[di] += cnt
-    print("relators involving each non-trivial deck image:")
-    for di in sorted(per_image):
-        print(f"  deck {di} ({di:04b}): {per_image[di]} relators")
-    for di in (9, 10, 12):  # 1001, 1010, 1100
-        assert per_image[di] == 6, f"deck {di} not symmetric (got {per_image[di]})"
-    assert per_image[8] == 24, f"deck 8 (bit3) count wrong"
-    print("PASS relator symmetry: 1001/1010/1100 each in 6 relators, 1000 in 24")
-    print()
-    print("RESULT: bit3 ↔ 5 pinned; {bits 0,1,2} ↔ {13,17,29} carries a genuine S₃ ambiguity.")
+def counts(masks):
+    return tuple(sum((m>>i)&1 for m in masks) for i in range(4))
 
 
-if __name__ == "__main__":
-    main()
+if __name__=="__main__":
+    if not __debug__:
+        raise SystemExit("Run without -O")
+    from subprocess import run
+    import sys
+    here = Path(__file__).resolve().parent
+    run([sys.executable,str(here/"verify.py")],check=True)
+    cert = json.loads((here/"certificate.json").read_text())
+    assert all(counts(g["deck_images"])==(3,3,3,15) for g in data)
+    labels = dict(zip(G["generators"],deck[1]["deck_images"],strict=True))
+    def mask(w):
+        m = 0
+        for x in w:
+            m ^= labels[abs(x)]
+        return m
+    results = [counts([mask(w) for w in p["forward"]]) for p in cert["permutations"]]
+    for i in range(4):
+        assert results.count(tuple(15 if i==j else 3 for j in range(4)))==6
+    print("PASS each high-count coordinate occurs six times under the 24 word lifts")
