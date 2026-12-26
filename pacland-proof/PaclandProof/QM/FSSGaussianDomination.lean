@@ -2701,6 +2701,44 @@ theorem wilson_discrete_cos_diag {N : ℕ} (hN : 3 ≤ N) {β : ℝ} (hβ : 0 �
     rw [cos_sq_sum hN]
     ring
 
+/-- **The discrete constant-mode decomposition (denominator).** The discrete partition function expands as
+`Σⱼ exp(2β·cos θⱼ) = I₀(2β)·N + 2·∑' n, Iₙ₊₁(2β)·Σⱼ cos((n+1)θⱼ)` (the Jacobi–Anger expansion + the
+`Summable.tsum_finsetSum` interchange). Together with `cos_sum_zero_of_ne` (which kills `Σⱼ cos((n+1)θⱼ)`
+for `n+1 < N`) and `bessel_tail_tendsto_zero`, this gives `(Σⱼ K)/N → I₀(2β)` — the denominator of the
+thermodynamic-limit ratio. -/
+theorem wilson_discrete_denom_decomp {N : ℕ} (hN : 3 ≤ N) {β : ℝ} (hβ : 0 ≤ β) :
+    (∑ j : Fin N, Real.exp (2 * β * Real.cos (2 * Real.pi * (j : ℝ) / N)))
+      = besselI 0 (2 * β) * (N : ℝ)
+        + 2 * (∑' n : ℕ, besselI (n + 1) (2 * β) * (∑ j : Fin N, Real.cos ((n + 1 : ℝ) * (2 * Real.pi * (j : ℝ) / N)))) := by
+  have hja : ∀ j : Fin N, Real.exp (2 * β * Real.cos (2 * Real.pi * (j : ℝ) / N))
+      = besselI 0 (2 * β) + 2 * ∑' n : ℕ, besselI (n + 1) (2 * β) * Real.cos ((n + 1 : ℝ) * (2 * Real.pi * (j : ℝ) / N)) := by
+    intro j
+    simpa [Nat.cast_add] using jacobi_anger_real (2 * β) (2 * Real.pi * (j : ℝ) / N)
+  have hsumm_shift : Summable (fun n : ℕ => besselI (n + 1) (2 * β)) := by
+    exact (besselI_summable (by positivity : 0 ≤ 2 * β)).comp_injective Nat.succ_injective
+  have hsumm_cos : ∀ j : Fin N, Summable (fun n : ℕ => besselI (n + 1) (2 * β) * Real.cos ((n + 1 : ℝ) * (2 * Real.pi * (j : ℝ) / N))) := by
+    intro j
+    refine Summable.of_norm_bounded (g := fun n => besselI (n + 1) (2 * β)) hsumm_shift ?_
+    intro n
+    rw [norm_mul]
+    rw [Real.norm_of_nonneg (besselI_nonneg (by positivity : 0 ≤ 2 * β))]
+    simpa using (mul_le_mul_of_nonneg_left (abs_le.mpr ⟨Real.neg_one_le_cos _, Real.cos_le_one _⟩) (besselI_nonneg (by positivity : 0 ≤ 2 * β)))
+  calc
+    (∑ j : Fin N, Real.exp (2 * β * Real.cos (2 * Real.pi * (j : ℝ) / N)))
+      = ∑ j : Fin N, (besselI 0 (2 * β) + 2 * ∑' n : ℕ, besselI (n + 1) (2 * β) * Real.cos ((n + 1 : ℝ) * (2 * Real.pi * (j : ℝ) / N))) := by
+          apply Finset.sum_congr rfl
+          intro j _
+          exact hja j
+    _ = besselI 0 (2 * β) * (N : ℝ) + 2 * (∑ j : Fin N, (∑' n : ℕ, besselI (n + 1) (2 * β) * Real.cos ((n + 1 : ℝ) * (2 * Real.pi * (j : ℝ) / N)))) := by
+          simp [Finset.sum_add_distrib, Finset.sum_const, Fin.sum_univ_eq_sum_range, mul_add, add_mul, mul_comm, mul_left_comm, Finset.mul_sum]
+    _ = besselI 0 (2 * β) * (N : ℝ) + 2 * (∑' n : ℕ, besselI (n + 1) (2 * β) * (∑ j : Fin N, Real.cos ((n + 1 : ℝ) * (2 * Real.pi * (j : ℝ) / N)))) := by
+          congr 1
+          congr 1
+          rw [← Summable.tsum_finsetSum (by intro j hj; exact hsumm_cos j)]
+          apply tsum_congr
+          intro n
+          rw [← Finset.mul_sum]
+
 /-- **The one-step zero-extension isometry** — the ℓ² space on `Fin V` embeds isometrically into
 `Fin (V+1)` by extending by zero on the last coordinate. This is the compression embedding whose
 quadratic-form preservation gives the transfer matrix's volume-monotonicity `λ₁(V) ≤ λ₁(V+1)`. -/
