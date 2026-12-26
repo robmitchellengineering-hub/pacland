@@ -50,4 +50,26 @@ theorem slOne_det_eq_one (q : Quaternion ℝ) (hq : slOne q) :
   rw [hq]
   norm_num
 
+/-- **The prime-5 generator `1+2I` maps to a determinant-5 matrix.**
+By `det = normSq` and `normSq (1+2I) = 5`, the matrix has determinant 5, so dividing by `√5` lands in
+SU(2). This wires the prime-5 construction (`PrimeNormQuaternion.lean`) into the determinant bridge. -/
+theorem quaternionToMatrix_qI_det_eq_five :
+    (quaternionToMatrix (⟨1, 2, 0, 0⟩ : Quaternion ℝ)).det = 5 := by
+  rw [quaternionToMatrix_det_eq_normSq]
+  norm_num [Quaternion.normSq]
+
+/-- **All six prime-5 generators have determinant 5.**
+The symmetric set `1±2I, 1±2J, 1±2K` each maps to a determinant-5 matrix, hence to SU(2) after
+`√5`-normalisation. -/
+theorem quaternionToMatrix_six_det_eq_five :
+    (quaternionToMatrix (⟨1, 2, 0, 0⟩ : Quaternion ℝ)).det = 5 ∧
+    (quaternionToMatrix (⟨1, 0, 2, 0⟩ : Quaternion ℝ)).det = 5 ∧
+    (quaternionToMatrix (⟨1, 0, 0, 2⟩ : Quaternion ℝ)).det = 5 ∧
+    (quaternionToMatrix (⟨-1, -2, 0, 0⟩ : Quaternion ℝ)).det = 5 ∧
+    (quaternionToMatrix (⟨-1, 0, -2, 0⟩ : Quaternion ℝ)).det = 5 ∧
+    (quaternionToMatrix (⟨-1, 0, 0, -2⟩ : Quaternion ℝ)).det = 5 := by
+  repeat rw [quaternionToMatrix_det_eq_normSq]
+  norm_num [Quaternion.normSq]
+
+
 end PaclandProof
