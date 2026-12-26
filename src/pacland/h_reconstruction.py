@@ -11,6 +11,8 @@ import sys
 
 REPLAY_DIR = Path(__file__).resolve().parents[2] / "scripts/h-reconstruction/results/deck-prime-bridge"
 REPLAYS = {
+    "h-intrinsic-deck": "intrinsic_deck.py",
+    "h-path-deck": "path_deck.py",
     "h-orbit-selection": "orbit_selection.py",
     "h-flat-holonomy": "complete_holonomy.py",
     "h-holonomy-kernel": "holonomy_kernel.py",
@@ -32,6 +34,8 @@ REPLAYS = {
 
 
 _EXPECTED = {
+    "intrinsic_deck.py": "PASS characteristic deck quotient from unmarked GAP relations in all five groups",
+    "path_deck.py": "PASS optimal three extra bits for ordered quaternion paths",
     "orbit_selection.py": "PASS 25 orbit pairs, five rational solutions, only t=2 with primitive nonreturn products",
     "complete_holonomy.py": "PASS flat holonomy, sign lifts, exchange completion and three negative controls",
     "holonomy_kernel.py": "PASS separating loop in the finite-slope chart gives t=0 or t=2",
@@ -251,6 +255,24 @@ H_RECONSTRUCTION_CLAIMS: dict[str, dict] = {
         "verdict": "FORCED",
         "tier": "identity",
         "why": "The stored generator counts cannot intrinsically pin prime 5.",
+    },
+    "h-intrinsic-deck": {
+        "claim": "The vanishing locus of sign-twisted first cohomology determines the four-bit quotient in all five presentations.",
+        "theorem": "INTRINSIC-DECK.md and intrinsic_deck.py recover the characteristic deck kernel",
+        "falsifier": "a different difference space or a mismatch with the stored quotient",
+        "oracle": ["exact rational ranks and binary subspace enumeration"],
+        "verdict": "FORCED",
+        "tier": "identity",
+        "why": "The affine zero set recovers the quotient. Choosing named coordinates needs additional structure.",
+    },
+    "h-path-deck": {
+        "claim": "Given the running t=2 quaternion product, exactly three extra bits suffice to decode the deck from ordered edge steps.",
+        "theorem": "INTRINSIC-DECK.md and path_deck.py verify the decoder and the characteristic 32-sheet cover",
+        "falsifier": "an incorrectly decoded generator, a failed relation or fewer than eight required states",
+        "oracle": ["exact quaternion arithmetic and opposite-edge components"],
+        "verdict": "FORCED",
+        "tier": "conditional",
+        "why": "The path retains the missing information. The endpoint alone still determines only parity.",
     },
     "h-orbit-selection": {
         "claim": "Within the rational finite-slope family, a complete exchange between disjoint orbit unions and primitive products on distinct directions within each orbit select t=2.",
