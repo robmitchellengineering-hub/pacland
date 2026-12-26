@@ -1,5 +1,24 @@
 # PACLAND H • all five groups and the prime-5 comparison
 
+## Current state (post-merge, Round 1–8)
+
+The identification theorem is assembled in [H-IDENTIFICATION.md](H-IDENTIFICATION.md). One line:
+**H = the operational group G with its dense realization ρ₂ : G → SU(2), determined up to the deck
+reflection (5↔17)(13↔29); category = pro-2 completion or Tannakian; universal H∞ open (underdetermined).**
+
+Key records, newest first:
+- [H-IDENTIFICATION.md](H-IDENTIFICATION.md) — the assembled Step-8 theorem, per-clause provenance
+- [UNIQUENESS.md](UNIQUENESS.md) — H pinned up to one ℤ/2 reflection; degenerate slopes collapse
+- [CATEGORY.md](CATEGORY.md) — category = Ĝ₂ or Tannakian (faithfulness of (δ,ρ) fails)
+- [THREE-OPEN.md](THREE-OPEN.md) — the three closing arguments and their constraints
+- [SUPERSEDED.md](SUPERSEDED.md) — corrections to this session's earlier Rounds 2–4
+- [MARKING-DEFICIT.md](MARKING-DEFICIT.md) — PR #806: S₄-symmetry, Legendre deficit, 96 residue classes
+- [THREE-ROW.md](THREE-ROW.md) — the three-row theorem forcing t = 2
+- [INTRINSIC-DECK.md](INTRINSIC-DECK.md) — the characteristic deck quotient and path decoder
+- [FLAT-HOLONOMY.md](FLAT-HOLONOMY.md) — the dense SU(2) representation and t-selection
+
+30 Sextant claims registered in `src/pacland/h_reconstruction.py`.
+
 26 December 2026 | PR [804](https://github.com/robmitchellengineering-hub/pacland/pull/804) | audited head [a6b50ff3](https://github.com/robmitchellengineering-hub/pacland/tree/a6b50ff3a59bf37de838c6baf5634a8cbf2e03ba)
 
 **Result.** The five filtered presentations give one group with a fixed map to the same four-bit deck group. A representative is presentation 0 with its stored deck map. The certificate gives mutually inverse generator substitutions. A lifted S4 action on this representative recovers a rational rotation space and a lattice whose norm-4 shell gives precisely the six unit-shifted norm-5 quaternions of the prime construction. The remaining question is whether the measured prime operations and deck marking arise from the same arithmetic construction. Universal uniqueness remains open.
