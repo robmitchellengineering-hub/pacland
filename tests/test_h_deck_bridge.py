@@ -68,6 +68,15 @@ class DeckBridgeTest(unittest.TestCase):
                     self.assertIn(marker, report)
 
     @unittest.skipIf(sys.version_info < (3,10), "Requires Python 3.10+ and SymPy 1.14")
+    def test_three_row_selection(self):
+        report = sextant.verify("h-three-row")
+        self.assertIn("[REPLAYED]", report)
+        self.assertIn("two full completions", report)
+        self.assertIn("40 two-row equality patterns", report)
+        self.assertIn("three unsigned exchange rows select t=2", report)
+        self.assertIn("[UNVERIFIED]", sextant.verify("universal-h"))
+
+    @unittest.skipIf(sys.version_info < (3,10), "Requires Python 3.10+ and SymPy 1.14")
     def test_holonomy_and_marking(self):
         for key, expected in (
             ("h-orbit-selection", "25 orbit pairs, five rational solutions"),
