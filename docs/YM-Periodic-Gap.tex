@@ -1,0 +1,241 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=24mm,bottom=24mm,headheight=15pt,headsep=9mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{142C40}
+\definecolor{sea}{HTML}{00685E}
+\definecolor{paper}{HTML}{E9F4F1}
+\definecolor{rust}{HTML}{894321}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Five periodic returns and the Yang--Mills mass gap},pdfauthor={PACLAND research draft}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{sea}\bfseries PACLAND\quad / \quad MATHEMATICAL PHYSICS}
+\fancyhead[R]{\sffamily\small\color{ink}27 DECEMBER 2026}
+\fancyfoot[L]{\sffamily\footnotesize\color{ink}YANG--MILLS\quad / \quad RESEARCH DRAFT \qquad\color{rust} CONDITIONAL RESULT}
+\fancyfoot[R]{\color{sea}\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\linespread{1.055}\raggedbottom\emergencystretch=1.8em
+\newcommand{\pg}[2]{\clearpage\pdfbookmark[1]{#2}{pg\thepage}{\sffamily\bfseries\small\color{sea}#1\par}
+{\sffamily\bfseries\LARGE\color{ink}#2\par}\smallskip}
+\newcommand{\lead}[1]{\textsf{\textbf{\color{ink}#1}}\enspace}
+\newcommand{\boxtext}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{paper}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\endgroup\par\smallskip}
+\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\spec}{\sigma}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\pacl}{https://github.com/robmitchellengineering-hub/pacland}
+\newcommand{\ext}{https://github.com/yang-mills-group/OpenAI-YM-20261028/blob/main}
+\newcommand{\sel}{\pacl/blob/a46922f4e12c5f1dd30d227b6fdb65dee105d6a4}
+\newcommand{\mainrev}{\pacl/blob/78587a3b5538936df78e90ef7b62ae543cb7f62a}
+\newcommand{\qm}{\mainrev/pacland-proof/PaclandProof/QM}
+\begin{document}
+\pdfbookmark[1]{Main result}{main}
+{\sffamily\bfseries\Huge\color{ink}Five periodic returns and the\\[2pt] Yang--Mills mass gap\par}
+{\sffamily\large\color{sea}A spectral criterion for a single Wilson construction\par}
+\smallskip
+\lead{Abstract}
+We formulate the missing estimate in the PACLAND programme as a comparison of two squared Hilbert--Schmidt norms on the original periodic lattice. Both retain transitions from excited input states. The comparison has a precise continuum meaning. For a dense family of mixed preparations it is equivalent, after the specified limits, to a gap for the Hamiltonian of the selected phase. We prove this implication in Lean for abstract return data and give the finite trace derivation below. We also prove a uniform bound on the cyclic model and correct a comparison of quadratic forms. We show that a weaker nonlinear estimate with a compact error suffices by Lorentz covariance. The interacting estimate in (2) remains open.
+
+\lead{The target}
+For each compact simple gauge group $G$, fix a nontrivial four-dimensional Yang--Mills construction with the local fields and axiomatic properties of Jaffe and Witten [1]. Write $H\ge0$ for the generator of time translations in that construction. We seek $\spec(H)\cap(0,\Delta_G)=\varnothing$ with $\Delta_G>0$ and positive spectral support. The constant may depend on $G$ and the physical units.
+
+\lead{Theorem 1}
+Fix $\tau>0$, $0<q<1$, $T=e^{-\tau H}$ and a family $v_w$ with dense range in the physical Hilbert space. Let $R_n^\alpha(w)$ converge to $\ip{v_w}{T^n v_w}$ for $0\le n\le4$ along the same nontrivial filter. Set
+\[
+ X(R)=R_0-2R_2+R_4,\qquad
+ Y(R)=R_0-4R_1+6R_2-4R_3+R_4 . \tag{1}
+\]
+\boxtext{The Hamiltonian has no spectrum in $(0,-\log(q)/\tau)$ if and only if, for every $w$ and $\varepsilon>0$, eventually in $\alpha$,
+\[
+ (1+q)^2 Y(R^\alpha(w))+\varepsilon
+             \ \ge\ (1-q)^2 X(R^\alpha(w)). \tag{2}
+\]
+The cutoff thresholds may depend on the preparation and tolerance. The same $q$ must work for all preparations.}
+
+No convergence of finite-volume eigenvalues is required. Pages 2--4 specify the spectral proof, the construction input and the exact periodic operators. Pages 5--8 treat comparison estimates and verification. Proving (2) on the prescribed Wilson insertions would finish the gap argument subject to the stated construction and identification inputs.
+
+\pg{01 \quad / \quad SPECTRAL THEOREM}{What the five values determine}
+\lead{Proof of Theorem 1}
+The margin in (2) is a finite linear combination of convergent readings. Eventual nonnegativity up to every positive tolerance is equivalent to nonnegativity of its limit. For a scalar $x$ in $[0,1]$ the corresponding polynomial is
+\[
+\begin{aligned}
+ p_q(x)&=(1+q)^2(1-x)^4-(1-q)^2(1-x^2)^2\\
+       &=4(1-x)^2(q-x)(1-qx). \end{aligned}\tag{3}
+\]
+Thus (2) holds precisely when $\ip{v_w}{p_q(T)v_w}\ge0$ for every $w$. By boundedness and density this says $p_q(T)\ge0$. The continuous functional calculus makes this equivalent to $p_q\ge0$ on $\spec(T)$. Within $[0,1]$ the negative set is exactly $(q,1)$. Spectral mapping for $e^{-\tau H}$ gives the assertion. A possible limit point at zero for $T$ makes no difference. This argument includes continuous spectrum. \hfill$\square$
+
+\lead{Sharp coefficient}
+For exact continuum readings, define
+\[
+ d_*=\inf_{w:X(R(w))>0}\frac{Y(R(w))}{X(R(w))}.
+\]
+Here $X=\|(I-T^2)v_w\|^2$ and $Y=\|(I-T)^2v_w\|^2$. On the positive-energy sector the ratio of the spectral multipliers is $\tanh^2(\tau E/2)$. Hence, writing $m$ for the infimum of the positive spectrum,
+\[
+ d_*=\tanh^2(\tau m/2),\qquad
+ m=\tau^{-1}\log\frac{1+\sqrt{d_*}}{1-\sqrt{d_*}} . \tag{4}
+\]
+Indeed the spectral inequality gives the lower bound. For the upper bound, take a unit vector in a nonzero spectral projection in a positive interval approaching $m$ and approximate it in norm by the dense family. Use intervals bounded away from zero even when $m=0$. These vectors have positive denominators. The case of empty positive spectrum is excluded separately on page 3.
+
+\lead{Mixed preparations are essential}
+With $q=1/2$ let $T$ have eigenvalues $1/4,3/4$ on orthogonal unit vectors $e_1,e_2$. Both $(e_1\pm e_2)/\sqrt2$ pass (3), since their margins are the mean of the two values. Their difference recovers the failing direction $e_2$. Adjoining a fixed vacuum leaves this example intact. A finite Gram matrix test must control every complex coefficient vector.
+
+\lead{Relation to the three-return criterion}
+The earlier test uses $(1-x)(q-x)$. Equation (3) multiplies it by $4(1-x)(1-qx)$. The gain is a representation by two positive squared norms before either limit. It costs two additional separations. No equality of the finite signed tests is assumed.
+
+\pg{02 \quad / \quad CONSTRUCTION}{Which Hamiltonian is being tested?}
+\lead{External input}
+Use one witness of the construction [2] for a faithful unitary realisation of $G$, with the external gauge, simplicity and regularity hypotheses verified for that realisation. The public theorem chooses one Wilson family per admissible group. For each prescribed increasing volume sequence it refines that sequence and supplies a hierarchy, its reconstruction, a separated operator product expansion and a nonfree trace test. The external assessment [3] sets out the existence interpretation. This paper takes that construction as input. It does not independently recheck the full existence proof.
+
+\lead{The order of limits}
+Take physical time units with $\tau=1$ and reciprocal mesh $m=1/a_N$. For each smooth joint test supported on distinct insertions in the slab $1/4<t<3/4$, form the prescribed renormalised Wilson sum with factor $a_N^{4\ell}$ for $\ell$ insertions. Include the empty word. Take finite complex linear combinations $u$. Reflect with the adjoint $\Theta$ and translate the right copy by $nm$ steps. The periodic readings are
+\[
+ R_n^{N,p}(u)=\mathbb E_{N,p}\big[(\Theta A_u)\,\tau_{nm} A_u\big].
+\]
+The separated test limit gives the unselected OS (Osterwalder--Schrader) pairing at fixed $n$ after mesh refinement and then volume refinement. In the public specification the Wilson limit uses \texttt{none}. Analytic continuation uses \texttt{some selected}. They differ in general.
+
+\lead{Phase selection}
+We use the placement and density argument of [4, Lemma 9 and Propositions 10--13]. Its inputs include bounded slab placement $B_w$, the heat-fixed compression algebra with full-support character measure $\nu$, and the selected phase attachment. For $a$ in that algebra, compression of the entire experiment gives
+\[
+ \ip{B_w a\Omega_0}{E(n)B_w a\Omega_0}
+   =\int |\widehat a(\xi)|^2 R_\xi(w,n)\,d\nu(\xi). \tag{5}
+\]
+Here $E$ is the unselected heat semigroup. Concatenation of the reflected word, blank interval and word gives the compressed slot. The character identity evaluates it, and the ground-state integral gives (5). Polarisation gives every mixed entry. Approximate normalised continuous bumps about $\xi_*$ by character functions using Stone--Weierstrass. Continuity gives the selected returns. Approximate the resulting vectors in the fixed slab within $1/j$ using [4]. Contractivity controls the error at all five times with the same preparation.
+
+The ordered filter means eventually in $j$, then $p$, then $N$. The isometric, onto attachment and \texttt{bHeat\_pair} identify the selected returns with the physical generator. The centred trace test gives a nonzero vector perpendicular to the vacuum. If $H=0$, the forward cone forces all translations to act trivially, contradicting vacuum uniqueness. Thus positive spectral support exists. These identification steps use the detailed construction and [4] on paper.
+\pg{03 \quad / \quad FINITE VOLUME}{Two commutators on the original circle}
+\lead{The Wilson transfer}
+On the spatial slice $G^{E_s}$ with product Haar probability let $W$ multiply by the square root of the spatial Boltzmann weight. Let $K$ be the product of temporal convolution kernels with density proportional to $\exp(B\,{\rm Re}\,\Tr(g)/d)$ in the chosen representation of dimension $d$. The slice gauge average $\Pi$ commutes with $K$. The normalised transfer is
+\[
+ S=WK\Pi W/\|WK\Pi W\|.
+\]
+The character expansion of the exponential gives positivity and the continuous compact kernel is Hilbert--Schmidt. Temporal links are integrated with the insertion present. Splitting the spatial weight at both ends of each step and gluing around the circle gives [4, (12), (19)]
+\[
+ R_n=\frac{\Tr(S^{L-nm} A^* S^{nm} A)}{Z},\qquad
+ Z=\Tr(S^M),\quad M=P_p m,\quad L=M-2m . \tag{6}
+\]
+Here $M$ counts mesh steps, $A$ is the same one-unit block for all $n$, and $P_p$ is the physical period. The reflected block is $A^*$. Scalars from transfer normalisation cancel. For each fixed preparation the stencil lies inside the block eventually. Take $M>6m+1$.
+
+\lead{Proposition 2}
+Write $U=S^m$, $B_0=S^{(L-4m)/2}/\sqrt Z$ by spectral calculus, and
+\[
+ C=(AU^2-U^2A)B_0,\qquad D=(AU^2-2UAU+U^2A)B_0 .
+\]
+Then $X(R)=\|C\|_{\rm HS}^2$ and $Y(R)=\|D\|_{\rm HS}^2$. The identities hold for complex insertions and either parity of $M$.
+
+\lead{Proof}
+For $i=0,1,2$ put $V_i=U^i A U^{2-i}B_0$. Cyclicity of trace gives $\ip{V_i}{V_j}_{\rm HS}=R_{i+j}$. Expand the norms of $V_0-V_2$ and $V_0-2V_1+V_2$. Equivalently each ordered pair of eigenvalues $t_i>0,t_k\ge0$ of $S$ contributes the weight $t_i^L|A_{ki}|^2/Z$ times $(1-z^2)^2$ or $(1-z)^4$ with $z=(t_k/t_i)^m$. Zero input levels vanish since $L>4m$. Both sums are finite by the trace bounds in (6). \hfill$\square$
+
+\boxtext{\lead{The physical estimate}
+Find $d_G\in(0,1)$ such that for every mixed preparation and tolerance $\eta>0$, eventually
+$\|D\|_{\rm HS}^2+\eta\ge d_G\|C\|_{\rm HS}^2$.
+Then (2) holds with $q=(1-\sqrt{d_G})/(1+\sqrt{d_G})$. All excited inputs remain in the trace. The argument needs no separate replacement by a stationary cylinder.}
+
+\pg{04 \quad / \quad ARITHMETIC COMPARISON}{A reference form with a uniform lower bound}
+A reference operator must act on the space containing the measured vectors. We give one such operator and isolate the required upper comparison. Its construction is allowed to be nonlocal.
+
+\lead{Proposition 3}
+Identify the Hilbert--Schmidt space with $L^2(G^{2|E_s|})$ using product Haar probability. Let $e$ be the constant unit kernel and $w$ the kernel of $S^{\lfloor M/2\rfloor}$ divided by its Hilbert--Schmidt norm. Then $\ip{w}{C}=0$ by cyclicity, since $w$ as an operator commutes with $U$ and $B_0$. The kernel $w$ is real nonnegative. The reflection
+\[
+ Jf=f-\frac{\ip{w+e}{f}}{1+\ip{w}{e}}(w+e)
+\]
+is unitary and sends $w$ to $-e$. In particular $JC$ has zero Haar mean. The denominator is at least one, even if the number of links diverges.
+
+Let $P$ be a self-adjoint positive Markov contraction on $L^2(G)$ with norm at most $1-\delta$ on mean-zero vectors. Define $K_*=P^{\otimes 2|E_s|}$ and
+\[
+ \mathcal A(C)=\ip{JC}{(I-K_*)JC}.
+\]
+Splitting each factor into constants and their orthogonal complement, every nonconstant sector has at least one contracting factor. Consequently
+\[
+ \delta\|C\|_{\rm HS}^2\le\mathcal A(C)\le\|C\|_{\rm HS}^2 . \tag{7}
+\]
+This proves a volume-independent reference bound. Haar refresh gives $\delta=1$ for any compact group. Its use simply recovers the original comparison.
+
+\lead{A nontrivial reference}
+For $\mathrm{SU}(2)$ take the half-lazy average over conjugates of a norm-five unit quaternion with real part $1/\sqrt5$. The nonlazy eigenvalue in dimension $n$ is $\sin(n\theta)/(n\sin\theta)$ with $\cos\theta=1/\sqrt5$. For $n=2$ it is $1/\sqrt5$, and for $n\ge3$ its absolute value is at most $\sqrt5/6$. Thus $\delta=(1-1/\sqrt5)/2$. The root subgroup argument [4, (68)] gives an alternative for compact connected simple groups. This is a conjugacy-class average. No claim about a fixed six-generator walk is used.
+
+\lead{Where the work remains}
+A bound $\mathcal A(C)\le K_G\|D\|_{\rm HS}^2+\eta$ eventually, with $K_G$ finite and common to all preparations, would give the result by (7). Conversely any positive bound from page 4 implies such a comparison. The reflection centres exactly but does not establish locality or prove that bound. Equation (7) places the unknown comparison on explicit functions of two slices.
+
+\pg{05 \quad / \quad A WEAKER INPUT}{A compact error can be allowed}
+There is a useful intermediate estimate between the known low-energy bounds and (2). Work in the selected continuum space with $\tau=1$. Write $X_v,Y_v$ for (1) on $v$. Let $\sigma_v$ be its energy measure.
+
+\lead{Proposition 4. Interpolation}
+Suppose $\sigma_v((0,u])\le M_v u^2$ for $0<u\le1$, with $M_v\ge\|v\|^2$ and $M_v>0$. This is the type of word-dependent estimate obtained in [4, (40)--(42)] for the stated test class. Finite sums inherit a bound by the triangle inequality for spectral projections. Then
+\[
+ X_v\le4M_v u^4+9u^{-2}Y_v,\qquad
+ X_v^3\le 13^3 M_v Y_v^2. \tag{8}
+\]
+Indeed for $0<E\le u$ the multiplier $(1-e^{-2E})^2$ is at most $4u^2$. Above $u$, the ratio of the two multipliers is $\coth^2(E/2)\le(1+2/u)^2\le9/u^2$. Zero energy contributes nothing. If $Y_v=0$, send $u$ to zero. Otherwise $Y_v\le M_v$ and $u=(Y_v/M_v)^{1/6}$ gives (8). All constants here are for physical units.
+
+\lead{Theorem 5. Uniform comparison modulo compact errors}
+Assume the physical positive-energy representation is Poincar\'e covariant. Suppose on a dense family, for some $0<c<1$ and some fixed compact operator $K$ on the physical Hilbert space,
+\[
+ c\,X_v^{3/2}\ \le\ \|v\|\big(Y_v+|\ip{v}{Kv}|\big). \tag{9}
+\]
+Then $\spec(H)\cap(0,-\log(1-c))=\varnothing$. Both terms are homogeneous of degree three in $v$.
+
+\lead{Proof}
+Continuity extends (9) to all vectors. Every nonzero spectral projection of $H$ on an open interval inside $(0,\infty)$ has infinite rank. Otherwise its range is invariant under spacetime translations. Simultaneous diagonalisation there gives a joint momentum eigenvector of positive energy. Arbitrarily small boosts give infinitely many distinct joint momenta with energy still in that interval. By covariance the corresponding vectors are mutually orthogonal, contradicting finite rank.
+
+For any positive spectral energy $E$, take an orthonormal sequence in successively narrower open intervals about $E$, choosing each vector perpendicular to its predecessors. Compactness gives $\|Kv_j\|\to0$. With $x=e^{-E}$, continuity of the spectral multipliers now gives $c(1-x^2)^3\le(1-x)^4$. Cancel $(1-x)^3$ to get $1-x\ge c(1+x)^3\ge c$. \hfill$\square$
+
+\boxtext{Equation (8) allows $M_v$ to depend on the word. Equation (9) asks for one coefficient and one compact error on the full dense family. This uniform upgrade remains unproved. It is enough to establish it on the continuum returns after the ordered limits.}
+
+\pg{06 \quad / \quad TWO AUXILIARY RESULTS}{What the recent spectral steps supply}
+\lead{Proposition 6. The cyclic model}
+For $N\ge2$, $x=2\beta>0$, $\theta_j=2\pi j/N$, define
+\[
+ a_k=N^{-1}\sum_{j=0}^{N-1}e^{x\cos\theta_j}\cos(k\theta_j),\quad
+ \lambda_k=a_k/a_0 .
+\]
+The normalised circulant has second eigenvalue $\lambda_1$, counting the $\pm1$ degeneracy when present. Uniformly in $N$,
+\[
+ 1-\lambda_1\ge 1-\tanh x=\frac{2}{e^{2x}+1},
+ \qquad \lim_{N\to\infty}\lambda_1=I_1(x)/I_0(x). \tag{10}
+\]
+For any nonzero mode modulo $N$, the cosine has mean zero. Weighting $1\pm\cos(k\theta_j)$ between $e^{-x}$ and $e^x$ gives $a_0-a_k\ge e^{-x}$ and $a_0+a_k\le e^x$. Dividing yields the upper bound $\lambda_k\le\tanh x$, sharp at $N=2$.
+
+To check the ordering, differentiate with respect to $x$. The cyclic vector satisfies $2a'_k=a_{k-1}+a_{k+1}$, starting from the unit mass at zero. Its matrix exponential has nonnegative entries. The differences $d_k=a_k-a_{k+1}$ for $0\le k<\lfloor N/2\rfloor$ satisfy the same equation with $d_{-1}=-d_0$ and right ghost value $0$ for odd $N$, $-d_{\lfloor N/2\rfloor-1}$ for even $N$. The matrix has nonnegative off-diagonals. Adding a large scalar identity and exponentiating preserves nonnegativity. Since the initial differences are nonnegative, symmetry gives the ordering. The two Riemann sums converge to the defining Bessel integrals. This resolves the fixed-coupling angular limit on paper. Increasing $N$ refines an angle grid. It does not enlarge a spatial Wilson box.
+
+\lead{Proposition 7. Repairing the heat comparison}
+For a finite Hermitian $C_0\ge0$, suppose $0\le A\le kC_0$, $A\le2I$ and $H_t=I-e^{-t C_0}\ge b\min(kC_0,2I)$ in spectral calculus, with $b=(1-e^{-2t/k})/2$. Split $f=f_l+f_h$ at $kC_0=2$. Positivity gives
+\[
+ \ip f{Af}\le2(\ip{f_l}{Af_l}+\ip{f_h}{Af_h})
+ \le2\ip f{\min(kC_0,2I)f}.
+\]
+Thus $H_t\ge(b/2)A$. If $A$ preserves the two sectors, replace $b/2$ by $b$. This avoids an invalid interchange in the proposed use of [5]. For $C_0=\mathrm{diag}(0,4)$, $k=t=1$, $f=(1,1)$ the sum of minima is $2$, the minimum of sums is $4$, and $1-e^{-4}<4b$. The stronger premise fails. The corrected estimate still requires actual operator identifications.
+
+\pg{07 \quad / \quad VERIFICATION}{Evidence and remaining obligation}
+\lead{What has been checked}
+The new module \texttt{QM/PeriodicGap.lean} uses Mathlib and the dense-range argument of \texttt{QM/PhaseGap.lean} [4]. It was checked separately with Lean 4.35.0, Mathlib revision \texttt{56a00585}. All five declarations below printed only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+\smallskip
+
+{\small\renewcommand{\arraystretch}{1.27}
+\begin{tabular}{@{}p{.40\linewidth}p{.56\linewidth}@{}}
+\toprule
+\textbf{QM.PeriodicGap} & \textbf{Scope of formal conclusion}\\
+\midrule
+\texttt{spectrum\_of\_ordered\_five} & Conditional spectral exclusion for a self-adjoint contraction with spectrum in $[0,1]$.\\
+\texttt{five\_of\_spectrum} & Converse for the limiting operator.\\
+\texttt{pair\_expansion} & Polynomial identity for finite weighted lists.\\
+\texttt{cyclic\_bound} & Cross-multiplied bound for zero-mean modes.\\
+\texttt{split\_domination} & Summation step given the two sector bounds.\\
+\bottomrule
+\end{tabular}}
+
+The compact-error theorem, spectral map to $H$, source identification, trace argument, arithmetic construction, ordering and sector splitting are mathematical arguments on paper. The checks did not rebuild either entire project. The companion script verifies 162 exact matrix cases, 594 cyclic kernels and 12 floating-point coupled $S_3$ examples with 216 spatial configurations, plus controls. The finite group is a test of the algebra only.
+
+\lead{Why a completed paper still needs (2)}
+The assembly in [5] quantifies separately over a group label, a scalar sequence and finite kernels. Its \texttt{ThermodynamicHamiltonian} records a gap sequence and a uniformity proof. Neither that conjunction nor a scalar energy lower bound supplies (2) on [2]'s hierarchy. A spectral distribution with density $2(1-x)$ on $[0,1]$ gives $R_n=2/((n+1)(n+2))$, yet its support reaches one. Polynomial decay permits arbitrarily small positive energy.
+
+\boxtext{\lead{Next proof obligation}
+Bound the squared first commutator on page 4 by a common finite multiple of the squared second commutator, up to vanishing additive error, on the actual mixed insertions. Check the original mesh, volume and phase order. The estimate must survive every fixed linear combination. Alternatively, establish (9) with a fixed compact remainder.}
+
+{\footnotesize
+\lead{Sources and reproducibility}\\
+{}[1] A. Jaffe and E. Witten, \href{https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf}{\emph{Quantum Yang--Mills Theory}}, section 4.\\
+{}[2] \href{\ext/ChallengeSpec.lean}{\texttt{ChallengeSpec.lean}}, \href{\ext/Solution.lean}{\texttt{Solution.lean}}, \href{\ext/Construction.lean}{detailed construction}, \href{\ext/YM/EveryPhase/Projection.lean}{selected attachment}.\\
+{}[3] Yang--Mills assessment group, \href{https://alexisdpc.github.io/yang-mills/references/assessment-1-2026-11-10.pdf}{assessment of the October 2026 construction}.\\
+{}[4] R. Mitchell, \href{\sel/docs/YANG-MILLS-INTEGRATED.pdf}{\emph{The quietest excitation}}, \href{\sel/docs/INTEGRATED-PAPER-SOURCES.md}{source guide}, PACLAND \texttt{a46922f4}.\\
+{}[5] PACLAND \texttt{78587a3b}. \href{\qm/YMMillenniumAssembly.lean}{Assembly}, \href{\qm/HeatTransferDomination.lean}{heat lift}, \href{\qm/HMachineryAssembly.lean}{form hypotheses}, \href{\mainrev/docs/CLAY-REVERSE-AUDIT.md}{normalisation correction}.\\
+{}[6] \href{\pacl/blob/01262e937ff33590f3f31b4da226e4ddbf3620bf/pacland-proof/PaclandProof/QM/PeriodicGap.lean}{New Lean source} and \href{\pacl/blob/b3dad6418b14f4f325b8dcaa2f24aa0cda3e70ff/research/yang-mills/check_periodic_gap.py}{finite checks}. From \texttt{pacland-proof}\par \texttt{lake env lean PaclandProof/QM/PeriodicGap.lean}.}
+\end{document}
