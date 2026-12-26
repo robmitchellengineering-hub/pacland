@@ -22,6 +22,8 @@ REPLAYS = {
     "h-rotation-lattice": "bridge.py",
     "h-prime-exchange": "exchange.py",
     "h-linear-deck": "exchange.py",
+    "h-height-bound": "height_constraint.py",
+    "h-prime-dynamics": "complete_prime_dynamics.py",
 }
 
 
@@ -33,6 +35,8 @@ _EXPECTED = {
     "integral.py": "PASS all five integral Smith profiles",
     "bridge.py": "PASS index 2 and closure of both orders",
     "exchange.py": "PASS all six projective actions and rotation intersections",
+    "height_constraint.py": "CONCLUSION: the sign line",
+    "complete_prime_dynamics.py": "ALL SIX DETERMINANT CLASSES FIXED BY LEGENDRE SYMBOLS",
 }
 
 
@@ -203,6 +207,42 @@ H_RECONSTRUCTION_CLAIMS: dict[str, dict] = {
         "verdict": "IMPOSSIBLE",
         "tier": "identity",
         "why": "The unrestricted model has six independent infinite commutators. The data give three.",
+    },
+    "h-height-bound": {
+        "claim": "the six norm-5 generators are exactly 1 + (minimal even-coset vector) of Λ = 2Z³ + Z(1,1,1)",
+        "theorem": "height_constraint.py: even coset minimal shell ±2 axes (norm 4), odd coset (1,1,1) is the sign/radical; '1+v' gives 1±2i,1±2j,1±2k of norm 5",
+        "falsifier": "a norm-5 generator not of the form 1 + (norm-4 even-coset vector), or a smaller prime norm",
+        "oracle": ["exact lattice enumeration"],
+        "verdict": "FORCED",
+        "tier": "identity",
+        "why": "the even coset is the even Clifford algebra B=(−1,−1); its minimal shell is ±2 axes, and 1+v is norm 5. 'Minimal norm' inside the even coset is still an imposed selection (11−4i norm 137 is a genuine alternative).",
+    },
+    "h-prime-dynamics": {
+        "claim": "all six PGL₂/PSL₂ determinant classes are fixed by the Legendre symbols (q/p)",
+        "theorem": "complete_prime_dynamics.py: (q/p)=−1 ⇒ PGL₂ (order p(p²−1)), +1 ⇒ PSL₂ (order p(p²−1)/2) for all six (acting,target) pairs",
+        "falsifier": "a determinant class disagreeing with the Legendre symbol",
+        "oracle": ["exact Legendre symbols"],
+        "verdict": "FORCED",
+        "tier": "identity",
+        "why": "the determinant of the reduced matrix is the norm q, so (q/p) selects the determinant class; this fixes the Move^112/84/48 isolation orders 3/4/7 independent of the quaternion table.",
+    },
+    "h-central-sign": {
+        "claim": "the S₄ action carries central-extension class (b,p)=(1,0) = binary octahedral 2O",
+        "theorem": "CENTRAL-SIGN.md + S4-FOUR-EXTENSION-DISCRIMINATOR: B=(−1,−1) has i²=j²=k²=−1, so even and odd involutions square to −1",
+        "falsifier": "an independent central-sensitive module selecting a different (b,p) class",
+        "oracle": ["exact (discriminator)"],
+        "verdict": "FORCED",
+        "tier": "conditional",
+        "why": "the class is calibrated by the choice of B=(−1,−1); the ordinary rotation module factors through S₄ and cannot distinguish the four extensions (GEOMETRIC-CENTRAL-SIGN-OBSERVABILITY).",
+    },
+    "h-simultaneous-marking": {
+        "claim": "the deck map of presentation −1 breaks S₄ to S₃ — bit 3 is distinguished, bits 0,1,2 symmetric",
+        "theorem": "SIMULTANEOUS-MARKING.md: deck images {0000,1000,1001,1010,1100} with bit usage [3,3,3,15]",
+        "falsifier": "a deck map with S₄-symmetric bit usage",
+        "oracle": ["exact deck-map decode"],
+        "verdict": "FORCED",
+        "tier": "conditional",
+        "why": "the bit-usage asymmetry is a specific deck labelling; the candidate marking bit3↔5 (acting norm) vs bits0,1,2↔{13,17,29} still needs the deck-action definition to pin.",
     },
     "universal-h": {
         "claim": "the hidden object H is uniquely identified (Level C: H = SL₁((−1,−1)) ≅ SU(2))",
