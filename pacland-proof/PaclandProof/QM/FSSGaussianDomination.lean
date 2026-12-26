@@ -15,6 +15,7 @@ namespace FSSGaussianDomination
 open Real
 
 open ContinuousLinearMap
+open QM
 
 /-- **The Cauchy–Schwarz inequality** — the standard Mathlib result `real_inner_mul_inner_self_le` on the
 ℓ² space, stated in the dot-product form. -/
@@ -2586,6 +2587,75 @@ theorem cos_sq_sum {N : ℕ} (hN : 3 ≤ N) :
             exact cos_sum_zero_of_ne (by norm_num : 0 < 2) (by omega : 2 < N)
           rw [hone, hcos]
           ring
+
+/-- **The discrete cos-mode decomposition.** The discrete Fourier coefficient expands as
+`Σⱼ exp(2β·cos θⱼ)·cos θⱼ = 2·∑' n, Iₙ₊₁(2β)·Σⱼ cos((n+1)θⱼ)cos θⱼ` (the Jacobi–Anger expansion
+`jacobi_anger_real`, `cos_sum_zero`, and the `Summable.tsum_finsetSum` interchange). This is the exact
+decomposition behind the thermodynamic limit `(Σⱼ K·cos)/N → I₁(2β)`: the `n = 0` diagonal (via `cos_sq_sum`)
+and the orthogonality `cos_mul_cos_sum_zero` evaluate the sum-over-modes, and `bessel_tail_tendsto_zero`
+kills the aliasing tail. -/
+theorem wilson_discrete_cos_decomp {N : ℕ} (hN : 3 ≤ N) {β : ℝ} (hβ : 0 ≤ β) :
+    (∑ j : Fin N, Real.exp (2 * β * Real.cos (2 * Real.pi * (j : ℝ) / N)) * Real.cos (2 * Real.pi * (j : ℝ) / N))
+      = 2 * (∑' n : ℕ, besselI (n + 1) (2 * β) * (∑ j : Fin N, Real.cos ((n + 1 : ℝ) * (2 * Real.pi * (j : ℝ) / N)) * Real.cos (2 * Real.pi * (j : ℝ) / N))) := by
+  have hja : ∀ j : Fin N, Real.exp (2 * β * Real.cos (2 * Real.pi * (j : ℝ) / N))
+      = besselI 0 (2 * β) + 2 * ∑' n : ℕ, besselI (n + 1) (2 * β) * Real.cos ((n + 1 : ℝ) * (2 * Real.pi * (j : ℝ) / N)) := by
+    intro j
+    simpa [Nat.cast_add] using jacobi_anger_real (2 * β) (2 * Real.pi * (j : ℝ) / N)
+  have hsumm_shift : Summable (fun n : ℕ => besselI (n + 1) (2 * β)) := by
+    have hb : Summable (fun n : ℕ => besselI n (2 * β)) := besselI_summable (by positivity : 0 ≤ 2 * β)
+    exact hb.comp_injective Nat.succ_injective
+  have hsumm_cos : ∀ j : Fin N, Summable (fun n : ℕ => besselI (n + 1) (2 * β) * Real.cos ((n + 1 : ℝ) * (2 * Real.pi * (j : ℝ) / N))) := by
+    intro j
+    refine Summable.of_norm_bounded (g := fun n => besselI (n + 1) (2 * β)) hsumm_shift ?_
+    intro n
+    rw [norm_mul]
+    rw [Real.norm_of_nonneg (besselI_nonneg (by positivity : 0 ≤ 2 * β))]
+    simpa using (mul_le_mul_of_nonneg_left (abs_le.mpr ⟨Real.neg_one_le_cos _, Real.cos_le_one _⟩) (besselI_nonneg (by positivity : 0 ≤ 2 * β)))
+  have hsumm_cos2 : ∀ j : Fin N, Summable (fun n : ℕ => besselI (n + 1) (2 * β) * Real.cos ((n + 1 : ℝ) * (2 * Real.pi * (j : ℝ) / N)) * Real.cos (2 * Real.pi * (j : ℝ) / N)) := by
+    intro j
+    refine Summable.of_norm_bounded (g := fun n => besselI (n + 1) (2 * β)) hsumm_shift ?_
+    intro n
+    rw [norm_mul, norm_mul]
+    rw [Real.norm_of_nonneg (besselI_nonneg (by positivity : 0 ≤ 2 * β))]
+    have hc1 : |Real.cos ((n + 1 : ℝ) * (2 * Real.pi * (j : ℝ) / N))| ≤ 1 := abs_le.mpr ⟨Real.neg_one_le_cos _, Real.cos_le_one _⟩
+    have hc2 : |Real.cos (2 * Real.pi * (j : ℝ) / N)| ≤ 1 := abs_le.mpr ⟨Real.neg_one_le_cos _, Real.cos_le_one _⟩
+    have hb : 0 ≤ besselI (n + 1) (2 * β) := besselI_nonneg (by positivity : 0 ≤ 2 * β)
+    have hc1nonneg : 0 ≤ |Real.cos ((n + 1 : ℝ) * (2 * Real.pi * (j : ℝ) / N))| := abs_nonneg _
+    have hc2nonneg : 0 ≤ |Real.cos (2 * Real.pi * (j : ℝ) / N)| := abs_nonneg _
+    simpa [Real.norm_eq_abs, mul_assoc] using (show (besselI (n + 1) (2 * β) * |Real.cos ((n + 1 : ℝ) * (2 * Real.pi * (j : ℝ) / N))|) * |Real.cos (2 * Real.pi * (j : ℝ) / N)| ≤ besselI (n + 1) (2 * β) by
+      calc (besselI (n + 1) (2 * β) * |Real.cos ((n + 1 : ℝ) * (2 * Real.pi * (j : ℝ) / N))|) * |Real.cos (2 * Real.pi * (j : ℝ) / N)|
+          ≤ (besselI (n + 1) (2 * β) * 1) * |Real.cos (2 * Real.pi * (j : ℝ) / N)| := by
+            exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hc1 hb) hc2nonneg
+        _ ≤ (besselI (n + 1) (2 * β) * 1) * 1 := by
+            exact mul_le_mul_of_nonneg_left hc2 (mul_nonneg hb (by norm_num : 0 ≤ (1 : ℝ)))
+        _ = besselI (n + 1) (2 * β) := by ring)
+  calc
+    (∑ j : Fin N, Real.exp (2 * β * Real.cos (2 * Real.pi * (j : ℝ) / N)) * Real.cos (2 * Real.pi * (j : ℝ) / N))
+      = ∑ j : Fin N, (besselI 0 (2 * β) + 2 * ∑' n : ℕ, besselI (n + 1) (2 * β) * Real.cos ((n + 1 : ℝ) * (2 * Real.pi * (j : ℝ) / N))) * Real.cos (2 * Real.pi * (j : ℝ) / N) := by
+          apply Finset.sum_congr rfl
+          intro j _
+          rw [hja j]
+    _ = besselI 0 (2 * β) * (∑ j : Fin N, Real.cos (2 * Real.pi * (j : ℝ) / N))
+          + 2 * (∑ j : Fin N, (∑' n : ℕ, besselI (n + 1) (2 * β) * Real.cos ((n + 1 : ℝ) * (2 * Real.pi * (j : ℝ) / N))) * Real.cos (2 * Real.pi * (j : ℝ) / N)) := by
+          simp [mul_add, add_mul, Finset.sum_add_distrib, Finset.mul_sum, mul_assoc, mul_left_comm, mul_comm]
+    _ = 2 * (∑' n : ℕ, besselI (n + 1) (2 * β) * (∑ j : Fin N, Real.cos ((n + 1 : ℝ) * (2 * Real.pi * (j : ℝ) / N)) * Real.cos (2 * Real.pi * (j : ℝ) / N))) := by
+          rw [cos_sum_zero (by omega : 2 ≤ N)]
+          simp
+          congr 1
+          calc
+            (∑ j : Fin N, (∑' n : ℕ, besselI (n + 1) (2 * β) * Real.cos ((n + 1 : ℝ) * (2 * Real.pi * (j : ℝ) / N))) * Real.cos (2 * Real.pi * (j : ℝ) / N))
+              = ∑ j : Fin N, (∑' n : ℕ, besselI (n + 1) (2 * β) * Real.cos ((n + 1 : ℝ) * (2 * Real.pi * (j : ℝ) / N)) * Real.cos (2 * Real.pi * (j : ℝ) / N)) := by
+                  apply Finset.sum_congr rfl
+                  intro j _
+                  rw [← Summable.tsum_mul_right (Real.cos (2 * Real.pi * (j : ℝ) / N)) (hsumm_cos j)]
+            _ = ∑' n : ℕ, (∑ j : Fin N, besselI (n + 1) (2 * β) * Real.cos ((n + 1 : ℝ) * (2 * Real.pi * (j : ℝ) / N)) * Real.cos (2 * Real.pi * (j : ℝ) / N)) := by
+                  rw [← Summable.tsum_finsetSum (by intro j hj; exact hsumm_cos2 j)]
+            _ = ∑' n : ℕ, besselI (n + 1) (2 * β) * (∑ j : Fin N, Real.cos ((n + 1 : ℝ) * (2 * Real.pi * (j : ℝ) / N)) * Real.cos (2 * Real.pi * (j : ℝ) / N)) := by
+                  apply tsum_congr
+                  intro n
+                  simp [Finset.mul_sum, mul_assoc]
+    _ = 2 * (∑' n : ℕ, besselI (n + 1) (2 * β) * (∑ j : Fin N, Real.cos ((n + 1 : ℝ) * (2 * Real.pi * (j : ℝ) / N)) * Real.cos (2 * Real.pi * (j : ℝ) / N))) := by
+          rfl
 
 /-- **The one-step zero-extension isometry** — the ℓ² space on `Fin V` embeds isometrically into
 `Fin (V+1)` by extending by zero on the last coordinate. This is the compression embedding whose
