@@ -5,7 +5,19 @@
 > below without first locating the cited certificate. `H` stays OPEN until a certified
 > uniqueness/obstruction; shared finite invariants do **not** identify a universal H.
 
-Last reconciled: 2026-12-24 (main audit `00e71023`, PR #771).
+## Current result · 26 December 2026
+
+This entry supersedes the older open cross-component question, the class-two model and the claim that a 35 × 35 transporter finishes universal identification. See [Sextant replay](../h-reconstruction-sextant.md).
+
+- [Word maps, commit 9cacf95f](../../scripts/h-reconstruction/results/deck-prime-bridge/README.md) certify all five presentations over one deck group, including the move between 0 and 8. All functorial quotients agree. A selected earlier matrix or correction still needs its own verification.
+- Integral γ₂/γ₃ is Z³ ⊕ (Z/2)¹⁴. The p-class two quotient has order 2²⁸. Sections 23.114–116 of the v8 handoff describe the p-central increments incorrectly as ordinary lower-central dimensions.
+- [Prime comparison, commit ad60b9fb](../../scripts/h-reconstruction/results/deck-prime-bridge/EXCHANGES.md) gives the 24-element stabilizer of a four-dimensional space with 91 translates. All 444 signed model rows match. A fixed linear deck quotient of the tested exchange modules is impossible, including the trial 29 extension.
+- [Intersection reconstruction](../../scripts/h-reconstruction/results/deck-prime-bridge/GEOMETRY.md) recovers the full 2,184-element group and all 24 returns on the four pairs. The 91-space action leaves a kernel of size 29,816,640 in the joint projective image. Test powers 84 and 48 on independent 17 and trial 29 markings.
+- [Lattice-to-conic replay](../../scripts/h-reconstruction/results/deck-prime-bridge/CONIC.md) reproduces the 91 spaces without the exchange table. Least denominator selects six norm-5 lifts. A norm-137 alternative survives 13 but has order eight at 17 instead of sixteen. Test the marking and justify any height bound independently.
+- [Height / norm constraint, 26 Dec](../../scripts/h-reconstruction/results/deck-prime-bridge/HEIGHT.md): the six norm-5 generators are **exactly** `1 + (minimal even-coset vector)` of `Λ = 2Z³ + Z(1,1,1)` — the even coset being the even Clifford algebra `B = (−1,−1)`. Norm 5 = 2²+1 is the minimal prime ≡ 1 mod 4. "Minimal norm" inside the even coset is still an imposed selection rule (`11−4i` norm 137 is a genuine even-coset alternative); closing it needs an independent marked-rotation or order-theoretic bound.
+- The universal identification requires independently marked arithmetic observations and a uniqueness argument. The Hamilton construction is conditional on the chosen symmetry action.
+
+The branch inventory and historical calculations below originate in the 24 December audit (`00e71023`, PR #771).
 
 ---
 
@@ -56,7 +68,7 @@ my degree-4/5 *projection* ranks 1063/9359 → correct **966 (homogeneous) / 107
   rational object + ONE integral type (uniform kernel 560, Lie 12/centre 5/derived 6, GL(Z)-equivalent
   gluing lattices).
 - **Signed presentation isomorphisms:** `−1≅0`, `−1≅2`, `8≅10` (signed generator bijections mapping
-  relator normal closures exactly). Two connected components `{−1,0,2}` and `{8,10}`.
+  relator normal closures exactly). Two components for signed permutations alone. Word maps connect them.
 - **Full class-2 group transport** (commit `44908a93`): forward `f` + inverse `g` maps with generator
   images `m`, central corrections `c`, full central coords `C` (875 checks). `MARKED-TRANSPORT-GROUPOID`
   connects all five pairwise.
@@ -83,10 +95,9 @@ my degree-4/5 *projection* ranks 1063/9359 → correct **966 (homogeneous) / 107
 
 ---
 
-## 3. The outstanding Level C obligation (the transporter)
+## 3. Historical transporter work within the signed families
 
-`H = SL₁((−1,−1)) ≅ SU(2)` is the synthesis every shadow realises; the explicit **unimodular transporter
-witness** is the final certification.
+The matrix problem records the chosen cohomology coordinates. The group isomorphisms now have an independent word-level certificate.
 
 ```text
 P_i = B_i⁻¹ · R · g · B_ref ∈ GL(35,Z)
@@ -187,18 +198,12 @@ automatic obstruction localization, Hilbert-series analysis, next-observation se
 
 ---
 
-## 6. Genuine proof obligations (open)
+## 6. Open obligations
 
-1. **Level C transporter** — the explicit unimodular `P_i ∈ GL(35,Z)` (blocked on the natural-cup verification).
-2. **The non-natural twisted-cup formula** — resolve the paradox (subtle bug or a resolution subtlety);
-   use the class-2 commutator transport as the alternative.
-3. **Higher-order structural theorem** — prove the degree-4/5 commonality from the signed isomorphisms
-   (functoriality), not by re-computation.
-4. **Cross-component map** — the explicit `{−1,0,2} ↔ {8,10}` transport (the two components are not yet
-   connected by a certified map).
-5. **Universal-H uniqueness** — still OPEN; no universal identification from shared finite invariants.
-
----
+1. Obtain an independently marked prime operation or closed path on the cover. Compare its predicted transport in the 91 translated spaces, with one global calibration.
+2. Check the central sign and whether different lifts are equivalent under the allowed changes of marking.
+3. State the admissible arithmetic objects and prove uniqueness or produce inequivalent compatible examples. The fourth prime is unassigned.
+4. Formalize the word certificate and integral comparison in Lean. Keep the exact Python replay distinct from kernel checking.
 
 ## 7. Cross-references
 
@@ -209,3 +214,31 @@ automatic obstruction localization, Hilbert-series analysis, next-observation se
 - v53 checkpoint: `docs/research/h-reconstruction/PACLAND-Motive-Rosetta-Skeleton-Key-Handoff-v53.md` (§66–68).
 - Lean proofs: `pacland-proof/PaclandProof/PrimeNormQuaternion.lean`, `SignedQuaternion.lean`.
 - Execution handoff: `scripts/h-reconstruction/audit-dec23/EXECUTION-HANDOFF.md` (research/h-reconstruction-audit-dec23).
+
+### Round 2 · 26 Dec — the independent prime operation is the Legendre determinant class
+
+[`cross_prime_orders.py`](../../scripts/h-reconstruction/results/deck-prime-bridge/cross_prime_orders.py) shows the
+Move^112/84/48 isolation predictions are fixed by the **Legendre symbols (5/p)** alone: the norm-5 element `1+2i`
+reduces to a matrix of determinant 5, so `(5/p)` selects PGL₂ (non-square) vs PSL₂ (square), giving order
+`p−1` / `(p−1)/2`:
+
+```text
+(5/13)=−1  ⟹  order 12 = 13−1      (5/17)=−1  ⟹  order 16 = 17−1      (5/29)=+1  ⟹  order 14 = (29−1)/2
+Move^112 → order 3 at 13, identity at 17,29        Move^84 → order 4 at 17, identity at 13,29
+Move^48 → order 7 at 29, identity at 13,17         (all three verified)
+```
+
+This is the **independently specified prime operation** the frontier requires: the same quadratic-reciprocity
+(Legendre) datum that names the four primes (prime_marking.py) also fixes the cross-prime orders — no quaternion
+exchange table is read. It remains to compare this Legendre marking against the recovered deck labelling on one
+simultaneous marking (the S₄-symmetry-breaking step), and to recover the central sign (Step 7).
+
+### Round 3 · 26 Dec — the complete prime dynamics are Legendre-determined
+
+[`complete_prime_dynamics.py`](../../scripts/h-reconstruction/results/deck-prime-bridge/complete_prime_dynamics.py) verifies all
+**six** (acting, target) determinant classes against the Legendre symbols `(q/p)`: `5→13,17` PGL₂; `5→29`, `13→17,29` PSL₂;
+`17→29` PGL₂ — every one matches EXCHANGES.md and the group orders `p(p²−1)` / `p(p²−1)/2`. So the full prime dynamics
+(which acting prime is PGL₂ vs PSL₂ at which target, hence all six orders and the Move^112/84/48 powers) is fixed by
+quadratic reciprocity alone — independent of the quaternion table. The remaining Step-5 gap is the **simultaneous
+marking**: the deck's four coordinates are S₄-symmetric (unlabelled), so matching the Legendre labelling of
+{5,13,17,29} to the deck coordinates still needs the deck-action definition or a new independent observation.

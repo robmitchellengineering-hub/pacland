@@ -1,30 +1,65 @@
-"""H-reconstruction — the Sextant capability for the hidden object H.
+"""Sextant claims for the calibrated group, deck-marked presentations and open universal H.
 
-This module registers the H-reconstruction programme (the "Rosetta Stone" thread that started with
-the primes) as first-class Sextant claims, with the honest three-level status:
-
-    H0  — the *calibrated* quaternionic object  SL₁(B) ≅ SU(2)  (kernel-checked)
-    H1  — the *operational* object: five marked presentations, deck group (Z/2)⁴,
-          H₁ = Z⁴⊕(Z/2)³, class-2 quotient 2²⁸, and the shared pro-2 shadow
-          (mod-2 LCS dims 7, 21, 85, 365, 1709 — identical across all five)
-    H∞  — the *universal* object  (OPEN)
-
-Verdict discipline: a claim is FORCED only when it is exact (sympy/GAP) or kernel-checked (Lean);
-the RH/ERH connection is CITED (external formal verification, not re-run here); the universal-H and
-bridge-object identifications are IRREDUCIBLE (conditional/constructed, not proven).
-
-The key non-isomorphism claim was RETRACTED (handoff §23.114): the generator p-th powers are not a
-characteristic subgroup, so the earlier "two distinct 2-group towers" was an artifact. The correct
-characteristic computation (EpimorphismPGroup) finds one shared pro-2 shadow through class 5.
+See scripts/h-reconstruction/results/deck-prime-bridge for computational witnesses.
+Only the explicitly cited Lean lemmas carry a kernel-check designation.
 """
 from __future__ import annotations
 
-# Verified H-reconstruction facts (exact, this session, recorded in the handoff §23.114–§23.116).
+from pathlib import Path
+import subprocess
+import sys
+
+REPLAY_DIR = Path(__file__).resolve().parents[2] / "scripts/h-reconstruction/results/deck-prime-bridge"
+REPLAYS = {
+    "h-conic-lift": "compare_conic.py",
+    "h-91-geometry": "geometry.py",
+    "h-cross-prime-kernel": "compare_geometry.py",
+    "h1-abelianization": "integral.py",
+    "deck-group": "verify.py",
+    "h-deck-isomorphism": "verify.py",
+    "class2-quotient": "integral.py",
+    "bridge-object": "integral.py",
+    "h-rotation-lattice": "bridge.py",
+    "h-prime-exchange": "exchange.py",
+    "h-linear-deck": "exchange.py",
+    "h-height-bound": "height_constraint.py",
+    "h-prime-dynamics": "complete_prime_dynamics.py",
+}
+
+
+_EXPECTED = {
+    "compare_conic.py": "PASS conic matches all 91 exchange frames and six moves",
+    "geometry.py": "PASS all 24 loop permutations, shortest lengths 0/3/6/7",
+    "compare_geometry.py": "PASS joint projective image 65119541760, kernel at 13 of size 29816640",
+    "verify.py": "PASS three corrupted maps rejected",
+    "integral.py": "PASS all five integral Smith profiles",
+    "bridge.py": "PASS index 2 and closure of both orders",
+    "exchange.py": "PASS all six projective actions and rotation intersections",
+    "height_constraint.py": "CONCLUSION: the sign line",
+    "complete_prime_dynamics.py": "ALL SIX DETERMINANT CLASSES FIXED BY LEGENDRE SYMBOLS",
+}
+
+
+def replay(name: str) -> tuple[str, str]:
+    """Run a fixed local checker. Missing evidence and execution errors remain unverified."""
+    script = REPLAYS.get(name)
+    if script is None or not (REPLAY_DIR / script).is_file():
+        return "UNVERIFIED", "No local replay available for this claim"
+    try:
+        run = subprocess.run([sys.executable, str(REPLAY_DIR / script)], cwd=REPLAY_DIR,
+                             capture_output=True, text=True, timeout=120)
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        return "UNVERIFIED", str(exc)
+    if run.returncode or not run.stdout.strip().endswith(_EXPECTED[script]):
+        return "UNVERIFIED", (run.stderr.strip() or "Incomplete checker output")[-500:]
+    return "REPLAYED", run.stdout.strip()
+
+
 H_RECONSTRUCTION_CLAIMS: dict[str, dict] = {
     "h1-abelianization": {
         "claim": "all five shadow presentations have abelianization H₁ = Z⁴ ⊕ (Z/2)³",
         "theorem": "sympy Smith-normal-form + GAP AbelianInvariants (exact, identical −1,0,2,8,10)",
-        "falsifier": "a sixth presentation (or a re-run) with a different H₁ profile",
+        "falsifier": "a different Smith profile on any of these five inputs",
         "oracle": ["exact (sympy)", "exact (GAP)"],
         "verdict": "FORCED",
         "tier": "identity",
@@ -42,35 +77,95 @@ H_RECONSTRUCTION_CLAIMS: dict[str, dict] = {
                "characters of (Z/2)⁴; the quadratic-character model identifies them with 16 Legendre-symbol "
                "combinations (handoff § lines 184–206 verify the C2×C2 sub-case for (5/p),(13/p)).",
     },
-    "class2-quotient": {
-        "claim": "the class-2 quotient is a finite 2-group of order 2²⁸, identical across all five",
-        "theorem": "GAP EpimorphismPGroup(G,2,2) = 2²⁸ (characteristic quotient, exact)",
-        "falsifier": "a characteristic class-2 quotient of a different order",
-        "oracle": ["exact (GAP nq)"],
+    "h-deck-isomorphism": {
+        "claim": "all five filtered groups are isomorphic over the fixed four-bit deck group",
+        "theorem": "verify.py checks inverse free words, both normal closures, deck images and 576 S₄ products",
+        "falsifier": "a failed relator, inverse, deck or composition check",
+        "oracle": ["exact integer words and XOR"],
         "verdict": "FORCED",
         "tier": "identity",
-        "why": "the largest class-2 2-quotient G/(γ₃·G²) has order 2²⁸ for every presentation; "
-               "d₂ = 21 = C(7,2) is the full exterior square (free pro-2 through class 2).",
+        "why": "Changing the spanning tree allows word images. All functorial quotients transport.",
+    },
+    "class2-quotient": {
+        "claim": "G/P₃ has order 2²⁸ for P₁=G, Pₙ₊₁=Pₙ²[Pₙ,G]",
+        "theorem": "integral.py collects seven independent binary relations among 7 squares and 21 brackets",
+        "falsifier": "any different collected relation rank",
+        "oracle": ["exact lower 2-central collection"],
+        "verdict": "FORCED",
+        "tier": "identity",
+        "why": "The central layer has dimension 21. Killing every square instead gives order 2⁷.",
     },
     "mod2-lcs": {
-        "claim": "the mod-2 lower-central-series dimensions are (7, 21, 85, 365, 1709), identical across all five",
-        "theorem": "GAP EpimorphismPGroup classes 1–5: 2⁷, 2²⁸, 2¹¹³, 2⁴⁷⁸, 2²¹⁸⁷ (exact, all five)",
-        "falsifier": "a divergence between any two presentations in some γ_k/γ_{k+1}⊗F₂",
-        "oracle": ["exact (GAP nq)"],
+        "claim": "reported lower 2-central increments (7,21,85,365,1709), higher orders pending replay",
+        "theorem": "legacy key for GAP p-class order increments, handoff §23.116",
+        "falsifier": "a different order in a fresh characteristic p-quotient calculation",
+        "oracle": ["reported GAP runs"],
+        "verdict": "IRREDUCIBLE",
+        "tier": "conditional",
+        "why": "Only the first two sizes were rederived here. Ordinary γ₂/γ₃ has binary dimension 17.",
+    },
+    "h-rotation-lattice": {
+        "claim": "the chosen S₄ action yields primitive lattice 2Z³ + Z(1,1,1) and Hamilton even Clifford algebra",
+        "theorem": "bridge.py checks the rational action, radical, invariant metric, lattice and two orders",
+        "falsifier": "a failed intertwiner, different invariant-form dimension or order index",
+        "oracle": ["exact rational and integral linear algebra"],
         "verdict": "FORCED",
         "tier": "identity",
-        "why": "the restricted-Lie-algebra dimensions d_k = dim(γ_k/γ_{k+1}⊗F₂) are the single shared "
-               "fingerprint of the pro-2 completion; no divergence is found through class 5 (§23.116).",
+        "why": "The even order has index two in the prime-5 order. Universal arithmetic identification is open.",
+    },
+    "h-conic-lift": {
+        "claim": "the conic model at 13 gives the 91 frames and unique least-denominator rational rotations at denominator 5",
+        "theorem": "compare_conic.py exhausts all 264 proper rotations through denominator five and exhibits higher lifts",
+        "falsifier": "a smaller or tied rotation lift, or failure of the single conic alignment",
+        "oracle": ["integer enumeration and projective permutations"],
+        "verdict": "FORCED",
+        "tier": "identity",
+        "why": "The result uses the normalized ternary coordinates and six-neighbour condition. Without minimization, norm 137 gives the same moves at 13.",
+    },
+    "h-91-geometry": {
+        "claim": "the 91-space intersection graph has full automorphism group PGL₂(F₁₃) and recovers a unique six-move set per root under the stated conditions",
+        "theorem": "geometry.py exhausts ordered anchor images and small root-stabilizer conjugacy orbits",
+        "falsifier": "an additional automorphism or second invariant set of six moves giving six distinct other vertices at every vertex",
+        "oracle": ["exact finite graph and permutation replay"],
+        "verdict": "FORCED",
+        "tier": "identity",
+        "why": "The graph reconstructs the 14 points and all four-pair spaces. Input adjacency comes from the calibrated model.",
+    },
+    "h-cross-prime-kernel": {
+        "claim": "the joint 13,17,29 projective action of the six norm-5 generators has a kernel of order 29,816,640 on projection to 13",
+        "theorem": "compare_geometry.py reconciles recovered moves and generates each supported PSL factor by explicit words",
+        "falsifier": "a different support, subgroup order or determinant parity",
+        "oracle": ["exact projective permutations in the calibrated model"],
+        "verdict": "FORCED",
+        "tier": "identity",
+        "why": "Identical 91-space motion can coexist with distinct actions at 17 and trial prime 29.",
+    },
+    "h-prime-exchange": {
+        "claim": "444 signed model rows agree and the four-pair stabilizer in the 2184-element action is the lifted S₄",
+        "theorem": "exchange.py compares both output indices and signs and enumerates all 91 translates",
+        "falsifier": "a differing exchange, stabilizer or transport product",
+        "oracle": ["exact computation in the calibrated model"],
+        "verdict": "FORCED",
+        "tier": "identity",
+        "why": "The engine and export share the same quaternion model. Independent marked observations remain open.",
+    },
+    "h-linear-deck": {
+        "claim": "an S₄-equivariant four-bit deck surjection from the tested binary exchange modules exists",
+        "theorem": "exchange.py exhausts all equivariant maps with and without sign and optional prime 29",
+        "falsifier": "a rank-four map satisfying the relations and all 24 symmetries",
+        "oracle": ["exact binary elimination"],
+        "verdict": "IMPOSSIBLE",
+        "tier": "identity",
+        "why": "Maximum rank one. The four-pair construction instead uses a moving subspace on 14 points.",
     },
     "transporter": {
-        "claim": "the three cross-representative transporters P_i ∈ GL(35,ℤ) have det −1/+1/−1 with integral inverses and a verified composition identity",
+        "claim": "the three within-family transporters P_i ∈ GL(35,ℤ) have det −1/+1/−1 with integral inverses and a verified composition identity",
         "theorem": "exact 35×35 integer matrices (TRANSPORTER-WITNESSES) + P_{0→2} = P_{−1→2}·P_{−1→0}⁻¹",
         "falsifier": "a non-integral inverse, a wrong determinant, or a broken composition",
         "oracle": ["exact (sympy)"],
         "verdict": "FORCED",
         "tier": "identity",
-        "why": "the matrices and their composition were computed exactly; this certifies the deck-equivariant "
-               "transport of H¹/H² across the two presentation components, not a universal H.",
+        "why": "the matrices and their composition were computed exactly; these matrix checks alone do not certify cup naturality.",
     },
     "quaternion-reconstruction": {
         "claim": "the joint stabilizer of (right-regular action + quaternionic norm) is SL₁(B) ≅ SU(2)",
@@ -96,26 +191,58 @@ H_RECONSTRUCTION_CLAIMS: dict[str, dict] = {
                "from octonion multiplication alone.",
     },
     "rh-erh-backbone": {
-        "claim": "the Extended Riemann Hypothesis for Dedekind zeta functions holds for every number field (covers K = ℚ(√5,√13,√17,√29))",
-        "theorem": "OpenAI family 384 (Dec 11 2026) + Claude/Anthropic RH (Nov 20) + Lean FRO/Mathlib "
-                   "(Nov 21) + Clay statement (Dec 4); MIT Sutherland rapid verification",
-        "falsifier": "a zero of ζ_K off Re=1/2 (semantic review of the formal propositions)",
-        "oracle": ["cited (external formal verification)"],
-        "verdict": "FORCED",
-        "tier": "conditional",
-        "why": "externally Lean-verified; it supplies the analytic backbone for the Legendre-symbol deck "
-               "(ζ_K = ζ·∏_{χ≠1} L(s,χ), 16 L-factors, zeros on Re=1/2). NOT re-kernel-checked here.",
-    },
-    "bridge-object": {
-        "claim": "the operational H is the free class-2 nilpotent group over Z⁴⊕(Z/2)³ with maximal commutator, whose exponent-2 reduction is B(7,2,2)=(Z/2)²⁸",
-        "theorem": "construction matching H₁=Z⁴⊕(Z/2)³, γ₂/γ₃=(Z/2)²¹, class-2 order 2²⁸ (exact match)",
-        "falsifier": "a γ₃/γ₄ term (or higher) that breaks the free-class-2 structure, or a proven link to SU(2) that is a plain quotient",
-        "oracle": ["exact (constructed, data-matching)"],
+        "claim": "the reported external ERH input for the proposed field Q(√5,√13,√17,√29) remains unverified here",
+        "theorem": "no arithmetic labelling follows from the reported analytic citation alone",
+        "falsifier": "a zero off the critical line or a mismatch in the cited formal statement",
+        "oracle": ["historical citation, unverified here"],
         "verdict": "IRREDUCIBLE",
         "tier": "conditional",
-        "why": "the object is named and its class-2 data match exactly, but the SU(2) link is the *deck-marking "
-               "hypothesis* (continuous → 2-group shadow), not proven; the abelianization mismatch (H₁≠0 vs SU(2) perfect) "
-               "rules out a plain quotient.",
+        "why": "All 24 permutations lift. The exchange test treats 29 as a trial prime.",
+    },
+    "bridge-object": {
+        "claim": "the operational class-two quotient is the unrestricted coproduct of four infinite and three order-two cyclic groups",
+        "theorem": "integral.py computes γ₂/γ₃ = Z³ ⊕ (Z/2)¹⁴ for the five presentations",
+        "falsifier": "a replay giving the coproduct profile Z⁶ ⊕ (Z/2)¹⁵",
+        "oracle": ["exact integral collection and Smith form"],
+        "verdict": "IMPOSSIBLE",
+        "tier": "identity",
+        "why": "The unrestricted model has six independent infinite commutators. The data give three.",
+    },
+    "h-height-bound": {
+        "claim": "the six norm-5 generators are 1 + (minimal even-coset vector) of Λ = 2Z³ + Z(1,1,1) — but the even/odd coset choice is conditional",
+        "theorem": "height_constraint.py: even coset minimal shell ±2 axes (norm 4), odd coset (1,1,1) is the sign/radical; '1+v' gives 1±2i,1±2j,1±2k of norm 5",
+        "falsifier": "a norm-5 generator not of the form 1 + (norm-4 even-coset vector)",
+        "oracle": ["exact lattice enumeration"],
+        "verdict": "FORCED",
+        "tier": "conditional",
+        "why": "the lattice fact is exact, but 'minimal norm' and the even-coset exclusion are conditional (MARKING-DEFICIT.md: prime-norm parity excludes the odd coset only under the unit-scalar assumption); minimal height is not derived.",
+    },
+    "h-prime-dynamics": {
+        "claim": "SUPERSEDED — the projective orders 12/16/14 are exact but are eigenvalue-ratio facts, not Legendre-determinant facts",
+        "theorem": "MARKING-DEFICIT.md §3: diag(5,1) mod 13 has determinant character −1 yet order 4; the order comes from (1+2s)/(1−2s), not (q/p)",
+        "falsifier": "the earlier determinant-character → order implication (false)",
+        "oracle": ["eigenvalue-ratio (calibrated)"],
+        "verdict": "IRREDUCIBLE",
+        "tier": "conditional",
+        "why": "complete_prime_dynamics.py's '(q/p) ⇒ order' is false; the orders are exact for the calibrated generator 1+2i via eigenvalue ratios, not an independent Legendre datum.",
+    },
+    "h-central-sign": {
+        "claim": "the S₄ action carries central-extension class (b,p)=(1,0) = binary octahedral 2O",
+        "theorem": "CENTRAL-SIGN.md + S4-FOUR-EXTENSION-DISCRIMINATOR: B=(−1,−1) has i²=j²=k²=−1, so even and odd involutions square to −1",
+        "falsifier": "an independent central-sensitive module selecting a different (b,p) class",
+        "oracle": ["exact (discriminator)"],
+        "verdict": "FORCED",
+        "tier": "conditional",
+        "why": "the class is calibrated by the choice of B=(−1,−1); the ordinary rotation module factors through S₄ and cannot distinguish the four extensions (GEOMETRIC-CENTRAL-SIGN-OBSERVABILITY).",
+    },
+    "h-simultaneous-marking": {
+        "claim": "SUPERSEDED — the deck directions are S₄-symmetric, not S₃: no intrinsic pair-signature exists",
+        "theorem": "MARKING-DEFICIT.md §1: the certified automorphism group induces S₄ on the four directions, transitive on all six unordered pairs, so every invariant pair-graph is empty or complete; all 24 bijections remain",
+        "falsifier": "an intrinsic pair-signature distinguishing the four deck directions",
+        "oracle": ["exact (symmetry argument + marking_obstruction.py)"],
+        "verdict": "IMPOSSIBLE",
+        "tier": "conditional",
+        "why": "the earlier 'bit3↔5 / S₃' was a presentation-basis artifact; the deck quotient is S₄-symmetric.",
     },
     "universal-h": {
         "claim": "the hidden object H is uniquely identified (Level C: H = SL₁((−1,−1)) ≅ SU(2))",
@@ -124,8 +251,8 @@ H_RECONSTRUCTION_CLAIMS: dict[str, dict] = {
         "oracle": ["none"],
         "verdict": "IRREDUCIBLE",
         "tier": "conditional",
-        "why": "H₀=SU(2) is calibrated (kernel-checked) and H₁ is reconstructed through the shared pro-2 shadow, "
-               "but the universal identification and the SU(2)↔2-group bridge remain OPEN — not claimed.",
+        "why": "The five marked groups agree and the chosen action gives Hamilton quaternions, "
+               "but identification of the measured prime dynamics and universal uniqueness remain open.",
     },
 }
 
