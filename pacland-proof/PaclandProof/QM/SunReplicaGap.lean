@@ -211,6 +211,26 @@ so a chain leaves a plaquette via ≤ 3 of its 4 links, each entering ≤ 5 furt
 the branching factor is `(4−1)·(6−1) = 15` — the `15` in `q = 15p`. -/
 theorem replica_branching : (4 - 1) * (6 - 1) = 15 := by norm_num
 
+/-- The source score `2⟨d,b⟩ − ‖b‖² − ‖r‖²` (the same form as `QM.PeriodicSource.score`; duplicated
+here so this module stays self-contained). -/
+noncomputable def score {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] (d b r : V) : ℝ :=
+  2 * ⟪d,b⟫ - ‖b‖^2 - ‖r‖^2
+
+/-- **The ideal score-pass from the covariance bound.** Given the covariance bound
+`⟨a,c⟩ ≤ (1−δ)‖a‖²` (the replica margin, δ = 1−q), the score at the ideal zero-residual boundary
+`(w = a, t = c, b = 2a−c)` passes: `4δ‖a‖² ≤ score (2a−c) (2a−c) c`. This is the transport that turns
+the replica covariance into the equation-(22) score-pass — the link to `QM.PeriodicSource.relative`
+and hence to the spectral gap. -/
+theorem score_pass_of_covariance {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+    (a c : V) (δ : ℝ) (hcov : ⟪a,c⟫ ≤ (1 - δ) * ‖a‖^2) :
+    4 * δ * ‖a‖^2 ≤ score ((2:ℝ) • a - c) ((2:ℝ) • a - c) c := by
+  unfold score
+  rw [real_inner_self_eq_norm_sq]
+  rw [norm_sub_sq_real]
+  rw [real_inner_smul_left, norm_smul, mul_pow, Real.norm_eq_abs, sq_abs]
+  ring_nf
+  nlinarith [hcov]
+
 end QM.SunReplica
 
 #print axioms QM.SunReplica.replicaQ_lt_one_iff
@@ -222,3 +242,4 @@ end QM.SunReplica
 #print axioms QM.SunReplica.margin_of_covariance
 #print axioms QM.SunReplica.replica_ratio_bound
 #print axioms QM.SunReplica.chain_count_bound
+#print axioms QM.SunReplica.score_pass_of_covariance
