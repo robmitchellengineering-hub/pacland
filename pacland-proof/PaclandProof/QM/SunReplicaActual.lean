@@ -589,6 +589,20 @@ theorem covariance_bound_concrete {X : Type*} [MeasurableSpace X] (μ : Measure 
     (∫ p : X × X in M, (F p.1 - F p.2) * (H p.1 - H p.2) ∂(μ.prod μ))
     P_marked C A_F A_H q n hAF hAH hq hC hidentity hsupport hmarked hpath htrivial
 
+/-- **The path-count bound (the §3 union bound in concrete replica form).** The union bound
+`P_marked ≤ N·p^n·p`, the chain count `N ≤ 6A·15^n`, and the replica arithmetic
+`6A·15^n·p^n·p = 6A·p·q^n` (from `replica_chain_factor`) give `P_marked ≤ 6A·p·q^n` — the
+connection-probability bound feeding `covariance_bound_concrete`'s `hpath`. -/
+theorem path_count_bound_replica (N : ℕ) (A : ℝ) (β : ℝ) (n : ℕ) (P_marked : ℝ)
+    (hp : 0 ≤ replicaP N β) (hunion : P_marked ≤ (N : ℝ) * replicaP N β ^ n * replicaP N β)
+    (hcount : (N : ℝ) ≤ (6 * A) * 15 ^ n) :
+    P_marked ≤ (6 * A) * replicaP N β * replicaQ N β ^ n := by
+  have harith := replica_chain_factor (N := N) (n := n) (A := A) (β := β)
+  have hpow : 0 ≤ replicaP N β ^ n := pow_nonneg hp n
+  have h1 : (N : ℝ) * replicaP N β ^ n * replicaP N β ≤ (6 * A) * 15 ^ n * replicaP N β ^ n * replicaP N β := by
+    exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hcount hpow) hp
+  nlinarith [hunion, h1, harith]
+
 end QM.SunReplica
 
 #print axioms QM.SunReplica.replica_ratio_suN
@@ -612,3 +626,4 @@ end QM.SunReplica
 #print axioms QM.SunReplica.trivial_covariance_bound_abstract
 #print axioms QM.SunReplica.integral_bound_of_bounded
 #print axioms QM.SunReplica.covariance_bound_concrete
+#print axioms QM.SunReplica.path_count_bound_replica
