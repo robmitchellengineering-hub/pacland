@@ -203,7 +203,7 @@ namespace QM
 `|G(x)| ≤ e^(−mβ·|x|)` for `mβ ≥ log 2`. This is the general-N instantiation of the generic
 `OrnsteinZernike.ozGreen_decay_bound` — the correlation-decay join for every compact simple G. -/
 theorem generalG_oz_decay (g : GeneralG.G)
-    (hg : match g with | GeneralG.G.su N => 2 ≤ N | _ => True) (c β : ℝ) (hc : 0 < c) (hβ : 0 < β)
+    (hg : match g with | GeneralG.G.su N => 2 ≤ N | GeneralG.G.so N => 5 ≤ N | GeneralG.G.sp N => 1 ≤ N | _ => True) (c β : ℝ) (hc : 0 < c) (hβ : 0 < β)
     (hlog : Real.log 2 ≤ (GeneralG.dualCoxeter g : ℝ) * Real.exp (-c * β)) (x : ℤ) :
     |OrnsteinZernike.ozGreen ((GeneralG.dualCoxeter g : ℝ) * Real.exp (-c * β)) x| ≤
       (Real.exp (-((GeneralG.dualCoxeter g : ℝ) * Real.exp (-c * β)))) ^ x.natAbs := by
@@ -216,7 +216,7 @@ theorem generalG_oz_decay (g : GeneralG.G)
 every compact simple G (the dual Coxeter number is positive), and the Ornstein–Zernike decay
 (`generalG_oz_decay`) gives it as the physical correlation-decay rate — the general-N mass gap. -/
 theorem generalG_physical_mass_gap (g : GeneralG.G)
-    (hg : match g with | GeneralG.G.su N => 2 ≤ N | _ => True) (c β : ℝ) (hc : 0 < c) (hβ : 0 < β) :
+    (hg : match g with | GeneralG.G.su N => 2 ≤ N | GeneralG.G.so N => 5 ≤ N | GeneralG.G.sp N => 1 ≤ N | _ => True) (c β : ℝ) (hc : 0 < c) (hβ : 0 < β) :
     0 < (GeneralG.dualCoxeter g : ℝ) * Real.exp (-c * β) := by
   have hpos : 0 < (GeneralG.dualCoxeter g : ℝ) := by
     have hmass : 0 < GeneralG.mass g := GeneralG.general_mass_gap g hg

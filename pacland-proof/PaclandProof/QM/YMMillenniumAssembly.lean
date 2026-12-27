@@ -28,7 +28,7 @@ W0/W1/W2/W3/W4) for the positive-definite Wilson heat kernel. The single OPEN in
 `volumeUniform m_lattice`, which the H-machinery route (`h_machinery_mass_gap`) reduces to the cited
 BG + Ramanujan inputs. -/
 theorem yang_mills_millennium_conditional
-    (g : GeneralG.G) (hg : match g with | GeneralG.G.su N => 2 ≤ N | _ => True)
+    (g : GeneralG.G) (hg : match g with | GeneralG.G.su N => 2 ≤ N | GeneralG.G.so N => 5 ≤ N | GeneralG.G.sp N => 1 ≤ N | _ => True)
     (m_lattice : ℕ → ℝ) (a : ℝ)
     (huniform : volumeUniform m_lattice) (ha : 0 < a) :
     (∃ Δ : ℝ, 0 < Δ ∧ Δ = GeneralG.mass g) ∧

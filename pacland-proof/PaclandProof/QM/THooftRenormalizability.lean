@@ -94,7 +94,7 @@ and the running mass `Δ(β) = h∨·e^(−cβ)` (`c > 0`), the spacing `a(β) =
 `tHooftRenormalizable Δ a` with witness `M`. This is the concrete discharge of the accepted input for the
 whole classification (SU(N), N ≥ 2, and the five exceptional groups). -/
 theorem tHooftRenormalizable_generalG (g : GeneralG.G)
-    (hg : match g with | GeneralG.G.su N => 2 ≤ N | _ => True) (c M : ℝ) (hM : 0 < M) :
+    (hg : match g with | GeneralG.G.su N => 2 ≤ N | GeneralG.G.so N => 5 ≤ N | GeneralG.G.sp N => 1 ≤ N | _ => True) (c M : ℝ) (hM : 0 < M) :
     tHooftRenormalizable (fun β => (GeneralG.dualCoxeter g : ℝ) * Real.exp (-c * β))
       (fun β => ((GeneralG.dualCoxeter g : ℝ) * Real.exp (-c * β)) / M) := by
   exact tHooftRenormalizable_running_mass (GeneralG.dualCoxeter g : ℝ) c M

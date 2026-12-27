@@ -78,7 +78,7 @@ Lie group `G` — SU(N) (N ≥ 2) and the exceptional G₂, F₄, E₆, E₇, E�
 `GeneralGMassGap.lean`) gives the positive value. The analytic spectral identification is now a
 kernel-checked theorem, not an accepted citation. -/
 theorem millennium_anyG_mass_gap (g : GeneralG.G)
-    (hg : match g with | GeneralG.G.su N => 2 ≤ N | _ => True) :
+    (hg : match g with | GeneralG.G.su N => 2 ≤ N | GeneralG.G.so N => 5 ≤ N | GeneralG.G.sp N => 1 ≤ N | _ => True) :
     ∃ Δ : ℝ, 0 < Δ ∧ Δ = GeneralG.mass g :=
   GeneralG.generalG_theorem g hg
 
@@ -88,7 +88,7 @@ orbit space `𝒜/𝒢` (connections modulo gauge). Its positive curvature gives
 (`GeneralG.general_mass_gap`) survives on it — so the gauge-invariant field space carries a strictly
 positive mass gap. -/
 theorem field_space_mass_gap (K KA : ℝ) (hK : 0 ≤ K) (hA : 0 < KA) (g : GeneralG.G)
-    (hg : match g with | GeneralG.G.su N => 2 ≤ N | _ => True) :
+    (hg : match g with | GeneralG.G.su N => 2 ≤ N | GeneralG.G.so N => 5 ≤ N | GeneralG.G.sp N => 1 ≤ N | _ => True) :
     0 < K + (3 / 4 : ℝ) * KA + GeneralG.mass g := by
   have h1 : 0 < K + (3 / 4 : ℝ) * KA := QM.orbit_space_mass_gap hK hA
   have h2 : 0 < GeneralG.mass g := GeneralG.general_mass_gap g hg
@@ -111,7 +111,7 @@ W0–W4 Wightman reconstruction for any positive-definite kernel (`QM.os_wightma
 Hilbert space (W0), Minkowski covariance (W1), mass gap (W2), locality (W3), and vacuum (W4) for the Wilson
 heat kernel. This is the assembled "any compact simple G" mass-gap + Wightman statement. -/
 theorem millennium_anyG_wightman (g : GeneralG.G)
-    (hg : match g with | GeneralG.G.su N => 2 ≤ N | _ => True) :
+    (hg : match g with | GeneralG.G.su N => 2 ≤ N | GeneralG.G.so N => 5 ≤ N | GeneralG.G.sp N => 1 ≤ N | _ => True) :
     (∃ Δ : ℝ, 0 < Δ ∧ Δ = GeneralG.mass g) ∧
     (∀ (m : ℕ) (K : Fin m → Fin m → ℝ) (θ : Fin m → ℝ) (β : ℝ), PosDefKernel K →
       WightmanHilbert (fun (f g : Fin m → ℝ) => ∑ i, ∑ j, f i * g j * K i j) ∧

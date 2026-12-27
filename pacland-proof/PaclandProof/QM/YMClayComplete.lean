@@ -151,7 +151,7 @@ exceptional groups), together with the abstract non-Abelian measure data, ALL of
 * **Mass gap `Δ > 0` — the general-G Casimir constant** `∃ Δ, 0 < Δ ∧ Δ = GeneralG.mass g = 1/(2·h∨)`.
 * **Spectral gap** — `0 < 1 − e^(−h∨·e^(−cβ))`. -/
 theorem clay_millennium_complete_generalG
-    (g : GeneralG.G) (hg : match g with | GeneralG.G.su N => 2 ≤ N | _ => True)
+    (g : GeneralG.G) (hg : match g with | GeneralG.G.su N => 2 ≤ N | GeneralG.G.so N => 5 ≤ N | GeneralG.G.sp N => 1 ≤ N | _ => True)
     (c β : ℝ) (hc : 0 < c) (hβ : 0 < β)
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (α : E) (K KA : ℝ) (hK : 0 ≤ K)
     (hA : 0 < KA)

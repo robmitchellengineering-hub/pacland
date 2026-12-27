@@ -291,7 +291,7 @@ The full Clay claim in one theorem: existence ∧ mass gap ∧ spectral gap, for
 *Honest caveat:* the existence rung is the SU(2) S³ transfer-kernel two-point (`twoPoint4_from_transferKernel`);
 the SU(N)-(aℤ)⁴ lattice and the full-SU(N) transfer operator *on that lattice* are stated at the abstract-G
 level (`GeneralG.G` + the `anyG_spectral_gap` running mass), not the concrete (aℤ)⁴ SU(N) lattice. -/
-theorem clay_millennium_unfolded (g : GeneralG.G) (hg : match g with | GeneralG.G.su N => 2 ≤ N | _ => True)
+theorem clay_millennium_unfolded (g : GeneralG.G) (hg : match g with | GeneralG.G.su N => 2 ≤ N | GeneralG.G.so N => 5 ≤ N | GeneralG.G.sp N => 1 ≤ N | _ => True)
     (c : ℝ) (hc : 0 < c) (β : ℝ) (hβ : 0 < β) :
     (WightmanCovariance4 (fun x y => twoPoint4_from_transferKernel β x y) ∧
       WightmanLocality (fun x y => twoPoint4_from_transferKernel β x y) ∧

@@ -73,7 +73,7 @@ positive (`continuum_mass_gap_heat_kernel`), and the any-G mass constant is posi
 carries `∃ Δ > 0` for every compact simple G. This is the assembled "connection space on ℝ⁴ with mass
 gap" statement. -/
 theorem field_space_continuum_mass_gap (g : GeneralG.G)
-    (hg : match g with | GeneralG.G.su N => 2 ≤ N | _ => True) :
+    (hg : match g with | GeneralG.G.su N => 2 ≤ N | GeneralG.G.so N => 5 ≤ N | GeneralG.G.sp N => 1 ≤ N | _ => True) :
     (∃ Δ : ℝ, 0 < Δ) ∧ (∃ Δ : ℝ, 0 < Δ ∧ Δ = GeneralG.mass g) := by
   constructor
   · exact FSSGaussianDomination.continuum_mass_gap_heat_kernel 1 (by norm_num)
@@ -127,7 +127,7 @@ theorem su2_spectral_gap_unconditional (β : ℝ) (hβ : 0 < β) :
 `h∨ = dualCoxeter g > 0` for every compact simple G) gives the unconditional spectral gap
 `0 < 1 − e^(−mβ)` — the animal-bound + spectral route, generalized from SU(2) to every compact simple G. -/
 theorem anyG_spectral_gap (g : GeneralG.G)
-    (hg : match g with | GeneralG.G.su N => 2 ≤ N | _ => True) (c β : ℝ) (hc : 0 < c) (hβ : 0 < β) :
+    (hg : match g with | GeneralG.G.su N => 2 ≤ N | GeneralG.G.so N => 5 ≤ N | GeneralG.G.sp N => 1 ≤ N | _ => True) (c β : ℝ) (hc : 0 < c) (hβ : 0 < β) :
     0 < 1 - Real.exp (-((GeneralG.dualCoxeter g : ℝ) * Real.exp (-c * β))) := by
   let mβ : ℝ := (GeneralG.dualCoxeter g : ℝ) * Real.exp (-c * β)
   have hmβ : 0 < mβ := by
