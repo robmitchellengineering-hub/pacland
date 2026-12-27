@@ -532,6 +532,23 @@ theorem trivial_covariance_bound_abstract (intFH intF intH A_F A_H : ℝ)
       _ = |intFH| + |intF * intH| := by simp
   nlinarith [htri, hFH, hprod]
 
+/-- From `double_integral = 2·Cov`, the abs identity `|Cov| = (1/2)·|double_integral|`. -/
+lemma cov_abs_identity (Cov double_integral : ℝ) (h : double_integral = 2 * Cov) :
+    |Cov| = (1 / 2) * |double_integral| := by
+  rw [h]
+  rw [abs_mul]
+  norm_num
+  ring
+
+/-- **The integral of a bounded function is bounded** (probability measure): `|∫ f ∂μ| ≤ A` for
+`|f| ≤ A` a.e. — the concrete input to `trivial_covariance_bound_abstract`. -/
+theorem integral_bound_of_bounded {X : Type*} [MeasurableSpace X] (μ : Measure X) [IsProbabilityMeasure μ]
+    (f : X → ℝ) (A : ℝ) (hA : 0 ≤ A) (hf : ∀ᵐ x ∂μ, |f x| ≤ A) :
+    |∫ x, f x ∂μ| ≤ A := by
+  have h := MeasureTheory.norm_integral_le_of_norm_le_const (μ := μ) (f := f) (C := A) hf
+  have hμ : μ Set.univ = 1 := by simp
+  simpa [hμ] using h
+
 end QM.SunReplica
 
 #print axioms QM.SunReplica.replica_ratio_suN
@@ -553,3 +570,4 @@ end QM.SunReplica
 #print axioms QM.SunReplica.involution_cancellation
 #print axioms QM.SunReplica.abstract_covariance_bound
 #print axioms QM.SunReplica.trivial_covariance_bound_abstract
+#print axioms QM.SunReplica.integral_bound_of_bounded
