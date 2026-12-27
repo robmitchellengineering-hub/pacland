@@ -72,6 +72,32 @@ theorem replicaQ_geometric_sum (N : ℕ) (hN : 0 < N) (β : ℝ)
     rwa [abs_of_pos hqpos]
   exact tsum_geometric_of_abs_lt_one habs
 
+open scoped BigOperators
+
+/-- **The finite two-copy covariance identity.** For a finite index set with uniform counting weight,
+twice the (un-normalised) covariance of `F` and `H` equals the double sum of
+`(F u − F v)(H u − H v)` over the two copies. This is the exact algebraic core of the replica swap at
+finite truncation: the swapped difference cancels on the off-diagonal, leaving twice the covariance. -/
+theorem finite_covariance {X : Type*} [Fintype X] (F H : X → ℝ) :
+    ∑ u : X, ∑ v : X, (F u - F v) * (H u - H v) =
+      2 * ((Fintype.card X : ℝ) * (∑ x, F x * H x) - (∑ x, F x) * (∑ x, H x)) := by
+  have hdiag1 : ∑ u : X, ∑ v : X, F u * H u = (Fintype.card X : ℝ) * (∑ x, F x * H x) := by
+    simp [Finset.mul_sum, mul_comm, mul_left_comm, mul_assoc]
+  have hdiag2 : ∑ u : X, ∑ v : X, F v * H v = (Fintype.card X : ℝ) * (∑ x, F x * H x) := by
+    simp [Finset.mul_sum, mul_comm, mul_left_comm, mul_assoc]
+  have hoff : ∑ u : X, ∑ v : X, F u * H v = (∑ x : X, F x) * (∑ x : X, H x) := by
+    exact (Finset.sum_mul_sum (s := Finset.univ) (t := Finset.univ) (f := F) (g := H)).symm
+  have hoff2 : ∑ u : X, ∑ v : X, F v * H u = (∑ x : X, F x) * (∑ x : X, H x) := by
+    rw [Finset.sum_comm (s := Finset.univ) (t := Finset.univ)]
+    exact (Finset.sum_mul_sum (s := Finset.univ) (t := Finset.univ) (f := F) (g := H)).symm
+  rw [show (∑ u : X, ∑ v : X, (F u - F v) * (H u - H v)) =
+      (∑ u : X, ∑ v : X, ((F u * H u + F v * H v) - (F u * H v + F v * H u))) by
+      congr 1; ext u; congr 1; ext v; ring]
+  simp_rw [Finset.sum_sub_distrib, Finset.sum_add_distrib]
+  rw [hdiag1, hdiag2, hoff, hoff2]
+  ring
+
 end QM.SunReplica
 
 #print axioms QM.SunReplica.replicaQ_lt_one_iff
+#print axioms QM.SunReplica.finite_covariance
