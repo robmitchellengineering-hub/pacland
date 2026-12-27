@@ -732,6 +732,36 @@ theorem covariance_bound_replica {X : Type*} [MeasurableSpace X] (μ : Measure X
     hF hH hFint hHint hFHint h_diag1 h_cross12 h_cross21 h_diag2
     M P_marked hP hsupport hmarked hpath
 
+/-- **The concrete normalization (the decay-beats-margin transport).** The covariance bound
+`|Cov| ≤ 2A·min(1, C·q^n)`, the decay `C·q^n < 1`, and the specific normalization
+`2A·C·q^n < q·normf²` give the strict margin `Cov < q·normf²`. This is the precise SUN-REPLICA-GAP
+§4 form: `A = ‖F‖∞‖H‖∞`, `C = 6|A|·p`, `normf = ‖f‖` (the unit eigenfunction), and the decay beats
+the margin for large `n = d−1`. -/
+theorem strict_margin_concrete (A C q : ℝ) (n : ℕ) (Cov normf : ℝ)
+    (hbound : |Cov| ≤ 2 * A * min 1 (C * q ^ n)) (hdecay : C * q ^ n < 1)
+    (hmargin : 2 * A * C * q ^ n < q * normf ^ 2) :
+    Cov < q * normf ^ 2 := by
+  have hmin : min 1 (C * q ^ n) = C * q ^ n := min_eq_right (le_of_lt hdecay)
+  rw [hmin] at hbound
+  have h : Cov ≤ |Cov| := le_abs_self Cov
+  nlinarith [h, hbound, hmargin]
+
+/-- **The concrete decay-beats-margin normalization.** `2A·C·q^(n−1) < normf²` gives
+`2A·C·q^n < q·normf²` (multiply by `q > 0`), for `n ≥ 1`. -/
+theorem concrete_normalization (A C q : ℝ) (n : ℕ) (normf : ℝ)
+    (hq : 0 < q) (hn : 0 < n) (hdecay : 2 * A * C * q ^ (n - 1) < normf ^ 2) :
+    2 * A * C * q ^ n < q * normf ^ 2 := by
+  have hpow : q * q ^ (n - 1) = q ^ n := by
+    calc q * q ^ (n - 1) = q ^ ((n - 1) + 1) := (pow_succ' q (n - 1)).symm
+      _ = q ^ n := by congr 1; omega
+  have hlt : q * (2 * A * C * q ^ (n - 1)) < q * normf ^ 2 :=
+    mul_lt_mul_of_pos_left hdecay hq
+  -- q·(2A·C·q^(n−1)) = 2A·C·(q·q^(n−1)) = 2A·C·q^n
+  have hcomm : q * (2 * A * C * q ^ (n - 1)) = 2 * A * C * q ^ n := by
+    calc q * (2 * A * C * q ^ (n - 1)) = 2 * A * C * (q * q ^ (n - 1)) := by ring
+      _ = 2 * A * C * q ^ n := by rw [hpow]
+  rwa [hcomm] at hlt
+
 end QM.SunReplica
 
 #print axioms QM.SunReplica.replica_ratio_suN
@@ -762,3 +792,4 @@ end QM.SunReplica
 #print axioms QM.SunReplica.strict_margin_of_covariance
 #print axioms QM.SunReplica.final_transport
 #print axioms QM.SunReplica.covariance_bound_replica
+#print axioms QM.SunReplica.strict_margin_concrete
