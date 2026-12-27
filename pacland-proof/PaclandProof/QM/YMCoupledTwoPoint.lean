@@ -341,9 +341,9 @@ theorem partitionFunction_pos {N L : ℕ} [NeZero N] [NeZero L] (β : ℝ) :
 
 /-- **The normalised two-point on the diagonal is exactly `4N` (normalised-diagonal residual).**
 `twoPointYM β x x = 4N`, independent of `β` and `L`. This follows **immediately** from
-`gibbsMoment_diagonal` (proved above) together with `partitionFunction_pos` (the measure-positivity
-residual above): `twoPointYM β x x = (4N·Z)/Z = 4N`. Stated here as a precise `Prop` rather than a
-`theorem` because it is conditional on the not-yet-discharged `partitionFunction_pos`. A **falsifier**
+`gibbsMoment_diagonal` (proved above) together with `partitionFunction_pos` (proved above, line 304):
+`twoPointYM β x x = (4N·Z)/Z = 4N`. Now DISCHARGED unconditionally by `twoPointYM_diagonal_uncond`
+(below). A **falsifier**
 is a tuple `(N, L, β, x)` with `twoPointYM β x x ≠ 4N` — ruled out by `traceObservable_diagonal`
 (the observable is the constant `4N`) once the normalisation is non-zero. This is the *exact*
 evaluation of the actual normalised coupled two-point at coincident sites — **not** the collective mode
@@ -362,6 +362,16 @@ theorem twoPointYM_diagonal_of_partitionFunction_ne_zero {N L : ℕ} [NeZero N] 
   rw [twoPointYM]
   rw [gibbsMoment_diagonal (N := N) (L := L) β x]
   field_simp [hZ]
+/-- **The normalised two-point on the diagonal is exactly `4N` — UNCONDITIONAL.** `partitionFunction_pos`
+(proved above) gives `partitionFunction β ≠ 0`, so `twoPointYM_diagonal_of_partitionFunction_ne_zero`
+discharges the diagonal residual `twoPointYM_diagonal` with no hypothesis. This closes the exact
+coincident-site evaluation of the *actual* coupled two-point (not the collective mode `twoPoint4`). -/
+theorem twoPointYM_diagonal_uncond {N L : ℕ} [NeZero N] [NeZero L] (β : ℝ) (x : latticeSite4 L) :
+    twoPointYM_diagonal (N := N) (L := L) β x := by
+  dsimp [twoPointYM_diagonal]
+  exact twoPointYM_diagonal_of_partitionFunction_ne_zero (N := N) (L := L) β x
+    (ne_of_gt (partitionFunction_pos (N := N) (L := L) β))
+
 
 /-- **The residual mass-gap statement for the *off-diagonal* coupled two-point.** The claim that the
 normalised coupled two-point `twoPointYM β x y` decays exponentially in the lattice separation
