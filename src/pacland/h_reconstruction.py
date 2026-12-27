@@ -11,6 +11,7 @@ import sys
 
 REPLAY_DIR = Path(__file__).resolve().parents[2] / "scripts/h-reconstruction/results/deck-prime-bridge"
 REPLAYS = {
+    "h-seven-readings": "verify_recover_h.py",
     "h-three-row": "three_row.py",
     "h-intrinsic-deck": "intrinsic_deck.py",
     "h-path-deck": "path_deck.py",
@@ -47,6 +48,7 @@ REPLAYS = {
 
 
 _EXPECTED = {
+    "verify_recover_h.py": "PASS 5 schedules, 590 withheld comparisons, 3 rotated cases, 40 single detections, 115 corrections, 330 double detections",
     "gate_action.py": "PASS gate action through degree 5, 36 relations, 3 anchors, 25 generator substitutions and 3 derivation images",
     "gate_signs.py": "PASS gate index 2, full quotient (Z/2)^4, 25 norm checks, lift counts 4/2/1 and 128/16/8",
     "gate_paths.py": "PASS three squared axes, determinant 2, 25 norm parities and 937 signed round trips",
@@ -398,6 +400,15 @@ H_RECONSTRUCTION_CLAIMS: dict[str, dict] = {
         "verdict": "FORCED",
         "tier": "conditional",
         "why": "Every tensor word in [b,Y] contains Y. The XXZ coefficient therefore rules out any such b.",
+    },
+    "h-seven-readings": {
+        "claim": "In each marked presentation the same seven labels generate the group. Seven signed word evaluations are necessary and sufficient to recover arbitrary SU(2) representations in a fixed frame.",
+        "theorem": "SEVEN-READING-RECOVERY.md gives 18 eliminations per presentation and a binary rank lower bound. Fixed layouts with 8, 11 or 12 word readings detect one error, correct one, or correct one while rejecting two, respectively.",
+        "falsifier": "a failed face recipe, binary rank other than 18, failed transport or collision inside a declared correction radius",
+        "oracle": ["verify_recover_h.py checks relation recipes, product order, withheld archive values and synthetic faults"],
+        "verdict": "FORCED",
+        "tier": "conditional",
+        "why": "Exact marked signed values are required. The command uses integer quaternion numerators. This reconstructs an image in the specified frame. No independent physical observation is implied.",
     },
     "h-gate-signs": {
         "claim": "On the fixed slope-2 representation the gate lattice character X mod 2 equals χ₅ + χ₁₃. It is the residual twist among S₄-equivariant lifts after fixing the sign of generator 19.",
