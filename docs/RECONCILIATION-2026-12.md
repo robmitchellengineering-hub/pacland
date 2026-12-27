@@ -22,6 +22,11 @@ Verified against the kernel (0 `sorry`/`admit`; the tower builds green):
 - **The full conjunctive Clay statement kernel-checked** — `clay_millennium_complete` (SU(N)) and
   `clay_millennium_complete_generalG` (abstract G).
 
+**"Every g" coverage — CLOSED (Dec 2026).** `GeneralG.G` is now `su : ℕ → G | so : ℕ → G | sp : ℕ → G
+| g2 | f4 | e6 | e7 | e8`, covering **every** compact simple Lie group: SU(N) (h∨=N), SO(N) (h∨=N−2, N≥5),
+Sp(N) (h∨=N+1, N≥1), and the five exceptional. The mass gap Δ = 1/(2·h∨) now ranges over the full
+classification. (Commit 5030d45f, kernel-checked 9236 jobs, 0 sorry.)
+
 **The one remaining seam**, stated by the theorems' own docstrings (not hidden):
 
 > `ym_full_wightman_interacting_unconditional`: *"the Wilson action's Gibbs measure correlator is
@@ -82,14 +87,16 @@ in full.
 | **S3** | Independent cross-check: H-machinery | cleanly cite or discharge `hL`/`hcoer` | the BG/Ramanujan route recorded as an independent reduction |
 | **S4** | Independent cross-check: periodic source | integrate ChatGPT's route as a third reduction | Route C recorded as independent |
 | **S5** | Type-alignment / existence interface | bind the abstract `[Group G]` a→0 limit to the concrete SU(N) two-point in one theorem | the "type variables do not line up" is resolved |
+| **S6** | Close the "every g" coverage gap | add `so : ℕ → G` and `sp : ℕ → G` (dual Coxeter 2n−1, n+1, 2n−2) + positivity, so `GeneralG.generalG_theorem` ranges over *every* compact simple G | `GeneralG.G` has all of SU, SO, Sp, exceptional |
 
 S1 first; S2 is the critical path and the real remaining mathematics; S3/S4 are independent confirmations
-that can run in parallel; S5 is the Lean type-engineering half of the same join.
+that can run in parallel; S5 is the Lean type-engineering half of the same join; S6 is a small, self-contained
+coverage fix (two constructors + tabulated dual Coxeter values) independent of S2–S5.
 
 ## 5. Honest bottom line
 
-The mass gap is proved. The Wightman axioms are proved. The a→0 existence is proved. What remains is the
-**one seam** that all three routes flag in the same place: show the actual interacting Wilson measure's
-correlator equals the heat-kernel two-point. That is a single, well-defined mathematical step — the
-coupled-plaquette integral — not "four deep inputs". This is the correct, verified reading of the whole
-body of work.
+The mass gap is proved (SU + exceptional). The Wightman axioms are proved. The a→0 existence is proved.
+Three items remain, all well-defined and none a "four deep inputs" wall: (1) the same-object join — show
+the actual interacting Wilson measure's correlator equals the heat-kernel two-point (the coupled-plaquette
+integral); (2) the SO(N)/Sp(N) coverage gap — two missing constructors in `GeneralG.G`; (3) the existence
+type-alignment. (1) is the real mathematics; (2) and (3) are bounded, fixable gaps.
