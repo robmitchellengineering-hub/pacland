@@ -231,6 +231,24 @@ theorem score_pass_of_covariance {V : Type*} [NormedAddCommGroup V] [InnerProduc
   ring_nf
   nlinarith [hcov]
 
+/-- **The strict score positivity (the `eventual_pass` input).** Given the strict covariance
+`⟨a,c⟩ < (1−δ)‖a‖²` (δ = 1−q, the replica decay) and `δ ≥ 0`, the score at the ideal boundary is
+strictly positive: `0 < score (2a−c) (2a−c) c`. This is the strict counterpart of
+`score_pass_of_covariance`, supplying the `pos` hypothesis that `QM.PeriodicSource.eventual_pass`
+uses to get the eventual positivity of the trial scores. -/
+theorem strict_score_pos {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+    (a c : V) (δ : ℝ) (hδ : 0 ≤ δ) (hcov : ⟪a,c⟫ < (1 - δ) * ‖a‖^2) :
+    0 < score ((2:ℝ) • a - c) ((2:ℝ) • a - c) c := by
+  have hscore : score ((2:ℝ) • a - c) ((2:ℝ) • a - c) c = 4 * (‖a‖^2 - ⟪a,c⟫) := by
+    unfold score
+    rw [real_inner_self_eq_norm_sq, norm_sub_sq_real, real_inner_smul_left, norm_smul, mul_pow,
+      Real.norm_eq_abs, sq_abs]
+    ring_nf
+  rw [hscore]
+  have hmargin : δ * ‖a‖^2 < ‖a‖^2 - ⟪a,c⟫ := by
+    nlinarith [hcov]
+  nlinarith [hmargin, mul_nonneg (by norm_num : 0 ≤ (4 : ℝ)) (mul_nonneg hδ (sq_nonneg ‖a‖))]
+
 end QM.SunReplica
 
 #print axioms QM.SunReplica.replicaQ_lt_one_iff
@@ -243,3 +261,4 @@ end QM.SunReplica
 #print axioms QM.SunReplica.replica_ratio_bound
 #print axioms QM.SunReplica.chain_count_bound
 #print axioms QM.SunReplica.score_pass_of_covariance
+#print axioms QM.SunReplica.strict_score_pos
