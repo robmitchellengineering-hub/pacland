@@ -1,5 +1,7 @@
 # H reconstruction in Sextant
 
+**[Run H on your own inputs](H-OPERATIONS.md)** · Start with `PYTHONPATH=src python3 -m pacland.sextant h demo identify` in a checkout. See the guide for the JSON protocol, worked examples and limits.
+
 The five recovered presentations describe one group over a fixed four-bit deck group. Explicit inverse word substitutions allow changes of spanning tree. Both normal closures and deck labels are checked in every direction. In particular the pro-2 completions agree at every depth by functoriality. The earlier generator-power split was retracted in §23.114.
 
 26 December 2026 • [Current research ledger](research/H-RECONSTRUCTION-CURRENT-STATE.md) • [Group certificate](../scripts/h-reconstruction/results/deck-prime-bridge/README.md) • [Prime exchanges](../scripts/h-reconstruction/results/deck-prime-bridge/EXCHANGES.md)
