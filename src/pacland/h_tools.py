@@ -5,7 +5,7 @@ import argparse
 from fractions import Fraction
 from itertools import combinations
 import json
-from math import comb
+from math import comb, gcd, lcm
 from pathlib import Path
 import subprocess
 import sys
@@ -169,6 +169,29 @@ def boolean(n,degree,samples,queries=None):
                 predictions={k:predict(mask(k)) for k in queries})
 
 
+def order(permutation):
+    """Measure an explicitly supplied action, independent of the prime predictor."""
+    if (not isinstance(permutation,list) or not permutation
+            or not all(type(x)==int for x in permutation)
+            or sorted(permutation)!=list(range(len(permutation)))):
+        raise ValueError("permutation must contain each zero-based image exactly once")
+    seen,cycles = set(),[]
+    for i in range(len(permutation)):
+        if i in seen:
+            continue
+        cycle = []
+        while i not in seen:
+            seen.add(i)
+            cycle.append(i)
+            i = permutation[i]
+        cycles.append(cycle)
+    n = lcm(*(len(c) for c in cycles))
+    return dict(order=n,cycles=cycles,
+                power_orders={str(k):n//gcd(n,k) for k in (112,84,48)},
+                matches=[p for p in (12,14) if n==p],
+                scope="supplied permutation only, marking and provenance unchecked")
+
+
 def identify(words, observed=None):
     """Rank the actual quotient observations of named presentation-0 paths."""
     named(words)
@@ -180,7 +203,6 @@ def identify(words, observed=None):
             if probe=="free_product" and all(0<=x<=3 for x in value) and all(
                     a!=b for a,b in zip(value,value[1:])):
                 return json.dumps(value)
-            from math import gcd
             if probe in ("slope_2","slope_3") and len(value)==4 and gcd(*value)==1:
                 return json.dumps(value)
         raise ValueError(f"invalid observation for {probe}")
@@ -198,7 +220,7 @@ def run(task, payload):
     """The same JSON protocol is available from Python, files and stdin."""
     if not isinstance(payload,dict):
         raise ValueError("expected a JSON object")
-    handlers = {"identify":identify,"solve":solve,"choose":choose,"boolean":boolean}
+    handlers = {"order":order,"identify":identify,"solve":solve,"choose":choose,"boolean":boolean}
     if task in handlers:
         return handlers[task](**payload)
     if task not in ("compare","action","scan"):
@@ -228,6 +250,7 @@ DEMOS = {
                 "observed":{"deck":8}},
     "compare":{"left":[10,12,14],"right":[14,12,10],"degree":3},
     "action":{"degree":3,"axis":"Y"},
+    "order":{"permutation":[1,2,3,0,5,6,4]},
     "scan":{"rows":[[2,10,18,1],[0,18,14,1],[0,14,10,2]]}
 }
 
