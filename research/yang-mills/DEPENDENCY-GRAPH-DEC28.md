@@ -114,3 +114,28 @@ conjugation isometry `U` on the full coupled law, plus the quantitative Dirichle
 `⟨f,(I−T_W)f⟩ ≥ r(a)·⟨Uf,(I−T_heat)(Uf)⟩`*. For the replica route it is: *the concrete `Witness` and
 marked-set on `QM.SunCoupled`, and the horizon growth*. These are the two reconciliation targets; the
 final paper is not written until one is closed and reverse-audited.
+
+## Round-2 finding — the `feat/ym-hdom-bridge` branch resolves the modewise form, leaving 3 named obligations
+
+Inspected `feat/ym-hdom-bridge` (5 ahead / 2 behind main). It adds the **modewise heat domination fix**
+and the **H-machinery assembly**, which PR #811 Round 9 called for:
+
+- `HeatTransferDomination.heat_transfer_domination_spectral` — the heat semigroup `I − exp(−tC)` dominates
+  `b(t)·min(kC, 2)` in form sense, **per eigenspace** (the correct modewise form, NOT `min(k·sum, 2·sum)`).
+  This is the `hH` input, now proved.
+- `HeatTransferDomination.heat_transfer_domination_operator` — `hH` + `hL` ⟹ `b·E_L ≤ E_H`.
+- `HMachineryAssembly.h_machinery_mass_gap` — composes `hH` + `hL` + `hcoer` into
+  `Poincare μ Γ_H (1/(κ·c_q))`, the physical mass gap `κ·c_q`, `c_q = (√q−1)²/(q+1)`.
+
+The three remaining obligations are now **explicit named hypotheses**:
+
+| obligation | statement | status |
+| --- | --- | --- |
+| `hL` | the Bourgain–Gamburd arithmetic expansion `E_a ≤ min(k·E_C, 2·norm²)` | **cited** (external JEMS 2012), not proved |
+| `hcoer` | the Ramanujan expander Poincaré `c_q·Var ≤ E_a` | **cited**, not proved |
+| `volumeUniform m_lattice` (A1) | the volume-uniform thermodynamic limit of the lattice mass (the physical Wilson→heat attachment) | **open** — the single physical obligation |
+
+So N5 splits into: the modewise form (now FIXED on `feat/ym-hdom-bridge`) and the physical discharge
+`volumeUniform m_lattice` (A1), plus two cited arithmetic inputs. The next reconciliation step is to
+discharge A1 from the existing tower (search `HeatTransferDomination`/`TransferFactorization`/the replica
+route for the volume-uniform lattice mass), or to record its exact un-proved statement.
