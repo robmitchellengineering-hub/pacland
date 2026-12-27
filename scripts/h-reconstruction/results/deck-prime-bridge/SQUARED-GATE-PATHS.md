@@ -2,6 +2,8 @@
 
 28 December 2026 · Presentation 0 · calibrated slope 2 · paper argument with Python checks
 
+[Follow-up calculation](GATE-SIGN-ACTION.md) identifies the index-two character, computes the derivation on the squared logarithms and checks the change of coordinates through degree seven.
+
 ## A common subgroup
 
 Use the tree and signs in [flat_holonomy.py](flat_holonomy.py). Write C,X,Y,Z
