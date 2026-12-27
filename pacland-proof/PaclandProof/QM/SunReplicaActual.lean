@@ -90,8 +90,40 @@ theorem linkOnPlaquette_plane_mem {L : ℕ} [NeZero L] (l : latticeLinks4 L) (p 
     exact hdir
   simpa [eq_comm] using hsecond
 
+/-- `shiftSite` is injective in each direction (the `+1` in one coordinate of `(Fin L)⁴` is injective). -/
+theorem shiftSite_injective {L : ℕ} [NeZero L] (d : Fin 4) :
+    Function.Injective (fun s : latticeSite4 L => shiftSite s d) := by
+  intro s t h
+  fin_cases d <;> simp [shiftSite] at h <;> ext <;> simp_all [Fin.ext_iff]
+
+/-- The planes whose **first** direction is `d` (the `(d, ν)` with `d < ν`). -/
+def planesFirst (d : Fin 4) : Finset (Fin 6) :=
+  Finset.univ.filter (fun plane => (planeDirections plane).1 = d)
+
+/-- The planes whose **second** direction is `d` (the `(μ, d)` with `μ < d`). -/
+def planesSecond (d : Fin 4) : Finset (Fin 6) :=
+  Finset.univ.filter (fun plane => (planeDirections plane).2 = d)
+
+/-- There are `3 − d` planes with first direction `d`. -/
+theorem planesFirst_card (d : Fin 4) : (planesFirst d).card = 3 - d.1 := by
+  unfold planesFirst; fin_cases d <;> native_decide
+
+/-- There are `d` planes with second direction `d`. -/
+theorem planesSecond_card (d : Fin 4) : (planesSecond d).card = d.1 := by
+  unfold planesSecond; fin_cases d <;> native_decide
+
+/-- The L=6 incidence degrees: `(3−d) + d + (3−d) + d = 6` — the boundary map hits a link at most once
+per (position, plane), positions 0/2 hit `planesFirst d` (`3−d` planes) and positions 1/3 hit
+`planesSecond d` (`d` planes), summing to 6. -/
+theorem incidence_degree_sum (d : Fin 4) :
+    (planesFirst d).card + (planesSecond d).card + (planesFirst d).card + (planesSecond d).card = 6 := by
+  rw [planesFirst_card, planesSecond_card]
+  omega
+
 end QM.SunReplica
 
 #print axioms QM.SunReplica.replica_ratio_suN
 #print axioms QM.SunReplica.linkOnPlaquette_plane_mem
 #print axioms QM.SunReplica.planesThrough_card
+#print axioms QM.SunReplica.incidence_degree_sum
+#print axioms QM.SunReplica.shiftSite_injective
