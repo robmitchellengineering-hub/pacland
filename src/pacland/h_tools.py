@@ -169,15 +169,44 @@ def boolean(n,degree,samples,queries=None):
                 predictions={k:predict(mask(k)) for k in queries})
 
 
+def identify(words, observed=None):
+    """Rank the actual quotient observations of named presentation-0 paths."""
+    named(words)
+    predictions = worker("paths", {"words":words})
+    def encode(probe, value):
+        if probe=="deck" and type(value)==int and 0<=value<16:
+            return value
+        if isinstance(value,list) and all(type(x)==int for x in value):
+            if probe=="free_product" and all(0<=x<=3 for x in value) and all(
+                    a!=b for a,b in zip(value,value[1:])):
+                return json.dumps(value)
+            from math import gcd
+            if probe in ("slope_2","slope_3") and len(value)==4 and gcd(*value)==1:
+                return json.dumps(value)
+        raise ValueError(f"invalid observation for {probe}")
+    def table(row):
+        return {k:encode(k,v) for k,v in row.items()}
+    result = choose({k:table(v) for k,v in predictions.items()},table(named(observed)))
+    for probe in result["ranking"]:
+        if probe["probe"]!="deck":
+            for part in probe["outcomes"]:
+                part["reading"] = json.loads(part["reading"])
+    return dict(result,predictions=predictions,scope="only the supplied candidates and four projections")
+
+
 def run(task, payload):
     """The same JSON protocol is available from Python, files and stdin."""
     if not isinstance(payload,dict):
         raise ValueError("expected a JSON object")
-    handlers = {"solve":solve,"choose":choose,"boolean":boolean}
+    handlers = {"identify":identify,"solve":solve,"choose":choose,"boolean":boolean}
     if task in handlers:
         return handlers[task](**payload)
     if task not in ("compare","action","scan"):
         raise ValueError("unknown H operation")
+    return worker(task,payload)
+
+
+def worker(task,payload):
     from .h_reconstruction import REPLAY_DIR
     p = subprocess.run([sys.executable,str(REPLAY_DIR/"h_words.py"),task],
                        input=json.dumps(payload),capture_output=True,text=True,timeout=180)
@@ -195,6 +224,8 @@ DEMOS = {
               "observed":{"complete":True}},
     "boolean":{"n":3,"degree":2,"samples":{"000":0,"001":1,"010":0,"100":0,
                                            "011":1,"101":1,"110":1},"queries":["111"]},
+    "identify":{"words":{"forward":[10,12,14],"reverse":[14,12,10],"empty":[]},
+                "observed":{"deck":8}},
     "compare":{"left":[10,12,14],"right":[14,12,10],"degree":3},
     "action":{"degree":3,"axis":"Y"},
     "scan":{"rows":[[2,10,18,1],[0,18,14,1],[0,14,10,2]]}
@@ -202,7 +233,10 @@ DEMOS = {
 
 
 def main(argv):
-    parser = argparse.ArgumentParser(prog="sextant h",description=__doc__)
+    parser = argparse.ArgumentParser(prog="sextant h",description=__doc__,
+        epilog="Start with 'h demo identify' for a path reconstruction or 'h demo solve' "
+               "for a property query. Every demo includes a reusable input object. "
+               "See docs/H-OPERATIONS.md.")
     parser.add_argument("task",choices=["demo",*DEMOS])
     parser.add_argument("source",nargs="?",help="JSON file or - for stdin. For demo, name an operation.")
     args = parser.parse_args(argv or ["--help"])
