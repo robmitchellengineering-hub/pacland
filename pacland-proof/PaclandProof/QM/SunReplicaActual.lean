@@ -463,6 +463,14 @@ theorem marked_part_bound_abstract (C P_marked P : ℝ) (double_integral marked_
   have h1 : C * P_marked ≤ C * P := mul_le_mul_of_nonneg_left hmeasure hC
   nlinarith [hbound, h1]
 
+/-- **The set-integral bound.** For `|f| ≤ C` on a set `S` of finite measure, `|∫ x in S, f x ∂μ| ≤
+C·μ.real S` — the concrete measure-theoretic input to the marked-part bound (the integral over the
+marked set is bounded by the pointwise bound times the marked measure). -/
+theorem set_integral_bound {X : Type*} [MeasurableSpace X] (μ : Measure X) (S : Set X) (f : X → ℝ) (C : ℝ)
+    (hC : 0 ≤ C) (hfin : μ S < ⊤) (hf : ∀ x ∈ S, |f x| ≤ C) :
+    |∫ x in S, f x ∂μ| ≤ C * μ.real S := by
+  exact MeasureTheory.norm_setIntegral_le_of_norm_le_const (μ := μ) (f := f) (s := S) (C := C) hfin hf
+
 end QM.SunReplica
 
 #print axioms QM.SunReplica.replica_ratio_suN
@@ -480,3 +488,4 @@ end QM.SunReplica
 #print axioms QM.SunReplica.path_count_bound_abstract
 #print axioms QM.SunReplica.union_bound_finset
 #print axioms QM.SunReplica.marked_part_bound_abstract
+#print axioms QM.SunReplica.set_integral_bound
