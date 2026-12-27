@@ -1,24 +1,32 @@
-# The non-inner derivation D, explicitly
+# Why the filtered action is non-inner
 
-27 December 2026 · presentation 0, free labels (C,X,Y,Z) = (19,26,27,28)
+28 December 2026 · presentation 0 · C,X,Y,Z are the logarithms of labels 19,26,27,28.
 
-The radical `C = 19` has no central lift; its filtered action on the free three-generator Lie
-algebra is the degree-2 derivation `D = ad(log C)` restricted to `X,Y,Z`. In logarithmic
-coordinates `log C = C − C²/2`, the degree-3 component is computed exactly:
+In the rational model of [ALL-ORDER-ACTION](ALL-ORDER-ACTION.md), the action is
+D(g) = [C,g] on the completed free ideal F. It is inner in the ambient algebra.
+The question is whether an element of F could produce the same action.
 
-```text
-D(X) = [log C, X]₃ = ½ (X·C² − C²·X) = ½ [X, C²]
-D(Y) = ½ [Y, C²]
-D(Z) = ½ [Z, C²]
-```
+The earlier square formula was incorrect. In the enveloping algebra
+[C²,g] = C[C,g] + [C,g]C has filtration at least four for a generator g,
+since [C,g] already has filtration at least three. A square term cannot account
+for the cubic action. The degree-three output D₂ raises degree by two.
 
-i.e. **`D = ½ · ad(C²)`**, where `C² = C·C` is the *symmetric* square of the radical — an
-associative (non-Lie) degree-2 element, not a bracket. This is exactly why D is **non-inner**:
-the inner derivations are `ad(b)` for Lie elements `b ∈ L₂ = span{[X,Y],[X,Z],[Y,Z]}`, and `C²`
-is not in `L₂`. The obstruction class in `Der₂(F)/ad(F₂)` (dimension 21) is therefore nonzero,
-matching the primitive rank jump `3 → 4` in `CENTRAL-LIFT-RESULT.md`.
+Write abc for the nested bracket [a,[b,c]] in this display only.
 
-Consequence: the filtered Lie algebra is genuinely the **semidirect product `F̂ ⋊ ℚC`**, with
-`[C, g] = ½[g, C²]` at the leading (cubic) order, and no change of `C` by a degree-2 element
-removes this (that would only add an inner derivation). A direct product `F̂ × ℚC` discards this
-datum.
+~~~text
+2 D₂(X) = −XXY + YXZ − ZXY
+2 D₂(Y) = −XXY + 2XXZ − YXZ − ZXY + 2ZXZ
+2 D₂(Z) = XXZ − YXZ + ZXZ
+~~~
+
+Expand the brackets into associative words. In D₂(Y) the coefficient on XXZ is
+one, from [X,[X,Z]]. Every word in [b,Y] contains Y, so no b of degree two
+can give D₂. Nor could higher corrections change this coefficient. A degree-one
+correction commuting with all three free generators vanishes. Consequently D
+is outer on F and changing the lift of C by an element of F cannot make it central.
+
+[verify_action.py](verify_action.py) expands every bracket in [the saved cubic
+rows](cube_action.json) and compares all three with a separate recursive
+calculation in tensor coordinates. It checks the 36 relators through degree five.
+Run `PYTHONPATH=src python3 -m pacland.sextant verify h-non-inner-derivation`
+from the repository root. See also the [central-lift rank tests](CENTRAL-LIFT-RESULT.md).
