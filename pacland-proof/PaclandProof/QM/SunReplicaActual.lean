@@ -425,6 +425,18 @@ theorem swap_cancellation (A_F A_H P : ℝ) (Cov double_integral : ℝ)
   rw [← hhalf]
   exact mul_le_mul_of_nonneg_left hmarked (by norm_num : 0 ≤ (1 / 2 : ℝ))
 
+/-- **The abstract path-count bound (the SUN-REPLICA-GAP §3 assembly).** The union bound
+`P_marked ≤ N·p^(n+1)`, the chain count `N ≤ C`, and the replica arithmetic `C·p^(n+1) = C'·q^n`
+give `P_marked ≤ C'·q^n`. Instantiating `C = 6|A|·15^n`, `C' = 6|A|·p`, `q = 15p` (via
+`replica_chain_factor` and `chain_count_bound`) gives the path-count bound `6|A|·p·q^(d−1)`. -/
+theorem path_count_bound_abstract (N C C' p q : ℝ) (n : ℕ) (P_marked : ℝ)
+    (hp : 0 ≤ p) (hunion : P_marked ≤ N * p ^ (n + 1)) (hcount : N ≤ C)
+    (harith : C * p ^ (n + 1) = C' * q ^ n) :
+    P_marked ≤ C' * q ^ n := by
+  have hpow : 0 ≤ p ^ (n + 1) := pow_nonneg hp (n + 1)
+  have h1 : N * p ^ (n + 1) ≤ C * p ^ (n + 1) := mul_le_mul_of_nonneg_right hcount hpow
+  nlinarith [hunion, h1, harith]
+
 end QM.SunReplica
 
 #print axioms QM.SunReplica.replica_ratio_suN
@@ -439,3 +451,4 @@ end QM.SunReplica
 #print axioms QM.SunReplica.two_copy_covariance
 #print axioms QM.SunReplica.covariance_bound_of_swap_and_path
 #print axioms QM.SunReplica.swap_cancellation
+#print axioms QM.SunReplica.path_count_bound_abstract
