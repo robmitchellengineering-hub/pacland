@@ -22,3 +22,21 @@ through 1500.
 
 The `gate` operation remains the norm-5 predictor; a general `gate(q,p)` is the natural next
 Sextant extension (same machinery, four gates, four laws).
+
+## Proof framing — the 4q/8q law is biquadratic reciprocity
+
+The multi-prime law is not a new theorem; it is a **special case of Gauss's biquadratic (quartic)
+reciprocity**. For the Gaussian prime `π = a+bi` of norm `q`, the quartic residue symbol `(·/π)₄`
+has conductor `q` times a 2-power fixed by the parity of `a`:
+
+```text
+π ≡ 1 mod (1+i)³   (a odd,  b even)  →  conductor 4q
+π ≡ −1 mod (1+i)³  (a even, b odd)   →  conductor 8q
+```
+
+The gate's eigenvalue ratio is `r = (a+bi)/(a−bi) = (a+bi)²/q`, so its quartic character
+`r^((p±1)/4)` is the quartic residue symbol of `π` — hence determined by `p mod 4q` (or `8q`),
+exactly the observed law. PR #808's fifth-roots proof is the explicit cyclotomic instance for
+`π = 1+2i` (`D² = 5, T⁴ = 25r`); the same biquadratic-reciprocity argument, with `T` the Gaussian
+period for `π`, yields the 13/17/29 rows. A Lean or full cyclotomic instance for each of the three
+is the remaining formalization step; the *mechanism* is classical and cited, not novel.
