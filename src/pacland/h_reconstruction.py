@@ -32,6 +32,9 @@ REPLAYS = {
     "h-height-bound": "height_constraint.py",
     "h-prime-dynamics": "complete_prime_dynamics.py",
     "h-faithfulness": "joint_kernel.py",
+    "h-central-lift": "direct_cubic_witness.py",
+    "h-free-corank": "free_corank_certificate.py",
+    "h-graded-free": "graded_rank_exact.py",
 }
 
 
@@ -53,6 +56,9 @@ _EXPECTED = {
     "height_constraint.py": "The unit-scalar and least-prime-norm choices remain assumptions, not deck consequences.",
     "complete_prime_dynamics.py": "PASS determinant classes and ambient bounds; full generation requires exchange replay",
     "joint_kernel.py": "NONTRIVIAL joint-kernel element: True",
+    "direct_cubic_witness.py": "36/36 relators pass. [C,Y] = W != 0 and [A^2,Y] = 0, A^4 = 0.",
+    "free_corank_certificate.py": "35/35 binary planes excluded for lifts with coordinates lifting to Z/4.",
+    "graded_rank_exact.py": "(19, 26, 27, 28) (11268, 1360) [3, 27, 162, 822] [13, 40, 121, 364] [3, 8, 18, 48]",
 }
 
 
@@ -341,6 +347,42 @@ H_RECONSTRUCTION_CLAIMS: dict[str, dict] = {
         "verdict": "IRREDUCIBLE",
         "tier": "conditional",
         "why": "the choice between Ĝ₂ and the Tannakian category is not yet decided by any tested shadow.",
+    },
+    "h-central-lift": {
+        "claim": "the radical (1,1,0,1) = linear class of generator 19 has NO central Malcev lift in degree three",
+        "theorem": "direct_cubic_witness.py: [C,Y] = W ≠ 0 in a 7-dim algebra with A⁴ = 0, [A²,Y] = 0, 36/36 relators pass; CENTRAL-LIFT-RESULT.md: associative 12→13, primitive 3→4",
+        "falsifier": "a degree-3 central lift of the radical commuting with all generators mod I⁴",
+        "oracle": ["exact 324×80 rational matrix + one-commutator certificate"],
+        "verdict": "FORCED",
+        "tier": "conditional",
+        "why": "no element in the radical class commutes with all generators mod I⁴; a central Malcev lift is excluded.",
+    },
+    "h-free-corank": {
+        "claim": "G has free corank one — every discrete free image is cyclic or trivial",
+        "theorem": "free_corank_certificate.py: 35/35 binary planes excluded via ℤ/4 unitriangular target; FREE-CORANK-ONE.md",
+        "falsifier": "an epimorphism of G onto a nonabelian free group",
+        "oracle": ["exact Smith form + six parity constraints"],
+        "verdict": "FORCED",
+        "tier": "identity",
+        "why": "six parity constraints force all minors to vanish mod 2, ruling out rank-2 lifts to the Heisenberg group over ℤ/4.",
+    },
+    "h-graded-free": {
+        "claim": "gr(G)⊗ℚ = ℚ·c ⊕ Lie(X,Y,Z), the free Lie algebra on three generators plus a graded-central direction",
+        "theorem": "graded_rank_exact.py: graded dims 4,3,8,18,48 through degree 5 (free-Lie bracket dims 3,8,18,48); H-FILTERED-IDENTIFICATION.md proves all-order freeness by Jacobi + centrality of c",
+        "falsifier": "a nonzero Lie relation among X,Y,Z at any degree",
+        "oracle": ["exact sparse degree-lex echelon reduction"],
+        "verdict": "FORCED",
+        "tier": "conditional",
+        "why": "graded freeness holds to all orders by the Jacobi identity; the filtered object is nonetheless semidirect, not direct.",
+    },
+    "h-non-inner-derivation": {
+        "claim": "the radical C acts on F̂ by the non-inner derivation D = ½·ad(C²), so the filtered Lie algebra is F̂ ⋊ ℚC",
+        "theorem": "NON-INNER-DERIVATION.md: D(g) = ½[g, C²] for g = X,Y,Z, with C² the symmetric non-Lie square; obstruction class in Der₂(F)/ad(F₂), dim 21",
+        "falsifier": "a degree-2 Lie element b with ad(b) = D (an inner derivation)",
+        "oracle": ["exact logarithmic coordinates + primitive rank 3→4"],
+        "verdict": "FORCED",
+        "tier": "conditional",
+        "why": "C² is not a Lie element, so D is not inner; the filtered object is the semidirect product, not a direct product.",
     },
     "universal-h": {
         "claim": "the hidden object H is uniquely identified (Level C: H = SL₁((−1,−1)) ≅ SU(2))",
