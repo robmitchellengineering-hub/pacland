@@ -130,6 +130,83 @@ theorem spectrum_of_trials {E : Type*} [NormedAddCommGroup E]
   rw [hf, hg]
   exact sub_nonpos.mpr (of_score hq u w f g b r hb hr pass)
 
+/-- The residual `x - P x` is orthogonal to every fixed vector of a self-adjoint idempotent
+projection `P`. -/
+lemma residual_ortho_fixed (P : V →ₗ[ℝ] V)
+    (hPadj : ∀ x y, ⟪P x, y⟫ = ⟪x, P y⟫)
+    (x y : V) (hy : P y = y) : ⟪x - P x, y⟫ = 0 := by
+  rw [inner_sub_left]
+  have h : ⟪P x, y⟫ = ⟪x, y⟫ := by
+    calc ⟪P x, y⟫ = ⟪x, P y⟫ := hPadj x y
+      _ = ⟪x, y⟫ := by rw [hy]
+  rw [h]
+  ring
+
+/-- The projected margin and the two residual costs split the score exactly. With the boundary
+projection decomposition `a = P w`, `c = P t`, `s = t − c` and a boundary `b` (`P b = b`), the
+score of the updated pair `2w − t` against `t` is `4(‖a‖² − ⟨a,c⟩)` minus the two residual squares
+`‖s‖²` and `‖b − (2a − c)‖²`. This is the concrete reduction of equation (22): the boundary
+comparison is separated from the trial residuals with no leftover cross term. -/
+theorem concrete_reduction (P : V →ₗ[ℝ] V)
+    (hPadj : ∀ x y, ⟪P x, y⟫ = ⟪x, P y⟫) (hP2 : ∀ x, P (P x) = P x)
+    (w t b a c s : V) (hb : P b = b) (ha : a = P w) (hc : c = P t) (hs : s = t - c) :
+    score ((2:ℝ) • w - t) b t = 4 * (‖a‖^2 - ⟪a,c⟫) - ‖s‖^2 - ‖b - ((2:ℝ)•a - c)‖^2 := by
+  unfold score
+  have hwb : ⟪w, b⟫ = ⟪a, b⟫ := by
+    have h : ⟪w - a, b⟫ = 0 := by rw [ha]; exact residual_ortho_fixed P hPadj w b hb
+    rw [inner_sub_left] at h
+    linarith
+  have htb : ⟪t, b⟫ = ⟪c, b⟫ := by
+    have h : ⟪t - c, b⟫ = 0 := by rw [hc]; exact residual_ortho_fixed P hPadj t b hb
+    rw [inner_sub_left] at h
+    linarith
+  have htnorm : ‖t‖^2 = ‖c‖^2 + ‖s‖^2 := by
+    have htc : ⟪t - c, c⟫ = 0 := by
+      rw [hc]
+      exact residual_ortho_fixed P hPadj t (P t) (hP2 t)
+    have htcs : t = c + s := by rw [hs]; abel
+    rw [htcs, norm_add_sq_real]
+    have hcs : ⟪c, s⟫ = 0 := by
+      rw [hs, real_inner_comm]
+      exact htc
+    rw [hcs]
+    ring
+  rw [inner_sub_left, real_inner_smul_left, hwb, htb, htnorm]
+  rw [norm_sub_sq_real b]
+  rw [norm_sub_sq_real ((2:ℝ) • a), real_inner_smul_left, norm_smul, mul_pow, Real.norm_eq_abs, sq_abs]
+  rw [inner_sub_right, real_inner_smul_right]
+  have hsym1 : ⟪b, a⟫ = ⟪a, b⟫ := (real_inner_comm b a).symm
+  have hsym2 : ⟪b, c⟫ = ⟪c, b⟫ := (real_inner_comm b c).symm
+  rw [hsym1, hsym2]
+  ring
+
+/-- **The equivalent target form of equation (22).** With `r = w − a` (the off-boundary part of `w`),
+the score-pass `4δ‖w‖² ≤ score (2w−t) b t` is equivalent to the separated target
+`‖s‖² + ‖b−(2a−c)‖² + 4δ‖r‖² ≤ 4((1−δ)‖a‖² − ⟨a,c⟩)`. This uses `concrete_reduction` plus the
+orthogonal decomposition `‖w‖² = ‖a‖² + ‖r‖²` (`a = P w` is the boundary part, `r ⊥ a`). -/
+theorem concrete_reduction_equivalent (P : V →ₗ[ℝ] V)
+    (hPadj : ∀ x y, ⟪P x, y⟫ = ⟪x, P y⟫) (hP2 : ∀ x, P (P x) = P x)
+    (w t b a c s : V) (hb : P b = b) (ha : a = P w) (hc : c = P t) (hs : s = t - c)
+    (r : V) (hr : r = w - a) {δ : ℝ} :
+    (4 * δ * ‖w‖^2 ≤ score ((2:ℝ) • w - t) b t) ↔
+      (‖s‖^2 + ‖b - ((2:ℝ)•a - c)‖^2 + 4 * δ * ‖r‖^2 ≤ 4 * ((1 - δ) * ‖a‖^2 - ⟪a,c⟫)) := by
+  rw [concrete_reduction P hPadj hP2 w t b a c s hb ha hc hs]
+  have hra : ⟪r, a⟫ = 0 := by
+    rw [hr, ha]
+    exact residual_ortho_fixed P hPadj w (P w) (hP2 w)
+  have har : ⟪a, r⟫ = 0 := by
+    simpa [real_inner_comm] using hra
+  have hw : w = a + r := by rw [hr]; abel
+  have hwr : ‖w‖^2 = ‖a‖^2 + ‖r‖^2 := by
+    rw [hw, norm_add_sq_real, har]
+    ring
+  rw [hwr]
+  constructor
+  · intro h
+    nlinarith [h]
+  · intro h
+    nlinarith [h]
+
 end QM.PeriodicSource
 #print axioms QM.PeriodicSource.loss_balance
 #print axioms QM.PeriodicSource.defect
@@ -139,3 +216,6 @@ end QM.PeriodicSource
 #print axioms QM.PeriodicSource.relative
 #print axioms QM.PeriodicSource.eventual_pass
 #print axioms QM.PeriodicSource.spectrum_of_trials
+#print axioms QM.PeriodicSource.residual_ortho_fixed
+#print axioms QM.PeriodicSource.concrete_reduction
+#print axioms QM.PeriodicSource.concrete_reduction_equivalent
