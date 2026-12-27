@@ -516,6 +516,22 @@ theorem abstract_covariance_bound
   have htrivial' : |Cov| ≤ 2 * (A_F * A_H) := by simpa [mul_assoc] using htrivial
   simpa [mul_assoc] using covariance_bound_of_swap_and_path (A_F * A_H) (C * q ^ n) P_marked hA hCq Cov hswap' hpath htrivial'
 
+/-- **The abstract trivial covariance bound.** `|∫FH − ∫F·∫H| ≤ 2·A_F·A_H` from `|∫FH| ≤ A_F·A_H`,
+`|∫F| ≤ A_F`, `|∫H| ≤ A_H` — the `htrivial` input to the covariance bound (for bounded observables
+`|F| ≤ A_F`, `|H| ≤ A_H` on a probability measure). -/
+theorem trivial_covariance_bound_abstract (intFH intF intH A_F A_H : ℝ)
+    (hAF : 0 ≤ A_F) (hAH : 0 ≤ A_H)
+    (hFH : |intFH| ≤ A_F * A_H) (hF : |intF| ≤ A_F) (hH : |intH| ≤ A_H) :
+    |intFH - intF * intH| ≤ 2 * A_F * A_H := by
+  have hprod : |intF * intH| ≤ A_F * A_H := by
+    rw [abs_mul]
+    exact mul_le_mul hF hH (abs_nonneg _) hAF
+  have htri : |intFH - intF * intH| ≤ |intFH| + |intF * intH| := by
+    calc |intFH - intF * intH| = |intFH + (-(intF * intH))| := by ring
+      _ ≤ |intFH| + |-(intF * intH)| := abs_add_le intFH (-(intF * intH))
+      _ = |intFH| + |intF * intH| := by simp
+  nlinarith [htri, hFH, hprod]
+
 end QM.SunReplica
 
 #print axioms QM.SunReplica.replica_ratio_suN
@@ -536,3 +552,4 @@ end QM.SunReplica
 #print axioms QM.SunReplica.set_integral_bound
 #print axioms QM.SunReplica.involution_cancellation
 #print axioms QM.SunReplica.abstract_covariance_bound
+#print axioms QM.SunReplica.trivial_covariance_bound_abstract
