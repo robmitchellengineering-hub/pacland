@@ -36,6 +36,8 @@ REPLAYS = {
     "h-free-corank": "free_corank_certificate.py",
     "h-graded-free": "graded_rank_exact.py",
     "h-non-inner-derivation": "verify_action.py",
+    "h-gate-action": "gate_action.py",
+    "h-gate-signs": "gate_signs.py",
     "h-gate-paths": "gate_paths.py",
     "h-gate-mod20": "verify_gate_mod20.py",
     "h-golden-gate": "golden_gate_predictor.py",
@@ -45,6 +47,8 @@ REPLAYS = {
 
 
 _EXPECTED = {
+    "gate_action.py": "PASS gate action through degree 5, 36 relations, 3 anchors, 25 generator substitutions and 3 derivation images",
+    "gate_signs.py": "PASS gate index 2, full quotient (Z/2)^4, 25 norm checks, lift counts 4/2/1 and 128/16/8",
     "gate_paths.py": "PASS three squared axes, determinant 2, 25 norm parities and 937 signed round trips",
     "verify_gate_mod20.py": "PASS cyclotomic identities, eight residue classes and 1227 prime checks through 10000",
     "verify_action.py": "PASS all 36 relators through degree 5, cubic rows XYZ and commuting pair",
@@ -394,6 +398,24 @@ H_RECONSTRUCTION_CLAIMS: dict[str, dict] = {
         "verdict": "FORCED",
         "tier": "conditional",
         "why": "Every tensor word in [b,Y] contains Y. The XXZ coefficient therefore rules out any such b.",
+    },
+    "h-gate-signs": {
+        "claim": "On the fixed slope-2 representation the gate lattice character X mod 2 equals χ₅ + χ₁₃. It is the residual twist among S₄-equivariant lifts after fixing the sign of generator 19.",
+        "theorem": "GATE-SIGN-ACTION.md computes the free lattice index and full Smith quotient separately. Generator 1 detects the residual twist.",
+        "falsifier": "a generator violating the parity identity or another equivariant twist fixing 19",
+        "oracle": ["binary kernel of 36 relations and 24 word actions, exact norm parities, integral Smith forms"],
+        "verdict": "FORCED",
+        "tier": "conditional",
+        "why": "The twist preserves every squared gate. Actual signed traces must come from independent data. The path reflection and spin extension are separate questions.",
+    },
+    "h-gate-action": {
+        "claim": "In the rational completion C acts on the ideal of squared gate logarithms by a computable derivation in I,J,K.",
+        "theorem": "GATE-SIGN-ACTION.md uses the rational graded theorem and a constant 27 by 27 correction matrix of determinant 64.",
+        "falsifier": "a failed gate anchor, relator, or operator substitution back into the original model",
+        "oracle": ["gate_action.py checks all generators and all three derivation images through degree five"],
+        "verdict": "FORCED",
+        "tier": "conditional",
+        "why": "The independent change of coordinates checks finite precision. The rational construction uses ALL-ORDER-ACTION.md.",
     },
     "h-gate-paths": {
         "claim": "At slope 2 three presentation-0 loops realize a free subgroup on the three squared norm-five axes. Their filtered logarithms project to a rational basis in degree one modulo C.",
