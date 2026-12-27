@@ -5,6 +5,14 @@
 > below without first locating the cited certificate. `H` stays OPEN until a certified
 > uniqueness/obstruction; shared finite invariants do **not** identify a universal H.
 
+## 28 Dec 2026 · Recover from seven readings
+
+[Seven-reading proof and verifier](../../scripts/h-reconstruction/results/deck-prime-bridge/SEVEN-READING-RECOVERY.md) · [Inputs and worked repair](../H-OPERATIONS.md)
+
+* Run `PYTHONPATH=src python3 -m pacland.sextant h demo recover`. Labels 1,4,6,7,11,20,26 generate each presentation separately. Seven exact signed group readings in one marking suffice to reconstruct all five via the stored word maps. This is minimal for unrestricted signed representations. Symmetry assumptions can change that count.
+* Fixed plans of 8, 11 or 12 independent word readings detect one error, correct one, or correct one while rejecting two. They require exact full signed values. Seven readings alone cannot detect arbitrary sign errors.
+* `h-seven-readings` replays the generation and error certificates, 118 withheld archived images per starting presentation and synthetic noncommuting cases. The archived images share a calibration. External prime orientation, sign observations, exchange rows and measured order remain separate.
+
 ## 28 Dec 2026 · Sign choices and the action on squared gates
 
 Read [the sign and action certificate](../../scripts/h-reconstruction/results/deck-prime-bridge/GATE-SIGN-ACTION.md) and [the command guide](../H-OPERATIONS.md). Run `PYTHONPATH=src python3 -m pacland.sextant h demo signs` or `h demo gate-action`.

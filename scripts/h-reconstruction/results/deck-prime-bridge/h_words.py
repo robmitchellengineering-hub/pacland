@@ -118,5 +118,6 @@ if __name__=="__main__":
     from gate_paths import gates
     from gate_signs import signs
     from gate_action import gate_action
-    runner = {"signs":signs,"gate-action":gate_action,"gates":gates,"paths":paths,"action":action,"compare":compare,"scan":scan}[sys.argv[1]]
+    from recover_h import recover
+    runner = {"recover":recover,"signs":signs,"gate-action":gate_action,"gates":gates,"paths":paths,"action":action,"compare":compare,"scan":scan}[sys.argv[1]]
     print(json.dumps(runner(**json.load(sys.stdin))))

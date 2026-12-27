@@ -216,10 +216,34 @@ def identify(words, observed=None):
     return dict(result,predictions=predictions,scope="only the supplied candidates and four projections")
 
 
+def recover(payload):
+    """Keep validation values out of the worker that produces predictions."""
+    request = dict(payload)
+    validation = named(request.pop("validation",None))
+    if not set(validation) <= set(named(request.get("queries"))):
+        raise ValueError("validation keys must name requested predictions")
+    expected = {}
+    for key,q in validation.items():
+        if not isinstance(q,list) or len(q)!=4 or any(type(x)!=int for x in q) or not any(q):
+            raise ValueError("validation requires nonzero signed integer quaternion numerators")
+        expected[key] = [x//gcd(*q) for x in q]
+    result = worker("recover",request)
+    if expected:
+        if "predictions" not in result:
+            result["validation"] = dict(status="not_scored",tested=0)
+        else:
+            failed = [k for k,v in expected.items() if v!=result["predictions"][k]]
+            result["validation"] = dict(status="contradicted" if failed else "matched",
+                                        tested=len(expected),failed=failed)
+    return result
+
+
 def run(task, payload):
     """The same JSON protocol is available from Python, files and stdin."""
     if not isinstance(payload,dict):
         raise ValueError("expected a JSON object")
+    if task=="recover":
+        return recover(payload)
     from .h_gate import gate
     handlers = {"gate":gate,"order":order,"identify":identify,"solve":solve,"choose":choose,"boolean":boolean}
     if task in handlers:
@@ -239,6 +263,15 @@ def worker(task,payload):
 
 
 DEMOS = {
+    "recover":{"presentation":0,
+               "readings":{"1":[-1,2,-2,2],"4":[595,354,174,-354],
+                           "6":[31,50,10,14],"7":[9,0,-8,-12],"11":[-7,20,20,16],
+                           "20":[9,12,-8,0],"26":[47,-38,-10,-2]},
+               "queries":{"anchor":{"presentation":0,"word":[19]},
+                          "gate":{"presentation":0,"word":[21,-19]},
+                          "other":{"presentation":10,"word":[19]}},
+               "validation":{"anchor":[17,-4,28,4],"other":[25,-4,-8,20]},
+               "analyze":True},
     "solve":{"M":[[1,1,0],[0,0,1]],"b":[10,3],
              "targets":{"total":[1,1,1],"difference":[1,-1,0]},
              "probes":{"repeat":[1,1,0],"first":[1,0,0]}},
@@ -262,7 +295,7 @@ DEMOS = {
 
 def main(argv):
     parser = argparse.ArgumentParser(prog="sextant h",description=__doc__,
-        epilog="Start with 'h demo identify' for a path reconstruction or 'h demo solve' "
+        epilog="Start with 'h demo recover' for a five-presentation reconstruction or 'h demo solve' "
                "for a property query. Every demo includes a reusable input object. "
                "See docs/H-OPERATIONS.md.")
     parser.add_argument("task",choices=["demo",*DEMOS])
