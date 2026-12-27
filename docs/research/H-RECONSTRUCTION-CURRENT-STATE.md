@@ -5,6 +5,15 @@
 > below without first locating the cited certificate. `H` stays OPEN until a certified
 > uniqueness/obstruction; shared finite invariants do **not** identify a universal H.
 
+## 27 Dec 2026 · Representation classification and recovered compact completion
+
+The [current H handoff](../../scripts/h-reconstruction/results/deck-prime-bridge/H-RECONSTRUCTION-HANDOFF.md) preserves the interrupted session and the preceding certificates. Start with [OBSERVABLE-COMPLETION](../../scripts/h-reconstruction/results/deck-prime-bridge/OBSERVABLE-COMPLETION.md), [LOOP-FORCING](../../scripts/h-reconstruction/results/deck-prime-bridge/LOOP-FORCING.md), [ARITHMETIC-FORCING](../../scripts/h-reconstruction/results/deck-prime-bridge/ARITHMETIC-FORCING.md) and [SIX-DIRECTIONS](../../scripts/h-reconstruction/results/deck-prime-bridge/SIX-DIRECTIONS.md).
+
+* The regular trace-symmetry class is determined globally by the real family, with a single reversal selecting the t=2 projective representation. No specified angle or edge-equivariance hypothesis is needed.
+* Within the prime-shell conditions, minimum height is 17 and the 192 permitted assignments through height 29 give a single rotation orbit. The four triples all have norm 17. An external prime marking is a separate problem.
+* The compact completion for finite 2-group quotients and regular loop representations is the pro-2 completion times one SU(2) per independent regular real slope. Selecting the reversal leaves a single SU(2). The common kernel and arbitrary universal source remain separate issues.
+* Exact Python checks accompany the paper proofs. The final compact-completion checker was recovered and replayed after the interruption. A parallel H branch at 5ff8100e contains a central-lift rank-test specification. No new Lean check, independently marked readings, arbitrary-source uniqueness or Yang–Mills mass-gap claim is made by these results.
+
 ## Round 7 · 26 Dec 2026 — three rows separate the real candidates
 
 Start with [the three-row theorem and observation format](../../scripts/h-reconstruction/results/deck-prime-bridge/THREE-ROW.md). Commits 30b68fac and 9fffd0dc contain the exact selection and completion checks. The [standalone scanner](../../scripts/h-reconstruction/results/deck-prime-bridge/row_probe.py) reads only supplied observations.

@@ -1,4 +1,29 @@
-# H reconstruction · start here after 95f0d0e3
+# H reconstruction · 27 December 2026
+
+## Recovered interrupted session
+
+The prior session completed three commits of exact reconstruction work (1ebc16dc, 3a2fa34e and f0c76da0). Its final compact-completion proof and checker were recovered after the interruption, replayed against the current branch inputs and saved in [OBSERVABLE-COMPLETION.md](OBSERVABLE-COMPLETION.md) and [observable_completion.py](observable_completion.py). No claim is made to have restored the original executor's temporary files.
+
+* [Observable completion](OBSERVABLE-COMPLETION.md) determines the compact object separated by all finite 2-group quotients and all regular loop representations. Every distinct regular real slope gives an independent SU(2) factor. The reversal selects t=2, leaving the pro-2 completion times SU(2). This is a determination under explicit observation and compactness hypotheses.
+* [Loop forcing](LOOP-FORCING.md) classifies every regular signed representation satisfying the specified trace symmetries up to conjugation and sign character. The reversal selects t=2 without imposing numerical angle or edge equivariance. [Six directions](SIX-DIRECTIONS.md) independently checks the fixed-angle model and stores all 36 liftable completions.
+* [Arithmetic forcing](ARITHMETIC-FORCING.md) checks all 192 allowed colourings through norm 29 with independent choices on each of the four triples. All succeed only at A=5, C=13 and each triple=17, in one rotation orbit. Minimal prime height is 17, conditional on the stated parity and face rules. That note also gives local rigidity with two path comparisons.
+
+The historical deck order is recovered. A separate distinct-prime marking still requires a labelled path and an anchor. The common kernel of the pro-2 and all-slope representations remains undetermined. The parallel [central-lift rank test](https://github.com/robmitchellengineering-hub/pacland/blob/5ff8100eded696d8125f8fb87f38cf3a4375e7a1/scripts/h-reconstruction/results/deck-prime-bridge/CENTRAL-LIFT-AUGMENTATION-TEST.md) on research/h-family-kernel-dec27 is a separate executable specification, with no computed rank result in that commit. Do not redo existing certificates.
+
+Replay the new work in this directory:
+
+```sh
+python3 verify.py
+python3 six_directions.py --export | cmp - six_directions.json
+python3 loop_forcing.py
+python3 palette_forcing.py
+python3 local_rigidity.py
+python3 observable_completion.py
+```
+
+The recovered arguments are paper proofs supported by exact Python and SymPy. No new Lean certification or implication for the four-dimensional Yang–Mills spectral gap is claimed.
+
+## Earlier results
 
 27 December 2026 · [Deck recovery and splitting](DECK-ORIGIN-AND-KERNEL.md) · [Residual kernel theorem](RESIDUAL-KERNEL.md) · [Short-word verifier](short_kernel.py) · [All twelve pairs](short_kernel.json)
 
