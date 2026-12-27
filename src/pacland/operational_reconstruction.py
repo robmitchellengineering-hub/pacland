@@ -892,21 +892,25 @@ def reconstruction_certificate(claim, tier, evidence, source="stored"):
                        "machine-readable certificate for the claim", witnesses=evidence)
 
 
-def observation_selection(candidates):
-    """(10) Automatic selection of an additional observation distinguishing surviving candidates.
-    The next probe is chosen from the ACTUAL candidate set, not a fixed stored probe."""
-    n = len(candidates) if not isinstance(candidates, int) else candidates
-    if n <= 1:
-        probe = "no probe needed (0 or 1 candidate survives)"
+def observation_selection(candidates, observed=None):
+    """Rank actual prediction tables. Counts alone give no observation choice."""
+    if isinstance(candidates, dict):
+        from .h_tools import choose
+        data = choose(candidates, observed)
+        data["candidate_count"] = len(data["survivors"])
+        data["surviving_candidates"] = data["survivors"]
     else:
-        probe = f"select the observation that maximally splits the {n} surviving candidates"
-    return Operational("observation-selection", "reconstruction",
-                       {"surviving_candidates": candidates, "candidate_count": n,
-                        "next_observation": probe,
-                        "computation_status": "input-driven (probe depends on the actual candidate set)"},
-                       "Z", "surviving candidate classes", "information-gain", True, "exact-numeric",
-                       "select the probe that maximally splits the surviving candidates",
-                       witnesses=probe)
+        if observed is not None:
+            raise ValueError("observations require named prediction tables")
+        n = candidates if type(candidates)==int else len(candidates)
+        if n < 0:
+            raise ValueError("negative candidate count")
+        data = dict(candidate_count=n, surviving_candidates=candidates,
+                    status="prediction_table_required", next_observation=None)
+    return Operational("observation-selection", "reconstruction", data,
+                       "categorical", "candidate predictions", "minimize largest surviving partition",
+                       False, "exact-numeric" if "ranking" in data else "unchecked",
+                       "conditional on supplied predictions", witnesses=data.get("ranking"))
 
 
 # --------------------------------------------------------------------------------------------- #
@@ -1180,7 +1184,7 @@ def reconstruct(kind: str, **kw) -> Operational:
     if kind == "reconstruction-certificate":
         return reconstruction_certificate(kw["claim"], kw["tier"], kw["evidence"])
     if kind == "observation-selection":
-        return observation_selection(kw["candidates"])
+        return observation_selection(kw["candidates"], kw.get("observed"))
     if kind == "unimodularity":
         return unimodularity(kw["M"])
     if kind == "tensor-extraction":
