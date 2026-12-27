@@ -59,3 +59,20 @@ Scanning primes `p ≡ 1 mod 4` up to 2000 (146 primes):
 
 This is a concrete, falsifiable prediction surface: for any new prime, H predicts the class, the exact
 order, and whether it is maximal; the defect distribution is the arithmetic invariant to study next.
+
+## Generic-order rule (residue class mod 40)
+
+The *generic* (majority) projective order of the golden gate `1+2i` is determined by `p mod 40`:
+
+```text
+(5/p) = −1   p ≡ 13, 17, 33, 37 (mod 40)   →  PGL₂,  order = p−1        (maximal)
+(5/p) = +1   p ≡  9, 29        (mod 40)    →  PSL₂,  order = (p−1)/2    (maximal)
+(5/p) = +1   p ≡  1, 21        (mod 40)    →  PSL₂,  order = (p−1)/4    (defect 2)
+```
+
+The **non-generic** primes (higher defects `3,4,6,7,8,9,10,18,20,21,27,34,60`) are the arithmetic
+"special" ones, governed by the full factorization of `p−1` and the 2-adic/`p`-adic structure of the
+eigenvalue ratio `r = (−3+4s)/5`, `s² = −1`. So the clean, closed part is the mod-40 generic rule;
+the defect refinement is the next number-theory theorem to extract.
+
+Verified over all `146` primes `p ≡ 1 mod 4` up to 2000 (and 3000 in the correlation run).
