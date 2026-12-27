@@ -120,6 +120,113 @@ theorem incidence_degree_sum (d : Fin 4) :
   rw [planesFirst_card, planesSecond_card]
   omega
 
+/- The per-position boundary-hit bounds: position 0/3 hit the same-site plaquettes
+(`planesFirst`/`planesSecond`), positions 1/2 hit the shifted-site plaquettes — each bounded by the
+corresponding plane count via the injectivity of `shiftSite`. -/
+theorem boundary_hit_0_le {L : ℕ} [NeZero L] (l : latticeLinks4 L) :
+    ((Finset.univ : Finset (latticePlaquettes4 L)).filter
+      (fun plaq => plaquetteBoundary plaq 0 = l)).card ≤ (planesFirst l.2).card := by
+  classical
+  refine Finset.card_le_card_of_injOn (fun plaq => plaq.2) ?_ ?_
+  · intro plaq hpin
+    have hb : plaquetteBoundary plaq 0 = l := (Finset.mem_filter.mp hpin).2
+    have hpair : (plaq.1, (planeDirections plaq.2).1) = (l.1, l.2) := by
+      simpa [plaquetteBoundary, boundaryLinks] using hb
+    simpa [planesFirst] using (Prod.ext_iff.mp hpair).2
+  · intro plaq hpin plaq' hqin h
+    have hb : plaquetteBoundary plaq 0 = l := (Finset.mem_filter.mp hpin).2
+    have hb' : plaquetteBoundary plaq' 0 = l := (Finset.mem_filter.mp hqin).2
+    have hp' : (plaq.1, (planeDirections plaq.2).1) = (l.1, l.2) := by
+      simpa [plaquetteBoundary, boundaryLinks] using hb
+    have hq' : (plaq'.1, (planeDirections plaq'.2).1) = (l.1, l.2) := by
+      simpa [plaquetteBoundary, boundaryLinks] using hb'
+    apply Prod.ext
+    · rw [congrArg Prod.fst hp', congrArg Prod.fst hq']
+    · exact h
+
+theorem boundary_hit_3_le {L : ℕ} [NeZero L] (l : latticeLinks4 L) :
+    ((Finset.univ : Finset (latticePlaquettes4 L)).filter
+      (fun plaq => plaquetteBoundary plaq 3 = l)).card ≤ (planesSecond l.2).card := by
+  classical
+  refine Finset.card_le_card_of_injOn (fun plaq => plaq.2) ?_ ?_
+  · intro plaq hpin
+    have hb : plaquetteBoundary plaq 3 = l := (Finset.mem_filter.mp hpin).2
+    have hpair : (plaq.1, (planeDirections plaq.2).2) = (l.1, l.2) := by
+      simpa [plaquetteBoundary, boundaryLinks] using hb
+    simpa [planesSecond] using (Prod.ext_iff.mp hpair).2
+  · intro plaq hpin plaq' hqin h
+    have hb : plaquetteBoundary plaq 3 = l := (Finset.mem_filter.mp hpin).2
+    have hb' : plaquetteBoundary plaq' 3 = l := (Finset.mem_filter.mp hqin).2
+    have hp' : (plaq.1, (planeDirections plaq.2).2) = (l.1, l.2) := by
+      simpa [plaquetteBoundary, boundaryLinks] using hb
+    have hq' : (plaq'.1, (planeDirections plaq'.2).2) = (l.1, l.2) := by
+      simpa [plaquetteBoundary, boundaryLinks] using hb'
+    apply Prod.ext
+    · rw [congrArg Prod.fst hp', congrArg Prod.fst hq']
+    · exact h
+
+theorem boundary_hit_1_le {L : ℕ} [NeZero L] (l : latticeLinks4 L) :
+    ((Finset.univ : Finset (latticePlaquettes4 L)).filter
+      (fun plaq => plaquetteBoundary plaq 1 = l)).card ≤ (planesSecond l.2).card := by
+  classical
+  refine Finset.card_le_card_of_injOn (fun plaq => plaq.2) ?_ ?_
+  · intro plaq hpin
+    have hb : plaquetteBoundary plaq 1 = l := (Finset.mem_filter.mp hpin).2
+    have hpair : (shiftSite plaq.1 (planeDirections plaq.2).1, (planeDirections plaq.2).2) = (l.1, l.2) := by
+      simpa [plaquetteBoundary, boundaryLinks] using hb
+    simpa [planesSecond] using (Prod.ext_iff.mp hpair).2
+  · intro plaq hpin plaq' hqin h
+    have hb : plaquetteBoundary plaq 1 = l := (Finset.mem_filter.mp hpin).2
+    have hb' : plaquetteBoundary plaq' 1 = l := (Finset.mem_filter.mp hqin).2
+    have hp' : (shiftSite plaq.1 (planeDirections plaq.2).1, (planeDirections plaq.2).2) = (l.1, l.2) := by
+      simpa [plaquetteBoundary, boundaryLinks] using hb
+    have hq' : (shiftSite plaq'.1 (planeDirections plaq'.2).1, (planeDirections plaq'.2).2) = (l.1, l.2) := by
+      simpa [plaquetteBoundary, boundaryLinks] using hb'
+    have hsite1 : shiftSite plaq.1 (planeDirections plaq.2).1 = l.1 := by
+      simpa using (Prod.ext_iff.mp hp').1
+    have hsite2 : shiftSite plaq'.1 (planeDirections plaq'.2).1 = l.1 := by
+      simpa using (Prod.ext_iff.mp hq').1
+    have hsite : shiftSite plaq.1 (planeDirections plaq.2).1 = shiftSite plaq'.1 (planeDirections plaq'.2).1 := by
+      rw [hsite1, hsite2]
+    have hdir : (planeDirections plaq.2).1 = (planeDirections plaq'.2).1 := by simp [h]
+    have hp1eq : plaq.1 = plaq'.1 := by
+      apply shiftSite_injective (planeDirections plaq.2).1
+      simpa [← hdir] using hsite
+    apply Prod.ext
+    · exact hp1eq
+    · exact h
+
+theorem boundary_hit_2_le {L : ℕ} [NeZero L] (l : latticeLinks4 L) :
+    ((Finset.univ : Finset (latticePlaquettes4 L)).filter
+      (fun plaq => plaquetteBoundary plaq 2 = l)).card ≤ (planesFirst l.2).card := by
+  classical
+  refine Finset.card_le_card_of_injOn (fun plaq => plaq.2) ?_ ?_
+  · intro plaq hpin
+    have hb : plaquetteBoundary plaq 2 = l := (Finset.mem_filter.mp hpin).2
+    have hpair : (shiftSite plaq.1 (planeDirections plaq.2).2, (planeDirections plaq.2).1) = (l.1, l.2) := by
+      simpa [plaquetteBoundary, boundaryLinks] using hb
+    simpa [planesFirst] using (Prod.ext_iff.mp hpair).2
+  · intro plaq hpin plaq' hqin h
+    have hb : plaquetteBoundary plaq 2 = l := (Finset.mem_filter.mp hpin).2
+    have hb' : plaquetteBoundary plaq' 2 = l := (Finset.mem_filter.mp hqin).2
+    have hp' : (shiftSite plaq.1 (planeDirections plaq.2).2, (planeDirections plaq.2).1) = (l.1, l.2) := by
+      simpa [plaquetteBoundary, boundaryLinks] using hb
+    have hq' : (shiftSite plaq'.1 (planeDirections plaq'.2).2, (planeDirections plaq'.2).1) = (l.1, l.2) := by
+      simpa [plaquetteBoundary, boundaryLinks] using hb'
+    have hsite1 : shiftSite plaq.1 (planeDirections plaq.2).2 = l.1 := by
+      simpa using (Prod.ext_iff.mp hp').1
+    have hsite2 : shiftSite plaq'.1 (planeDirections plaq'.2).2 = l.1 := by
+      simpa using (Prod.ext_iff.mp hq').1
+    have hsite : shiftSite plaq.1 (planeDirections plaq.2).2 = shiftSite plaq'.1 (planeDirections plaq'.2).2 := by
+      rw [hsite1, hsite2]
+    have hdir : (planeDirections plaq.2).2 = (planeDirections plaq'.2).2 := by simp [h]
+    have hp1eq : plaq.1 = plaq'.1 := by
+      apply shiftSite_injective (planeDirections plaq.2).2
+      simpa [← hdir] using hsite
+    apply Prod.ext
+    · exact hp1eq
+    · exact h
+
 end QM.SunReplica
 
 #print axioms QM.SunReplica.replica_ratio_suN
@@ -127,3 +234,4 @@ end QM.SunReplica
 #print axioms QM.SunReplica.planesThrough_card
 #print axioms QM.SunReplica.incidence_degree_sum
 #print axioms QM.SunReplica.shiftSite_injective
+#print axioms QM.SunReplica.boundary_hit_1_le
