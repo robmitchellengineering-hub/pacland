@@ -36,6 +36,8 @@ REPLAYS = {
     "h-free-corank": "free_corank_certificate.py",
     "h-graded-free": "graded_rank_exact.py",
     "h-golden-gate": "golden_gate_predictor.py",
+    "h-mobius-inversion": "operational_engine.py",
+    "h-selective-nilpotence": "operational_engine.py",
 }
 
 
@@ -61,6 +63,7 @@ _EXPECTED = {
     "free_corank_certificate.py": "35/35 binary planes excluded for lifts with coordinates lifting to Z/4.",
     "graded_rank_exact.py": "(19, 26, 27, 28) (11268, 1360) [3, 27, 162, 822] [13, 40, 121, 364] [3, 8, 18, 48]",
     "golden_gate_predictor.py": "RESULT: PASS all calibrated primes",
+    "operational_engine.py": "PASS selective-nilpotence: C2xC4 cohomology distinguishes x1^2 x2 from x1 x2^2",
 }
 
 
@@ -394,6 +397,24 @@ H_RECONSTRUCTION_CLAIMS: dict[str, dict] = {
         "verdict": "FORCED",
         "tier": "identity",
         "why": "the determinant of the reduced golden gate is 5 mod p, so (5/p) selects PGL2 vs PSL2 and the ratio's order is exact — the Sarnak Golden Gates arithmetic (GOLDEN-GATES-ANCHOR.md).",
+    },
+    "h-mobius-inversion": {
+        "claim": "the Boolean Möbius inversion probe count is optimal: 26/42/64 probes for n=5/6/7 at degree 3",
+        "theorem": "operational_engine.py + OperationalKnowledge.lean: the Boolean Möbius inversion gives the minimal probe count, matching commit ebd9187",
+        "falsifier": "a smaller probe count achieving full observation at degree 3",
+        "oracle": ["exact Möbius inversion + probe enumeration"],
+        "verdict": "FORCED",
+        "tier": "lemma",
+        "why": "the operational engine's probe-count optimality (knowledge criterion: row-space properties are the exactly-determined ones).",
+    },
+    "h-selective-nilpotence": {
+        "claim": "selective nilpotence tomography: C₂×C₄ cohomology distinguishes x₁²x₂ from x₁x₂²",
+        "theorem": "operational_engine.py: the two assignments are distinguished by their nilpotent cohomology signature",
+        "falsifier": "an assignment making x₁²x₂ and x₁x₂² cohomologically indistinguishable",
+        "oracle": ["exact C₂×C₄ cohomology"],
+        "verdict": "FORCED",
+        "tier": "lemma",
+        "why": "the operational engine's selective nilpotence capability (the 'how to use H' side: recover hidden commuting algebras).",
     },
     "universal-h": {
         "claim": "the hidden object H is uniquely identified (Level C: H = SL₁((−1,−1)) ≅ SU(2))",
