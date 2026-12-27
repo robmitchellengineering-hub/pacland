@@ -185,6 +185,32 @@ theorem replica_ratio_bound (N β : ℝ) (hβ : 0 ≤ β)
       _ ≤ Real.exp (β * xU) * Real.exp (β * xV) := hexp_low
   exact (le_div_iff₀ hden_pos).mpr hgoal
 
+/-- **The abstract path-count bound (the counting argument).** A chain sequence with root count
+`chains 1 ≤ R` (the first plaquette, chosen from ≤ |A| links × L plaquettes each) and branching
+recurrence `chains (n+1) ≤ chains n · B` (each plaquette leaves via ≤ P−1 links, each entering
+≤ L−1 further plaquettes) satisfies `chains n ≤ R · B^(n−1)` for `n ≥ 1`. Instantiating
+`R = 6|A|` and `B = (4−1)(6−1) = 15` gives the SUN-REPLICA-GAP bound `6|A|·15^(d−1)`. -/
+theorem chain_count_bound (R B : ℕ) (chains : ℕ → ℕ)
+    (h1 : chains 1 ≤ R) (hrec : ∀ n, chains (n + 1) ≤ chains n * B) (n : ℕ) (hn : 0 < n) :
+    chains n ≤ R * B ^ (n - 1) := by
+  induction n with
+  | zero => exact (Nat.not_lt_zero 0 hn).elim
+  | succ n ih =>
+      cases n with
+      | zero => simpa using h1
+      | succ m =>
+          have hn' : 0 < m + 1 := Nat.succ_pos m
+          have hih := ih hn'
+          calc
+            chains (m + 2) ≤ chains (m + 1) * B := hrec (m + 1)
+            _ ≤ (R * B ^ m) * B := Nat.mul_le_mul_right B hih
+            _ = R * B ^ (m + 1) := by rw [pow_succ]; ac_rfl
+
+/-- **The incidence branching.** Each link is on ≤ 6 plaquettes and each plaquette has ≤ 4 links,
+so a chain leaves a plaquette via ≤ 3 of its 4 links, each entering ≤ 5 further plaquettes (6−1):
+the branching factor is `(4−1)·(6−1) = 15` — the `15` in `q = 15p`. -/
+theorem replica_branching : (4 - 1) * (6 - 1) = 15 := by norm_num
+
 end QM.SunReplica
 
 #print axioms QM.SunReplica.replicaQ_lt_one_iff
@@ -195,3 +221,4 @@ end QM.SunReplica
 #print axioms QM.SunReplica.replicaDelta_pos_lt_one
 #print axioms QM.SunReplica.margin_of_covariance
 #print axioms QM.SunReplica.replica_ratio_bound
+#print axioms QM.SunReplica.chain_count_bound
