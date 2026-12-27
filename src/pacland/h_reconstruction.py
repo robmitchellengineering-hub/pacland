@@ -35,6 +35,7 @@ REPLAYS = {
     "h-central-lift": "direct_cubic_witness.py",
     "h-free-corank": "free_corank_certificate.py",
     "h-graded-free": "graded_rank_exact.py",
+    "h-non-inner-derivation": "verify_action.py",
     "h-golden-gate": "golden_gate_predictor.py",
     "h-mobius-inversion": "operational_engine.py",
     "h-selective-nilpotence": "operational_engine.py",
@@ -42,6 +43,7 @@ REPLAYS = {
 
 
 _EXPECTED = {
+    "verify_action.py": "PASS all 36 relators through degree 5, cubic rows XYZ and commuting pair",
     "three_row.py": "PASS 24 calibrated witnesses, three unsigned exchange rows select t=2",
     "intrinsic_deck.py": "PASS characteristic deck quotient from unmarked GAP relations in all five groups",
     "path_deck.py": "PASS optimal three extra bits for ordered quaternion paths",
@@ -373,21 +375,21 @@ H_RECONSTRUCTION_CLAIMS: dict[str, dict] = {
     },
     "h-graded-free": {
         "claim": "gr(G)⊗ℚ = ℚ·c ⊕ Lie(X,Y,Z), the free Lie algebra on three generators plus a graded-central direction",
-        "theorem": "graded_rank_exact.py: graded dims 4,3,8,18,48 through degree 5 (free-Lie bracket dims 3,8,18,48); H-FILTERED-IDENTIFICATION.md proves all-order freeness by Jacobi + centrality of c",
+        "theorem": "graded_rank_exact.py: graded dims 4,3,8,18,48 through degree 5 (free-Lie bracket dims 3,8,18,48); ALL-ORDER-ACTION.md gives a separate paper proof by cube identities, elimination and mutually inverse maps",
         "falsifier": "a nonzero Lie relation among X,Y,Z at any degree",
         "oracle": ["exact sparse degree-lex echelon reduction"],
         "verdict": "FORCED",
         "tier": "conditional",
-        "why": "graded freeness holds to all orders by the Jacobi identity; the filtered object is nonetheless semidirect, not direct.",
+        "why": "Jacobi gives centrality. Freeness needs the reverse map in the rational completion. This replay checks ranks through degree five only.",
     },
     "h-non-inner-derivation": {
-        "claim": "the radical C acts on F̂ by the non-inner derivation D = ½·ad(C²), so the filtered Lie algebra is F̂ ⋊ ℚC",
-        "theorem": "NON-INNER-DERIVATION.md: D(g) = ½[g, C²] for g = X,Y,Z, with C² the symmetric non-Lie square; obstruction class in Der₂(F)/ad(F₂), dim 21",
-        "falsifier": "a degree-2 Lie element b with ad(b) = D (an inner derivation)",
-        "oracle": ["exact logarithmic coordinates + primitive rank 3→4"],
+        "claim": "In the rational filtered model, D is ad(C) restricted to the free ideal and has non-inner cubic leading term D₂",
+        "theorem": "NON-INNER-DERIVATION.md and ALL-ORDER-ACTION.md §4 give coefficient 1 on the tensor word XXZ in D₂(Y)",
+        "falsifier": "a degree-2 Lie element b with ad(b) = D₂ on the free ideal",
+        "oracle": ["verify_action.py checks all three cubic rows and all 36 relators through degree five"],
         "verdict": "FORCED",
         "tier": "conditional",
-        "why": "C² is not a Lie element, so D is not inner; the filtered object is the semidirect product, not a direct product.",
+        "why": "Every tensor word in [b,Y] contains Y. The XXZ coefficient therefore rules out any such b.",
     },
     "h-golden-gate": {
         "claim": "H's prime dynamics is the Golden Gates construction: the golden gate 1+2i (norm 5) reduces mod p to PGL2 or PSL2 selected by the Legendre symbol (5/p), with a computable projective order",
