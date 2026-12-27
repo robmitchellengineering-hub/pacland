@@ -249,6 +249,20 @@ theorem strict_score_pos {V : Type*} [NormedAddCommGroup V] [InnerProductSpace �
     nlinarith [hcov]
   nlinarith [hmargin, mul_nonneg (by norm_num : 0 ≤ (4 : ℝ)) (mul_nonneg hδ (sq_nonneg ‖a‖))]
 
+/-- **The strict covariance from the strict swap bound.** The strict two-copy swap bound
+`|Σ(F u − F v)(H u − H v)| < C·q^n` transports (via `finite_covariance`) to the strict covariance
+`|card·ΣFH − ΣF·ΣH| < C·q^n/2` — the strict version of `covariance_bound_of_swap`. This is the input
+that, with the strict margin `⟨f,g⟩ < q‖f‖²`, feeds `strict_score_pos` and hence `eventual_pass`. -/
+theorem strict_covariance_of_swap {X : Type*} [Fintype X] (C q : ℝ) (n : ℕ) (F H : X → ℝ)
+    (hbound : |∑ u : X, ∑ v : X, (F u - F v) * (H u - H v)| < C * q ^ n) :
+    |(Fintype.card X : ℝ) * (∑ x, F x * H x) - (∑ x, F x) * (∑ x, H x)| < C * q ^ n / 2 := by
+  have h := finite_covariance F H
+  rw [h] at hbound
+  rw [abs_mul] at hbound
+  norm_num at hbound
+  nlinarith
+
+
 end QM.SunReplica
 
 #print axioms QM.SunReplica.replicaQ_lt_one_iff
@@ -262,3 +276,4 @@ end QM.SunReplica
 #print axioms QM.SunReplica.chain_count_bound
 #print axioms QM.SunReplica.score_pass_of_covariance
 #print axioms QM.SunReplica.strict_score_pos
+#print axioms QM.SunReplica.strict_covariance_of_swap
