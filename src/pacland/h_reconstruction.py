@@ -36,6 +36,8 @@ REPLAYS = {
     "h-free-corank": "free_corank_certificate.py",
     "h-graded-free": "graded_rank_exact.py",
     "h-non-inner-derivation": "verify_action.py",
+    "h-gate-paths": "gate_paths.py",
+    "h-gate-mod20": "verify_gate_mod20.py",
     "h-golden-gate": "golden_gate_predictor.py",
     "h-mobius-inversion": "operational_engine.py",
     "h-selective-nilpotence": "operational_engine.py",
@@ -43,6 +45,8 @@ REPLAYS = {
 
 
 _EXPECTED = {
+    "gate_paths.py": "PASS three squared axes, determinant 2, 25 norm parities and 937 signed round trips",
+    "verify_gate_mod20.py": "PASS cyclotomic identities, eight residue classes and 1227 prime checks through 10000",
     "verify_action.py": "PASS all 36 relators through degree 5, cubic rows XYZ and commuting pair",
     "three_row.py": "PASS 24 calibrated witnesses, three unsigned exchange rows select t=2",
     "intrinsic_deck.py": "PASS characteristic deck quotient from unmarked GAP relations in all five groups",
@@ -391,14 +395,32 @@ H_RECONSTRUCTION_CLAIMS: dict[str, dict] = {
         "tier": "conditional",
         "why": "Every tensor word in [b,Y] contains Y. The XXZ coefficient therefore rules out any such b.",
     },
+    "h-gate-paths": {
+        "claim": "At slope 2 three presentation-0 loops realize a free subgroup on the three squared norm-five axes. Their filtered logarithms project to a rational basis in degree one modulo C.",
+        "theorem": "SQUARED-GATE-PATHS.md gives a mod-five proof of freeness and a rational change of filtered generators using ALL-ORDER-ACTION.md.",
+        "falsifier": "a reduced nonempty scalar word, a different image on replay, or a singular projected chart",
+        "oracle": ["36 relators, 25 generator norm parities, degree-one coordinates and inverse decoding through four letters"],
+        "verdict": "FORCED",
+        "tier": "conditional",
+        "why": "The shared subgroup has two realizations. This gives no identification of the entire rational completion with the compact group.",
+    },
+    "h-gate-mod20": {
+        "claim": "For the fixed norm-five gate at odd primes p other than 5, the defect is even exactly at p ≡ 1 or 19 mod 20.",
+        "theorem": "GOLDEN-GATE-MOD20.md derives the complete quartic symbol by Frobenius on fifth roots of unity. The reference order is N or N/2 according to the square class, with N = p−1 or p+1 in the split or nonsplit case.",
+        "falsifier": "a prime in scope whose first projective return contradicts the predicted defect parity",
+        "oracle": ["exact cyclotomic reductions and direct scalar returns through p=10000"],
+        "verdict": "FORCED",
+        "tier": "identity",
+        "why": "A fourth power has order dividing N/4. The residue alone leaves the precise order open. The all-prime proof is on paper.",
+    },
     "h-golden-gate": {
-        "claim": "H's prime dynamics is the Golden Gates construction: the golden gate 1+2i (norm 5) reduces mod p to PGL2 or PSL2 selected by the Legendre symbol (5/p), with a computable projective order",
-        "theorem": "golden_gate_predictor.py: (5/p)=−1 ⇒ PGL2, +1 ⇒ PSL2; the eigenvalue ratio (1+2s)/(1−2s) mod p gives the exact projective order (12/16/14 at 13/17/29, then 36/10/52/15/24 at 37/41/53/61/73)",
+        "claim": "For primes p ≡ 1 mod 4 other than 5, the projective class of 1+2i lies in PSL₂ exactly when (5/p)=+1. Its order is computable from the eigenvalue ratio.",
+        "theorem": "golden_gate_predictor.py uses the determinant square class. The eigenvalue ratio (1+2s)/(1−2s) mod p gives the exact projective order (12/16/14 at 13/17/29, then 36/10/52/15/24 at 37/41/53/61/73)",
         "falsifier": "a prime where the predicted class or order disagrees with the direct reduction",
         "oracle": ["exact Legendre symbols + modular eigenvalue ratio"],
         "verdict": "FORCED",
         "tier": "identity",
-        "why": "the determinant of the reduced golden gate is 5 mod p, so (5/p) selects PGL2 vs PSL2 and the ratio's order is exact — the Sarnak Golden Gates arithmetic (GOLDEN-GATES-ANCHOR.md).",
+        "why": "The determinant distinguishes the two cosets. Full generation requires a separate argument.",
     },
     "h-mobius-inversion": {
         "claim": "the Boolean Möbius inversion probe count is optimal: 26/42/64 probes for n=5/6/7 at degree 3",

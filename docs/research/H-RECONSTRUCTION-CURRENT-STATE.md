@@ -5,6 +5,12 @@
 > below without first locating the cited certificate. `H` stays OPEN until a certified
 > uniqueness/obstruction; shared finite invariants do **not** identify a universal H.
 
+## 28 Dec 2026 · Exact quartic law and three squared gate paths
+
+* [Mod-20 proof](../../scripts/h-reconstruction/results/deck-prime-bridge/GOLDEN-GATE-MOD20.md). For the norm-five move, the defect is even exactly at ±1 modulo 20, or 1 on the split domain. Exact orders require more data. Run `sextant verify h-gate-mod20`.
+* [Squared gate subgroup](../../scripts/h-reconstruction/results/deck-prime-bridge/SQUARED-GATE-PATHS.md). The three explicit based loops generate a free subgroup at slope 2 and a rational filtered chart of determinant 2 modulo C. This is a subgroup result, compatible with free corank one. The norm parity obstruction excludes individual norm-five axes from the based image.
+* Try `python3 -m pacland.sextant h demo gate` and `python3 -m pacland.sextant h demo gates` with PYTHONPATH=src. The decoder keeps the central sign separate. The independent readings and the external choice of marking remain open. No universal identification follows from these calculations.
+
 ## 28 Dec 2026 · Query H with Sextant
 
 Start with [H operations](../H-OPERATIONS.md). Run `PYTHONPATH=src python3 -m pacland.sextant h demo identify` from the repository root. Supply named paths, consume observations and select the next separating measurement. The example leaves two paths at deck 8 and separates them at slope 3. The comparison also gives a degree-two witness.
