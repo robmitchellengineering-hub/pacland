@@ -57,6 +57,41 @@ theorem plaquette_boundary_card_le_four {L : ℕ} [NeZero L] (p : latticePlaquet
     Finset.card_image_le
   simpa [Fintype.card_fin] using h
 
+/-- A link `l` is on a plaquette `p` if it is one of the four boundary links. -/
+def linkOnPlaquette {L : ℕ} [NeZero L] (l : latticeLinks4 L) (p : latticePlaquettes4 L) : Prop :=
+  ∃ i : Fin 4, plaquetteBoundary p i = l
+
+/-- The set of planes (`Fin 6`) containing a given direction `d`. -/
+def planesThrough (d : Fin 4) : Finset (Fin 6) :=
+  Finset.univ.filter (fun plane => let (μ, ν) := planeDirections plane; μ = d ∨ ν = d)
+
+/-- **Each direction lies in exactly 3 of the 6 planes** (the 3 coordinate planes through it) — the
+`3` in the incidence count `2(d−1) = 2·3 = 6`. -/
+theorem planesThrough_card (d : Fin 4) : (planesThrough d).card = 3 := by
+  unfold planesThrough
+  fin_cases d <;> native_decide
+
+/-- **A link is only on plaquettes whose plane contains its direction.** If `(s,d)` is a boundary of
+`(s', plane)`, then `planeDirections plane = (d, ·)` or `(·, d)` — every boundary position has the
+link's direction as one of the plane's two directions. -/
+theorem linkOnPlaquette_plane_mem {L : ℕ} [NeZero L] (l : latticeLinks4 L) (p : latticePlaquettes4 L)
+    (h : linkOnPlaquette l p) : p.2 ∈ planesThrough l.2 := by
+  rcases h with ⟨i, hi⟩
+  unfold planesThrough
+  simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+  have hdir : (boundaryLinks p.1 (planeDirections p.2).1 (planeDirections p.2).2 i).2 =
+      (planeDirections p.2).1 ∨ (boundaryLinks p.1 (planeDirections p.2).1 (planeDirections p.2).2 i).2 =
+      (planeDirections p.2).2 := by
+    fin_cases i <;> simp [boundaryLinks]
+  have hbl : boundaryLinks p.1 (planeDirections p.2).1 (planeDirections p.2).2 i = l := by
+    simpa [plaquetteBoundary] using hi
+  have hsecond : l.2 = (planeDirections p.2).1 ∨ l.2 = (planeDirections p.2).2 := by
+    rw [hbl] at hdir
+    exact hdir
+  simpa [eq_comm] using hsecond
+
 end QM.SunReplica
 
 #print axioms QM.SunReplica.replica_ratio_suN
+#print axioms QM.SunReplica.linkOnPlaquette_plane_mem
+#print axioms QM.SunReplica.planesThrough_card
