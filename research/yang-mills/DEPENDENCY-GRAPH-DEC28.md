@@ -181,3 +181,32 @@ on the actual coupled transfer gap). The smallest new result is therefore one co
 either the marked-set involution (replica), the isometry `U` (heat), or the exact return certificate
 (direct). The reconciliation's remaining task is to pick one and close it against `SunCoupledBridge.law`
 and the periodic return implementations, not to add another abstract lemma.
+
+## Round-4 — the precise smallest-new-result for the replica route (the partial-swap involution)
+
+The discharge of A1 by the replica route reduces to one concrete theorem (everything else is `0 sorry`).
+State it on the coupled law `μ = QM.SunCoupled.law`, two supports `A` (for F) and `B` (for H), and the
+marked set `M = {(U,V) | some marked-chain component meets both A and B}`:
+
+```
+theorem concrete_swap_support
+    (ι : (Field N L × Field N L) ≃ (Field N L × Field N L))
+    (hιmeas : Measurable ι) (hpreserve : μ.map ι = μ)   -- ι is the partial exchange U↔V on A's components
+    (hflip : ∀ (U,V) ∉ M,   (F (ι (U,V)).1 − F (ι (U,V)).2) = −(F U − F V)
+                         ∧  (H (ι (U,V)).1 − H (ι (U,V)).2) =   (H U − H V)) :
+    |∫∫ (F u − F v)(H u − H v) ∂(μ ⊗ μ)| = |∫∫ over M (F u − F v)(H u − H v) ∂(μ ⊗ μ)|
+```
+
+The only genuinely new content is `ι` itself — the **component exchange** of §2: join the boundary links
+of every marked plaquette into connected components (unused links = singletons); if no component meets
+both A and B, swap the two copies on every component meeting A. The measure-preservation `hpreserve` is
+`prod_measure_swap_self` composed with the component permutation; the sign flip `hflip` is the pointwise
+fact that F's support lies in the swapped components and H's support does not. This is the single
+un-discharged lemma of the replica route; the heat route's analog is the isometry `U` + Dirichlet bound,
+and the direct route's analog is an executed exact return certificate.
+
+**Reconciliation status:** the search is exhaustive and the obligation is now stated as a single named
+lemma. The reconciliation phase (dependency graph + witness inventory + modewise-heat fix location) is
+complete; the discharge phase (prove `concrete_swap_support` or its heat/direct analog) is the remaining
+work, and it is a genuine construction, not a missing search. The final theorem and the paper remain
+gated on it.
