@@ -60,6 +60,18 @@ theorem replicaQ_lt_one_iff (N : ℕ) (hN : 0 < N) (β : ℝ) :
       (hlogiff (-4 * (N : ℝ) * |β|)).mp hlog
     nlinarith [he]
 
+/-- **The geometric majorant.** In the strict-contraction range `0 < |β| < log(15/14)/(4N)`, the
+branching ratio `q = replicaQ N β` satisfies `0 < q < 1`, so the marked-chain geometric series sums
+to `(1 − q)⁻¹` — the volume-uniform majorant of the union bound in the replica cancellation. -/
+theorem replicaQ_geometric_sum (N : ℕ) (hN : 0 < N) (β : ℝ)
+    (hβpos : 0 < |β|) (hβlt : |β| < Real.log (15 / 14) / (4 * (N : ℝ))) :
+    ∑' d : ℕ, replicaQ N β ^ d = (1 - replicaQ N β)⁻¹ := by
+  have hqpos : 0 < replicaQ N β := replicaQ_pos N hN β hβpos
+  have hqlt : replicaQ N β < 1 := (replicaQ_lt_one_iff N hN β).mpr hβlt
+  have habs : |replicaQ N β| < 1 := by
+    rwa [abs_of_pos hqpos]
+  exact tsum_geometric_of_abs_lt_one habs
+
 end QM.SunReplica
 
 #print axioms QM.SunReplica.replicaQ_lt_one_iff
