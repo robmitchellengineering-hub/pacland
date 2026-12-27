@@ -115,5 +115,6 @@ def scan(rows):
 if __name__=="__main__":
     if not __debug__:
         raise SystemExit("run with assertions enabled")
-    runner = {"paths":paths,"action":action,"compare":compare,"scan":scan}[sys.argv[1]]
+    from gate_paths import gates
+    runner = {"gates":gates,"paths":paths,"action":action,"compare":compare,"scan":scan}[sys.argv[1]]
     print(json.dumps(runner(**json.load(sys.stdin))))
