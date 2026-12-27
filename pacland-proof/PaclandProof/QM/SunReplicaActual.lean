@@ -298,6 +298,38 @@ theorem prod_measure_swap_self {X : Type*} [MeasurableSpace X] (μ : Measure X) 
     (μ.prod μ).map Prod.swap = μ.prod μ := by
   simpa using (MeasureTheory.Measure.prod_swap (μ := μ) (ν := μ))
 
+/-- **The first-coordinate projection integral.** For a probability measure `μ`, integrating a
+function of only the first coordinate against the product measure gives the same value: the second
+factor contributes `μ Set.univ = 1`. Computed via `integral_prod_mul` with the constant `1`. -/
+lemma integral_first_coord {X : Type*} [MeasurableSpace X] (μ : Measure X) [IsProbabilityMeasure μ]
+    (g : X → ℝ) (hg : Integrable g μ) :
+    ∫ p : X × X, g p.1 ∂(μ.prod μ) = ∫ x, g x ∂μ := by
+  have h := MeasureTheory.integral_prod_mul (μ := μ) (ν := μ) g (fun _ : X => (1 : ℝ))
+  have h1 : (∫ x : X, (1 : ℝ) ∂μ) = 1 := by
+    rw [MeasureTheory.integral_const]
+    have hμ : (μ Set.univ).toReal = 1 := by rw [MeasureTheory.measure_univ]; simp
+    simp [hμ]
+  calc
+    ∫ p : X × X, g p.1 ∂(μ.prod μ)
+        = ∫ p : X × X, g p.1 * (1 : ℝ) ∂(μ.prod μ) := by simp
+    _ = (∫ x : X, g x ∂μ) * (∫ x : X, (1 : ℝ) ∂μ) := h
+    _ = ∫ x : X, g x ∂μ := by rw [h1]; simp
+
+/-- **The second-coordinate projection integral.** Dual of `integral_first_coord`. -/
+lemma integral_second_coord {X : Type*} [MeasurableSpace X] (μ : Measure X) [IsProbabilityMeasure μ]
+    (g : X → ℝ) (hg : Integrable g μ) :
+    ∫ p : X × X, g p.2 ∂(μ.prod μ) = ∫ x, g x ∂μ := by
+  have h := MeasureTheory.integral_prod_mul (μ := μ) (ν := μ) (fun _ : X => (1 : ℝ)) g
+  have h1 : (∫ x : X, (1 : ℝ) ∂μ) = 1 := by
+    rw [MeasureTheory.integral_const]
+    have hμ : (μ Set.univ).toReal = 1 := by rw [MeasureTheory.measure_univ]; simp
+    simp [hμ]
+  calc
+    ∫ p : X × X, g p.2 ∂(μ.prod μ)
+        = ∫ p : X × X, (1 : ℝ) * g p.2 ∂(μ.prod μ) := by simp
+    _ = (∫ x : X, (1 : ℝ) ∂μ) * (∫ x : X, g x ∂μ) := h
+    _ = ∫ x : X, g x ∂μ := by rw [h1]; simp
+
 end QM.SunReplica
 
 #print axioms QM.SunReplica.replica_ratio_suN
@@ -308,3 +340,4 @@ end QM.SunReplica
 #print axioms QM.SunReplica.boundary_hit_1_le
 #print axioms QM.SunReplica.link_on_plaquette_card_le_six
 #print axioms QM.SunReplica.prod_measure_swap_self
+#print axioms QM.SunReplica.integral_first_coord
