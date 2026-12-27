@@ -14,6 +14,18 @@ The [current H handoff](../../scripts/h-reconstruction/results/deck-prime-bridge
 * The compact completion for finite 2-group quotients and regular loop representations is the pro-2 completion times one SU(2) per independent regular real slope. Selecting the reversal leaves a single SU(2). The common kernel and arbitrary universal source remain separate issues.
 * Exact Python checks accompany the paper proofs. The final compact-completion checker was recovered and replayed after the interruption. A parallel H branch at 5ff8100e contains a central-lift rank-test specification. No new Lean check, independently marked readings, arbitrary-source uniqueness or Yang–Mills mass-gap claim is made by these results.
 
+## Round 9 · 27 Dec 2026 — filtered identification: F̂ ⋊ ℚC, no central lift, free corank one
+
+Start with [H-FILTERED-IDENTIFICATION](../../scripts/h-reconstruction/results/deck-prime-bridge/H-FILTERED-IDENTIFICATION.md), [NON-INNER-DERIVATION](../../scripts/h-reconstruction/results/deck-prime-bridge/NON-INNER-DERIVATION.md), [CENTRAL-LIFT-RESULT](../../scripts/h-reconstruction/results/deck-prime-bridge/CENTRAL-LIFT-RESULT.md) and [FREE-CORANK-ONE](../../scripts/h-reconstruction/results/deck-prime-bridge/FREE-CORANK-ONE.md). The central-lift computation (`c8e2b70b`) is replayed: `central_lift_exact.py` (324×80 rational R, MATCH), `direct_cubic_witness.py` (36/36, `[C,Y]=W≠0`), `free_corank_certificate.py` (35/35 planes), `graded_rank_exact.py` (dims 4,3,8,18,48).
+
+* **No central Malcev lift.** The radical `(1,1,0,1)` = linear class of generator 19 has no degree-3 central lift (associative 12→13, primitive 3→4). The filtered action of C is the **non-inner derivation `D = ½·ad(C²)`**, where `C²` is the symmetric non-Lie square.
+* **Free corank one.** Every discrete free image of G is cyclic or trivial (ℤ/4 unitriangular certificate); no free pro-2 quotient of rank ≥ 2.
+* **Graded freeness, all orders.** `gr(G)⊗ℚ = ℚ·c ⊕ Lie(X,Y,Z)`, the free Lie algebra on three generators plus a graded-central direction. Proved to all orders by Jacobi (`[c,[a,b]] = 0`); dims 3,8,18,48,116,… confirmed through degree 6 (degree 7 brute-force redundant).
+* **Filtered object** `= F̂ ⋊ ℚC` (semidirect, not direct — a central lift discards D). The sl₂ current-algebra candidate is refuted by the growing free-Lie dimensions.
+* Sextant now 34 claims (24 replay-backed, green): added h-central-lift, h-free-corank, h-graded-free, h-non-inner-derivation. Branches `research/h-family-kernel-dec27` and `research/h-marking-deficit-audit-dec26` merged into `research/h-deck-isomorphism-prime-bridge-dec26`.
+
+**Still open:** the two independent measurements (three-row scan, order 12-vs-14) and universal H∞ (underdetermined by finite shadows). These are external/unclassifiable, not computable from this side.
+
 ## Round 7 · 26 Dec 2026 — three rows separate the real candidates
 
 Start with [the three-row theorem and observation format](../../scripts/h-reconstruction/results/deck-prime-bridge/THREE-ROW.md). Commits 30b68fac and 9fffd0dc contain the exact selection and completion checks. The [standalone scanner](../../scripts/h-reconstruction/results/deck-prime-bridge/row_probe.py) reads only supplied observations.
