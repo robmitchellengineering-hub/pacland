@@ -10,7 +10,48 @@ python3 -m pacland.sextant h demo identify
 python3 -m pacland.sextant h demo compare
 ~~~
 
-## Two new operations for the norm-five gate
+## Which signed lift fits my observations?
+
+~~~sh
+python3 -m pacland.sextant h demo signs
+echo '{"observations":[{"word":[19],"trace_sign":1},{"word":[1],"trace_sign":-1}]}' | python3 -m pacland.sextant h signs -
+~~~
+
+These readings are examples. The four equivariant lifts of the slope-2
+projective model agree on every squared gate. With a positive signed trace
+on generator 19, the reference and `chi5+chi13` remain. Generator 1 then
+separates them. A negative trace selects the reference. A positive trace
+selects `chi5+chi13`. [The proof and all four sign pairs](../scripts/h-reconstruction/results/deck-prime-bridge/GATE-SIGN-ACTION.md)
+explain exactly which symmetry assumption is used.
+
+* Supply `observations` as a list. Each entry contains a presentation-0
+  `word` and either `trace_sign` (−1, 0, 1) or `quaternion` (a signed
+  integer numerator in the reference frame). A trace sign is invariant
+  under conjugation. An unsigned rotation alone gives no sign.
+* Optional `probe` is another presentation word whose predictions you
+  want to inspect. The output includes survivors, a minimum list of
+  additional independent generator signs, and the next predicted outcomes.
+* Set `equivariant` to false to start from all 128 twists. In this mode
+  the additional hexadecimal labels encode the bits flipped relative to
+  the reference, with bit zero on the first generator in `mask_bit_order`.
+  Inconsistency is reported if no lift fits the readings.
+
+## Evaluate the filtered action in squared gate coordinates
+
+~~~sh
+python3 -m pacland.sextant h demo gate-action
+echo '{"degree":4,"axis":"I","word":[26]}' | python3 -m pacland.sextant h gate-action -
+~~~
+
+I,J,K are the logarithms of the three based paths [21,−19], [−12,24],
+[11,15]. `gate-action` returns the nonzero rational tensor coefficients
+of [C,I], [C,J], [C,K], optionally restricted to one axis, through
+degree 1–7. If you supply a presentation-0 word it also returns its
+rightmost C power and the expansion exp(L)−1 in these coordinates.
+The original `action` and `gates` commands retain their X,Y,Z conventions.
+For example the J path has C power 2 in the old chart and 0 in the new.
+
+## Norm-five gate calculations
 
 ~~~sh
 python3 -m pacland.sextant h demo gate
@@ -75,6 +116,8 @@ Inconsistent evidence is a successful calculation with its own status.
 
 | Operation | JSON fields | Result |
 | --- | --- | --- |
+| signs | optional observations, probe, equivariant | Compatible lifts and additional signed readings |
+| gate-action | optional degree, axis, word | Derivation and word evaluation in I,J,K |
 | gate | p | Residue prediction, scalar return, squared order and defect |
 | gates | word or quaternion, optional degree | Reduced squared-axis word, presentation path and filtered evaluation |
 | identify | words (name to path), optional observed | Predictions, survivors, ranked projections and outcomes |
