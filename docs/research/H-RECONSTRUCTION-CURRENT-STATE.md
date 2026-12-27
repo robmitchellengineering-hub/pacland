@@ -5,6 +5,15 @@
 > below without first locating the cited certificate. `H` stays OPEN until a certified
 > uniqueness/obstruction; shared finite invariants do **not** identify a universal H.
 
+## 28 Dec 2026 · Sign choices and the action on squared gates
+
+Read [the sign and action certificate](../../scripts/h-reconstruction/results/deck-prime-bridge/GATE-SIGN-ACTION.md) and [the command guide](../H-OPERATIONS.md). Run `PYTHONPATH=src python3 -m pacland.sextant h demo signs` or `h demo gate-action`.
+
+* The determinant-two lattice character is X mod 2 = χ₅+χ₁₃ on the fixed slope-2 marking. After fixing the sign of generator 19 this is precisely the difference between the two surviving S₄-equivariant lifts. The signed trace of generator 1 distinguishes them. Without the anchor, four equivariant choices survive. Without equivariance, even all four C,I,J,K anchors leave 16 twists.
+* The rational C derivation is executable in I,J,K. At degree seven all 36 relators, three gate anchors, 25 substitutions and all three derivation images agree with the required identities. The default verification command checks through degree five.
+* [The reconciled determinant note](../../scripts/h-reconstruction/results/deck-prime-bridge/DETERMINANT-2-OBSTRUCTION.md) addresses the reflection in the other session's 46bab19a. The sign character is invariant under the reflection, so it cannot orient the prime path. The based gate subgroup has infinite index in G by the surjective character c+x. Index two refers to the projected degree-one lattice.
+* No external sign was selected. This result does not determine the prime-path orientation or the independent three-row or order readings. Keep the sign problem separate from universal-source uniqueness.
+
 ## 28 Dec 2026 · Exact quartic law and three squared gate paths
 
 * [Mod-20 proof](../../scripts/h-reconstruction/results/deck-prime-bridge/GOLDEN-GATE-MOD20.md). For the norm-five move, the defect is even exactly at ±1 modulo 20, or 1 on the split domain. Exact orders require more data. Run `sextant verify h-gate-mod20`.
