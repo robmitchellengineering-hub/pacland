@@ -659,6 +659,24 @@ theorem strict_covariance_of_bound (A C q : ℝ) (n : ℕ) (Cov : ℝ)
     simpa using h
   nlinarith [hbound, hlt]
 
+/-- **The strict margin from the strict covariance.** `⟨a,c⟩ < q‖a‖²` gives the strict projected
+margin `(1−q)‖a‖² < ‖a‖² − ⟨a,c⟩` — the strict version of `margin_of_covariance`, the transport step
+that turns the strict covariance `|Cov| < 2A` (from `strict_covariance_of_bound`) into the `pos`
+hypothesis of `eventual_pass`. -/
+theorem strict_margin_of_covariance {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+    (a c : V) (q : ℝ) (hcov : ⟪a,c⟫ < q * ‖a‖^2) :
+    (1 - q) * ‖a‖^2 < ‖a‖^2 - ⟪a,c⟫ := by
+  nlinarith [hcov]
+
+/-- **The transport to δ_G (abstract).** The strict margin `⟨f,g⟩ < q‖f‖²` with `0 < q < 1` yields
+the relative margin `δ_G = 1−q ∈ (0,1)` — the final step connecting the covariance bound to the
+periodic-source spectral gap `[0,q] ∪ {1}`. -/
+theorem transport_margin_to_delta (q δ : ℝ) (hδ : δ = 1 - q)
+    (hq0 : 0 < q) (hq1 : q < 1) :
+    0 < δ ∧ δ < 1 := by
+  subst δ
+  constructor <;> linarith
+
 end QM.SunReplica
 
 #print axioms QM.SunReplica.replica_ratio_suN
@@ -686,3 +704,4 @@ end QM.SunReplica
 #print axioms QM.SunReplica.swap_support_discharge
 #print axioms QM.SunReplica.integral_complement_vanish
 #print axioms QM.SunReplica.strict_covariance_of_bound
+#print axioms QM.SunReplica.strict_margin_of_covariance
