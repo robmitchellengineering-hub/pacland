@@ -491,6 +491,31 @@ theorem involution_cancellation {X : Type*} [MeasurableSpace X] (μ : Measure X)
   have h3 : ∫ x, -f x ∂μ = -∫ x, f x ∂μ := MeasureTheory.integral_neg f
   nlinarith
 
+/-- **The abstract full covariance bound (the "H-machinery" final assembly).** The covariance identity
+`|Cov| = (1/2)·|double integral|`, the swap-support fact `|double integral| = |marked integral|`,
+the pointwise bound `|marked integral| ≤ 4·A_F·A_H·P_marked`, and the path-count bound
+`P_marked ≤ C·q^n` together give `|Cov| ≤ 2·A_F·A_H·min(1, C·q^n)` — the SUN-REPLICA-GAP covariance
+bound in full abstract form, with `A_F = ‖F‖∞`, `A_H = ‖H‖∞`, `C = 6|A|·p·q^(−1)`-type prefactor. -/
+theorem abstract_covariance_bound
+    (Cov double_integral marked_integral P_marked C : ℝ) (A_F A_H q : ℝ) (n : ℕ)
+    (hAF : 0 ≤ A_F) (hAH : 0 ≤ A_H) (hq : 0 ≤ q) (hC : 0 ≤ C)
+    (hidentity : |Cov| = (1 / 2) * |double_integral|)
+    (hsupport : |double_integral| = |marked_integral|)
+    (hmarked : |marked_integral| ≤ 4 * A_F * A_H * P_marked)
+    (hpath : P_marked ≤ C * q ^ n)
+    (htrivial : |Cov| ≤ 2 * A_F * A_H) :
+    |Cov| ≤ 2 * A_F * A_H * min 1 (C * q ^ n) := by
+  have hdouble : |double_integral| ≤ 4 * A_F * A_H * P_marked := by
+    rw [hsupport]
+    exact hmarked
+  have hswap : |Cov| ≤ 2 * A_F * A_H * P_marked :=
+    swap_cancellation A_F A_H P_marked Cov double_integral hidentity hdouble
+  have hA : 0 ≤ A_F * A_H := mul_nonneg hAF hAH
+  have hCq : 0 ≤ C * q ^ n := mul_nonneg hC (pow_nonneg hq n)
+  have hswap' : |Cov| ≤ 2 * (A_F * A_H) * P_marked := by simpa [mul_assoc] using hswap
+  have htrivial' : |Cov| ≤ 2 * (A_F * A_H) := by simpa [mul_assoc] using htrivial
+  simpa [mul_assoc] using covariance_bound_of_swap_and_path (A_F * A_H) (C * q ^ n) P_marked hA hCq Cov hswap' hpath htrivial'
+
 end QM.SunReplica
 
 #print axioms QM.SunReplica.replica_ratio_suN
@@ -510,3 +535,4 @@ end QM.SunReplica
 #print axioms QM.SunReplica.marked_part_bound_abstract
 #print axioms QM.SunReplica.set_integral_bound
 #print axioms QM.SunReplica.involution_cancellation
+#print axioms QM.SunReplica.abstract_covariance_bound
