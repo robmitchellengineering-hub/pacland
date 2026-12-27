@@ -220,10 +220,11 @@ def run(task, payload):
     """The same JSON protocol is available from Python, files and stdin."""
     if not isinstance(payload,dict):
         raise ValueError("expected a JSON object")
-    handlers = {"order":order,"identify":identify,"solve":solve,"choose":choose,"boolean":boolean}
+    from .h_gate import gate
+    handlers = {"gate":gate,"order":order,"identify":identify,"solve":solve,"choose":choose,"boolean":boolean}
     if task in handlers:
         return handlers[task](**payload)
-    if task not in ("compare","action","scan"):
+    if task not in ("compare","action","scan","gates"):
         raise ValueError("unknown H operation")
     return worker(task,payload)
 
@@ -250,6 +251,8 @@ DEMOS = {
                 "observed":{"deck":8}},
     "compare":{"left":[10,12,14],"right":[14,12,10],"degree":3},
     "action":{"degree":3,"axis":"Y"},
+    "gate":{"p":41},
+    "gates":{"word":[1,2,-1,-2],"degree":2},
     "order":{"permutation":[1,2,3,0,5,6,4]},
     "scan":{"rows":[[2,10,18,1],[0,18,14,1],[0,14,10,2]]}
 }
