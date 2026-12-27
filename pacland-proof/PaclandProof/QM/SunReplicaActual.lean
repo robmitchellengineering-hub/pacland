@@ -15,7 +15,7 @@ abstract `replica_ratio_bound` to discharge the "actual coupled SU(N) law" input
 per-plaquette Boltzmann ratio is bounded below by `e^(−4Nβ)` on the actual group.
 -/
 
-open scoped BigOperators RealInnerProductSpace
+open scoped BigOperators RealInnerProductSpace Classical
 noncomputable section
 
 namespace QM.SunReplica
@@ -227,6 +227,68 @@ theorem boundary_hit_2_le {L : ℕ} [NeZero L] (l : latticeLinks4 L) :
     · exact hp1eq
     · exact h
 
+/-- **The sum of the four per-position boundary-hit counts is ≤ 6.** Expands the `Fin 4` sum via
+`Fin.sum_univ_four` and combines the four `boundary_hit_*_le` bounds with `incidence_degree_sum`. -/
+theorem per_position_sum_le_six {L : ℕ} [NeZero L] (l : latticeLinks4 L) :
+    ∑ i : Fin 4, ((Finset.univ : Finset (latticePlaquettes4 L)).filter
+      (fun plaq => plaquetteBoundary plaq i = l)).card ≤ 6 := by
+  have h0 := boundary_hit_0_le l
+  have h1 := boundary_hit_1_le l
+  have h2 := boundary_hit_2_le l
+  have h3 := boundary_hit_3_le l
+  rw [Fin.sum_univ_four]
+  have hsum : (planesFirst l.2).card + (planesSecond l.2).card + (planesFirst l.2).card + (planesSecond l.2).card = 6 := by
+    rw [planesFirst_card, planesSecond_card]; omega
+  nlinarith
+
+/-- **The witness-pair count is ≤ 6.** The pairs `(plaq, i)` with `plaquetteBoundary plaq i = l` inject
+into the sigma `Σ i, {plaq | boundary = l}`, whose card is the sum bounded by `per_position_sum_le_six`. -/
+theorem link_pairs_le_six {L : ℕ} [NeZero L] (l : latticeLinks4 L) :
+    ((Finset.univ : Finset (latticePlaquettes4 L × Fin 4)).filter
+      (fun pi => plaquetteBoundary pi.1 pi.2 = l)).card ≤ 6 := by
+  classical
+  have hle : ((Finset.univ : Finset (latticePlaquettes4 L × Fin 4)).filter
+      (fun pi => plaquetteBoundary pi.1 pi.2 = l)).card ≤
+      ((Finset.univ : Finset (Fin 4)).sigma
+        (fun i => (Finset.univ : Finset (latticePlaquettes4 L)).filter (fun plaq => plaquetteBoundary plaq i = l))).card := by
+    refine Finset.card_le_card_of_injOn
+      (fun pi => (⟨pi.2, pi.1⟩ : Sigma (fun _ : Fin 4 => latticePlaquettes4 L))) ?_ ?_
+    · intro pi hpi
+      have hpi' : plaquetteBoundary pi.1 pi.2 = l := (Finset.mem_filter.mp hpi).2
+      exact Finset.mem_sigma.mpr ⟨Finset.mem_univ pi.2,
+        (Finset.mem_filter.mpr ⟨Finset.mem_univ pi.1, hpi'⟩)⟩
+    · intro a ha b hb h
+      have h1 : a.2 = b.2 := congrArg Sigma.fst h
+      have h2 : a.1 = b.1 := eq_of_heq (Sigma.ext_iff.mp h).2
+      exact Prod.ext h2 h1
+  calc
+    ((Finset.univ : Finset (latticePlaquettes4 L × Fin 4)).filter
+      (fun pi => plaquetteBoundary pi.1 pi.2 = l)).card
+        ≤ ((Finset.univ : Finset (Fin 4)).sigma
+          (fun i => (Finset.univ : Finset (latticePlaquettes4 L)).filter (fun plaq => plaquetteBoundary plaq i = l))).card := hle
+    _ = ∑ i : Fin 4, ((Finset.univ : Finset (latticePlaquettes4 L)).filter
+          (fun plaq => plaquetteBoundary plaq i = l)).card := by
+          rw [Finset.card_sigma]
+    _ ≤ 6 := per_position_sum_le_six l
+
+/-- **The L=6 incidence degree: each link is a boundary of at most 6 plaquettes.** The distinct
+plaquettes `p` with `linkOnPlaquette l p` are the image of the witness-pair set under the projection
+`(p, i) ↦ p`, so their count is ≤ the pair count, which is ≤ 6 by `link_pairs_le_six`. -/
+theorem link_on_plaquette_card_le_six {L : ℕ} [NeZero L] (l : latticeLinks4 L) :
+    ((Finset.univ : Finset (latticePlaquettes4 L)).filter (linkOnPlaquette l)).card ≤ 6 := by
+  classical
+  have hdist : ((Finset.univ : Finset (latticePlaquettes4 L)).filter (linkOnPlaquette l)).card ≤
+      ((Finset.univ : Finset (latticePlaquettes4 L × Fin 4)).filter
+        (fun pi => plaquetteBoundary pi.1 pi.2 = l)).card := by
+    have heq : (Finset.univ : Finset (latticePlaquettes4 L)).filter (linkOnPlaquette l) =
+        ((Finset.univ : Finset (latticePlaquettes4 L × Fin 4)).filter
+          (fun pi => plaquetteBoundary pi.1 pi.2 = l)).image (fun pi => pi.1) := by
+      ext plaq
+      simp [linkOnPlaquette]
+    rw [heq]
+    exact Finset.card_image_le
+  exact le_trans hdist (link_pairs_le_six l)
+
 end QM.SunReplica
 
 #print axioms QM.SunReplica.replica_ratio_suN
@@ -235,3 +297,4 @@ end QM.SunReplica
 #print axioms QM.SunReplica.incidence_degree_sum
 #print axioms QM.SunReplica.shiftSite_injective
 #print axioms QM.SunReplica.boundary_hit_1_le
+#print axioms QM.SunReplica.link_on_plaquette_card_le_six
