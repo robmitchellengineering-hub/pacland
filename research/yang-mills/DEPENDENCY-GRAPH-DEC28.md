@@ -139,3 +139,20 @@ So N5 splits into: the modewise form (now FIXED on `feat/ym-hdom-bridge`) and th
 `volumeUniform m_lattice` (A1), plus two cited arithmetic inputs. The next reconciliation step is to
 discharge A1 from the existing tower (search `HeatTransferDomination`/`TransferFactorization`/the replica
 route for the volume-uniform lattice mass), or to record its exact un-proved statement.
+
+## Round-2b — A1 (`volumeUniform m_lattice`) is NOT discharged; the "volume-uniform" gap is scalar
+
+Checked the A1 witnesses. `SuNMassGapGroup.suN_single_plaquette_gap_volume_uniform` proves
+`∃ Δ, 0 < Δ ∧ ∀ V, Δ ≤ 1 − a_adj/a_0` where the RHS is the **single-plaquette** character average —
+the `∀ V` is discharged by `intro V; rfl`, i.e. the gap is a scalar independent of V, **not** the
+volume-uniform spectral gap of the coupled Wilson transfer on the (aℤ)⁴ lattice.
+`suN_mass_gap_thermodynamic` then only concludes `∃ Δ, 0 < Δ` (a scalar). So the `volumeUniform
+m_lattice` hypothesis of `yang_mills_millennium_conditional` (obligation A1) is **not** supplied by the
+tower: the tower's "volume-uniform" gap is the trivial scalar single-plaquette gap, not the coupled
+transfer gap.
+
+This is the crux. A1 — a strictly positive, volume-uniform bound on the **actual coupled SU(N) Wilson
+transfer's** spectral gap (or equivalently the mass `m_lattice`) — is the single physical obligation the
+five routes must discharge, and it is exactly N5 (the same-theory attachment). The two candidate routes
+remain: (replica) `SunReplicaTransport.spectral_gap_of_margin` with the concrete Witness/marked-set on
+`QM.SunCoupled`, or (heat) `D_W ≥ r(a)·U* D_heat U` with the coupled-law ground-state isometry `U`.
