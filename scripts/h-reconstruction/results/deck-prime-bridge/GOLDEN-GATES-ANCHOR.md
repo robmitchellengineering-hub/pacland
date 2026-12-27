@@ -97,3 +97,16 @@ Empirically (primes `p ≡ 1 mod 4`, `p ≤ 3000`):
 golden-ratio index (Lucas sequences); the mod-40 generic rule is its first (closed) layer, and the
 higher defects are governed by the factorization of `p−1` together with a Legendre-type symbol for
 `r`. An exact theorem is open and is the natural target for the next Sextant engine.
+
+## Exact identity: the golden unit is the squared golden gate (3-4-5)
+
+The eigenvalue ratio is exactly (verified for every tested prime, an identity in `ℤ[i]`):
+
+```text
+r = (1+2s)/(1−2s) = (−3+4s)/5 = (1+2i)²/5        (s² = −1 mod p)
+```
+
+because `(1+2i)² = −3+4i` and `(1−2s)(−3+4s) = 5(1+2s)`. So the **projective order of the golden gate
+`1+2i` is the order of the 3-4-5 Pythagorean unit `(−3+4i)/5`** — the rotation with
+`cos θ = −3/5`, `sin θ = 4/5`, norm 1. The golden gate is the "half" of the Pythagorean rotation, and
+the defect is the index of this Pythagorean unit — the `3-4-5` analog of the golden-ratio index.
