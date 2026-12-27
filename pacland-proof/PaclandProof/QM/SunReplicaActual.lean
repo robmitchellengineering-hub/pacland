@@ -330,6 +330,49 @@ lemma integral_second_coord {X : Type*} [MeasurableSpace X] (μ : Measure X) [Is
     _ = (∫ x : X, (1 : ℝ) ∂μ) * (∫ x : X, g x ∂μ) := h
     _ = ∫ x : X, g x ∂μ := by rw [h1]; simp
 
+/-- **The two-copy covariance identity (continuous form of `finite_covariance`).** For a probability
+measure `μ`, the double integral of the swapped difference equals twice the covariance:
+`∫∫ (F u − F v)(H u − H v) dμ dμ = 2·(∫FH dμ − ∫F dμ·∫H dμ)`. This is the measure-theoretic swap
+cancellation that grounds the SUN-REPLICA-GAP covariance estimate (the strict input to
+`strict_covariance_of_swap`). The four explicit integrability hypotheses are exactly what the
+bounded-observable setting (`‖F‖∞, ‖H‖∞ < ∞`, where `L∞ ⊆ L¹` on a probability measure) provides. -/
+theorem two_copy_covariance {X : Type*} [MeasurableSpace X] (μ : Measure X) [IsProbabilityMeasure μ]
+    (F H : X → ℝ)
+    (hF : Integrable F μ) (hH : Integrable H μ)
+    (hFH : Integrable (fun x => F x * H x) μ)
+    (h_diag1 : Integrable (fun p : X × X => F p.1 * H p.1) (μ.prod μ))
+    (h_cross12 : Integrable (fun p : X × X => F p.1 * H p.2) (μ.prod μ))
+    (h_cross21 : Integrable (fun p : X × X => F p.2 * H p.1) (μ.prod μ))
+    (h_diag2 : Integrable (fun p : X × X => F p.2 * H p.2) (μ.prod μ)) :
+    ∫ p : X × X, (F p.1 - F p.2) * (H p.1 - H p.2) ∂(μ.prod μ)
+      = 2 * (∫ x, F x * H x ∂μ - (∫ x, F x ∂μ) * (∫ x, H x ∂μ)) := by
+  calc
+    ∫ p : X × X, (F p.1 - F p.2) * (H p.1 - H p.2) ∂(μ.prod μ)
+        = ∫ p : X × X, (F p.1 * H p.1 - F p.1 * H p.2 - F p.2 * H p.1 + F p.2 * H p.2) ∂(μ.prod μ) := by
+            apply MeasureTheory.integral_congr_ae
+            filter_upwards with p
+            ring
+    _ = (∫ p : X × X, F p.1 * H p.1 ∂(μ.prod μ)) - (∫ p : X × X, F p.1 * H p.2 ∂(μ.prod μ))
+        - (∫ p : X × X, F p.2 * H p.1 ∂(μ.prod μ)) + (∫ p : X × X, F p.2 * H p.2 ∂(μ.prod μ)) := by
+            rw [integral_add, integral_sub, integral_sub]
+            · exact h_diag1
+            · exact h_cross12
+            · exact h_diag1.sub h_cross12
+            · exact h_cross21
+            · exact (h_diag1.sub h_cross12).sub h_cross21
+            · exact h_diag2
+    _ = 2 * (∫ x, F x * H x ∂μ - (∫ x, F x ∂μ) * (∫ x, H x ∂μ)) := by
+            have hd1 : ∫ p : X × X, F p.1 * H p.1 ∂(μ.prod μ) = ∫ x, F x * H x ∂μ := by
+              simpa [Pi.mul_apply] using integral_first_coord (μ := μ) (g := F * H) hFH
+            have hd2 : ∫ p : X × X, F p.2 * H p.2 ∂(μ.prod μ) = ∫ x, F x * H x ∂μ := by
+              simpa [Pi.mul_apply] using integral_second_coord (μ := μ) (g := F * H) hFH
+            have hc1 : ∫ p : X × X, F p.1 * H p.2 ∂(μ.prod μ) = (∫ x, F x ∂μ) * (∫ x, H x ∂μ) := by
+              simpa using MeasureTheory.integral_prod_mul (μ := μ) (ν := μ) F H
+            have hc2 : ∫ p : X × X, F p.2 * H p.1 ∂(μ.prod μ) = (∫ x, H x ∂μ) * (∫ x, F x ∂μ) := by
+              simpa [mul_comm] using MeasureTheory.integral_prod_mul (μ := μ) (ν := μ) H F
+            rw [hd1, hd2, hc1, hc2]
+            ring
+
 end QM.SunReplica
 
 #print axioms QM.SunReplica.replica_ratio_suN
@@ -341,3 +384,4 @@ end QM.SunReplica
 #print axioms QM.SunReplica.link_on_plaquette_card_le_six
 #print axioms QM.SunReplica.prod_measure_swap_self
 #print axioms QM.SunReplica.integral_first_coord
+#print axioms QM.SunReplica.two_copy_covariance
