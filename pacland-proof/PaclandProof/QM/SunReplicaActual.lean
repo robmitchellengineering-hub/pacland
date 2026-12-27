@@ -603,6 +603,15 @@ theorem path_count_bound_replica (N : ℕ) (A : ℝ) (β : ℝ) (n : ℕ) (P_mar
     exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hcount hpow) hp
   nlinarith [hunion, h1, harith]
 
+/-- **The abstract swap-support discharge.** Given the linearity `intG = intM + intMc` (the integral
+over the whole space = the marked part + the complement) and the vanishing `intMc = 0` (the unmarked
+part cancels under the swap), `|intG| = |intM|` — the `hsupport` input to `covariance_bound_concrete`. -/
+theorem swap_support_discharge (intG intM intMc : ℝ)
+    (hlinear : intG = intM + intMc) (hvanish : intMc = 0) :
+    |intG| = |intM| := by
+  rw [hlinear, hvanish]
+  simp
+
 end QM.SunReplica
 
 #print axioms QM.SunReplica.replica_ratio_suN
@@ -627,3 +636,4 @@ end QM.SunReplica
 #print axioms QM.SunReplica.integral_bound_of_bounded
 #print axioms QM.SunReplica.covariance_bound_concrete
 #print axioms QM.SunReplica.path_count_bound_replica
+#print axioms QM.SunReplica.swap_support_discharge
