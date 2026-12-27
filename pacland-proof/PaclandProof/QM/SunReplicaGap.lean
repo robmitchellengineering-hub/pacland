@@ -108,8 +108,25 @@ theorem replica_chain_factor (N : ℕ) (n : ℕ) (A β : ℝ) :
   rw [mul_pow]
   ring
 
+/-- **The covariance bound from the swap bound.** The two-copy swap identity transports a bound on
+the double sum `|Σ(F u − F v)(H u − H v)| ≤ C·q^n` (the path-count × swap-probability bound of the
+replica cancellation) to the un-normalised covariance bound
+`|card·ΣFH − ΣF·ΣH| ≤ C·q^n/2`. This is the structural step that connects the swap to the covariance,
+the key input of the SUN-REPLICA-GAP estimate. -/
+theorem covariance_bound_of_swap {X : Type*} [Fintype X] (C q : ℝ) (n : ℕ) (F H : X → ℝ)
+    (hbound : |∑ u : X, ∑ v : X, (F u - F v) * (H u - H v)| ≤ C * q ^ n) :
+    |(Fintype.card X : ℝ) * (∑ x, F x * H x) - (∑ x, F x) * (∑ x, H x)| ≤ C * q ^ n / 2 := by
+  have h := finite_covariance F H
+  rw [h] at hbound
+  rw [abs_mul] at hbound
+  norm_num at hbound
+  linarith
+
+
 end QM.SunReplica
 
 #print axioms QM.SunReplica.replicaQ_lt_one_iff
 #print axioms QM.SunReplica.finite_covariance
 #print axioms QM.SunReplica.replica_chain_factor
+#print axioms QM.SunReplica.covariance_bound_of_swap
+#print axioms QM.SunReplica.covariance_bound_of_swap
