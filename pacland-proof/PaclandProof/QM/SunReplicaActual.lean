@@ -612,6 +612,40 @@ theorem swap_support_discharge (intG intM intMc : ℝ)
   rw [hlinear, hvanish]
   simp
 
+/-- **The concrete complement-vanish fact (the `hsupport` discharge).** A measure-preserving
+involution `ι` that flips the sign of `G` on the complement of a set `M` (and preserves `M`) forces
+the integral over `Mᶜ` to vanish — the measure-theoretic core that, with `swap_support_discharge`,
+gives the swap-support fact `|∫ G| = |∫ over M G|`. -/
+theorem integral_complement_vanish {X : Type*} [MeasurableSpace X] (μ : Measure X) (M : Set X) (ι : X ≃ X)
+    (G : X → ℝ) (hG : Integrable G μ)
+    (hιmeas : Measurable ι) (hpreserve : μ.map ι = μ)
+    (hM : MeasurableSet M) (hpinv : ∀ x, ι x ∈ M ↔ x ∈ M)
+    (hflip : ∀ x, x ∉ M → G (ι x) = -G x)
+    (hmeas_ind : AEStronglyMeasurable (Mᶜ.indicator G) (μ.map ι)) :
+    ∫ x in Mᶜ, G x ∂μ = 0 := by
+  -- ∫ Mᶜ.indicator G = 0 via involution_cancellation on the indicator
+  have hflip' : ∀ x, (Mᶜ.indicator G) (ι x) = -(Mᶜ.indicator G) x := by
+    intro x
+    by_cases hx : x ∈ M
+    · have hιx : ι x ∈ M := (hpinv x).2 hx
+      simp [Set.indicator, hx, hιx]
+    · have hx' : x ∈ Mᶜ := hx
+      have hιx : ι x ∉ M := by
+        intro h
+        exact hx ((hpinv x).1 h)
+      have hιx' : ι x ∈ Mᶜ := hιx
+      simp [Set.indicator, hx', hιx']
+      exact hflip x hx' 
+  -- apply involution_cancellation to the indicator
+  have hint_ind : Integrable (Mᶜ.indicator G) μ := hG.indicator hM.compl
+  have hzero : ∫ x, (Mᶜ.indicator G) x ∂μ = 0 :=
+    involution_cancellation μ ι hιmeas hpreserve (Mᶜ.indicator G) hflip' hint_ind hmeas_ind
+  have hset : ∫ x in Mᶜ, G x ∂μ = ∫ x, (Mᶜ.indicator G) x ∂μ := by
+    have h := MeasureTheory.setIntegral_indicator (μ := μ) (f := G) (s := Set.univ) (t := Mᶜ) hM.compl
+    simpa using h.symm
+  rw [hset]
+  exact hzero
+
 end QM.SunReplica
 
 #print axioms QM.SunReplica.replica_ratio_suN
@@ -637,3 +671,4 @@ end QM.SunReplica
 #print axioms QM.SunReplica.covariance_bound_concrete
 #print axioms QM.SunReplica.path_count_bound_replica
 #print axioms QM.SunReplica.swap_support_discharge
+#print axioms QM.SunReplica.integral_complement_vanish
