@@ -165,7 +165,7 @@ def periodic(base,M,s,q):
     return int(np.sign(true)),odd
 
 
-def four_d(base,M,s):
+def four_d(base,M,s,*,diagnostics=False):
     """4D S3, a single site in each spatial direction, with all spatial faces.
     Sum site gauge on each step. Compress by simultaneous conjugacy only after
     forming the 216-state transfer. Alternately keep one of two interior slices.
@@ -251,6 +251,22 @@ def four_d(base,M,s):
         prob = left if step%2==0 else right
         avg = np.sum(z * prob[...,None],axis=1)
         assert np.max(abs(avg-np.stack((f,g),axis=-1))) < 1e-10
+        if diagnostics and step in (0, 1, 2, 4):
+            # Boundary projection is unchanged at each step. Split the
+            # difference between the exact ratio and the measured trial.
+            w, t = z[..., 0], z[..., 1]
+            b = 2*w[:, 0, :] - t[:, 0, :]
+            weight = law[:, None, :]*prob
+            W = np.sum(weight*w*w)
+            assert W > 0 and ex_diag > 0
+            exact_ratio = float(1-ex_cross/ex_diag)
+            trial = np.sum(weight*(2*(2*w-t)*b[:, None, :] - b[:, None, :]**2-t*t))/(4*W)
+            t_cost = np.sum(weight*(t-g[:, None, :])**2)/(4*W)
+            b_cost = np.sum(law*(b-2*f+g)**2)/(4*W)
+            w_term = exact_ratio*np.sum(weight*(w-f[:, None, :])**2)/W
+            assert abs(exact_ratio-trial-t_cost-b_cost-w_term) < 1e-9
+            print(f"costs {base} {M} {step} {trial:.10g} {exact_ratio:.10g} "
+                  f"{t_cost:.10g} {b_cost:.10g} {w_term:.10g}")
         if step==1:
             # Measured unit-source lower bound. No input threshold is used.
             w,t = z[...,0],z[...,1]
@@ -284,7 +300,7 @@ def four_d(base,M,s):
                 seen[q] = int(np.sign(true))
                 print(f"4D base {base} M {M} h {2*s} q {q} value {true:+.7g} "
                       f"updates {step} bracket [{lo:+.7g}, {hi:+.7g}]")
-        if len(seen)==len(qs):
+        if len(seen)==len(qs) and (not diagnostics or step >= 4):
             return list(seen.values())
         if step%2==0:   # keep H-1 instead of 1
             z = np.einsum("xbc,xbyj->xcyj",first,z,optimize=True)
@@ -304,3 +320,4 @@ if __name__=="__main__":
         signs.update(four_d(base,M,1))
     assert set(signs)=={-1,1}
     print("4D finite cases by sign",dict(sorted(signs.items())))
+
