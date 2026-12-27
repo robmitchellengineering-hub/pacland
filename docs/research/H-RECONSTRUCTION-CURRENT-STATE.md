@@ -11,6 +11,7 @@ Read [the sign and action certificate](../../scripts/h-reconstruction/results/de
 
 * The determinant-two lattice character is X mod 2 = χ₅+χ₁₃ on the fixed slope-2 marking. After fixing the sign of generator 19 this is precisely the difference between the two surviving S₄-equivariant lifts. The signed trace of generator 1 distinguishes them. Without the anchor, four equivariant choices survive. Without equivariance, even all four C,I,J,K anchors leave 16 twists.
 * The rational C derivation is executable in I,J,K. At degree seven all 36 relators, three gate anchors, 25 substitutions and all three derivation images agree with the required identities. The default verification command checks through degree five.
+* [The reconciled determinant note](../../scripts/h-reconstruction/results/deck-prime-bridge/DETERMINANT-2-OBSTRUCTION.md) addresses the reflection in the other session's 46bab19a. The sign character is invariant under the reflection, so it cannot orient the prime path. The based gate subgroup has infinite index in G by the surjective character c+x. Index two refers to the projected degree-one lattice.
 * No external sign was selected. This result does not determine the prime-path orientation or the independent three-row or order readings. Keep the sign problem separate from universal-source uniqueness.
 
 ## 28 Dec 2026 · Exact quartic law and three squared gate paths
