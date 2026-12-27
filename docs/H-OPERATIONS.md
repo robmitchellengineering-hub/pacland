@@ -10,6 +10,26 @@ python3 -m pacland.sextant h demo identify
 python3 -m pacland.sextant h demo compare
 ~~~
 
+## Two new operations for the norm-five gate
+
+~~~sh
+python3 -m pacland.sextant h demo gate
+python3 -m pacland.sextant h demo gates
+echo '{"quaternion":[113,-384,384,288],"degree":2}' | python3 -m pacland.sextant h gates -
+~~~
+
+* `gate` takes an odd prime p other than 5 through 1,000,000. The [mod-20
+  law](../scripts/h-reconstruction/results/deck-prime-bridge/GOLDEN-GATE-MOD20.md)
+  predicts the quartic symbol and defect parity. Direct iteration supplies the
+  full projective order and its value after squaring.
+* `gates` evaluates a word in the [three squared axes](../scripts/h-reconstruction/results/deck-prime-bridge/SQUARED-GATE-PATHS.md)
+  or decodes a nonzero integer quaternion numerator. Signed letters 1, 2, 3
+  refer to squared i, j, k gates. Here they are distinct from presentation
+  labels. The inverse example returns [1,2,−1,−2], the based path, and
+  filtered coordinates in the original X,Y,Z chart. For a negative central
+  sign the reported path realizes the opposite quaternion. The result then
+  says `projective_only`. An outside result concerns this subgroup alone.
+
 ## Which path fits my readings?
 
 Three candidates are the forward path [10,12,14], the reverse ordering
@@ -55,6 +75,8 @@ Inconsistent evidence is a successful calculation with its own status.
 
 | Operation | JSON fields | Result |
 | --- | --- | --- |
+| gate | p | Residue prediction, scalar return, squared order and defect |
+| gates | word or quaternion, optional degree | Reduced squared-axis word, presentation path and filtered evaluation |
 | identify | words (name to path), optional observed | Predictions, survivors, ranked projections and outcomes |
 | compare | left, right, optional degree | Equality evidence or separating images, leading filtered difference |
 | action | optional degree, optional axis X, Y or Z | Nonzero rational tensor coefficients of D through that degree |
