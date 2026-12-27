@@ -6,7 +6,7 @@ range `q < 1 ⟺ |β| < log(15/14)/(4N)`.
 -/
 
 noncomputable section
-open scoped BigOperators
+open scoped BigOperators RealInnerProductSpace
 
 namespace QM.SunReplica
 
@@ -72,7 +72,7 @@ theorem replicaQ_geometric_sum (N : ℕ) (hN : 0 < N) (β : ℝ)
     rwa [abs_of_pos hqpos]
   exact tsum_geometric_of_abs_lt_one habs
 
-open scoped BigOperators
+open scoped BigOperators RealInnerProductSpace
 
 /-- **The finite two-copy covariance identity.** For a finite index set with uniform counting weight,
 twice the (un-normalised) covariance of `F` and `H` equals the double sum of
@@ -123,6 +123,29 @@ theorem covariance_bound_of_swap {X : Type*} [Fintype X] (C q : ℝ) (n : ℕ) (
   linarith
 
 
+/-- The relative margin `δ_G = 1 − q` (the spectral gap of the replica transfer). -/
+noncomputable def replicaDelta (N : ℕ) (β : ℝ) : ℝ := 1 - replicaQ N β
+
+/-- **δ_G = 1−q ∈ (0,1) in the strict-contraction range.** For `N > 0` and
+`0 < |β| < log(15/14)/(4N)`, the relative margin `δ_G = 1 − 15(1−e^(−4N|β|))` is strictly between
+0 and 1 — the cutoff-independent group-dependent positive gap of the replica transfer. -/
+theorem replicaDelta_pos_lt_one (N : ℕ) (hN : 0 < N) (β : ℝ)
+    (hβpos : 0 < |β|) (hβlt : |β| < Real.log (15 / 14) / (4 * (N : ℝ))) :
+    0 < replicaDelta N β ∧ replicaDelta N β < 1 := by
+  unfold replicaDelta
+  have hqpos : 0 < replicaQ N β := replicaQ_pos N hN β hβpos
+  have hqlt : replicaQ N β < 1 := (replicaQ_lt_one_iff N hN β).mpr hβlt
+  constructor <;> linarith
+
+/-- **The covariance bound transports to the projected margin.** A covariance bound `⟨a,c⟩ ≤ q‖a‖²`
+gives the relative margin `(1−q)‖a‖² ≤ ‖a‖² − ⟨a,c⟩` — exactly the projected-margin term in
+`concrete_reduction`, so `δ_G = 1−q`. This is the structural link from the replica covariance to the
+equation-(22) margin. -/
+theorem margin_of_covariance {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+    (a c : V) (q : ℝ) (hcov : ⟪a,c⟫ ≤ q * ‖a‖^2) :
+    (1 - q) * ‖a‖^2 ≤ ‖a‖^2 - ⟪a,c⟫ := by
+  nlinarith [hcov]
+
 end QM.SunReplica
 
 #print axioms QM.SunReplica.replicaQ_lt_one_iff
@@ -130,3 +153,5 @@ end QM.SunReplica
 #print axioms QM.SunReplica.replica_chain_factor
 #print axioms QM.SunReplica.covariance_bound_of_swap
 #print axioms QM.SunReplica.covariance_bound_of_swap
+#print axioms QM.SunReplica.replicaDelta_pos_lt_one
+#print axioms QM.SunReplica.margin_of_covariance
