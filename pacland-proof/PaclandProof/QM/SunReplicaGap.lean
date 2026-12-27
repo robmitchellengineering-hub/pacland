@@ -97,7 +97,19 @@ theorem finite_covariance {X : Type*} [Fintype X] (F H : X → ℝ) :
   rw [hdiag1, hdiag2, hoff, hoff2]
   ring
 
+/-- **The union-bound arithmetic of the replica cancellation.** The marked-chain count
+`6A · 15^n` (each link on ≤ 6 plaquettes; branching 3·5 = 15) times the per-chain swap probability
+`p^(n+1)` collapses to the geometric factor `6A · p · q^n` (with `q = 15p`). This is the quantitative
+step that turns the combinatorial path count into the covariance bound's `6A·p·q^(d−1)`. -/
+theorem replica_chain_factor (N : ℕ) (n : ℕ) (A β : ℝ) :
+    (6 * A) * (15 : ℝ) ^ n * replicaP N β ^ n * replicaP N β =
+      (6 * A) * replicaP N β * replicaQ N β ^ n := by
+  unfold replicaQ
+  rw [mul_pow]
+  ring
+
 end QM.SunReplica
 
 #print axioms QM.SunReplica.replicaQ_lt_one_iff
 #print axioms QM.SunReplica.finite_covariance
+#print axioms QM.SunReplica.replica_chain_factor
