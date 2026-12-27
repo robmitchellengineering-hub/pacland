@@ -77,3 +77,40 @@ under that conjugation; (d) match the physical clock `r(a)·b(t(a))·δ ≥ 1 �
 
 This is the reconciliation target. It is a composition of existing results, not a new independent
 route; but it is **not yet discharged**, and the final paper must not be written until it is.
+
+## Round-1 search result — the witnesses for N5
+
+Searched the tower for the pieces of the physical comparison `D_W ≥ r(a)·U* D_heat U`.
+
+**Exists (single-direction heat-kernel transfer):**
+- `TransferFactorization.wilsonNormalizedTransfer` — the normalized heat-kernel transfer `wilsonKernel/rowSum`
+  on one torus direction (the ground-state/Perron normalization by the constant row sum).
+- `wilsonNormalizedTransfer_strict_gap` — strict gap `< 1` for non-constant eigenvectors
+  (Perron–Frobenius/Jentzsch via `strict_gap_of_mixing`), `wilsonNormalizedTransfer_posSemidef` — PSD.
+- `FullLattice.suNGibbsMoment_eq_prod_heat_kernel` — the coupled SU(N) moment = product heat-kernel integral
+  (the measure→kernel reduction, `YM4DMillennium.gibbs_twoPoint_reduces_to_heat_kernel_product`).
+
+**Exists (the actual operator endpoint, conditional):**
+- `SunReplicaTransport.spectral_gap_of_margin : spectrum ℝ T ⊆ [0,q] ∪ {1}` — the preferred actual-operator
+  endpoint, conditional on self-adjointness, dense readouts, `Steps`, `dom`, `Witness` and late horizons.
+
+**Not found (the two missing links):**
+1. **The isometry `U` on the full coupled law.** The ground-state conjugation is a *unitary* for the
+   single-direction torus (`wilsonNormalizedTransfer`), but there is no theorem carrying the vacuum
+   complement of the **full coupled SU(N) (aℤ)⁴ Wilson transfer** into the Haar mean-zero sector by an
+   isometry `U`. `suN_transfer_spectral_gap` is `rfl` (definitional) + a scalar single-plaquette gap,
+   and `suN_wightman_reconstruction` uses the constant energy function `(n)²` (gap 1) — both scaffolds.
+2. **The Dirichlet bound under `U`.** `⟨f,(I−T_W)f⟩ ≥ r(a)·⟨Uf,(I−T_heat)(Uf)⟩` with the clock
+   `r(a)·b(t(a))·δ ≥ 1 − e^(−aM)` is not proved. Round 9: *"exact Gibbs ground-state conjugation is
+   unitary but does not preserve Dirichlet inequalities without proof."*
+
+**Conclusion.** Two complementary routes reach the same spectral-gap conclusion:
+- the **replica route** `SunReplicaTransport.spectral_gap_of_margin` (needs the concrete Witness +
+  marked-set + horizon on the actual coupled law), and
+- the **heat route** `D_W ≥ r(a) U* D_heat U` (needs the isometry `U` + the Dirichlet bound).
+
+Neither is discharged. The single smallest new result for the heat route is: *the ground-state
+conjugation isometry `U` on the full coupled law, plus the quantitative Dirichlet bound
+`⟨f,(I−T_W)f⟩ ≥ r(a)·⟨Uf,(I−T_heat)(Uf)⟩`*. For the replica route it is: *the concrete `Witness` and
+marked-set on `QM.SunCoupled`, and the horizon growth*. These are the two reconciliation targets; the
+final paper is not written until one is closed and reverse-audited.
