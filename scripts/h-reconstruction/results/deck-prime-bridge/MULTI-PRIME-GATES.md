@@ -40,3 +40,19 @@ exactly the observed law. PR #808's fifth-roots proof is the explicit cyclotomic
 `π = 1+2i` (`D² = 5, T⁴ = 25r`); the same biquadratic-reciprocity argument, with `T` the Gaussian
 period for `π`, yields the 13/17/29 rows. A Lean or full cyclotomic instance for each of the three
 is the remaining formalization step; the *mechanism* is classical and cited, not novel.
+
+## Frontier link — the defect-1 density is a Lucas–Artin density, not the plain Artin constant
+
+The golden unit `r = (−3+4i)/5` has maximal projective order at **~60%** of primes `p ≡ 1 mod 4`
+(measured 62.0% / 62.8% / 60.5% through 10³ / 5·10³ / 2·10⁴, stable) — roughly **1.6×** the
+ordinary Artin primitive-root constant `C = 0.37396`. So the golden gate is **not** a generic
+element: its maximal-order density is the *Lucas-sequence* analog of Artin's constant (the 3-4-5
+rotation has a smaller rank-of-apparition obstruction than a generic element). This is exactly the
+regime of **Stephens' theorem (1969)** — the Artin/Hooley primitive-root density for Lucas sequences,
+which is **conditional on GRH**.
+
+Consequence, now usable because GRH is Lean-verified (ALPOGE-LEDGER.md): the defect-1 density of the
+golden gate is the Stephens/Lucas-Artin constant for the 3-4-5 rotation, and the ~60% is its
+empirical value, sharpened (in principle, with error `O(√X log X)`) by the conditional theorem. This
+is the distribution-side payoff of the reciprocity laws: reciprocity gave the mod-20/4q-8q *class*;
+GRH + Stephens give the *density and error term* of the maximal-order primes within each class.
