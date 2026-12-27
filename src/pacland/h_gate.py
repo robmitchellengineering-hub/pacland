@@ -47,8 +47,40 @@ def gate(p):
             break
     if y or not x or bound%k or (bound//k%2 == 0) != even:
         raise ArithmeticError("projective order disagrees with the law")
+    defect = bound // k
+
+    # Higher-primary defect profile: for each prime q | N, test whether the
+    # gate's ratio r is a q-th power (r^(N/q) == 1  <=>  q | defect).
+    # The 2-primary part is the proved quartic law; q>2 is computed, not a law.
+    def prime_divisors(m):
+        qs, d = [], 2
+        while d * d <= m:
+            if m % d == 0:
+                qs.append(d)
+                while m % d == 0:
+                    m //= d
+            d += 1
+        if m > 1:
+            qs.append(m)
+        return qs
+
+    characters = {}
+    for q in prime_divisors(n):
+        if q == 2:
+            continue  # the 2-primary part is the proved quartic symbol
+        # r = (-3+4i)/5, its q-th-power character is r^(N/q)
+        e = n // q
+        a, b = ((-3 * pow(5, -1, p)) % p, (4 * pow(5, -1, p)) % p)
+        u, v = 1, 0
+        while e:
+            if e & 1:
+                u, v = (u*a - v*b) % p, (u*b + v*a) % p
+            a, b = (a*a - b*b) % p, (2*a*b) % p
+            e >>= 1
+        characters[q] = (u == 1 and v == 0)  # True => q | defect
+
     return dict(p=p, residue=p%20, torus="split" if split else "nonsplit",
                 torus_size=n, reference_order=bound, prediction=prediction,
-                computed=dict(symbol_pair=list(actual), order=k, squared_gate_order=k//2 if k%2==0 else k, defect=bound//k,
-                              first_scalar=x),
+                computed=dict(symbol_pair=list(actual), order=k, squared_gate_order=k//2 if k%2==0 else k, defect=defect,
+                              first_scalar=x, defect_profile=characters),
                 scope="fixed move 1+2i, model calculation only")
