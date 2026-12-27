@@ -1,49 +1,43 @@
-# H filtered identification — the complete statement
+# H in the rational filtered model
 
-27 December 2026 · synthesis of CENTRAL-LIFT-RESULT, FREE-CORANK-ONE, NON-INNER-DERIVATION, GRADED-DEGREE-6
+28 December 2026 · presentation 0
 
-This is the closing theorem for the filtered/continuous object of the H-reconstruction. Every
-numerical clause is an exact replay; the all-order statement is a Jacobi-identity deduction.
+Let M denote the rational Malcev Lie algebra, C,X,Y,Z the logarithms of
+generators 19,26,27,28, and F the free Lie algebra on X,Y,Z. The paper
+argument in [ALL-ORDER-ACTION](ALL-ORDER-ACTION.md) gives
 
-## Theorem (filtered identification of H)
+- M = F̂ ⋊ ℚC, with D = ad(C) restricted to F̂.
+- gr(M) = ℚc ⊕ F with c central in degree one.
+- The dimensions through degree seven are 4, 3, 8, 18, 48, 116, 312.
 
-Let `G` be the operational group (presentation 0, the one group behind the five marked shadows),
-`gr(G)⊗ℚ` its rational graded Lie algebra, and `F̂` the Malcev completion of the free Lie algebra
-`F = Lie(X,Y,Z)` on three generators.
+## What proves freeness
 
-1. **Graded.** `gr(G)⊗ℚ = ℚ·c ⊕ F`, with `c` a graded-central direction. Because `[c, ·] = 0` in
-   degree two, the Jacobi identity gives `[c, [a,b]] = [[c,a],b] + [a,[c,b]] = 0` for every bracket,
-   so `c` is central in *every* degree and the `X,Y,Z`-subalgebra is free. Hence
+Jacobi propagates graded centrality. This alone permits extra relations in
+X,Y,Z and gives only an upper bound on their dimensions. The reverse map in
+§3 of the paper supplies the missing direction.
 
-   ```text
-   dim gr_n(G)⊗ℚ = 4, 3, 8, 18, 48, 116, 312, …   (1 + free-Lie-on-3-generators), ALL degrees
-   ```
+The twelve cube identities remove the last twelve equations degree by degree
+over ℚ. The relevant determinant is 16. The exponent minor of determinant −32
+eliminates 21 generator logarithms. The remaining quadratic block has determinant
+2 and solves for the three brackets with C up to higher order. The resulting
+recursion improves agreement by one degree. Its unique fixed point defines the
+action on the completed free algebra. Substitution back into M gives the inverse
+on the generators, excluding additional relations. This uses rational completion.
 
-   — a *proof*, not a finite computation (the degree-6/7 replays merely confirm it).
+## What can be computed
 
-2. **Filtered.** The filtered Lie algebra is the semidirect product **`F̂ ⋊ ℚC`**, where `C` acts
-   by the non-inner degree-2 derivation `D = ½ · ad(C²)` (`C²` the symmetric, non-Lie square), with
-   obstruction class in `Der₂(F)/ad(F₂)` (dimension 21). This is *not* a direct product: a central
-   lift would discard `D`. No central Malcev lift exists (associative rank 12→13, primitive 3→4).
+[The leading term](NON-INNER-DERIVATION.md) of D is non-inner on the free ideal.
+The coefficient of the tensor word XXZ in D₂(Y) is one. The full derivation
+includes higher terms. [h_action.py](h_action.py) solves degree by degree, tests
+Lie membership and evaluates all 36 relators at the requested precision.
+The [Sextant guide](../../../../docs/H-OPERATIONS.md) gives commands for
+coefficients and word comparisons. Finite Python checks support the paper
+argument. No Lean verification of the all-order argument is claimed.
 
-3. **Discrete.** `G` has free corank one — every discrete free image is cyclic or trivial (ℤ/4
-   unitriangular certificate), and no free pro-2 quotient of rank ≥ 2 exists.
+## Separate questions
 
-## The one-line identification
-
-```text
-H (filtered)  =  F̂ ⋊ ℚC,    gr(H)⊗ℚ = ℚ·c ⊕ Lie(X,Y,Z),
-                 C acting by the non-inner derivation D = ½·ad(C²),
-                 free corank one, no central split.
-```
-
-The single invariant that pins the object — the thing a direct-product or central-lift model gets
-wrong — is the **non-inner cubic derivation `D = ½·ad(C²)`**.
-
-## What this still does NOT settle
-
-- **Universal H∞.** These are statements about the reconstructed group's filtered structure, not a
-  proof that no *other* object matches the finite shadows. Still classified underdetermined.
-- **The two independent measurements** (three-row scan, order 12-vs-14) — external, unchanged.
-- **The SU(2) bridge** (`SL₁(B) → SU(2)`, prime-5 generators → det 5) is the continuous-core wiring;
-  it does not constrain the deck/prime layer addressed here.
+The [free corank certificate](FREE-CORANK-ONE.md) concerns discrete free images
+and free pro-2 quotients. The calculation over ℚ gives no discrete embedding or
+general equality algorithm. Arbitrary-source uniqueness remains open. External
+three-row and order 12 versus 14 readings are still required for the corresponding
+independent checks. Generating examples from the calibration cannot supply them.
