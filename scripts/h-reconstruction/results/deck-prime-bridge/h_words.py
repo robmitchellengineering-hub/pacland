@@ -19,35 +19,11 @@ def action(degree=3,axis=None):
                 coefficients={x:p.rational() for x,p in model.D.items() if axis is None or x==axis})
 
 
-def compare(left,right,degree=3):
-    from discover import inv,reduce,rot,fil,tree
+def representations():
+    from discover import fil,tree
     from free_deck import project,mask
     from flat_holonomy import G, family, primitive, reconstruct, word
-    if any(not isinstance(w,list) or any(type(x)!=int or abs(x) not in G["generators"]
-                                        for x in w) for w in (left,right)):
-        raise ValueError("use arrays of signed labels 1..28 excluding 3, 8, 23")
-    model = model_degree(degree)
     rel = fil(G)
-    # Shortening is only used to certify equality. Failure to reduce is inconclusive.
-    moves = {}
-    for r in rel:
-        for w in rot(r):
-            for j in range(len(w)//2+1,len(w)+1):
-                moves[tuple(w[:j])] = inv(w[j:])
-    reduced = reduce(left+inv(right))
-    while reduced:
-        changed = False
-        for i in range(len(reduced)):
-            for size in range(min(4,len(reduced)-i),0,-1):
-                part = tuple(reduced[i:i+size])
-                if part in moves:
-                    reduced = reduce(reduced[:i]+moves[part]+reduced[i+size:])
-                    changed = True
-                    break
-            if changed:
-                break
-        if not changed:
-            break
     axes,_ = reconstruct()
     paths = tree(G)
     maps = {}
@@ -64,6 +40,57 @@ def compare(left,right,degree=3):
     def vector(w):
         return dict(deck=mask(w),free_product=list(project(w)),
                     slope_2=primitive(word(maps[2],w)),slope_3=primitive(word(maps[3],w)))
+    return vector
+
+
+def validate_words(words):
+    from flat_holonomy import G
+    if any(not isinstance(w,list) or any(type(x)!=int or abs(x) not in G["generators"]
+                                        for x in w) for w in words):
+        raise ValueError("use arrays of signed labels 1..28 excluding 3, 8, 23")
+
+
+def paths(words):
+    if not isinstance(words,dict) or not words or not all(words):
+        raise ValueError("provide named words")
+    validate_words(words.values())
+    vector = representations()
+    return {name:vector(w) for name,w in words.items()}
+
+
+def compare(left,right,degree=3):
+    from discover import inv,reduce,rot,fil
+    from flat_holonomy import G
+    validate_words((left,right))
+    model = model_degree(degree)
+    rel = fil(G)
+    # Shortening is only used to certify equality. Failure to reduce is inconclusive.
+    moves = {}
+    for r in rel:
+        for w in rot(r):
+            for j in range(len(w)//2+1,len(w)+1):
+                moves[tuple(w[:j])] = inv(w[j:])
+    # Face substitutions prove this extra commuting pair in the group itself.
+    from action_centralizer import check_commuting_pair
+    check_commuting_pair()
+    for w in rot([17,19,-17,-19]):
+        moves[tuple(w[:3])] = inv(w[3:])
+        moves[tuple(w)] = []
+    reduced = reduce(left+inv(right))
+    while reduced:
+        changed = False
+        for i in range(len(reduced)):
+            for size in range(min(4,len(reduced)-i),0,-1):
+                part = tuple(reduced[i:i+size])
+                if part in moves:
+                    reduced = reduce(reduced[:i]+moves[part]+reduced[i+size:])
+                    changed = True
+                    break
+            if changed:
+                break
+        if not changed:
+            break
+    vector = representations()
     a,b = vector(left),vector(right)
     differences = [k for k in a if a[k]!=b[k]]
     u,k = model.evaluate(left+inv(right))
@@ -88,5 +115,5 @@ def scan(rows):
 if __name__=="__main__":
     if not __debug__:
         raise SystemExit("run with assertions enabled")
-    runner = {"action":action,"compare":compare,"scan":scan}[sys.argv[1]]
+    runner = {"paths":paths,"action":action,"compare":compare,"scan":scan}[sys.argv[1]]
     print(json.dumps(runner(**json.load(sys.stdin))))
