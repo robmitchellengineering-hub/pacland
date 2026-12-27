@@ -471,6 +471,26 @@ theorem set_integral_bound {X : Type*} [MeasurableSpace X] (μ : Measure X) (S :
     |∫ x in S, f x ∂μ| ≤ C * μ.real S := by
   exact MeasureTheory.norm_setIntegral_le_of_norm_le_const (μ := μ) (f := f) (s := S) (C := C) hfin hf
 
+/-- **The involution cancellation (the abstract swap-support fact).** A measure-preserving
+involution `ι` that flips the sign of the integrand (`f ∘ ι = −f`) forces `∫ f ∂μ = 0`. This is the
+measure-theoretic core of the SUN-REPLICA-GAP §2 marked/unmarked decomposition: on the unmarked set,
+the swap `prod_measure_swap_self` is such an involution, so the unmarked part of the double integral
+cancels, leaving only the marked part (the support fact feeding `marked_part_bound_abstract`). -/
+theorem involution_cancellation {X : Type*} [MeasurableSpace X] (μ : Measure X) (ι : X ≃ X)
+    (hιmeas : Measurable ι) (hpreserve : μ.map ι = μ) (f : X → ℝ) (hflip : ∀ x, f (ι x) = -f x)
+    (hint : Integrable f μ) (hf_meas : AEStronglyMeasurable f (μ.map ι)) :
+    ∫ x, f x ∂μ = 0 := by
+  have h1 : ∫ x, f x ∂μ = ∫ x, f (ι x) ∂μ := by
+    have hmap := MeasureTheory.integral_map (μ := μ) (φ := (ι : X → X)) hιmeas.aemeasurable (f := f) hf_meas
+    rw [hpreserve] at hmap
+    simpa using hmap
+  have h2 : ∫ x, f (ι x) ∂μ = ∫ x, -f x ∂μ := by
+    apply MeasureTheory.integral_congr_ae
+    filter_upwards with x
+    exact hflip x
+  have h3 : ∫ x, -f x ∂μ = -∫ x, f x ∂μ := MeasureTheory.integral_neg f
+  nlinarith
+
 end QM.SunReplica
 
 #print axioms QM.SunReplica.replica_ratio_suN
@@ -489,3 +509,4 @@ end QM.SunReplica
 #print axioms QM.SunReplica.union_bound_finset
 #print axioms QM.SunReplica.marked_part_bound_abstract
 #print axioms QM.SunReplica.set_integral_bound
+#print axioms QM.SunReplica.involution_cancellation
