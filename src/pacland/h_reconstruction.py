@@ -35,6 +35,7 @@ REPLAYS = {
     "h-central-lift": "direct_cubic_witness.py",
     "h-free-corank": "free_corank_certificate.py",
     "h-graded-free": "graded_rank_exact.py",
+    "h-golden-gate": "golden_gate_predictor.py",
 }
 
 
@@ -59,6 +60,7 @@ _EXPECTED = {
     "direct_cubic_witness.py": "36/36 relators pass. [C,Y] = W != 0 and [A^2,Y] = 0, A^4 = 0.",
     "free_corank_certificate.py": "35/35 binary planes excluded for lifts with coordinates lifting to Z/4.",
     "graded_rank_exact.py": "(19, 26, 27, 28) (11268, 1360) [3, 27, 162, 822] [13, 40, 121, 364] [3, 8, 18, 48]",
+    "golden_gate_predictor.py": "RESULT: PASS all calibrated primes",
 }
 
 
@@ -383,6 +385,15 @@ H_RECONSTRUCTION_CLAIMS: dict[str, dict] = {
         "verdict": "FORCED",
         "tier": "conditional",
         "why": "C² is not a Lie element, so D is not inner; the filtered object is the semidirect product, not a direct product.",
+    },
+    "h-golden-gate": {
+        "claim": "H's prime dynamics is the Golden Gates construction: the golden gate 1+2i (norm 5) reduces mod p to PGL2 or PSL2 selected by the Legendre symbol (5/p), with a computable projective order",
+        "theorem": "golden_gate_predictor.py: (5/p)=−1 ⇒ PGL2, +1 ⇒ PSL2; the eigenvalue ratio (1+2s)/(1−2s) mod p gives the exact projective order (12/16/14 at 13/17/29, then 36/10/52/15/24 at 37/41/53/61/73)",
+        "falsifier": "a prime where the predicted class or order disagrees with the direct reduction",
+        "oracle": ["exact Legendre symbols + modular eigenvalue ratio"],
+        "verdict": "FORCED",
+        "tier": "identity",
+        "why": "the determinant of the reduced golden gate is 5 mod p, so (5/p) selects PGL2 vs PSL2 and the ratio's order is exact — the Sarnak Golden Gates arithmetic (GOLDEN-GATES-ANCHOR.md).",
     },
     "universal-h": {
         "claim": "the hidden object H is uniquely identified (Level C: H = SL₁((−1,−1)) ≅ SU(2))",
