@@ -2,6 +2,26 @@
 
 27 December 2026. Start here, then check for newer heads. The objective is a positive **physical** spectral gap on the very continuum theory constructed for each compact simple group. Keep the symbols for the group, phase, action, cutoff family, physical clock, source insertions and reconstructed Hamiltonian attached to every comparison. A finite SU(N) calculation is a valuable test case. It does not cover every compact simple group.
 
+## Immediate decision after checking the proposed composition
+
+**Do not make twoPointYMDecayBound the completion criterion.** In the current tower it can hold at every rate for a vanishing open-line expectation. A four-dimensional physical gap requires the vacuum-subtracted dynamics on a dense physical sector. The proposed chain has substantive missing inputs.
+
+| Declaration | Exact obstacle to using it in the proposed chain |
+| --- | --- |
+| [single_plaquette_radius_bound](../../pacland-proof/PaclandProof/QM/Bessel.lean#L1441-L1454) | Bounds the scalar Bessel ratio I₁(2β)/I₀(2β). Its statement has no N, volume, coupled law or operator comparison. |
+| [connected_npoint_converges](../../pacland-proof/PaclandProof/QM/ConnectedNPoint.lean#L39-L54) | Convergence of an exponential of a connected-subset sum on a finite graph. Requires pointwise angular cuts and small activity. No insertion separation or Wilson covariance occurs in the conclusion. |
+| [animal_bound_spectral_gap](../../pacland-proof/PaclandProof/QM/ConnectedNPoint.lean#L110-L112) | Takes positive m and λ = exp(−m) as inputs and concludes 0 < 1−λ. Identifying and bounding the physical spectrum is still required. |
+| [npoint_unique_a0_limit](../../pacland-proof/PaclandProof/QM/RgFlow.lean#L927-L937) | For a fixed finite-support action on sequences, concludes a moment limit using originLocalize. A Wilson pushforward and physical continuum limit need a separate identification. |
+| [balaban_multiscale_of_pieces](../../pacland-proof/PaclandProof/QM/RgFlow.lean#L456-L462) | Takes convergence, mass monotonicity, a base bound and a strictly positive limiting mass as hypotheses. Supplying the last input by assuming survival would be circular. |
+
+### New work already available on this branch
+
+[SunCoupledBridge.lean](../../pacland-proof/PaclandProof/QM/SunCoupledBridge.lean) checks the normalized SU(N) coupled law, product Haar probabilities, all pair moments with the product inside one integral, and the exact split of temporal and spatial plaquette energies. The main declarations are QM.SunCoupled.law_probability, law_pair, law_product and split_density. The module passed Lean 4.35.0 after recompiling the branch copies of FullLattice and YMCoupledTwoPoint against cached dependencies. The printed axioms for law_probability, law_product and split_density are propext, Classical.choice and Quot.sound. No full tower rebuild or Lean proof of the transfer estimate is claimed.
+
+[The control script](check_periodic_source.py) now supports four_d(base,M,1,diagnostics=True). [All 24 diagnostic rows](periodic-residuals.txt) report the trial ratio, exact-trace reference rounded for display, and the three contributions to the difference. The default replay is unchanged. At base 3 and M=14 the trial goes from −0.6213031 to +0.09950778 after four updates, against a reference +0.09950796. Thus δ=0.1 fails for this experiment even with perfect trials. M=18 at the same base gives +0.17569620. These are finite S₃ controls, not SU(N) data or a statement about cofinal cutoffs.
+
+**Next output to commit.** Read [PeriodicSource.lean](../../pacland-proof/PaclandProof/QM/PeriodicSource.lean), especially defect, relative, Witness and spectrum_of_trials. Do not reprove the existing score identity. Instantiate the projected margin and both residual costs on the selected family. If using relative, explicitly convert the resulting adjacent-reading inequality to the aggregate criterion or construct the required Witness. Audit readout, regular, dom and tests separately. Use the same transfer T, physical clock and dense preparation map throughout. Track the remaining quantitative input exactly as described in §3.
+
 ## 1. Reconcile before building
 
 Use [main at 78587a3b](https://github.com/robmitchellengineering-hub/pacland/commit/78587a3b5538936df78e90ef7b62ae543cb7f62a) for merged declarations, [periodic source at 17186441](https://github.com/robmitchellengineering-hub/pacland/tree/171864411439722381e0b4ff2bfad1064c70a8e2/research/yang-mills) for the latest selected-family criterion in this review, [selected Wilson at a46922f4](https://github.com/robmitchellengineering-hub/pacland/commit/a46922f4e12c5f1dd30d227b6fdb65dee105d6a4) for the thermal and collective issues and [ymm-statement at a02914eb](https://github.com/robmitchellengineering-hub/pacland/commit/a02914eb3e285bbd2030d7385c92ef2efcb699af) for the symbolic pushforward falsifier. Use the current branch for the [strong-coupling argument](SUN-REPLICA-GAP.md).
@@ -43,7 +63,7 @@ The denominator is 4(‖a‖²+‖r‖²). Thus the target is equivalent to
 
 Use this to separate a true failure of the boundary comparison from a poor trial. In particular optimizing b cannot repair a nonpositive projected margin for a nonzero a. A negative trial lower bound alone does not refute a proposed δ. Use the rigorous upper bracket to refute it. Never tune δ independently at each cutoff and report it as uniform.
 
-**First deliverable.** Implement or find the existing equivalent of the residual identity, then bound the projected margin and the joint residual cost on the same family. Preserve every mixed preparation and the eventual-set quantifier. Append the exact inequality, assumptions and a replayable sign test to the branch. A uniform estimate on these data is the substantive target. An algebraic restatement alone is insufficient.
+**First deliverable.** Use the existing defect identity and bound the projected margin and the joint residual cost on the same family. Preserve every mixed preparation and the eventual-set quantifier. Append the exact inequality, assumptions and a replayable sign test to the branch. A uniform estimate on these data is the substantive target. An algebraic restatement alone is insufficient.
 
 ## 4. Companion finite-lattice work
 
