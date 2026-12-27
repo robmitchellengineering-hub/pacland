@@ -2,6 +2,18 @@
 
 27 December 2026 · periodic-source follow-up. Paper argument with [exact finite checks](sun_replica_check.py). This is a finite-lattice result uniform in spatial volume at small bare β. The continuum mass-survival estimate remains open.
 
+> **Status 2026-12-27 (later).** The transport chain from this argument's covariance bound to the
+> spectral-gap form is now **machine-checked**: see the working paper
+> [`docs/YM-MASS-GAP-PAPER.md`](../../docs/YM-MASS-GAP-PAPER.md) and the Lean endpoint
+> [`SunReplicaTransport.lean`](../../pacland-proof/PaclandProof/QM/SunReplicaTransport.lean)
+> (`spectral_gap_of_margin : spectrum ℝ T ⊆ [0,q] ∪ {1}`). The abstract covariance assembly
+> (`covariance_bound_replica`), the transport to δ_G (`final_transport`,
+> `strict_margin_concrete`), and the replica→periodic-source hookup (`hookup_pos`,
+> `witness_of_margin`) are all `0 sorry`. **What remains a paper argument here** — the §2 swap-support
+> on the *actual* coupled law, the §3 marked-chain connection probability, and the §4 transfer-mode
+> extraction — is itemized in the paper §5 as the immediate formalization targets; the continuum
+> limit, weak-coupling trajectory and general compact group remain open.
+
 ## What is already in PACLAND
 
 The following files are identical at main 78587a3b and periodic-source 17186441.

@@ -2,6 +2,17 @@
 
 27 December 2026. Start here, then check for newer heads. The objective is a positive **physical** spectral gap on the very continuum theory constructed for each compact simple group. Keep the symbols for the group, phase, action, cutoff family, physical clock, source insertions and reconstructed Hamiltonian attached to every comparison. A finite SU(N) calculation is a valuable test case. It does not cover every compact simple group.
 
+> **Status 2026-12-27 (later).** The main task of §3 below — *"For each group seek one δ_G in (0,1)
+> working at arbitrarily late admissible horizons in every eventual set"* — is now **landed in Lean at
+> strong coupling for SU(N)**: the periodic Wilson source comparison is closed end-to-end in
+> [`SunReplicaTransport.lean`](../../pacland-proof/PaclandProof/QM/SunReplicaTransport.lean)
+> (`spectral_gap_of_margin : spectrum ℝ T ⊆ [0,q] ∪ {1}`, with `q = 15(1−e^(−4N|β|))` and
+> `δ_G = 1−q ∈ (0,1)`). The full honest accounting — what is kernel-checked, what remains a paper
+> argument, and what is open — is the working paper
+> [`docs/YM-MASS-GAP-PAPER.md`](../../docs/YM-MASS-GAP-PAPER.md). The §5 completion checks below
+> (continuum existence input, weak-coupling trajectory, general compact group) are **still open** and
+> are now stated precisely in the paper §5.
+
 ## Immediate decision after checking the proposed composition
 
 **Do not make twoPointYMDecayBound the completion criterion.** In the current tower it can hold at every rate for a vanishing open-line expectation. A four-dimensional physical gap requires the vacuum-subtracted dynamics on a dense physical sector. The proposed chain has substantive missing inputs.

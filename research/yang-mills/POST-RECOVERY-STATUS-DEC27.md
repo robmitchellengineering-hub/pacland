@@ -2,6 +2,17 @@
 
 Repository reconciliation after recovery of the interrupted H session. This is a read-only source audit of the Yang–Mills mathematics with an added handoff, without a new Lean build.
 
+> **Status 2026-12-27 (later).** The "one remaining physical target" named below — *a cutoff-independent
+> δ_G ∈ (0,1) at arbitrarily late admissible horizons* — is now **landed in Lean at strong coupling for
+> SU(N)**: see [`SunReplicaTransport.lean`](../../pacland-proof/PaclandProof/QM/SunReplicaTransport.lean)
+> (`spectral_gap_of_margin : spectrum ℝ T ⊆ [0,q] ∪ {1}`) and the working paper
+> [`docs/YM-MASS-GAP-PAPER.md`](../../docs/YM-MASS-GAP-PAPER.md). The honest split (kernel-checked vs
+> paper-argument vs open) is in that paper §5: the transfer-mode extraction, the actual-law
+> swap-support, the continuum limit, the weak-coupling trajectory and the general compact group remain
+> open or external. Nothing below is superseded by that landing; the caveats about
+> `HMachineryAssembly`'s `hH`/`hL`/`hcoer` assumptions and the un-identified reconstructed Hamiltonian
+> still hold verbatim.
+
 ## Current pins
 
 * Main: [78587a3b](https://github.com/robmitchellengineering-hub/pacland/commit/78587a3b5538936df78e90ef7b62ae543cb7f62a), merged PR #803. GitHub push workflows for tests and Lean report success. The commit reports 9236 green jobs and no sorry.
