@@ -437,6 +437,18 @@ theorem path_count_bound_abstract (N C C' p q : ℝ) (n : ℕ) (P_marked : ℝ)
   have h1 : N * p ^ (n + 1) ≤ C * p ^ (n + 1) := mul_le_mul_of_nonneg_right hcount hpow
   nlinarith [hunion, h1, harith]
 
+/-- **The union bound.** Finitely many events each of measure ≤ `p` have union measure at most
+`(s.card)·p` — the standard bound that turns the path count into the connection-probability bound
+`6|A|·p·q^(d−1)`. -/
+theorem union_bound_finset {X : Type*} [MeasurableSpace X] (μ : Measure X)
+    {ι : Type*} (s : Finset ι) (E : ι → Set X) (p : ENNReal)
+    (hprob : ∀ i ∈ s, μ (E i) ≤ p) :
+    μ (⋃ i ∈ s, E i) ≤ (s.card : ENNReal) * p := by
+  calc
+    μ (⋃ i ∈ s, E i) ≤ ∑ i ∈ s, μ (E i) := MeasureTheory.measure_biUnion_finset_le s E
+    _ ≤ ∑ i ∈ s, p := Finset.sum_le_sum (fun i hi => hprob i hi)
+    _ = (s.card : ENNReal) * p := by simp [Finset.sum_const, nsmul_eq_mul]
+
 end QM.SunReplica
 
 #print axioms QM.SunReplica.replica_ratio_suN
@@ -452,3 +464,4 @@ end QM.SunReplica
 #print axioms QM.SunReplica.covariance_bound_of_swap_and_path
 #print axioms QM.SunReplica.swap_cancellation
 #print axioms QM.SunReplica.path_count_bound_abstract
+#print axioms QM.SunReplica.union_bound_finset
