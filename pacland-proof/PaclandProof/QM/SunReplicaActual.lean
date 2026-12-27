@@ -646,6 +646,19 @@ theorem integral_complement_vanish {X : Type*} [MeasurableSpace X] (μ : Measure
   rw [hset]
   exact hzero
 
+/-- **The strict covariance from the decay.** The covariance bound `|Cov| ≤ 2A·min(1, C·q^n)` with
+`C·q^n < 1` (the strict-contraction range, large horizon) gives `|Cov| < 2A` — the decay step of the
+§4 T→∞ limit that yields the strict margin and hence δ_G. -/
+theorem strict_covariance_of_bound (A C q : ℝ) (n : ℕ) (Cov : ℝ)
+    (hA : 0 < A) (hbound : |Cov| ≤ 2 * A * min 1 (C * q ^ n)) (hdecay : C * q ^ n < 1) :
+    |Cov| < 2 * A := by
+  have hmin : min 1 (C * q ^ n) = C * q ^ n := min_eq_right (le_of_lt hdecay)
+  rw [hmin] at hbound
+  have hlt : 2 * A * (C * q ^ n) < 2 * A := by
+    have h := mul_lt_mul_of_pos_left hdecay (mul_pos (by norm_num : 0 < (2 : ℝ)) hA)
+    simpa using h
+  nlinarith [hbound, hlt]
+
 end QM.SunReplica
 
 #print axioms QM.SunReplica.replica_ratio_suN
@@ -672,3 +685,4 @@ end QM.SunReplica
 #print axioms QM.SunReplica.path_count_bound_replica
 #print axioms QM.SunReplica.swap_support_discharge
 #print axioms QM.SunReplica.integral_complement_vanish
+#print axioms QM.SunReplica.strict_covariance_of_bound
