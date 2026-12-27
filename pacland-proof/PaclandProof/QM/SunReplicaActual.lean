@@ -390,6 +390,41 @@ theorem covariance_bound_of_swap_and_path (A C P : ℝ) (hA : 0 ≤ A) (hC : 0 �
     rw [min_eq_left hC1']
     simpa using htrivial
 
+/-- **The pointwise bound on the swapped product.** For `|F| ≤ A_F` and `|H| ≤ A_H`, the swapped
+product `(F u − F v)(H u − H v)` is bounded by `4·A_F·A_H` — the input to the swap cancellation's
+marked-part bound. -/
+theorem swapped_product_bound {X : Type*} (A_F A_H : ℝ) (hAF : 0 ≤ A_F) (hAH : 0 ≤ A_H)
+    (F H : X → ℝ) (hF : ∀ x, |F x| ≤ A_F) (hH : ∀ x, |H x| ≤ A_H) (u v : X) :
+    |(F u - F v) * (H u - H v)| ≤ 4 * A_F * A_H := by
+  have hdiff1 : |F u - F v| ≤ 2 * A_F := by
+    have htri : |F u - F v| ≤ |F u| + |F v| := by
+      calc |F u - F v| = |F u + (-F v)| := by ring
+        _ ≤ |F u| + |-F v| := abs_add_le (F u) (-F v)
+        _ = |F u| + |F v| := by simp
+    nlinarith [htri, hF u, hF v]
+  have hdiff2 : |H u - H v| ≤ 2 * A_H := by
+    have htri : |H u - H v| ≤ |H u| + |H v| := by
+      calc |H u - H v| = |H u + (-H v)| := by ring
+        _ ≤ |H u| + |-H v| := abs_add_le (H u) (-H v)
+        _ = |H u| + |H v| := by simp
+    nlinarith [htri, hH u, hH v]
+  calc |(F u - F v) * (H u - H v)| = |F u - F v| * |H u - H v| := abs_mul _ _
+    _ ≤ (2 * A_F) * (2 * A_H) := mul_le_mul hdiff1 hdiff2 (abs_nonneg _) (by nlinarith [hAH])
+    _ = 4 * A_F * A_H := by ring
+
+/-- **The abstract swap cancellation.** Given the covariance identity `|Cov| = (1/2)·|double integral|`
+and the marked bound `|double integral| ≤ 4·A_F·A_H·P` (the pointwise bound times the marked
+probability), the covariance is bounded by `2·A_F·A_H·P` — the SUN-REPLICA-GAP swap cancellation with
+`P = P(marked chain)`. -/
+theorem swap_cancellation (A_F A_H P : ℝ) (Cov double_integral : ℝ)
+    (hidentity : |Cov| = (1 / 2) * |double_integral|)
+    (hmarked : |double_integral| ≤ 4 * A_F * A_H * P) :
+    |Cov| ≤ 2 * A_F * A_H * P := by
+  rw [hidentity]
+  have hhalf : (1 / 2 : ℝ) * (4 * A_F * A_H * P) = 2 * A_F * A_H * P := by ring
+  rw [← hhalf]
+  exact mul_le_mul_of_nonneg_left hmarked (by norm_num : 0 ≤ (1 / 2 : ℝ))
+
 end QM.SunReplica
 
 #print axioms QM.SunReplica.replica_ratio_suN
@@ -403,3 +438,4 @@ end QM.SunReplica
 #print axioms QM.SunReplica.integral_first_coord
 #print axioms QM.SunReplica.two_copy_covariance
 #print axioms QM.SunReplica.covariance_bound_of_swap_and_path
+#print axioms QM.SunReplica.swap_cancellation
