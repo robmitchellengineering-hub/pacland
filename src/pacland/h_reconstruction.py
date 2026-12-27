@@ -41,6 +41,7 @@ REPLAYS = {
     "h-golden-gate": "golden_gate_predictor.py",
     "h-mobius-inversion": "operational_engine.py",
     "h-selective-nilpotence": "operational_engine.py",
+    "h-multi-prime-gates": "multi_prime_gates.py",
 }
 
 
@@ -70,6 +71,7 @@ _EXPECTED = {
     "graded_rank_exact.py": "(19, 26, 27, 28) (11268, 1360) [3, 27, 162, 822] [13, 40, 121, 364] [3, 8, 18, 48]",
     "golden_gate_predictor.py": "RESULT: PASS all calibrated primes",
     "operational_engine.py": "PASS selective-nilpotence: C2xC4 cohomology distinguishes x1^2 x2 from x1 x2^2",
+    "multi_prime_gates.py": "PASS norm 17 is the 2-adically exceptional gate (even a -> 8q)",
 }
 
 
@@ -439,6 +441,15 @@ H_RECONSTRUCTION_CLAIMS: dict[str, dict] = {
         "verdict": "FORCED",
         "tier": "lemma",
         "why": "the operational engine's selective nilpotence capability (the 'how to use H' side: recover hidden commuting algebras).",
+    },
+    "h-multi-prime-gates": {
+        "claim": "each of the four H primes q in {5,13,17,29} carries a golden gate g=a+bi whose quartic symbol r^(N/4) is determined by p mod 4q (a odd) or 8q (a even)",
+        "theorem": "multi_prime_gates.py + MULTI-PRIME-GATES.md: 5->20, 13->52, 29->116 (odd a), 17->136 (even a); quartic-reciprocity statement for the Gaussian prime a+bi",
+        "falsifier": "a prime p with the same residue mod 4q/8q but a different quartic symbol",
+        "oracle": ["exact quartic symbol via F_p[i] powering over primes through 800"],
+        "verdict": "FORCED",
+        "tier": "lemma",
+        "why": "the multi-prime generalization of the proved norm-5 mod-20 law; each gate's law is congruence-determined.",
     },
     "universal-h": {
         "claim": "the hidden object H is uniquely identified (Level C: H = SL₁((−1,−1)) ≅ SU(2))",
