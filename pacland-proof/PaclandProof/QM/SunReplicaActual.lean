@@ -289,6 +289,15 @@ theorem link_on_plaquette_card_le_six {L : ℕ} [NeZero L] (l : latticeLinks4 L)
     exact Finset.card_image_le
   exact le_trans hdist (link_pairs_le_six l)
 
+open MeasureTheory
+
+/-- **The product measure is invariant under the coordinate swap.** This is the measure-theoretic
+core of the SUN-REPLICA-GAP two-copy cancellation: the swap `(u, v) ↦ (v, u)` preserves the coupled
+measure `μ ⊗ μ`, so a swap-antisymmetric observable integrates to zero on the symmetric part. -/
+theorem prod_measure_swap_self {X : Type*} [MeasurableSpace X] (μ : Measure X) [MeasureTheory.SFinite μ] :
+    (μ.prod μ).map Prod.swap = μ.prod μ := by
+  simpa using (MeasureTheory.Measure.prod_swap (μ := μ) (ν := μ))
+
 end QM.SunReplica
 
 #print axioms QM.SunReplica.replica_ratio_suN
@@ -298,3 +307,4 @@ end QM.SunReplica
 #print axioms QM.SunReplica.shiftSite_injective
 #print axioms QM.SunReplica.boundary_hit_1_le
 #print axioms QM.SunReplica.link_on_plaquette_card_le_six
+#print axioms QM.SunReplica.prod_measure_swap_self
