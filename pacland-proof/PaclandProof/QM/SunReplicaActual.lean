@@ -549,6 +549,46 @@ theorem integral_bound_of_bounded {X : Type*} [MeasurableSpace X] (μ : Measure 
   have hμ : μ Set.univ = 1 := by simp
   simpa [hμ] using h
 
+/-- **The concrete covariance bound (the final instantiation).** For bounded observables
+`|F| ≤ A_F`, `|H| ≤ A_H` and a marked set `M` with the swap-support fact `hsupport`, the pointwise
+bound `hmarked`, and the path-count bound `hpath`, the SUN-REPLICA-GAP covariance bound holds:
+`|∫FH − ∫F·∫H| ≤ 2·A_F·A_H·min(1, C·q^n)`. This is the concrete form that, instantiated with
+`A_F = ‖F‖∞`, `A_H = ‖H‖∞`, `C = 6|A|·p`, `q = 15p`, feeds the transport to δ_G. -/
+theorem covariance_bound_concrete {X : Type*} [MeasurableSpace X] (μ : Measure X) [IsProbabilityMeasure μ]
+    (F H : X → ℝ) (A_F A_H C q : ℝ) (n : ℕ)
+    (hAF : 0 ≤ A_F) (hAH : 0 ≤ A_H) (hC : 0 ≤ C) (hq : 0 ≤ q)
+    (hF : ∀ x, |F x| ≤ A_F) (hH : ∀ x, |H x| ≤ A_H)
+    (hFint : Integrable F μ) (hHint : Integrable H μ) (hFHint : Integrable (fun x => F x * H x) μ)
+    (h_diag1 : Integrable (fun p : X × X => F p.1 * H p.1) (μ.prod μ))
+    (h_cross12 : Integrable (fun p : X × X => F p.1 * H p.2) (μ.prod μ))
+    (h_cross21 : Integrable (fun p : X × X => F p.2 * H p.1) (μ.prod μ))
+    (h_diag2 : Integrable (fun p : X × X => F p.2 * H p.2) (μ.prod μ))
+    (M : Set (X × X)) (P_marked : ℝ) (hP : 0 ≤ P_marked)
+    (hsupport : |∫ p : X × X, (F p.1 - F p.2) * (H p.1 - H p.2) ∂(μ.prod μ)|
+      = |∫ p : X × X in M, (F p.1 - F p.2) * (H p.1 - H p.2) ∂(μ.prod μ)|)
+    (hmarked : |∫ p : X × X in M, (F p.1 - F p.2) * (H p.1 - H p.2) ∂(μ.prod μ)| ≤ 4 * A_F * A_H * P_marked)
+    (hpath : P_marked ≤ C * q ^ n) :
+    |(∫ x, F x * H x ∂μ) - (∫ x, F x ∂μ) * (∫ x, H x ∂μ)| ≤ 2 * A_F * A_H * min 1 (C * q ^ n) := by
+  have hcov := two_copy_covariance (μ := μ) F H hFint hHint hFHint h_diag1 h_cross12 h_cross21 h_diag2
+  have hidentity : |(∫ x, F x * H x ∂μ) - (∫ x, F x ∂μ) * (∫ x, H x ∂μ)|
+      = (1 / 2) * |∫ p : X × X, (F p.1 - F p.2) * (H p.1 - H p.2) ∂(μ.prod μ)| := by
+    exact cov_abs_identity ((∫ x, F x * H x ∂μ) - (∫ x, F x ∂μ) * (∫ x, H x ∂μ))
+      (∫ p : X × X, (F p.1 - F p.2) * (H p.1 - H p.2) ∂(μ.prod μ)) hcov
+  have h_intFH : |∫ x, F x * H x ∂μ| ≤ A_F * A_H := by
+    exact integral_bound_of_bounded μ (fun x => F x * H x) (A_F * A_H) (mul_nonneg hAF hAH)
+      (by filter_upwards with x; rw [abs_mul]; exact mul_le_mul (hF x) (hH x) (abs_nonneg (H x)) hAF)
+  have h_intF : |∫ x, F x ∂μ| ≤ A_F := by
+    exact integral_bound_of_bounded μ F A_F hAF (by filter_upwards with x; exact hF x)
+  have h_intH : |∫ x, H x ∂μ| ≤ A_H := by
+    exact integral_bound_of_bounded μ H A_H hAH (by filter_upwards with x; exact hH x)
+  have htrivial : |(∫ x, F x * H x ∂μ) - (∫ x, F x ∂μ) * (∫ x, H x ∂μ)| ≤ 2 * A_F * A_H := by
+    exact trivial_covariance_bound_abstract (∫ x, F x * H x ∂μ) (∫ x, F x ∂μ) (∫ x, H x ∂μ) A_F A_H hAF hAH h_intFH h_intF h_intH
+  exact abstract_covariance_bound
+    ((∫ x, F x * H x ∂μ) - (∫ x, F x ∂μ) * (∫ x, H x ∂μ))
+    (∫ p : X × X, (F p.1 - F p.2) * (H p.1 - H p.2) ∂(μ.prod μ))
+    (∫ p : X × X in M, (F p.1 - F p.2) * (H p.1 - H p.2) ∂(μ.prod μ))
+    P_marked C A_F A_H q n hAF hAH hq hC hidentity hsupport hmarked hpath htrivial
+
 end QM.SunReplica
 
 #print axioms QM.SunReplica.replica_ratio_suN
@@ -571,3 +611,4 @@ end QM.SunReplica
 #print axioms QM.SunReplica.abstract_covariance_bound
 #print axioms QM.SunReplica.trivial_covariance_bound_abstract
 #print axioms QM.SunReplica.integral_bound_of_bounded
+#print axioms QM.SunReplica.covariance_bound_concrete
