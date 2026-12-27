@@ -449,6 +449,20 @@ theorem union_bound_finset {X : Type*} [MeasurableSpace X] (μ : Measure X)
     _ ≤ ∑ i ∈ s, p := Finset.sum_le_sum (fun i hi => hprob i hi)
     _ = (s.card : ENNReal) * p := by simp [Finset.sum_const, nsmul_eq_mul]
 
+/-- **The abstract marked-part bound (the SUN-REPLICA-GAP §2 support fact).** Given the support fact
+`|double integral| = |marked integral|` (the unmarked part cancels under the swap), the pointwise
+bound `|marked integral| ≤ C·P_marked`, and the measure bound `P_marked ≤ P`, the double integral is
+bounded by `C·P` — with `C = 4·A_F·A_H` (from `swapped_product_bound`) and `P = P(marked chain)`. -/
+theorem marked_part_bound_abstract (C P_marked P : ℝ) (double_integral marked_integral : ℝ)
+    (hP : 0 ≤ P) (hPm : 0 ≤ P_marked) (hC : 0 ≤ C)
+    (hsupport : |double_integral| = |marked_integral|)
+    (hbound : |marked_integral| ≤ C * P_marked)
+    (hmeasure : P_marked ≤ P) :
+    |double_integral| ≤ C * P := by
+  rw [hsupport]
+  have h1 : C * P_marked ≤ C * P := mul_le_mul_of_nonneg_left hmeasure hC
+  nlinarith [hbound, h1]
+
 end QM.SunReplica
 
 #print axioms QM.SunReplica.replica_ratio_suN
@@ -465,3 +479,4 @@ end QM.SunReplica
 #print axioms QM.SunReplica.swap_cancellation
 #print axioms QM.SunReplica.path_count_bound_abstract
 #print axioms QM.SunReplica.union_bound_finset
+#print axioms QM.SunReplica.marked_part_bound_abstract
