@@ -677,6 +677,37 @@ theorem transport_margin_to_delta (q δ : ℝ) (hδ : δ = 1 - q)
   subst δ
   constructor <;> linarith
 
+/-- **The abstract normalization.** The strict covariance `|Cov| < 2A` and the normalization
+`2A ≤ q‖f‖²` give the strict margin `Cov < q‖f‖²` — the connection from the decay to the strict
+margin. -/
+theorem strict_margin_of_normalized (A q : ℝ) (Cov normf : ℝ)
+    (hdecay : |Cov| < 2 * A) (hnorm : 2 * A ≤ q * normf ^ 2) :
+    Cov < q * normf ^ 2 := by
+  have h : Cov ≤ |Cov| := le_abs_self Cov
+  nlinarith [h, hdecay, hnorm]
+
+/-- **The final abstract transport (the "H-machinery" endpoint).** The covariance bound
+`|Cov| ≤ 2A·min(1, C·q^n)`, the decay `C·q^n < 1`, and the normalization `2A ≤ q‖f‖²` give the strict
+margin `Cov < q‖f‖²` and `δ_G = 1−q ∈ (0,1)`. This is the abstract form of the SUN-REPLICA-GAP §4
+T→∞ limit: the strict margin feeds the tower's `eventual_pass`/`spectrum_of_trials` to close the
+spectral gap `[0,q] ∪ {1}`. -/
+theorem final_transport (A C q : ℝ) (n : ℕ) (Cov normf : ℝ) (δ : ℝ)
+    (hA : 0 < A) (hbound : |Cov| ≤ 2 * A * min 1 (C * q ^ n)) (hdecay : C * q ^ n < 1)
+    (hnorm : 2 * A ≤ q * normf ^ 2) (hδ : δ = 1 - q) (hq0 : 0 < q) (hq1 : q < 1) :
+    Cov < q * normf ^ 2 ∧ 0 < δ ∧ δ < 1 := by
+  have hstrict : |Cov| < 2 * A := by
+    have hmin : min 1 (C * q ^ n) = C * q ^ n := min_eq_right (le_of_lt hdecay)
+    rw [hmin] at hbound
+    have hlt : 2 * A * (C * q ^ n) < 2 * A := by
+      have h := mul_lt_mul_of_pos_left hdecay (mul_pos (by norm_num : 0 < (2 : ℝ)) hA)
+      simpa using h
+    nlinarith [hbound, hlt]
+  have hmargin := strict_margin_of_normalized A q Cov normf hstrict hnorm
+  have hδpos : 0 < δ ∧ δ < 1 := by
+    subst δ
+    constructor <;> linarith
+  exact ⟨hmargin, hδpos⟩
+
 end QM.SunReplica
 
 #print axioms QM.SunReplica.replica_ratio_suN
@@ -705,3 +736,4 @@ end QM.SunReplica
 #print axioms QM.SunReplica.integral_complement_vanish
 #print axioms QM.SunReplica.strict_covariance_of_bound
 #print axioms QM.SunReplica.strict_margin_of_covariance
+#print axioms QM.SunReplica.final_transport
