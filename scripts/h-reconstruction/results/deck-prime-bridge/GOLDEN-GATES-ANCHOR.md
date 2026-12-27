@@ -76,3 +76,24 @@ eigenvalue ratio `r = (−3+4s)/5`, `s² = −1`. So the clean, closed part is t
 the defect refinement is the next number-theory theorem to extract.
 
 Verified over all `146` primes `p ≡ 1 mod 4` up to 2000 (and 3000 in the correlation run).
+
+## Defect conjecture (the index of the golden unit)
+
+The eigenvalue ratio is the unit `r = (−3+4i)/5` (norm 1; the 3-4-5 rotation), a root of
+`5x² + 6x + 5 = 0`. Its order mod `p` is the projective order, so the **defect `d = max/order` is the
+index of `r` in the relevant cyclic group** — the arithmetic analog of the classical *index of the
+golden ratio* `φ = (1+√5)/2` (Lucas/Fibonacci order).
+
+Empirically (primes `p ≡ 1 mod 4`, `p ≤ 3000`):
+
+- `PGL₂` (`(5/p)=−1`) defects `{1, 3, 7, 9, 27}` — defect `q` requires `q | p−1` and `r` to have
+  order `(p−1)/q` (e.g. `p=73 → (p−1)/3`).
+- `PSL₂` (`(5/p)=+1`) defects `{1, 2, 3, 4, 6, 7, 8, 10, 18, 20, 21, 34, 60}`; the 2-primary part
+  `2,4,8` refines the generic `p ≡ 1,21 (mod 40)` family, but `v₂(p−1)` alone does **not** decide it
+  (`41: v₂=3, d=2` vs `281: v₂=3, d=4`), so the index depends on `r` itself, not just `p−1`.
+
+**Conjecture.** The defect of the golden unit `r = (−3+4i)/5` at `p` is the index of `r` in
+`F_p* / (quadratic/4th-power structure)` — a "golden-unit index" problem in the same genus as the
+golden-ratio index (Lucas sequences); the mod-40 generic rule is its first (closed) layer, and the
+higher defects are governed by the factorization of `p−1` together with a Legendre-type symbol for
+`r`. An exact theorem is open and is the natural target for the next Sextant engine.
