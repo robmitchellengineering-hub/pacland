@@ -708,6 +708,30 @@ theorem final_transport (A C q : ℝ) (n : ℕ) (Cov normf : ℝ) (δ : ℝ)
     constructor <;> linarith
   exact ⟨hmargin, hδpos⟩
 
+/-- **The covariance bound with the replica constants (the specific instantiation).** The concrete
+`covariance_bound_concrete` with `C = 6A·p` and `q = replicaQ N β`: for a marked set with the
+swap-support and path-count facts, `|Cov| ≤ 2·A_F·A_H·min(1, 6A·p·q^n)`. This is the precise form the
+SUN-REPLICA-GAP uses (`p = 1 − e^(−4N|β|)`, `q = 15p`, `n = d−1`), feeding `final_transport`. -/
+theorem covariance_bound_replica {X : Type*} [MeasurableSpace X] (μ : Measure X) [IsProbabilityMeasure μ]
+    (F H : X → ℝ) (A_F A_H A : ℝ) (N : ℕ) (β : ℝ) (n : ℕ)
+    (hAF : 0 ≤ A_F) (hAH : 0 ≤ A_H) (hA : 0 ≤ A) (hp : 0 ≤ replicaP N β) (hq : 0 ≤ replicaQ N β)
+    (hF : ∀ x, |F x| ≤ A_F) (hH : ∀ x, |H x| ≤ A_H)
+    (hFint : Integrable F μ) (hHint : Integrable H μ) (hFHint : Integrable (fun x => F x * H x) μ)
+    (h_diag1 : Integrable (fun p : X × X => F p.1 * H p.1) (μ.prod μ))
+    (h_cross12 : Integrable (fun p : X × X => F p.1 * H p.2) (μ.prod μ))
+    (h_cross21 : Integrable (fun p : X × X => F p.2 * H p.1) (μ.prod μ))
+    (h_diag2 : Integrable (fun p : X × X => F p.2 * H p.2) (μ.prod μ))
+    (M : Set (X × X)) (P_marked : ℝ) (hP : 0 ≤ P_marked)
+    (hsupport : |∫ p : X × X, (F p.1 - F p.2) * (H p.1 - H p.2) ∂(μ.prod μ)|
+      = |∫ p : X × X in M, (F p.1 - F p.2) * (H p.1 - H p.2) ∂(μ.prod μ)|)
+    (hmarked : |∫ p : X × X in M, (F p.1 - F p.2) * (H p.1 - H p.2) ∂(μ.prod μ)| ≤ 4 * A_F * A_H * P_marked)
+    (hpath : P_marked ≤ (6 * A) * replicaP N β * replicaQ N β ^ n) :
+    |(∫ x, F x * H x ∂μ) - (∫ x, F x ∂μ) * (∫ x, H x ∂μ)| ≤ 2 * A_F * A_H * min 1 ((6 * A) * replicaP N β * replicaQ N β ^ n) := by
+  exact covariance_bound_concrete μ F H A_F A_H ((6 * A) * replicaP N β) (replicaQ N β) n
+    hAF hAH (mul_nonneg (mul_nonneg (by norm_num : 0 ≤ (6 : ℝ)) hA) hp) hq
+    hF hH hFint hHint hFHint h_diag1 h_cross12 h_cross21 h_diag2
+    M P_marked hP hsupport hmarked hpath
+
 end QM.SunReplica
 
 #print axioms QM.SunReplica.replica_ratio_suN
@@ -737,3 +761,4 @@ end QM.SunReplica
 #print axioms QM.SunReplica.strict_covariance_of_bound
 #print axioms QM.SunReplica.strict_margin_of_covariance
 #print axioms QM.SunReplica.final_transport
+#print axioms QM.SunReplica.covariance_bound_replica
