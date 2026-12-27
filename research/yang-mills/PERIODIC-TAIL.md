@@ -1,5 +1,12 @@
 # Yang–Mills periodic returns | 27 December 2026
 
+> **Status 2026-12-27 (later).** The "new spectral implication" this note reports is now extended to a
+> checked transport from the coupled SU(N) covariance bound to `spectrum ⊆ [0,q]∪{1}` — see
+> [`SunReplicaTransport.lean`](../../pacland-proof/PaclandProof/QM/SunReplicaTransport.lean) and
+> [`docs/YM-MASS-GAP-PAPER.md`](../../docs/YM-MASS-GAP-PAPER.md). The sentence below — *"the common
+> positive gap on the selected interacting four-dimensional Wilson family is still unproved"* — remains
+> true for the continuum statement.
+
 Start with the [13-page integrated paper](../../docs/YM-Periodic-Tail.pdf) and [LaTeX source](../../docs/YM-Periodic-Tail.tex). The [previous handoff](PERIODIC-GAP.md) maps the separate selected-phase, main and RG branches and exact construction inputs. The eight-page [earlier paper](../../docs/YM-Periodic-Gap.pdf) is archived on this branch.
 
 **Status.** The new spectral implication has passed Lean. The common positive gap on the selected interacting four-dimensional Wilson family is still unproved. Do not report a Millennium solution on the basis of the word-specific estimate, the angular limit or an arbitrary stationary cylinder.

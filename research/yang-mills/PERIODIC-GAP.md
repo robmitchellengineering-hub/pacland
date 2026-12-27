@@ -1,5 +1,13 @@
 # PACLAND Yang–Mills integration, 27 December 2026
 
+> **Status 2026-12-27 (later).** The physical inequality this note left open is now **landed in Lean at
+> strong coupling for SU(N)**: the periodic-source criterion closes in
+> [`SunReplicaTransport.lean`](../../pacland-proof/PaclandProof/QM/SunReplicaTransport.lean)
+> (`spectral_gap_of_margin`), with the honest split in
+> [`docs/YM-MASS-GAP-PAPER.md`](../../docs/YM-MASS-GAP-PAPER.md) §5. "The implication is checked" below
+> is now joined by a checked transport from the covariance bound to `spectrum ⊆ [0,q]∪{1}`; the full
+> continuum inequality remains open.
+
 Read [the eight-page paper source](../../docs/YM-Periodic-Gap.tex) with [the new Lean module](../../pacland-proof/PaclandProof/QM/PeriodicGap.lean). The implication is checked. The physical inequality is open.
 
 ## Source order for the next session

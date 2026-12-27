@@ -1,5 +1,14 @@
 # Periodic Wilson sources · 27 December 2026
 
+> **Status 2026-12-27 (later).** The periodic-source criterion this note describes (a cofinal
+> `δ_G ∈ (0,1)` at arbitrarily late admissible horizons) is now **landed in Lean at strong coupling for
+> SU(N)**: see [`SunReplicaTransport.lean`](../../pacland-proof/PaclandProof/QM/SunReplicaTransport.lean)
+> (`spectral_gap_of_margin`) and the working paper
+> [`docs/YM-MASS-GAP-PAPER.md`](../../docs/YM-MASS-GAP-PAPER.md). The honest split (kernel-checked vs
+> paper-argument vs open) is that paper's §5; the sentence in the Conclusion below — *"the cofinal
+> positive lower bound on the selected four-dimensional interacting family remains unproved"* — still
+> holds for the full continuum statement.
+
 Read the [19-page paper](../../docs/YM-Periodic-Source.pdf) and [source](../../docs/YM-Periodic-Source.tex). Start on pages 14–18 for the new calculations. Earlier [tail](PERIODIC-TAIL.md) and [five-reading](PERIODIC-GAP.md) notes retain the history and the construction references. The earlier PDFs are preserved.
 
 **Conclusion.** A lower bound can be measured on the same Wilson time circle with no guessed candidate mass. The cofinal positive lower bound on the selected four-dimensional interacting family remains unproved. The existence input and the same-phase identification are used as specified on page 3, without a new independent verification of the external construction. Do not claim a solution on the strength of a positive finite loss or the formal implication.

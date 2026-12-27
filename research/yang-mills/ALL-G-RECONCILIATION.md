@@ -2,6 +2,13 @@
 
 27 December 2026 · Read with [the 19-page draft](../../docs/YM-Periodic-Source.pdf) and [the selected-phase proof map](https://github.com/robmitchellengineering-hub/pacland/blob/a46922f4e12c5f1dd30d227b6fdb65dee105d6a4/docs/PROOF-MAP.md#which-results-cover-every-g).
 
+> **Status 2026-12-27 (later).** The group-specific physical bound this note calls for is now landed
+> for SU(N) at strong coupling (`δ_G = 1−q`, `q = 15(1−e^(−4N|β|))`) — see
+> [`SunReplicaTransport.lean`](../../pacland-proof/PaclandProof/QM/SunReplicaTransport.lean) and
+> [`docs/YM-MASS-GAP-PAPER.md`](../../docs/YM-MASS-GAP-PAPER.md). The all-group quantifier remains
+> exactly as this note frames it: the SU(N) route does **not** by itself settle arbitrary compact simple
+> groups or central quotients; that remains a separate obligation (paper §5).
+
 **The general group quantifier is available.** The finite S₃ examples on page 19 are diagnostics only. The argument on pages 14–18 is formulated for an arbitrary admissible group. Work with one fixed group G and one constructed theory at a time. The physical lower bound may depend on G. There is no need to find a universal positive constant over the group classification.
 
 ## Where the actual generality comes from
