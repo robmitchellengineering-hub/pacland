@@ -22,6 +22,8 @@ result tier is open. The verdict answers *where it sits*; the tier answers *how 
 Usage:
     python -m pacland.sextant --list
     python -m pacland.sextant chsh
+    python -m pacland.sextant h demo compare
+    python -m pacland.sextant h --help
 """
 
 from __future__ import annotations
@@ -1058,6 +1060,9 @@ def main(argv: list[str] | None = None) -> int:
             return 2
         print(verify(argv[1]))
         return 0
+    if argv[0] == "h":
+        from pacland import h_tools
+        return h_tools.main(argv[1:])
     if argv[0] == "hunt":
         from pacland import hypotheses
 
