@@ -18,7 +18,8 @@ if not __debug__:
 alphabet = labels + [-i for i in labels]
 
 
-def derive():
+def derive(width=3):
+    assert width in (3,4)
     rules = {}
 
     def put(u,v):
@@ -54,20 +55,20 @@ def derive():
     for _ in range(4):
         start = defaultdict(list)
         for y in rules:
-            if len(y)<=3:
+            if len(y)<=width:
                 for a in range(1,len(y)+1):
                     start[y[:a]].append(y)
         for x in list(rules):
-            if len(x)>3:
+            if len(x)>width:
                 continue
             for j in range(len(x)):
                 for y in start[x[j:]]:
-                    if len(y)+j>5:
+                    if len(y)+j>width+2:
                         continue
                     assert x+y[len(x)-j:]==x[:j]+y
                     p = reduce(rules[x]+y[len(x)-j:])
                     q = reduce(x[:j]+rules[y])
-                    if max(len(p),len(q))<=3:
+                    if max(len(p),len(q))<=width:
                         put(p,q)
             for i in range(len(x)):
                 for j in range(i+1,len(x)):

@@ -12,7 +12,7 @@ We have K ⊆ J ⊆ N, and J ≅ K ⋊ F₁₇. The splitting alone only gave in
 
 **Theorem.** For each L in {K,J,N} and every integer n ≥ 1, the abelian group γₙ(L)/γₙ₊₁(L) admits a quotient isomorphic to the additive group R³. Here γ₁(L) = L and γₙ₊₁(L) = [L,γₙ(L)]. In particular none of K, J or N is finitely generated. The lower central series of each decreases strictly at every finite stage.
 
-The quotation of R³ is up to an R-basis. We do not identify the full abelianization, claim an equality of embedded lattices, decide finite *normal* generation in G or assert trivial intersection of the lower central series.
+The identification of the quotient with R³ is up to an R-basis. We do not identify the full abelianization, claim an equality of embedded lattices, decide finite *normal* generation in G or assert trivial intersection of the lower central series.
 
 ## 1. Finding an additive measurement
 

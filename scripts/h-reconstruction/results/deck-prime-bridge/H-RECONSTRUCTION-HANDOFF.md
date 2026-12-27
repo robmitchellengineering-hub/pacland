@@ -36,12 +36,20 @@ Split any word of length at most six as u v⁻¹ with each side of length at mos
 
 The 12 doubletons give 12 relative words. Each has signed identity at 2 and a nonzero derivative. In six cases the monic imaginary gcd is the polynomial above. In the other six it has the extra factor (3t²+2t+1)²/9, which is everywhere positive on the real line. The same real-root test therefore works for each pair. The twelve pairs are counts for this reduction procedure, without a claim of twelve distinct conjugacy classes. ∎
 
+## Stronger finite separation through length eight
+
+The [radius-four replay](radius_four.py) uses the same reduction with width four, deriving 4,273 sound rules. The key is now the triple (π, projective ρ₂, projective ρ₃). The numbers of irreducible words for lengths 0 through 4 are respectively 1, 44, 1,740, 68,370 and 2,685,262. To enumerate length four it suffices to require an irreducible length-three prefix, an irreducible length-three suffix and no four-letter rule for the word itself. This covers all possible left-hand sides of the rules. All comparisons are exact. Hashes are used only to collect candidates and every collision is retained.
+
+Across the 2,755,417 surviving words, the first two components of the key have 36 colliding pairs of total length six, 96 of total length seven and 1,316 of total length eight. These counts include contexts such as a common prefix, so they are not counts of inequivalent kernel elements. The 36 pairs at length six include the earlier 3+3 pairs as well as 2+4 splits. **All 1,448 pairs separate under the third component.** Thus the triple is injective on this finite word ball. This argument also proves that all the survivors represent distinct elements of G, since the three maps respect its defining relations.
+
+For any word of length at most eight giving joint identity, split it as u v⁻¹ with each side of length at most four. Their reduced forms must agree by the verified injectivity, so the word was trivial in G. In particular the intersection of ker π with the projective kernels at *every* real slope has no nonidentity element of length at most eight. This is a finite bound and does not establish global faithfulness. Slopes 2 and 3 are evaluations of the model, not independent observations of a preferred slope.
+
 ## State and next operation
 
 * The four bit labels, all 24 archived rotations and the distinction between the labels and a prime marking are in [the deck note](DECK-ORIGIN-AND-KERNEL.md).
 * The joint kernel splits as K ⋊ F₁₇. The abelianization of K and every successive lower central factor admit additive ℤ[1/1105]³ quotients. This proves failure of finite generation of K. The standalone [Lean file](../../../../pacland-proof/PaclandProof/ResidualKernel.lean) checks the abstract section and rational-coordinate reductions. The concrete word certificates are exact Python and the general group arguments are on paper.
 * K has dense simultaneous image at every finite list of distinct integer slopes ≥ 3. Adding extra slope data may separate elements hidden at slope 2. It does not by itself select the physical representation.
-* For the search across **all** slopes, any new nontrivial word in ker π invisible throughout the family must have length at least seven. Extend the split to 3+4, test the first derivative and then all three polynomial coordinates. An all-slope survivor needs a separate nontriviality proof in G. A freely reduced word alone is insufficient.
+* For the search across **all** slopes, any new nontrivial word in ker π invisible throughout the family must have length at least nine. For a 4+5 search use a streamed fifth letter against the radius-four table, test the first derivative and then all three polynomial coordinates. An all-slope survivor needs a separate nontriviality proof in G. A freely reduced word alone is insufficient.
 * For the arithmetic problem, seek an operation on the archived covers with a specified provenance independent of the quaternion table. A path on the four labels reduces 24 possible prime labelings to two. An independent vertex anchor then selects one. No assertion about the four-dimensional Yang–Mills gap follows from these H calculations.
 
 Run the commands in [the residual note](RESIDUAL-KERNEL.md), then from this directory run
@@ -49,4 +57,5 @@ Run the commands in [the residual note](RESIDUAL-KERNEL.md), then from this dire
 ```sh
 python3 short_kernel.py
 python3 short_kernel.py --export | cmp - short_kernel.json
+python3 radius_four.py
 ```
