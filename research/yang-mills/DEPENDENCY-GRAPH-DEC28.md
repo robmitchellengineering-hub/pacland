@@ -156,3 +156,28 @@ transfer's** spectral gap (or equivalently the mass `m_lattice`) — is the sing
 five routes must discharge, and it is exactly N5 (the same-theory attachment). The two candidate routes
 remain: (replica) `SunReplicaTransport.spectral_gap_of_margin` with the concrete Witness/marked-set on
 `QM.SunCoupled`, or (heat) `D_W ≥ r(a)·U* D_heat U` with the coupled-law ground-state isometry `U`.
+
+## Round-3 finding — the concrete coupled law exists; three routes to A1, all hitting the same-theory attachment
+
+`SunCoupledBridge.lean` supplies the **actual coupled SU(N) law** (`law`, `density`, `law_pair`,
+`law_product`, `split_density`, `split_action`) — so the replica route has its concrete measure. The
+abstract swap-support (`prod_measure_swap_self`, `involution_cancellation`, `integral_complement_vanish`,
+`swap_support_discharge`) is `0 sorry`; the missing replica piece is the **concrete marked set** on this
+law and the §2 component-exchange involution.
+
+Three routes to A1 = N5, each hitting the same-theory attachment in a different form:
+
+1. **replica** — concrete marked set + component exchange on `QM.SunCoupled.law` (§2–§3 of SUN-REPLICA-GAP);
+2. **heat** — the coupled-law ground-state conjugation isometry `U` + the Dirichlet bound
+   `D_W ≥ r(a)·U* D_heat U`;
+3. **direct return Gram certificate** (Round 12 + `return_gram_certificate.py` /
+   `periodic_return_adapter.py`) — certify `B − cA ≥ 0` on the mixed return matrices
+   `R_j[i,k] = ⟨v_i, T^j v_k⟩`, which by the Round-18 moment-support equivalence gives
+   `D² ≥ cD` and the gap. This route needs the **actual physical returns** (periodic Wilson returns),
+   which are external data, not tower theorems.
+
+None of the three is discharged; all three are the *same* physical obstacle (A1: a volume-uniform bound
+on the actual coupled transfer gap). The smallest new result is therefore one concrete instantiation:
+either the marked-set involution (replica), the isometry `U` (heat), or the exact return certificate
+(direct). The reconciliation's remaining task is to pick one and close it against `SunCoupledBridge.law`
+and the periodic return implementations, not to add another abstract lemma.
