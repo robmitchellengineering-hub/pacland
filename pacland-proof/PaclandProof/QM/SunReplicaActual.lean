@@ -1,5 +1,6 @@
 import PaclandProof.QM.SunReplicaGap
 import PaclandProof.QM.SuNMassGapGroup
+import PaclandProof.QM.FullLattice
 
 /-!
 Copyright (c) 2026 Rob Mitchell. All rights reserved.
@@ -46,6 +47,15 @@ theorem replica_ratio_suN {N : ℕ} [NeZero N] (β : ℝ) (hβ : 0 ≤ β)
     (xV' := (Matrix.trace (V' : Matrix (Fin N) (Fin N) ℂ)).re)
     (re_trace_bound_suN U) (re_trace_bound_suN V)
     (re_trace_bound_suN U') (re_trace_bound_suN V')
+
+/-- **Each plaquette has at most 4 boundary links.** The boundary map `plaquetteBoundary p` has
+domain `Fin 4`, so its image has cardinal ≤ 4 — the `P = 4` incidence degree in the branching
+`(P−1)(L−1) = 15`. -/
+theorem plaquette_boundary_card_le_four {L : ℕ} [NeZero L] (p : latticePlaquettes4 L) :
+    (Finset.image (plaquetteBoundary p) Finset.univ).card ≤ 4 := by
+  have h : (Finset.image (plaquetteBoundary p) Finset.univ).card ≤ Finset.univ.card :=
+    Finset.card_image_le
+  simpa [Fintype.card_fin] using h
 
 end QM.SunReplica
 
