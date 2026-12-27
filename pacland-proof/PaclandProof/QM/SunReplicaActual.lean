@@ -373,6 +373,23 @@ theorem two_copy_covariance {X : Type*} [MeasurableSpace X] (μ : Measure X) [Is
             rw [hd1, hd2, hc1, hc2]
             ring
 
+/-- **The abstract covariance bound (the SUN-REPLICA-GAP assembly).** Given the trivial bound
+`|x| ≤ 2A` and the decay bound `|x| ≤ 2A·P` with `P ≤ C` (the swap cancellation with connection
+probability `P` and the path count `P ≤ C`), the covariance is bounded by `2A·min(1, C)`. Instantiating
+`A = ‖F‖∞‖H‖∞` and `C = 6|A|·p·q^(d−1)` gives the SUN-REPLICA-GAP covariance bound
+`|Cov(F,H)| ≤ 2‖F‖∞‖H‖∞·min(1, 6|A|·p·q^(d−1))`. -/
+theorem covariance_bound_of_swap_and_path (A C P : ℝ) (hA : 0 ≤ A) (hC : 0 ≤ C)
+    (x : ℝ) (hswap : |x| ≤ 2 * A * P) (hpath : P ≤ C) (htrivial : |x| ≤ 2 * A) :
+    |x| ≤ 2 * A * min 1 C := by
+  have hdecay : |x| ≤ 2 * A * C := by
+    nlinarith [hswap, hpath, hA]
+  by_cases hC1 : C ≤ 1
+  · rw [min_eq_right hC1]
+    exact hdecay
+  · have hC1' : 1 ≤ C := by linarith
+    rw [min_eq_left hC1']
+    simpa using htrivial
+
 end QM.SunReplica
 
 #print axioms QM.SunReplica.replica_ratio_suN
@@ -385,3 +402,4 @@ end QM.SunReplica
 #print axioms QM.SunReplica.prod_measure_swap_self
 #print axioms QM.SunReplica.integral_first_coord
 #print axioms QM.SunReplica.two_copy_covariance
+#print axioms QM.SunReplica.covariance_bound_of_swap_and_path
