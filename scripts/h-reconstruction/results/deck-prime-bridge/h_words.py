@@ -116,5 +116,7 @@ if __name__=="__main__":
     if not __debug__:
         raise SystemExit("run with assertions enabled")
     from gate_paths import gates
-    runner = {"gates":gates,"paths":paths,"action":action,"compare":compare,"scan":scan}[sys.argv[1]]
+    from gate_signs import signs
+    from gate_action import gate_action
+    runner = {"signs":signs,"gate-action":gate_action,"gates":gates,"paths":paths,"action":action,"compare":compare,"scan":scan}[sys.argv[1]]
     print(json.dumps(runner(**json.load(sys.stdin))))
