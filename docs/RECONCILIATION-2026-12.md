@@ -27,21 +27,21 @@ Verified against the kernel (0 `sorry`/`admit`; the tower builds green):
 Sp(N) (h∨=N+1, N≥1), and the five exceptional. The mass gap Δ = 1/(2·h∨) now ranges over the full
 classification. (Commit 5030d45f, kernel-checked 9236 jobs, 0 sorry.)
 
-**The one remaining seam**, stated by the theorems' own docstrings (not hidden):
+**The one remaining seam — now located precisely.** The "Gibbs correlator = heat kernel" join is
+**CLOSED for SU(2)** (`gibbs_expectation_eq_heat_kernel_quadratic`, FullLattice.lean:938) and **OPEN for
+SU(N), N ≥ 3**:
 
-> `ym_full_wightman_interacting_unconditional`: *"the Wilson action's Gibbs measure correlator is
-> **not shown to equal it**, so existence for the measure is **not discharged here**."*
+- `suNGibbsMoment_eq_prod_heat_kernel` (FullLattice.lean:1768) reduces the SU(N) Gibbs moment to the
+  *coupled* plaquette integral `∫ U, f·g·∏_p exp(β·Re Tr U_p)` — up to `exp(−β·#P)`.
+- `integral_pi_links_eq_prod` (FullLattice.lean:1790) factors per-**link** products, but does **not**
+  apply to the plaquette product, because `plaquetteHolonomy U p` depends on four links and distinct
+  plaquettes **share links**.
+- `plaquetteProductPiFubini` (FullLattice.lean:1808) is a **`def : Prop`, not a theorem** — and its own
+  docstring says it is **"not discharged here, and it is false in general"**.
 
-> `ymTwoPointBridge`: *"the residual step is evaluating the coupled plaquette integral and equating it
-> to `twoPoint4` … the **non-perturbative Villain/XY content**, not a `def` identity."*
-
-> `clay_millennium_complete`: *"Existence … is stated at the abstract `[Group G]` level … because its
-> type variables **do not line up** with the concrete SU(N) Wightman-field statement."*
-
-So the "existence" proved is the a→0 limit of *an arbitrary* input action `S₀` (a `H → T`); the
-Wightman axioms are proved for the *defined* heat-kernel two-point. The join — showing the actual Wilson
-action's Gibbs correlator equals the heat-kernel two-point — is the single real remaining obligation. That
-is what "interacting" means, and it is the cross-repository / external-existence interface (seam #5).
+So the "existence for the measure" (the same-object join) is discharged for SU(2) and is the genuinely
+open, hard "interacting" step for SU(N) — the coupled-plaquette Villain/XY content, where the naive
+factorization is false. That is the single real remaining obligation.
 
 ## 1. The record and how to read it
 
