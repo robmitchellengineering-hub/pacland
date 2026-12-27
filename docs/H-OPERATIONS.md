@@ -6,9 +6,80 @@ and certificates in the repository. Keep them alongside the source tree.
 
 ~~~sh
 export PYTHONPATH=src
+python3 -m pacland.sextant h demo recover
 python3 -m pacland.sextant h demo identify
 python3 -m pacland.sextant h demo compare
 ~~~
+
+## Reconstruct the five marked representations
+
+Choose **one** starting presentation from −1, 0, 2, 8 or 10. Supply
+exact signed quaternion numerators for labels 1, 4, 6, 7, 11, 20 and 26
+in the same frame. The labels are common to all five presentations.
+Their values depend on the starting presentation. The command recovers
+the other 18, transports the assignment to the four other markings and
+checks 180 relations. [See the proof and error guarantees](../scripts/h-reconstruction/results/deck-prime-bridge/SEVEN-READING-RECOVERY.md).
+
+Request an empty measurement plan before collecting readings.
+
+~~~sh
+echo '{"presentation":0,"mode":"guarded"}' | python3 -m pacland.sextant h recover -
+~~~
+
+The result lists `measurement_words`, missing keys and the next key.
+Each check must be independently read from its listed **ordered word**.
+Computing a check from the same potentially erroneous readings removes
+the redundancy. Choose the mode before collecting data.
+
+| Mode | Readings | Promise for exact group values |
+| --- | ---: | --- |
+| exact | 7 | Reconstruct when every reading is correct |
+| detect | 8 | Reject a single wrong reading |
+| correct | 11 | Recover from one wrong reading |
+| guarded | 12 | Recover from one wrong reading and reject two |
+
+Use four integers for each nonzero numerator. Positive rescaling is
+allowed. A minus sign changes the group element. These guarantees cover
+whole-reading errors within the stated limits. They do not cover
+floating-point noise or a mistaken shared coordinate frame.
+
+This example predicts a word in another presentation. The optional
+validation reading is scored after prediction and never sent to the
+reconstruction worker.
+
+~~~sh
+python3 -m pacland.sextant h recover - <<'JSON'
+{
+  "presentation":0,
+  "readings":{
+    "1":[-1,2,-2,2], "4":[595,354,174,-354], "6":[31,50,10,14],
+    "7":[9,0,-8,-12], "11":[-7,20,20,16], "20":[9,12,-8,0],
+    "26":[47,-38,-10,-2]
+  },
+  "queries":{"other":{"presentation":10,"word":[19]}},
+  "validation":{"other":[25,-4,-8,20]},
+  "analyze":true
+}
+JSON
+~~~
+
+Expect `recovered`, the predicted numerator [25,−4,−8,20], and
+`validation.status` equal to `matched`. An incorrect validation value gives
+`contradicted` without refitting. The `derivation` lists each reconstructed
+generator, the one-based face used and the replacement word. Set
+`all_images` to true to return every marking. With `analyze` enabled, the
+output also lists compatible equivariant slope-2 lifts and any squared-axis
+factorizations of predicted quaternions. This is a downstream comparison.
+
+For a worked repair, use the [guarded input](examples/h-guarded.json).
+
+~~~sh
+python3 -m pacland.sextant h recover docs/examples/h-guarded.json
+~~~
+
+Here label 11 was deliberately replaced by the identity. The expected
+`correction.replacement` is [−7,20,20,16]. A second corruption should
+give `inconsistent`. The example data is synthetic and calibrated.
 
 ## Which signed lift fits my observations?
 
@@ -116,6 +187,7 @@ Inconsistent evidence is a successful calculation with its own status.
 
 | Operation | JSON fields | Result |
 | --- | --- | --- |
+| recover | presentation, mode, readings, queries, validation, analyze, all_images | Measurement plan, corrections, images, predictions and checks |
 | signs | optional observations, probe, equivariant | Compatible lifts and additional signed readings |
 | gate-action | optional degree, axis, word | Derivation and word evaluation in I,J,K |
 | gate | p | Residue prediction, scalar return, squared order and defect |
