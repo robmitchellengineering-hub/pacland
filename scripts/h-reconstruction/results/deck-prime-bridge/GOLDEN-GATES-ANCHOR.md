@@ -48,3 +48,14 @@ the payoff   = optimal SU(2) generation — quantum gate synthesis
 This is a *candidate* external identification, consistent with every recovered shadow; it is not a
 proof of uniqueness, and it does not by itself wire the filtered object `F̂ ⋊ ℚC` into the Golden
 Gates/Langlands framework.
+
+## Discovery (search engine, `golden_gate_search.py`)
+
+Scanning primes `p ≡ 1 mod 4` up to 2000 (146 primes):
+
+- **95 / 146 (65%) give maximal projective order** — `p−1` for `(5/p)=−1` (PGL₂), `(p−1)/2` for `(5/p)=+1` (PSL₂).
+- The **order defect** `max/order` takes a discrete set: PGL₂ defects `{1,3,7,9,27}`, PSL₂ defects `{1,2,3,4,6,8,10,20,60}` — tied to the arithmetic of `p−1` and quadratic reciprocity.
+- The golden gate is **generic (maximal order) for the majority of primes**, and the non-maximal primes are the arithmetic "special" ones — the analog of the Ramanujan/optimal condition in the Golden Gates theory.
+
+This is a concrete, falsifiable prediction surface: for any new prime, H predicts the class, the exact
+order, and whether it is maximal; the defect distribution is the arithmetic invariant to study next.
