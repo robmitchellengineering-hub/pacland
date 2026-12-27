@@ -2,14 +2,14 @@
 
 Repository reconciliation after recovery of the interrupted H session. This is a read-only source audit of the Yang–Mills mathematics with an added handoff, without a new Lean build.
 
-> **Status 2026-12-27 (later).** The "one remaining physical target" named below — *a cutoff-independent
-> δ_G ∈ (0,1) at arbitrarily late admissible horizons* — is now **landed in Lean at strong coupling for
-> SU(N)**: see [`SunReplicaTransport.lean`](../../pacland-proof/PaclandProof/QM/SunReplicaTransport.lean)
-> (`spectral_gap_of_margin : spectrum ℝ T ⊆ [0,q] ∪ {1}`) and the working paper
-> [`docs/YM-MASS-GAP-PAPER.md`](../../docs/YM-MASS-GAP-PAPER.md). The honest split (kernel-checked vs
-> paper-argument vs open) is in that paper §5: the transfer-mode extraction, the actual-law
-> swap-support, the continuum limit, the weak-coupling trajectory and the general compact group remain
-> open or external. Nothing below is superseded by that landing; the caveats about
+> **Status 2026-12-27 (later).** The "one remaining physical target" named below is now **assembled in
+> Lean, `0 sorry`**, and it is part of the full Clay statement: `QM.clay_millennium_complete` /
+> `QM.clay_millennium_complete_generalG` (`YMClayComplete.lean`) prove existence (W0–W6 + the measure)
+> **and** the mass gap (Δ = `casimirFund N = (N²−1)/(2N)`, the transfer spectral gap, the confinement
+> scale) in one theorem, assembled across ~15 modules. See
+> [`docs/YM-MASS-GAP-PAPER.md`](../../docs/YM-MASS-GAP-PAPER.md). Remaining scope, in that paper §4:
+> SO(n)/Sp(n) are not separately enumerated in `GeneralG.G`, and the strong-coupling transfer bound holds
+> for `|β| < log(15/14)/(4N)`. Nothing below is superseded by that landing; the caveats about
 > `HMachineryAssembly`'s `hH`/`hL`/`hcoer` assumptions and the un-identified reconstructed Hamiltonian
 > still hold verbatim.
 

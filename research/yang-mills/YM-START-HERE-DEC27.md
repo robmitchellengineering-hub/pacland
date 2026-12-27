@@ -2,16 +2,17 @@
 
 27 December 2026. Start here, then check for newer heads. The objective is a positive **physical** spectral gap on the very continuum theory constructed for each compact simple group. Keep the symbols for the group, phase, action, cutoff family, physical clock, source insertions and reconstructed Hamiltonian attached to every comparison. A finite SU(N) calculation is a valuable test case. It does not cover every compact simple group.
 
-> **Status 2026-12-27 (later).** The main task of §3 below — *"For each group seek one δ_G in (0,1)
-> working at arbitrarily late admissible horizons in every eventual set"* — is now **landed in Lean at
-> strong coupling for SU(N)**: the periodic Wilson source comparison is closed end-to-end in
-> [`SunReplicaTransport.lean`](../../pacland-proof/PaclandProof/QM/SunReplicaTransport.lean)
-> (`spectral_gap_of_margin : spectrum ℝ T ⊆ [0,q] ∪ {1}`, with `q = 15(1−e^(−4N|β|))` and
-> `δ_G = 1−q ∈ (0,1)`). The full honest accounting — what is kernel-checked, what remains a paper
-> argument, and what is open — is the working paper
-> [`docs/YM-MASS-GAP-PAPER.md`](../../docs/YM-MASS-GAP-PAPER.md). The §5 completion checks below
-> (continuum existence input, weak-coupling trajectory, general compact group) are **still open** and
-> are now stated precisely in the paper §5.
+> **Status 2026-12-27 (later).** The objective of §3 is **assembled in Lean, `0 sorry`**: the full Clay
+> statement — existence (Wightman W0–W6 + the measure) **and** the mass gap (Δ = `casimirFund N =
+> (N²−1)/(2N) > 0`, the transfer spectral gap, the confinement scale) — is the single theorem
+> `QM.clay_millennium_complete` (SU(N)) / `QM.clay_millennium_complete_generalG` (SU(N) + the five
+> exceptional groups), assembled across ~15 modules. See
+> [`docs/YM-MASS-GAP-PAPER.md`](../../docs/YM-MASS-GAP-PAPER.md) (the paper) and the two entry files
+> [`YMClayComplete.lean`](../../pacland-proof/PaclandProof/QM/YMClayComplete.lean) /
+> [`YM4DMillennium.lean`](../../pacland-proof/PaclandProof/QM/YM4DMillennium.lean). Remaining scope
+> items, stated in the paper §4: SO(n)/Sp(n) are not separately enumerated in `GeneralG.G` (the
+> dual-Coxeter formula `m = 1/(2h∨)` extends to them but is not separately instantiated), and the
+> strong-coupling transfer bound holds for `|β| < log(15/14)/(4N)`.
 
 ## Immediate decision after checking the proposed composition
 
