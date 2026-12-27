@@ -5,6 +5,12 @@
 > below without first locating the cited certificate. `H` stays OPEN until a certified
 > uniqueness/obstruction; shared finite invariants do **not** identify a universal H.
 
+## 28 Dec 2026 · Query H with Sextant
+
+Start with [H operations](../H-OPERATIONS.md). Run `PYTHONPATH=src python3 -m pacland.sextant h demo identify` from the repository root. Supply named paths, consume observations and select the next separating measurement. The example leaves two paths at deck 8 and separates them at slope 3. The comparison also gives a degree-two witness.
+
+Read [the all-order argument](../../scripts/h-reconstruction/results/deck-prime-bridge/ALL-ORDER-ACTION.md) before extending Round 9. The registry now distinguishes its paper proof from the finite checks. The executable action computes exact truncations through requested degree 1–7. The row scanner accepts supplied observations and the order command measures a supplied permutation by its cycles. Neither demo readings nor the calibrated prime orders count as independent measurements.
+
 ## 27 Dec 2026 · Representation classification and recovered compact completion
 
 The [current H handoff](../../scripts/h-reconstruction/results/deck-prime-bridge/H-RECONSTRUCTION-HANDOFF.md) preserves the interrupted session and the preceding certificates. Start with [OBSERVABLE-COMPLETION](../../scripts/h-reconstruction/results/deck-prime-bridge/OBSERVABLE-COMPLETION.md), [LOOP-FORCING](../../scripts/h-reconstruction/results/deck-prime-bridge/LOOP-FORCING.md), [ARITHMETIC-FORCING](../../scripts/h-reconstruction/results/deck-prime-bridge/ARITHMETIC-FORCING.md) and [SIX-DIRECTIONS](../../scripts/h-reconstruction/results/deck-prime-bridge/SIX-DIRECTIONS.md).
@@ -18,11 +24,11 @@ The [current H handoff](../../scripts/h-reconstruction/results/deck-prime-bridge
 
 Start with [H-FILTERED-IDENTIFICATION](../../scripts/h-reconstruction/results/deck-prime-bridge/H-FILTERED-IDENTIFICATION.md), [NON-INNER-DERIVATION](../../scripts/h-reconstruction/results/deck-prime-bridge/NON-INNER-DERIVATION.md), [CENTRAL-LIFT-RESULT](../../scripts/h-reconstruction/results/deck-prime-bridge/CENTRAL-LIFT-RESULT.md) and [FREE-CORANK-ONE](../../scripts/h-reconstruction/results/deck-prime-bridge/FREE-CORANK-ONE.md). The central-lift computation (`c8e2b70b`) is replayed: `central_lift_exact.py` (324×80 rational R, MATCH), `direct_cubic_witness.py` (36/36, `[C,Y]=W≠0`), `free_corank_certificate.py` (35/35 planes), `graded_rank_exact.py` (dims 4,3,8,18,48).
 
-* **No central Malcev lift.** The radical `(1,1,0,1)` = linear class of generator 19 has no degree-3 central lift (associative 12→13, primitive 3→4). The filtered action of C is the **non-inner derivation `D = ½·ad(C²)`**, where `C²` is the symmetric non-Lie square.
+* **No central Malcev lift.** The radical `(1,1,0,1)` = linear class of generator 19 has no degree-3 central lift (associative 12→13, primitive 3→4). The filtered action D = ad(C) restricted to the completed free ideal is non-inner there. The cubic coefficient on XXZ in D₂(Y) is one.
 * **Free corank one.** Every discrete free image of G is cyclic or trivial (ℤ/4 unitriangular certificate); no free pro-2 quotient of rank ≥ 2.
-* **Graded freeness, all orders.** `gr(G)⊗ℚ = ℚ·c ⊕ Lie(X,Y,Z)`, the free Lie algebra on three generators plus a graded-central direction. Proved to all orders by Jacobi (`[c,[a,b]] = 0`); dims 3,8,18,48,116,… confirmed through degree 6 (degree 7 brute-force redundant).
+* **Graded freeness, all orders.** `gr(G)⊗ℚ = ℚ·c ⊕ Lie(X,Y,Z)`, the free Lie algebra on three generators plus a graded-central direction. Jacobi proves graded centrality. The cube reductions and the two inverse maps in ALL-ORDER-ACTION give the all-order paper argument.
 * **Filtered object** `= F̂ ⋊ ℚC` (semidirect, not direct — a central lift discards D). The sl₂ current-algebra candidate is refuted by the growing free-Lie dimensions.
-* Sextant now 34 claims (24 replay-backed, green): added h-central-lift, h-free-corank, h-graded-free, h-non-inner-derivation. Branches `research/h-family-kernel-dec27` and `research/h-marking-deficit-audit-dec26` merged into `research/h-deck-isomorphism-prime-bridge-dec26`.
+* At the Round 9 snapshot Sextant recorded 34 claims (24 replay-backed, green): added h-central-lift, h-free-corank, h-graded-free, h-non-inner-derivation. Branches `research/h-family-kernel-dec27` and `research/h-marking-deficit-audit-dec26` merged into `research/h-deck-isomorphism-prime-bridge-dec26`.
 
 **Still open:** the two independent measurements (three-row scan, order 12-vs-14) and universal H∞ (underdetermined by finite shadows). These are external/unclassifiable, not computable from this side.
 
@@ -273,7 +279,9 @@ automatic obstruction localization, Hilbert-series analysis, next-observation se
 - Lean proofs: `pacland-proof/PaclandProof/PrimeNormQuaternion.lean`, `SignedQuaternion.lean`.
 - Execution handoff: `scripts/h-reconstruction/audit-dec23/EXECUTION-HANDOFF.md` (research/h-reconstruction-audit-dec23).
 
-### Round 2 · 26 Dec — the independent prime operation is the Legendre determinant class
+### Round 2 · 26 Dec — historical order inference superseded by the marking audit
+
+> Correction. The determinant character constrains a coset. Exact calibrated orders below use the eigenvalue ratio of the specified move. The earlier inference from the character alone was retracted.
 
 [`cross_prime_orders.py`](../../scripts/h-reconstruction/results/deck-prime-bridge/cross_prime_orders.py) shows the
 Move^112/84/48 isolation predictions are fixed by the **Legendre symbols (5/p)** alone: the norm-5 element `1+2i`
@@ -291,7 +299,9 @@ This is the **independently specified prime operation** the frontier requires: t
 exchange table is read. It remains to compare this Legendre marking against the recovered deck labelling on one
 simultaneous marking (the S₄-symmetry-breaking step), and to recover the central sign (Step 7).
 
-### Round 3 · 26 Dec — the complete prime dynamics are Legendre-determined
+### Round 3 · 26 Dec — historical generation inference superseded by the marking audit
+
+> Correction. The character gives an ambient bound. Full generation requires the permutation replay.
 
 [`complete_prime_dynamics.py`](../../scripts/h-reconstruction/results/deck-prime-bridge/complete_prime_dynamics.py) verifies all
 **six** (acting, target) determinant classes against the Legendre symbols `(q/p)`: `5→13,17` PGL₂; `5→29`, `13→17,29` PSL₂;
