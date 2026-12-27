@@ -146,6 +146,45 @@ theorem margin_of_covariance {V : Type*} [NormedAddCommGroup V] [InnerProductSpa
     (1 - q) * ‖a‖^2 ≤ ‖a‖^2 - ⟪a,c⟫ := by
   nlinarith [hcov]
 
+/-- **The two-copy per-plaquette ratio bound (the "actual law" input).** Given the trace bound
+`|x| ≤ N` (for `x = Re Tr U` with `U ∈ SU(N)`, the actual `trace_norm_le_card_of_unitary` fact) and
+`β ≥ 0`, the ratio of two-copy Boltzmann factors
+`exp(βx_U)·exp(βx_V) / (exp(βx_U')·exp(βx_V'))` is bounded below by `e^(−4Nβ)`. This is the abstract
+step that turns the SU(N) trace bound into the replica swap probability `p = 1 − e^(−4N|β|)` under the
+actual coupled law. -/
+theorem replica_ratio_bound (N β : ℝ) (hβ : 0 ≤ β)
+    (xU xV xU' xV' : ℝ)
+    (hxU : |xU| ≤ N) (hxV : |xV| ≤ N) (hxU' : |xU'| ≤ N) (hxV' : |xV'| ≤ N) :
+    Real.exp (-4 * N * β) ≤
+      Real.exp (β * xU) * Real.exp (β * xV) /
+        (Real.exp (β * xU') * Real.exp (β * xV')) := by
+  have hxU_neg : -N ≤ xU := (abs_le.mp hxU).1
+  have hxV_neg : -N ≤ xV := (abs_le.mp hxV).1
+  have hxU'_pos : xU' ≤ N := (abs_le.mp hxU').2
+  have hxV'_pos : xV' ≤ N := (abs_le.mp hxV').2
+  have hsum_low : -2 * N * β ≤ β * xU + β * xV := by
+    nlinarith [mul_le_mul_of_nonneg_right hxU_neg hβ, mul_le_mul_of_nonneg_right hxV_neg hβ]
+  have hsum_high : β * xU' + β * xV' ≤ 2 * N * β := by
+    nlinarith [mul_le_mul_of_nonneg_right hxU'_pos hβ, mul_le_mul_of_nonneg_right hxV'_pos hβ]
+  have hexp_low : Real.exp (-2 * N * β) ≤ Real.exp (β * xU) * Real.exp (β * xV) := by
+    rw [← Real.exp_add]
+    exact Real.exp_le_exp.mpr hsum_low
+  have hexp_high : Real.exp (β * xU') * Real.exp (β * xV') ≤ Real.exp (2 * N * β) := by
+    rw [← Real.exp_add]
+    exact Real.exp_le_exp.mpr hsum_high
+  have hden_pos : 0 < Real.exp (β * xU') * Real.exp (β * xV') := mul_pos (Real.exp_pos _) (Real.exp_pos _)
+  have hgoal : Real.exp (-4 * N * β) * (Real.exp (β * xU') * Real.exp (β * xV')) ≤
+      Real.exp (β * xU) * Real.exp (β * xV) := by
+    calc
+      Real.exp (-4 * N * β) * (Real.exp (β * xU') * Real.exp (β * xV'))
+          ≤ Real.exp (-4 * N * β) * Real.exp (2 * N * β) := by
+            exact mul_le_mul_of_nonneg_left hexp_high (Real.exp_pos _).le
+      _ = Real.exp (-2 * N * β) := by
+            rw [← Real.exp_add]
+            ring_nf
+      _ ≤ Real.exp (β * xU) * Real.exp (β * xV) := hexp_low
+  exact (le_div_iff₀ hden_pos).mpr hgoal
+
 end QM.SunReplica
 
 #print axioms QM.SunReplica.replicaQ_lt_one_iff
@@ -155,3 +194,4 @@ end QM.SunReplica
 #print axioms QM.SunReplica.covariance_bound_of_swap
 #print axioms QM.SunReplica.replicaDelta_pos_lt_one
 #print axioms QM.SunReplica.margin_of_covariance
+#print axioms QM.SunReplica.replica_ratio_bound
