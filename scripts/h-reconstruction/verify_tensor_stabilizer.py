@@ -19,4 +19,9 @@ eps = [[[0,0,0],[0,0,0],[0,0,0]] for _ in range(3)]
 for p in itertools.permutations(range(3)):
     eps[p[0]][p[1]][p[2]] = sign(p)
 assert stabilizer_of_cubic_tensor(eps)["dimension"] == 8
-print("PASS tensor stabiliser: zero->gl(2)=4, delta->{0}=0, Levi-Civita->sl(3)=8 (general-purpose, not hardcoded)")
+# 4. random 4x4x4 tensor -> {0} (generic, scaling regression to n=4)
+import random
+random.seed(1)
+T4 = [[[random.randint(-5,5) for _ in range(4)] for _ in range(4)] for _ in range(4)]
+assert stabilizer_of_cubic_tensor(T4)["dimension"] == 0
+print("PASS tensor stabiliser: zero->gl(2)=4, delta->{0}=0, Levi-Civita->sl(3)=8, random 4x4x4->0 (general-purpose, not hardcoded)")
