@@ -1,0 +1,37 @@
+[
+  {
+    "p": 2,
+    "quadraticRank": 35,
+    "rank": 1224,
+    "kernel": 1,
+    "cubicQuotient": 13056
+  },
+  {
+    "p": 3,
+    "quadraticRank": 35,
+    "rank": 1224,
+    "kernel": 1,
+    "cubicQuotient": 13056
+  },
+  {
+    "p": 5,
+    "quadraticRank": 35,
+    "rank": 1224,
+    "kernel": 1,
+    "cubicQuotient": 13056
+  },
+  {
+    "p": 7,
+    "quadraticRank": 35,
+    "rank": 1224,
+    "kernel": 1,
+    "cubicQuotient": 13056
+  },
+  {
+    "p": 11,
+    "quadraticRank": 35,
+    "rank": 1224,
+    "kernel": 1,
+    "cubicQuotient": 13056
+  }
+]
