@@ -243,3 +243,24 @@ measure-theoretic/probabilistic, neither discharged by the existing tower (which
 `involution_cancellation` but not the concrete product-Haar pushforward or the marking symmetry).
 The heat route's analog (`D_W ≥ r(a)·U* D_heat U` with the isometry `U`) and the direct-return route
 remain the two alternatives; none is yet closed, and the paper stays unwritten.
+
+## Round-10 — `hpreserve` (reindexing invariance): precise formalization blockers
+
+Attempted `hpreserve` as the `Measure.pi` reindexing invariance
+`(Measure.pi μ).map (f ↦ f ∘ σ) = Measure.pi (μ ∘ σ)` via `Measure.pi_eq` (cylinder agreement). The
+proof structure is correct (preimage of a cylinder is `Set.univ.pi (s ∘ σ.symm)`; the product reindexes
+by `Finset.prod_bij`), but three Mathlib gaps block it this round, none of them mathematical:
+
+1. **typeclass synthesis** — `Measure.pi_eq` on the reindexed measure `μ ∘ σ` needs
+   `∀ i, SigmaFinite ((μ ∘ σ) i)`; this does not synthesize automatically from `∀ i, SigmaFinite (μ i)`
+   (Lean will not apply the hypothesis to `σ i`).
+2. **measurability of the reindexing map** — `f ↦ f ∘ σ` is measurable, but `σ.arrowCongr` yields an
+   `Equiv`, not a `MeasurableEquiv`, so `(…).measurable` does not project; the `Measure.map_apply`
+   measurability side-goal needs the explicit measurable-inverse construction.
+3. **product reindexing** — `Finset.prod_bij` closes the surjectivity with a 3-field `Eq.refl` witness
+   that must instead be the explicit `⟨σ.symm j, mem_univ, by simp⟩` form.
+
+These are mechanical API fixes, not mathematical obstacles: the underlying fact — a product measure of
+identical factors is invariant under a coordinate permutation — is standard and is the *only* content of
+`hpreserve`. The remaining `hpinv` (marking symmetry) is unchanged. Both lemmas stay open; the paper
+stays unwritten.
