@@ -11,6 +11,8 @@ import sys
 
 REPLAY_DIR = Path(__file__).resolve().parents[2] / "scripts/h-reconstruction/results/deck-prime-bridge"
 REPLAYS = {
+    "h-six-sign": "six_readings.py",
+    "h-discovery": "verify_discovery.py",
     "h-seven-readings": "verify_recover_h.py",
     "h-three-row": "three_row.py",
     "h-intrinsic-deck": "intrinsic_deck.py",
@@ -48,6 +50,8 @@ REPLAYS = {
 
 
 _EXPECTED = {
+    "six_readings.py": "PASS 5 rank-11 systems, both signs checked, 625 transported comparisons",
+    "verify_discovery.py": "PASS 5 presentations, 447 certified relations, 14 exclusions, 90 quaternion and 90 permutation predictions",
     "verify_recover_h.py": "PASS 5 schedules, 590 withheld comparisons, 3 rotated cases, 40 single detections, 115 corrections, 330 double detections",
     "gate_action.py": "PASS gate action through degree 5, 36 relations, 3 anchors, 25 generator substitutions and 3 derivation images",
     "gate_signs.py": "PASS gate index 2, full quotient (Z/2)^4, 25 norm checks, lift counts 4/2/1 and 128/16/8",
@@ -400,6 +404,24 @@ H_RECONSTRUCTION_CLAIMS: dict[str, dict] = {
         "verdict": "FORCED",
         "tier": "conditional",
         "why": "Every tensor word in [b,Y] contains Y. The XXZ coefficient therefore rules out any such b.",
+    },
+    "h-six-sign": {
+        "claim": "In the five archived slope-2 cases, six signed quaternion readings leave two completions. One trace sign selects the calibrated completion.",
+        "theorem": "RELATION-DISCOVERY.md reduces six residual faces to a four-coordinate kernel. Dimension one gives exactly two solutions.",
+        "falsifier": "a rank other than 11 on these inputs, a failed face, a zero recommended trace or a mismatch after transport",
+        "oracle": ["six_readings.py solves the cycles, tests both signs and checks the five transported tables from each start"],
+        "verdict": "FORCED",
+        "tier": "conditional",
+        "why": "A larger kernel needs further data. The sign is an additional measurement and does not resolve universal identification.",
+    },
+    "h-discovery": {
+        "claim": "In all five archived markings, short signed relations learned from slope 2 and filtered by the low deck character present the same marked group as the original faces.",
+        "theorem": "RELATION-DISCOVERY.md proves both inclusions using all 36 faces per marking and checked word derivations. The search uses 2 to 4 distinct labels.",
+        "falsifier": "a missing face, an unproved learned rule, an invalid character or an incorrect transferred prediction",
+        "oracle": ["direct enumeration, relation proofs, binary rank, quaternion and permutation holdouts"],
+        "verdict": "FORCED",
+        "tier": "conditional",
+        "why": "This certificate concerns five specified data sets. Relations learned from other examples remain hypotheses until checked independently.",
     },
     "h-seven-readings": {
         "claim": "In each marked presentation the same seven labels generate the group. Seven signed word evaluations are necessary and sufficient to recover arbitrary SU(2) representations in a fixed frame.",
