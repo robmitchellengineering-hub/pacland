@@ -251,7 +251,7 @@ def run(task, payload):
     handlers = {"gate":gate,"order":order,"identify":identify,"solve":solve,"choose":choose,"boolean":boolean}
     if task in handlers:
         return handlers[task](**payload)
-    if task not in ("compare","action","scan","gates","signs","gate-action"):
+    if task not in ("compare","action","scan","gates","signs","gate-action","six"):
         raise ValueError("unknown H operation")
     return worker(task,payload)
 
@@ -266,6 +266,10 @@ def worker(task,payload):
 
 
 DEMOS = {
+    "six":{"presentation":0,
+           "readings":{"1":[-1,2,-2,2],"15":[17,-4,28,4],"4":[595,354,174,-354],
+                       "10":[-1,-2,-2,2],"2":[-1,-14,14,58],"6":[31,50,10,14]},
+           "trace":{"word":[5],"sign":-1}},
     "discover":{"kind":"affine","labels":[1,2,3,4,5,6],
                 "examples":[
                     {"1":[2,3],"2":[3,-2],"3":[5,1],"4":[6,-1],"5":[15,1],"6":[30,5]},
