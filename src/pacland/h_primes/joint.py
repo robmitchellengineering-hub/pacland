@@ -154,3 +154,44 @@ def tag_experiment():
                 two_label_obstruction=obstruction,
                 scope="Fixed shell only. Each pair retains the same tag of the generating lift. "
                       "Minimality applies only to tags constant on absolute sorted shapes.")
+
+
+def retained_directions(primes, n, tags):
+    """Keep all lifts, even when two underlying directions share a triple."""
+    from math import gcd
+    groups = defaultdict(set)
+    genuine = set()
+    for v in directions(n):
+        triple = tuple(project(v,p) for p in primes)
+        if None in triple:
+            continue
+        primitive = [x // gcd(*v) for x in v]
+        label = tuple(project(primitive,r) for r in tags)
+        groups[label].add(triple)
+        genuine.add(triple)
+    accepted = set()
+    for rows in groups.values():
+        accepted.update(joined(rows))
+    if not genuine or not genuine <= accepted:
+        raise ValueError("lost a genuine triple")
+    return dict(tags=tags, distinct_labels=len(groups), genuine=len(genuine),
+                extra=len(accepted-genuine), overlaps_input=sorted(set(primes) & set(tags)),
+                example_extra=min(accepted-genuine,default=None))
+
+
+def transfer_controls():
+    """Sliding windows over the odd primes through 73, with fixed auxiliary directions."""
+    from .twins import prime
+    sequence = [p for p in range(3,74,2) if prime(p)]
+    rows = []
+    for ps in zip(sequence,sequence[1:],sequence[2:]):
+        result = compare(ps)
+        row = dict(primes=ps, norm=result["squared_norm"], genuine=result["common_tuples"],
+                   untagged=result["extra_tuples"])
+        for tags in ((2,), (3,), (5,), (2,3), (2,5), (3,5)):
+            d = retained_directions(ps,row["norm"],tags)
+            if d["genuine"] != row["genuine"] or d["extra"] > row["untagged"]:
+                raise ValueError("tag does not refine the pair observations")
+            row["+".join(map(str,tags))] = d["extra"]
+        rows.append(row)
+    return rows

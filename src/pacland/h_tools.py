@@ -349,6 +349,13 @@ def run(task, payload):
     if task=="cross-align":
         from .h_cross_align import verify_s4_transport
         return verify_s4_transport(payload["subset_ranks"])
+    if task=="eisenstein":
+        from .h_quadratic import recover_quadratic_structure
+        result = recover_quadratic_structure(payload["matrix"], payload.get("denominator"))
+        for key in ("trace","determinant","discriminant"):
+            value = result[key]
+            result[key] = int(value) if value.is_Integer else str(value)
+        return result
     from .h_gate import gate
     handlers = {"gate":gate,"order":order,"identify":identify,"solve":solve,"choose":choose,"boolean":boolean}
     if task in handlers:
@@ -390,6 +397,7 @@ DEMOS = {
     "tensor-stabilizer":{"tensor":[[[1,0],[0,0]],[[0,0],[0,1]]]},
     "binary-obstruction":{},
     "incidence":None, "cross-align":None,
+    "eisenstein":{"matrix":[[-1,-1],[1,0]]},
     "spectral":{"rank":2,"moments":[1,"1/2","5/16","7/32","41/256"]},
     "measurement":{"experiments":[["precise",[0,1,2,3,4],"0.4",2],["cheap",[0,1,2,3,4],"0.6",1]]},
     "operator":{"names":["A"],"depth":1,"training":[[[],1],[["A"],0],[["A","A"],1],[["A","A","A"],0],[["A","A","A","A"],1]],"heldout":[[["A","A","A","A","A"],0]]},

@@ -76,6 +76,11 @@ def verify_joint():
 
 def main():
     verify_joint()
+    windows = joint.transfer_controls()
+    if json.loads(json.dumps(windows)) != json.loads((ARCHIVE/"windows.json").read_text()):
+        raise ValueError("prime-window comparison changed")
+    if len(windows) != 18 or [w["3+5"] for w in windows if w["3+5"]] != [96,48]:
+        raise ValueError("unexpected transfer control")
     with TemporaryDirectory() as tmp:
         for folder,modules in (("conics",[conics]),("prime23",[prime23]),("pairs",[twins,edge_pairs])):
             dest = Path(tmp)/folder

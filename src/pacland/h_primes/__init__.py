@@ -53,14 +53,24 @@ def pair(p, q):
     return out
 
 
-def triple(primes):
+def triple(primes, tags=None):
     if not isinstance(primes, list) or len(primes) != 3:
         raise ValueError("provide three increasing odd primes")
     for p in primes:
         validate(p)
     if sorted(set(primes)) != primes or prod(primes) > 1_000_000:
         raise ValueError("use increasing distinct primes with product at most 1000000")
-    return joint.compare(primes)
+    result = joint.compare(primes)
+    if tags is not None:
+        if not isinstance(tags,list) or not 1 <= len(tags) <= 4:
+            raise ValueError("provide one to four distinct direction primes")
+        for r in tags:
+            if type(r) is not int or r != 2:
+                validate(r)
+        if len(set(tags)) != len(tags):
+            raise ValueError("direction primes must be distinct")
+        result["retained_directions"] = joint.retained_directions(primes,result["squared_norm"],tags)
+    return result
 
 
 def decode23(pairs):

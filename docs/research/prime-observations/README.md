@@ -85,3 +85,24 @@ A cut is supported inside an edge subset S exactly when the vertex labels are co
     rank(S) = 2 |S| − c(K4 minus S) + 1.
 
 In particular, deleting any four edges leaves two components, giving rank seven. The six selected vectors represent the cographic matroid of K4. The remaining six independent dimensions contribute one per edge. Run `sextant h demo incidence` or `sextant verify h-rank-function`. Tests exercise all 720 edge labellings and a corrupted four-edge rank.
+
+## Does the direction label transfer?
+
+The [18-window comparison](windows.json) takes every three consecutive odd primes from 3 through 73. It records the number of spurious triples after retaining a common auxiliary direction on each pair. Divide by the gcd of the coordinates before projective reduction and keep every generating lift. The direction need not lie on the auxiliary conic. No shape partition is fitted here.
+
+| Moduli for the direction | Windows with zero spurious triples |
+|---|---:|
+| 2 | 0 / 18 |
+| 3 | 3 / 18 |
+| 5 | 7 / 18 |
+| 2 and 3 | 5 / 18 |
+| 2 and 5 | 8 / 18 |
+| 3 and 5 | 16 / 18 |
+
+The two failures with 3 and 5 are (29,31,37) with 96 extras and (67,71,73) with 48. The windows overlap. They include the original (17,19,23) case and two small windows containing 3 or 5. Restricting the 3-and-5 test to the 16 windows disjoint from those auxiliary primes leaves 14 exact recoveries. These are descriptive finite counts. They do not estimate a universal success probability.
+
+~~~sh
+echo '{"primes":[29,31,37],"tags":[3,5]}' | PYTHONPATH=src python3 -m pacland.sextant h prime-triple -
+~~~
+
+The optional tags array takes one to four distinct primes. The output reports any overlap with the input primes, the number of additional accepted triples, and an example when the label fails. Tags must be retained during observation. They cannot be deduced from the unlabelled pair tables alone.

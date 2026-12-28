@@ -42,6 +42,14 @@ class TestObservations(unittest.TestCase):
         self.assertEqual(t["minimum_shape_labels"],3)
         self.assertEqual(t["best_two_label_extra"],48)
 
+    def test_extra_directions(self):
+        for ps,tags,extra in [([17,19,23],[5],0),([17,19,23],[2],120),
+                              ([29,31,37],[3,5],96),([11,13,17],[5],384)]:
+            d = h_tools.run("prime-triple",dict(primes=ps,tags=tags))
+            self.assertEqual(d["retained_directions"]["extra"],extra)
+        with self.assertRaises(ValueError):
+            h_tools.run("prime-triple",dict(primes=[17,19,23],tags=[4]))
+
     def test_blind_incidence(self):
         ranks,_ = binary()
         for perm in permutations(range(6)):
