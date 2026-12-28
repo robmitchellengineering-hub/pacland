@@ -40,3 +40,23 @@ def assess_receipt(receipt: dict) -> dict:
     deficits = receipt_deficits(receipt)
     return {"status": "metadata_incomplete" if deficits else "awaiting_replay",
             "deficits": deficits, "tier": 3, "verified": False}
+
+
+def record_receipt(receipt: dict) -> dict:
+    """Store a candidate receipt separately from established properties.
+
+    Content-addressed identity preserves competing statements and revisions.
+    No caller-provided verification flag can promote this record.
+    """
+    import json
+    from pacland import registry
+
+    result = assess_receipt(receipt)
+    canonical = json.dumps(receipt, sort_keys=True, separators=(",", ":"),
+                           ensure_ascii=False, allow_nan=False)
+    receipt_id = "lean-receipt:" + statement_hash(canonical)
+    registry.add(registry.Entry(
+        id=receipt_id, kind="evidence",
+        payload={"receipt": json.loads(canonical), **result},
+        provenance={"produced_by": "external", "method": "lean-receipt-metadata"}))
+    return {"id": receipt_id, **result}
