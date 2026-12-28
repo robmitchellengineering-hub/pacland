@@ -1,0 +1,37 @@
+PACLAND public endpoint replay, 29 December 2026
+
+Source: yang-mills-group/YM 319ecd5274241200b27bb5b143a59133fd670ea6
+Subdirectory: submissions/openai-20261028/submission
+Files compared to yang-mills-group/OpenAI-YM-20261028 at 3456e5e75cf8d4cd558955a5c7638fba2d68f464:
+PublicTheory, PublicWilson, ChallengeSpec, PublicView, Construction, Solution and VerifyJoint (.lean).
+All seven pairs matched as retrieved. The three inputs below compiled unchanged.
+This test does not import Solution, Construction or VerifyJoint.
+
+94111ad258b4218a263fcc0a7136446d5a6eff0e090809b72036fb3a7aecfff8  PublicTheory.lean
+c1542c816cd42d23448b66b4cb021c7f3bdad64b64f1c643dde27147ce0c3233  PublicWilson.lean
+e48b0be2b72d16b9b87c6c1923b3ae814270387bf9312b5cb0661dfa3e243749  ChallengeSpec.lean
+
+From an already built PACLAND pacland-proof project with Lean 4.35, run
+bash ../research/yang-mills/openai/replay_public_gap.sh /absolute/path/to/submission
+The recorded run used the script's LEAN_BIN and LEAN_PATH option with the local Lean
+and PACLAND mathlib cache. The script builds the four modules in a fresh directory.
+
+Exit 0
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+PublicWilson.lean:65:17: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+'YangMills.Pacland.ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.Pacland.public_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.Pacland.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.Pacland.null_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.Pacland.exclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Python numerical control using mpmath 1.3.0
+python3 ../research/yang-mills/check_su2_haar_clock.py
+Exit 0
+b B C1 C2 drop_ratio I2/I1 I1/I0 max_discrepancy
+0.5 1.0 0.2401937238701 0.05769302498658 0.2401937238701 0.2401937238701 0.4463899658965 7.646841173436e-57
+1.0 2.0 0.4331274267223 0.1875993677791 0.4331274267223 0.4331274267223 0.697774657964 5.097894115624e-57
+2.0 4.0 0.6580472673594 0.4330262060791 0.6580472673594 0.6580472673594 0.8635226110246 1.019578823125e-56
