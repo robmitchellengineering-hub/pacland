@@ -1,0 +1,393 @@
+{
+  "parts": [
+    [
+      3,
+      12
+    ],
+    [
+      5,
+      10
+    ],
+    [
+      6,
+      9
+    ]
+  ],
+  "actions": [
+    {
+      "perm": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "induced": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "perm": [
+        0,
+        3,
+        2,
+        1
+      ],
+      "induced": [
+        2,
+        1,
+        0
+      ]
+    },
+    {
+      "perm": [
+        2,
+        1,
+        0,
+        3
+      ],
+      "induced": [
+        2,
+        1,
+        0
+      ]
+    },
+    {
+      "perm": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "induced": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "perm": [
+        1,
+        0,
+        2,
+        3
+      ],
+      "induced": [
+        0,
+        2,
+        1
+      ]
+    },
+    {
+      "perm": [
+        1,
+        3,
+        2,
+        0
+      ],
+      "induced": [
+        1,
+        2,
+        0
+      ]
+    },
+    {
+      "perm": [
+        2,
+        0,
+        1,
+        3
+      ],
+      "induced": [
+        1,
+        2,
+        0
+      ]
+    },
+    {
+      "perm": [
+        2,
+        3,
+        1,
+        0
+      ],
+      "induced": [
+        0,
+        2,
+        1
+      ]
+    },
+    {
+      "perm": [
+        3,
+        0,
+        2,
+        1
+      ],
+      "induced": [
+        2,
+        0,
+        1
+      ]
+    },
+    {
+      "perm": [
+        3,
+        1,
+        2,
+        0
+      ],
+      "induced": [
+        1,
+        0,
+        2
+      ]
+    },
+    {
+      "perm": [
+        2,
+        0,
+        3,
+        1
+      ],
+      "induced": [
+        1,
+        0,
+        2
+      ]
+    },
+    {
+      "perm": [
+        2,
+        1,
+        3,
+        0
+      ],
+      "induced": [
+        2,
+        0,
+        1
+      ]
+    },
+    {
+      "perm": [
+        1,
+        2,
+        0,
+        3
+      ],
+      "induced": [
+        2,
+        0,
+        1
+      ]
+    },
+    {
+      "perm": [
+        0,
+        2,
+        1,
+        3
+      ],
+      "induced": [
+        1,
+        0,
+        2
+      ]
+    },
+    {
+      "perm": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "induced": [
+        1,
+        0,
+        2
+      ]
+    },
+    {
+      "perm": [
+        0,
+        3,
+        1,
+        2
+      ],
+      "induced": [
+        2,
+        0,
+        1
+      ]
+    },
+    {
+      "perm": [
+        3,
+        2,
+        0,
+        1
+      ],
+      "induced": [
+        0,
+        2,
+        1
+      ]
+    },
+    {
+      "perm": [
+        0,
+        2,
+        3,
+        1
+      ],
+      "induced": [
+        1,
+        2,
+        0
+      ]
+    },
+    {
+      "perm": [
+        3,
+        1,
+        0,
+        2
+      ],
+      "induced": [
+        1,
+        2,
+        0
+      ]
+    },
+    {
+      "perm": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "induced": [
+        0,
+        2,
+        1
+      ]
+    },
+    {
+      "perm": [
+        3,
+        2,
+        1,
+        0
+      ],
+      "induced": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "perm": [
+        1,
+        2,
+        3,
+        0
+      ],
+      "induced": [
+        2,
+        1,
+        0
+      ]
+    },
+    {
+      "perm": [
+        3,
+        0,
+        1,
+        2
+      ],
+      "induced": [
+        2,
+        1,
+        0
+      ]
+    },
+    {
+      "perm": [
+        1,
+        0,
+        3,
+        2
+      ],
+      "induced": [
+        0,
+        1,
+        2
+      ]
+    }
+  ],
+  "kernel": [
+    {
+      "perm": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "induced": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "perm": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "induced": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "perm": [
+        3,
+        2,
+        1,
+        0
+      ],
+      "induced": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "perm": [
+        1,
+        0,
+        3,
+        2
+      ],
+      "induced": [
+        0,
+        1,
+        2
+      ]
+    }
+  ],
+  "image": [
+    "0,1,2",
+    "2,1,0",
+    "0,2,1",
+    "1,2,0",
+    "2,0,1",
+    "1,0,2"
+  ],
+  "scope": "Permutation action on labels of intrinsic quotient lines, conditional on a tensor lift for action on actual vectors. No scalar character or lift asserted. The permutation homomorphism is surjective with kernel identity and three double transpositions."
+}
