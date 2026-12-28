@@ -210,3 +210,36 @@ lemma. The reconciliation phase (dependency graph + witness inventory + modewise
 complete; the discharge phase (prove `concrete_swap_support` or its heat/direct analog) is the remaining
 work, and it is a genuine construction, not a missing search. The final theorem and the paper remain
 gated on it.
+
+## Round-9 — the discharge is reduced to two named measure-theoretic lemmas
+
+The full §2 cancellation is now assembled as a `0 sorry` theorem (`SunReplicaConcrete.concrete_swap_support`),
+with the sign flip discharged (`partialSwap_flip`). The two remaining hypotheses, with their exact
+statements and the reason the tower does not yet discharge them:
+
+1. **`hpreserve` (product-Haar preservation).**
+   ```
+   (haarMeasureOnLinks N L ⊗ haarMeasureOnLinks N L).map (partialSwap C)
+     = haarMeasureOnLinks N L ⊗ haarMeasureOnLinks N L
+   ```
+   `partialSwap C` is the per-link swap `(U l, V l) ↦ (V l, U l)` on `l ∈ C` and the identity on `l ∉ C`.
+   The measure is `Measure.pi (suNHaar) ⊗ Measure.pi (suNHaar)`. The available Mathlib lemma is only
+   `Measure.prod_swap` (the *full* two-coordinate swap); the per-link/partial swap needs the `Measure.pi`
+   reindexing invariance `(Measure.pi μ).map (reindex σ) = Measure.pi (μ ∘ σ)` under the disjoint-sum
+   permutation `σ : (links on C) ⊕ (links off C) → …` that swaps the two copies on C. **Not yet formalized**
+   — a standard product-measure fact, but the `Measure.pi` pushforward lemma is not present under that name.
+
+2. **`hpinv` (marked-set invariance).**
+   ```
+   ∀ p, partialSwap C p ∈ M ↔ p ∈ M,    M = { (U,V) | a marked chain joins A and B }
+   ```
+   The marking probability is `1 − b/h_P` with `h_P = w_P(U) w_P(V)` symmetric in U↔V, so the marked set
+   `S` is exchange-invariant; and the "chain joins A and B" condition depends only on `S`. **Not yet
+   formalized** — requires formalizing the random marking and its symmetry, which is the probabilistic
+   half of §2 (not yet in the tower).
+
+These are the last two obligations of the replica route. They are each a single named lemma, both
+measure-theoretic/probabilistic, neither discharged by the existing tower (which has the abstract
+`involution_cancellation` but not the concrete product-Haar pushforward or the marking symmetry).
+The heat route's analog (`D_W ≥ r(a)·U* D_heat U` with the isometry `U`) and the direct-return route
+remain the two alternatives; none is yet closed, and the paper stays unwritten.
