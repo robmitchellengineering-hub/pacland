@@ -50,3 +50,17 @@ Derive `λ₁ = e^(−mβ)` from the cluster expansion's convergence (the small-
 `su2_cluster_weight_small_field` + `connected_npoint_converges`), i.e. discharge the normalized
 measure/partition control on the actual interacting Wilson measure — OR prove the collective coercivity
 `D ≥ γ·Var` directly via the H two-step comparison. This is the genuine remaining mathematics.
+
+## Round 17 — the residual is the GENUINE spectral identification, not the exp/log tautology
+
+Traced `anyG_spectral_gap` (ConnectedNPoint.lean:129). It proves `0 < 1 − e^(−mβ)` (scalar positivity of
+the running mass's exponential) and is `0 sorry` — but its "eigenvalue" input `λ₁ = e^(−mβ)` is supplied by
+`transfer_eigenvalue_exp_neg_gap` (SpectralIdentification.lean:103), which is `λ = e^(−Δ)` given
+`Δ = −log λ` — **the exp/log inverse, i.e. the frontier.py "tautology" trap**, not a genuine
+measure→kernel identification.
+
+So the genuine residual is the **spectral identification on the actual coupled Wilson measure**: prove
+`λ₁ = e^(−mβ)` (equivalently `λ₁ = I₁/I₀` for a single plaquette, generalized to the multi-plaquette
+collective gap) from the measure, not by defining `Δ := −log λ`. This is the coupled collective gap
+(obstruction #8), the "blocked Wilson estimate." The single-plaquette case is proved; the coupled case
+is not.
