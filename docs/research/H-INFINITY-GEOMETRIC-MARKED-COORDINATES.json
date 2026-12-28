@@ -1,0 +1,160 @@
+{
+  "rows": [
+    {
+      "face": 1,
+      "mask": 128
+    },
+    {
+      "face": 2,
+      "mask": 128
+    },
+    {
+      "face": 3,
+      "mask": 128
+    },
+    {
+      "face": 4,
+      "mask": 128
+    },
+    {
+      "face": 5,
+      "mask": 1
+    },
+    {
+      "face": 6,
+      "mask": 152
+    },
+    {
+      "face": 7,
+      "mask": 232
+    },
+    {
+      "face": 8,
+      "mask": 210
+    },
+    {
+      "face": 9,
+      "mask": 112
+    },
+    {
+      "face": 10,
+      "mask": 160
+    },
+    {
+      "face": 11,
+      "mask": 188
+    },
+    {
+      "face": 12,
+      "mask": 192
+    },
+    {
+      "face": 13,
+      "mask": 108
+    },
+    {
+      "face": 14,
+      "mask": 80
+    },
+    {
+      "face": 15,
+      "mask": 128
+    },
+    {
+      "face": 16,
+      "mask": 16
+    },
+    {
+      "face": 17,
+      "mask": 1
+    },
+    {
+      "face": 18,
+      "mask": 8
+    },
+    {
+      "face": 19,
+      "mask": 4
+    },
+    {
+      "face": 20,
+      "mask": 2
+    },
+    {
+      "face": 21,
+      "mask": 40
+    },
+    {
+      "face": 22,
+      "mask": 241
+    },
+    {
+      "face": 23,
+      "mask": 66
+    },
+    {
+      "face": 24,
+      "mask": 56
+    },
+    {
+      "face": 25,
+      "mask": 225
+    },
+    {
+      "face": 26,
+      "mask": 162
+    },
+    {
+      "face": 27,
+      "mask": 8
+    },
+    {
+      "face": 28,
+      "mask": 232
+    },
+    {
+      "face": 29,
+      "mask": 249
+    },
+    {
+      "face": 30,
+      "mask": 44
+    },
+    {
+      "face": 31,
+      "mask": 44
+    },
+    {
+      "face": 32,
+      "mask": 249
+    },
+    {
+      "face": 33,
+      "mask": 80
+    },
+    {
+      "face": 34,
+      "mask": 128
+    },
+    {
+      "face": 35,
+      "mask": 70
+    },
+    {
+      "face": 36,
+      "mask": 58
+    }
+  ],
+  "residual": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "encoding": "bits 0..3 deck, bits 4..6 integer X Y Z, bit7 pi",
+  "scope": "Residual tests contraction with original linear exponent matrix; not yet relation-basis elimination."
+}
