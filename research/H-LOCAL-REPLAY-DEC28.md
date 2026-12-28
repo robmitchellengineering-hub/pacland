@@ -1,0 +1,3 @@
+ # H local replay — Dec 28
+
+Local Python / SymPy 1.14.0 prototype scripts executed successfully: h_transport.py (four positive/negative pairs and singular-only control); h_cyclic_transport.py (dimensions 2–6, transport/preparation/metric controls); h_distinguish.py (10 controls, shortest lengths 3,5,7,9,11); h_moment.py (8 exact reconstructions and 8 corrupted holdouts); h_uncertain.py (cheap 6 pairs, precise 10 pairs, touching intervals retained). These were local prototype files, not a clean checkout of the branch. No repository-wide or Lean verification claimed. Next gate: execute scripts/verify_h_integrated_cli.py from installed checkout and reconcile with latest other-session branch before real-data testing.
