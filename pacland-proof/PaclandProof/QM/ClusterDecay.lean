@@ -54,7 +54,29 @@ theorem animal_cluster_decay (count w : ℕ → ℝ) (C D q : ℝ)
     _ = C * (D * q) ^ (d + 1) / (1 - D * q) := by
       dsimp [r]
 
+/-- **The linear-exponential absorption**: `2n ≤ 2ⁿ` for `n ≥ 1`. This is the building block that folds
+the `2n` factor in the animal bound `|V|·(2n)·(Δ+1)^(2(n−1))` into a clean `Dⁿ` for the concrete
+`animal_cluster_decay` composition (the size-class assembly step of `cluster_expansion_spectral_gap`). -/
+theorem linear_le_exp_two (n : ℕ) (hn : 1 ≤ n) : (2 * (n : ℝ)) ≤ 2 ^ n := by
+  induction n with
+  | zero => omega
+  | succ n ih =>
+      by_cases h : n = 0
+      · subst n; norm_num
+      · have hn' : 1 ≤ n := Nat.succ_le_of_lt (Nat.pos_of_ne_zero h)
+        have ih' : (2 * (n : ℝ)) ≤ 2 ^ n := ih hn'
+        have h2 : (2 : ℝ) ≤ 2 ^ n := by
+          have hpow : (2 : ℝ) ^ 1 ≤ (2 : ℝ) ^ n :=
+            pow_le_pow_right₀ (by norm_num : (1 : ℝ) ≤ 2) hn'
+          simpa using hpow
+        rw [pow_succ]
+        push_cast
+        linarith [ih', h2]
+
+#print axioms QM.linear_le_exp_two
 end QM
 
 #print axioms QM.geometric_tail_sum
+
+
 #print axioms QM.animal_cluster_decay
