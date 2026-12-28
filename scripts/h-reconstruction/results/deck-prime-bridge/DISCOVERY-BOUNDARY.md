@@ -38,3 +38,23 @@ So the discovery engine now spans: linear signed sums, multiplicative (log-linea
 curve families — each verified. The open question is whether the machinery can find structure in a
 form it was **not** told to look for, which is the genuinely-hard discovery problem and is not yet
 shown.
+
+## Follow-up — automatic transform search (the form need not be pre-specified)
+
+Plant three relations of **different** forms simultaneously (multiplicative `T0·T1=T2·T3`,
+sum-of-squares `T4²+T5²=T6²`, reciprocal `1/T7+1/T8=1/T9`) in six noisy spectra, and scan a
+transform library `{id, log, sq, sqrt, recip}` without telling the learner which form to use:
+
+```text
+transform id     → recovers  —
+transform log    → recovers  multiplicative
+transform sq     → recovers  sum-of-squares
+transform recip  → recovers  reciprocal
+```
+
+Each relation is recovered **under exactly its own transform, with no false positive** across the
+library. So the tester now supplies only the *library* of candidate forms, not the specific
+transform — the machinery finds which one applies. That removes the "tester chooses the transform"
+limitation; what remains is that the true form must be *in* the library, and the library is finite.
+Arbitrary-form discovery in the fully general sense (a form outside any supplied library) is still
+not shown.
