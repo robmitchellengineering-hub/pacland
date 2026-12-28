@@ -18,6 +18,7 @@ REPLAYS = {
     "h-prime-compatibility": "verify_prime_compatibility.py",
     "h-prime-higher": "verify_prime_higher.py",
     "h-fibre-gluing": "verify_fibre_gluing.py",
+    "h-prime2-lattice": "verify_prime2_lattice.py",
     "h-xray": "verify_xray.py",
     "h-transform-search": "verify_transform_search.py",
     "h-infinity-binary-lean": "verify_h_infinity_binary_lean.py",
@@ -72,6 +73,7 @@ REPLAYS = {
 
 
 _EXPECTED = {
+    "verify_prime2_lattice.py": "PASS prime 2: exact J^3=2J^2, 8 precision layers, 3360 quotient descents, optimal 4-bit quotient probe",
     "verify_fibre_gluing.py": "PASS finite fibre gluing: integral deck rank profiles repaired with 2 bits, all 16 identified with 3; prime and mixed-scope controls",
     "verify_prime_higher.py": "PASS higher compatibility: 4/5/6-prime obstructions, adaptive 135, antichain and joins replayed",
     "verify_prime_compatibility.py": "PASS prime compatibility: 23 windows, 3 obstructions, 45 closes all, minimal extensions replayed",
@@ -168,6 +170,15 @@ H_RECONSTRUCTION_CLAIMS: dict[str, dict] = {
         "verdict": "FORCED",
         "tier": "certificate",
         "why": "Finite enumeration in the specified rotation model. Universal H remains open.",
+    },
+    "h-prime2-lattice": {
+        "claim": "On the stored integral rank-35 deck lattice, J^3 L=2 J^2 L exactly, so J^k L=2^(k-2) J^2 L for k>=2. The Smith profiles are 25 units+6 twos at J and 9 units+16 twos+6 fours at J^2; modulo 2^m the nilpotence index is m+2. The corrected 12-dimensional quotient identifies all sixteen deck actions from four measured output bits of e0.",
+        "theorem": "Exact column Hermite and Smith forms, half-triple membership and involution relations; independent modulo power-of-two elimination; 3360 actual conjugation descents and four-bit quotient inverse",
+        "falsifier": "Failed integral lattice inclusion, wrong Smith profile, failed conjugation descent or quotient decoder collision",
+        "oracle": ["verify_prime2_lattice.py"],
+        "verdict": "FORCED",
+        "tier": "certificate",
+        "why": "Finite source integral lattice and binary quotient, with algebraic tail propagation. Not a full group filtration, nonlinear stabiliser, universal H or Lean claim.",
     },
     "h-fibre-gluing": {
         "claim": "For the 16 stored rank-35 integral deck actions, five mod-2 difference-rank observations give 12 genuine rank profiles. Pair and triple joins each admit 10 false profiles; all quadruple projections still admit one. Among individual binary matrix entries, two retained bits minimally repair the pair join, and three minimally repair it and identify all 16 candidates given the full rank profile.",
