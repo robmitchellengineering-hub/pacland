@@ -1,0 +1,120 @@
+{
+  "results": [
+    {
+      "basis": [
+        1,
+        2,
+        4,
+        15
+      ],
+      "sums": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        15,
+        14,
+        13,
+        12,
+        11,
+        10,
+        9,
+        8
+      ],
+      "independent": true,
+      "weights": [
+        [
+          0
+        ],
+        [
+          1,
+          2,
+          4,
+          15
+        ],
+        [
+          3,
+          5,
+          6,
+          11,
+          13,
+          14
+        ],
+        [
+          7,
+          9,
+          10,
+          12
+        ],
+        [
+          8
+        ]
+      ],
+      "orientation": 8,
+      "equivariant": true
+    },
+    {
+      "basis": [
+        7,
+        9,
+        10,
+        12
+      ],
+      "sums": [
+        0,
+        7,
+        9,
+        14,
+        10,
+        13,
+        3,
+        4,
+        12,
+        11,
+        5,
+        2,
+        6,
+        1,
+        15,
+        8
+      ],
+      "independent": true,
+      "weights": [
+        [
+          0
+        ],
+        [
+          7,
+          9,
+          10,
+          12
+        ],
+        [
+          3,
+          5,
+          6,
+          11,
+          13,
+          14
+        ],
+        [
+          1,
+          2,
+          4,
+          15
+        ],
+        [
+          8
+        ]
+      ],
+      "orientation": 8,
+      "equivariant": true
+    }
+  ],
+  "relation": "The two four-point orbits are related by addition of the fixed orientation 8. In either basis this sends each basis vector to its complementary triple, an involutory linear transformation in dimension four over F2.",
+  "scope": "Exact character-space computation; not a lift to tensor or group automorphisms."
+}
