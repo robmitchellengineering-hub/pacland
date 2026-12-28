@@ -139,3 +139,37 @@ Both `YM/Wilson/Bridge.lean` (`bare_weight_eq_wilsonWeight`, `ourPlaquette_eq_pr
 `YM/Wilson/Law.lean`'s `energy_eq`/`law_eq` are the candidate lemmas to build `φ`. This is now a
 **transport/instantiation problem**, not a missing-gap problem: the gap machinery exists on both sides
 and the interacting measure exists on both sides; they must be identified.
+
+## Round-4 finding — the bridge is ALREADY half-built in the OpenAI corpus
+
+`YM/Wilson/Bridge.lean` is **explicitly** titled "The bridge to the pacland mass-gap tower", and it
+already proves the coupling conversion:
+
+```
+bare_weight_eq_wilsonWeight (G) (u) (β) :
+    exp(−β · G.price u) = wilsonWeight β ((G.mat u).trace.re / G.repDim) · exp(−β)
+ourPlaquette_eq_price (G) (u) :
+    (1 − (G.mat u).trace.re) = G.repDim · G.price u − (G.repDim − 1)
+```
+
+where `wilsonWeight β x = exp(β·x)` is **exactly PACLAND's** single-plaquette Wilson weight, and
+`G.price u = 1 − Re Tr u / repDim` is OpenAI's normalized price. So the two halves — OpenAI's existence
+(`constructed`, the W0–W6) and PACLAND's gap (`casimirFund N`) — are already identified as the **same**
+Wilson weight by these two proved lemmas.
+
+## The remaining instantiation (the actual last step)
+
+OpenAI supplies the abstract gap `groupKernel_mass_gap (k)` for any positive even kernel `k`; PACLAND
+supplies the heat-kernel instantiation `k(g−h) = wilsonWeight β (Re Tr(g−h)/repDim) = e^(β·Re Tr/repDim)`
+whose gap is `casimirFund N = (N²−1)/(2N) > 0`. So the last mathematical step is:
+
+```
+instantiate groupKernel_mass_gap with  k = wilsonWeight β (·/repDim)   (the SU(N) heat kernel)
+using  bare_weight_eq_wilsonWeight  (the weight bridge)  +  PACLAND's casimirFund gap
+⟹  the OpenAI Wilson transfer (the same law PACLAND has) has spectral gap ≤ 1 − casimirFund N
+```
+
+Everything else — the existence witness, the abstract gap, the Dirichlet form, the weight bridge, and
+PACLAND's Casimir/heat-kernel gap — already exists and is `0 sorry` on its respective side. The single
+remaining obligation is the **instantiation** (not a new gap and not a new measure), carried by
+`bare_weight_eq_wilsonWeight` + the group-kernel Dirichlet form on the common `law`.
