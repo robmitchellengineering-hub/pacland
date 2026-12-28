@@ -2,11 +2,41 @@
 from fractions import Fraction
 from itertools import combinations, product
 from statistics import median
-from math import lcm
+from math import lcm, log, sqrt
 import re
 
 import sympy as sp
 from .operational_reconstruction import information_gain
+
+# A library of monotone reparameterisations under which a linear signed sum corresponds to a
+# nonlinear relation in the raw coordinates. Each maps positive readings to reals.
+TRANSFORMS = {
+    "linear": lambda v: v,
+    "log": log,
+    "square": lambda v: v * v,
+    "sqrt": sqrt,
+    "reciprocal": lambda v: 1.0 / v,
+}
+
+
+def _search_rules(scaled, labels, min_support, multiple):
+    """Shared signed-sum scan over already-scaled rows; returns rules + search count."""
+    rules, searched = [], 0
+    for n in (3, 4):
+        for cols in combinations(labels, n):
+            hits = [r for r in scaled if all(k in r for k in cols)]
+            if len(hits) < min_support:
+                continue
+            checks = [([row[k][0] for k in cols], sum(row[k][1] for k in cols)) for row in hits]
+            for tail in product((1, -1), repeat=n - 1):
+                signs = (1,) + tail
+                searched += 1
+                if all(abs(sum(a * b for a, b in zip(signs, vals))) <= multiple * width
+                       for vals, width in checks):
+                    rules.append(dict(coefficients=dict(zip(cols, signs)), support=len(hits)))
+                    if len(rules) > 2000:
+                        raise ValueError("too many candidate equations, increase precision or diversity")
+    return rules, searched
 
 
 def reading(value):
@@ -41,28 +71,48 @@ def learn(examples,min_support=4,multiple=3):
     for row in rows:
         unit = lcm(*(v.denominator for pair in row.values() for v in pair))
         scaled.append({k:(int(v*unit),int(u*unit)) for k,(v,u) in row.items()})
-    rules = []
-    searched = 0
-    for n in (3,4):
-        for cols in combinations(labels,n):
-            hits = [r for r in scaled if all(k in r for k in cols)]
-            if len(hits)<min_support:
-                continue
-            checks = [([row[k][0] for k in cols],sum(row[k][1] for k in cols)) for row in hits]
-            for tail in product((1,-1),repeat=n-1):
-                signs = (1,)+tail
-                searched += 1
-                if all(abs(sum(a*b for a,b in zip(signs,vals)))<=multiple*width
-                       for vals,width in checks):
-                    rules.append(dict(coefficients=dict(zip(cols,signs)),support=len(hits)))
-                    if len(rules)>2000:
-                        raise ValueError("too many candidate equations, increase precision or diversity")
+    rules, searched = _search_rules(scaled, labels, min_support, multiple)
     if not rules:
         raise ValueError("no supported additive relations")
     fields = sorted(set().union(*(r["coefficients"] for r in rules)))
     costs = {x:median(row[x][1] for row in rows if x in row) for x in fields}
     return dict(fields=fields,rules=rules,searched=searched,multiple=multiple,
                 costs=costs,rows=rows)
+
+
+def transform_search(examples,transforms=None,min_support=4,multiple=3):
+    """Scan a library of reparameterisations and report, per transform, the signed relations
+    that close under it. Discovers nonlinear structure without pre-selecting the transform:
+    the true form only needs to be present in the supplied library (name -> callable)."""
+    if transforms is None:
+        transforms = dict(TRANSFORMS)
+    if not isinstance(transforms,dict) or any(not isinstance(k,str) or not callable(v)
+                                              for k,v in transforms.items()):
+        raise ValueError("transforms must be a dict of name -> callable")
+    rows = [parse(ex) for ex in examples]
+    labels = sorted(x for x in set().union(*rows) if sum(x in r for r in rows)>=min_support)
+    tol = multiple * 0.001
+    out = {}
+    for name,f in transforms.items():
+        # reparameterise positive centres; keep raw uncertainty for a relative tolerance
+        r = [{k: float(f(v)) for k,(v,u) in row.items() if v > 0} for row in rows]
+        rules, searched = [], 0
+        for n in (3,4):
+            for cols in combinations(labels,n):
+                hits = [row for row in r if all(k in row for k in cols)]
+                if len(hits) < min_support:
+                    continue
+                for tail in product((1,-1),repeat=n-1):
+                    signs = (1,) + tail
+                    searched += 1
+                    if all(abs(sum(s*row[c] for s,c in zip(signs,cols))) <=
+                           tol * sum(abs(row[c]) for c in cols) for row in hits):
+                        rules.append(dict(coefficients=dict(zip(cols,signs)),support=len(hits)))
+                        if len(rules) > 2000:
+                            raise ValueError("too many candidate equations")
+        out[name] = dict(transform=name,rules=rules,searched=searched,
+                         relation_count=len(rules))
+    return out
 
 
 def schedule(model,available):

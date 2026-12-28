@@ -12,6 +12,7 @@ import sys
 REPLAY_DIR = Path(__file__).resolve().parents[2] / "scripts/h-reconstruction/results/deck-prime-bridge"
 REPLAYS = {
     "h-xray": "verify_xray.py",
+    "h-transform-search": "verify_transform_search.py",
     "h-network": "verify_network.py",
     "h-six-sign": "six_readings.py",
     "h-discovery": "verify_discovery.py",
@@ -53,6 +54,7 @@ REPLAYS = {
 
 _EXPECTED = {
     "verify_xray.py": "PASS 15 relations, 57 predictions, 56 within 3 radii, Dy L2M5 miss retained, 4 study checks",
+    "verify_transform_search.py": "PASS transform search: multiplicative/sum-of-squares/reciprocal each under its own transform",
     "verify_network.py": "PASS 8 nodes, 56 directed labels, 98 structural and 100 augmented checks, 56 isolated faults",
     "six_readings.py": "PASS 5 rank-11 systems, both signs checked, 625 transported comparisons",
     "verify_discovery.py": "PASS 5 presentations, 447 certified relations, 14 exclusions, 90 quaternion and 90 permutation predictions",
@@ -408,6 +410,15 @@ H_RECONSTRUCTION_CLAIMS: dict[str, dict] = {
         "verdict": "FORCED",
         "tier": "conditional",
         "why": "Every tensor word in [b,Y] contains Y. The XXZ coefficient therefore rules out any such b.",
+    },
+    "h-transform-search": {
+        "claim": "the transform library {linear,log,square,sqrt,reciprocal} recovers each planted nonlinear relation under its own transform with no false positive at the planted arity",
+        "theorem": "verify_transform_search.py: log recovers T0*T1=T2*T3, square recovers T4^2+T5^2=T6^2, reciprocal recovers 1/T7+1/T8=1/T9",
+        "falsifier": "a planted relation recovered under the wrong transform, or missed under its own transform",
+        "oracle": ["exact transform_search on six noisy synthetic spectra (seed 11)"],
+        "verdict": "FORCED",
+        "tier": "lemma",
+        "why": "the automatic transform search discovers nonlinear structure without pre-selecting the transform; the form must only be in the supplied library.",
     },
     "h-xray": {
         "claim": "Across the frozen SRD 128 split, the 15 learned equations span the 19-line cycle space and 56 of 57 withheld readings fall within three combined radii.",
