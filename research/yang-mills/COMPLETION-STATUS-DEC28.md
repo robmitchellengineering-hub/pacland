@@ -142,3 +142,18 @@ Remaining 2 errors (close, fiddly):
    rewrite the whole proof in `r` to avoid it.
 
 `QM.geometric_tail_sum` remains `0 sorry` (`2f5cc0a5`).
+
+## Round 41 — the abstract half of the residual is `0 sorry`; concrete target pinned
+
+Landed `0 sorry`: `QM.geometric_tail_sum` (`2f5cc0a5`) + `QM.animal_cluster_decay` (`0ab8e326`) — the
+abstract "cluster weight + animal bound ⟹ exponential decay" step.
+
+The concrete instantiation of `cluster_expansion_spectral_gap` now has every input named:
+- `su2_cluster_weight_small_field` (RgFlow.lean:286): `|∏_{i∈Γ}(e^(−β(1−cosθᵢ))−1)| ≤ (e^(−cβ))^|Γ|` — the cluster-weight bound `|w_S| ≤ q^|S|` with `q = e^(−cβ)`;
+- `connected_clusters_count_bound` (AnimalsBound.lean:526): `#{S connected, |S|=n} ≤ |V|·(2n)·(Δ+1)^(2(n−1))` — the animal bound (absorb the `2n` factor by taking `D > (Δ+1)²`);
+- `connected_npoint_converges` (ConnectedNPoint.lean:39): the convergence condition `|e^(−cβ)|·(Δ+1)² < 1`;
+- compose via `animal_cluster_decay` (size-class grouping `Σ_{S connected} w_S = Σ_n (count n)·w_n`).
+
+Remaining: (a) the size-class reindexing `Finset ι (connected S)` → `ℕ (cluster size n)` + the animal
+bound's `2n`/`(Δ+1)^(2(n−1))` absorption into a clean `Dⁿ`; (b) the normalized partition control on the
+actual Wilson measure. Both are substantial Lean work, unproved.
