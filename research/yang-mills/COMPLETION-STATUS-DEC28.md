@@ -86,3 +86,28 @@ normalized-partition control, on the actual coupled Wilson transfer. Everything 
 (`connected_npoint_converges`, `su2_cluster_weight_small_field`); the connection itself (and the
 normalized control `hnorm`) is the one remaining theorem. Standard weak-coupling cluster-expansion
 mathematics, but a substantial formalization.
+
+## Round 34 — the tsum composition (`animal_cluster_decay`): exact state for the next session
+
+Landed `0 sorry`: `QM.geometric_tail_sum` (`ClusterDecay.lean`, commit `2f5cc0a5`) — the geometric tail.
+
+`animal_cluster_decay` (animal bound `count n ≤ Dⁿ` + cluster weight `|w n| ≤ C·qⁿ` + `D·q < 1`
+⟹ `|Σ' count·w| ≤ C·(Dq)^(d+1)/(1−Dq)`) is NOT landed. Two exact facts that remove the fiddling:
+
+1. `tsum_le_tsum` is NOT a standalone lemma in this Mathlib — it is the **method**
+   `Summable.tsum_le_tsum (h_le : ∀ n, a n ≤ b n) (h_summable_b)` (confirmed in
+   `.lake/packages/mathlib/Mathlib/Analysis/Normed/Group/`). Use `hsum_abs.tsum_le_tsum (fun n => hpoint (d+1+n)) hsum_geom`.
+2. The clean pointwise bound (avoids the `pow_add` reindexing that caused the `whnf` heartbeat timeout):
+   ```
+   have hpoint : ∀ n, |count n * w n| ≤ C * (D * q) ^ n := by
+     intro n
+     calc
+       |count n * w n| ≤ |count n| * |w n| := abs_mul _ _
+       _ ≤ D ^ n * (C * q ^ n) := mul_le_mul (hcount n) (hw n) (abs_nonneg _) (pow_nonneg hD n)
+       _ = C * (D * q) ^ n := by rw [mul_pow]; ring
+   ```
+   Remaining errors were `mul_le_mul` argument order / `Summable.of_nonneg_of_le` type mismatch and a
+   residual `whnf` timeout — fixable with `set_option maxHeartbeats` or `change` to expose the goal.
+
+This composition is the *abstract* half; the **substantial** half is still the concrete instantiation of
+`cluster_expansion_spectral_gap` on the actual coupled Wilson graph + normalized partition control.
