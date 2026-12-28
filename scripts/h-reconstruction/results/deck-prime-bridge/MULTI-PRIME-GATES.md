@@ -43,8 +43,8 @@ is the remaining formalization step; the *mechanism* is classical and cited, not
 
 ## Frontier link — the defect-1 density is a Lucas–Artin density, not the plain Artin constant
 
-The golden unit `r = (−3+4i)/5` has maximal projective order at **~60%** of primes `p ≡ 1 mod 4`
-(measured 62.0% / 62.8% / 60.5% through 10³ / 5·10³ / 2·10⁴, stable) — roughly **1.6×** the
+The golden unit `r = (−3+4i)/5` has maximal projective order at **~59.2%** of primes `p ≡ 1 mod 4`
+(measured 62.0% / 62.8% / 60.5% / **59.25%** through 10³ / 5·10³ / 2·10⁴ / **10⁶**, stable) — roughly **1.58×** the
 ordinary Artin primitive-root constant `C = 0.37396`. So the golden gate is **not** a generic
 element: its maximal-order density is the *Lucas-sequence* analog of Artin's constant (the 3-4-5
 rotation has a smaller rank-of-apparition obstruction than a generic element). This is exactly the
