@@ -1098,3 +1098,8 @@ Added conditional Lean source and axiom probes. Derived drop continuity from raw
 ## 2026-12-28 — Use eventual mesh limits and link dense tests to the public actor projection
 Parent 7b0eb0f22cb770e0258d8fc3d83552f8d2991819.
 Read external 3456e5e7 Construction, PublicView, PublicTheory, PublicWilson, YM/EveryPhase/{Barycenter,Projection,Decay}. Converges requires only eventual suitability. Pass each margin through the mesh first, then reuse PhaseGap on constant mesh rows. External ActorBand uses diagonalIdentity and projection idempotence. Neither new file built locally. Next check dense mixed return identification and the actual common margin. Run ActorBand.lean beside Construction.lean on Lean 4.32.
+
+
+## 2026-12-28 — Connect drop rates to energy bands and test mixed-return failure modes
+Parent 34feb5ca79c0a6e35b64e99fd7299b8143116588.
+Added paper derivation, conditional external rate lemma and exact rational regressions. Four Python tests passed. Lean unavailable. Open applications include mixed heat identification and actual ordered margin. Next replay both projects per ORDERED-RETURNS.md and isolate the signed lag errors for the same mixed preparations in (66)–(67).

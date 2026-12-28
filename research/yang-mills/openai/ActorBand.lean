@@ -28,7 +28,34 @@ theorem projection_zero_of_dense_diagonals
   intro x
   exact (closure_minimal sub hc) (hd x)
 
-open YM YM.Spec YM.OPE.Orbits YM.Nonperturbative
+open Filter Topology
+
+/-- It suffices to test arbitrarily small positive band mass by a
+    preparation-dependent lower coefficient. No uniform overlap needed. -/
+theorem projection_zero_of_drop_rates
+    {H : HilbertSpace} (E : EnergyMomentumMeasure H)
+    {B : Set Spacetime} (hB : MeasurableSet B)
+    {W : Type*} (v : W → H.carrier) (hd : DenseRange v)
+    (D : W → ℕ → ℝ) {q r : ℝ} (hq : 0 ≤ q) (hr : q < r)
+    (upper : ∀ w, ∃ C : ℝ, ∀ n : ℕ, D w n ≤ C * q ^ n)
+    (detect : ∀ w, 0 < (E.diagonal (v w)).real B →
+      ∃ c : ℝ, 0 < c ∧ ∀ n : ℕ, r ^ n * c ≤ D w n) :
+    E.projection B = 0 := by
+  apply projection_zero_of_dense_diagonals E hB v hd
+  intro w
+  by_contra hn
+  have hp : 0 < (E.diagonal (v w)).real B :=
+    lt_of_le_of_ne ENNReal.toReal_nonneg (Ne.symm hn)
+  obtain ⟨c, hc, lower⟩ := detect w hp
+  obtain ⟨C, bound⟩ := upper w
+  have rp : 0 < r := hq.trans_lt hr
+  have hbound (n : ℕ) : c ≤ C * (q / r) ^ n := by
+    rw [div_pow, ← mul_div_assoc, le_div_iff₀ (pow_pos rp n), mul_comm]
+    exact (lower n).trans (bound n)
+  have hlim := (tendsto_pow_atTop_nhds_zero_of_lt_one (div_nonneg hq rp.le)
+    ((div_lt_one rp).mpr hr)).const_mul C
+  rw [mul_zero] at hlim
+  exact (not_lt_of_ge (ge_of_tendsto hlim (Eventually.of_forall hbound))) hc
 
 /-- The very same actors as in constructed. The selected actor and band
     are explicit. No claim that the diagonal hypothesis is automatic. -/
@@ -44,5 +71,6 @@ theorem actor_band_of_dense_diagonals
   ⟨m, hm, projection_zero_of_dense_diagonals _ hB v hd hz⟩
 
 #print axioms YangMills.projection_zero_of_dense_diagonals
+#print axioms YangMills.projection_zero_of_drop_rates
 #print axioms YangMills.actor_band_of_dense_diagonals
 end YangMills

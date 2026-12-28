@@ -1,0 +1,94 @@
+# Ordered Wilson returns and the same actor
+
+Integration branch based on PACLAND a46922f4. External source examined at
+yang-mills-group/OpenAI-YM-20261028 3456e5e75cf8d4cd558955a5c7638fba2d68f464.
+This is a conditional proof with two Lean source modules awaiting compilation.
+The previous recovery checks predate these files.
+
+## Which data must survive extraction
+
+Use Construction.lean, YangMills.constructed g hg b hb. Keep C before p.
+For that p retain q_ext, S, F, L, Q, M, X together, including ordered,
+core, reconstruction, actor axioms and trace exclusions. Fix one physical
+tick τ > 0 and write q for the contraction, distinct from q_ext. For the
+selected i take A = L.actors i. PublicView.view A uses A.momentum.region
+and A.momentum.diagonal directly. This identifies the target measure without
+choosing another representation. Retain the selected nontriviality witness.
+
+| Source | What it supplies | Application still required |
+|---|---|---|
+| PublicWilson.WilsonFamily.Converges | Suitable separated tests, mesh first and then extracted volumes, unselected limit | Express each mixed return at each offset as such tests or controlled limits. Check contact terms at zero. |
+| YM/EveryPhase/Barycenter.word_continuity and barycenter | Phase dependence and average of joint fields | Match adjoints, sums, translations and the exact phase measure. Verify compactness and full support on the chosen index space. |
+| YM/EveryPhase/Decay.uniform_heat | Continuous diagonal heat reading on its stated words for positive times | Extend to the mixed family, prove density and handle zero time. The inverse-square bound alone cannot give a common exponential rate. |
+| YM/EveryPhase/Projection.bHeat_pair | Heat quadratic form as an integral against actor momentum | Match bHeat at nτ to powers of the same T and confirm the energy convention and forward support. |
+| PACLAND QM.PhaseGap | Spectral exclusion from mean drops | Supply hT, hs, hd, hC, uv, vol and margin. Only the three-return variant also requires shift. |
+| ActorBand.lean | Dense diagonal or rate criterion for zero energy-band projection | Use (view A).energyMomentum and the same v, clock and reading identities. |
+
+## Exact join
+
+For a mixed label w, volume index L, mesh index k and integer offset n,
+write x,y,z for R(w,L,k,n+j), j=0,1,2. Retain all cross terms.
+The margin (x−2y+z)−(1−q)(x−y) equals q(x−y)−(y−z).
+For each fixed w,n and ε>0 require margin ≥ −ε eventually in L and then
+eventually in k. This permits a preparation-dependent onset. The rate q
+is common. Intersect the three eventual suitability sets. Pass the affine
+inequality to the row limits there. Apply PhaseGap with constant mesh rows
+only AFTER this passage. The outer limit is the phase average of the
+diagonal heat reading. This never uses a joint diagonal limit k=L.
+
+For the three-return theorem at offset zero, prove the two shift equalities
+in PhaseGap for one common label u across phases. A formal choice
+T_i^(n/2) v_i(w) also needs an admissible shared preparation. For the
+offset theorem prove the margin for each n directly. Both are sufficient.
+
+## From the spectrum back to the public projection (paper argument)
+
+Choose 0<q<1 and M=−log(q)/τ. If q=0 enlarge it after spectral exclusion.
+For the same actor let μ be the public diagonal measure of v(w) and
+t(p)=exp(−τ time(p)). Forward support puts t in [0,1] almost everywhere.
+The heat pairing and semigroup law identify the successive drop D_n with
+∫ t^n(1−t) dμ. Spectral exclusion for T gives D_n ≤ ‖v(w)‖² q^n by
+functional calculus since the fixed space contributes zero.
+
+For any 0<m<M put r=exp(−τm)>q. On B={0<time<m}, t≥r and 1−t>0.
+If μ(B)>0 then c=∫_B(1−t)dμ>0 and D_n≥c r^n. This is exactly detect
+in projection_zero_of_drop_rates. There is no assumed lower bound on
+1−t near the vacuum. Density and the projection identities now give
+E(B)=0. One may take m=M/2 for a positive gap, or exhaust (0,M) by
+increasing bands. The zero-energy projection is handled separately by
+forward support, translation spectral representation and vacuum uniqueness.
+This argument avoids identifying a PACLAND Casimir eigenvalue with the
+physical energy. Its heat identifications and functional calculus applications
+remain paper steps across two toolchains.
+
+## First physical test
+
+Start with a mixed pair and its complex combinations. At q=1/2 and
+T=diag(1/4,3/4), the preparations (1,1),(1,−1) each pass with margin 1/8.
+Their difference fails with −1/4. This is a synthetic counterexample to
+testing a spanning list individually. Test coefficients before extrapolating.
+For actual ordered returns, target the signed combination qR0−(1+q)R1+R2
+directly in (66)–(67) of the integrated draft. A remainder constant in lag
+cancels. If the lag errors are e0,e1,e2, only q(e0−e1)−(e1−e2) matters.
+A sufficient one-sided error budget is q|e0−e1|+|e1−e2|→0 in the ordered
+limits when the reference margin is nonnegative. This does not establish
+that estimate or identify the cluster insertions with the three returns.
+
+## Replay
+
+From pacland-proof run
+
+    lake build PaclandProof.QM.OrderedReturns
+    lake env lean CheckOrderedReturns.lean
+
+In a scratch checkout of the external project containing Construction.lean,
+copy research/yang-mills/openai/ActorBand.lean beside it, then run
+
+    lake build Construction
+    lake env lean ActorBand.lean
+
+Keep the external 4.32 environment separate from PACLAND 4.35.
+Run python3 research/yang-mills/check_ordered_returns.py -v from PACLAND.
+Four exact rational regression tests passed locally. No Wilson data were
+used. Neither Lean build ran in this environment. Do not promote the result
+until both replay and the physical hypotheses above are discharged.
