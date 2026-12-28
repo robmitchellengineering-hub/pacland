@@ -64,3 +64,25 @@ So the genuine residual is the **spectral identification on the actual coupled W
 collective gap) from the measure, not by defining `Δ := −log λ`. This is the coupled collective gap
 (obstruction #8), the "blocked Wilson estimate." The single-plaquette case is proved; the coupled case
 is not.
+
+## Round 20 — the exact Lean target for the residual
+
+The single theorem to formalize, stated precisely (schematic, to be instantiated on the actual
+`YangMills.constructed` measure):
+
+```
+theorem cluster_expansion_spectral_gap
+    (T : E →L[ℂ] E) (hT : IsSelfAdjoint T) (hs : spectrum ℝ T ⊆ Icc 0 1)
+    (mβ : ℝ) (hmβ : 0 < mβ)
+    (hconv : connected_npoint_converges T mβ)   -- the cluster expansion converges at rate mβ
+    (hnorm : normalized_partition_control T mβ) -- the normalized measure/partition control
+    : spectrum ℝ T ⊆ Icc 0 (Real.exp (-mβ)) ∪ {1} := by
+  -- the collective spectral gap: λ₁ = e^(−mβ), DERIVED from convergence, not assumed
+  sorry -- THE single unproved estimate
+```
+
+This is the exact formalization target: `connected_npoint_converges ⟹ λ₁ = e^(−mβ)` with the
+normalized-partition control, on the actual coupled Wilson transfer. Everything feeding it exists
+(`connected_npoint_converges`, `su2_cluster_weight_small_field`); the connection itself (and the
+normalized control `hnorm`) is the one remaining theorem. Standard weak-coupling cluster-expansion
+mathematics, but a substantial formalization.
