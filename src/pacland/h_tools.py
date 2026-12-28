@@ -335,6 +335,9 @@ def run(task, payload):
     if task=="binary-obstruction":
         from .h_stabilizer import binary_obstruction
         return binary_obstruction()
+    if task=="incidence":
+        from .h_incidence import recover_tetrahedral_incidence
+        return recover_tetrahedral_incidence(payload["subset_ranks"], payload.get("edges"))
     from .h_gate import gate
     handlers = {"gate":gate,"order":order,"identify":identify,"solve":solve,"choose":choose,"boolean":boolean}
     if task in handlers:

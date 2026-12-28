@@ -1,0 +1,54 @@
+"""Tetrahedral incidence recovery from unlabelled subspace-rank data.
+
+General-purpose: given six rank-2 subspaces of a common space and their subset-rank function
+(64 values, indexed by a 6-bit mask), recover the tetrahedral (K4) incidence structure WITHOUT
+supplied vertex labels. The four triples of rank 5 are the *stars* (three edges sharing a vertex)
+and identify the four vertices. Blinded experiment A of the discovery cycle.
+
+Boundary: recovering a K4 incidence structure does not identify H.
+"""
+from __future__ import annotations
+from collections import Counter
+
+
+def recover_tetrahedral_incidence(subset_ranks, edges=None):
+    """Recover K4 vertex incidence from the 64-entry subset-rank function.
+
+    subset_ranks: list of 64 ranks, indexed by a 6-bit mask (bit i = include edge i).
+    edges: optional list of 6 edge labels (vertex pairs); if None, use lex order of K4.
+    Returns the four stars (each = three edges sharing a vertex) and their common vertex.
+    """
+    if len(subset_ranks) != 64:
+        raise ValueError("subset_ranks must have 64 entries (6-bit masks)")
+    if edges is None:
+        edges = [(0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3)]
+    if len(edges) != 6:
+        raise ValueError("need 6 edge labels")
+    # singles must be rank 2
+    for i in range(6):
+        if subset_ranks[1 << i] != 2:
+            raise ValueError(f"edge {i} has rank {subset_ranks[1 << i]}, expected 2")
+    stars = []
+    for mask in range(64):
+        if mask.bit_count() == 3 and subset_ranks[mask] == 5:
+            stars.append(mask)
+    if len(stars) != 4:
+        raise ValueError(f"expected 4 stars (rank-5 triples), found {len(stars)}")
+    vertices = []
+    for mask in stars:
+        tri_edges = [edges[i] for i in range(6) if (mask >> i) & 1]
+        c = Counter(v for e in tri_edges for v in e)
+        common = [v for v, cnt in c.items() if cnt == 3]
+        if len(common) != 1:
+            raise ValueError(f"star {mask:06b} has no unique common vertex")
+        vertices.append(common[0])
+    if len(set(vertices)) != 4:
+        raise ValueError("stars do not identify four distinct vertices")
+    return {
+        "edges": edges,
+        "stars": [f"{m:06b}" for m in stars],
+        "vertices": sorted(vertices),
+        "incidence": {v: [e for e in edges if v in e] for v in sorted(vertices)},
+        "recovered_without_labels": True,
+        "scope": "K4 incidence recovered from subspace ranks; NOT an identification of H",
+    }
