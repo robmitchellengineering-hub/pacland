@@ -264,3 +264,25 @@ These are mechanical API fixes, not mathematical obstacles: the underlying fact 
 identical factors is invariant under a coordinate permutation — is standard and is the *only* content of
 `hpreserve`. The remaining `hpinv` (marking symmetry) is unchanged. Both lemmas stay open; the paper
 stays unwritten.
+
+## Round-11 — `hpreserve` reindexing: proof structure complete, one `map_apply` side-goal remains
+
+The reindexing invariance `(Measure.pi μ).map (f ↦ f ∘ σ) = Measure.pi (μ ∘ σ)` is now worked out
+end-to-end via `Measure.pi_eq` (cylinder agreement) with `MeasurableEquiv.piCongrLeft` as the
+reindexing bijection, and the four earlier blockers are **fixed**:
+
+- `SigmaFinite ((μ ∘ σ) i)` — synthesized by `haveI ... := fun i => inferInstance`;
+- measurability — `e.measurable` where `e = MeasurableEquiv.piCongrLeft (fun _ => α) σ.symm` (maps `f ↦ f ∘ σ`);
+- `Finset.prod_bij` argument order — `(i, hi, hinj, hsurj, hfg)`, `hfg := by simp`;
+- the preimage is `Set.univ.pi (s ∘ σ.symm)` (not `s ∘ σ`).
+
+The single remaining issue: `rw [Measure.map_apply e.measurable (MeasurableSet.univ_pi hs)]` leaves an
+**unsolved goal** at the rewrite site (the LHS `(Measure.pi μ).map e (Set.univ.pi s)` is not cleanly
+matched to `Measure.map_apply`'s `(Measure.map f μ) s`, likely a `MeasurableEquiv`-to-function coercion
+mismatch between `⇑e` in the goal and `e.measurable`'s type). This is a Lean tooling detail, not
+mathematics: the fact (a product of identical factors is invariant under coordinate permutation) is
+standard and the cylinder proof is complete up to this rewrite.
+
+**Status:** `hpreserve` and `hpinv` remain the two open lemmas. The `hpreserve` proof is structurally
+complete and needs only the `map_apply` rewrite unblocked (a `set_option diagnostics true` pass or a
+`change` to expose the exact goal). No overclaim: neither lemma compiles yet.
