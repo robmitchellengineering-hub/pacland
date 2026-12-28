@@ -63,3 +63,37 @@ machinery needs, in (already located):
 The concrete deliverable is the **same-witness bridge ledger** (directive §7): for each OpenAI
 intermediate estimate, record its exact type, the PACLAND theorem it would instantiate, and whether the
 objects are definitionally equal / isomorphic / require a proved transport.
+
+## Round-2 finding — the bridge is `law_eq` + a transport, not a new gap
+
+Read `WilsonBridge.lean` and `YM/Wilson/`:
+
+- `WilsonBridge.law_eq : wilsonLaw g l β g.core.probHaar = YM.Wilson.law g.core l β` — the public
+  `WilsonFamily.wilsonLaw` is **definitionally equal** to the internal `YM.Wilson.law`; likewise
+  `energy_eq`, `moment_eq`, `smear_eq`, `fromWilson`.
+- `YM/Wilson/Bridge.lean` — `bare_weight_eq_wilsonWeight`, `ourPlaquette_eq_price`.
+- `YM/Wilson/ContinuumLimit.lean` — `physicalMassGap = m_lattice / a`,
+  `physical_mass_gap_constant_pos (C c β) (hC : 0<C) : 0 < physicalMassGap (C·e^(−cβ)) (e^(−cβ))` —
+  the **scalar** running-coupling mass constant (identical to PACLAND's `physical_mass_gap_constant`),
+  NOT a spectral gap.
+
+So the OpenAI corpus's "mass gap" is exactly two things, both already in PACLAND: (i) the abstract
+Perron–Frobenius `positive_stochastic_gap` (≡ `strict_gap_of_mixing`), instantiated only at Fin 2; and
+(ii) the scalar `physical_mass_gap_constant` (≡ PACLAND's). **Neither is a general-G spectral gap
+attached to the existence witness.**
+
+## The actual bridge (Gate E) — precise statement
+
+The OpenAI existence witness produces `wilsonLaw = YM.Wilson.law g.core l β` on
+`Configuration g l = (Site l × Axis) → g.image`, with reconstruction `EnergyMomentumMeasure`. PACLAND's
+general-G gap is on `haarMeasureOnLinks N L` (the `(Fin L)⁴×Fin 4 → SU(N)` lattice). The same-theory
+attachment is therefore a **transport/isomorphism**
+
+```
+φ : Configuration g l ≃ (the (aℤ)⁴ SU(N) link configuration)
+with  (YM.Wilson.law g.core l β).map φ = haarMeasureOnLinks N L  (up to normalization)
+and   φ* carries the reconstructed EnergyMomentumMeasure to PACLAND's transfer operator.
+```
+
+`YM/Wilson/GroupKernel.lean` and `YM/Wilson/Bridge.lean` (`bare_weight_eq_wilsonWeight`,
+`ourPlaquette_eq_price`) are the candidates to build `φ`; they are the next files to read.
