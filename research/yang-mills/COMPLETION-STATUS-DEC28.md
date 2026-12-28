@@ -123,3 +123,22 @@ The residual "Type mismatch" there is best sidestepped with `gcongr` (general mo
 The `whnf` heartbeat timeout (line 41 final step) persists even with `simpa [div_eq_mul_inv] using htail`
 and `set_option maxHeartbeats 1000000`, so the final `_ = C·(Dq)^(d+1)/(1−Dq)` needs `change`/`rfl`-style
 closing rather than `field_simp`/`ring`/`simpa`. `QM.geometric_tail_sum` remains `0 sorry` (`2f5cc0a5`).
+
+## Round 39 — KEY breakthrough: the `abs_mul` equality/inequality bug + remaining 2 fiddly errors
+
+The persistent `mul_le_mul`/`gcongr` "Type mismatch" was **not** the multiplication lemma — it was
+`abs_mul`: `abs_mul a b : |a*b| = |a|*|b|` is an **equality**, but the `calc` `≤` step needs an inequality.
+Fix: `|count n * w n| ≤ |count n| * |w n| := (abs_mul _ _).le`. With that, `mul_le_mul_of_nonneg
+(hcount n) (hw n) (abs_nonneg (count n)) (mul_nonneg hC (pow_nonneg hq n))` compiles.
+
+Remaining 2 errors (close, fiddly):
+1. `Summable.of_nonneg_of_le` (Mathlib `ENNReal.lean:532`): signature `(hg : ∀ b, 0 ≤ g b)
+   (hgf : ∀ b, g b ≤ f b) (hf : Summable f) : Summable g` — use
+   `Summable.of_nonneg_of_le (fun n => abs_nonneg (count (d+1+n)*w (d+1+n))) (fun n => hpoint (d+1+n)) hsum_geom`.
+   (Still reports "Type mismatch" — likely a type-inference detail; try `#check Summable.of_nonneg_of_le`
+   in-context, or the alternative `Summable.of_norm_bounded` / `summable_of_le`.)
+2. Final step `exact htail` on `∑' C·(Dq)^(d+1+n) = C·(Dq)^(d+1)/(1−Dq)` hits an `isDefEq` heartbeat
+   timeout because `D*q` is re-elaborated; bind `let r := D*q` (with `hr : 0 ≤ r`, `hr1 : r < 1`) and
+   rewrite the whole proof in `r` to avoid it.
+
+`QM.geometric_tail_sum` remains `0 sorry` (`2f5cc0a5`).
