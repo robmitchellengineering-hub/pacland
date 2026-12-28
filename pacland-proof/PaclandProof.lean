@@ -56,6 +56,7 @@ import PaclandProof.MotivicSpectralGap
 import PaclandProof.RelationalReconstruction
 import PaclandProof.HeckeCoercivity
 import PaclandProof.PrimeNormQuaternion
+import PaclandProof.BinaryMixedLie
 import PaclandProof.MixedWordReconstruction
 import PaclandProof.BocksteinObstruction
 import PaclandProof.ExcursionComparison
