@@ -347,6 +347,9 @@ def run(task, payload):
     if task=="eisenstein":
         from .h_quadratic import recover_quadratic_structure
         return recover_quadratic_structure(payload["matrix"], payload.get("denominator"))
+    if task=="distinctiveness":
+        from .h_controls import distinctiveness_controls
+        return distinctiveness_controls(payload.get("n", 3))
     from .h_gate import gate
     handlers = {"gate":gate,"order":order,"identify":identify,"solve":solve,"choose":choose,"boolean":boolean}
     if task in handlers:
