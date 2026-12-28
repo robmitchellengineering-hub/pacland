@@ -213,3 +213,24 @@ Claim `h-prime-higher`; replay `verify_prime_higher.py`.
 
 Independent finite replay only; no general bound on necessary arity, no
 universal tag, no Lean theorem and no universal H identification.
+
+## General finite-fibre gluing and active measurement (29 Dec 2026)
+
+[Proof, API and actual integral deck-action control](prime-observations/FINITE-FIBRE-GLUING.md).
+Claim `h-fibre-gluing`, replay `verify_fibre_gluing.py`. Operations
+`h demo fibre-gluing`, `h demo deck-gluing`, typed `observe` route `finite_fibres`.
+
+- New general finite-fibre constraint compiler and exact positive-integer-cost
+  measurement selector, with arbitrary covering scopes and strict labelled
+  gluing (not just dropping labels after a join).
+- On the 16 stored 35×35 integral deck matrices (all 256 products verified),
+  five rank observations give 12 genuine profiles. Pairs/triples give 10
+  false profiles, and every quadruple projection still admits one false profile.
+- Two binary entries minimally close the pair join (all 1225 single-entry
+  probes tested). Three minimally close it and identify all 16 actions
+  **given the full five-rank row**, within that probe bank.
+- Replays the prior 17/19/23 conic problem via the same compiler, plus arbitrary
+  mixed scopes, nonuniform costs, false-labelled-row, insufficiency and budget controls.
+
+Exact finite-source result, not universal H, arbitrary solver completeness,
+or a Lean/cohomology identification theorem.

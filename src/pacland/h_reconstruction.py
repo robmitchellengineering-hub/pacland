@@ -17,6 +17,7 @@ REPLAYS = {
     "h-prime-triples": "verify_prime_observations.py",
     "h-prime-compatibility": "verify_prime_compatibility.py",
     "h-prime-higher": "verify_prime_higher.py",
+    "h-fibre-gluing": "verify_fibre_gluing.py",
     "h-xray": "verify_xray.py",
     "h-transform-search": "verify_transform_search.py",
     "h-infinity-binary-lean": "verify_h_infinity_binary_lean.py",
@@ -81,6 +82,7 @@ REPLAYS = {
 
 
 _EXPECTED = {
+    "verify_fibre_gluing.py": "PASS finite fibre gluing: integral deck rank profiles repaired with 2 bits, all 16 identified with 3; prime and mixed-scope controls",
     "verify_prime_higher.py": "PASS higher compatibility: 4/5/6-prime obstructions, adaptive 135, antichain and joins replayed",
     "verify_prime_compatibility.py": "PASS prime compatibility: 23 windows, 3 obstructions, 45 closes all, minimal extensions replayed",
     "verify_prime_observations.py": "PASS conics 304, placements 506, twins 1224, triple 240/672, shape labels 3",
@@ -185,6 +187,15 @@ H_RECONSTRUCTION_CLAIMS: dict[str, dict] = {
         "verdict": "FORCED",
         "tier": "certificate",
         "why": "Finite enumeration in the specified rotation model. Universal H remains open.",
+    },
+    "h-fibre-gluing": {
+        "claim": "For the 16 stored rank-35 integral deck actions, five mod-2 difference-rank observations give 12 genuine rank profiles. Pair and triple joins each admit 10 false profiles; all quadruple projections still admit one. Among individual binary matrix entries, two retained bits minimally repair the pair join, and three minimally repair it and identify all 16 candidates given the full rank profile.",
+        "theorem": "Finite scope fibre intersection and exact minimum-cost partition refinement, replayed against direct Cartesian joins and integral action products",
+        "falsifier": "A missing source action, join mismatch, one-entry repair, two-bit complete identification, or lost genuine source profile",
+        "oracle": ["verify_fibre_gluing.py"],
+        "verdict": "FORCED",
+        "tier": "certificate",
+        "why": "Exact finite model and named probe bank. Not uniqueness of universal H or reconstruction from ranks alone.",
     },
     "h-prime-higher": {
         "claim": "In the marked minimum shells at (5,7,11,13) and (11,13,17,19,23), every proper maximal projection can agree while 24 and 48 false tuples remain respectively. Modulo 45 pair labels fail at three measured four/six-prime examples, each repaired by the least extending modulus 135.",

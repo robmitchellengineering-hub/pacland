@@ -247,6 +247,14 @@ def run(task, payload):
     if task in PRIME_DEMOS:
         from .h_primes import run as prime_run
         return prime_run(task, payload)
+    if task=="fibre-gluing":
+        from .h_fibre_gluing import observe_fibres
+        return observe_fibres(**payload)
+    if task=="deck-gluing":
+        from .h_fibre_gluing import observe_fibres, deck_demo_payload
+        if set(payload)-{"arity","identify"}:
+            raise ValueError("deck-gluing demo accepts arity and identify")
+        return observe_fibres(**deck_demo_payload(**payload))
     if task=="spectral":
         from .h_spectral_reconstruction import recover as spectral_recover
         return {"spectrum":[[str(x),str(w)] for x,w in spectral_recover([rational(x) for x in payload["moments"]],payload["rank"])],"scope":"finite atomic measure under rank assumption"}
@@ -441,6 +449,13 @@ def spectrum_demo(task):
 
 DEMOS = {
     **PRIME_DEMOS,
+    "deck-gluing":{"arity":2,"identify":True},
+    "fibre-gluing":{"variables":["a","b","c"],"scopes":[["a","b"],["b","c"],["a","c"]],
+        "candidates":{
+            "w0":{"observations":{"a":0,"b":0,"c":0},"probes":{"tag":0}},
+            "w1":{"observations":{"a":0,"b":1,"c":1},"probes":{"tag":0}},
+            "w2":{"observations":{"a":1,"b":0,"c":1},"probes":{"tag":1}},
+            "w3":{"observations":{"a":1,"b":1,"c":0},"probes":{"tag":1}}}},
     "hinfinity":{}, "hinfinity-compare":{"a":{"probes":{"a":1}},"b":{"probes":{"b":2}}},
     "tensor-stabilizer":{"tensor":[[[1,0],[0,0]],[[0,0],[0,1]]]},
     "binary-obstruction":{},
@@ -526,3 +541,4 @@ def main(argv):
     except (KeyError,ValueError,TypeError,OSError,ZeroDivisionError,subprocess.TimeoutExpired) as exc:
         print(f"H input or execution error: {exc}",file=sys.stderr)
         return 2
+

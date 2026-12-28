@@ -13,6 +13,7 @@ _ENGINES = {
     "tensor": "tensor stabiliser (Lie-algebra symmetries of a cubic tensor)",
     "subset_ranks": "tetrahedral incidence recovery (K4 vertex/edge structure from subspace ranks)",
     "matrix": "quadratic-ring recovery (Eisenstein structure from an interaction matrix)",
+    "finite_fibres": "finite fibre constraints and costed active gluing measurements",
 }
 
 
@@ -21,6 +22,9 @@ def discover_structure(observation):
     if not isinstance(observation, dict) or "type" not in observation or "data" not in observation:
         return {"error": "observation must be {'type': ..., 'data': ...}", "provenance": "unknown"}
     t = observation["type"]
+    if t == "finite_fibres":
+        from .h_fibre_gluing import observe_fibres
+        return {"engine": _ENGINES[t], "result": observe_fibres(**observation["data"])}
     if t == "tensor":
         r = stabilizer_of_cubic_tensor(observation["data"])
         return {"engine": _ENGINES[t], "result": r}
@@ -32,3 +36,4 @@ def discover_structure(observation):
         return {"engine": _ENGINES[t], "result": r}
     return {"error": f"unknown observation type {t!r}", "known": sorted(_ENGINES),
             "provenance": "rejected"}
+
