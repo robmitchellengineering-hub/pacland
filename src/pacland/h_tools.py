@@ -326,6 +326,12 @@ def run(task, payload):
     if task=="hinfinity-compare":
         from .h_infinity import compareObservations
         return compareObservations(payload["a"],payload["b"])
+    if task=="stabilizer":
+        from .h_stabilizer import summary
+        return summary()
+    if task=="stabilizer-lcs":
+        from .h_stabilizer import lower_central_series
+        return lower_central_series()
     from .h_gate import gate
     handlers = {"gate":gate,"order":order,"identify":identify,"solve":solve,"choose":choose,"boolean":boolean}
     if task in handlers:

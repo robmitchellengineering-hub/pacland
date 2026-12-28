@@ -96,3 +96,19 @@ Build `lake build` of the three files: 632 jobs, green; no `sorry`/`axiom`/`admi
 arithmetic + basis + Diamond-lemma foundation of the binary mixed-Lie reconstruction (proof-spine
 targets 4 and 10). The two-sided syzygy, geometric lift, filtered normal forms, odd-prime pro-p and
 deck targets remain open.
+
+## Tensor stabiliser reconstruction (universality branch merged, this session)
+
+Merged `research/h-universality-dec28` (the cubic-tensor stabiliser Lie algebra). New module
+`src/pacland/h_stabilizer.py` (general-purpose tensor-stabiliser engine, certificate-driven) +
+dispatcher ops `stabilizer` / `stabilizer-lcs` + claim `h-stabilizer-lie` (FORCED).
+
+Verified (exact rational certificate replay):
+- 198-dim unrestricted cubic stabiliser, 0 errors.
+- derived nilpotent ideal n₁₉₃, nilpotency class 4, LCS 193→107→38→6→0, graded 86,69,32,6.
+- nilpotent centre 14, full centre 0.
+- decomposition n₁₉₃ ⋊ Q⁵, complement trace Gram det 5,905,580,032.
+
+Boundary preserved: this is the stabiliser of the cubic *observation*, not an identification of H;
+Lie-algebra splitting is not the full algebraic group. The earlier perfectness result is withdrawn
+(the grading bug is recorded in the derived-rank certificate).
