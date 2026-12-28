@@ -5,6 +5,15 @@
 > below without first locating the cited certificate. `H` stays OPEN until a certified
 > uniqueness/obstruction; shared finite invariants do **not** identify a universal H.
 
+## 28 Dec 2026 · Experimental spectra and a retained disagreement
+
+[Results and proofs](../../scripts/h-reconstruction/results/deck-prime-bridge/XRAY-RESULT.md) · [All predictions](../../scripts/h-reconstruction/results/deck-prime-bridge/XRAY-PREDICTIONS.csv) · [Operating guide](../H-OPERATIONS.md)
+
+* `h circuits` learns additive equations from incomplete numerical tables. `h balance` checks interval consistency for named differences. Replay `verify h-xray`.
+* Six SRD 128 training spectra yielded 15 equations of rank 10 spanning the exact cycle space on 19 lines. Eight further elements yielded 57 predictions from 68 readings with 66 additional labels outside coverage. Median absolute error was 1.002 eV. 47 predictions were within one combined radius and 56 within three. Four predictions on a separate fluorescence study were within three.
+* Keep the Dy L2M5 miss visible. For the original 15 supported lines either of two deletions restores consistency. All 21 eligible lines require at least two deletions. The next useful check is an independent high-resolution Dy spectrum or original line assignment, with satellite contributions separated. Do not infer measurement error from the ideal level model alone.
+* This advances the usability of H's linear reconstruction engine. The marked H exchange and order observations remain separate.
+
 ## 28 Dec 2026 · External application of the H planner
 
 [Result and exact checks](../../scripts/h-reconstruction/results/deck-prime-bridge/NETWORK-RESULT.md) · [Frozen plans](../../scripts/h-reconstruction/results/deck-prime-bridge/NETWORK-PROTOCOL.md) · [Inputs](../H-OPERATIONS.md)

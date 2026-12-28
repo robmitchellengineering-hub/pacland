@@ -242,6 +242,12 @@ def run(task, payload):
     """The same JSON protocol is available from Python, files and stdin."""
     if not isinstance(payload,dict):
         raise ValueError("expected a JSON object")
+    if task=="circuits":
+        from .h_circuits import circuits
+        return circuits(**payload)
+    if task=="balance":
+        from .h_balance import balance
+        return balance(**payload)
     if task in ("network","network-audit"):
         from .h_network_audit import analyze, audit
         return (analyze if task=="network" else audit)(**payload)
@@ -268,7 +274,25 @@ def worker(task,payload):
     return json.loads(p.stdout)
 
 
+def spectrum_demo(task):
+    data = Path(__file__).resolve().parents[2]/"docs/examples"
+    table = json.loads((data/"h-xray-targets.json").read_text())["Dy"]["values"]
+    if task=="balance":
+        import re
+        edges = {x:list(re.fullmatch(r"(K|L[1-3])([LMN][1-7])",x).groups()) for x in table}
+        return dict(endpoints=edges,table=table)
+    train = json.loads((data/"h-xray-train.json").read_text())
+    # Same data as the trial, with readable labels in this demonstration.
+    from .h_circuits import learn,schedule
+    examples = [d["values"] for d in train.values()]
+    layout = schedule(learn(examples),list(table))
+    return dict(examples=examples,available=list(table),
+                observed={k:table[k] for k in layout["measure"]},
+                validation={k:table[k] for k in layout["recipes"]})
+
+
 DEMOS = {
+    "circuits":None, "balance":None,
     "network":None, "network-audit":None,  # Load the archive only for an explicit demo.
     "six":{"presentation":0,
            "readings":{"1":[-1,2,-2,2],"15":[17,-4,28,4],"4":[595,354,174,-354],
@@ -326,7 +350,9 @@ def main(argv):
             raise ValueError("unknown demo")
         if demo:
             data = DEMOS[task]
-            if data is None:
+            if task in ("circuits","balance"):
+                data = spectrum_demo(task)
+            elif data is None:
                 from .h_network_audit import demo as network_demo
                 data = network_demo(task=="network-audit")
         elif args.source in (None,"-"):
