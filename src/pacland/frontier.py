@@ -53,6 +53,16 @@ TRAPS = [
         "correct_move": "state the open rung honestly as the measure-theoretic hΘ; do not call it 'one more lemma'.",
     },
     {
+        "name": "rebuild-spectral-machinery",
+        "symptom": "re-proving a spectral-exclusion lemma (AAV converse, projection Pythagoras, transfer "
+                   "deficit certificate, dropAt/three-reading ratio) when QM.PhaseGap.spectrum_of_three_readings "
+                   "and QM.CosineTests.spectrum_of_boundary_readings ALREADY prove it, 0 sorry.",
+        "reality": "the three-reading ratio dropAt 1 ≤ q·dropAt 0 ⟹ spectrum ⊆ [0,q]∪{1} is already kernel-checked "
+                   "(a46922f4); the Gram certificate B−cA ≥ 0 is algebraically the SAME residual (q = 1−c).",
+        "correct_move": "do NOT rebuild it. Reuse PhaseGap/CosineTests as the spectral endpoints; the ONLY open "
+                        "work is discharging their `strict` hypothesis on the actual Wilson returns.",
+    },
+    {
         "name": "dropped-commit",
         "symptom": "committing a proof NAME to JSON while the .lean file is not staged (afd9c76e/9304319e "
                    "claimed transfer_norm_monotone but dropped the file).",
@@ -63,34 +73,36 @@ TRAPS = [
 ]
 
 # ── The FRONTIER — the single source of truth for what is proved vs open ──
+# RECONCILED 28 Dec 2026 against the selected-Wilson architecture (a46922f4) and the OpenAI witness.
 FRONTIER = {
-    # THE HONEST STATE (2026-11, updated): the mass gap is ONE STEP from done. Do not re-derive this.
+    # THE HONEST STATE (28 Dec 2026): the mass gap is ONE estimate from done. Do not re-derive the
+    # spectral machinery — it is ALREADY the three-reading inequality, 0 sorry.
     "open_rung": (
-        "The SPECTRAL IDENTIFICATION — show the physical transfer-matrix first-excited eigenvalue is "
-        "λ₁ = I₁(2β)/I₀(2β) (the Bessel ratio), replacing the pinned tautology λ = e^(−E). Everything else "
-        "is done CONDITIONAL on this one input. The positivity half (I₁ < I₀) is in flight; the "
-        "identification λ₁ = I₁/I₀ is the wilson_heat_kernel_rank_one spectral decomposition (already proved)."
+        "The SINGLE INTERACTING ESTIMATE `strict`: for the actual Wilson boundary readings R(s) supplied by "
+        "YangMills.constructed (the SAME theory, coupling, observable, physical clock and continuum "
+        "extraction), prove ONE q < 1 at fixed physical time τ with  R(τ) − R(2τ) ≤ q·(R(0) − R(τ))  as "
+        "Hermitian forms, uniformly over the dense word-list tests. This is verbatim RECOVERY.md's "
+        "'Outstanding mathematical obligation' and the algebraic twin of the return Gram certificate "
+        "B − cA ≥ 0 (q = 1−c). Everything downstream (spectral exclusion) is 0-sorry."
     ),
     "proved": [
-        "EXISTENCE half: casimir_su2, determinant_gives_exponent (c = 12π²/11), the linear FSS chain",
-        "hΘ kernel half: transferKernel_eq_heat_kernel (boundary coupling = Wilson heat kernel)",
-        "hΘ measure half: hTheta_reflected_correlation (Fubini) + hTheta_reflected_correlation_nonneg (OS3 reflection positivity)",
-        "EXPONENTIAL BOUND: exponential_radius_contraction + refereeScalingLaw_of_radius_bound + su2_mass_gap_uniform (λ ≤ e^(−A·e^(−cβ)) ⟹ m ≥ A·e^(−cβ)) — CONDITIONAL on λ = e^(−E)",
-        "VOLUME-UNIFORMITY: transfer_norm_monotone + gap_antitone_of_transfer_norm_monotone + unique_limit_of_antitone_subseq + continuum_mass_gap_of_uniform_antitone + clay_mass_gap_of_bounded_antitone_uniform — CONDITIONAL on huniform",
-        "SPECTRAL GAP definition: heatKernelMassGap := 1 − I₁(2β)/I₀(2β) (the physical gap, replaces the tautology)",
+        "EXISTENCE half: YangMills.constructed (OpenAI, general G) — WilsonRegularity + Reconstruction + OPE + trace exclusions (external Lean 4.32, separate tower)",
+        "SPECTRAL ENDPOINTS (0 sorry, a46922f4): QM.PhaseGap.spectrum_of_three_readings / spectrum_of_lattice_steps / spectrum_of_mean_decay; QM.CosineTests.spectrum_of_boundary_readings / spectrum_of_real_translates — the three-reading ratio `dropAt 1 ≤ q·dropAt 0` ⟹ spectrum ⊆ [0,q]∪{1}",
+        "SCALAR MACHINERY (0 sorry, a46922f4): QM.WilsonEstimate (43 theorems: fold_double, coeff_second, response_second, middle_power, wide_scalar, choose_window, flat_cluster, cluster_price, neighbour_predictor, cylinder_deficit, cylinder_clock, thermal_input)",
+        "GAP VALUE: casimirFund N = (N²−1)/(2N) (SU(N)); GeneralG.mass g = 1/(2·dualCoxeter g) (all G) — 0 sorry",
+        "CERTIFICATE: TransferCertificateMatrix.transfer_certificate_eigenvalue_gap (L² ≥ cL ⟹ spectrum ⊆ {0}∪[c,∞)) — 0 sorry",
+        "WEIGHT BRIDGE (OpenAI, 0 sorry): YM.Wilson.Bridge.bare_weight_eq_wilsonWeight + ourPlaquette_eq_price (exp(−β·price) = wilsonWeight β (Re Tr/repDim)·exp(−β))",
     ],
     "in_flight": [
-        "besselI_one_lt_zero (I₁(2β) < I₀(2β)) — subagent 38f45467; gives heat_kernel_spectral_gap: 0 < 1 − I₁/I₀",
+        "`strict` — the three-reading ratio on the actual Wilson returns: the ONE open estimate. Candidate discharge routes: replica spectral_gap_of_margin (marked-set/weighted-row-sum), collective Γ(a) frame bound, H gap_of_ramanujan_bound + physical comparison, WilsonEstimate second-moment → first-order ratio, or the buffered Euclidean WordDecay endpoint (WordDecay.lean).",
+        "The non-`strict` hypotheses of spectrum_of_boundary_readings (phase/Hilbert/transfer/test/energy identification from constructed) — transport lemmas, not estimates.",
     ],
     "correct_next_move": (
-        "KEY: the ∫/Σ interchange uses the BOCHNER MeasureTheory.integral_tsum_of_summable_integral_norm "
-        "(hF_int : ∀i, Integrable (F i) μ) (hF_sum : Summable fun i ↦ ∫ ‖F i‖ ∂μ) — NOT the ENNReal "
-        "integral_tsum. The remaining fiddly errors in integral_exp_cos_eq_pi_mul_besselI_zero: (a) the "
-        "integral_const + Real.volume_Ioc needs .toReal/simp for ∫ c = c·π; (b) integral_congr_ae + "
-        "filter_upwards with θ; rw [jacobi_anger_real x θ]; (c) the AEStronglyMeasurable for integral_add "
-        "uses (continuous ...).aestronglyMeasurable.restrict (μ := volume) (s := Ioc 0 π); (d) the hF_sum "
-        "uses Summable.of_nonneg_of_le with ∫ ‖Iₙ₊₁·cos‖ ≤ Iₙ₊₁·π (x≥0, |cos|≤1) + besselI_summable. "
-        "All four errors are pinned; the interchange has resisted 19 rounds + 6 subagents but is PROVABLE.",
+        "Do NOT rebuild the spectral exclusion machinery (it exists: PhaseGap/CosineTests, 0 sorry). Do NOT "
+        "chase suN_transport/map_mul'. Discharge `strict` on the actual interacting Wilson measure: map "
+        "constructed's actor/Hilbert/vacuum/energy into spectrum_of_boundary_readings, then prove "
+        "R(τ) − R(2τ) ≤ q(R(0) − R(τ)) via the buffered WordDecay route (WordDecay.lean spectral endpoint) "
+        "or the replica/collective/H machinery. This is the single remaining mathematical estimate."
     ),
 
 }
@@ -109,6 +121,9 @@ def check_move(description: str) -> str:
         hit.append("tautology")
     if "commit" in d and "proof" in d:
         hit.append("dropped-commit")
+    if ("aav" in d or "pythagoras" in d or "proj" in d or "re-prove" in d or "reprove" in d
+            or "rebuild" in d) and ("spectral" in d or "gap" in d or "dropat" in d or "three-reading" in d):
+        hit.append("rebuild-spectral-machinery")
     return "; ".join(dict.fromkeys(hit)) if hit else "ok — no known trap"
 
 def frontier_status() -> str:
