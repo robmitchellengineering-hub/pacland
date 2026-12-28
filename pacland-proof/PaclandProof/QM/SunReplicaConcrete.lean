@@ -1,4 +1,5 @@
 import PaclandProof.QM.SunReplicaActual
+import PaclandProof.QM.SunCoupledBridge
 
 /-!
 # Concrete discharge of the replica swap-support: the marked-link graph
@@ -13,6 +14,7 @@ open scoped Classical
 noncomputable section
 
 namespace QM.SunReplica
+open QM.SunCoupled
 
 /-- Two links are adjacent when they both lie on the boundary of a common marked plaquette. -/
 def markAdjacent {L : ℕ} [NeZero L] (S : Set (latticePlaquettes4 L))
@@ -63,7 +65,112 @@ lemma markReachable_symm {L : ℕ} [NeZero L] (S : Set (latticePlaquettes4 L))
         markReachable.step y l l (markAdjacent_symm S hy) (markReachable.refl l)
       exact markReachable_trans S ih hyl
 
+/-- An observable `F : Field N L → ℝ` is supported on `A` when it depends only on the links in `A`. -/
+def supportedOn {N L : ℕ} [NeZero N] [NeZero L] (F : Field N L → ℝ)
+    (A : Set (latticeLinks4 L)) : Prop :=
+  ∀ U V : Field N L, (∀ l ∈ A, U l = V l) → F U = F V
+
+/-- The **component-exchange involution** of §2: exchange the two copies on the links in `C`, leave the
+rest fixed. This is the partial swap (its own inverse) that flips the F-difference and fixes the
+H-difference when `C` is the set of components meeting the support of F and is disjoint from H's support. -/
+def partialSwap {N L : ℕ} [NeZero N] [NeZero L] (C : Set (latticeLinks4 L)) :
+    (Field N L × Field N L) ≃ (Field N L × Field N L) where
+  toFun := fun p =>
+    (fun l => if l ∈ C then p.2 l else p.1 l, fun l => if l ∈ C then p.1 l else p.2 l)
+  invFun := fun p =>
+    (fun l => if l ∈ C then p.2 l else p.1 l, fun l => if l ∈ C then p.1 l else p.2 l)
+  left_inv := by
+    intro p
+    apply Prod.ext <;> funext l <;> by_cases h : l ∈ C <;> simp [h]
+  right_inv := by
+    intro p
+    apply Prod.ext <;> funext l <;> by_cases h : l ∈ C <;> simp [h]
+
+/-- On `C`, the first copy of the swap equals the second original copy. -/
+lemma partialSwap_fst_on_C {N L : ℕ} [NeZero N] [NeZero L] (C : Set (latticeLinks4 L))
+    (p : Field N L × Field N L) (l : latticeLinks4 L) (hl : l ∈ C) :
+    (partialSwap C p).1 l = p.2 l := by
+  simp [partialSwap, hl]
+
+/-- On `C`, the second copy of the swap equals the first original copy. -/
+lemma partialSwap_snd_on_C {N L : ℕ} [NeZero N] [NeZero L] (C : Set (latticeLinks4 L))
+    (p : Field N L × Field N L) (l : latticeLinks4 L) (hl : l ∈ C) :
+    (partialSwap C p).2 l = p.1 l := by
+  simp [partialSwap, hl]
+
+/-- Off `C`, the first copy is unchanged. -/
+lemma partialSwap_fst_off_C {N L : ℕ} [NeZero N] [NeZero L] (C : Set (latticeLinks4 L))
+    (p : Field N L × Field N L) (l : latticeLinks4 L) (hl : l ∉ C) :
+    (partialSwap C p).1 l = p.1 l := by
+  simp [partialSwap, hl]
+
+/-- Off `C`, the second copy is unchanged. -/
+lemma partialSwap_snd_off_C {N L : ℕ} [NeZero N] [NeZero L] (C : Set (latticeLinks4 L))
+    (p : Field N L × Field N L) (l : latticeLinks4 L) (hl : l ∉ C) :
+    (partialSwap C p).2 l = p.2 l := by
+  simp [partialSwap, hl]
+
+/-- An observable supported on `A ⊆ C` sees the swapped first copy as the second original copy. -/
+lemma supportedOn_partialSwap_fst {N L : ℕ} [NeZero N] [NeZero L] (F : Field N L → ℝ)
+    (A C : Set (latticeLinks4 L)) (hF : supportedOn F A) (hAC : A ⊆ C)
+    (p : Field N L × Field N L) :
+    F (partialSwap C p).1 = F p.2 := by
+  apply hF
+  intro l hl
+  exact partialSwap_fst_on_C C p l (hAC hl)
+
+/-- An observable supported on `A ⊆ C` sees the swapped second copy as the first original copy. -/
+lemma supportedOn_partialSwap_snd {N L : ℕ} [NeZero N] [NeZero L] (F : Field N L → ℝ)
+    (A C : Set (latticeLinks4 L)) (hF : supportedOn F A) (hAC : A ⊆ C)
+    (p : Field N L × Field N L) :
+    F (partialSwap C p).2 = F p.1 := by
+  apply hF
+  intro l hl
+  exact partialSwap_snd_on_C C p l (hAC hl)
+
+/-- An observable supported on `B ⊆ Cᶜ` is unchanged under the swap (its support is off `C`). -/
+lemma supportedOn_partialSwap_fst_off {N L : ℕ} [NeZero N] [NeZero L] (H : Field N L → ℝ)
+    (B C : Set (latticeLinks4 L)) (hH : supportedOn H B) (hBC : B ⊆ Cᶜ)
+    (p : Field N L × Field N L) :
+    H (partialSwap C p).1 = H p.1 := by
+  apply hH
+  intro l hl
+  exact partialSwap_fst_off_C C p l (hBC hl)
+
+/-- An observable supported on `B ⊆ Cᶜ` is unchanged under the swap (second copy). -/
+lemma supportedOn_partialSwap_snd_off {N L : ℕ} [NeZero N] [NeZero L] (H : Field N L → ℝ)
+    (B C : Set (latticeLinks4 L)) (hH : supportedOn H B) (hBC : B ⊆ Cᶜ)
+    (p : Field N L × Field N L) :
+    H (partialSwap C p).2 = H p.2 := by
+  apply hH
+  intro l hl
+  exact partialSwap_snd_off_C C p l (hBC hl)
+
+/-- **The sign flip.** If F is supported on `A ⊆ C` and H on `B ⊆ Cᶜ`, the component exchange flips the
+F-difference and fixes the H-difference — the pointwise core of the §2 cancellation. -/
+lemma partialSwap_flip {N L : ℕ} [NeZero N] [NeZero L] (F H : Field N L → ℝ)
+    (A B C : Set (latticeLinks4 L)) (hF : supportedOn F A) (hAC : A ⊆ C)
+    (hH : supportedOn H B) (hBC : B ⊆ Cᶜ) (p : Field N L × Field N L) :
+    (F (partialSwap C p).1 - F (partialSwap C p).2) = -(F p.1 - F p.2) ∧
+    (H (partialSwap C p).1 - H (partialSwap C p).2) = (H p.1 - H p.2) := by
+  constructor
+  · rw [supportedOn_partialSwap_fst F A C hF hAC p, supportedOn_partialSwap_snd F A C hF hAC p]
+    ring
+  · rw [supportedOn_partialSwap_fst_off H B C hH hBC p, supportedOn_partialSwap_snd_off H B C hH hBC p]
+
+/-- The "no marked chain joins A and B" condition implies H's support B is disjoint from the components
+meeting A. -/
+lemma markNoChain_disjoint_components {L : ℕ} [NeZero L] (S : Set (latticePlaquettes4 L))
+    (A B : Set (latticeLinks4 L)) (h : markNoChain S A B) :
+    B ⊆ (markComponentsOf S A)ᶜ := by
+  intro b hb
+  rw [Set.mem_compl_iff]
+  change ¬ ∃ a : latticeLinks4 L, a ∈ A ∧ markReachable S a b
+  intro hcomp
+  rcases hcomp with ⟨a, ha, hreach⟩
+  exact h a ha b hb hreach
+
 end QM.SunReplica
 
-#print axioms QM.SunReplica.markReachable_trans
-#print axioms QM.SunReplica.markReachable_symm
+#print axioms QM.SunReplica.partialSwap_flip
+#print axioms QM.SunReplica.markNoChain_disjoint_components
