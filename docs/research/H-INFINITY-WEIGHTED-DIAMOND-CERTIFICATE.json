@@ -1,0 +1,48 @@
+{
+  "left": {
+    "terms": [
+      "004",
+      "005",
+      "04p",
+      "05p",
+      "114",
+      "14p",
+      "224",
+      "24p",
+      "334",
+      "335",
+      "34p",
+      "35p",
+      "564",
+      "600",
+      "60p",
+      "622",
+      "62p"
+    ],
+    "steps": 2
+  },
+  "right": {
+    "terms": [
+      "004",
+      "005",
+      "04p",
+      "05p",
+      "114",
+      "14p",
+      "224",
+      "24p",
+      "334",
+      "335",
+      "34p",
+      "35p",
+      "564",
+      "600",
+      "60p",
+      "622",
+      "62p"
+    ],
+    "steps": 14
+  },
+  "equal": true,
+  "correction": "Prior proof output had noncanonical initial pi placements; both reduce to identical canonical terms. Supersedes raw output in preceding proof."
+}

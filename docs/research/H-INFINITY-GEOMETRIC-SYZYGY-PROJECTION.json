@@ -1,0 +1,24 @@
+{
+  "actual": [
+    112,
+    1024,
+    163840,
+    1572864,
+    67379329,
+    17039361,
+    8396801,
+    1737840
+  ],
+  "expected": [
+    112,
+    1024,
+    163840,
+    1572864,
+    67379329,
+    17039361,
+    8396801,
+    1737840
+  ],
+  "equal": true,
+  "method": "Contract each of eight coefficient rows with signed quadratic cocycle evaluations on original relators; linear exponent contraction vanishes, so coboundary choices cancel. Pair order i<=j lex. Expected derivative ordering R1,R2,R3,R4,R7,R6,R5, sum R1..4."
+}

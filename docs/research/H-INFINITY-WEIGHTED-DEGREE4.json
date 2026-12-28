@@ -1,0 +1,20 @@
+[
+  {
+    "degree": 2,
+    "freeRank": 28,
+    "idealRank": 7,
+    "quotient": 21
+  },
+  {
+    "degree": 3,
+    "freeRank": 140,
+    "idealRank": 55,
+    "quotient": 85
+  },
+  {
+    "degree": 4,
+    "freeRank": 728,
+    "idealRank": 363,
+    "quotient": 365
+  }
+]
