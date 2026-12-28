@@ -1,0 +1,63 @@
+# Operational H — capability registry (Sextant integration)
+
+28 December 2026 · integration branch `research/h-sextant-integration-dec28` · merge of
+`research/h-interval-validation-dec28` (accumulated H research) + golden-gate/discovery work.
+
+Status key: **implemented** (module + API) · **tested** (regression script) · **replay-backed**
+(Sextant claim, green) · **formally-verified** (Lean) · **outstanding** (not yet done).
+
+## Capability → module → status
+
+| # | capability | module(s) | status |
+|---|---|---|---|
+| 1 | exact + interval constraint discovery | `h_constraint_compiler`, `h_uncertain_measurement` | implemented, tested |
+| 2 | nonlinear relationship discovery | `h_discovery_pipeline`, `h_circuits.transform_search` | **replay-backed** (`h-transform-search`, `h-xray`) |
+| 3 | spectral + moment reconstruction | `h_spectral_reconstruction`, `h_spectral_ambiguity` | implemented, tested |
+| 4 | mixed-word operator reconstruction | `h_word_reconstruction`, `h_operator_pipeline` | implemented, tested (`verify_h_word_reconstruction`) |
+| 5 | algebra closure + multiplication | `h_algebra_closure`, `h_algebra_relations` | implemented |
+| 6 | marked transports + rep alignment | `h_marked_transport`, `h_cyclic_transport` | implemented |
+| 7 | distinguishing-word discovery | `h_distinguishing_word` | implemented |
+| 8 | active measurement under uncertainty | `h_active_measurement`, `h_uncertain_measurement` | implemented |
+| 9 | Golden Gates + arithmetic reciprocity | `h_gate` (general `gate(q,p)`) | **replay-backed** (`h-gate-mod20`, `h-multi-prime-gates`) |
+| 10 | CM arithmetic + joint order certificates | `h_cm_joint_certificate`, `h_cm_active_constraints` | tested (`verify_h_cm_*`, 10 scripts) |
+| 11 | ERH-dependent primality | `h_erh_miller`, `h_erh_miller_reconstruct`, `h_erh_miller_subgroup` | implemented, tested |
+| 12 | exact cyclic coordinate reconstruction | `h_cyclic_coordinates` | implemented |
+| 13 | joint modular coordinate reconstruction | `h_joint_coordinates` | implemented |
+| 14 | automatic cyclic shadow alignment | `h_cyclic_alignment`, `h_cyclic_active` | implemented (89,439 controls) |
+| 15 | symbolic ambiguity resolution | `h_cyclic_symbolic`, `h_spectral_ambiguity` | implemented |
+| 16 | integral lattice / cohomology / multi-shadow | `operational_reconstruction`, `h_reconstruction` | **replay-backed** (`h-central-lift`, `h-free-corank`, `h-graded-free`, `h-deck-isomorphism`, …) |
+
+## Unified workflow (the 12 steps)
+
+`h_discovery_pipeline.discover_reconstruct` + `h_operator_pipeline.recover_operator_system` implement
+the discovery half; the Sextant `h` dispatcher routes the rest. The 12 required steps map as:
+
+```text
+1  accept observations      → h_tools.run ("identify"/"solve"/"circuits"/"gates"/"order")
+2  identify algorithms       → h_active_measurement.recommend / h_uncertain_measurement.rank_measurements
+3  discover relations        → h_circuits (linear) + transform_search (nonlinear) + h_algebra_relations
+4  reconstruct objects       → h_spectral_reconstruction / h_word_reconstruction / h_cyclic_coordinates
+5  align markings            → h_cyclic_alignment / h_marked_transport / h_cyclic_transport
+6  combine evidence          → h_joint_coordinates / h_cm_joint_certificate
+7  quantify ambiguity        → h_spectral_ambiguity / h_cyclic_symbolic
+8  most informative next     → h_active_measurement.recommend
+9  predict unseen            → h_circuits.predict / h_curve.evaluate / gate(q,p)
+10 verifiable certificates   → proof_evidence / verify_h_* replays / Sextant verify
+11 route to Lean             → proof_bridge.compare_towers (YM) / Su2QuaternionBridge (quaternions)
+12 registry + dependencies   → h_reconstruction claims + this registry
+```
+
+## Universal H boundary (kept separate)
+
+The registry documents *operational* capabilities (levels A/B). **Universal H identification
+(level C) remains OPEN** — no claim here asserts the uniqueness of the hidden object; the two
+`IMPOSSIBLE` claims (`bridge-object`, `h-linear-deck`) record that boundary. External measurements
+remain outstanding.
+
+## External results (preserve exact assumptions)
+
+- OpenAI YM existence (`YangMills.jointExistence`): **existence only**, mass gap out of scope.
+  See `OPENAI-YM-EXISTENCE-RECONCILIATION.md`.
+- Alpöge–Anonymous–Claude 41 statements: **Lean-verified, semantic gap pending** (MIT Sutherland
+  independent check). See `ALPOGE-LEDGER.md` / `RH-STATUS.md`. Any ERH-dependent result
+  (`h_erh_miller`) is **conditional on ERH** with that caveat, not unconditional.
