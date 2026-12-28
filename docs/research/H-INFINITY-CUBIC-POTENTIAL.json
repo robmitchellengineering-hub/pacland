@@ -1,0 +1,26 @@
+{
+  "solved": true,
+  "potential": [
+    "004",
+    "005",
+    "006",
+    "114",
+    "224",
+    "226",
+    "334",
+    "335",
+    "456",
+    "465"
+  ],
+  "coordinates": "abcdxyz",
+  "derivativeRelationPermutation": [
+    0,
+    1,
+    2,
+    3,
+    6,
+    5,
+    4
+  ],
+  "scope": "pi=0 associative specialization, cyclic words over F2; exact derivative matching, not exactness of resolution"
+}
