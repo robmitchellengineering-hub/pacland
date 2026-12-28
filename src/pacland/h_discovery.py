@@ -129,7 +129,7 @@ def learn(group, labels, examples, max_length):
     return rules
 
 
-def rank(masks):
+def binary_kernel(bits, masks):
     basis = {}
     for x in masks:
         while x:
@@ -138,7 +138,16 @@ def rank(masks):
                 basis[b] = x
                 break
             x ^= basis[b]
-    return len(basis)
+    supports = []
+    for bit in bits.values():
+        if bit in basis:
+            continue
+        v = bit
+        for b in sorted(basis, reverse=True):
+            if (v & basis[b]).bit_count() % 2:
+                v |= b
+        supports.append([label for label,b in bits.items() if b & v])
+    return supports
 
 
 def closure(known, masks):
@@ -159,7 +168,8 @@ def plan(labels, rules, observed, budget):
     full = (1 << len(labels))-1
     fixed = [bits[x] for x in observed]
     start = closure(sum(fixed), masks)
-    lower = len(labels)-rank(masks+fixed)
+    supports = binary_kernel(bits, masks+fixed)
+    lower = len(supports)
 
     def options(state):
         for x,b in bits.items():
@@ -194,7 +204,7 @@ def plan(labels, rules, observed, budget):
         if not queue:
             lower = len(best)
     return dict(measure=best, next_observation=best[0] if best else None,
-                binary_lower_bound=len(labels)-rank(masks+fixed),
+                binary_lower_bound=len(supports), binary_ambiguity_basis=supports,
                 sufficient_count=len(best), minimum_for_elimination=lower==len(best),
                 states_explored=explored)
 
