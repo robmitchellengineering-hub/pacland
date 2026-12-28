@@ -242,6 +242,9 @@ def run(task, payload):
     """The same JSON protocol is available from Python, files and stdin."""
     if not isinstance(payload,dict):
         raise ValueError("expected a JSON object")
+    if task in ("network","network-audit"):
+        from .h_network_audit import analyze, audit
+        return (analyze if task=="network" else audit)(**payload)
     if task=="discover":
         from .h_discovery import discover
         return discover(**payload)
@@ -266,6 +269,7 @@ def worker(task,payload):
 
 
 DEMOS = {
+    "network":None, "network-audit":None,  # Load the archive only for an explicit demo.
     "six":{"presentation":0,
            "readings":{"1":[-1,2,-2,2],"15":[17,-4,28,4],"4":[595,354,174,-354],
                        "10":[-1,-2,-2,2],"2":[-1,-14,14,58],"6":[31,50,10,14]},
@@ -322,6 +326,9 @@ def main(argv):
             raise ValueError("unknown demo")
         if demo:
             data = DEMOS[task]
+            if data is None:
+                from .h_network_audit import demo as network_demo
+                data = network_demo(task=="network-audit")
         elif args.source in (None,"-"):
             data = json.load(sys.stdin)
         else:
