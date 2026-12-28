@@ -1,0 +1,52 @@
+{
+  "rank": 55,
+  "dependencies": [
+    [
+      [
+        1,
+        -1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        3,
+        -1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        4,
+        -1
+      ],
+      [
+        4,
+        3
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        6,
+        5
+      ],
+      [
+        7,
+        4
+      ]
+    ]
+  ],
+  "encoding": "[relation number 1-based, generator index 0-based; -1 denotes square]"
+}
