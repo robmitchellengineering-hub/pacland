@@ -139,3 +139,21 @@ so Sextant cannot consume the stale result.
 2. `verify_binary_obstruction.py` — the Q assertion was silently skipped (Q is a list, the old
    `if isinstance(Q, dict) else True` short-circuited to True). Now computes the 12×210 array's
    rank (=12) and kernel (=198) independently via sympy.
+
+## Prime observations integration (PR #816 merged, this session)
+
+Merged `research/h-prime-observations-dec29` (PR #816, commit cc3ba02b) into the integration branch
+(commit 48c97985). Resolved one dispatcher conflict (the JSON-safe Eisenstein serialisation from the
+branch + the distinctiveness/observe ops from this branch, both kept).
+
+Verified (independent replay):
+- Three-prime (17,19,23): 672 pairwise candidates -> 240 genuine common-origin, 432 false;
+  pairwise compatibility is NOT sufficient (explicit counterexample retained).
+- The complementary-component rank formula r(S) = 2|S| - c(K4-S) + 1 explains ALL 64 binary
+  subset ranks (closes the previously-open size-4 matroid model).
+- New claims (63 total): h-prime-orbits, h-prime23, h-prime-pairs, h-prime-triples,
+  h-conic-lift, h-cross-prime-kernel, h-prime-exchange, h-prime-dynamics, h-multi-prime-gates.
+
+Remaining (the directive's open items): the two counterexample windows (29,31,37) and (67,71,73)
+that auxiliary directions mod 3/5 do not eliminate; the general global-compatibility engine
+(four-prime and higher-order systems); the infinite extension. These are next, not done.
