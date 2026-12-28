@@ -225,3 +225,21 @@ content of the same-theory attachment. The remaining work is (a) this Submonoid�
 (b) the Lean 4.32 ↔ 4.35 port of whichever half is not native to the chosen project.
 
 This pins the bridge to a named, checkable theorem with no remaining ambiguity. It is not yet built.
+
+## Round-7 — the MulEquiv `map_mul'` needs the Subgroup structure, not a bare Subtype
+
+Attempted to upgrade `suN_transport` to a `MulEquiv` (`{u : ↥(unitaryGroup) // det = 1} ≃*
+↥(specialUnitaryGroup)`) with `map_mul'` proved by `Subtype.ext; rfl` (then `simp only
+[Subtype.val_mul, Submonoid.coe_mul]`). Both **hang the Lean kernel** (process goes to ~0% CPU, no
+error) — the source type's `Mul` instance (a bare `Subtype` of `↥(unitaryGroup)` inheriting a
+`Submonoid` multiplication) diverges under definitional equality with the target `Submonoid`
+multiplication.
+
+**Correct approach (not yet done):** do not take the source as a bare `Subtype`. Instead prove
+`Matrix.specialUnitaryGroup n α` (a `Submonoid` of `Matrix`) is closed under inverse, i.e. give it a
+`Subgroup (Matrix.unitaryGroup n α)` structure whose carrier is the SAME set. Then the OpenAI
+`Gauge.imageGroup` IS that subgroup, and the transport `≃*` is `rfl` (same carrier, same multiplication)
+— no nested-Subtype `map_mul'` to prove. This is the next concrete step for the group-level transport.
+
+`suN_transport` (the `Equiv`, `0 sorry`) and `Measure.pi_reindex` (`0 sorry`) remain committed; the
+`MulEquiv` upgrade is reverted to keep the tree green.
