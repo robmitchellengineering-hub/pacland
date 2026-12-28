@@ -1,0 +1,1 @@
+{"modulus":256,"variables":1225,"equations":6545,"rationalRank":1027,"hist":[{"valuation":0,"count":1015,"cumulative":1015},{"valuation":1,"count":12,"cumulative":1027}],"scope":"Unit pivot elimination over Z/256 followed by residual division by 2. Rational rank from prior exact certificate. Linear infinitesimal equations, not nonlinear group lifting."}
