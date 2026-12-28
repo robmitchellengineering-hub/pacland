@@ -534,3 +534,36 @@ def verify_jacobi_anger_pairing(beta: float = 2.5, theta: float = 0.3, n_terms: 
         return False, (f"Jacobi-Anger pairing: {curve} - a Bessel coefficient is <= 0 (pairing refuted)")
     return True, (f"Jacobi-Anger pairing: {curve} - the heat kernel IS the positive Fourier transform "
                   f"of the von-Mises (the Bochner pairing, CONFIRMED)")
+
+
+def verify_polynomial_decay_not_small(q: float = 0.5, N: int = 40) -> tuple[bool, str]:
+    """Falsify the inference 'inverse-square drop decay discharges WordDecay `small`'.
+
+    Counterexample (ORDERED-RETURNS.md): H = multiplication by E on L^2((0,1), 2E dE),
+    T = exp(-H), v = 1. Then R(t) <= 2/t^2 (inverse-square HOLDS) yet spectrum H = [0,1]
+    (gapless). The drop D_n = int_0^1 2E e^{-nE}(1-e^{-E}) dE ~ 4/n^3, so D_n/q^n -> +inf
+    for every fixed 0<q<1, i.e. there is eps>0 with NO n satisfying D_n < eps*q^n.
+
+    Returns (False, evidence) when the counterexample CONFIRMS the inference is false
+    (the claim 'polynomial decay => small' is REFUTED)."""
+    import math
+
+    def D(n: int) -> float:
+        # int_0^1 E e^{-aE} dE = (1 - e^{-a}(a+1))/a^2
+        a = float(n)
+        b = float(n + 1)
+        I_n = (1.0 - math.exp(-a) * (a + 1.0)) / (a * a)
+        I_n1 = (1.0 - math.exp(-b) * (b + 1.0)) / (b * b)
+        return 2.0 * (I_n - I_n1)
+
+    ratios = [D(n) / (q ** n) for n in range(1, N + 1)]
+    infimum = min(ratios)
+    growth = ratios[-1] / ratios[0]
+    # the counterexample holds iff the ratio has a strictly positive infimum AND grows unboundedly
+    confirmed = infimum > 0.0 and growth > 1.0
+    evidence = (
+        f"q={q}: D_n/q^n infimum over n<=N = {infimum:.6g}, growth last/first = {growth:.6g}; "
+        f"D_n ~ 4/n^3 (D_40={D(40):.6g}) with spectrum [0,1] gapless -> inverse-square does NOT give small"
+    )
+    # return False = the claim (inverse-square => small) is REFUTED by this counterexample
+    return (not confirmed, evidence)

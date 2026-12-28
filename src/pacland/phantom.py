@@ -511,6 +511,21 @@ def motive_shift():
     return evidence
 
 
+def _isolated(fn, name):
+    """Run a falsifier but NEVER let a live-oracle exception (e.g. the Quimb threading bug) crash
+    the whole `verify_all`. On exception, return (False, 'oracle failure: <exc>') so the run continues."""
+    def run(*a, **k):
+        try:
+            return fn(*a, **k)
+        except Exception as exc:  # noqa: BLE001 - isolation is the point
+            return (False, f"oracle failure [{name}]: {type(exc).__name__}: {exc}")
+    return run
+
+
+def verify_polynomial_decay_not_small():
+    return mass_gap_falsifiers.verify_polynomial_decay_not_small()
+
+
 FALSIFIERS = {
     "chsh": verify_chsh,
     "clifford-polynomial": verify_clifford,
@@ -524,15 +539,16 @@ FALSIFIERS = {
     "black-hole-entropy": verify_black_hole_entropy,
     "black-hole-unitarity": verify_black_hole_unitarity,
     "gravity-quantum": verify_gravity_quantum,
-    "ym-volume-uniform-su2": mass_gap_falsifiers.verify_volume_uniform_su2,
-    "ym-mass-gap-running-coupling": mass_gap_falsifiers.verify_mass_gap_creutz,
-    "ym-fss-nonabelian-closable": mass_gap_falsifiers.verify_fss_character_lever,
-    "ym-orbifold-curvature": mass_gap_falsifiers.verify_orbifold_curvature,
-    "ym-rg-contraction": mass_gap_falsifiers.verify_rg_contraction,
-    "ym-log-sobolev": mass_gap_falsifiers.verify_log_sobolev,
-    "ym-h-theta-measure-kernel": mass_gap_falsifiers.verify_jacobi_anger_pairing,
+    "ym-volume-uniform-su2": _isolated(mass_gap_falsifiers.verify_volume_uniform_su2, "ym-volume-uniform-su2"),
+    "ym-mass-gap-running-coupling": _isolated(mass_gap_falsifiers.verify_mass_gap_creutz, "ym-mass-gap-running-coupling"),
+    "ym-fss-nonabelian-closable": _isolated(mass_gap_falsifiers.verify_fss_character_lever, "ym-fss-nonabelian-closable"),
+    "ym-orbifold-curvature": _isolated(mass_gap_falsifiers.verify_orbifold_curvature, "ym-orbifold-curvature"),
+    "ym-rg-contraction": _isolated(mass_gap_falsifiers.verify_rg_contraction, "ym-rg-contraction"),
+    "ym-log-sobolev": _isolated(mass_gap_falsifiers.verify_log_sobolev, "ym-log-sobolev"),
+    "ym-h-theta-measure-kernel": _isolated(mass_gap_falsifiers.verify_jacobi_anger_pairing, "ym-h-theta-measure-kernel"),
     "sun-character-expansion": verify_sun_character,
     "golden-field-splitting": verify_golden_field_splitting,
     "hasse-weil-validation": verify_hasse_weil,
     "motive-shift": verify_motive_shift,
+    "polynomial-decay-not-small": verify_polynomial_decay_not_small,
 }

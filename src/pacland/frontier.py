@@ -53,6 +53,17 @@ TRAPS = [
         "correct_move": "state the open rung honestly as the measure-theoretic hΘ; do not call it 'one more lemma'.",
     },
     {
+        "name": "polynomial-not-exponential",
+        "symptom": "claiming inverse-square / polynomial drop decay R(t) ≤ C/t² (response_inverse_square) "
+                   "discharges the WordDecay `small` condition D_n < ε·qⁿ, or supplies a common exponential rate.",
+        "reality": "H = multiplication by E on L²((0,1), 2E dE), T = exp(−H), v = 1: R(t) ≤ 2/t² yet "
+                   "spectrum H = [0,1] (gapless). D_n = ∫₀¹ 2E·e^(−nE)(1−e^(−E)) dE ~ 4/n³, and D_n/qⁿ → ∞ "
+                   "with strictly positive infimum for every fixed 0<q<1 — so NO n satisfies `small` for some ε.",
+        "correct_move": "inverse-square is useful spectral control but CANNOT independently give the mass gap. "
+                        "Require an actual UNIFORM exponential rate K_w(s) ≤ C_w·e^(−Ms), or extinction of the "
+                        "interior spectral band (q,1) (the integral of zⁿ(1−z)(z−q) over (q,1) → 0).",
+    },
+    {
         "name": "rebuild-spectral-machinery",
         "symptom": "re-proving a spectral-exclusion lemma (AAV converse, projection Pythagoras, transfer "
                    "deficit certificate, dropAt/three-reading ratio) when QM.PhaseGap.spectrum_of_three_readings "
@@ -124,6 +135,9 @@ def check_move(description: str) -> str:
     if ("aav" in d or "pythagoras" in d or "proj" in d or "re-prove" in d or "reprove" in d
             or "rebuild" in d) and ("spectral" in d or "gap" in d or "dropat" in d or "three-reading" in d):
         hit.append("rebuild-spectral-machinery")
+    if ("inverse" in d and "square" in d and ("small" in d or "gap" in d or "mass" in d or "decay" in d)) \
+            or ("polynomial" in d and "decay" in d and ("exponential" in d or "gap" in d or "mass" in d or "small" in d)):
+        hit.append("polynomial-not-exponential")
     return "; ".join(dict.fromkeys(hit)) if hit else "ok — no known trap"
 
 def frontier_status() -> str:

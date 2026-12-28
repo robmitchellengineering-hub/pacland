@@ -623,6 +623,15 @@ CATALOG: dict[str, dict] = {    "chsh": {
         "tier": "result",
         "why": "the full chain is 0-sorry CONDITIONAL on the single interacting estimate `strict` (the three-reading ratio on the actual Wilson boundary readings). The spectral endpoints, gap value, certificate, weight bridge and existence witness all exist; `strict` is the one open estimate (reconciled 28 Dec 2026).",
     },
+    "ym-polynomial-decay-gap": {
+        "claim": "inverse-square / polynomial drop decay R(t) ≤ C/t² (response_inverse_square) discharges the WordDecay `small` reading D_n < ε·qⁿ, or otherwise supplies a common exponential rate — i.e. establishes the mass gap",
+        "theorem": "REFUTED — H = multiplication by E on L²((0,1), 2E dE), T = exp(−H), v = 1: R(t) ≤ 2/t² yet spectrum H = [0,1] (gapless); D_n = ∫₀¹ 2E·e^(−nE)(1−e^(−E))dE ~ 4/n³, so D_n/qⁿ → ∞ with positive infimum for every fixed 0<q<1",
+        "falsifier": "the live counterexample: compute D_n and check D_n/qⁿ has a strictly positive infimum (ORDERED-RETURNS.md, commit 6cac46c)",
+        "oracle": ["live counterexample (phantom.FALSIFIERS['polynomial-decay-not-small'])"],
+        "verdict": "IMPOSSIBLE",
+        "tier": "result",
+        "why": "inverse-square is useful spectral control but CANNOT independently give the mass gap — it does not supply `small` (exponential). An actual uniform exponential rate K_w(s) ≤ C_w·e^(−Ms) or extinction of the interior spectral band (q,1) is still required. Retained as useful control, not a gap proof.",
+    },
     "ym-strict-three-reading": {
         "claim": "the single interacting estimate `strict`: for the actual Wilson boundary readings R(s) of YangMills.constructed (SAME theory/coupling/observable/clock/extraction), one q < 1 at fixed physical time τ with R(τ) − R(2τ) ≤ q·(R(0) − R(τ)) uniformly over the dense word-list tests — equivalently dropAt 1 ≤ q·dropAt 0, the algebraic twin of the Gram certificate B − cA ≥ 0 (q = 1−c)",
         "theorem": "NOT YET PROVED — the open rung. Downstream: QM.PhaseGap.spectrum_of_three_readings / QM.CosineTests.spectrum_of_boundary_readings (0 sorry) turn this ratio into spectrum ⊆ [0,q]∪{1}",
