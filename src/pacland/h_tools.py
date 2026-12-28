@@ -332,6 +332,9 @@ def run(task, payload):
     if task=="stabilizer-lcs":
         from .h_stabilizer import lower_central_series
         return lower_central_series()
+    if task=="binary-obstruction":
+        from .h_stabilizer import binary_obstruction
+        return binary_obstruction()
     from .h_gate import gate
     handlers = {"gate":gate,"order":order,"identify":identify,"solve":solve,"choose":choose,"boolean":boolean}
     if task in handlers:

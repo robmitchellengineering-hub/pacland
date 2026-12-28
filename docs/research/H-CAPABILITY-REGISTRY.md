@@ -112,3 +112,20 @@ Verified (exact rational certificate replay):
 Boundary preserved: this is the stabiliser of the cubic *observation*, not an identification of H;
 Lie-algebra splitting is not the full algebraic group. The earlier perfectness result is withdrawn
 (the grading bug is recorded in the derived-rank certificate).
+
+## Binary (prime-2) Bockstein obstruction (latest universality merge, commit 17d1fb6e)
+
+Merged the latest `research/h-universality-dec28` (binary obstruction corrections). New capability
+`binary_obstruction()` in `h_stabilizer.py` + dispatcher op `binary-obstruction` + claim
+`h-binary-obstruction` (FORCED, 51 claims).
+
+Verified (exact certificate replay):
+- binary stabiliser 210 = 198 rational free kernel + 12-dim Bockstein obstruction.
+- 16/16 deck actions verified (0 errors), filtration 12→8→0, common fixed space 9.
+- 24 S4 permutation lifts, order-384 hyperoctahedral subgroup.
+- binary lattice filtration 35→25→9→0, graded 10,16,9.
+- 2-adic elementary divisors: 1015 units + 12 factors of 2 (rational rank 1027).
+
+**Superseded:** the earlier binary obstruction deck-action calculation was invalid; the corrected
+quotient + deck-verified certificates are used, and the supersession is recorded in the capability
+so Sextant cannot consume the stale result.

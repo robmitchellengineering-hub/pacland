@@ -74,6 +74,38 @@ def cartan_solvability() -> dict:
     return {k: d[k] for k in d if k in ("checks", "failures", "trace_identities", "errors")}
 
 
+
+_CERTS.update({
+    "binary_obstruction": "H-INFINITY-BINARY-OBSTRUCTION-CORRECTED-QUOTIENT.json",
+    "deck_verified": "H-INFINITY-BINARY-OBSTRUCTION-DECK-VERIFIED.json",
+    "s4_lifts": "H-INFINITY-BINARY-S4-LIFTS.json",
+    "binary_lattice": "H-INFINITY-BINARY-LATTICE-AUGMENTATION-FILTRATION.json",
+    "two_adic": "H-INFINITY-ATG-TWO-ADIC-STABILIZER-VALUATIONS.json",
+})
+
+
+def binary_obstruction() -> dict:
+    """The corrected prime-2 Bockstein obstruction (supersedes the earlier invalid deck-action)."""
+    q = _load("binary_obstruction")
+    dv = _load("deck_verified")["summary"]
+    s4 = _load("s4_lifts")
+    lat = _load("binary_lattice")
+    atg = _load("two_adic")
+    hist = {h["valuation"]: h["count"] for h in atg["hist"]}
+    return {
+        "binary_stabilizer_dim": len(q["free"]),        # 210 = 198 rational + 12 Bockstein
+        "rational_free_kernel": 198,                    # rational stabiliser dimension
+        "obstruction_dim": 12,                          # the Bockstein obstruction
+        "deck_action": {"errors": dv["groupErrors"], "fixed": dv["fixed"],
+                        "filtration": dv["filtration"]},
+        "s4": {"lifts": len(s4["out"]), "distinct": s4["distinct"]},
+        "lattice": {"filtration": lat["filtration"], "graded": lat["graded"]},
+        "two_adic": {"units": hist[0], "twos": hist[1], "rational_rank": atg["rationalRank"]},
+        "supersedes": "earlier binary obstruction deck-action (invalid); use corrected quotient + deck-verified",
+        "scope": "prime-2 Bockstein obstruction of the binary stabiliser; NOT an identification of H",
+    }
+
+
 def summary() -> dict:
     return {
         "stabilizer": stabilizer_dimension(),
