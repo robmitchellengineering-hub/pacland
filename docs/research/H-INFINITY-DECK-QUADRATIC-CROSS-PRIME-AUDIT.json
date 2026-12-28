@@ -1,0 +1,324 @@
+{
+  "results": [
+    {
+      "p": 3,
+      "trace": 1,
+      "det": 1,
+      "ratio": 1,
+      "disc": 0,
+      "split": "ramified",
+      "comm": true,
+      "X": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "Y": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "p": 5,
+      "trace": 3,
+      "det": 4,
+      "ratio": 1,
+      "disc": 3,
+      "split": "inert",
+      "comm": true,
+      "X": [
+        [
+          3,
+          3
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "Y": [
+        [
+          0,
+          3
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "p": 7,
+      "trace": 5,
+      "det": 4,
+      "ratio": 1,
+      "disc": 2,
+      "split": "split",
+      "comm": true,
+      "X": [
+        [
+          5,
+          5
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "Y": [
+        [
+          0,
+          5
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "p": 11,
+      "trace": 9,
+      "det": 4,
+      "ratio": 1,
+      "disc": 10,
+      "split": "inert",
+      "comm": true,
+      "X": [
+        [
+          9,
+          9
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "Y": [
+        [
+          0,
+          9
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "p": 13,
+      "trace": 11,
+      "det": 4,
+      "ratio": 1,
+      "disc": 1,
+      "split": "split",
+      "comm": true,
+      "X": [
+        [
+          11,
+          11
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "Y": [
+        [
+          0,
+          11
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "p": 17,
+      "trace": 15,
+      "det": 4,
+      "ratio": 1,
+      "disc": 5,
+      "split": "inert",
+      "comm": true,
+      "X": [
+        [
+          15,
+          15
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "Y": [
+        [
+          0,
+          15
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "p": 19,
+      "trace": 17,
+      "det": 4,
+      "ratio": 1,
+      "disc": 7,
+      "split": "split",
+      "comm": true,
+      "X": [
+        [
+          17,
+          17
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "Y": [
+        [
+          0,
+          17
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "p": 23,
+      "trace": 21,
+      "det": 4,
+      "ratio": 1,
+      "disc": 11,
+      "split": "inert",
+      "comm": true,
+      "X": [
+        [
+          21,
+          21
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "Y": [
+        [
+          0,
+          21
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "p": 29,
+      "trace": 27,
+      "det": 4,
+      "ratio": 1,
+      "disc": 17,
+      "split": "inert",
+      "comm": true,
+      "X": [
+        [
+          27,
+          27
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "Y": [
+        [
+          0,
+          27
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "p": 31,
+      "trace": 29,
+      "det": 4,
+      "ratio": 1,
+      "disc": 19,
+      "split": "split",
+      "comm": true,
+      "X": [
+        [
+          29,
+          29
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "Y": [
+        [
+          0,
+          29
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "p": 101,
+      "trace": 99,
+      "det": 4,
+      "ratio": 1,
+      "disc": 89,
+      "split": "inert",
+      "comm": true,
+      "X": [
+        [
+          99,
+          99
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "Y": [
+        [
+          0,
+          99
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    }
+  ],
+  "method": "Use integral deck character projectors and integral cubic tensor. Select first invertible contraction in each pair target basis, normalize spanning tree, compute residual relative matrices, scale-invariant trace squared over determinant and discriminant splitting. No rational lift asserted."
+}
