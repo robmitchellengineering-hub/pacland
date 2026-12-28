@@ -304,11 +304,9 @@ def load_module_from_path(path: str):
 
 
 def ingest_lean_repo(path: str, source: str = "") -> dict:
-    """Ingest an EXTERNAL Lean repo's theorems as tier-1 properties (established + machine-checkable).
+    """Index external Lean declarations as unverified discovery candidates.
 
-    Scans every ``.lean`` file under ``path`` for ``theorem``/``lemma`` declarations and registers each
-    as a namespaced tier-1 property. This is the external form of ``ingest_lean_proofs`` — another
-    project's proven lemmas enter the property store the synthesis and bound-derivation draw on.
+    Source scanning does not establish kernel verification or statement fidelity.
     """
     from pathlib import Path
     p = Path(path)
@@ -322,8 +320,8 @@ def ingest_lean_repo(path: str, source: str = "") -> dict:
             name = m.group(1)
             registry.add(registry.Entry(
                 id=f"ext:{source}:lean-{name}", kind="property",
-                payload={"name": name, "statement": f"theorem {name} (machine-checked)",
-                         "tier": 1, "domain": "mathematics", "source": str(lean)},
+                payload={"name": name, "statement": f"theorem {name} (source declaration; unverified)",
+                         "tier": 3, "verification_status": "source_scanned", "domain": "mathematics", "source": str(lean)},
                 provenance={"produced_by": "external", "source": source, "method": "lean-repo",
                             "ts": time.time()}))
             n += 1
