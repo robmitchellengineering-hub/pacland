@@ -34,3 +34,25 @@ class TestProofEvidence(unittest.TestCase):
 
     def test_missing_metadata(self):
         self.assertEqual(assess_receipt({})["status"], "metadata_incomplete")
+
+
+    def test_registry_identity_and_no_self_promotion(self):
+        import tempfile
+        from pathlib import Path
+        from pacland import registry
+        from pacland.proof_evidence import record_receipt
+        old = registry.REGISTRY_DIR
+        with tempfile.TemporaryDirectory() as tmp:
+            try:
+                registry.REGISTRY_DIR = Path(tmp)
+                a = record_receipt(self.receipt)
+                b = record_receipt(dict(reversed(list(self.receipt.items()))))
+                c = record_receipt(dict(self.receipt, commit="e"*40, verified=True, tier=1))
+                self.assertEqual(a["id"], b["id"])
+                self.assertNotEqual(a["id"], c["id"])
+                self.assertFalse(c["verified"])
+                self.assertEqual(c["tier"], 3)
+                self.assertEqual(len(registry.query("evidence", lambda _: True)), 2)
+                self.assertEqual(registry.query("property", lambda _: True), [])
+            finally:
+                registry.REGISTRY_DIR = old
