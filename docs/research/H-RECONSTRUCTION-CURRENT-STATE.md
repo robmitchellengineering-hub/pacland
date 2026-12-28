@@ -5,6 +5,14 @@
 > below without first locating the cited certificate. `H` stays OPEN until a certified
 > uniqueness/obstruction; shared finite invariants do **not** identify a universal H.
 
+## 28 Dec 2026 · Discover relations and resolve the six-reading ambiguity
+
+[Proof and replay](../../scripts/h-reconstruction/results/deck-prime-bridge/RELATION-DISCOVERY.md) · [Sextant inputs](../H-OPERATIONS.md) · [Cross-group example](../examples/h-transfer.json)
+
+* `h discover` learns short equations and plans measurements on new tables. In the five archived markings one slope alone yields a false six-reading plan. A deck character excludes 14 equations across the five. All 447 retained equations have checked word derivations. They include every original face.
+* `h six` uses the original faces and six marking-specific signed quaternion inputs. The archived cases have rank 11 on 12 residual coordinates. One independently read trace sign selects between the two completions. Rank can drop on other inputs. The command then accepts a full seventh value.
+* Replay `h-discovery` and `h-six-sign` separately. The tests use archives and generated targets. Independent external measurements, uniqueness beyond the marked model and Lean certification of these algorithms remain separate.
+
 ## 28 Dec 2026 · Recover from seven readings
 
 [Seven-reading proof and verifier](../../scripts/h-reconstruction/results/deck-prime-bridge/SEVEN-READING-RECOVERY.md) · [Inputs and worked repair](../H-OPERATIONS.md)
