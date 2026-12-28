@@ -112,23 +112,43 @@ verified. So for the prime-observation obstruction (§5), Golden Gates supplies 
 
 ---
 
-## 4. VP≠VNP / algebraic complexity (complete extract)
+## 4. VP≠VNP / algebraic complexity — CORRECTED (audit finding)
 
-`src/pacland/complexity.py` implements the computable pieces of the **hub inequality** (the
-"machine proof" `Paper.lem_hubs`) as a runnable tensor-rank lower-bound certificate:
+**Critical correction.** There is **no proof of VP≠VNP, no Lean formalisation of it, and no cited
+source** in this repository. "VP≠VNP" appears only as a *label* on `src/pacland/complexity.py`, which
+points at theorem names — `Paper.lem_hubs`, `Paper.def_spectral`, `Paper.lem_balanced`,
+`Paper.lem_fkl_perm`, `Paper.thm_alt` — that **do not exist anywhere in the repo** (no `Paper`
+namespace, no definitions, no source paper, no arXiv id; repo-wide grep for `lem_hubs`/`def_spectral`
+returns only the Python references, zero definitions).
 
-- A tensor that is a product of "wires" has known length `L = Σ dist(u,v)·log2(dim)`.
-- If the tensor had rank ≤ r across a partition `(I1, I2)`, then `L ≤ wire-to-hub cost + dist(hubs)·log2(r)` for every hub placement.
-- Contrapositive: if `L` beats the minimum-over-hubs of the rank-(r−1) bound, the rank is ≥ r.
-- API works in **log-rank** throughout (`log_rank = log2(r)`); ranks are enormous (`2^{ℓ·(crossing wires)}`).
+**What actually exists** (`src/pacland/complexity.py`, 281 lines, read in full) is a **numerical
+geometric tensor-rank lower-bound certificate**, not a proof:
+- `L = Σ dist(u,v)·log2(dim)` — exact length of a product-of-wires tensor (`wire_length`).
+- "Hub inequality": rank ≤ r across partition `(I1,I2)` ⟹ `L ≤ wire-to-hub cost + dist(hubs)·log2(r)`
+  for every hub placement (`hub_cost`, `min_hub_bound` — scipy BFGS multi-start).
+- Contrapositive → certified lower bound on `log2(rank)`, binary-searched (`certified_log_rank`).
+- `complexity_deficit = actual − cert` (how much the certificate doesn't pin down).
+- Sufficient side: `tn_backend` MPS (`mps_bond_dimension`).
 
-Functions: `wire_length`, `hub_cost`, `min_hub_bound` (convex, multi-start BFGS). This is the
-substrate of the `rank-lower` claim.
+It is **valid only in the "flat" (Euclidean) case** and **never reaches the permanent** — the bridge
+`certified_rank ≤ circuit_size(PERM)` is a comment only (`:206-222`), resting on the unimplemented
+`lem_balanced`/`lem_fkl_perm`.
 
-**Algebraic vs Boolean (the boundary).** This is **algebraic** complexity (tensor rank / Valiant's
-VP/VNP over a field). The repository does **not** assert P≠NP from it. Any Boolean implication would
-be a separate, unproved step and is not present. (Deeper audit of `synthesize.py` /
-`synthesis_bounds.py` and any Lean formalisation is in `research/` — see the ongoing audit note at §8.)
+**No P≠NP / SAT / Boolean-complexity content exists** (one incidental "NP-hard" in an unrelated doc).
+"Valiant" in this repo = Leslie Valiant's **PAC learning/evolvability** (and the VVS product name),
+**not** algebraic complexity. No permanent, determinant-vs-permanent, padded matrices, GCT, or border
+rank anywhere.
+
+**Registry defect to fix.** The claims `rank-lower`, `complexity-deficit`, `entanglement-deficit`
+(`src/pacland/sextant.py:95-118`) carry verdict **"FORCED"** (= "kernel-checked" per `sextant.py:4`)
+but their only oracle is the scipy simulation — there is no Lean/kernel oracle, and the cited theorem
+does not exist. **The verdict is misapplied** and should be downgraded (e.g. to FREE/numerical) until
+a real `lem_hubs` theorem exists. (This is flagged, not silently changed here.)
+
+**Bottom line for the research session:** do **not** build on a "VP≠VNP result" — there is none in
+this repo. The only real, honest content is the flat-metric wire-product rank certificate, which is a
+*non-over-claiming* numerical bound (the tests verify `cert ≤ actual`), not a lower-bound proof of the
+permanent's rank.
 
 ---
 
