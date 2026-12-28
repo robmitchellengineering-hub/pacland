@@ -161,3 +161,15 @@ into the integration, one must EITHER (a) use the nightly 4.35.0/4.36 module-sys
 `a46922f4` was built with, OR (b) mechanically port the four `module`-based files to the plain `import`
 syntax (strip `module`, `public import`→`import`, `@[expose] public section`→`section`). Option (b) is
 the low-risk path and is a small mechanical edit, not new mathematics.
+
+## Round 8 — the mechanical `import` port does NOT fix the hang (deeper tooling incompatibility)
+
+Ported the 4-file chain by stripping `module`, `public import`→`import`, `@[expose] public section`→`section`,
+`@[expose]`→``. The ported `PhaseGap.lean` (base, with CStarAlgebra imports) STILL hangs `lake env lean`
+(0.5% CPU, no error, no output). So the incompatibility is NOT the module-system keywords alone — the
+`a46922f4` files use something else (a nightly-only elaboration feature) that the stable `v4.35.0` here
+does not build. Reverted the port; tree clean.
+
+**Conclusion:** the branch reconciliation genuinely requires the nightly `4.35.0`/`4.36` toolchain that
+`a46922f4` was built with (option a), not a mechanical `import`-syntax port (option b). The finite
+43-theorem machinery stays on `ym-selected-wilson-49dbaf96` until the nightly toolchain is available.
