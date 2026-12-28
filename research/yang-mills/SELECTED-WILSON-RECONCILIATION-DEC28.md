@@ -76,3 +76,34 @@ measure — which is the "blocked Wilson estimate" flagged by both sessions.
 3. Discharge `strict` — the single open estimate — via WilsonEstimate/periodic/replica/collective/H.
 
 `suN_transport`/`map_mul'` is deprioritized (not needed for this route).
+
+## The buffered WordDecay route REDUCES `strict` to a much weaker `small` hypothesis
+
+Read `QM/WordDecay.lean` in the clean `a46922f4` worktree. `spectrum_of_word_readings` (line 128) and
+`spectrum_of_ordered_word_readings` (line 177) use a WEAKER hypothesis than the `strict` three-reading
+ratio:
+
+```
+small : ∀ w, ∀ ε > 0, ∃ n,  (∫ i, dropAt (T i) (v i w) n ∂ν) < ε · q^n
+```
+
+i.e. for EACH word `w`, at SOME large time `n`, the averaged drop `dropAt n = R(n) − R(n+1)` decays
+faster than `q^n` (no uniformity across words, no fixed three-reading ratio). The proof composes
+`shifted_lower` (dropAt(k+1) ≤ q·dropAt k from the small reading) with `vanish_of_small_readings` to get
+the full exponential rate `dropAt n ≤ C·q^n`, then `spectrum_of_mean_decay` excludes `(q,1)`.
+
+**This is the "buffered Euclidean word route" the directive points to.** It reduces the single open
+estimate from the uniform `strict` ratio to the word-dependent `small` drop-decay. The WilsonEstimate
+scalar machinery `response_inverse_square` / `response_second` (`t²(R(t) − P) ≤ A`, RECOVERY.md item 4)
+is EXACTLY the kind of bound that discharges `small` (a second-moment drop bound at some large n), rather
+than `strict` (a first-order three-reading ratio). So the shortest route is:
+
+```
+constructed (existence)  →  map actor/Hilbert/energy into spectrum_of_ordered_word_readings
+  →  discharge `small` via WilsonEstimate.response_inverse_square (t²(R(t)−P) ≤ A)
+  →  spectrum ⊆ [0,q]∪{1}  →  positive mass gap
+```
+
+This is weaker than the `strict` route and reuses the existing second-moment estimate. The residual is
+now `small` (the inverse-square drop bound on the actual Wilson returns), NOT the uniform three-reading
+ratio.
