@@ -1,5 +1,7 @@
 # Operational H — capability registry (Sextant integration)
 
+[Prime observations and joint reconstruction](prime-observations/README.md) · 29 December 2026. Run `PYTHONPATH=src python3 -m pacland.sextant h demo prime-triple` for the 17, 19, 23 obstruction and `h demo prime-tags` for its minimum shape labelling. The finite replays cover special primes, the graph at 23, twin pairs and triple consistency.
+
 28 December 2026 · integration branch `research/h-sextant-integration-dec28` · merge of
 `research/h-interval-validation-dec28` (accumulated H research) + golden-gate/discovery work.
 

@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>H prime observations · Sextant</title>
+<style>
+:root{color-scheme:dark;--ink:#edf4fb;--hint:#aec1d8;--cyan:#62d7e8;--gold:#f2b95f;--line:#293e55}
+*{box-sizing:border-box}
+body{margin:0;background:#080d16;color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{max-width:1040px;margin:auto;padding:32px 5% 64px}
+a,small{color:var(--cyan)}
+nav,.row{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+nav{justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:16px}
+small{letter-spacing:.13em;text-transform:uppercase;font-size:12px}
+h1,h2{line-height:1.12;letter-spacing:-.035em;margin:.55em 0}
+h1{font-size:clamp(34px,5vw,60px)}
+h2{font-size:26px}
+p{color:var(--hint);max-width:74ch;margin:.7em 0 1.2em}
+section{padding:clamp(16px,3vw,32px);border:1px solid var(--line);border-radius:18px;background:#101a29;margin:22px 0}
+input,button,select{padding:9px 12px;border:1px solid #415b76;color:var(--ink);border-radius:8px;background:#142235;font:inherit}
+button,select{cursor:pointer}button:hover{border-color:var(--cyan)}
+input[type=number]{width:108px;margin-left:6px}
+button[type=submit]{color:#031924;background:var(--cyan);font-weight:700}
+input[type=range]{accent-color:var(--cyan);padding:0;width:100%;margin:12px 0}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}
+.card{padding:14px;border-radius:10px;background:#090f1a}
+strong{font-size:clamp(22px,3vw,30px);display:block;color:var(--gold);font-variant-numeric:tabular-nums}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid section{margin:0}code{display:block;overflow-wrap:anywhere;font-size:13px;color:var(--cyan)}
+#error{color:#ffaaa4}.bar{height:14px;background:#253954;border-radius:4px;overflow:hidden;display:flex;margin-top:14px}
+.bar span{height:100%;background:var(--cyan)}.bar span+span{background:var(--gold)}
+output{display:block}select{max-width:100%}label{display:block}
+@media(max-width:740px){.grid{grid-template-columns:1fr}main{padding:22px 14px}section{padding:15px}.row{gap:7px}.card{padding:10px}}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="./sextant.html">← Sextant</a><small>H / Rotation lattice</small></nav>
+<h1>What do the primes reveal?</h1>
+<p>Compare two views of the same lattice. Each prime gives a set of points. Rotations group the points into orbits. A shared integer vector can link points across the two views.</p>
+<section>
+<small>01 · Calculated in your browser</small>
+<h2>Compare a pair</h2>
+<p>Choose odd primes with p &lt; q &lt; 2p, up to 100,003. Try 17 and 19, then 41 and 43. They have the same exceptional orbit sizes. Do they have the same links?</p>
+<form class="row" id="form">
+<label>p<input type="number" min="3" max="100003" required id="p" value="17"></label>
+<label>q<input type="number" min="3" max="100003" required id="q" value="19"></label>
+<button type="submit">Compare</button>
+</form>
+<p class="row" id="samples"><button>17 / 19</button><button>41 / 43</button><button>71 / 73</button><button>109 / 127</button><button>65537 / 65539</button></p>
+<div id="error" role="alert"></div>
+<output id="pair" aria-live="polite">
+<div class="cards"><div class="card" id="first"></div><div class="card" id="second"></div></div>
+<strong id="cube"></strong><p id="explanation"></p>
+<code id="paircmd"></code>
+</output>
+<p>The 6, 8 and 12 point orbits correspond to faces, vertices and edges. Each remaining orbit has 24 points. This view uses the residue and square formulas. The Python replay enumerates the incidence graph.</p>
+</section>
+<div class="grid">
+<section>
+<small>02 · Stored experiment</small>
+<h2>Find the graph at 23</h2>
+<p>Reveal consecutive edges of one selected path in the three-neighbour graph. The count measures how many projective placements still fit.</p>
+<label for="steps" id="steptext">Edges revealed</label>
+<input id="steps" type="range" min="0" max="3" step="1" value="2">
+<strong id="remaining" aria-live="polite"></strong>
+<div class="bar"><span id="left"></span></div>
+<p>Only 36 of the 144 three-edge paths fix a unique placement. The shortest lattice lifts supplied the graph.</p>
+<code>sextant h demo prime23</code>
+</section>
+<section>
+<small>03 · Stored experiment</small>
+<h2>Reunite 17, 19 and 23</h2>
+<p>All 240 genuine triples survive the pair comparison. Choose how much information each pair retains about the vector that generated it.</p>
+<label for="tag">Shared label</label>
+<select id="tag">
+<option value="432">None</option><option value="120">Direction modulo 2</option>
+<option value="120">Direction modulo 3</option><option value="0">Direction modulo 5</option>
+<option value="48">Best two shape labels</option><option value="0">Three fitted shape labels</option>
+</select>
+<strong id="extra" aria-live="polite"></strong>
+<div class="bar"><span style="width:35.714%"></span><span id="wrong"></span></div>
+<p>Cyan shows genuine triples. Gold shows extra combinations. The shape labels were fitted on this one shell at squared length 29,716.</p>
+<code>sextant h demo prime-tags</code>
+</section>
+</div>
+<p>These are exact finite calculations in a specified model. A unique universal H remains open. Rebuild the evidence in a PACLAND checkout.</p>
+<code>sextant verify h-prime-triples</code>
+</main>
+<script>
+'use strict';
+const el = id => document.getElementById(id);
+function prime(n){
+ if(!Number.isInteger(n)||n<3||n>100003||n%2===0)return false;
+ for(let d=3;d*d<=n;d+=2)if(n%d===0)return false;
+ return true;
+}
+function orbit(n){
+ if(n===3)return '4';
+ const parts=[];
+ if(n%4===1)parts.push(6);
+ if(n%3===1)parts.push(8);
+ if([1,3].includes(n%8))parts.push(12);
+ const free=(n+1-parts.reduce((x,y)=>x+y,0))/24;
+ if(free)parts.push(free===1?'24':free+' × 24');
+ return parts.join(' + ');
+}
+function render(){
+ const p=Number(el('p').value),q=Number(el('q').value);
+ const valid=prime(p)&&prime(q)&&p<q&&q<2*p;
+ el('error').textContent=valid?'':'Choose two odd primes with p < q < 2p in range.';
+ el('pair').style.display=valid?'block':'none';
+ if(!valid)return;
+ for(const [id,n] of [['first',p],['second',q]]){
+  const label=document.createElement('strong');
+  label.textContent=orbit(n);
+  el(id).replaceChildren('Prime '+n+' · '+(n+1)+' points',label);
+ }
+ const h=(q-p)/2,s=Math.sqrt(h),t=Math.sqrt(p-h);
+ const hit=p>3&&s%2===1&&t%2===0;
+ el('cube').textContent=hit?'24 face–vertex links':'No face–vertex links at this length';
+ let note='Squared length '+(p*q)+'. ';
+ note+=hit?'One shared vector is ('+[p,h+s*t,h-s*t].join(', ')+'). Its signed permutations reproduce the incidence of a cube.':'The gap must be twice an odd square and p minus half the gap must be an even square.';
+ if(q-p===2&&p%24===17)note+=' The twelve-point orbits also share six groups of four links.';
+ el('explanation').textContent=note;
+ el('paircmd').textContent="echo '"+JSON.stringify({p,q})+"' | sextant h prime-pair -";
+}
+el('form').onsubmit=e=>{e.preventDefault();render()};
+el('samples').onclick=e=>{
+ if(e.target.tagName!=='BUTTON')return;
+ [el('p').value,el('q').value]=e.target.textContent.split(' / ');
+ render();
+};
+el('steps').oninput=()=>{
+ const k=Number(el('steps').value), n=[506,66,6,1][k];
+ el('steptext').textContent='Edges revealed '+k+' / 3';
+ el('remaining').textContent=n+(n===1?' placement':' placements');
+ el('left').style.width=(100*n/506)+'%';
+};
+el('tag').onchange=()=>{
+ let n=Number(el('tag').value);
+ el('extra').textContent=n+' extra triples';
+ el('wrong').style.width=(100*n/672)+'%';
+};
+render();el('steps').oninput();el('tag').onchange();
+</script>
+</body></html>

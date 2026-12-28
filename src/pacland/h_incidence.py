@@ -15,14 +15,13 @@ def recover_tetrahedral_incidence(subset_ranks, edges=None):
     """Recover K4 vertex incidence from the 64-entry subset-rank function.
 
     subset_ranks: list of 64 ranks, indexed by a 6-bit mask (bit i = include edge i).
-    edges: optional list of 6 edge labels (vertex pairs); if None, use lex order of K4.
+    edges: optional list of 6 edge labels (vertex pairs); if None, derive endpoints from the stars.
     Returns the four stars (each = three edges sharing a vertex) and their common vertex.
     """
     if len(subset_ranks) != 64:
         raise ValueError("subset_ranks must have 64 entries (6-bit masks)")
-    if edges is None:
-        edges = [(0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3)]
-    if len(edges) != 6:
+    unlabelled = edges is None
+    if not unlabelled and len(edges) != 6:
         raise ValueError("need 6 edge labels")
     # singles must be rank 2
     for i in range(6):
@@ -34,6 +33,10 @@ def recover_tetrahedral_incidence(subset_ranks, edges=None):
             stars.append(mask)
     if len(stars) != 4:
         raise ValueError(f"expected 4 stars (rank-5 triples), found {len(stars)}")
+    if unlabelled:
+        edges = [tuple(j for j,mask in enumerate(stars) if (mask >> i) & 1) for i in range(6)]
+    if any(len(e)!=2 or e[0]==e[1] for e in edges) or len(set(map(frozenset,edges)))!=6:
+        raise ValueError("stars must give six distinct two-endpoint edges")
     vertices = []
     for mask in stars:
         tri_edges = [edges[i] for i in range(6) if (mask >> i) & 1]
@@ -44,11 +47,28 @@ def recover_tetrahedral_incidence(subset_ranks, edges=None):
         vertices.append(common[0])
     if len(set(vertices)) != 4:
         raise ValueError("stars do not identify four distinct vertices")
+    predicted = cut_rank_table(edges)
     return {
+        "cut_rank_prediction": predicted,
+        "cut_rank_matches": list(subset_ranks) == predicted,
         "edges": edges,
         "stars": [f"{m:06b}" for m in stars],
         "vertices": sorted(vertices),
         "incidence": {v: [e for e in edges if v in e] for v in sorted(vertices)},
-        "recovered_without_labels": True,
+        "recovered_without_labels": unlabelled,
         "scope": "K4 incidence recovered from subspace ranks; NOT an identification of H",
     }
+
+
+def cut_rank_table(edges):
+    """Two dimensions per edge minus the cuts supported inside the subset."""
+    ranks = []
+    for mask in range(1 << len(edges)):
+        components = [{v} for v in set().union(*edges)]
+        for i,(a,b) in enumerate(edges):
+            if mask >> i & 1:
+                continue
+            merged = set().union(*(c for c in components if a in c or b in c))
+            components = [c for c in components if c.isdisjoint(merged)] + [merged]
+        ranks.append(2*mask.bit_count() - (len(components)-1))
+    return ranks

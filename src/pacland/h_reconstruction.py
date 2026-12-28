@@ -11,12 +11,16 @@ import sys
 
 REPLAY_DIR = Path(__file__).resolve().parents[2] / "scripts/h-reconstruction/results/deck-prime-bridge"
 REPLAYS = {
+    "h-prime-orbits": "verify_prime_observations.py",
+    "h-prime23": "verify_prime_observations.py",
+    "h-prime-pairs": "verify_prime_observations.py",
+    "h-prime-triples": "verify_prime_observations.py",
     "h-xray": "verify_xray.py",
     "h-transform-search": "verify_transform_search.py",
     "h-infinity-binary-lean": "verify_h_infinity_binary_lean.py",
     "h-stabilizer-lie": "verify_stabilizer_engine.py",
     "h-binary-obstruction": "verify_binary_obstruction.py",
-    "h-binary-dependency": "verify_binary_obstruction.py",
+    "h-binary-dependency": "verify_prime_observations.py",
     "h-incidence-recovery": "verify_incidence_recovery.py",
     "h-tensor-stabilizer": "verify_tensor_stabilizer.py",
     "h-cross-align-s4": "verify_cross_align.py",
@@ -65,12 +69,11 @@ REPLAYS = {
 
 
 _EXPECTED = {
+    "verify_prime_observations.py": "PASS conics 304, placements 506, twins 1224, triple 240/672, shape labels 3",
     "verify_xray.py": "PASS 15 relations, 57 predictions, 56 within 3 radii, Dy L2M5 miss retained, 4 study checks",
     "verify_transform_search.py": "PASS transform search: multiplicative/sum-of-squares/reciprocal each under its own transform",
     "verify_h_infinity_binary_lean.py": "PASS 3 kernel-checked H∞ binary theorems: symmetric_power_int, seven_leading_terms_distinct, sole_critical_pair (no sorry/axiom)",
     "verify_stabilizer_engine.py": "PASS stabiliser: dim 198, errors 0, LCS 193->107->38->6->0 (graded 86,69,32,6), centre (14,0), n_193 ⋊ Q^5, det 5905580032",
-    "verify_binary_obstruction.py": "PASS binary obstruction: Q-dim 12, deck 16/16 errors 0, filtration 12->8->0, fixed 9, S4 24 lifts / order-384, lattice 35->25->9->0 (10,16,9), 2-adic 1015 units + 12 twos",
-    "verify_incidence_recovery.py": "PASS incidence recovery: 4 stars -> vertices {0,1,2,3} from unlabelled subset ranks; generic control has no stars",
     "verify_tensor_stabilizer.py": "PASS tensor stabiliser: zero->gl(2)=4, delta->{0}=0, Levi-Civita->sl(3)=8, random 4x4x4->0 (general-purpose, not hardcoded)",
     "verify_cross_align.py": "PASS S4 transport: 24/24 K4 vertex automorphisms preserve the rank function (24 distinct), non-induced edge-perm rejected",
     "verify_rank_function.py": "PASS rank function: all 64 subset ranks match the K4-determined pattern (|S|=0..6 -> 0,2,4,{5,6},7,8,9; 4 stars at |S|=3)",
@@ -79,7 +82,6 @@ _EXPECTED = {
     "verify_observe.py": "PASS unified router: tensor->sl(3)=8, subset_ranks->K4 vertices, matrix->Eisenstein, unknown rejected",
     "verify_binary_obstruction.py": "PASS binary obstruction: Q-dim 12, deck 16/16 errors 0, filtration 12->8->0, fixed 9, S4 24 lifts / order-384, lattice 35->25->9->0 (10,16,9), 2-adic 1015 units + 12 twos",
     "verify_incidence_recovery.py": "PASS incidence recovery: 4 stars -> vertices {0,1,2,3} from unlabelled subset ranks; generic control has no stars",
-    "verify_tensor_stabilizer.py": "PASS tensor stabiliser: zero->gl(2)=4, delta->{0}=0, Levi-Civita->sl(3)=8 (general-purpose, not hardcoded)",
     "verify_network.py": "PASS 8 nodes, 56 directed labels, 98 structural and 100 augmented checks, 56 isolated faults",
     "six_readings.py": "PASS 5 rank-11 systems, both signs checked, 625 transported comparisons",
     "verify_discovery.py": "PASS 5 presentations, 447 certified relations, 14 exclusions, 90 quaternion and 90 permutation predictions",
@@ -118,10 +120,13 @@ _EXPECTED = {
 def replay(name: str) -> tuple[str, str]:
     """Run a fixed local checker. Missing evidence and execution errors remain unverified."""
     script = REPLAYS.get(name)
-    if script is None or not (REPLAY_DIR / script).is_file():
+    directory = REPLAY_DIR
+    if script and not (directory / script).is_file():
+        directory = REPLAY_DIR.parents[1]  # checkers at scripts/h-reconstruction/
+    if script is None or not (directory / script).is_file():
         return "UNVERIFIED", "No local replay available for this claim"
     try:
-        run = subprocess.run([sys.executable, str(REPLAY_DIR / script)], cwd=REPLAY_DIR,
+        run = subprocess.run([sys.executable, str(directory / script)], cwd=directory,
                              capture_output=True, text=True, timeout=120)
     except (OSError, subprocess.TimeoutExpired) as exc:
         return "UNVERIFIED", str(exc)
@@ -131,6 +136,42 @@ def replay(name: str) -> tuple[str, str]:
 
 
 H_RECONSTRUCTION_CLAIMS: dict[str, dict] = {
+    "h-prime-orbits": {
+        "claim": "The 304 test primes give the predicted conic orbits. All 145 edge orbits admit 24 binary alignments.",
+        "theorem": "Signed rotations, six-axis subset ranks and the integral deck action",
+        "falsifier": "a different orbit count, rank or alignment count",
+        "oracle": ["verify_prime_observations.py"],
+        "verdict": "FORCED",
+        "tier": "certificate",
+        "why": "Finite enumeration in the specified rotation model. Universal H remains open.",
+    },
+    "h-prime23": {
+        "claim": "At 23 the unweighted three-neighbour graph recovers S4. Three selected positive edges suffice among the 506 projective placements, and no two do.",
+        "theorem": "Exhaustive graph automorphisms and projective images of the fixed lattice template",
+        "falsifier": "an additional automorphism or a uniquely identifying pair",
+        "oracle": ["verify_prime_observations.py"],
+        "verdict": "FORCED",
+        "tier": "certificate",
+        "why": "Finite enumeration in the specified rotation model. Universal H remains open.",
+    },
+    "h-prime-pairs": {
+        "claim": "Among 1,224 twin pairs with lower prime at most 100000, exactly 12 yield the 24 face–vertex incidences at squared norm pq.",
+        "theorem": "Targeted norm scan, incidence test and square criterion, with 1,401 close-pair controls",
+        "falsifier": "a missing cube, an extra cube or a failed control",
+        "oracle": ["verify_prime_observations.py"],
+        "verdict": "FORCED",
+        "tier": "certificate",
+        "why": "Finite enumeration in the specified rotation model. Universal H remains open.",
+    },
+    "h-prime-triples": {
+        "claim": "For (17,19,23) the three pair projections admit 672 tuples. Only 240 share a minimum lift. Three shape labels suffice and two fail.",
+        "theorem": "Exhaustion of the marked shell and partitions of its ten absolute coordinate shapes",
+        "falsifier": "an omitted lift, a different join, or a two-label shape partition with no extra tuples",
+        "oracle": ["verify_prime_observations.py"],
+        "verdict": "FORCED",
+        "tier": "certificate",
+        "why": "Finite enumeration in the specified rotation model. Universal H remains open.",
+    },
     "h1-abelianization": {
         "claim": "all five shadow presentations have abelianization H₁ = Z⁴ ⊕ (Z/2)³",
         "theorem": "sympy Smith-normal-form + GAP AbelianInvariants (exact, identical −1,0,2,8,10)",
@@ -471,7 +512,7 @@ H_RECONSTRUCTION_CLAIMS: dict[str, dict] = {
         "oracle": ["verify_rank_function.py validates all 64 ranks against the K4-recovered pattern"],
         "verdict": "FORCED",
         "tier": "certificate",
-        "why": "held-out validation: the K4 incidence (recovered from the stars alone) predicts the complete rank function; the exact matroid-theoretic model of the size-4 relation remains an open interpretation, recorded honestly.",
+        "why": "The four star relations span the cut space. The rank on S is twice its size minus the number of connected components of the complementary graph plus one. All 64 predictions agree with the deck matrices.",
     },
     "h-cross-align-s4": {
         "claim": "the binary rank-geometry S4 (the 24 permutations of the six pairwise spaces preserving the subset-rank function) is exactly the K4 vertex-automorphism group acting on the six edges — an explicit transport, with every non-induced edge-permutation rejected as a negative control",
@@ -501,13 +542,13 @@ H_RECONSTRUCTION_CLAIMS: dict[str, dict] = {
         "why": "blinded experiment A: the incidence is recovered from the subset-rank function alone; general-purpose, with a matched negative control.",
     },
     "h-binary-dependency": {
-        "claim": "the six rank-2 pairwise interaction spaces (edges of K4) span nine dimensions, with a three-dimensional relation space equal to the cycle space of K4 (the standard 3-dim irreducible S4 representation); star configurations rank 5, triangle configurations rank 6, and the tetrahedral incidence structure is recoverable from the 64 subset ranks",
+        "claim": "the six rank-2 pairwise interaction spaces (edges of K4) span nine dimensions, with a three-dimensional relation space generated by the four vertex stars (the binary cut space in these edge labels); star configurations rank 5, triangle configurations rank 6, and the tetrahedral incidence structure is recoverable from the 64 subset ranks",
         "theorem": "H-INFINITY-BINARY-LATTICE-AUGMENTATION-FILTRATION.json (pairs, subset ranks, triple augmentation errors 0)",
         "falsifier": "a subset rank inconsistent with the K4 star/triangle geometry, or a triple augmentation product nonzero",
-        "oracle": ["exact certificate replay (verify_binary_obstruction.py) + K4 cyclomatic interpretation"],
+        "oracle": ["verify_prime_observations.py rebuilds the six planes and verifies the four star dependencies"],
         "verdict": "FORCED",
         "tier": "certificate",
-        "why": "the binary dependency geometry of the six pairwise spaces; the relation space is the S4 cycle-space representation, recoverable without supplied generator labels.",
+        "why": "The star supports generate three independent relations in dimension twelve with image dimension nine.",
     },
     "h-binary-obstruction": {
         "claim": "the prime-2 Bockstein obstruction of the binary cubic stabiliser is 12-dimensional, with 16/16 deck actions verified (0 errors), filtration 12->8->0, common fixed space 9, 24 S4 lifts forming an order-384 hyperoctahedral subgroup, binary lattice filtration 35->25->9->0 (graded 10,16,9), and 2-adic elementary divisors 1015 units + 12 factors of 2 (rational rank 1027, 198 free rational kernel)",

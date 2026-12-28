@@ -11,8 +11,14 @@ from pacland.h_incidence import recover_tetrahedral_incidence
 
 lat = json.loads((Path(__file__).resolve().parents[2] / "docs/research/H-INFINITY-BINARY-LATTICE-AUGMENTATION-FILTRATION.json").read_text())
 subset = lat["subset"]
+from pacland.h_primes.conics import binary
+measured, comparison = binary()
+if measured != subset:
+    raise ValueError("source deck matrices disagree with the archived rank table")
 r = recover_tetrahedral_incidence(subset)   # recovers the 4 vertices from the stars alone
 def pc(m): return bin(m).count('1')
+if not r["cut_rank_matches"]:
+    raise ValueError("cut-space formula failed")
 # predicted pattern: rank depends only on subset size and star/non-star at size 3
 pattern = {0: {0}, 1: {2}, 2: {4}, 3: {5, 6}, 4: {7}, 5: {8}, 6: {9}}
 for m in range(64):

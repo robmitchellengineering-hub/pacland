@@ -111,8 +111,8 @@ def binary_obstruction() -> dict:
 def binary_dependency_geometry() -> dict:
     """The six rank-2 pairwise interaction spaces (edges of K4) and their S4/tetrahedral incidence.
 
-    The six spaces span nine dimensions; the three-dimensional relation space is the cycle space of
-    K4 (cyclomatic number 6-4+1=3), the standard 3-dim irreducible representation of S4. Star
+    The six spaces span nine dimensions. The star relations span the binary cut space
+    of K4 in the displayed edge labels. Star
     configurations (3 edges sharing a vertex) have rank 5; triangle configurations (3 edges of a
     triangle) have rank 6. All 64 subset ranks are in the certificate.
     """
@@ -122,12 +122,12 @@ def binary_dependency_geometry() -> dict:
         "pairwise_spaces": len(edges),
         "edges_K4": edges,
         "span_dimension": 9,
-        "relation_space_dimension": 3,          # cyclomatic number of K4 = 6 - 4 + 1
-        "relation_space": "cycle space of K4 = standard 3-dim irreducible S4 representation",
+        "relation_space_dimension": 3,
+        "relation_space": "binary cut space of K4 in the star labelling",
         "star_rank": 5, "triangle_rank": 6,
         "subset_ranks": lat["subset"],
         "triple_augmentation_errors": lat["tripleErrors"],
-        "tetrahedral_incidence_recoverable": "yes — the K4 edge/cycle structure is determined by the subset ranks",
+        "tetrahedral_incidence_recoverable": "yes — the K4 edge/star structure is determined by the subset ranks",
         "scope": "binary dependency geometry; NOT an identification of H",
     }
 
