@@ -1,0 +1,1255 @@
+{
+  "predictions": {
+    "Fe": {
+      "x": 26,
+      "extrapolated": true,
+      "forecasts": {
+        "KL2": {
+          "constrained": 6144.342625,
+          "independent": 6482.430709,
+          "revised": 6360.378473,
+          "revised_independent": 6358.18499,
+          "dense": 6373.686332
+        },
+        "KL3": {
+          "constrained": 6077.405197,
+          "independent": 6483.387146,
+          "revised": 6363.867442,
+          "revised_independent": 6367.615671,
+          "dense": 6405.394894
+        },
+        "KM2": {
+          "constrained": 6495.835994,
+          "independent": 7160.651787,
+          "revised": 6959.664567,
+          "revised_independent": 6929.664563,
+          "dense": 6884.241464
+        },
+        "KM3": {
+          "constrained": 6455.863714,
+          "independent": 7166.632127,
+          "revised": 6968.277183,
+          "revised_independent": 6966.099592,
+          "dense": 6890.448003
+        },
+        "KM4": {
+          "constrained": 6566.028652,
+          "independent": 7181.103481,
+          "revised": 7048.672061,
+          "revised_independent": 6635.448468,
+          "dense": 7007.672409
+        },
+        "KM5": {
+          "constrained": 6589.032428,
+          "independent": 7172.419809,
+          "revised": 7075.404554,
+          "revised_independent": 7076.516268,
+          "dense": 7044.317756
+        },
+        "L1M2": {
+          "constrained": 585.645126,
+          "independent": 810.568464,
+          "revised": 764.629102,
+          "revised_independent": 773.591286,
+          "dense": 726.061393
+        },
+        "L1M3": {
+          "constrained": 545.672845,
+          "independent": 801.916792,
+          "revised": 773.241718,
+          "revised_independent": 759.663939,
+          "dense": 732.267932
+        },
+        "L1M4": {
+          "constrained": 655.837783,
+          "independent": 839.514036,
+          "revised": 853.636596,
+          "revised_independent": 830.828017,
+          "dense": 849.492337
+        },
+        "L1M5": {
+          "constrained": 678.841559,
+          "independent": 838.584498,
+          "revised": 880.369089,
+          "revised_independent": 956.20597,
+          "dense": 886.137684
+        },
+        "L1N3": {
+          "constrained": 2239.112634,
+          "independent": 714.966379,
+          "revised": 1231.829926,
+          "revised_independent": 1283.680131,
+          "dense": 1918.235958
+        },
+        "L2M1": {
+          "constrained": 302.214031,
+          "independent": 658.74649,
+          "revised": 579.823161,
+          "revised_independent": 586.163051,
+          "dense": 499.897946
+        },
+        "L2M4": {
+          "constrained": 421.686027,
+          "independent": 737.330344,
+          "revised": 688.293588,
+          "revised_independent": 685.934089,
+          "dense": 633.986077
+        },
+        "L2M5": {
+          "constrained": 444.689803,
+          "independent": 709.62842,
+          "revised": 715.026082,
+          "revised_independent": 29568.296248,
+          "dense": 670.631423
+        },
+        "L2N3": {
+          "constrained": 2004.960878,
+          "independent": 376.604052,
+          "revised": 1066.486919,
+          "revised_independent": 19083.549976,
+          "dense": 1702.729697
+        },
+        "L3M1": {
+          "constrained": 369.151459,
+          "independent": 662.187446,
+          "revised": 576.334192,
+          "revised_independent": 565.968494,
+          "dense": 468.189385
+        },
+        "L3M3": {
+          "constrained": 378.458516,
+          "independent": 343.974659,
+          "revised": 604.409742,
+          "revised_independent": 4231.8289,
+          "dense": 485.05311
+        },
+        "L3M4": {
+          "constrained": 488.623455,
+          "independent": 737.45961,
+          "revised": 684.804619,
+          "revised_independent": 684.393368,
+          "dense": 602.277516
+        },
+        "L3M5": {
+          "constrained": 511.62723,
+          "independent": 738.936881,
+          "revised": 711.537112,
+          "revised_independent": 713.959337,
+          "dense": 638.922862
+        }
+      }
+    },
+    "Ni": {
+      "x": 28,
+      "extrapolated": true,
+      "forecasts": {
+        "KL2": {
+          "constrained": 7289.522263,
+          "independent": 7534.521218,
+          "revised": 7437.089294,
+          "revised_independent": 7435.443199,
+          "dense": 7445.557622
+        },
+        "KL3": {
+          "constrained": 7253.256196,
+          "independent": 7543.214325,
+          "revised": 7447.553233,
+          "revised_independent": 7450.381748,
+          "dense": 7475.826297
+        },
+        "KM2": {
+          "constrained": 7877.033076,
+          "independent": 8347.214235,
+          "revised": 8192.369995,
+          "revised_independent": 8169.565529,
+          "dense": 8139.222364
+        },
+        "KM3": {
+          "constrained": 7851.350085,
+          "independent": 8353.622485,
+          "revised": 8200.15262,
+          "revised_independent": 8197.960475,
+          "dense": 8144.961136
+        },
+        "KM4": {
+          "constrained": 7955.417073,
+          "independent": 8388.702156,
+          "revised": 8285.9721,
+          "revised_independent": 7981.35871,
+          "dense": 8256.152294
+        },
+        "KM5": {
+          "constrained": 7972.852506,
+          "independent": 8381.70043,
+          "revised": 8306.699269,
+          "revised_independent": 8310.247211,
+          "dense": 8283.545558
+        },
+        "L1M2": {
+          "constrained": 801.121725,
+          "independent": 957.348199,
+          "revised": 922.9231,
+          "revised_independent": 929.712537,
+          "dense": 896.14621
+        },
+        "L1M3": {
+          "constrained": 775.438734,
+          "independent": 951.293529,
+          "revised": 930.705725,
+          "revised_independent": 920.312857,
+          "dense": 901.884982
+        },
+        "L1M4": {
+          "constrained": 879.505722,
+          "independent": 1004.464753,
+          "revised": 1016.525205,
+          "revised_independent": 999.473801,
+          "dense": 1013.07614
+        },
+        "L1M5": {
+          "constrained": 896.941155,
+          "independent": 1003.687219,
+          "revised": 1037.252374,
+          "revised_independent": 1097.55591,
+          "dense": 1040.469404
+        },
+        "L1N3": {
+          "constrained": 2084.400017,
+          "independent": 907.673523,
+          "revised": 1323.196798,
+          "revised_independent": 1364.338596,
+          "dense": 1841.734146
+        },
+        "L2M1": {
+          "constrained": 534.488214,
+          "independent": 783.884739,
+          "revised": 724.593126,
+          "revised_independent": 729.377804,
+          "dense": 668.923282
+        },
+        "L2M4": {
+          "constrained": 665.89481,
+          "independent": 885.60904,
+          "revised": 848.882806,
+          "revised_independent": 847.164432,
+          "dense": 810.594671
+        },
+        "L2M5": {
+          "constrained": 683.330243,
+          "independent": 860.144748,
+          "revised": 869.609975,
+          "revised_independent": 25150.559067,
+          "dense": 837.987936
+        },
+        "L2N3": {
+          "constrained": 1870.789105,
+          "independent": 577.595796,
+          "revised": 1155.554399,
+          "revised_independent": 16524.035791,
+          "dense": 1639.252678
+        },
+        "L3M1": {
+          "constrained": 570.754282,
+          "independent": 778.906524,
+          "revised": 714.129187,
+          "revised_independent": 706.3625,
+          "dense": 638.654606
+        },
+        "L3M3": {
+          "constrained": 598.093889,
+          "independent": 506.33287,
+          "revised": 752.599387,
+          "revised_independent": 3815.054111,
+          "dense": 669.134839
+        },
+        "L3M4": {
+          "constrained": 702.160877,
+          "independent": 877.886889,
+          "revised": 838.418867,
+          "revised_independent": 837.968193,
+          "dense": 780.325996
+        },
+        "L3M5": {
+          "constrained": 719.59631,
+          "independent": 878.994372,
+          "revised": 859.146036,
+          "revised_independent": 860.973705,
+          "dense": 807.71926
+        }
+      }
+    },
+    "Zn": {
+      "x": 30,
+      "extrapolated": true,
+      "forecasts": {
+        "KL2": {
+          "constrained": 8500.232109,
+          "independent": 8673.530562,
+          "revised": 8597.556928,
+          "revised_independent": 8596.347999,
+          "dense": 8602.645841
+        },
+        "KL3": {
+          "constrained": 8488.947665,
+          "independent": 8690.775637,
+          "revised": 8616.002656,
+          "revised_independent": 8618.060159,
+          "dense": 8634.546265
+        },
+        "KM2": {
+          "constrained": 9314.03036,
+          "independent": 9636.618173,
+          "revised": 9520.678237,
+          "revised_independent": 9503.852645,
+          "dense": 9484.433966
+        },
+        "KM3": {
+          "constrained": 9299.165905,
+          "independent": 9643.611391,
+          "revised": 9528.088003,
+          "revised_independent": 9526.064303,
+          "dense": 9490.179621
+        },
+        "KM4": {
+          "constrained": 9402.466542,
+          "independent": 9698.57835,
+          "revised": 9621.036564,
+          "revised_independent": 9404.138437,
+          "dense": 9600.001383
+        },
+        "KM5": {
+          "constrained": 9415.449043,
+          "independent": 9693.181539,
+          "revised": 9636.782519,
+          "revised_independent": 9641.722192,
+          "dense": 9620.041948
+        },
+        "L1M2": {
+          "constrained": 1015.589118,
+          "independent": 1120.433973,
+          "revised": 1095.517534,
+          "revised_independent": 1100.50739,
+          "dense": 1077.562564
+        },
+        "L1M3": {
+          "constrained": 1000.724664,
+          "independent": 1116.96539,
+          "revised": 1102.9273,
+          "revised_independent": 1095.178105,
+          "dense": 1083.308219
+        },
+        "L1M4": {
+          "constrained": 1104.025301,
+          "independent": 1185.636432,
+          "revised": 1195.875861,
+          "revised_independent": 1183.523126,
+          "dense": 1193.12998
+        },
+        "L1M5": {
+          "constrained": 1117.007801,
+          "independent": 1185.084462,
+          "revised": 1211.621816,
+          "revised_independent": 1258.702632,
+          "dense": 1213.170545
+        },
+        "L1N3": {
+          "constrained": 2012.332465,
+          "independent": 1119.511377,
+          "revised": 1447.758007,
+          "revised_independent": 1479.771433,
+          "dense": 1832.102025
+        },
+        "L2M1": {
+          "constrained": 756.326689,
+          "independent": 924.993037,
+          "revised": 881.903354,
+          "revised_independent": 885.389931,
+          "dense": 844.454544
+        },
+        "L2M4": {
+          "constrained": 902.234434,
+          "independent": 1050.046988,
+          "revised": 1023.479637,
+          "revised_independent": 1022.281342,
+          "dense": 997.355542
+        },
+        "L2M5": {
+          "constrained": 915.216935,
+          "independent": 1026.79195,
+          "revised": 1039.225591,
+          "revised_independent": 21282.115716,
+          "dense": 1017.396107
+        },
+        "L2N3": {
+          "constrained": 1810.541599,
+          "independent": 796.054592,
+          "revised": 1275.361782,
+          "revised_independent": 14279.025297,
+          "dense": 1636.327587
+        },
+        "L3M1": {
+          "constrained": 767.611133,
+          "independent": 910.843611,
+          "revised": 863.457626,
+          "revised_independent": 857.833392,
+          "dense": 812.55412
+        },
+        "L3M3": {
+          "constrained": 810.218241,
+          "independent": 681.761474,
+          "revised": 912.085348,
+          "revised_independent": 3474.434479,
+          "dense": 855.633357
+        },
+        "L3M4": {
+          "constrained": 913.518878,
+          "independent": 1033.668758,
+          "revised": 1005.033909,
+          "revised_independent": 1004.577401,
+          "dense": 965.455118
+        },
+        "L3M5": {
+          "constrained": 926.501379,
+          "independent": 1034.529611,
+          "revised": 1020.779863,
+          "revised_independent": 1022.103487,
+          "dense": 985.495683
+        }
+      }
+    },
+    "Ge": {
+      "x": 32,
+      "extrapolated": true,
+      "forecasts": {
+        "KL2": {
+          "constrained": 9781.276953,
+          "independent": 9900.228504,
+          "revised": 9842.688783,
+          "revised_independent": 9841.820047,
+          "dense": 9845.511083
+        },
+        "KL3": {
+          "constrained": 9791.076244,
+          "independent": 9927.155784,
+          "revised": 9870.398918,
+          "revised_independent": 9871.822123,
+          "dense": 9881.993745
+        },
+        "KM2": {
+          "constrained": 10816.89125,
+          "independent": 11029.861318,
+          "revised": 10946.125046,
+          "revised_independent": 10934.176992,
+          "dense": 10922.405725
+        },
+        "KM3": {
+          "constrained": 10810.234175,
+          "independent": 11037.675622,
+          "revised": 10953.664196,
+          "revised_independent": 10951.944953,
+          "dense": 10928.651029
+        },
+        "KM4": {
+          "constrained": 10917.043446,
+          "independent": 11111.842642,
+          "revised": 11055.274185,
+          "revised_independent": 10907.592157,
+          "dense": 11040.995853
+        },
+        "KM5": {
+          "constrained": 10926.561227,
+          "independent": 11107.991449,
+          "revised": 11066.995128,
+          "revised_independent": 11072.501437,
+          "dense": 11055.332796
+        },
+        "L1M2": {
+          "constrained": 1232.731655,
+          "independent": 1300.061006,
+          "revised": 1282.825467,
+          "revised_independent": 1286.35258,
+          "dense": 1271.30318
+        },
+        "L1M3": {
+          "constrained": 1226.07458,
+          "independent": 1299.249863,
+          "revised": 1290.364616,
+          "revised_independent": 1284.769482,
+          "dense": 1277.548484
+        },
+        "L1M4": {
+          "constrained": 1332.883851,
+          "independent": 1383.353122,
+          "revised": 1391.974606,
+          "revised_independent": 1383.372859,
+          "dense": 1389.893307
+        },
+        "L1M5": {
+          "constrained": 1342.401632,
+          "independent": 1383.113756,
+          "revised": 1403.695548,
+          "revised_independent": 1439.671052,
+          "dense": 1404.23025
+        },
+        "L1N3": {
+          "constrained": 2014.295134,
+          "independent": 1350.84019,
+          "revised": 1604.767017,
+          "revised_independent": 1629.102627,
+          "dense": 1883.284284
+        },
+        "L2M1": {
+          "constrained": 973.060796,
+          "independent": 1082.293055,
+          "revised": 1052.291908,
+          "revised_independent": 1054.716822,
+          "dense": 1028.191399
+        },
+        "L2M4": {
+          "constrained": 1135.766493,
+          "independent": 1230.955332,
+          "revised": 1212.585402,
+          "revised_independent": 1211.797631,
+          "dense": 1195.48477
+        },
+        "L2M5": {
+          "constrained": 1145.284275,
+          "independent": 1209.895618,
+          "revised": 1224.306344,
+          "revised_independent": 17927.727735,
+          "dense": 1209.821713
+        },
+        "L2N3": {
+          "constrained": 1817.177776,
+          "independent": 1032.354754,
+          "revised": 1425.377814,
+          "revised_independent": 12330.975345,
+          "dense": 1688.875747
+        },
+        "L3M1": {
+          "constrained": 963.261504,
+          "independent": 1057.903734,
+          "revised": 1024.581773,
+          "revised_independent": 1020.686545,
+          "dense": 991.708737
+        },
+        "L3M3": {
+          "constrained": 1019.157931,
+          "independent": 870.287239,
+          "revised": 1083.265278,
+          "revised_independent": 3206.129676,
+          "dense": 1046.657284
+        },
+        "L3M4": {
+          "constrained": 1125.967202,
+          "independent": 1204.801022,
+          "revised": 1184.875267,
+          "revised_independent": 1184.441281,
+          "dense": 1159.002108
+        },
+        "L3M5": {
+          "constrained": 1135.484983,
+          "independent": 1205.550776,
+          "revised": 1196.596209,
+          "revised_independent": 1197.49937,
+          "dense": 1173.339051
+        }
+      }
+    },
+    "Se": {
+      "x": 34,
+      "extrapolated": true,
+      "forecasts": {
+        "KL2": {
+          "constrained": 11136.900854,
+          "independent": 11215.431109,
+          "revised": 11173.460769,
+          "revised_independent": 11172.848355,
+          "dense": 11174.842623
+        },
+        "KL3": {
+          "constrained": 11165.443965,
+          "independent": 11253.504712,
+          "revised": 11212.017721,
+          "revised_independent": 11212.93121,
+          "dense": 11218.816476
+        },
+        "KM2": {
+          "constrained": 12394.403145,
+          "independent": 12528.001402,
+          "revised": 12470.335553,
+          "revised_independent": 12462.279181,
+          "dense": 12455.630806
+        },
+        "KM3": {
+          "constrained": 12394.080498,
+          "independent": 12536.956728,
+          "revised": 12478.557056,
+          "revised_independent": 12477.232684,
+          "dense": 12462.899432
+        },
+        "KM4": {
+          "constrained": 12507.770253,
+          "independent": 12629.672411,
+          "revised": 12590.188826,
+          "revised_independent": 12495.591712,
+          "dense": 12580.974911
+        },
+        "KM5": {
+          "constrained": 12514.698236,
+          "independent": 12627.326342,
+          "revised": 12598.773639,
+          "revised_independent": 12604.230771,
+          "dense": 12591.034209
+        },
+        "L1M2": {
+          "constrained": 1455.734255,
+          "independent": 1496.478667,
+          "revised": 1485.281078,
+          "revised_independent": 1487.645966,
+          "dense": 1478.302478
+        },
+        "L1M3": {
+          "constrained": 1455.411609,
+          "independent": 1498.483535,
+          "revised": 1493.502581,
+          "revised_independent": 1489.623701,
+          "dense": 1485.571105
+        },
+        "L1M4": {
+          "constrained": 1569.101363,
+          "independent": 1597.958362,
+          "revised": 1605.134351,
+          "revised_independent": 1599.44641,
+          "dense": 1603.646584
+        },
+        "L1M5": {
+          "constrained": 1576.029347,
+          "independent": 1598.132936,
+          "revised": 1613.719164,
+          "revised_independent": 1640.512475,
+          "dense": 1613.705882
+        },
+        "L1N3": {
+          "constrained": 2082.626216,
+          "independent": 1602.041878,
+          "revised": 1793.499486,
+          "revised_independent": 1811.4775,
+          "dense": 1989.858988
+        },
+        "L2M1": {
+          "constrained": 1189.300071,
+          "independent": 1256.0198,
+          "revised": 1236.317899,
+          "revised_independent": 1237.896538,
+          "dense": 1221.696951
+        },
+        "L2M4": {
+          "constrained": 1370.869398,
+          "independent": 1428.66393,
+          "revised": 1416.728057,
+          "revised_independent": 1416.252848,
+          "dense": 1406.132288
+        },
+        "L2M5": {
+          "constrained": 1377.797382,
+          "independent": 1409.800932,
+          "revised": 1425.312869,
+          "revised_independent": 15051.901224,
+          "dense": 1416.191586
+        },
+        "L2N3": {
+          "constrained": 1884.394251,
+          "independent": 1286.893114,
+          "revised": 1605.093192,
+          "revised_independent": 10662.202368,
+          "dense": 1792.344692
+        },
+        "L3M1": {
+          "constrained": 1160.75696,
+          "independent": 1219.98621,
+          "revised": 1197.760948,
+          "revised_independent": 1195.224603,
+          "dense": 1177.723098
+        },
+        "L3M3": {
+          "constrained": 1228.636533,
+          "independent": 1071.938544,
+          "revised": 1266.539335,
+          "revised_independent": 3006.266102,
+          "dense": 1244.082956
+        },
+        "L3M4": {
+          "constrained": 1342.326288,
+          "independent": 1391.279236,
+          "revised": 1378.171105,
+          "revised_independent": 1377.782772,
+          "dense": 1362.158435
+        },
+        "L3M5": {
+          "constrained": 1349.254271,
+          "independent": 1392.066538,
+          "revised": 1386.755918,
+          "revised_independent": 1387.315191,
+          "dense": 1372.217733
+        }
+      }
+    },
+    "Rb": {
+      "x": 37,
+      "extrapolated": true,
+      "forecasts": {
+        "KL2": {
+          "constrained": 13318.270296,
+          "independent": 13356.089985,
+          "revised": 13332.501309,
+          "revised_independent": 13332.144063,
+          "dense": 13332.774902
+        },
+        "KL3": {
+          "constrained": 13373.459337,
+          "independent": 13414.409226,
+          "revised": 13391.013784,
+          "revised_independent": 13391.369595,
+          "dense": 13393.534644
+        },
+        "KM2": {
+          "constrained": 14917.119182,
+          "independent": 14974.367258,
+          "revised": 14945.602813,
+          "revised_independent": 14941.785921,
+          "dense": 14939.449784
+        },
+        "KM3": {
+          "constrained": 14924.141102,
+          "independent": 14985.830037,
+          "revised": 14956.010676,
+          "revised_independent": 14955.353795,
+          "dense": 14949.333247
+        },
+        "KM4": {
+          "constrained": 15052.835672,
+          "independent": 15105.23116,
+          "revised": 15084.854599,
+          "revised_independent": 15044.681282,
+          "dense": 15080.718405
+        },
+        "KM5": {
+          "constrained": 15057.303916,
+          "independent": 15105.110825,
+          "revised": 15090.257685,
+          "revised_independent": 15094.90935,
+          "dense": 15086.609361
+        },
+        "L1M2": {
+          "constrained": 1807.110864,
+          "independent": 1823.170845,
+          "revised": 1818.364416,
+          "revised_independent": 1819.470842,
+          "dense": 1815.575192
+        },
+        "L1M3": {
+          "constrained": 1814.132784,
+          "independent": 1829.901045,
+          "revised": 1828.772279,
+          "revised_independent": 1826.759548,
+          "dense": 1825.458655
+        },
+        "L1M4": {
+          "constrained": 1942.827355,
+          "independent": 1952.335768,
+          "revised": 1957.616201,
+          "revised_independent": 1954.967399,
+          "dense": 1956.843813
+        },
+        "L1M5": {
+          "constrained": 1947.295599,
+          "independent": 1953.35469,
+          "revised": 1963.019288,
+          "revised_independent": 1979.221105,
+          "dense": 1962.734769
+        },
+        "L1N3": {
+          "constrained": 2294.966838,
+          "independent": 2016.999325,
+          "revised": 2134.569772,
+          "revised_independent": 2145.201902,
+          "dense": 2243.176875
+        },
+        "L2M1": {
+          "constrained": 1521.240372,
+          "independent": 1547.959693,
+          "revised": 1539.194623,
+          "revised_independent": 1539.861012,
+          "dense": 1533.381555
+        },
+        "L2M4": {
+          "constrained": 1734.565377,
+          "independent": 1757.49882,
+          "revised": 1752.35329,
+          "revised_independent": 1752.188644,
+          "dense": 1747.943503
+        },
+        "L2M5": {
+          "constrained": 1739.033621,
+          "independent": 1741.969343,
+          "revised": 1757.756376,
+          "revised_independent": 11557.674299,
+          "dense": 1753.834459
+        },
+        "L2N3": {
+          "constrained": 2086.70486,
+          "independent": 1703.825434,
+          "revised": 1929.30686,
+          "revised_independent": 8643.853472,
+          "dense": 2034.276565
+        },
+        "L3M1": {
+          "constrained": 1466.051331,
+          "independent": 1491.041337,
+          "revised": 1480.682148,
+          "revised_independent": 1479.584574,
+          "dense": 1472.621813
+        },
+        "L3M3": {
+          "constrained": 1550.681765,
+          "independent": 1399.092263,
+          "revised": 1564.996892,
+          "revised_independent": 2826.285854,
+          "dense": 1555.798603
+        },
+        "L3M4": {
+          "constrained": 1679.376335,
+          "independent": 1699.759815,
+          "revised": 1693.840815,
+          "revised_independent": 1693.553073,
+          "dense": 1687.183761
+        },
+        "L3M5": {
+          "constrained": 1683.844579,
+          "independent": 1700.912831,
+          "revised": 1699.243901,
+          "revised_independent": 1699.415523,
+          "dense": 1693.074717
+        }
+      }
+    },
+    "Sr": {
+      "x": 38,
+      "extrapolated": true,
+      "forecasts": {
+        "KL2": {
+          "constrained": 14086.485669,
+          "independent": 14114.867606,
+          "revised": 14096.180096,
+          "revised_independent": 14095.879587,
+          "dense": 14096.274617
+        },
+        "KL3": {
+          "constrained": 14150.746553,
+          "independent": 14181.065268,
+          "revised": 14162.504727,
+          "revised_independent": 14162.72372,
+          "dense": 14164.167122
+        },
+        "KM2": {
+          "constrained": 15803.020546,
+          "independent": 15843.531287,
+          "revised": 15821.983236,
+          "revised_independent": 15819.209671,
+          "dense": 15817.669614
+        },
+        "KM3": {
+          "constrained": 15812.178868,
+          "independent": 15856.089717,
+          "revised": 15833.462084,
+          "revised_independent": 15833.027657,
+          "dense": 15828.741043
+        },
+        "KM4": {
+          "constrained": 15946.811361,
+          "independent": 15984.102982,
+          "revised": 15968.541679,
+          "revised_independent": 15940.900219,
+          "dense": 15965.559961
+        },
+        "KM5": {
+          "constrained": 15950.796652,
+          "independent": 15984.726713,
+          "revised": 15973.258165,
+          "revised_independent": 15977.534003,
+          "dense": 15970.575608
+        },
+        "L1M2": {
+          "constrained": 1929.886402,
+          "independent": 1940.760672,
+          "revised": 1937.469411,
+          "revised_independent": 1938.268022,
+          "dense": 1935.552397
+        },
+        "L1M3": {
+          "constrained": 1939.044724,
+          "independent": 1949.249185,
+          "revised": 1948.948259,
+          "revised_independent": 1947.394115,
+          "dense": 1946.623826
+        },
+        "L1M4": {
+          "constrained": 2073.677218,
+          "independent": 2079.315167,
+          "revised": 2084.027854,
+          "revised_independent": 2082.090188,
+          "dense": 2083.442744
+        },
+        "L1M5": {
+          "constrained": 2077.662509,
+          "independent": 2080.683238,
+          "revised": 2088.74434,
+          "revised_independent": 2102.168105,
+          "dense": 2088.458391
+        },
+        "L1N3": {
+          "constrained": 2392.110674,
+          "independent": 2165.709959,
+          "revised": 2263.392939,
+          "revised_independent": 2272.095951,
+          "dense": 2350.437435
+        },
+        "L2M1": {
+          "constrained": 1635.56869,
+          "independent": 1653.766361,
+          "revised": 1647.607649,
+          "revised_independent": 1648.054452,
+          "dense": 1643.642795
+        },
+        "L2M4": {
+          "constrained": 1860.325693,
+          "independent": 1875.903598,
+          "revised": 1872.361582,
+          "revised_independent": 1872.264019,
+          "dense": 1869.285344
+        },
+        "L2M5": {
+          "constrained": 1864.310984,
+          "independent": 1861.504247,
+          "revised": 1877.078069,
+          "revised_independent": 10593.753288,
+          "dense": 1874.300992
+        },
+        "L2N3": {
+          "constrained": 2178.759149,
+          "independent": 1852.39479,
+          "revised": 2051.726667,
+          "revised_independent": 8091.485221,
+          "dense": 2136.280035
+        },
+        "L3M1": {
+          "constrained": 1571.307805,
+          "independent": 1588.784257,
+          "revised": 1581.283019,
+          "revised_independent": 1580.526492,
+          "dense": 1575.75029
+        },
+        "L3M3": {
+          "constrained": 1661.432314,
+          "independent": 1514.740085,
+          "revised": 1670.957357,
+          "revised_independent": 2796.298232,
+          "dense": 1664.573921
+        },
+        "L3M4": {
+          "constrained": 1796.064808,
+          "independent": 1810.254352,
+          "revised": 1806.036952,
+          "revised_independent": 1805.788796,
+          "dense": 1801.392839
+        },
+        "L3M5": {
+          "constrained": 1800.050099,
+          "independent": 1811.619226,
+          "revised": 1810.753438,
+          "revised_independent": 1810.826511,
+          "dense": 1806.408486
+        }
+      }
+    },
+    "Y": {
+      "x": 39,
+      "extrapolated": true,
+      "forecasts": {
+        "KL2": {
+          "constrained": 14875.866365,
+          "independent": 14896.461172,
+          "revised": 14882.106256,
+          "revised_independent": 14881.850789,
+          "dense": 14882.086723
+        },
+        "KL3": {
+          "constrained": 14949.509925,
+          "independent": 14971.185501,
+          "revised": 14956.902314,
+          "revised_independent": 14957.006499,
+          "dense": 14957.91741
+        },
+        "KM2": {
+          "constrained": 16712.627407,
+          "independent": 16739.813599,
+          "revised": 16724.401372,
+          "revised_independent": 16722.509172,
+          "dense": 16721.534073
+        },
+        "KM3": {
+          "constrained": 16723.861187,
+          "independent": 16753.61851,
+          "revised": 16737.136974,
+          "revised_independent": 16736.91727,
+          "dense": 16733.965619
+        },
+        "KM4": {
+          "constrained": 16864.789799,
+          "independent": 16890.111357,
+          "revised": 16878.667852,
+          "revised_independent": 16861.197417,
+          "dense": 16876.621491
+        },
+        "KM5": {
+          "constrained": 16868.444859,
+          "independent": 16891.484922,
+          "revised": 16882.871838,
+          "revised_independent": 16886.750941,
+          "dense": 16880.987437
+        },
+        "L1M2": {
+          "constrained": 2055.903195,
+          "independent": 2062.758935,
+          "revised": 2060.714968,
+          "revised_independent": 2061.25443,
+          "dense": 2059.470247
+        },
+        "L1M3": {
+          "constrained": 2067.136976,
+          "independent": 2073.119125,
+          "revised": 2073.45057,
+          "revised_independent": 2072.283664,
+          "dense": 2071.901793
+        },
+        "L1M4": {
+          "constrained": 2208.065588,
+          "independent": 2210.807081,
+          "revised": 2214.981448,
+          "revised_independent": 2213.625486,
+          "dense": 2214.557666
+        },
+        "L1M5": {
+          "constrained": 2211.720648,
+          "independent": 2212.561715,
+          "revised": 2219.185434,
+          "revised_independent": 2230.167921,
+          "dense": 2218.923611
+        },
+        "L1N3": {
+          "constrained": 2501.355545,
+          "independent": 2319.711627,
+          "revised": 2399.655133,
+          "revised_independent": 2406.662193,
+          "dense": 2468.329418
+        },
+        "L2M1": {
+          "constrained": 1752.336102,
+          "independent": 1763.878349,
+          "revised": 1759.873985,
+          "revised_independent": 1760.138964,
+          "dense": 1757.339456
+        },
+        "L2M4": {
+          "constrained": 1988.923434,
+          "independent": 1998.787252,
+          "revised": 1996.561597,
+          "revised_independent": 1996.515273,
+          "dense": 1994.534768
+        },
+        "L2M5": {
+          "constrained": 1992.578494,
+          "independent": 1985.531324,
+          "revised": 2000.765582,
+          "revised_independent": 9722.91804,
+          "dense": 1998.900714
+        },
+        "L2N3": {
+          "constrained": 2282.213391,
+          "independent": 2005.859117,
+          "revised": 2181.235282,
+          "revised_independent": 7595.645849,
+          "dense": 2248.306521
+        },
+        "L3M1": {
+          "constrained": 1678.692542,
+          "independent": 1690.197661,
+          "revised": 1685.077927,
+          "revised_independent": 1684.601917,
+          "dense": 1681.508769
+        },
+        "L3M3": {
+          "constrained": 1774.351262,
+          "independent": 1633.693279,
+          "revised": 1780.23466,
+          "revised_independent": 2780.506399,
+          "dense": 1776.048209
+        },
+        "L3M4": {
+          "constrained": 1915.279874,
+          "independent": 1924.581618,
+          "revised": 1921.765539,
+          "revised_independent": 1921.558985,
+          "dense": 1918.704082
+        },
+        "L3M5": {
+          "constrained": 1918.934934,
+          "independent": 1926.206598,
+          "revised": 1925.969524,
+          "revised_independent": 1925.957925,
+          "dense": 1923.070027
+        }
+      }
+    },
+    "Nb": {
+      "x": 41,
+      "extrapolated": true,
+      "forecasts": {
+        "KL2": {
+          "constrained": 16519.475669,
+          "independent": 16528.611967,
+          "revised": 16521.328964,
+          "revised_independent": 16521.134096,
+          "dense": 16521.219702
+        },
+        "KL3": {
+          "constrained": 16613.281656,
+          "independent": 16622.545402,
+          "revised": 16615.248512,
+          "revised_independent": 16615.183119,
+          "dense": 16615.460328
+        },
+        "KM2": {
+          "constrained": 18605.523935,
+          "independent": 18614.401655,
+          "revised": 18608.327714,
+          "revised_independent": 18607.765825,
+          "dense": 18607.402842
+        },
+        "KM3": {
+          "constrained": 18620.922722,
+          "independent": 18631.204995,
+          "revised": 18624.172677,
+          "revised_independent": 18624.342607,
+          "dense": 18623.109683
+        },
+        "KM4": {
+          "constrained": 18775.298324,
+          "independent": 18784.281969,
+          "revised": 18779.175652,
+          "revised_independent": 18775.973471,
+          "dense": 18778.44899
+        },
+        "KM5": {
+          "constrained": 18778.718254,
+          "independent": 18787.184395,
+          "revised": 18782.847359,
+          "revised_independent": 18785.938438,
+          "dense": 18782.12616
+        },
+        "L1M2": {
+          "constrained": 2318.525401,
+          "independent": 2320.138393,
+          "revised": 2319.879384,
+          "revised_independent": 2320.029905,
+          "dense": 2319.504327
+        },
+        "L1M3": {
+          "constrained": 2333.924188,
+          "independent": 2334.637154,
+          "revised": 2335.724347,
+          "revised_independent": 2335.142127,
+          "dense": 2335.211168
+        },
+        "L1M4": {
+          "constrained": 2488.29979,
+          "independent": 2487.545597,
+          "revised": 2490.727322,
+          "revised_independent": 2490.196147,
+          "dense": 2490.550475
+        },
+        "L1M5": {
+          "constrained": 2491.71972,
+          "independent": 2490.194642,
+          "revised": 2494.39903,
+          "revised_independent": 2501.416557,
+          "dense": 2494.227645
+        },
+        "L1N3": {
+          "constrained": 2753.867167,
+          "independent": 2643.829466,
+          "revised": 2694.214044,
+          "revised_independent": 2698.466059,
+          "dense": 2734.355508
+        },
+        "L2M1": {
+          "constrained": 1994.424269,
+          "independent": 1997.166832,
+          "revised": 1996.274105,
+          "revised_independent": 1996.277993,
+          "dense": 1995.600494
+        },
+        "L2M4": {
+          "constrained": 2255.822655,
+          "independent": 2258.199688,
+          "revised": 2257.846688,
+          "revised_independent": 2257.860912,
+          "dense": 2257.229288
+        },
+        "L2M5": {
+          "constrained": 2259.242586,
+          "independent": 2247.280187,
+          "revised": 2261.518396,
+          "revised_independent": 8243.143222,
+          "dense": 2260.906458
+        },
+        "L2N3": {
+          "constrained": 2521.390032,
+          "independent": 2327.723513,
+          "revised": 2461.33341,
+          "revised_independent": 6764.799598,
+          "dense": 2501.034321
+        },
+        "L3M1": {
+          "constrained": 1900.618281,
+          "independent": 1903.97228,
+          "revised": 1902.354557,
+          "revised_independent": 1902.278471,
+          "dense": 1901.359868
+        },
+        "L3M3": {
+          "constrained": 2007.641066,
+          "independent": 1881.533719,
+          "revised": 2008.924165,
+          "revised_independent": 2789.588491,
+          "dense": 2007.649355
+        },
+        "L3M4": {
+          "constrained": 2162.016668,
+          "independent": 2164.73153,
+          "revised": 2163.92714,
+          "revised_independent": 2163.807514,
+          "dense": 2162.988662
+        },
+        "L3M5": {
+          "constrained": 2165.436598,
+          "independent": 2167.02976,
+          "revised": 2167.598848,
+          "revised_independent": 2167.456088,
+          "dense": 2166.665831
+        }
+      }
+    }
+  }
+}
