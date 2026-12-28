@@ -5,6 +5,14 @@
 > below without first locating the cited certificate. `H` stays OPEN until a certified
 > uniqueness/obstruction; shared finite invariants do **not** identify a universal H.
 
+## 28 Dec 2026 · External application of the H planner
+
+[Result and exact checks](../../scripts/h-reconstruction/results/deck-prime-bridge/NETWORK-RESULT.md) · [Frozen plans](../../scripts/h-reconstruction/results/deck-prime-bridge/NETWORK-PROTOCOL.md) · [Inputs](../H-OPERATIONS.md)
+
+* Run `h demo network`, `h demo network-audit` and `verify h-network` in Sextant. Training on 2006, 2010 and 2014 CODATA decimal columns recovered all 56 directed endpoint assignments up to renaming and reversal. A surplus relation gives label 46 = label 28 squared, the known mass–energy conversion in these units.
+* In each later edition (2018 and 2022), seven inputs gave 49 compatible withheld ranges. Assuming the extra relation, six inputs gave 50. All four tables of observations and predictions passed joint interval checks. All 56 separate factor-of-ten transcription faults in 2022 copies were localized.
+* This is an external data test of the H algorithms. The conversions share physical definitions. The marked-group three-row and order measurements remain outstanding. No universal H or new physics follows from this benchmark.
+
 ## 28 Dec 2026 · Discover relations and resolve the six-reading ambiguity
 
 [Proof and replay](../../scripts/h-reconstruction/results/deck-prime-bridge/RELATION-DISCOVERY.md) · [Sextant inputs](../H-OPERATIONS.md) · [Cross-group example](../examples/h-transfer.json)
