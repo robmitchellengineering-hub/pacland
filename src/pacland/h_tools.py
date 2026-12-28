@@ -247,6 +247,15 @@ def run(task, payload):
     if task in PRIME_DEMOS:
         from .h_primes import run as prime_run
         return prime_run(task, payload)
+    if task=="prime2-lattice":
+        from .h_two_adic_lattice import deck_report
+        return deck_report(**payload)
+    if task=="prime2-augmentation":
+        from .h_two_adic_lattice import augmentation_tower
+        return augmentation_tower(**payload)
+    if task=="prime2-decode":
+        from .h_two_adic_lattice import decode_quotient
+        return decode_quotient(**payload)
     if task=="fibre-gluing":
         from .h_fibre_gluing import observe_fibres
         return observe_fibres(**payload)
@@ -407,6 +416,9 @@ def spectrum_demo(task):
 
 DEMOS = {
     **PRIME_DEMOS,
+    "prime2-lattice":{"precision":8},
+    "prime2-augmentation":{"generators":[[[-1,0],[0,1]],[[1,0],[0,-1]]],"precision":4},
+    "prime2-decode":{"bits":[1,0,1,0]},
     "deck-gluing":{"arity":2,"identify":True},
     "fibre-gluing":{"variables":["a","b","c"],"scopes":[["a","b"],["b","c"],["a","c"]],
         "candidates":{
