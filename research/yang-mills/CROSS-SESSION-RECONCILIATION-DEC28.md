@@ -111,3 +111,26 @@ are the finite pieces; the OPEN step is the *uniform frame bound* `Σ_j ‖(I−
 the actual interacting conditional expectations (not the one-link marginal).
 
 Both residuals are paper-level; neither is claimed proved. They are the two things to work next.
+
+## Round 5 — the finite scalar machinery is 0-sorry at a46922f4 (43 theorems)
+
+`a46922f4:pacland-proof/PaclandProof/QM/WilsonEstimate.lean` (namespace `QM.WilsonReturns`) has 43
+theorem/lemma declarations with **0 `sorry`/`admit`/`axiom`** in source, checked by
+`CheckWilsonEstimate.lean` (`#print axioms` for each). This is the finite machinery behind the
+21-declaration checker through (44): `fold_double`, `coeff_second`, `response_second`, `middle_power`,
+`wide_scalar`, `choose_window`, `response_inverse_square` (periodic); `row_chord`/`row_overlap`/
+`cancel_spatial`/`coupled_form` (local comparison); `block_slope`/`block_clock`/`band_wide`/
+`ordered_band_heat`/`ordered_band_quadratic` (cylinder); `vacuum_step`/`vacuum_truncate` (vacuum);
+`descent_same_coupling`/`flat_kernel_error`/`reset_summation`/`weighted_reset_tail` (coupling);
+`cover_row_product`/`cover_diagonal`/`cover_rate`/`flat_reset_balance`/`early_flat_tail` (cover);
+`flat_cluster`/`cluster_price`/`neighbour_predictor`/`cylinder_deficit`/`cylinder_clock`/`thermal_input`
+(the two residuals' finite pieces).
+
+So the FINITE pieces of residuals A and B are **already 0-sorry**. The remaining work is purely the
+ANALYTIC step in each: (A) the signed difference of cluster values ACROSS the two periods' histories,
+and (B) the uniform frame bound `Σ_j ‖(I−Q_j)F_n‖² ≥ Γ(a)‖F_n‖²` on the ACTUAL interacting conditional
+expectations. Neither is a missing finite scalar lemma.
+
+**Branch reconciliation needed:** `WilsonEstimate.lean` (43 theorems) lives on the `a46922f4` commit,
+not in this worktree; it must be merged with the transport (`suN_transport`, this branch) + certificate
++ gap (PACLAND main) + existence (OpenAI) into the single integration.
