@@ -58,6 +58,7 @@ import PaclandProof.HeckeCoercivity
 import PaclandProof.PrimeNormQuaternion
 import PaclandProof.BinaryMixedLie
 import PaclandProof.BinaryQuadraticBasis
+import PaclandProof.BinaryOverlap
 import PaclandProof.MixedWordReconstruction
 import PaclandProof.BocksteinObstruction
 import PaclandProof.ExcursionComparison
