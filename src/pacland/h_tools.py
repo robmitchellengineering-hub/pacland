@@ -242,6 +242,9 @@ def run(task, payload):
     """The same JSON protocol is available from Python, files and stdin."""
     if not isinstance(payload,dict):
         raise ValueError("expected a JSON object")
+    if task=="discover":
+        from .h_discovery import discover
+        return discover(**payload)
     if task=="recover":
         return recover(payload)
     from .h_gate import gate
@@ -263,6 +266,13 @@ def worker(task,payload):
 
 
 DEMOS = {
+    "discover":{"kind":"affine","labels":[1,2,3,4,5,6],
+                "examples":[
+                    {"1":[2,3],"2":[3,-2],"3":[5,1],"4":[6,-1],"5":[15,1],"6":[30,5]},
+                    {"1":[3,4],"2":[4,1],"3":[2,-3],"4":[12,7],"5":[8,-11],"6":[24,-29]},
+                    {"1":[5,1],"2":[2,4],"3":[3,7],"4":[10,21],"5":[6,18],"6":[30,91]}],
+                "observed":{"1":[4,3],"2":[2,-1],"3":[5,6]},
+                "validation":{"4":[8,-1],"5":[10,11],"6":[40,47]}},
     "recover":{"presentation":0,
                "readings":{"1":[-1,2,-2,2],"4":[595,354,174,-354],
                            "6":[31,50,10,14],"7":[9,0,-8,-12],"11":[-7,20,20,16],
@@ -295,8 +305,8 @@ DEMOS = {
 
 def main(argv):
     parser = argparse.ArgumentParser(prog="sextant h",description=__doc__,
-        epilog="Start with 'h demo recover' for a five-presentation reconstruction or 'h demo solve' "
-               "for a property query. Every demo includes a reusable input object. "
+        epilog="Start with 'h demo discover' to learn relations or 'h demo recover' "
+               "for a five-presentation reconstruction. Every demo includes a reusable input object. "
                "See docs/H-OPERATIONS.md.")
     parser.add_argument("task",choices=["demo",*DEMOS])
     parser.add_argument("source",nargs="?",help="JSON file or - for stdin. For demo, name an operation.")
