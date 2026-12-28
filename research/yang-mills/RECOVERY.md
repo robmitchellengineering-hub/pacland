@@ -1088,3 +1088,8 @@ Parent `f6ca635bb504f2785be54e8dd4cb864880903f84`
 - **Resume** Read the end of INTERACTING-ESTIMATE.md. Test conditional angle bounds on the time sums and a direct estimate of the rectangular trace at (71).
 
 Monitored files `research/yang-mills/RECOVERY.md`, `docs/TOWER-INDEX.md`, `docs/PROOF-MAP.md`, `docs/CLAY-REVERSE-AUDIT.md`, `docs/INTEGRATED-PAPER-SOURCES.md`, `docs/YANG-MILLS-INTEGRATED.tex`, `docs/YANG-MILLS-INTEGRATED.pdf`.
+
+
+## 2026-12-28 — Connect ordered return Gram margins to both PhaseGap endpoints
+Parent a46922f4e12c5f1dd30d227b6fdb65dee105d6a4.
+Added conditional Lean source and axiom probes. Derived drop continuity from raw reading continuity and differenced the two ordered limits. No Lean executable in this environment. Next run lake build PaclandProof.QM.OrderedReturns and lake env lean CheckOrderedReturns.lean in pacland-proof. Actual Wilson margin and witness identification remain open.
