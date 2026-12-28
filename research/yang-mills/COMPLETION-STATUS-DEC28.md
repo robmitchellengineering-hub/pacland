@@ -157,3 +157,20 @@ The concrete instantiation of `cluster_expansion_spectral_gap` now has every inp
 Remaining: (a) the size-class reindexing `Finset ι (connected S)` → `ℕ (cluster size n)` + the animal
 bound's `2n`/`(Δ+1)^(2(n−1))` absorption into a clean `Dⁿ`; (b) the normalized partition control on the
 actual Wilson measure. Both are substantial Lean work, unproved.
+
+## Round 45 — new direction from the other session (H-SOURCE-PLAN-DEC29)
+
+Integrated commits `59f7f863` (rooted decay: `QM.rooted_support_tail` + `QM.heat_cap_comparison`) and
+`402c5c99` (H source plan + exact Z₂ cube control). Reproduced the cube control exactly (diff clean):
+the Z₂ Wilson cube's cancellation gives up to 409× improvement in the absolute-coefficient sum vs the
+covariance; marked-faces-always-active reduces the ratio to 1.
+
+New priority (H-SOURCE-PLAN-DEC29.md): the **normalized signed Wilson source expansion**, not the weaker
+abstract animal bounds. Steps: (1) support identity (Möbius inversion) — DELEGATED to subagent 28228b68
+as `SourceMobius.lean` (`mobius_sum_powerset`, `source_mobius_reassemble`, `source_mobius_freeze`,
+`source_mobius_freeze_l1`); (2) SU(2) direct link integral vs transfer reading; (3) H rational checks;
+(4) per-size absolute-sum bound → `rooted_support_tail` → `WordDecay.spectrum_of_word_readings`.
+
+Note: the exact first eigenvalue `λ₁ = e^(−mβ)` is NOT needed — a strictly positive spectral exclusion
+interval (`λ₁ < 1`) suffices. The hH discharge has a factor-two counterexample (HeatCapCheck.lean:
+`heat_cap_order_witness`), repaired conditionally by `QM.heat_cap_comparison` (b/2 factor).
