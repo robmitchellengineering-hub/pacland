@@ -74,3 +74,40 @@ paper-level residuals: the **signed short cluster difference** (equations 54, 66
 observable comparison** ((27)'s collective part). These are the two things to prove — NOT the transport,
 NOT the swap, NOT a new gap. The transport `suN_mulEquiv` (my O1) and the replica `hpreserve`/`hpinv` are
 both now confirmed off the critical path.
+
+## Round 4 — exact quantified propositions for the two residuals (the §7 gate-closers)
+
+### Residual A — the signed short cluster difference (eqs 54, 66, 67)
+
+**Exact proposition to close it** (with `p`, `q` the two periods, `i ≥ h` the blocked level, `d_i` the
+blocking ratio, `leaflet`/`fringe`/`activity` the flat-cluster labels):
+
+```
+∃ C, ∀ ε, ∃ h₀, ∀ h ≥ h₀:
+  | Σ_{leaflets L at level ≥ h} ( clusterValue_p(L) − clusterValue_q(L) ) | ≤ ε
+  where clusterValue is the flat_cluster value (single differentiated position, flat two-jet, short
+  cutoff 2 log d_i), the sum over the finite inner grouped cluster tuples (66), joint cutoff (67).
+```
+
+The source lemmas (already pinned in INTERACTING-ESTIMATE.md) that supply most of this: `flat_cluster`,
+`Cadre/Tassel.collective`, `Armada.applies`, `Octet.postage`, `Mark.Alliance.furrow`, `Song.reconnects`,
+`Jets.flat_critical`. The OPEN step is the *signed difference across the two periods' histories* — "a
+small union alone gives no bound on the difference; check the dependence in leaflet, fringe and the
+incoming activity labels."
+
+### Residual B — the collective observable comparison ((27)'s collective part)
+
+**Exact proposition to close it** (with `Q_j` the conditional-expectation projections of the parallel
+six-colour refresh, `F_n = Σ_{j=1}^n f(X_j)` the centered time sums, `x = eigenvalue < 1`):
+
+```
+∃ Γ : ℝ⁺ → ℝ⁺, Γ(a) > 0, such that uniformly in n and spatial volume:
+  Σ_j ‖(I − Q_j) F_n‖² ≥ Γ(a) ‖F_n‖²
+⟹  γ (1+x)/(1−x) ≤ h_c (1−x²)/(1+x²)  ⟹  x ≤ 1 − aM  ⟹  mass ≥ M
+```
+
+The scalar Lean statements `neighbour_predictor`, `cylinder_deficit`, `cylinder_clock`, `thermal_input`
+are the finite pieces; the OPEN step is the *uniform frame bound* `Σ_j ‖(I−Q_j)F_n‖² ≥ Γ(a)‖F_n‖²` on
+the actual interacting conditional expectations (not the one-link marginal).
+
+Both residuals are paper-level; neither is claimed proved. They are the two things to work next.
