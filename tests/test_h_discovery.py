@@ -123,3 +123,64 @@ class DiscoveryTests(unittest.TestCase):
         self.assertEqual(p.returncode,0,p.stderr)
         self.assertEqual(json.loads(p.stdout)["result"]["validation"]["status"],"matched")
         self.assertIn("[REPLAYED]",sextant.verify("h-discovery"))
+
+    def test_transfer_file_and_negative_control(self):
+        path = ROOT/"docs/examples/h-transfer.json"
+        data = json.loads(path.read_text())
+        result = run("discover",data)
+        self.assertEqual(result["predictions"],data["validation"])
+        self.assertEqual(result["validation"]["tested"],18)
+        self.assertEqual(len(result["excluded"]),4)
+        del data["binary_characters"]
+        result = run("discover",data)
+        self.assertEqual(result["status"],"inconsistent")
+        self.assertEqual(result["predictions"],{})
+        self.assertEqual(result["validation"]["status"],"not_scored")
+
+    def test_binary_ambiguity(self):
+        data = json.loads((ROOT/"docs/examples/h-transfer.json").read_text())
+        del data["observed"]["5"]
+        del data["validation"]
+        r = run("discover",data)
+        self.assertEqual(r["plan"]["binary_ambiguity_basis"],[[5,7,25]])
+        self.assertEqual(r["plan"]["measure"],[5])
+
+    def test_six_sign(self):
+        data = deepcopy(DEMOS["six"])
+        trace = data.pop("trace")
+        r = run("six",data)
+        self.assertEqual(r["status"],"ambiguous")
+        self.assertEqual(r["trace_word"],[5])
+        self.assertEqual(r["linear_rank"],11)
+        self.assertEqual(len(r["alternatives"]),2)
+        r = run("six",dict(data,trace=trace,all_images=True))
+        self.assertEqual(r["images"]["0"]["5"],[-1,-58,14,14])
+        self.assertEqual(len(r["images"]),5)
+        wrong = run("six",dict(data,trace={"word":[5],"sign":0}))
+        self.assertEqual(wrong["status"],"inconsistent")
+        self.assertIn("[REPLAYED]",sextant.verify("h-six-sign"))
+
+    def test_six_degenerate_and_zero_traces(self):
+        one,minus,i = [1,0,0,0],[-1,0,0,0],[0,1,0,0]
+        def case(row):
+            return {"readings":dict(zip(("1","15","4","10","2","6"),row))}
+        data = case([minus,i,minus,one,one,minus])
+        r = run("six",data)
+        self.assertEqual(r["status"],"more_data_needed")
+        self.assertEqual(r["kernel_dimension"],3)
+        self.assertEqual(r["full_reading_label"],5)
+        self.assertEqual(run("six",dict(data,seventh=one))["status"],"recovered")
+        data = case([minus,minus,i,minus,minus,minus])
+        r = run("six",dict(data,trace={"word":[5],"sign":0}))
+        self.assertEqual(r["status"],"ambiguous")
+        self.assertEqual(r["trace_word"],[5,4])
+        self.assertEqual(run("six",dict(data,trace={"word":[5,4],"sign":-1}))["images"]["0"]["5"],i)
+        self.assertEqual(run("six",dict(data,seventh=one))["status"],"inconsistent")
+
+    def test_six_invalid_and_missing(self):
+        self.assertEqual(len(run("six",{})["missing"]),6)
+        for patch in ({"presentation":False},{"readings":{"5":[1,0,0,0]}},
+                      {"seventh":[1,0,0,0]}, {"trace":{"word":[6],"sign":1}},
+                      {"trace":{"word":[5,7],"sign":1}},{"trace":{"word":[5],"sign":True}}):
+            with self.assertRaises(ValueError):
+                run("six",{**DEMOS["six"],**patch})
