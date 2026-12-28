@@ -111,3 +111,15 @@ Landed `0 sorry`: `QM.geometric_tail_sum` (`ClusterDecay.lean`, commit `2f5cc0a5
 
 This composition is the *abstract* half; the **substantial** half is still the concrete instantiation of
 `cluster_expansion_spectral_gap` on the actual coupled Wilson graph + normalized partition control.
+
+## Round 35 — `mul_le_mul` exact signature + `gcongr` suggestion (for landing animal_cluster_decay)
+
+Confirmed from Mathlib source: `alias mul_le_mul := mul_le_mul_of_nonneg'`, and
+`mul_le_mul_of_nonneg' (h₁ : a ≤ b) (h₂ : c ≤ d) (c0 : 0 ≤ c) (b0 : 0 ≤ b) : a * c ≤ b * d`
+(`Mathlib/Algebra/Order/GroupWithZero/Defs.lean:315`). So the pointwise bound is:
+`mul_le_mul (hcount n) (hw n) (abs_nonneg (w n)) (pow_nonneg hD n)`.
+The residual "Type mismatch" there is best sidestepped with `gcongr` (general monotonicity congruence):
+`_ ≤ D ^ n * (C * q ^ n) := by gcongr` (with `abs_nonneg`/`pow_nonneg` discharged by `positivity`).
+The `whnf` heartbeat timeout (line 41 final step) persists even with `simpa [div_eq_mul_inv] using htail`
+and `set_option maxHeartbeats 1000000`, so the final `_ = C·(Dq)^(d+1)/(1−Dq)` needs `change`/`rfl`-style
+closing rather than `field_simp`/`ring`/`simpa`. `QM.geometric_tail_sum` remains `0 sorry` (`2f5cc0a5`).
