@@ -11,6 +11,7 @@ condition, and the components meeting a support.
 -/
 
 open scoped Classical
+open MeasureTheory
 noncomputable section
 
 namespace QM.SunReplica
@@ -170,7 +171,25 @@ lemma markNoChain_disjoint_components {L : ℕ} [NeZero L] (S : Set (latticePlaq
   rcases hcomp with ⟨a, ha, hreach⟩
   exact h a ha b hb hreach
 
+/-- **The concrete swap-support discharge.** The full assembly of the §2 cancellation: the
+component-exchange involution `ι = partialSwap C` with the sign flip (`partialSwap_flip`) and the
+measure-preservation forces the double integral to equal its marked part — the `hsupport` input of
+`covariance_bound_concrete`. Everything except the two explicit hypotheses (`hpreserve` and the
+integrability `hmeas_ind`) is discharged by the already-landed `integral_complement_vanish` +
+`swap_support_discharge`. -/
+theorem concrete_swap_support {X : Type*} [MeasurableSpace X] (μ : Measure X) (M : Set X) (ι : X ≃ X)
+    (G : X → ℝ) (hG : Integrable G μ)
+    (hιmeas : Measurable ι) (hpreserve : μ.map ι = μ)
+    (hM : MeasurableSet M) (hpinv : ∀ x, ι x ∈ M ↔ x ∈ M)
+    (hflip : ∀ x, x ∉ M → G (ι x) = -G x)
+    (hmeas_ind : AEStronglyMeasurable (Mᶜ.indicator G) (μ.map ι)) :
+    |∫ x, G x ∂μ| = |∫ x in M, G x ∂μ| := by
+  have hcomplement : ∫ x in Mᶜ, G x ∂μ = 0 :=
+    integral_complement_vanish μ M ι G hG hιmeas hpreserve hM hpinv hflip hmeas_ind
+  have hlinear : ∫ x, G x ∂μ = (∫ x in M, G x ∂μ) + (∫ x in Mᶜ, G x ∂μ) := by
+    exact (MeasureTheory.integral_add_compl (μ := μ) (f := G) (s := M) hM hG).symm
+  exact swap_support_discharge (∫ x, G x ∂μ) (∫ x in M, G x ∂μ) (∫ x in Mᶜ, G x ∂μ) hlinear hcomplement
+
 end QM.SunReplica
 
-#print axioms QM.SunReplica.partialSwap_flip
-#print axioms QM.SunReplica.markNoChain_disjoint_components
+#print axioms QM.SunReplica.concrete_swap_support
