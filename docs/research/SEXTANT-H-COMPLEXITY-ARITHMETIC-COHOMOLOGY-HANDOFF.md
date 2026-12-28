@@ -143,15 +143,29 @@ gives three pair tables (144, 240, 144). Recombining on equal points yields **67
 of which **432 have no common vector** on the shell. Example false triple `(0,1,4),(1,1,6),(1,19,11)`
 with its three pair-witnesses is materialised in `prime-triple`'s `counterexample` field.
 
-**Shape labels.** A "shape" is the sorted triple of absolute coordinates (ten shapes). Joining only
-identical labels then forgetting the label: **three labels (A, B, C) eliminate all 432 false triples;
-two labels are provably insufficient** within that labelling class.
+**Shape labels.** A "shape" is the sorted triple of absolute coordinates of the generating lift (ten
+shapes). Joining only identical labels then forgetting the label: **three labels (A, B, C) eliminate
+all 432 false triples; two labels are provably insufficient** within that labelling class.
+- 3-label partition: A={(12,94,144),(36,112,126),(66,68,144),(94,96,108)},
+  B={(14,36,168),(30,96,140),(32,66,156)}, C={(14,72,156),(60,96,130),(68,96,126)} → 0 extra.
+- Best 2-label split → **48** extra (min over 512 binary splits). Obstruction: centre `(14,72,156)`
+  cannot share a label with any leaf `(12,94,144),(14,36,168),(32,66,156)`; with only two labels the
+  three leaves must share the opposite label and still produce 24 false triples.
+- Scope (verbatim): "Fixed shell only … Minimality applies only to tags constant on absolute sorted
+  shapes" — so "3 is minimal" is only for *shape-constant* tags.
 
-**Auxiliary directions.** Retaining auxiliary projective directions mod 5 also eliminates every false
-reconstruction in this example. Across **18 consecutive three-prime windows through 73**, auxiliary
-directions mod 3 and 5 eliminate all false reconstructions in **16** windows. Two counterexamples
-remain: **`(29,31,37)`** (96 false) and **`(67,71,73)`** (48 false). *What distinguishes them is
-unresolved* — this is the named open target.
+**Auxiliary projective directions.** A per-pair tag = the projective direction of the primitive
+generating vector halved, reduced mod `r ∈ {2,3,5,7,11,13}`. Tags are retained at observation time
+and **cannot be deduced from the unlabelled pair tables alone** — this is the crux of the "must it be
+supplied vs discovered" question. Exact counts (`labels/extra`): `2→3/120, 3→3/120, 5→15/0, 7→21/0,
+11→52/0, 13→54/0`.
+
+Across **18 consecutive three-prime windows through 73**, the mod-3/5 auxiliary tag eliminates all
+false reconstructions in **16** windows. Per-modulus pass counts (windows with zero spurious triples):
+`mod2 0/18, mod3 3/18, mod5 7/18, (2,3) 5/18, (2,5) 8/18, (3,5) 16/18`. Two counterexamples remain:
+**`(29,31,37)`** (96 false) and **`(67,71,73)`** (48 false). *What distinguishes them is unresolved* —
+this is the named open target. (README: "These are descriptive finite counts. They do not estimate a
+universal success probability.")
 
 **Tetrahedral cut-space rank formula** (this closes a previously-open item). For the six pairwise
 image spaces (edges of K4) the subset-rank function is
@@ -186,13 +200,28 @@ rank 1027, rational kernel 198, binary kernel 210); 12-dim Bockstein obstruction
 - `bsd-weak-openai-external` (FREE/conditional): OpenAI **weak BSD** (rank statement only), external
   Lean, MIT independent re-export (`math.mit.edu/~drew/openai-bsd`).
 
-**Referenced (named in docs, NOT implemented in this repo):** "Synthetic Arithmetic Cohomology",
-"Construction and Riemann–Roch", "Galois-cohomology comparison", "periods/heights/regulators",
-"L-functions of abelian varieties", "strong/generalised BSD", "absolute shtuka", "Deninger/Weil
-flow", "infinite/coherent extension". These appear in `docs/PACLAND-Motive-Rosetta-Skeleton-Key-
-Handoff-v8.md`, `docs/research/H-INFINITY-HISTORICAL-SOURCE-INDEX.md` and the `motive-spectral-gap`
-open-items list as **future work / hypotheses**, not as imported theorems or code. **Do not treat
-them as established.**
+**Referenced (NOT present anywhere in the repo — 0 grep matches).** "Synthetic Arithmetic
+Cohomology", "Construction and Riemann–Roch", "Galois-cohomology comparison", arithmetic
+"periods/heights/regulators", "L-functions of abelian varieties", "strong/generalised BSD",
+"absolute shtuka", "Deninger/Weil flow", "infinite/coherent extension". These are *aspirational
+items from the research directive*, not names that appear in any repo doc outside this handoff
+(repo-wide grep for "Riemann-Roch" / "strong BSD" / "Synthetic Arithmetic Cohomology" returns zero
+matches). **Do not treat them as established, and do not assume they exist to build on.**
+
+**Clarifications on near-miss terms:** `src/pacland/periods/` is Calabi–Yau mirror-symmetry periods
+(Picard–Fuchs, quintic, conifold) — unrelated to arithmetic motive periods. "Galois cohomology"
+appears only as a caveat that finite-quotient cohomology ≠ absolute Galois cohomology.
+
+**Kernel-checked motive code (real, but scalar/finite/quaternion-SU(2) — NOT shtukas/cohomology):**
+`MotivicSpectralGap.lean`, `RelationalReconstruction.lean`, `NumberGeometry.lean`,
+`HeckeCoercivity.lean` (Ramanujan coercivity), `ExcursionComparison.lean`, `PrimeNormQuaternion.lean`,
+`SignedQuaternion.lean`, `MixedWordReconstruction.lean`, `JointStabilizerQuaternion.lean`
+(joint stabiliser = SL₁(B) ≅ SU(2)), `HilbertSymbolReciprocity.lean`, `SpectralShadow.lean`,
+`ShadowUniqueness.lean`, `OperationalReconstruction.lean`.
+
+**External Ledger:** `docs/research/ALPOGE-LEDGER.md` records 41 external Lean-verified statements
+(ERH/GRH, abc, Vojta, Mordell, Serre uniformity) as "Lean-verified, **semantic gap pending**"; the
+one relevant to Golden Gates is the Extended Riemann Hypothesis, which stays **conditional on ERH**.
 
 ---
 
