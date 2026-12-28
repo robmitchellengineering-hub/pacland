@@ -892,21 +892,25 @@ def reconstruction_certificate(claim, tier, evidence, source="stored"):
                        "machine-readable certificate for the claim", witnesses=evidence)
 
 
-def observation_selection(candidates):
-    """(10) Automatic selection of an additional observation distinguishing surviving candidates.
-    The next probe is chosen from the ACTUAL candidate set, not a fixed stored probe."""
-    n = len(candidates) if not isinstance(candidates, int) else candidates
-    if n <= 1:
-        probe = "no probe needed (0 or 1 candidate survives)"
+def observation_selection(candidates, observed=None):
+    """Rank actual prediction tables. Counts alone give no observation choice."""
+    if isinstance(candidates, dict):
+        from .h_tools import choose
+        data = choose(candidates, observed)
+        data["candidate_count"] = len(data["survivors"])
+        data["surviving_candidates"] = data["survivors"]
     else:
-        probe = f"select the observation that maximally splits the {n} surviving candidates"
-    return Operational("observation-selection", "reconstruction",
-                       {"surviving_candidates": candidates, "candidate_count": n,
-                        "next_observation": probe,
-                        "computation_status": "input-driven (probe depends on the actual candidate set)"},
-                       "Z", "surviving candidate classes", "information-gain", True, "exact-numeric",
-                       "select the probe that maximally splits the surviving candidates",
-                       witnesses=probe)
+        if observed is not None:
+            raise ValueError("observations require named prediction tables")
+        n = candidates if type(candidates)==int else len(candidates)
+        if n < 0:
+            raise ValueError("negative candidate count")
+        data = dict(candidate_count=n, surviving_candidates=candidates,
+                    status="prediction_table_required", next_observation=None)
+    return Operational("observation-selection", "reconstruction", data,
+                       "categorical", "candidate predictions", "minimize largest surviving partition",
+                       False, "exact-numeric" if "ranking" in data else "unchecked",
+                       "conditional on supplied predictions", witnesses=data.get("ranking"))
 
 
 # --------------------------------------------------------------------------------------------- #
@@ -1024,7 +1028,7 @@ def cross_field_identification():
                         "norm": "N(a+bi+cj+dk)=a²+b²+c²+d²",
                         "kernel_checked": ["Igen_sq_neg_one", "Jgen_sq_neg_one", "IJ_anticommute",
                                            "normB_anisotropic", "descent_JIJ"],
-                        "status": "Level B uniqueness ESTABLISHED; H = SL₁((−1,−1)) ≅ SU(2) is the synthesis every shadow realises; Level C = final certification pending (explicit transporter witness)"},
+                        "status": "Hamilton candidate recovered for the chosen action. Universal H remains open."},
                        "Q", "reconstructed multiplication object vs quaternionic norm-one group",
                        "kernel-checked Lean theorems (ArithmeticDescent, TensorDiscrimination)", True,
                        "kernel-checked (relations); conditional (uniqueness)",
@@ -1041,14 +1045,16 @@ def class2_quotient():
                         "intrinsic_planes": 4, "plane_span_rank": 7,
                         "survivors_per_presentation": 24, "total_maps": 120,
                         "s4_action": "faithful on the 4 intrinsic planes",
-                        "signed_group_isomorphisms": {"-1_0": True, "-1_2": True, "-1_8": "open", "-1_10": "open"},
+                        "signed_group_isomorphisms": {"-1_0": True, "-1_2": True, "-1_8": False, "-1_10": False},
+                        "deck_word_isomorphisms_all_five": True,
+                        "ordinary_gamma2_over_gamma3": "Z^3 + (Z/2)^14",
                         "common_to_all_five": True,
-                        "status": "Level A/B established (uniqueness); C = final-certification-pending (H = SL₁((−1,−1)) ≅ SU(2))"},
+                        "status": "All five filtered groups are deck-isomorphic. Universal H remains open."},
                        "Z/2", "five recovered presentations (Fox + deck + signed relators)",
                        "CLASS2-*-DEC24.json (research/h-cross-shadow-norm-audit-dec23)", True,
                        "exact-numeric (order 2^28, 120 maps enumerated)",
                        "all five presentations share the class-2 exponent-4 quotient of order 2^28",
-                       witnesses="order 2^28; 24 survivors/presentation; -1≅0 and -1≅2 as groups")
+                       witnesses="order 2^28; 24 survivors/presentation; see deck-prime-bridge/verify.py for word maps")
 
 
 def compressed_measurement_decode():
@@ -1178,7 +1184,7 @@ def reconstruct(kind: str, **kw) -> Operational:
     if kind == "reconstruction-certificate":
         return reconstruction_certificate(kw["claim"], kw["tier"], kw["evidence"])
     if kind == "observation-selection":
-        return observation_selection(kw["candidates"])
+        return observation_selection(kw["candidates"], kw.get("observed"))
     if kind == "unimodularity":
         return unimodularity(kw["M"])
     if kind == "tensor-extraction":

@@ -5,7 +5,89 @@
 > below without first locating the cited certificate. `H` stays OPEN until a certified
 > uniqueness/obstruction; shared finite invariants do **not** identify a universal H.
 
-Last reconciled: 2026-12-24 (main audit `00e71023`, PR #771).
+## 28 Dec 2026 · Exact quartic law and three squared gate paths
+
+* [Mod-20 proof](../../scripts/h-reconstruction/results/deck-prime-bridge/GOLDEN-GATE-MOD20.md). For the norm-five move, the defect is even exactly at ±1 modulo 20, or 1 on the split domain. Exact orders require more data. Run `sextant verify h-gate-mod20`.
+* [Squared gate subgroup](../../scripts/h-reconstruction/results/deck-prime-bridge/SQUARED-GATE-PATHS.md). The three explicit based loops generate a free subgroup at slope 2 and a rational filtered chart of determinant 2 modulo C. This is a subgroup result, compatible with free corank one. The norm parity obstruction excludes individual norm-five axes from the based image.
+* Try `python3 -m pacland.sextant h demo gate` and `python3 -m pacland.sextant h demo gates` with PYTHONPATH=src. The decoder keeps the central sign separate. The independent readings and the external choice of marking remain open. No universal identification follows from these calculations.
+
+## 28 Dec 2026 · Query H with Sextant
+
+Start with [H operations](../H-OPERATIONS.md). Run `PYTHONPATH=src python3 -m pacland.sextant h demo identify` from the repository root. Supply named paths, consume observations and select the next separating measurement. The example leaves two paths at deck 8 and separates them at slope 3. The comparison also gives a degree-two witness.
+
+Read [the all-order argument](../../scripts/h-reconstruction/results/deck-prime-bridge/ALL-ORDER-ACTION.md) before extending Round 9. The registry now distinguishes its paper proof from the finite checks. The executable action computes exact truncations through requested degree 1–7. The row scanner accepts supplied observations and the order command measures a supplied permutation by its cycles. Neither demo readings nor the calibrated prime orders count as independent measurements.
+
+## 27 Dec 2026 · Representation classification and recovered compact completion
+
+The [current H handoff](../../scripts/h-reconstruction/results/deck-prime-bridge/H-RECONSTRUCTION-HANDOFF.md) preserves the interrupted session and the preceding certificates. Start with [OBSERVABLE-COMPLETION](../../scripts/h-reconstruction/results/deck-prime-bridge/OBSERVABLE-COMPLETION.md), [LOOP-FORCING](../../scripts/h-reconstruction/results/deck-prime-bridge/LOOP-FORCING.md), [ARITHMETIC-FORCING](../../scripts/h-reconstruction/results/deck-prime-bridge/ARITHMETIC-FORCING.md) and [SIX-DIRECTIONS](../../scripts/h-reconstruction/results/deck-prime-bridge/SIX-DIRECTIONS.md).
+
+* The regular trace-symmetry class is determined globally by the real family, with a single reversal selecting the t=2 projective representation. No specified angle or edge-equivariance hypothesis is needed.
+* Within the prime-shell conditions, minimum height is 17 and the 192 permitted assignments through height 29 give a single rotation orbit. The four triples all have norm 17. An external prime marking is a separate problem.
+* The compact completion for finite 2-group quotients and regular loop representations is the pro-2 completion times one SU(2) per independent regular real slope. Selecting the reversal leaves a single SU(2). The common kernel and arbitrary universal source remain separate issues.
+* Exact Python checks accompany the paper proofs. The final compact-completion checker was recovered and replayed after the interruption. A parallel H branch at 5ff8100e contains a central-lift rank-test specification. No new Lean check, independently marked readings, arbitrary-source uniqueness or Yang–Mills mass-gap claim is made by these results.
+
+## Round 9 · 27 Dec 2026 — filtered identification: F̂ ⋊ ℚC, no central lift, free corank one
+
+Start with [H-FILTERED-IDENTIFICATION](../../scripts/h-reconstruction/results/deck-prime-bridge/H-FILTERED-IDENTIFICATION.md), [NON-INNER-DERIVATION](../../scripts/h-reconstruction/results/deck-prime-bridge/NON-INNER-DERIVATION.md), [CENTRAL-LIFT-RESULT](../../scripts/h-reconstruction/results/deck-prime-bridge/CENTRAL-LIFT-RESULT.md) and [FREE-CORANK-ONE](../../scripts/h-reconstruction/results/deck-prime-bridge/FREE-CORANK-ONE.md). The central-lift computation (`c8e2b70b`) is replayed: `central_lift_exact.py` (324×80 rational R, MATCH), `direct_cubic_witness.py` (36/36, `[C,Y]=W≠0`), `free_corank_certificate.py` (35/35 planes), `graded_rank_exact.py` (dims 4,3,8,18,48).
+
+* **No central Malcev lift.** The radical `(1,1,0,1)` = linear class of generator 19 has no degree-3 central lift (associative 12→13, primitive 3→4). The filtered action D = ad(C) restricted to the completed free ideal is non-inner there. The cubic coefficient on XXZ in D₂(Y) is one.
+* **Free corank one.** Every discrete free image of G is cyclic or trivial (ℤ/4 unitriangular certificate); no free pro-2 quotient of rank ≥ 2.
+* **Graded freeness, all orders.** `gr(G)⊗ℚ = ℚ·c ⊕ Lie(X,Y,Z)`, the free Lie algebra on three generators plus a graded-central direction. Jacobi proves graded centrality. The cube reductions and the two inverse maps in ALL-ORDER-ACTION give the all-order paper argument.
+* **Filtered object** `= F̂ ⋊ ℚC` (semidirect, not direct — a central lift discards D). The sl₂ current-algebra candidate is refuted by the growing free-Lie dimensions.
+* At the Round 9 snapshot Sextant recorded 34 claims (24 replay-backed, green): added h-central-lift, h-free-corank, h-graded-free, h-non-inner-derivation. Branches `research/h-family-kernel-dec27` and `research/h-marking-deficit-audit-dec26` merged into `research/h-deck-isomorphism-prime-bridge-dec26`.
+
+**Still open:** the two independent measurements (three-row scan, order 12-vs-14) and universal H∞ (underdetermined by finite shadows). These are external/unclassifiable, not computable from this side.
+
+## Round 7 · 26 Dec 2026 — three rows separate the real candidates
+
+Start with [the three-row theorem and observation format](../../scripts/h-reconstruction/results/deck-prime-bridge/THREE-ROW.md). Commits 30b68fac and 9fffd0dc contain the exact selection and completion checks. The [standalone scanner](../../scripts/h-reconstruction/results/deck-prime-bridge/row_probe.py) reads only supplied observations.
+
+* In the fixed nondegenerate real tetrahedral family, complete exchange on the six and fourteen directions leaves −√3, +√3, −1/2, 2 and 3. This extends the fixed-grouping calculation to irrational slopes. Round 5 varied the grouping over rational slopes.
+* Both 2 and 3 admit a unique completion to 444 projective exchanges on 6, 14 and 18 directions under the stated inversion and disjointness conditions. Their exchange counts and prime-labelled parity data agree.
+* **Discriminator.** Observe uy = av, xa = bv, xb = yu projectively for three distinct small symbols x,u,v and three distinct large symbols y,a,b. This forces t=2 without a rationality or primitive-product assumption. Two equalities come from existing faces. The third needs confirmation. Three positive unsigned rows are minimal with only symbol matches in the core. With independent full completion, a two-row swap suffices.
+
+**Next independent input.** In the signed edge convention of presentation 0, test whether q(−21) q(−1) and q(−10) q(21) have the same projective direction. This is an edge comparison, not a group relator. Alternatively scan unlabelled exchange observations or use the Round 5 loop. The archived table has 24 witnesses but was generated by the quaternion oracle. An independent comparison and universal uniqueness remain open. These are exact Python replays, without a Lean check.
+
+## Round 6 · 26 Dec 2026 — characteristic deck quotient recovered
+
+Start with [the intrinsic quotient and path decoder](../../scripts/h-reconstruction/results/deck-prime-bridge/INTRINSIC-DECK.md) on #806. The missing three bits in Round 5 are now recovered from ordered steps. They remain impossible to recover from a single endpoint.
+
+* **Unmarked group calculation.** Using only the GAP relators, compute the rational first cohomology dimension b for each of the 128 sign characters. The 16 characters with b=0 form an affine four-space Z. Its difference space D gives the exact deck quotient, invariant under every automorphism. All 125 generator labels agree up to coordinate permutations using the specified minimum-support basis. Commits 6ff38534 and 1dd9c87f contain the checker and ranks.
+* Seven of 11,811 four-dimensional character spaces maximize the first Betti number at 35. Only D intersects all six other maximizers in dimension three. P = D ∪ Z gives the only elementary abelian double extension of that quotient preserving 35. The other six give 59. In the t=2 model, adjoining norm-13 parity to the deck realizes P.
+* **Cell calculation.** Opposite-edge classes of sizes 3,3,3,3,6,10 recover D from the four triples and P from all six. Ordered t=2 quaternion edges recover all four coordinates with exactly three extra bits beyond the running quaternion. Commits 88fff56f and c14770d9 include the decoder and arithmetic comparison. See the [Sextant guide](../h-reconstruction-sextant.md).
+
+**Discrimination test.** All five complete-exchange slopes have the same norm character space. Even the prime-labelled parities coincide at 2 and 3. Use the independent loop comparison from Round 5 rather than repeating a parity search. The quotient does not canonically name four prime labels, prove faithfulness or determine universal H. The new arguments and exact Python replays have no Lean check.
+
+## Round 5 · 26 Dec 2026 — dense representation, conditional selection and exact deck loss
+
+Start with the [proof and replay](../../scripts/h-reconstruction/results/deck-prime-bridge/FLAT-HOLONOMY.md) and [Sextant commands](../h-reconstruction-sextant.md) on #806, stacked on #805 and #804. This supersedes the proposed nonabelian map through abelianization and its kernel description. The Round 4 marking obstruction stands.
+
+* The 36 ordered squares admit a one-parameter family of flat quaternion assignments for a fixed tetrahedral rotation action. At t=2 the resulting nonabelian map of the operational group has dense image in SU(2). All five presentations have explicit signed generator values. See 51283621 and cc0cbb02.
+* **Conditional selection.** Checker 4513d6d8 exhausts all 25 disjoint pairs of nonempty orbit unions in the rational finite-slope family. Complete exchange leaves five rational possibilities. Primitivity of conjugate(x)y for distinct labels within each orbit leaves only t=2 and the six-by-fourteen grouping. This uses no named prime. The primitive test was chosen after inspecting alternatives. A separate argument fixes the grouping and uses primitive parity. Neither set of extra conditions follows here from the 36 faces.
+* The reconstructed norm shells start at 6, 14 and 12 directions. Exact completion adds six norm-17 directions. All 38 directions and 444 signed exchanges agree with the calibrated engine, including 144 negative signs (6438c067). Comparison with shared data is a consistency check. Four equivariant sign lifts remain.
+* **Exact loss.** Only total deck parity factors through this holonomy. The kernel projects onto all eight even masks (e303df3b). The loop `[-7,-14,20,1]` in presentation 0 has mask 5, infinite order and image +1. Its square is a nontrivial element invisible even to the combined deck and holonomy. Dense image does not identify the operational group with SU(2).
+
+**Next independent test.** Obtain a separately marked comparison on the original cells, record the tree convention and check the based loop above before fitting the model. Within the nontrivial finite-slope family scalar holonomy on this loop forces t=2. A nonscalar value rules out this candidate with that marking. It is not a relator of G. For full deck recovery, seek an additional observation separating all eight masks in a parity fibre. Universal H, the full kernel and a fourth prime remain open. These checks use exact Python arithmetic and mathematical arguments. No Lean verification is claimed for Round 5.
+
+## Round 4 · 26 Dec — marking deficit and scope correction
+
+[Exact operational marking audit](../../scripts/h-reconstruction/results/deck-prime-bridge/MARKING-DEFICIT.md) supersedes the determinant-order and full-generation claims in Rounds 2–3 and the old height interpretation. The five-group word certificate remains valid; its 24 S4 lifts imply every invariant pairwise deck graph must be empty or complete. Independent class-two collection tests all 30 presentation/pair combinations: 48 distinct commutators (none zero), rank eight, eight distinct squares per fiber and 64 distinct joint tuples. No intrinsic P4 can be extracted from S4-invariant statistics, even at higher depth. An independently supplied path would leave two markings, with a single labelled vertex eliminating the reflection. Until then all 24 coordinate bijections remain. The trial fourth prime 29 is only the least candidate above 17 under the stated reciprocity constraints: 96 residue classes modulo 4420 give alternatives 61, 181, 269, etc.
+
+Exact calibrated projective orders 12,16,14 and the isolation powers are re-established by eigenvalue ratios, not determinant characters. Full permutation generation comes from the exchange replay. Both rotation-lattice cosets lie in the rotation space; prime-norm parity excludes the odd coset only under the unit-scalar assumption. Minimal height remains conditional. The certified S4 automorphism action is split and cannot itself be lifted homomorphically to the binary octahedral double cover. Independent marked arithmetic operations and extension data are the next targets. Replay: `python3 scripts/h-reconstruction/results/deck-prime-bridge/marking_obstruction.py`. Universal H remains OPEN.
+
+## Current result · 26 December 2026
+
+This entry supersedes the older open cross-component question, the class-two model and the claim that a 35 × 35 transporter finishes universal identification. See [Sextant replay](../h-reconstruction-sextant.md).
+
+- [Word maps, commit 9cacf95f](../../scripts/h-reconstruction/results/deck-prime-bridge/README.md) certify all five presentations over one deck group, including the move between 0 and 8. All functorial quotients agree. A selected earlier matrix or correction still needs its own verification.
+- Integral γ₂/γ₃ is Z³ ⊕ (Z/2)¹⁴. The p-class two quotient has order 2²⁸. Sections 23.114–116 of the v8 handoff describe the p-central increments incorrectly as ordinary lower-central dimensions.
+- [Prime comparison, commit ad60b9fb](../../scripts/h-reconstruction/results/deck-prime-bridge/EXCHANGES.md) gives the 24-element stabilizer of a four-dimensional space with 91 translates. All 444 signed model rows match. A fixed linear deck quotient of the tested exchange modules is impossible, including the trial 29 extension.
+- [Intersection reconstruction](../../scripts/h-reconstruction/results/deck-prime-bridge/GEOMETRY.md) recovers the full 2,184-element group and all 24 returns on the four pairs. The 91-space action leaves a kernel of size 29,816,640 in the joint projective image. Test powers 84 and 48 on independent 17 and trial 29 markings.
+- [Lattice-to-conic replay](../../scripts/h-reconstruction/results/deck-prime-bridge/CONIC.md) reproduces the 91 spaces without the exchange table. Least denominator selects six norm-5 lifts. A norm-137 alternative survives 13 but has order eight at 17 instead of sixteen. Test the marking and justify any height bound independently.
+- [Height / norm constraint, 26 Dec](../../scripts/h-reconstruction/results/deck-prime-bridge/HEIGHT.md): the six norm-5 generators are **exactly** `1 + (minimal even-coset vector)` of `Λ = 2Z³ + Z(1,1,1)` — the even coset being the even Clifford algebra `B = (−1,−1)`. Norm 5 = 2²+1 is the minimal prime ≡ 1 mod 4. "Minimal norm" inside the even coset is still an imposed selection rule (`11−4i` norm 137 is a genuine even-coset alternative); closing it needs an independent marked-rotation or order-theoretic bound.
+- The universal identification requires independently marked arithmetic observations and a uniqueness argument. The Hamilton construction is conditional on the chosen symmetry action.
+
+The branch inventory and historical calculations below originate in the 24 December audit (`00e71023`, PR #771).
 
 ---
 
@@ -56,7 +138,7 @@ my degree-4/5 *projection* ranks 1063/9359 → correct **966 (homogeneous) / 107
   rational object + ONE integral type (uniform kernel 560, Lie 12/centre 5/derived 6, GL(Z)-equivalent
   gluing lattices).
 - **Signed presentation isomorphisms:** `−1≅0`, `−1≅2`, `8≅10` (signed generator bijections mapping
-  relator normal closures exactly). Two connected components `{−1,0,2}` and `{8,10}`.
+  relator normal closures exactly). Two components for signed permutations alone. Word maps connect them.
 - **Full class-2 group transport** (commit `44908a93`): forward `f` + inverse `g` maps with generator
   images `m`, central corrections `c`, full central coords `C` (875 checks). `MARKED-TRANSPORT-GROUPOID`
   connects all five pairwise.
@@ -83,10 +165,9 @@ my degree-4/5 *projection* ranks 1063/9359 → correct **966 (homogeneous) / 107
 
 ---
 
-## 3. The outstanding Level C obligation (the transporter)
+## 3. Historical transporter work within the signed families
 
-`H = SL₁((−1,−1)) ≅ SU(2)` is the synthesis every shadow realises; the explicit **unimodular transporter
-witness** is the final certification.
+The matrix problem records the chosen cohomology coordinates. The group isomorphisms now have an independent word-level certificate.
 
 ```text
 P_i = B_i⁻¹ · R · g · B_ref ∈ GL(35,Z)
@@ -187,18 +268,12 @@ automatic obstruction localization, Hilbert-series analysis, next-observation se
 
 ---
 
-## 6. Genuine proof obligations (open)
+## 6. Open obligations
 
-1. **Level C transporter** — the explicit unimodular `P_i ∈ GL(35,Z)` (blocked on the natural-cup verification).
-2. **The non-natural twisted-cup formula** — resolve the paradox (subtle bug or a resolution subtlety);
-   use the class-2 commutator transport as the alternative.
-3. **Higher-order structural theorem** — prove the degree-4/5 commonality from the signed isomorphisms
-   (functoriality), not by re-computation.
-4. **Cross-component map** — the explicit `{−1,0,2} ↔ {8,10}` transport (the two components are not yet
-   connected by a certified map).
-5. **Universal-H uniqueness** — still OPEN; no universal identification from shared finite invariants.
-
----
+1. Obtain an independently marked prime operation or closed path on the cover. Compare its predicted transport in the 91 translated spaces, with one global calibration.
+2. Check the central sign and whether different lifts are equivalent under the allowed changes of marking.
+3. State the admissible arithmetic objects and prove uniqueness or produce inequivalent compatible examples. The fourth prime is unassigned.
+4. Formalize the word certificate and integral comparison in Lean. Keep the exact Python replay distinct from kernel checking.
 
 ## 7. Cross-references
 
@@ -209,3 +284,45 @@ automatic obstruction localization, Hilbert-series analysis, next-observation se
 - v53 checkpoint: `docs/research/h-reconstruction/PACLAND-Motive-Rosetta-Skeleton-Key-Handoff-v53.md` (§66–68).
 - Lean proofs: `pacland-proof/PaclandProof/PrimeNormQuaternion.lean`, `SignedQuaternion.lean`.
 - Execution handoff: `scripts/h-reconstruction/audit-dec23/EXECUTION-HANDOFF.md` (research/h-reconstruction-audit-dec23).
+
+### Round 2 · 26 Dec — historical order inference superseded by the marking audit
+
+> Correction. The determinant character constrains a coset. Exact calibrated orders below use the eigenvalue ratio of the specified move. The earlier inference from the character alone was retracted.
+
+[`cross_prime_orders.py`](../../scripts/h-reconstruction/results/deck-prime-bridge/cross_prime_orders.py) shows the
+Move^112/84/48 isolation predictions are fixed by the **Legendre symbols (5/p)** alone: the norm-5 element `1+2i`
+reduces to a matrix of determinant 5, so `(5/p)` selects PGL₂ (non-square) vs PSL₂ (square), giving order
+`p−1` / `(p−1)/2`:
+
+```text
+(5/13)=−1  ⟹  order 12 = 13−1      (5/17)=−1  ⟹  order 16 = 17−1      (5/29)=+1  ⟹  order 14 = (29−1)/2
+Move^112 → order 3 at 13, identity at 17,29        Move^84 → order 4 at 17, identity at 13,29
+Move^48 → order 7 at 29, identity at 13,17         (all three verified)
+```
+
+This is the **independently specified prime operation** the frontier requires: the same quadratic-reciprocity
+(Legendre) datum that names the four primes (prime_marking.py) also fixes the cross-prime orders — no quaternion
+exchange table is read. It remains to compare this Legendre marking against the recovered deck labelling on one
+simultaneous marking (the S₄-symmetry-breaking step), and to recover the central sign (Step 7).
+
+### Round 3 · 26 Dec — historical generation inference superseded by the marking audit
+
+> Correction. The character gives an ambient bound. Full generation requires the permutation replay.
+
+[`complete_prime_dynamics.py`](../../scripts/h-reconstruction/results/deck-prime-bridge/complete_prime_dynamics.py) verifies all
+**six** (acting, target) determinant classes against the Legendre symbols `(q/p)`: `5→13,17` PGL₂; `5→29`, `13→17,29` PSL₂;
+`17→29` PGL₂ — every one matches EXCHANGES.md and the group orders `p(p²−1)` / `p(p²−1)/2`. So the full prime dynamics
+(which acting prime is PGL₂ vs PSL₂ at which target, hence all six orders and the Move^112/84/48 powers) is fixed by
+quadratic reciprocity alone — independent of the quaternion table. The remaining Step-5 gap is the **simultaneous
+marking**: the deck's four coordinates are S₄-symmetric (unlabelled), so matching the Legendre labelling of
+{5,13,17,29} to the deck coordinates still needs the deck-action definition or a new independent observation.
+
+### Round 8 · 26 Dec — faithfulness test resolved: (δ,ρ) is NOT injective
+
+[`joint_kernel.py`](../../scripts/h-reconstruction/results/deck-prime-bridge/joint_kernel.py) verifies a **nontrivial
+joint-kernel word**: the product of three orbit witnesses of `[-7,-14,20,1]` with deck masks `5⊕12⊕9=0` has `ρ=(1,0,0,0)`
+and `δ=0` (length 16, freely reduced). Hence the joint map `(δ,ρ): G → (ℤ/2)⁴ × SU(2)` is **not injective**, G is **not**
+the embedded dense subgroup of the compact product, and the category narrows to the **pro-2 completion Ĝ₂** or the
+**Tannakian / representation category** (see `CATEGORY.md`). The joint kernel is generated by these orbit-witness
+products. This closes Arguments 2+3's shared faithfulness test; the remaining items are the uniqueness/forcing (B)
+and the two independent measurements (C).

@@ -1,59 +1,93 @@
-# H-reconstruction — the Sextant capability for the hidden object H
+# H reconstruction in Sextant
 
-This is the consolidated, honest ledger of the H-reconstruction programme (the "Rosetta Stone"
-thread that started with the primes). It is the single entry point for the discipline
-`h-reconstruction`; the raw claims live in `src/pacland/h_reconstruction.py` and are registered in
-the Sextant `CATALOG` (`python -m pacland.sextant --list`).
+**[Run H on your own inputs](H-OPERATIONS.md)** · Start with `PYTHONPATH=src python3 -m pacland.sextant h demo identify` in a checkout. See the guide for the JSON protocol, worked examples and limits.
 
-## The three levels
+The five recovered presentations describe one group over a fixed four-bit deck group. Explicit inverse word substitutions allow changes of spanning tree. Both normal closures and deck labels are checked in every direction. In particular the pro-2 completions agree at every depth by functoriality. The earlier generator-power split was retracted in §23.114.
 
-```text
-H₀  calibrated  —  SL₁(B) ≅ SU(2)          (kernel-checked, Lean)          → "quaternion-reconstruction"
-H₁  operational —  5 marked presentations, deck group (Z/2)⁴,
-                   H₁ = Z⁴⊕(Z/2)³, class-2 quotient 2²⁸,
-                   shared pro-2 shadow (mod-2 LCS 7,21,85,365,1709)         → "h1-abelianization" … "mod2-lcs"
-H∞  universal   —  OPEN                                                    → "universal-h"
-```
+26 December 2026 • [Current research ledger](research/H-RECONSTRUCTION-CURRENT-STATE.md) • [Group certificate](../scripts/h-reconstruction/results/deck-prime-bridge/README.md) • [Prime exchanges](../scripts/h-reconstruction/results/deck-prime-bridge/EXCHANGES.md)
 
-## Verified facts (FORCED / exact or kernel-checked)
+## Real-slope discriminator
 
-| claim | value | how |
-|---|---|---|
-| `h1-abelianization` | `H₁ = Z⁴ ⊕ (Z/2)³` (all five) | sympy Smith + GAP `AbelianInvariants` |
-| `deck-group` | deck group `(Z/2)⁴`, 16 characters | 16 recovered character profiles |
-| `class2-quotient` | class-2 quotient order `2²⁸` | GAP `EpimorphismPGroup(G,2,2)` |
-| `mod2-lcs` | `(7, 21, 85, 365, 1709)` (all five) | GAP classes 1–5: `2⁷, 2²⁸, 2¹¹³, 2⁴⁷⁸, 2²¹⁸⁷` |
-| `transporter` | `P_i ∈ GL(35,ℤ)`, det −1/+1/−1, composition verified | exact 35×35 integer matrices |
-| `quaternion-reconstruction` | joint stabilizer = `SL₁(B) ≅ SU(2)` | Lean, kernel-checked |
-| `g2-recovery` | octonion derivation algebra = `g₂` (14-dim, simple) | exact sympy (dim, perfect, centerless, Killing det ≠ 0) |
-| `rh-erh-backbone` | ERH for Dedekind ζ covers `K = ℚ(√5,√13,√17,√29)` | **cited** (external Lean verification, not re-run) |
+[Three-row theorem](../scripts/h-reconstruction/results/deck-prime-bridge/THREE-ROW.md) · [Observation scanner](../scripts/h-reconstruction/results/deck-prime-bridge/row_probe.py)
 
-## The retraction (must be read)
+In the fixed real family both t=2 and t=3 can complete all 444 projective exchanges. Only 2 realizes the three unsigned rows uy = av, xa = bv and xb = yu with x,u,v distinct and y,a,b distinct in their respective colours. The archived calibration contains 24 such witnesses. The scanner accepts independently supplied observations without loading the calibration. The theorem and its minimum observation counts are conditional on the hypotheses in the proof.
 
-§23.114 — the earlier **"two non-isomorphic components"** claim (§23.111–§23.113) was **retracted**.
-The `x_i^p = 1` relations adjoin the *generators'* p-th powers, not the verbal subgroup `G^p`, so the
-quotient was **not characteristic** and its order was a generating-set artifact, not a group
-invariant. The correct computation (`EpimorphismPGroup`, the characteristic quotient) finds
-**one shared pro-2 shadow** through class 5 — no divergence between `{−1,0,2}` and `{8,10}`.
+## Intrinsic deck and ordered path recovery
 
-## What is open
+[Characteristic quotient and proof](../scripts/h-reconstruction/results/deck-prime-bridge/INTRINSIC-DECK.md) · [640 exact ranks](../scripts/h-reconstruction/results/deck-prime-bridge/intrinsic_deck.json)
 
-- **`universal-h`** — the unique identification (Level C) and the SU(2)↔2-group bridge are OPEN.
-  The abelianization mismatch (`H₁ ≠ 0` vs SU(2) perfect) rules out a plain quotient; the bridge is
-  the *deck-marking* hypothesis (continuous SU(2) → its 2-group shadow), not proven.
-- **`bridge-object`** — the free class-2 nilpotent group over `Z⁴⊕(Z/2)³` matches the data, but the
-  SU(2) link is conditional.
-- **The 4th prime / 16-sector bijection** — the deck group is `(Z/2)⁴` (exact), the C2×C2 sub-case
-  `(5/p),(13/p)` is verified, but the full `ℚ(√p₁,√p₂,√p₃,√p₄)` 16-character bijection needs the
-  deck-action definition (not in the recovered JSON).
+The unmarked GAP relators determine the deck quotient via the differences of sign characters whose first cohomology vanishes. The 32-sheet elementary abelian refinement preserving the first Betti number is also intrinsic. The t=2 norm-13 character realizes the added direction. Ordered quaternion steps recover the deck using three extra bits alongside the running product. The endpoint alone gives only parity.
 
-## Reproduce
+## Direct representation from squares
+
+The [flat holonomy construction](../scripts/h-reconstruction/results/deck-prime-bridge/FLAT-HOLONOMY.md) maps the operational group into SU(2) using products along based paths. The image is dense and nonabelian. A rational family survives all 36 square equations. Exhausting 25 pairs of orbit unions gives five rational solutions with a complete exchange. Only t=2 also has primitive products of the form conjugate(x)y for distinct labels within each orbit. This selects the grouping and recovers norms 5, 13 and 17 under explicit extra assumptions.
+
+All 444 signed exchanges reappear after completion. Four equivariant sign choices remain. The kernel covers exactly the eight even deck masks. For an independent test, compare the word `[-7,-14,20,1]` in presentation 0 on separately marked inputs. The stored table and the reconstructed numerators cannot supply that independent evidence.
+
+## What the action recovers
+
+The lifted S₄ action on this group recovers the primitive rotation lattice 2Z³ + Z(1,1,1) and the Hamilton even Clifford algebra. The corresponding norm-one real group is SU(2). The integral even order has index two in the order generated by the six norm-5 generators. This is the calibrated construction.
+
+All 444 signed exchange rows of the quaternion model agree. The four pairs of norm-13 points indexed by shortest lattice directions give the deck permutation action. In the 2,184-element action generated by norm-5 moves the stabilizer is exactly this S₄. The four-dimensional space has 91 translates spanning a 13-dimensional module. No equivariant four-bit quotient exists in the tested binary exchange linearizations. The 29 shell is a trial prediction.
+
+Universal H remains open. The next test needs independently specified prime moves on the presentation or its cover, compared around closed paths using one simultaneous labelling. The quaternion-generated exchange table alone cannot establish that identification.
+
+## Local replay
+
+Use a checkout with Python 3.10+ and SymPy 1.14. The first checker only needs the standard library when run directly. Run these from the repository root.
 
 ```sh
-cd pacland-proof && lake build                     # the Lean quaternionic reconstruction theorem
-PYTHONPATH=src python3 -m pacland.sextant --list   # the H-reconstruction claims
-PYTHONPATH=src python3 -m pacland.sextant mod2-lcs # any claim's verdict + certificate
+PYTHONPATH=src python3 -m pacland.sextant verify h-deck-isomorphism
+PYTHONPATH=src python3 -m pacland.sextant verify class2-quotient
+PYTHONPATH=src python3 -m pacland.sextant verify h-rotation-lattice
+PYTHONPATH=src python3 -m pacland.sextant verify h-prime-exchange
+PYTHONPATH=src python3 -m pacland.sextant verify h-linear-deck
+PYTHONPATH=src python3 -m pacland.sextant verify h-flat-holonomy
+PYTHONPATH=src python3 -m pacland.sextant verify h-orbit-selection
+PYTHONPATH=src python3 -m pacland.sextant verify h-holonomy-kernel
+PYTHONPATH=src python3 -m pacland.sextant verify h-intrinsic-deck
+PYTHONPATH=src python3 -m pacland.sextant verify h-path-deck
+PYTHONPATH=src python3 -m pacland.sextant verify h-three-row
+PYTHONPATH=src python3 -m pacland.sextant verify universal-h
 ```
 
-GAP (the p-quotients): `scripts/h-reconstruction/results/reconstruction-engine/` and the
-`nq-*.g` scripts — run `EpimorphismPGroup(G, 2, k)` for the characteristic class-k 2-quotients.
+The catalogue gives the recorded verdict. REPLAYED indicates successful execution of the linked check. UNVERIFIED includes open questions, missing checkout data, dependencies or absent local replay. Only the separate Lean references concern kernel checking.
+
+| Key | Scope |
+|---|---|
+| h1-abelianization, deck-group | Z⁴ ⊕ (Z/2)³ and a surjection to (Z/2)⁴ |
+| h-deck-isomorphism | 20 ordered distinct pairs, five controls, 576 S₄ products |
+| class2-quotient | G/P₃ has order 2²⁸ in the lower 2-central series |
+| mod2-lcs | Historical key for reported p-class increments 7,21,85,365,1709. Only the first two sizes were replayed here |
+| bridge-object | Unrestricted class-two coproduct excluded by γ₂/γ₃ = Z³ ⊕ (Z/2)¹⁴ |
+| transporter | Historical 35 × 35 witnesses within families. Word certificates now connect the families |
+| h-rotation-lattice, quaternion-reconstruction | Chosen rotation lattice and separate Lean norm-stabilizer lemma |
+| h-prime-exchange, h-linear-deck | Exact calibrated exchange comparison and obstruction to a fixed linear deck quotient |
+| g2-recovery | Separate octonion calibration |
+| rh-erh-backbone | Historical analytic reference, unverified here. It does not select a fourth prime |
+| h-flat-holonomy | Signed relators, 38 directions, 444 exchanges and sign lifts |
+| h-orbit-selection | Conditional classification over 25 disjoint orbit pairs |
+| h-holonomy-kernel | Exact deck projection of the kernel and separating loop |
+| h-intrinsic-deck | Unmarked recovery and comparison with 125 stored labels |
+| h-path-deck | Ordered path decoder, eight-state lower bound and 32-sheet refinement |
+| h-three-row | Real slope selection, two possible full completions and minimal observation counts |
+| universal-h | Open arithmetic identification and uniqueness |
+
+For P₁=G and Pₙ₊₁=Pₙ²[Pₙ,G], the second layer includes squares. The exponent-two quotient instead has order 2⁷. See the [GAP reference](https://docs.gap-system.org/doc/ref/chap47.html#s14).
+
+The [projective replay](../scripts/h-reconstruction/results/deck-prime-bridge/EXCHANGES.md#identifying-the-six-finite-permutation-groups) identifies the norm-5 actions on 13 and 17 as PGL₂. On the trial 29 shell the 5 and 13 moves generate PSL₂ with 12 of the 24 rotations. The 17 moves generate PGL₂ with all 24. These are predicted permutation actions within the calibrated model.
+
+## Reconstruction from intersections
+
+The [91-space graph certificate](../scripts/h-reconstruction/results/deck-prime-bridge/GEOMETRY.md) recovers PGL₂(F₁₃), the four-pair spaces and, with a chosen root and six distinct moves at every vertex, the prime-5 action. The joint projective image has 29,816,640 elements acting trivially at 13. Powers 84 and 48 distinguish the model actions at 17 and trial 29 respectively.
+
+```sh
+PYTHONPATH=src python3 -m pacland.sextant verify h-91-geometry
+PYTHONPATH=src python3 -m pacland.sextant verify h-cross-prime-kernel
+```
+
+The [ternary conic reconstruction](../scripts/h-reconstruction/results/deck-prime-bridge/CONIC.md) replays with `PYTHONPATH=src python3 -m pacland.sextant verify h-conic-lift`. It distinguishes least-denominator uniqueness from unconstrained lifting and provides concrete tests at 17 and 29.
+
+## Marking deficit (26 December)
+
+[Exact marking audit](../scripts/h-reconstruction/results/deck-prime-bridge/MARKING-DEFICIT.md): any intrinsic invariant pair signature is constant under the certified S4 action. The new checker independently computes 30 identical square/commutator profiles from the five presentations. The Legendre path still requires an independent symmetry-breaking operation; even a matching path leaves a reflection. Determinant character alone does not prove projective order or full group generation. Replay with `python3 scripts/h-reconstruction/results/deck-prime-bridge/marking_obstruction.py` from the repository root. This is an exact Python check, not a Lean proof or a FORCED universal-H verdict.

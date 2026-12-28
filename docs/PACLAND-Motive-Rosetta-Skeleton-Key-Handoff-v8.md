@@ -2325,3 +2325,40 @@ deficit 223; class-5 deficit 1652 vs free `588, 3361`). The dimension sequence
 candidate new pro-2 group if it matches no known restricted Lie algebra (literature check open).
 The cross-component isomorphism question remains **OPEN**, with the evidence now pointing to a single
 shared pro-2 shadow rather than two distinct ones.
+
+### 23.117 CORRECTION — the p-central increments are NOT the ordinary lower-central dimensions
+**Status:** correction (26 Dec, per the deck-prime-bridge audit `integral.py`). §23.116's
+`(7, 21, 85, 365, 1709)` are the **lower-2-central (p-central)** layer increments of
+`G/(γ_{k+1}·G²)` — the bounded p-class quotient — **not** the ordinary `γ_k/γ_{k+1}` dimensions.
+The ordinary lower-central layer is
+
+```text
+Abelianization  H₁      = Z⁴ ⊕ (Z/2)³
+Ordinary  γ₂/γ₃        = Z³ ⊕ (Z/2)¹⁴     (Smith: 4 units, 14 twos, 3 zeros on 7 generators)
+Lower-2-central G/P₃   = order 2²⁸        (7 squares + 21 brackets, 7 central relations)
+```
+
+The `(Z/2)²¹` / "21 commutators" figure in §23.104/§23.111 and the `(7,21,85,365,1709)` sequence in
+§23.116 describe the exponent-two / p-central reduction, not the ordinary γ₂/γ₃. The word maps
+(deck-prime-bridge `verify.py`) transfer any correct quotient across all five presentations at every
+depth, so the ordinary and p-central filtrations must be kept distinct. The non-isomorphism retraction
+(§23.114) stands — the five presentations are ONE group (word maps) with one shared pro-2 completion.
+
+### 23.118 Height/norm constraint — the six norm-5 generators are "1 + minimal even-coset vector"
+**Status:** exact computation (`height_constraint.py`, deck-prime-bridge). The rotation lattice
+`Λ = 2Z³ + Z(1,1,1)` under `q=x²+y²+z²` has even coset `2Z³` (minimal shell `±2e₁,±2e₂,±2e₃`, norm 4)
+and odd coset `2Z³+(1,1,1)` (minimal shell `±1±1±1`, norm 3). Embedding `v` as a pure quaternion and
+adding `1`:
+
+```text
+"1 + v", v in the norm-4 even shell  =  1 ± 2i, 1 ± 2j, 1 ± 2k   (norm 5 — the six generators)
+"1 + v", v in the norm-3 odd  shell  =  1 ± i ± j ± k             (norm 4 = 2² — non-prime)
+```
+
+So the six prime-5 generators are **exactly** `1 + (minimal even-coset vector)`. The even coset is
+intrinsic (it is the even Clifford algebra `Cl⁺(Λ,−q) = B = (−1,−1)`, the rotation algebra SU(2)); the
+odd coset is the sign/radical direction. Norm 5 = 2²+1 is the minimal prime ≡ 1 mod 4 (splits in B).
+**Still imposed, not derived:** "minimal norm" within the even coset — `11−4i = 1+(10,−4,0)` (norm 137)
+uses an even-coset vector of norm 116, and `5(a²+b²)=(b−2a)²+(a+2b)²` yields infinitely many matching
+lifts. Closing this needs an independent marked-rotation measurement or an order-theoretic bound; see
+`scripts/h-reconstruction/results/deck-prime-bridge/HEIGHT.md`.

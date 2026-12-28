@@ -1,0 +1,286 @@
+"""Sextant H operations on explicit inputs. No generated observation is a measurement."""
+from __future__ import annotations
+
+import argparse
+from fractions import Fraction
+from itertools import combinations
+import json
+from math import comb, gcd, lcm
+from pathlib import Path
+import subprocess
+import sys
+
+
+def rational(x):
+    if type(x) not in (int, str):
+        raise ValueError("use integers or quoted fractions for exact arithmetic")
+    import sympy as sp
+    q = Fraction(x)
+    return sp.Rational(q.numerator,q.denominator)
+
+
+def solve(M, b, targets=None, probes=None):
+    """Recover exact linear properties or produce a pair of counterexamples."""
+    import sympy as sp
+    from .operational_reconstruction import operational_knowledge
+
+    if not isinstance(M,list) or not M or not isinstance(M[0],list) or not M[0]:
+        raise ValueError("M must be a nonempty array of rows")
+    def row(v):
+        if not isinstance(v,list) or len(v)!=len(M[0]):
+            raise ValueError("row width must match M")
+        return [rational(x) for x in v]
+    if not isinstance(b,list) or len(b)!=len(M):
+        raise ValueError("b needs one value per row")
+    A = sp.Matrix([row(v) for v in M])
+    rhs = sp.Matrix([rational(x) for x in b])
+    targets = {k:sp.Matrix(row(v)) for k,v in named(targets).items()}
+    probes = {k:sp.Matrix(row(v)) for k,v in named(probes).items()}
+    d = operational_knowledge(A,rhs).data
+    if not d["has_solution"]:
+        z = next(v for v in A.T.nullspace() if v.dot(rhs))
+        return dict(status="inconsistent", row_weights=list(map(str,z)),
+                    weighted_rhs=str(z.dot(rhs)), weighted_lhs="zero")
+    c = sp.Matrix(d["particular_solution"])
+    N = A.nullspace()
+    def witness(matrix,ell):
+        w,params = matrix.T.gauss_jordan_solve(ell)
+        return w.subs({p:0 for p in params})
+    out = {}
+    for name,ell in targets.items():
+        u = next((v for v in N if ell.dot(v)),None)
+        if u is None:
+            out[name] = dict(status="determined",value=str(ell.dot(c)),
+                             row_weights=list(map(str,witness(A,ell))))
+        else:
+            out[name] = dict(status="undetermined",alternative=list(map(str,c+u)),
+                             possible_values=[str(ell.dot(s)) for s in (c,c+u)])
+    # Greedily prefer measurements resolving the most pending properties,
+    # then the largest gain in the joint target space. No global cost claim.
+    plan = []
+    matrix = A
+    pending = {k:v for k,v in targets.items() if out[k]["status"]=="undetermined"}
+    while probes and (pending or not targets):
+        choices = []
+        r = matrix.rank()
+        joint = matrix.col_join(sp.Matrix.vstack(*(v.T for v in pending.values()))) if pending else matrix
+        for k,v in probes.items():
+            enlarged = matrix.col_join(v.T)
+            if enlarged.rank()==r:
+                continue
+            resolves = sorted(t for t,e in pending.items() if enlarged.col_join(e.T).rank()==r+1)
+            gain = 1+joint.rank()-joint.col_join(v.T).rank()
+            choices.append((-len(resolves),-gain,k,resolves))
+        if not choices:
+            break
+        _,_,k,resolves = min(choices)
+        matrix = matrix.col_join(probes.pop(k).T)
+        plan.append(dict(probe=k,resolves=resolves,ambiguity_after=A.cols-matrix.rank()))
+        for t in resolves:
+            pending.pop(t)
+    return dict(status=d["status"],particular=list(map(str,c)),rank=A.rank(),
+                nullspace=[list(map(str,v)) for v in N],targets=out,plan=plan,
+                unresolved_after_plan=sorted(pending))
+
+
+def named(mapping):
+    if mapping is None:
+        return {}
+    if not isinstance(mapping,dict) or any(type(k)!=str or not k for k in mapping):
+        raise ValueError("expected an object with named entries")
+    return mapping
+
+
+def choose(candidates, observed=None):
+    """Rank probes by the largest surviving block, then expected size under a uniform prior."""
+    rows = named(candidates)
+    if not rows:
+        raise ValueError("provide named candidates with prediction tables")
+    if not all(isinstance(v,dict) for v in rows.values()):
+        raise ValueError("each candidate needs a prediction table")
+    names = set(next(iter(rows.values())))
+    known = named(observed)
+    if not names or not set(known)<=names or any(set(v)!=names for v in rows.values()):
+        raise ValueError("probe names must agree across all prediction tables and observations")
+    def key(v):
+        if type(v) not in (int,str,bool):
+            raise ValueError("predictions and readings must be integers, strings or booleans")
+        return json.dumps(v)
+    encoded = {c:{p:key(x) for p,x in r.items()} for c,r in rows.items()}
+    live = sorted(c for c,r in encoded.items() if all(r[p]==key(x) for p,x in known.items()))
+    ranking = []
+    for p in sorted(names-set(known)):
+        parts = {}
+        for c in live:
+            parts.setdefault(encoded[c][p],[]).append(c)
+        if len(parts)<2:
+            continue
+        sizes = [len(v) for v in parts.values()]
+        ranking.append(dict(probe=p,worst_remaining=max(sizes),
+                            sum_squared_sizes=sum(s*s for s in sizes),
+                            outcomes=[dict(reading=json.loads(k),survivors=v) for k,v in parts.items()]))
+    ranking.sort(key=lambda r:(r["worst_remaining"],r["sum_squared_sizes"],r["probe"]))
+    status = ("inconsistent" if not live else "unique" if len(live)==1 else
+              "ambiguous" if ranking else "indistinguishable")
+    return dict(status=status,survivors=live,next_observation=ranking[0]["probe"] if ranking else None,
+                ranking=ranking)
+
+
+def boolean(n,degree,samples,queries=None):
+    """Exact algebraic normal form from a downward closed design over F2."""
+    if type(n)!=int or type(degree)!=int or not 0<=degree<=n<=128:
+        raise ValueError("require 0 <= degree <= n <= 128")
+    budget = sum(comb(n,k) for k in range(degree+1))
+    if budget>16384:
+        raise ValueError("design exceeds 16384 coefficients")
+    if not isinstance(samples,dict) or any(type(v)!=int or v not in (0,1) for v in samples.values()):
+        raise ValueError("samples must map bit strings to 0 or 1")
+    if queries is None:
+        queries = []
+    if not isinstance(queries,list):
+        raise ValueError("queries must be an array")
+    def mask(s):
+        if type(s)!=str or len(s)!=n or set(s)-set("01"):
+            raise ValueError("expected a bit string of length n")
+        return int(s or "0",2)
+    def bits(i):
+        return format(i,f"0{n}b") if n else ""
+    data = {mask(k):v for k,v in samples.items()}
+    for k in queries:
+        mask(k)
+    terms = [sum(1<<i for i in idx) for j in range(degree+1)
+             for idx in combinations(range(n),j)]
+    missing = [bits(i) for i in terms if i not in data]
+    if missing:
+        return dict(status="incomplete_design",probes=budget,missing=missing)
+    coeff = {i:data[i] for i in terms}
+    for j in range(n):
+        for i in terms:
+            if i>>j&1:
+                coeff[i] ^= coeff[i^(1<<j)]
+    ones = [i for i in terms if coeff[i]]
+    def predict(x):
+        return sum(x&i==i for i in ones)%2
+    bad = [bits(i) for i,v in data.items() if i.bit_count()>degree and predict(i)!=v]
+    if bad:
+        return dict(status="inconsistent",failed_samples=bad)
+    return dict(status="unique_under_degree_bound",degree=degree,probes=budget,
+                nonzero_monomials=[bits(i) for i in ones],
+                predictions={k:predict(mask(k)) for k in queries})
+
+
+def order(permutation):
+    """Measure an explicitly supplied action, independent of the prime predictor."""
+    if (not isinstance(permutation,list) or not permutation
+            or not all(type(x)==int for x in permutation)
+            or sorted(permutation)!=list(range(len(permutation)))):
+        raise ValueError("permutation must contain each zero-based image exactly once")
+    seen,cycles = set(),[]
+    for i in range(len(permutation)):
+        if i in seen:
+            continue
+        cycle = []
+        while i not in seen:
+            seen.add(i)
+            cycle.append(i)
+            i = permutation[i]
+        cycles.append(cycle)
+    n = lcm(*(len(c) for c in cycles))
+    return dict(order=n,cycles=cycles,
+                power_orders={str(k):n//gcd(n,k) for k in (112,84,48)},
+                matches=[p for p in (12,14) if n==p],
+                scope="supplied permutation only, marking and provenance unchecked")
+
+
+def identify(words, observed=None):
+    """Rank the actual quotient observations of named presentation-0 paths."""
+    named(words)
+    predictions = worker("paths", {"words":words})
+    def encode(probe, value):
+        if probe=="deck" and type(value)==int and 0<=value<16:
+            return value
+        if isinstance(value,list) and all(type(x)==int for x in value):
+            if probe=="free_product" and all(0<=x<=3 for x in value) and all(
+                    a!=b for a,b in zip(value,value[1:])):
+                return json.dumps(value)
+            if probe in ("slope_2","slope_3") and len(value)==4 and gcd(*value)==1:
+                return json.dumps(value)
+        raise ValueError(f"invalid observation for {probe}")
+    def table(row):
+        return {k:encode(k,v) for k,v in row.items()}
+    result = choose({k:table(v) for k,v in predictions.items()},table(named(observed)))
+    for probe in result["ranking"]:
+        if probe["probe"]!="deck":
+            for part in probe["outcomes"]:
+                part["reading"] = json.loads(part["reading"])
+    return dict(result,predictions=predictions,scope="only the supplied candidates and four projections")
+
+
+def run(task, payload):
+    """The same JSON protocol is available from Python, files and stdin."""
+    if not isinstance(payload,dict):
+        raise ValueError("expected a JSON object")
+    from .h_gate import gate
+    handlers = {"gate":gate,"order":order,"identify":identify,"solve":solve,"choose":choose,"boolean":boolean}
+    if task in handlers:
+        return handlers[task](**payload)
+    if task not in ("compare","action","scan","gates"):
+        raise ValueError("unknown H operation")
+    return worker(task,payload)
+
+
+def worker(task,payload):
+    from .h_reconstruction import REPLAY_DIR
+    p = subprocess.run([sys.executable,str(REPLAY_DIR/"h_words.py"),task],
+                       input=json.dumps(payload),capture_output=True,text=True,timeout=180)
+    if p.returncode:
+        raise ValueError(p.stderr.strip().splitlines()[-1] if p.stderr else "H calculation failed")
+    return json.loads(p.stdout)
+
+
+DEMOS = {
+    "solve":{"M":[[1,1,0],[0,0,1]],"b":[10,3],
+             "targets":{"total":[1,1,1],"difference":[1,-1,0]},
+             "probes":{"repeat":[1,1,0],"first":[1,0,0]}},
+    "choose":{"candidates":{"slope_2":{"complete":True,"three_rows":True},
+                            "slope_3":{"complete":True,"three_rows":False}},
+              "observed":{"complete":True}},
+    "boolean":{"n":3,"degree":2,"samples":{"000":0,"001":1,"010":0,"100":0,
+                                           "011":1,"101":1,"110":1},"queries":["111"]},
+    "identify":{"words":{"forward":[10,12,14],"reverse":[14,12,10],"empty":[]},
+                "observed":{"deck":8}},
+    "compare":{"left":[10,12,14],"right":[14,12,10],"degree":3},
+    "action":{"degree":3,"axis":"Y"},
+    "gate":{"p":41},
+    "gates":{"word":[1,2,-1,-2],"degree":2},
+    "order":{"permutation":[1,2,3,0,5,6,4]},
+    "scan":{"rows":[[2,10,18,1],[0,18,14,1],[0,14,10,2]]}
+}
+
+
+def main(argv):
+    parser = argparse.ArgumentParser(prog="sextant h",description=__doc__,
+        epilog="Start with 'h demo identify' for a path reconstruction or 'h demo solve' "
+               "for a property query. Every demo includes a reusable input object. "
+               "See docs/H-OPERATIONS.md.")
+    parser.add_argument("task",choices=["demo",*DEMOS])
+    parser.add_argument("source",nargs="?",help="JSON file or - for stdin. For demo, name an operation.")
+    args = parser.parse_args(argv or ["--help"])
+    try:
+        demo = args.task=="demo"
+        task = (args.source or "compare") if demo else args.task
+        if task not in DEMOS:
+            raise ValueError("unknown demo")
+        if demo:
+            data = DEMOS[task]
+        elif args.source in (None,"-"):
+            data = json.load(sys.stdin)
+        else:
+            data = json.loads(Path(args.source).read_text(encoding="utf-8"))
+        result = run(task,data)
+        print(json.dumps(dict(task=task,example=demo,**({"input":data} if demo else {}),
+                              result=result),indent=2,allow_nan=False))
+        return 0
+    except (ValueError,TypeError,OSError,ZeroDivisionError,subprocess.TimeoutExpired) as exc:
+        print(f"H input or execution error: {exc}",file=sys.stderr)
+        return 2
