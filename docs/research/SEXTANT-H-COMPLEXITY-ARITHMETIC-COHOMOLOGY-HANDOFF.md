@@ -1,0 +1,235 @@
+# Sextant — H · complexity · arithmetic-cohomology handoff
+
+29 December 2026 · branch `research/h-sextant-integration-dec28` · 175 Sextant claims (152 FORCED, 9 FREE, 6 IMPOSSIBLE, 8 IRREDUCIBLE).
+
+> **How to use this file.** It is the *current, single* technical handoff for a research session
+> without local execution access. Every statement points at an exact file/function/claim. "Real" means
+> code/theorem/certificate exists and (where claimed) is replayed or kernel-checked; "referenced" means
+> it is named in a doc but not implemented. Do not promote a reference to an implementation.
+
+---
+
+## 1. Executive summary
+
+PACLAND/Sextant now holds three *separately-verified* bodies of machinery that have not yet been
+combined:
+
+1. **H reconstruction** — an operational reconstruction/discovery stack (`src/pacland/h_*.py`) that
+   recovers hidden structure from incomplete observations, plus a prime-2/odd-prime tensor stabiliser
+   and a tetrahedral-incidence / Eisenstein / S4 cross-shadow geometry.
+2. **Golden Gates + arithmetic reciprocity** — the norm-5 gate `1+2i`, the mod-20 quartic law, the
+   multi-prime 4q/8q law, and the prime-observation reconstruction (`src/pacland/h_primes/`).
+3. **Algebraic complexity** — the VP≠VNP "rank → distance" hub-inequality lower-bound certificate
+   (`src/pacland/complexity.py`), **algebraic** complexity only (never asserted as P≠NP).
+
+The cross-cutting theme is a **compatibility/reconstruction obstruction**: pairwise-consistent
+observations can still fail to have a common underlying object (the three-prime `672 → 240` result).
+Whether the existing Golden-Gate / H machinery can *discover* the missing compatibility condition —
+rather than having it supplied — is the central open question this handoff is meant to tee up.
+
+**Honest boundaries (do not collapse):**
+
+- Universal H identification (level C) is **OPEN**. The two `IMPOSSIBLE` claims (`bridge-object`,
+  `h-linear-deck`) record that boundary.
+- The 198-dim algebra is the stabiliser of H's *cubic observation*, **not** an identification of H.
+- **VP≠VNP (algebraic) does not imply P≠NP (Boolean).** Kept separate.
+- OpenAI YM existence (`YangMills.jointExistence`): **existence only**, mass gap out of scope.
+- OpenAI **weak BSD**: the rank statement `ord_{s=1} L = rank` only, **not** full BSD (the leading
+  coefficient / regulator / Tamagawa / Sha formula).
+- Finite simple-group results are kept separate from strong approximation.
+
+---
+
+## 2. Capability inventory (machine-readable graph alongside)
+
+The full graph is `docs/research/SEXTANT-CAPABILITY-DEPENDENCY-GRAPH.json` (27 nodes, 20 edges).
+
+The 16 registry capabilities (`docs/research/H-CAPABILITY-REGISTRY.md`) plus the newer engines:
+
+| # | capability | module | status |
+|---|---|---|---|
+| 1 | constraint discovery | `h_constraint_compiler`, `h_uncertain_measurement` | implemented, tested |
+| 2 | nonlinear discovery | `h_discovery_pipeline`, `h_circuits` | replay-backed |
+| 3 | spectral + moment reconstruction | `h_spectral_reconstruction`, `h_spectral_ambiguity` | implemented, tested |
+| 4 | mixed-word operator reconstruction | `h_word_reconstruction`, `h_operator_pipeline` | implemented, tested |
+| 5 | algebra closure + multiplication | `h_algebra_closure`, `h_algebra_relations` | implemented |
+| 6 | marked transports + rep alignment | `h_marked_transport`, `h_cyclic_transport` | implemented |
+| 7 | distinguishing-word discovery | `h_distinguishing_word` | implemented |
+| 8 | active measurement | `h_active_measurement`, `h_uncertain_measurement` | implemented |
+| 9 | Golden Gates + arithmetic reciprocity | `h_gate` | replay-backed (`h-gate-mod20`, `h-multi-prime-gates`) |
+| 10 | CM arithmetic + joint order certificates | `h_cm_joint_certificate` | tested (10 scripts) |
+| 11 | ERH-dependent primality | `h_erh_miller*` | conditional-on-ERH |
+| 12 | cyclic coordinate reconstruction | `h_cyclic_coordinates` | implemented |
+| 13 | joint modular coordinates | `h_joint_coordinates` | implemented |
+| 14 | cyclic shadow alignment | `h_cyclic_alignment`, `h_cyclic_active` | implemented (89,439 controls) |
+| 15 | symbolic ambiguity | `h_cyclic_symbolic` | implemented |
+| 16 | integral lattice / cohomology / multi-shadow | `operational_reconstruction`, `h_reconstruction` | replay-backed |
+| 17 | H∞ interface | `h_infinity` | replay-backed |
+| 18 | tensor stabiliser | `h_tensor_stabilizer`, `h_stabilizer` | replay-backed (`h-tensor-stabilizer`, `h-stabilizer-lie`) |
+| 19 | binary (prime-2) obstruction | `h_stabilizer.binary_obstruction` | replay-backed (`h-binary-obstruction`, `h-binary-dependency`) |
+| 20 | tetrahedral incidence recovery | `h_incidence` | replay-backed (`h-incidence-recovery`, `h-rank-function`) |
+| 21 | cross-shadow S4 transport | `h_cross_align` | replay-backed (`h-cross-align-s4`) |
+| 22 | Eisenstein / quadratic-ring recovery | `h_quadratic` | replay-backed (`h-eisenstein-recovery`) |
+| 23 | matched-object distinctiveness | `h_controls` | replay-backed (`h-distinctiveness`) |
+| 24 | unified discovery router | `h_observe` | replay-backed (`h-unified-router`) |
+| 25 | prime observations (compatibility) | `h_primes` | replay-backed (9 claims) |
+| 26 | complexity VP≠VNP | `complexity` | replay-backed (`rank-lower`) |
+| 27 | Yang–Mills tower | `pacland-proof/PaclandProof/QM` | kernel-checked Lean (60 `ym-*` claims) |
+
+**Status key** (same as the registry): *implemented* = module + API · *tested* = regression script ·
+*replay-backed* = Sextant claim green · *formally-verified* = Lean · *outstanding* = not done.
+
+---
+
+## 3. Golden Gates (complete technical extract)
+
+**Definition of a gate.** A golden gate is an element `g = a + bi` of norm `q = a² + b²` in the
+Gaussian-integer / quaternionic projective group. The four H primes and their gates
+(`src/pacland/h_gate.py::GATES`):
+
+```python
+GATES = {5: (1, 2), 13: (3, 2), 17: (4, 1), 29: (5, 2)}   # g = a+bi, norm q
+```
+
+**Projective order.** `h_gate.gate(p, q=5)` computes the projective order of `g` mod a prime `p`:
+eigenvalue ratio `r = (a+bi)²/q`, exponent `n = p−1` (split, `p≡1 mod 4`) or `p+1` (inert), modulus
+`(8 if a even else 4)·q`. See `GOLDEN-GATE-MOD20.md`, `MULTI-PRIME-GATES.md`.
+
+**Mod-20 quartic law** (`h_gate.SYMBOL`, proved): the norm-5 quartic symbol by `p mod 20` is
+`{1, −i, i, −1}` on `{1,3,7,9}` and their negatives. The multi-prime **4q/8q law** (conductor 4q for
+odd `a`, 8q for even `a`) is a biquadratic-reciprocity statement.
+
+**Defect / density.** The defect is the index of the Pythagorean unit `(−3+4i)/5 = (1+2i)²/5`; the
+Lucas–Artin density is ~59.25% (vs the Artin constant 0.37396), **conditional on GRH** (Stephens'
+theorem).
+
+**What Golden Gates can and cannot do (the key question).** `h_gate` computes *projective orders* and
+*residue/reciprocity symbols* for supplied gates. It does **not** contain a mechanism that *searches*
+for a missing compatibility condition; the gate and its modulus are **supplied**, and the law is then
+verified. So for the prime-observation obstruction (§5), Golden Gates supplies the arithmetic
+(projective order, the mod-3/5 auxiliary directions) but does **not** by itself *discover* why
+(29,31,37) and (67,71,73) resist mod-3/5 elimination. That discovery is the open research target.
+
+---
+
+## 4. VP≠VNP / algebraic complexity (complete extract)
+
+`src/pacland/complexity.py` implements the computable pieces of the **hub inequality** (the
+"machine proof" `Paper.lem_hubs`) as a runnable tensor-rank lower-bound certificate:
+
+- A tensor that is a product of "wires" has known length `L = Σ dist(u,v)·log2(dim)`.
+- If the tensor had rank ≤ r across a partition `(I1, I2)`, then `L ≤ wire-to-hub cost + dist(hubs)·log2(r)` for every hub placement.
+- Contrapositive: if `L` beats the minimum-over-hubs of the rank-(r−1) bound, the rank is ≥ r.
+- API works in **log-rank** throughout (`log_rank = log2(r)`); ranks are enormous (`2^{ℓ·(crossing wires)}`).
+
+Functions: `wire_length`, `hub_cost`, `min_hub_bound` (convex, multi-start BFGS). This is the
+substrate of the `rank-lower` claim.
+
+**Algebraic vs Boolean (the boundary).** This is **algebraic** complexity (tensor rank / Valiant's
+VP/VNP over a field). The repository does **not** assert P≠NP from it. Any Boolean implication would
+be a separate, unproved step and is not present. (Deeper audit of `synthesize.py` /
+`synthesis_bounds.py` and any Lean formalisation is in `research/` — see the ongoing audit note at §8.)
+
+---
+
+## 5. Prime observations — the three-prime compatibility obstruction
+
+Implementation: `src/pacland/h_primes/`; replay `scripts/h-reconstruction/verify_prime_observations.py`.
+Full prose: `docs/research/prime-observations/README.md`.
+
+**The obstruction (17, 19, 23).** Product `7429`; first admissible squared length `29716`. Reducing
+all vectors of that length at the three primes gives **240** genuine triples. Dropping one coordinate
+gives three pair tables (144, 240, 144). Recombining on equal points yields **672** candidate triples,
+of which **432 have no common vector** on the shell. Example false triple `(0,1,4),(1,1,6),(1,19,11)`
+with its three pair-witnesses is materialised in `prime-triple`'s `counterexample` field.
+
+**Shape labels.** A "shape" is the sorted triple of absolute coordinates (ten shapes). Joining only
+identical labels then forgetting the label: **three labels (A, B, C) eliminate all 432 false triples;
+two labels are provably insufficient** within that labelling class.
+
+**Auxiliary directions.** Retaining auxiliary projective directions mod 5 also eliminates every false
+reconstruction in this example. Across **18 consecutive three-prime windows through 73**, auxiliary
+directions mod 3 and 5 eliminate all false reconstructions in **16** windows. Two counterexamples
+remain: **`(29,31,37)`** (96 false) and **`(67,71,73)`** (48 false). *What distinguishes them is
+unresolved* — this is the named open target.
+
+**Tetrahedral cut-space rank formula** (this closes a previously-open item). For the six pairwise
+image spaces (edges of K4) the subset-rank function is
+
+```
+r(S) = 2·|S| − c(K4 − S) + 1        (c = connected components of the complement graph)
+```
+
+and it explains **all 64** binary subset ranks (verified under all 720 edge relabellings).
+
+**Integral reconstruction.** Two-adic elementary divisors: **1015 units + 12 valuations-1** (rational
+rank 1027, rational kernel 198, binary kernel 210); 12-dim Bockstein obstruction, filtration
+`12 → 8 → 0`, common fixed space 9; lattice filtration `35 → 25 → 9 → 0` (graded 10, 16, 9).
+
+---
+
+## 6. Cohomology / motive / shtuka / OpenAI releases
+
+**Real (implemented / kernel-checked / claim):**
+
+- `motive-spectral-gap` claim (`src/pacland/sextant.py`): the arithmetic spectral gap (Frobenius
+  `‖α/√q‖=1`) and the gauge gap (`λ<1 ⟺ mass gap`) are two realisations of one generator `D`, with
+  `exp(itD)` unitary and `exp(−sD)` contractive. The **operator-level identity** (actual Frobenius/
+  Wilson `=` `exp(itD)`/`exp(−sD)`) is the **open H**, with 8 named obstructions (signed-trace
+  `Tr(C²)=−1<0`, phase ambiguity, Kesten–McKay density-ratio falsifier, McKay finite-fusion vs Wilson
+  mass, collective/strong-coupling/physical-transfer obstructions). Kernel-checked halves: the
+  common-generator mechanism, Cayley–Hamilton recurrence, Ramanujan coercivity, quadratic-form
+  domination.
+- `rosetta-stone-trace` claim: the three-scale trace `#points = q+Σχ → ord L = rank (WEAK BSD) →
+  m = −log λ₁ (mass gap)`.
+- `ym-existence-openai-external` (FREE/conditional): OpenAI YM **existence**, mass gap out of scope.
+- `bsd-weak-openai-external` (FREE/conditional): OpenAI **weak BSD** (rank statement only), external
+  Lean, MIT independent re-export (`math.mit.edu/~drew/openai-bsd`).
+
+**Referenced (named in docs, NOT implemented in this repo):** "Synthetic Arithmetic Cohomology",
+"Construction and Riemann–Roch", "Galois-cohomology comparison", "periods/heights/regulators",
+"L-functions of abelian varieties", "strong/generalised BSD", "absolute shtuka", "Deninger/Weil
+flow", "infinite/coherent extension". These appear in `docs/PACLAND-Motive-Rosetta-Skeleton-Key-
+Handoff-v8.md`, `docs/research/H-INFINITY-HISTORICAL-SOURCE-INDEX.md` and the `motive-spectral-gap`
+open-items list as **future work / hypotheses**, not as imported theorems or code. **Do not treat
+them as established.**
+
+---
+
+## 7. Repro / verification
+
+```sh
+export PYTHONPATH=src
+python3 -m pacland.sextant h demo prime-triple       # 17,19,23 obstruction
+python3 -m pacland.sextant h demo prime-tags         # shape-label sufficiency
+python3 -m pacland.sextant verify <claim>            # any of the 175 claims
+# Lean (separate checkout): cd pacland-proof && lake build PaclandProof   # YM + H binary tower
+```
+
+Replay scripts: `scripts/h-reconstruction/verify_*.py` (each is an independent re-computation, not a
+re-read of saved output). Raw certificates: `docs/research/H-INFINITY-*.json`,
+`docs/research/prime-observations/**/results.json`.
+
+---
+
+## 8. Open items + status of this audit
+
+**Open (named, actionable):**
+
+1. **Why (29,31,37) and (67,71,73) resist mod-3/5 auxiliary-direction elimination** — the concrete
+   next experiment is to compute *what extra information* (a fourth auxiliary modulus? a shape-label
+   extension? a higher-order H invariant?) separates their false reconstructions.
+2. **Can Golden Gates / H *discover* the missing compatibility condition**, or must it be supplied?
+   (Currently the conditions are supplied; no search mechanism exists.)
+3. **Four-prime and higher-order compatibility** — pairwise ⇒ triple ⇒ quadruple? bounded order?
+   coherent inverse limit? (Referenced, not done.)
+4. **Universal H identification** (level C) — OPEN by design.
+5. **Full BSD** (leading coefficient) — not claimed; only weak BSD is imported.
+
+**Failed approaches recorded:** the earlier binary-obstruction deck-action was invalid and is
+superseded (corrected quotient + deck-verified certificates); the earlier "size-4 matroid model" was
+resolved by the complementary-component formula (§5).
+
+> **Audit note:** four parallel sub-agent audits (Golden Gates, VP≠VNP, prime research, cohomology/
+> motive/OpenAI) were launched; their deep findings should be merged into §3–§6 when they return.
+> Until then the statements above reflect the committed files read directly this session.

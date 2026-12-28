@@ -1,0 +1,347 @@
+{
+  "meta": {
+    "generated": "2026-12-29",
+    "branch": "research/h-sextant-integration-dec28",
+    "source": [
+      "src/pacland/sextant.py",
+      "docs/research/H-CAPABILITY-REGISTRY.md",
+      "docs/TOWER-INDEX.md",
+      "docs/PROOF-MAP.md"
+    ]
+  },
+  "claims_total": 175,
+  "nodes": {
+    "golden-gates": {
+      "module": "h_gate",
+      "status": "replay-backed",
+      "claims": [
+        "h-gate-mod20",
+        "h-multi-prime-gates",
+        "h-gate-active",
+        "h-gate-blind",
+        "h-gate-certificate",
+        "h-gate-holdout",
+        "h-gate-million",
+        "h-gate-primality",
+        "h-four-gate-primality",
+        "h-joint-gate-certificate"
+      ],
+      "desc": "norm-5 gate 1+2i, mod-20 quartic law, multi-prime 4q/8q law (biquadratic reciprocity)"
+    },
+    "constraint-discovery": {
+      "module": "h_constraint_compiler/h_uncertain_measurement",
+      "status": "implemented"
+    },
+    "nonlinear-discovery": {
+      "module": "h_discovery_pipeline/h_circuits",
+      "status": "replay-backed"
+    },
+    "spectral-recon": {
+      "module": "h_spectral_reconstruction/h_spectral_ambiguity",
+      "status": "implemented"
+    },
+    "word-operator-recon": {
+      "module": "h_word_reconstruction/h_operator_pipeline",
+      "status": "implemented"
+    },
+    "algebra-closure": {
+      "module": "h_algebra_closure/h_algebra_relations",
+      "status": "implemented"
+    },
+    "marked-transport": {
+      "module": "h_marked_transport/h_cyclic_transport",
+      "status": "implemented"
+    },
+    "distinguishing-word": {
+      "module": "h_distinguishing_word",
+      "status": "implemented"
+    },
+    "active-measurement": {
+      "module": "h_active_measurement",
+      "status": "implemented"
+    },
+    "cm-arithmetic": {
+      "module": "h_cm_joint_certificate/h_cm_active_constraints",
+      "status": "tested"
+    },
+    "erh-primality": {
+      "module": "h_erh_miller",
+      "status": "conditional-on-ERH"
+    },
+    "cyclic-coordinates": {
+      "module": "h_cyclic_coordinates",
+      "status": "implemented"
+    },
+    "joint-coordinates": {
+      "module": "h_joint_coordinates",
+      "status": "implemented"
+    },
+    "cyclic-alignment": {
+      "module": "h_cyclic_alignment/h_cyclic_active",
+      "status": "implemented"
+    },
+    "symbolic-ambiguity": {
+      "module": "h_cyclic_symbolic",
+      "status": "implemented"
+    },
+    "integral-lattice": {
+      "module": "operational_reconstruction/h_reconstruction",
+      "status": "replay-backed"
+    },
+    "h-infinity": {
+      "module": "h_infinity",
+      "status": "replay-backed"
+    },
+    "tensor-stabiliser": {
+      "module": "h_tensor_stabilizer/h_stabilizer",
+      "status": "replay-backed",
+      "claims": [
+        "h-tensor-stabilizer",
+        "h-stabilizer-lie"
+      ]
+    },
+    "binary-obstruction": {
+      "module": "h_stabilizer.binary_obstruction",
+      "status": "replay-backed",
+      "claims": [
+        "h-binary-obstruction",
+        "h-binary-dependency"
+      ]
+    },
+    "incidence-recovery": {
+      "module": "h_incidence",
+      "status": "replay-backed",
+      "claims": [
+        "h-incidence-recovery",
+        "h-rank-function"
+      ]
+    },
+    "cross-align-s4": {
+      "module": "h_cross_align",
+      "status": "replay-backed",
+      "claims": [
+        "h-cross-align-s4"
+      ]
+    },
+    "eisenstein": {
+      "module": "h_quadratic",
+      "status": "replay-backed",
+      "claims": [
+        "h-eisenstein-recovery"
+      ]
+    },
+    "distinctiveness": {
+      "module": "h_controls",
+      "status": "replay-backed",
+      "claims": [
+        "h-distinctiveness"
+      ]
+    },
+    "unified-router": {
+      "module": "h_observe",
+      "status": "replay-backed",
+      "claims": [
+        "h-unified-router"
+      ]
+    },
+    "prime-observations": {
+      "module": "h_primes",
+      "status": "replay-backed",
+      "claims": [
+        "h-prime-orbits",
+        "h-prime23",
+        "h-prime-pairs",
+        "h-prime-triples",
+        "h-conic-lift",
+        "h-cross-prime-kernel",
+        "h-prime-exchange",
+        "h-prime-dynamics",
+        "h-multi-prime-gates"
+      ]
+    },
+    "complexity-vp-vnp": {
+      "module": "complexity",
+      "status": "replay-backed",
+      "claims": [
+        "rank-lower",
+        "vp-vnp-hub"
+      ]
+    },
+    "yang-mills-tower": {
+      "module": "pacland-proof/PaclandProof/QM",
+      "status": "kernel-checked (Lean)",
+      "claims": [
+        "ym-mass-gap-polyakov",
+        "ym-mass-gap-bulk-transition",
+        "ym-d5-confinement",
+        "ym-orbifold-curvature",
+        "ym-log-sobolev",
+        "ym-rg-contraction",
+        "ym-casimir-gap",
+        "ym-running-coupling",
+        "ym-fss-linear",
+        "ym-volume-uniform-su2",
+        "ym-mass-gap-running-coupling",
+        "ym-fss-nonabelian-closable",
+        "ym-rank-one-posdef",
+        "ym-finite-truncation-posdef",
+        "ym-posdef-limit",
+        "ym-h-theta-measure-kernel",
+        "ym-heat-kernel-mass-gap",
+        "ym-continuum-mass-gap",
+        "ym-collective-instanton",
+        "ym-os-wightman-reconstruction",
+        "ym-wightman-mass-gap",
+        "ym-weyl-character-formula",
+        "ym-sharp-cubic",
+        "ym-renormalized-action",
+        "ym-wick-rotation",
+        "ym-thooft-renormalizability",
+        "ym-su3-mass-gap",
+        "ym-general-g",
+        "ym-r4-connection-space",
+        "ym-gaussian-heat-kernel-4d",
+        "ym-animal-bound-spectral",
+        "ym-millennium",
+        "ym-full-measure",
+        "ym-exceptional-groups",
+        "ym-region-decomposition",
+        "ym-schwinger-convergence",
+        "ym-continuum-reconstruction",
+        "ym-su2-pseudoreality",
+        "ym-su2-char-conv-n1",
+        "ym-linked-cluster-contraction",
+        "ym-volume-uniform-monotone",
+        "ym-continuum-uniform",
+        "ym-os-existence",
+        "ym-os3-under-decimation",
+        "ym-existence-openai-external",
+        "ym-effective-plaquette-weight",
+        "ym-sun-framework",
+        "ym-lattice-geometry",
+        "ym-s3-su2-identification",
+        "ym-clay-millennium-final",
+        "ym-unitary-group-compact",
+        "ym-sun-haar",
+        "ym-wilson-kernel-posdef",
+        "ym-wilson-heat-kernel-posdef",
+        "ym-gap-deficit",
+        "ym-sun-single-plaquette-gap",
+        "ym-sun-measure-kernel-chain",
+        "ym-sun-transfer-spectral-gap",
+        "ym-sun-volume-uniform-thermo-continuum",
+        "ym-sun-scaling-law-scaffold"
+      ]
+    }
+  },
+  "edges": [
+    {
+      "from": "constraint-discovery",
+      "to": "nonlinear-discovery",
+      "kind": "workflow"
+    },
+    {
+      "from": "nonlinear-discovery",
+      "to": "spectral-recon",
+      "kind": "workflow"
+    },
+    {
+      "from": "spectral-recon",
+      "to": "word-operator-recon",
+      "kind": "workflow"
+    },
+    {
+      "from": "word-operator-recon",
+      "to": "algebra-closure",
+      "kind": "workflow"
+    },
+    {
+      "from": "algebra-closure",
+      "to": "marked-transport",
+      "kind": "workflow"
+    },
+    {
+      "from": "marked-transport",
+      "to": "cyclic-alignment",
+      "kind": "workflow"
+    },
+    {
+      "from": "cyclic-alignment",
+      "to": "joint-coordinates",
+      "kind": "workflow"
+    },
+    {
+      "from": "joint-coordinates",
+      "to": "active-measurement",
+      "kind": "workflow"
+    },
+    {
+      "from": "active-measurement",
+      "to": "unified-router",
+      "kind": "workflow"
+    },
+    {
+      "from": "unified-router",
+      "to": "certificate",
+      "kind": "workflow"
+    },
+    {
+      "from": "binary-obstruction",
+      "to": "incidence-recovery",
+      "kind": "cross-shadow: rank geometry -> K4 incidence"
+    },
+    {
+      "from": "incidence-recovery",
+      "to": "cross-align-s4",
+      "kind": "cross-shadow: K4 -> S4 transport"
+    },
+    {
+      "from": "tensor-stabiliser",
+      "to": "integral-lattice",
+      "kind": "H: stabiliser -> LCS/decomposition"
+    },
+    {
+      "from": "integral-lattice",
+      "to": "h-infinity",
+      "kind": "H: reconstruction -> H-infinity interface"
+    },
+    {
+      "from": "eisenstein",
+      "to": "cross-align-s4",
+      "kind": "cross-shadow: quadratic arithmetic <-> S4"
+    },
+    {
+      "from": "golden-gates",
+      "to": "prime-observations",
+      "kind": "multi-prime gates feed prime reconstruction"
+    },
+    {
+      "from": "prime-observations",
+      "to": "incidence-recovery",
+      "kind": "prime compatibility <-> rank formula"
+    },
+    {
+      "from": "prime-observations",
+      "to": "binary-obstruction",
+      "kind": "prime <-> 2-adic obstruction"
+    },
+    {
+      "from": "complexity-vp-vnp",
+      "to": "complexity-vp-vnp",
+      "kind": "algebraic complexity; P!=NP NOT asserted"
+    },
+    {
+      "from": "yang-mills-tower",
+      "to": "yang-mills-tower",
+      "kind": "mass-gap chain; external OpenAI existence scoped"
+    }
+  ],
+  "boundaries": [
+    "universal H identification (level C) is OPEN",
+    "stabiliser of the cubic observation != H itself",
+    "VP!=VNP (algebraic) does NOT imply P!=NP (Boolean)",
+    "OpenAI YM existence: existence only, mass gap out of scope",
+    "OpenAI weak BSD: rank statement only, NOT full BSD (leading coefficient)",
+    "finite simple-group results kept separate from strong approximation"
+  ]
+}
