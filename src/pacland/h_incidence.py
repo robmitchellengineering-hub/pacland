@@ -47,7 +47,10 @@ def recover_tetrahedral_incidence(subset_ranks, edges=None):
         vertices.append(common[0])
     if len(set(vertices)) != 4:
         raise ValueError("stars do not identify four distinct vertices")
+    predicted = cut_rank_table(edges)
     return {
+        "cut_rank_prediction": predicted,
+        "cut_rank_matches": list(subset_ranks) == predicted,
         "edges": edges,
         "stars": [f"{m:06b}" for m in stars],
         "vertices": sorted(vertices),
@@ -55,3 +58,17 @@ def recover_tetrahedral_incidence(subset_ranks, edges=None):
         "recovered_without_labels": unlabelled,
         "scope": "K4 incidence recovered from subspace ranks; NOT an identification of H",
     }
+
+
+def cut_rank_table(edges):
+    """Two dimensions per edge minus the cuts supported inside the subset."""
+    ranks = []
+    for mask in range(1 << len(edges)):
+        components = [{v} for v in set().union(*edges)]
+        for i,(a,b) in enumerate(edges):
+            if mask >> i & 1:
+                continue
+            merged = set().union(*(c for c in components if a in c or b in c))
+            components = [c for c in components if c.isdisjoint(merged)] + [merged]
+        ranks.append(2*mask.bit_count() - (len(components)-1))
+    return ranks

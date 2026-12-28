@@ -48,6 +48,10 @@ class TestObservations(unittest.TestCase):
             shifted = [ranks[sum(1<<perm[i] for i in range(6) if m>>i&1)] for m in range(64)]
             r = recover_tetrahedral_incidence(shifted)
             self.assertEqual(len(set(r["edges"])),6)
+            self.assertTrue(r["cut_rank_matches"])
+        altered=ranks.copy()
+        altered[15] += 1
+        self.assertFalse(recover_tetrahedral_incidence(altered)["cut_rank_matches"])
         with self.assertRaises(ValueError):
             recover_tetrahedral_incidence([2*m.bit_count() for m in range(64)])
 

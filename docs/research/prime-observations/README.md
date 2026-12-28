@@ -75,3 +75,13 @@ node scripts/h-reconstruction/test_prime_web.mjs
 ~~~
 
 The shared replay also backs h-prime-orbits, h-prime23, h-prime-pairs and h-binary-dependency. In the recovered edge labelling the binary star relations span the cut space of K4. They are not the cycle space in those same labels. For instance a star has four vertices of odd degree. The checker derives the three independent dependencies directly from the deck matrices. Graph relabellings, corrupted adjacency, inconsistent observations, generic planes and invalid prime inputs have separate controls.
+
+## Why the six-plane rank rule holds
+
+The replay finds one dependency on each vertex star. Both stars meeting an edge select the same nonzero vector on that edge. In these six selected binary lines, a sum of stars therefore has support exactly the cut between the chosen vertices and their complement. Since K4 is connected, the star map from four binary vertex labels has kernel the constant labels. This gives three independent relations. The full kernel has dimension 12 − 9 = 3, so these account for every relation.
+
+A cut is supported inside an edge subset S exactly when the vertex labels are constant on each connected component of the graph with S deleted. Counting isolated vertices, write c for the number of those components. Modding out by the constant labelling leaves c − 1 relations. Thus
+
+    rank(S) = 2 |S| − c(K4 minus S) + 1.
+
+In particular, deleting any four edges leaves two components, giving rank seven. The six selected vectors represent the cographic matroid of K4. The remaining six independent dimensions contribute one per edge. Run `sextant h demo incidence` or `sextant verify h-rank-function`. Tests exercise all 720 edge labellings and a corrupted four-edge rank.
