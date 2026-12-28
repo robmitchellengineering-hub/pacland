@@ -1,0 +1,65 @@
+# OpenAI existence-witness map + the missing bridge — 28 December 2026
+
+Recovered the original OpenAI proof corpus locally at
+`/Users/mac/Documents/ym-openai/submissions/openai-20261028/submission/` (19,023 `.lean` files under
+`YM/`). This is the mathematical record the continuation session did not have access to.
+
+## The existence witness
+
+- `Construction.lean:15` — `constructed (g : GaugeGroup) (hg : g.IsSimple) (b : ℝ) (hb : 0 < b) :
+  ∃ C : YM.Family g.core, … WilsonRegularity (wilsonFamily C) ∧ … Headline.Reconstruction F L ∧
+  Headline.SeparatedOPE F Q ∧ Headline.TraceExclusions F ∧ …` — the **strong structured witness**, for
+  every compact simple G.
+- `Challenge.lean:5` / `Solution.lean:4` — `YangMills.jointExistence : YangMills.JointExistence`
+  (the public projection), where `JointExistence := ∀ g, g.IsSimple → ∃ C : WilsonFamily g,
+  WilsonRegularity C ∧ ∀ p, StrictMono p → ∃ q, StrictMono q ∧ ∃ T : Hierarchy C, T.Properties (p ∘ q)`.
+- `PublicTheory.lean:180` — `EnergyMomentumMeasure (H : HilbertSpace)` (the reconstructed spectral
+  measure); `PublicWilson.lean` — `wilsonLaw`, `wilsonEnergy`, `finiteMoment`, `Converges` (the actual
+  interacting Wilson measure and its Schwinger functions).
+
+## The mass gap in the OpenAI corpus (a key finding)
+
+`YM/Wilson/MassGap.lean` + `MassGapTransfer.lean` contain a **transfer-matrix spectral gap**, but only
+at **Fin 2** (the 2-state heat-kernel transfer):
+
+```
+positive_stochastic_gap {G} [Fintype G] [Nonempty G] (T : Matrix G G ℝ) …   -- abstract Perron–Frobenius
+heatKernelTransfer2 β : Matrix (Fin 2) (Fin 2) ℝ = (if i=j then e^2β else e^−2β)/(e^2β+e^−2β)
+wilsonTransfer_mass_gap β v (hzero : ∑ v = 0) (hv : v ≠ 0) :
+    (∑ᵢⱼ heatKernelTransfer2 β i j · v i · v j) < ∑ v²
+```
+
+`positive_stochastic_gap` is for **any Fintype G** — the same abstract Perron–Frobenius gap as PACLAND's
+`strict_gap_of_mixing` (`TransferFactorization.lean`) / `positive_stochastic_gap` (`MassGapDiamond.lean`).
+But the OpenAI corpus instantiates it **only for Fin 2** (the 2-state heat kernel). The general-G
+existence theorem `constructed` does **not** mention a mass gap — confirming the handoff: the OpenAI
+proof is existence + reconstruction, not a mass-gap proof.
+
+## What this means for the integration
+
+The two developments share the **same abstract gap machinery** (Perron–Frobenius `positive_stochastic_gap`),
+but their coverage is complementary:
+
+| | existence (W0–W6 + measure) | mass gap |
+|---|---|---|
+| OpenAI (`YM/`) | **general G** (`constructed`) | **Fin 2 only** (`wilsonTransfer_mass_gap`) |
+| PACLAND (`PaclandProof/QM/`) | partial (W1-boost/W3-spacelike/W4-unique OPEN) | **general G** (FSS/OZ `generalG_physical_mass_gap`, cluster `anyG_spectral_gap`, heat-kernel Casimir, replica) |
+
+So the completion route is: **PACLAND's general-G gap (CHAIN 5/6) + OpenAI's general-G existence
+(`constructed`), attached on the SAME theory** — which is exactly Gate E (the same-theory attachment).
+The bridge is not "does a gap exist" (both sides have gap machinery); it is "the PACLAND gap object and
+the OpenAI reconstructed `EnergyMomentumMeasure` are the same physical operator."
+
+## Immediate next search (the missing bridge)
+
+Search the OpenAI corpus's **intermediate estimates** for the interacting-measure inputs PACLAND's gap
+machinery needs, in (already located):
+- `YM/AnalyticBridge/` (GAUSSIAN_INTERIOR_COMPARISON, ANNULUS_RATIO_INSERTIONS, RELATIVE_LOGDET_TRACE,
+  LOCAL_GAUSSIAN_LAWS, COUPLING_SHAPE_ESTIMATE, GAUSSIAN_FIELD_ALIGNMENT, MARGINAL_MULTIPLIER_3B1D) —
+  the "common-cover blank determinant comparison" of Round 55.
+- `YM/RG12/` (the multiscale RG), `YM/Next/STATIONARY/` (effective action/fluctuations),
+  `YM/Heat/` (heat kernel), `YM/Wilson/` (the Wilson bridge).
+
+The concrete deliverable is the **same-witness bridge ledger** (directive §7): for each OpenAI
+intermediate estimate, record its exact type, the PACLAND theorem it would instantiate, and whether the
+objects are definitionally equal / isomorphic / require a proved transport.
