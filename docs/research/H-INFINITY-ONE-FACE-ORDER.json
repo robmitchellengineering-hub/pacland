@@ -1,0 +1,284 @@
+[
+  {
+    "index": -1,
+    "original": 2316,
+    "edits": 138,
+    "changed": 135,
+    "equivalent": 3,
+    "min_hom": 1476,
+    "max_hom": 2316,
+    "deletion_steps": {
+      "5": 36
+    },
+    "equivalent_faces": [
+      5,
+      17,
+      33
+    ],
+    "distinct_failure_patterns": 187,
+    "minimum_S3_panel": [
+      [
+        1,
+        0,
+        1,
+        2,
+        4,
+        2,
+        5
+      ],
+      [
+        3,
+        1,
+        2,
+        4,
+        1,
+        2,
+        4
+      ],
+      [
+        1,
+        2,
+        2,
+        5,
+        2,
+        3,
+        4
+      ],
+      [
+        0,
+        0,
+        3,
+        1,
+        1,
+        2,
+        4
+      ]
+    ],
+    "simultaneous_orders": "43668922413972021313536",
+    "same_marked_presentation": 8
+  },
+  {
+    "index": 0,
+    "original": 2316,
+    "edits": 138,
+    "changed": 135,
+    "equivalent": 3,
+    "min_hom": 1476,
+    "max_hom": 2316,
+    "deletion_steps": {
+      "5": 36
+    },
+    "equivalent_faces": [
+      26,
+      27,
+      28
+    ],
+    "distinct_failure_patterns": 187,
+    "minimum_S3_panel": [
+      [
+        1,
+        2,
+        2,
+        5,
+        4,
+        5,
+        1
+      ],
+      [
+        1,
+        3,
+        4,
+        3,
+        4,
+        2,
+        5
+      ],
+      [
+        3,
+        3,
+        3,
+        1,
+        2,
+        3,
+        1
+      ],
+      [
+        0,
+        1,
+        3,
+        1,
+        3,
+        2,
+        4
+      ]
+    ],
+    "simultaneous_orders": "43668922413972021313536",
+    "same_marked_presentation": 8
+  },
+  {
+    "index": 2,
+    "original": 2316,
+    "edits": 138,
+    "changed": 135,
+    "equivalent": 3,
+    "min_hom": 1476,
+    "max_hom": 2316,
+    "deletion_steps": {
+      "5": 36
+    },
+    "equivalent_faces": [
+      26,
+      27,
+      28
+    ],
+    "distinct_failure_patterns": 187,
+    "minimum_S3_panel": [
+      [
+        1,
+        2,
+        2,
+        5,
+        4,
+        5,
+        1
+      ],
+      [
+        1,
+        3,
+        4,
+        3,
+        5,
+        2,
+        5
+      ],
+      [
+        3,
+        3,
+        3,
+        1,
+        5,
+        3,
+        1
+      ],
+      [
+        0,
+        1,
+        3,
+        1,
+        2,
+        2,
+        4
+      ]
+    ],
+    "simultaneous_orders": "43668922413972021313536",
+    "same_marked_presentation": 8
+  },
+  {
+    "index": 8,
+    "original": 2316,
+    "edits": 132,
+    "changed": 132,
+    "equivalent": 0,
+    "min_hom": 1488,
+    "max_hom": 2244,
+    "deletion_steps": {
+      "5": 36
+    },
+    "equivalent_faces": [],
+    "distinct_failure_patterns": 193,
+    "minimum_S3_panel": [
+      [
+        1,
+        2,
+        2,
+        5,
+        4,
+        5,
+        1
+      ],
+      [
+        3,
+        1,
+        3,
+        5,
+        1,
+        5,
+        1
+      ],
+      [
+        3,
+        1,
+        5,
+        2,
+        1,
+        2,
+        4
+      ],
+      [
+        3,
+        3,
+        3,
+        1,
+        1,
+        5,
+        3
+      ]
+    ],
+    "simultaneous_orders": "19408409961765342806016",
+    "same_marked_presentation": 1
+  },
+  {
+    "index": 10,
+    "original": 2316,
+    "edits": 132,
+    "changed": 132,
+    "equivalent": 0,
+    "min_hom": 1488,
+    "max_hom": 2244,
+    "deletion_steps": {
+      "5": 36
+    },
+    "equivalent_faces": [],
+    "distinct_failure_patterns": 193,
+    "minimum_S3_panel": [
+      [
+        1,
+        2,
+        2,
+        5,
+        4,
+        5,
+        1
+      ],
+      [
+        3,
+        1,
+        3,
+        5,
+        3,
+        5,
+        1
+      ],
+      [
+        3,
+        1,
+        5,
+        2,
+        3,
+        2,
+        4
+      ],
+      [
+        3,
+        3,
+        3,
+        1,
+        2,
+        5,
+        3
+      ]
+    ],
+    "simultaneous_orders": "19408409961765342806016",
+    "same_marked_presentation": 1
+  }
+]

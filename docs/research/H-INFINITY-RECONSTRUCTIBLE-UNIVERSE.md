@@ -4,9 +4,11 @@
 
 *Can an observer inside a world discover the rules of that world from the relationships among its observations?*
 
-This document preserves the discussion about the meaning of H∞ and turns its central questions into research proposals. Part I develops the conjectures. Part II compares them with laboratory and simulated universes. Part III gives a small exact calculation and a protocol for testing the ideas in Sextant.
+This document preserves the discussion about the meaning of H∞ and turns its central questions into research proposals. Part I develops the conjectures. Part II compares them with laboratory and simulated universes. Part III gives a small exact calculation and a protocol for testing the ideas in Sextant. Part IV sets the revised priorities. Part V reports the first controlled comparison on all five archived presentations.
 
-The [H∞ integration handover at bf4f70fc](https://github.com/robmitchellengineering-hub/pacland/blob/bf4f70fc7b0ab4017a6a32b781037812a0129f10/docs/research/H-INFINITY-AUTHORITATIVE-HANDOVER-DEC28.md) remains the technical reference. The engineering session can proceed independently. Treat this note as a research agenda. No new Lean declaration, registry promotion or physical identification follows from it.
+**Current direction.** Investigate what can be reconstructed and what makes H distinctive before investing in a new simulated universe. The first comparison found that four maps to the six-element permutation group suffice in each marking to recognise every order change in the specified family that alters the marked group. This result depends on the allowed changes and the supplied representation.
+
+The [H∞ integration handover at bf4f70fc](https://github.com/robmitchellengineering-hub/pacland/blob/bf4f70fc7b0ab4017a6a32b781037812a0129f10/docs/research/H-INFINITY-AUTHORITATIVE-HANDOVER-DEC28.md) remains the technical reference. The engineering session can proceed independently. Treat the conjectures as a research agenda. Part V is an executable result with a restricted scope. No new Lean declaration, registry promotion or physical identification follows from it.
 
 ## Part I. What would it mean to discover the rules beneath the rules?
 
@@ -299,7 +301,7 @@ An empty set indicates conflict. A singleton identifies the target. Several elem
 
 For noisy data specify the acceptable error model before fitting. For active experiments, compare possible worlds by their responses to permitted interventions. A claim of permanent indistinguishability needs an argument covering all permitted interventions. A finite unsuccessful search only shows that no separator was found within that budget.
 
-### Proposed experiments, in order
+### Proposed sequence for the physical and simulation tests
 
 1. **Replay Birmingham using ordered samples.** Inspect the actual columns, units and correspondence to figures. Separate measured inputs, derived quantities and numerical simulations. If raw S and $\phi$ are available, implement the published clock with explicit handling of turning points and ties. If only derived $\tau$ is present, limit the claim to validation of supplied clock values. Never feed a published answer into a blind reconstruction. Compare against cumulative absolute changes in atom number and in $\phi$, and against the sample index for equally spaced data. Withhold entire barrier settings. Record order inversions, stalls, uncertainty sensitivity and error predicting an independently withheld observable such as width. Any prediction test needs a law fitted without the withheld run's target.
 2. **Remove the ordering.** Shuffle intact sample records and remove timestamps, file order, derived time and identifiers that encode sequence. Distinguish recovery up to reversal from absolute orientation. Score pairwise order agreement in both directions, ambiguity and coverage. Compare nearest-neighbour and smooth-trajectory baselines. Repeat with one physically available anchor and then with memory of a previous state. A successful answer can be a verified set of alternatives.
@@ -309,6 +311,128 @@ For noisy data specify the acceptable error model before fitting. For active exp
 
 Keep three checks independent wherever possible. Use an analytic example with known answer, an untouched external case and a deliberately altered input that should break the proposed invariant. Keep the experiment design, all failed cases and the exact scoring procedure with every result.
 
-**The first decision for the research programme** is whether the general reconstruction algorithm adds predictive value under hidden structure. The stronger decision is whether the particular H∞ relations add anything beyond that algorithm. A successful first result would be useful even if the second answer were negative.
+**The first decision for these external tests** is whether the general reconstruction algorithm adds predictive value under hidden structure. The stronger decision is whether the particular H∞ relations add anything beyond that algorithm. A successful first result would be useful even if the second answer were negative.
 
-The question worth carrying forward is precise. *What is the smallest physical record an observer inside a world needs in order to distinguish two histories that would otherwise look identical?*
+The question for an embedded observer is precise. *What is the smallest physical record an observer inside a world needs in order to distinguish two histories that would otherwise look identical?*
+
+## Part IV. Research direction after reconsidering the universe proposal
+
+**Decision.** Lead with the mathematics of reconstruction. Keep the physical experiments as independent tests. Defer building a new simulated universe while a simpler comparison can answer a more basic question. What survives if the investigator removes H from the discovery procedure?
+
+The central conjecture is that a system has a useful division between independent inputs, consequences forced by those inputs and distinctions inaccessible to the observer. The division depends on the allowed worlds, observations, target and experimental budget. The first research objective is to compute these boundaries and find ways to transport knowledge across them. This remains useful if H proves to be one example among many.
+
+### Competing accounts of the evidence
+
+| Account | Result that would support it | What would count against it |
+| --- | --- | --- |
+| A specific universal object | Independent reconstructions force the same marked structure and genuinely new predictions | Incompatible sources explain the same observations equally well |
+| A common mechanism | The same recovery algorithm works on unrelated objects with little domain-specific information | Gains vanish when domain labels or supplied equations are removed |
+| A hierarchy | Higher reconstructions produce new testable constraints at several levels | Repetition is just the idempotence of the chosen closure |
+| Selection effects | H appears preferentially where familiar coordinates or relations were supplied | Blind tests recover its distinctive predictions and reject planted negative cases |
+
+The selected data so far give the most direct support to reuse of a method. The observer's access is a separate variable in every account. A different observation family may give a different completion even for exactly the same source.
+
+### Treat the ambiguity as a result
+
+For homomorphisms on a fixed group define $K_0=G$ and $K_{j+1}=K_j\cap\ker O_{j+1}$. Two elements have identical readings through step j exactly when their quotient lies in $K_j$. A new observation splits an existing ambiguity precisely when it is nontrivial on the current kernel. A target homomorphism T can be recovered on the observed image exactly when $K_j\subseteq\ker T$. Indeed the proposed decoder sends the reading of g to T(g). The inclusion makes this independent of the representative, and applying any valid decoder to the identity fibre proves necessity.
+
+Outside groups use the fibres in Part III. A symmetry preserving every observation can explain an ambiguity, but additional work is needed to prove that the symmetries account for the entire fibre. A finite failure to separate two cases is evidence about the probes already tried. To prove permanent ambiguity, specify the full allowed class.
+
+This suggests a sequence of capabilities for Sextant. Calculate a value, predict it, prove why it follows, reconstruct a compatible source, describe the consequences accessible within a specified domain, then explain when such recovery works across domains. In practice every answer should record the supplied model, free parameters, constraints, unresolved alternatives, cost of recovery and a proposed separating observation. Include the cost of specifying the labels, alignment and model. Otherwise a measurement saved by supplying an equation can be mistaken for information discovered.
+
+### Reconstructing the reconstruction
+
+For each step $X_{j+1}=R(O_j(X_j))$, specify which observations are made of the current model and how to compare the next one with it. Check for stabilisation up to an observation-preserving equivalence, continued growth, several stable families, or changes induced entirely by the observer. A fixed point of a closure operation can follow from its definition. An interesting fixed point must predict something outside the data used to construct it.
+
+A useful order of inquiry runs from what is mathematically possible to what a world realises, what an observer can measure, what those measurements determine, what a finite computation can extract and what is actually known. For each transition, identify the lost distinctions and the least additional information required to restore them. When several mechanisms explain the same data, report the shared consequences before selecting a mechanism.
+
+### What would make H exceptional?
+
+1. **Rediscovery.** Remove H-specific recipes. Include decoys and systems known to lack the proposed relations. Blind the source and normalise the information budget.
+2. **Uniqueness.** Determine whether the same object is forced, up to a specified equivalence, or merely admits a convenient representation.
+3. **Unexpected prediction.** Freeze a distinctive consequence before examining a new source or measurement.
+4. **Transport of necessity.** Prove a result using a second field and verify the return map on the original statement, including hypotheses and lost information.
+5. **Universality.** Specify a natural class independently of the desired answer. Prove existence and uniqueness of the required maps.
+6. **Explanation.** Derive why these generators, dimensions, relations and observation families arise. Separate consequences of a chosen presentation from invariants of its group.
+
+Compare with free groups for unconstrained generation, surface groups for geometry, nilpotent groups for controlled complexity, arithmetic groups for finite and continuous observations, and other presentations matched on size and abelianisation. Use equivalent descriptions of the same group as positive controls. Change a relation while preserving some known information as a negative control. Independently reconstructed physical models should test the final predictions.
+
+For the Millennium work, retain the exact target as the standard of success. Inventory what each existing result proves, identify the maps between its objects, state what those maps lose, recover the missing information if possible and verify the composite statement in the original definitions. In Yang–Mills a useful application is testing whether the existence and gap arguments refer to the same continuum theory. This document supplies no new proof of that identification.
+
+### Provisional research allocation
+
+These percentages preserve the discussion as a planning suggestion. They are neither measured probabilities nor a commitment of computing resources.
+
+| Work | Suggested share |
+| --- | ---: |
+| Intrinsic properties of H, comparison and uniqueness | 30% |
+| General reconstruction and loss of information | 25% |
+| New independently checked mathematics | 20% |
+| Sextant discovery and verification tools | 15% |
+| Independent laboratory and simulation tests | 7% |
+| Foundational interpretation | 3% |
+
+The first three decisions are whether H has properties that survive fair comparisons, which general principles explain recovery, and whether those principles discover an answer the investigator did not supply. Part V takes the first step with a deliberately narrow comparison.
+
+## Part V. Which changes can an observer actually detect?
+
+**First exact comparison, 28 December 2026.** Take the five archived presentations. In each equation keep the same signed letters and vary their order. All abelian observations see exactly the same equations. The seven-label recovery procedure still finds the same sequence of unknown labels because the incidence pattern is unchanged. Its formulas can change. Can a small noncommutative observation distinguish the orders that matter?
+
+**Result.** Four suitably chosen maps to the permutations of three objects suffice in each presentation to detect every reordering in this family that changes the group with its original generator labels fixed. No three such maps suffice. A single richer, previously archived signed quaternion representation per presentation gives the same pass or fail classification. These are different measurement costs. Each map supplies generator images, rather than one scalar reading. Passing the test means retaining the original marked group. The test does not identify which of the rejected candidates generated an observation.
+
+[Replay program](../../scripts/h-reconstruction/one_face_order_audit.py) · [Results and four-map witnesses](H-INFINITY-ONE-FACE-ORDER.json) · [Presentations](../../scripts/h-reconstruction/results/class2-quotient/PACLAND-recovered-presentations.json) · [Archived quaternion images](../../scripts/h-reconstruction/results/deck-prime-bridge/flat_holonomy.json)
+
+### Controlled changes
+
+Delete tree labels 3, 8 and 23. A face is one of the 36 resulting equations. In each face the remaining generator labels are distinct. Keep the first signed letter in place and permute the rest. This removes cyclic duplicates because rotating a product equal to the identity gives an equivalent equation. The signs travel with their letters. No letter is added or removed. A face of length L therefore has (L−1)! orders, including the original.
+
+| Marking | One-face alternatives | Strictly fewer maps to S₃ | Equivalent replacements | Faces with an equivalent replacement | Minimum S₃ maps |
+| --- | ---: | ---: | ---: | --- | ---: |
+| −1 | 138 | 135 | 3 | 5, 17, 33 | 4 |
+| 0 | 138 | 135 | 3 | 26, 27, 28 | 4 |
+| 2 | 138 | 135 | 3 | 26, 27, 28 | 4 |
+| 8 | 132 | 132 | 0 | none | 4 |
+| 10 | 132 | 132 | 0 | none | 4 |
+| Total across markings | 678 | 669 | 9 | | |
+
+Each original group has 2,316 homomorphisms to S₃, counting all maps, including those with smaller image. The 669 decreases distinguish the modified abstract group from its original because isomorphic groups have equal Hom counts by precomposition. The nine equal counts alone would be inconclusive. Explicit word derivations settle them. These 678 edits are labelled cases in related presentations. They are neither 678 independent trials nor necessarily 678 distinct groups.
+
+### Why this is a complete test for this family
+
+1. **Delete just one equation.** For each of the 180 original faces the program derives it using five substitutions from the other 35. Each step rotates or inverts a relation uv = 1, replaces an occurrence of u by the inverse of v, and freely and cyclically reduces. A path to the empty word proves the equation. Hence replacing a single equation can only remove old maps. Deleting many equations at once generally requires a separate proof.
+2. **Enumerate maps.** Each assignment of S₃ elements to labels 1, 4, 6, 7, 11, 20 and 26 forces the remaining labels successively. Test all 279,936 assignments per presentation and check every original face. For each valid map record the list of alternative words with nonidentity value. The original count minus the maps failing an alternative gives its exact one-face count.
+3. **Explain every survivor.** For each of the nine alternative words with no rejecting map, a substitution proof uses only faces outside the entire set of potentially equivalent changes for that marking. The original versions of those faces also have proofs from that fixed complement. Thus all combinations of the surviving alternatives preserve the same normal closure of relations.
+4. **Minimise observations.** There are 187 distinct rejection patterns in each of the first three presentations and 193 in each of the other two. Search for a cover by branching on an uncovered alternative and trying every map that rejects it. The program finds a cover of size four and separately checks every triple of distinct patterns. Repeating a pattern never enlarges coverage. The four maps may differ between markings.
+5. **Check the scope.** Any candidate containing a rejected word fails at least one of the four original maps. No further change elsewhere can make that particular assignment satisfy the failed equation. This proves a difference for the fixed labelling even when many equations change at once. Multiple replacements could also introduce new maps, so the abstract non-isomorphism conclusion from the one-face counts does not automatically extend to them.
+
+| Markings, each counted separately | Orders of all faces combined | Preserve the original marked group |
+| --- | ---: | ---: |
+| −1, 0, 2 | 6²⁶ × 2⁸ = 43,668,922,413,972,021,313,536 | 8 |
+| 8, 10 | 6²⁴ × 2¹² = 19,408,409,961,765,342,806,016 | 1 |
+
+These are counts of ordered presentations. The calculation multiplies the available choices. The proof above avoids enumerating the full products. For the first three markings there is one extra acceptable order on each of three different faces, giving 2³ choices. For the other two the original order is forced in every face.
+
+### Checks and interpretation
+
+The script independently multiplies archived quaternion numerators using conjugation for inverse letters. After normalisation, identity requires zero imaginary part and positive real part. This test agreed on every order. As a separate development check, I also counted maps by writing S₃ as affine maps of the three-element field, choosing the 128 possible sign characters and solving the translation equations by elimination modulo three. The original, single-deletion and all replacement counts agreed. The replay program uses direct permutation enumeration, word proofs, quaternion evaluation and exhaustive triple checks.
+
+For an example of the scope, in marking 0 the original face 26 has signed word (−19, 14, 11, 17). Replacing it by (−19, 17, 14, 11) changes nothing. Faces 10, 6, 4, 33 and 30 supply a five-step derivation in the replay. Most changes elsewhere destroy at least one original map despite preserving every abelian equation.
+
+The transferable principle is simple. If a family of probes rejects every local alternative except ones derivable from a common fixed set of relations, and those relations also imply the original versions of the surviving faces, the probes recognise the original marked presentation under any combination of the edits. This is a sufficient criterion for a particular editing model.
+
+**What survives the comparison?** The count of maps to a fixed target is a group invariant. The number of editable faces, the number of harmless replacements and the cost of covering the selected alternatives depend on how we described the problem. For example, append four new generators defined as powers of one old generator with exponents 1, 2, 3 and −6. Adding their product as a redundant face allows all six cyclic orders, since powers of a common element commute. Eliminating the four new names recovers the same group. A presentation can therefore be made to look less rigid without changing the underlying group.
+
+The immediate follow-up should compare the minimum probe cost with unrelated presentations matched on information available to the observer, including the same abelianisation. Separate H-specific advantages from what any supplied noncommutative representation can already detect. No universe simulator is required for that test.
+
+### Reproduction
+
+From the research branch root with Python 3.10 or later, run
+
+```sh
+python3 scripts/h-reconstruction/one_face_order_audit.py
+python3 scripts/h-reconstruction/one_face_order_audit.py --full > /tmp/h-order-full.json
+```
+
+The first command reproduces the summary. The second adds one-based face numbers, modified words, exact counts and word derivations. Each proof step gives the supporting face and the next cyclically reduced representative. The panel entries use lexicographically numbered permutations of (0, 1, 2) in the seed order above. Large product counts are decimal strings so readers using floating-point JSON parsers retain all digits.
+
+The input files were read on the parent snapshot [a2695ff3](https://github.com/robmitchellengineering-hub/pacland/commit/a2695ff38edc6fde480ce827fc32e682eb3b40d0). This is a finite, executable mathematical argument. Lean formalisation, blinded comparisons on unrelated groups and a claim of exceptional or universal H all remain separate.
