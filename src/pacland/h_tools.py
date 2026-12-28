@@ -248,8 +248,8 @@ def run(task, payload):
         from .h_primes import run as prime_run
         return prime_run(task, payload)
     if task=="spectral":
-        from .h_spectral_reconstruction import recover
-        return {"spectrum":[[str(x),str(w)] for x,w in recover([rational(x) for x in payload["moments"]],payload["rank"])],"scope":"finite atomic measure under rank assumption"}
+        from .h_spectral_reconstruction import recover as spectral_recover
+        return {"spectrum":[[str(x),str(w)] for x,w in spectral_recover([rational(x) for x in payload["moments"]],payload["rank"])],"scope":"finite atomic measure under rank assumption"}
     if task=="measurement":
         from .h_uncertain_measurement import rank_measurements
         return [{k:str(v) if isinstance(v,Fraction) else v for k,v in row.items()} for row in rank_measurements(payload["experiments"])]
