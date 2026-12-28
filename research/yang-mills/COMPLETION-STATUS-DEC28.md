@@ -1,0 +1,52 @@
+# Yang–Mills Millennium completion status — authoritative handoff — 28 Dec
+
+Single entry point for the current state. All prior ledgers are subordinate to this file.
+
+## The one unproved estimate (obstruction #8)
+
+**The coupled Wilson transfer's collective spectral gap** — prove the second eigenvalue `λ₁ = e^(−mβ)`
+(equivalently the ground-state Doob form comparison `⟨f,(I−P)f⟩_π ≥ b(a)·D(f)` with
+`liminf b(a)γ(a)/a > 0`; equivalently the WordDecay `small`/`strict` exponential decay / interior-band
+extinction). The cluster-expansion chain proves the small-field cluster weight and the connected
+convergence, but `animal_bound_spectral_gap` **assumes** `λ₁ = e^(−mβ)` instead of deriving it. Deriving
+it — the normalized measure/partition control on the actual interacting Wilson measure of
+`YangMills.constructed` — is the "blocked Wilson estimate" neither session has discharged. Single-site
+gaps (the Bessel ratio), hΘ measure→kernel, and the mass-gap value do NOT imply it (collective
+obstruction #6). NOT inverse-square (falsified, Sextant `ym-polynomial-decay-gap` IMPOSSIBLE); NOT the
+transport; NOT the swap.
+
+## Everything else: `0 sorry` and located
+
+| piece | location |
+|---|---|
+| existence witness `YangMills.constructed` | OpenAI corpus 4.32 (`/Users/mac/Documents/ym-openai/...`) |
+| spectral endpoints `PhaseGap.spectrum_of_three_readings` / `CosineTests.spectrum_of_boundary_readings` / `WordDecay.spectrum_of_word_readings` | `a46922f4` module chain (3136-job build, stable 4.35) |
+| gap value `casimirFund N` / `GeneralG.mass g = 1/(2·dualCoxeter)` | PACLAND main |
+| certificate `transfer_certificate_eigenvalue_gap` | PACLAND main |
+| weight bridge `bare_weight_eq_wilsonWeight` + `ourPlaquette_eq_price` | OpenAI 4.32 `YM/Wilson/Bridge.lean` |
+| hΘ measure→kernel (`hTheta_reflected_correlation` + `_nonneg`) | PACLAND |
+| single-plaquette heat-kernel gap (`λ₁ = I₁/I₀`) | PACLAND |
+| mass-gap value `generalG_physical_mass_gap` (FSS→OZ) | PACLAND (conditional on the FSS hypotheses, discharged at ℓ² level) |
+| transport `suN_transport` (Equiv) + `Measure.pi_reindex` | this branch (0 sorry); `suN_mulEquiv` `map_mul'` solved, helpers unlanded |
+
+## The 8-obstruction roadmap (the H bridge)
+
+`H-8-OBSTRUCTIONS-ROADMAP-DEC28.md` (from Sextant `motive-spectral-gap`). Obstruction #8 is the one
+above. #1–#7 are the operator-identity / unitarity / shtuka / Kesten–McKay / McKay / collective /
+strong-coupling obstructions.
+
+## Prior ledgers (read in order)
+
+1. `SELECTED-WILSON-RECONCILIATION-DEC28.md` — the `strict` = Gram certificate = three-reading identity; the single unfilled hypothesis.
+2. `CROSS-SESSION-RECONCILIATION-DEC28.md` — both sessions' agreement; the genuine residual; the exact gate-closers; the `map_mul'` tactic fix.
+3. `H-MACHINERY-BRIDGE-INVENTORY-DEC28.md` — domination route + Doob lift + two-step comparison + external ingestion.
+4. `H-8-OBSTRUCTIONS-ROADMAP-DEC28.md` — the 8 named obstructions.
+5. `FINAL-THEOREM-STATEMENT-DEC28.md` — the integrated theorem target.
+6. `OPENAI-EXISTENCE-WITNESS-MAP-DEC28.md` — the OpenAI proof inventory.
+
+## Next concrete step
+
+Derive `λ₁ = e^(−mβ)` from the cluster expansion's convergence (the small-field cluster weight
+`su2_cluster_weight_small_field` + `connected_npoint_converges`), i.e. discharge the normalized
+measure/partition control on the actual interacting Wilson measure — OR prove the collective coercivity
+`D ≥ γ·Var` directly via the H two-step comparison. This is the genuine remaining mathematics.
