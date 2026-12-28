@@ -286,10 +286,10 @@ def run(task, payload):
         from .h_cyclic_alignment import align
         return align(payload["m"],payload["pairs"])
     if task=="symbolic":
-        from .h_cyclic_symbolic import score, choose
+        from .h_cyclic_symbolic import score as cyc_score, choose as cyc_choose
         if "allowed" in payload:
-            return {"choice":choose(payload["m"],payload["L"],payload["allowed"])}
-        return {"score":score(payload["m"],payload["L"],payload["x"])}
+            return {"choice":cyc_choose(payload["m"],payload["L"],payload["allowed"])}
+        return {"score":cyc_score(payload["m"],payload["L"],payload["x"])}
     if task=="cm-certificate":
         from .h_cm_joint_certificate import verify
         return {"verified":verify(payload["n"],payload["witnesses"],payload.get("cap",65536))}
