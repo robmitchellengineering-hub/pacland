@@ -13,6 +13,7 @@ REPLAY_DIR = Path(__file__).resolve().parents[2] / "scripts/h-reconstruction/res
 REPLAYS = {
     "h-xray": "verify_xray.py",
     "h-transform-search": "verify_transform_search.py",
+    "h-infinity-binary-lean": "verify_h_infinity_binary_lean.py",
     "h-network": "verify_network.py",
     "h-six-sign": "six_readings.py",
     "h-discovery": "verify_discovery.py",
@@ -56,6 +57,7 @@ REPLAYS = {
 _EXPECTED = {
     "verify_xray.py": "PASS 15 relations, 57 predictions, 56 within 3 radii, Dy L2M5 miss retained, 4 study checks",
     "verify_transform_search.py": "PASS transform search: multiplicative/sum-of-squares/reciprocal each under its own transform",
+    "verify_h_infinity_binary_lean.py": "PASS 3 kernel-checked H∞ binary theorems: symmetric_power_int, seven_leading_terms_distinct, sole_critical_pair (no sorry/axiom)",
     "verify_network.py": "PASS 8 nodes, 56 directed labels, 98 structural and 100 augmented checks, 56 isolated faults",
     "six_readings.py": "PASS 5 rank-11 systems, both signs checked, 625 transported comparisons",
     "verify_discovery.py": "PASS 5 presentations, 447 certified relations, 14 exclusions, 90 quaternion and 90 permutation predictions",
@@ -412,6 +414,15 @@ H_RECONSTRUCTION_CLAIMS: dict[str, dict] = {
         "verdict": "FORCED",
         "tier": "conditional",
         "why": "Every tensor word in [b,Y] contains Y. The XXZ coefficient therefore rules out any such b.",
+    },
+    "h-infinity-binary-lean": {
+        "claim": "the three kernel-checked H∞ binary theorems: alpha^n+beta^n is an integer (Lucas recurrence), the seven quadratic relators have distinct monic leading pairs, and the sole Diamond overlap is xzy",
+        "theorem": "BinaryMixedLie.lean (symmetric_power_int), BinaryQuadraticBasis.lean (seven_leading_terms_distinct), BinaryOverlap.lean (sole_critical_pair)",
+        "falsifier": "a Lean build error, a sorry/axiom/admit, or a wrong leading term/overlap",
+        "oracle": ["lake build PaclandProof.BinaryMixedLie BinaryQuadraticBasis BinaryOverlap (632 jobs, green)"],
+        "verdict": "FORCED",
+        "tier": "theorem",
+        "why": "kernel-checked by the Lean kernel, no sorry/axiom/admit; this is the arithmetic + basis + Diamond-lemma foundation of the binary mixed-Lie reconstruction.",
     },
     "h-transform-search": {
         "claim": "the transform library {linear,log,square,sqrt,reciprocal} recovers each planted nonlinear relation under its own transform with no false positive at the planted arity",

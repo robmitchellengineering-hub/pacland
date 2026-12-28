@@ -81,3 +81,18 @@ exceptional set unknown — not deployed.
 odd-prime pro-p semidirect (correction matrix det −64 not Lean-checked); deck filtered normal forms
 (no explicit seven-relator series); discrete faithfulness; unrestricted uniqueness. No `sorry`/custom
 axioms introduced; equality across incomplete observations returns `unknown`.
+
+## Kernel-checked H∞ binary Lean theorems (this session)
+
+Registered claim `h-infinity-binary-lean` (FORCED, `verify_h_infinity_binary_lean.py`):
+
+| theorem | file | content |
+|---|---|---|
+| `symmetric_power_int` | BinaryMixedLie.lean | `αⁿ+βⁿ ∈ ℤ` for all `n`, `α,β = 3±2√2` (Lucas recurrence) |
+| `seven_leading_terms_distinct` | BinaryQuadraticBasis.lean | seven relators, distinct leading pairs `{xa,xb,xc,xd,xy,xz,zy}` |
+| `sole_critical_pair` | BinaryOverlap.lean | the only Diamond overlap is `xzy` (`xz` ends in z, `zy` starts in z) |
+
+Build `lake build` of the three files: 632 jobs, green; no `sorry`/`axiom`/`admit`. These are the
+arithmetic + basis + Diamond-lemma foundation of the binary mixed-Lie reconstruction (proof-spine
+targets 4 and 10). The two-sided syzygy, geometric lift, filtered normal forms, odd-prime pro-p and
+deck targets remain open.
