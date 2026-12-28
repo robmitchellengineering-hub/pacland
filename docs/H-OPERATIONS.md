@@ -11,6 +11,81 @@ python3 -m pacland.sextant h demo identify
 python3 -m pacland.sextant h demo compare
 ~~~
 
+## Learn relations and predict new values
+
+~~~sh
+python3 -m pacland.sextant h demo discover
+python3 -m pacland.sextant h discover docs/examples/h-transfer.json
+~~~
+
+The first command uses three complete examples of affine maps to learn
+equations. It predicts three missing maps in a fourth example. The
+[second input](examples/h-transfer.json) learns equations from quaternion
+values and a parity character. Seven observed permutations then predict
+18 others. Remove `binary_characters` to see the failed control. The
+unfiltered rules contradict the observed values after propagation.
+
+For a new problem, copy a demo's `input` object. Use the same label
+meanings across all examples and the new target.
+
+* Set `labels` to distinct positive integers. Tables use the corresponding
+  string keys. Supply complete tables in `examples`, explicit signed words
+  in `relations`, or both. A word asserts that the ordered product equals
+  the identity. Negative labels denote inverses. Each absolute label can
+  occur once per word. Products act on the rightmost argument first.
+* Choose `kind` for the target. An affine value `[a,b]` means x ↦ ax+b,
+  with nonzero a. Use integers or quoted fractions. A permutation lists
+  the zero-based images and requires `size`. A quaternion is a signed,
+  nonzero integer numerator in scalar-first order. For different training
+  and target types, set `training_kind` and, for permutations, `training_size`.
+* Optionally supply `binary_characters`, each a complete assignment of a
+  bit per label. Use a known additive invariant modulo two. A failed
+  character excludes a learned rule or rejects an explicit rule.
+* Omit `observed` to get an initial plan. Then supply any known target
+  values there and rerun. `plan.measure` suggests remaining direct
+  readings. `derivation` records the recipe and one-based relation number
+  for each prediction. `validation` is a disjoint target table used only
+  for scoring. A complete prediction can still fail validation.
+* Learning checks lengths 2 through `max_length` (default 4, maximum 4).
+  More than 200,000 product matches aborts the search. Refine the
+  examples or restrict the label set. `search_budget` bounds planning
+  states (default 2,000). `minimum_for_elimination` only concerns repeated
+  steps with one unknown in a relation. The binary basis describes
+  parity freedoms. Interpreting these as actual sign flips requires a
+  central involution in the target.
+
+Rules learned from examples require independent checks. The
+[certificate for these five markings](../scripts/h-reconstruction/results/deck-prime-bridge/RELATION-DISCOVERY.md)
+does not certify other tables.
+
+## Try six readings and a sign
+
+~~~sh
+echo '{"presentation":0}' | python3 -m pacland.sextant h six -
+python3 -m pacland.sextant h demo six
+~~~
+
+The first command gives the required labels. They vary by presentation.
+Place all six full signed quaternion numerators in `readings`. Use the
+same fixed frame and label convention throughout. Omit `trace` initially.
+
+* For `ambiguous`, inspect the two alternatives on the three unresolved
+  labels. Measure the sign of the scalar part of the ordered product
+  `trace_word` independently. Resubmit the same readings with, for
+  example, `"trace":{"word":[5],"sign":-1}`. The sign can be −1, 0 or 1.
+  A zero trace cannot distinguish opposite completions.
+* For `more_data_needed`, supply the full quaternion for
+  `full_reading_label` in `seventh` alongside the original six. This also
+  works instead of measuring a trace in the ambiguous case.
+* For `inconsistent`, check the frame, labels and readings. This mode
+  assumes exact values. Use the guarded schedule below for error handling.
+* On recovery the solver checks all 180 faces. Set `all_images` to true
+  to return all five tables. The default returns only the starting table.
+
+The seventh observation is essential. In the five archived cases only
+one bit of it is needed. These six labels differ from the common
+seven-label schedule below.
+
 ## Reconstruct the five marked representations
 
 Choose **one** starting presentation from −1, 0, 2, 8 or 10. Supply
