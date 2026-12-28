@@ -15,6 +15,7 @@ REPLAYS = {
     "h-prime23": "verify_prime_observations.py",
     "h-prime-pairs": "verify_prime_observations.py",
     "h-prime-triples": "verify_prime_observations.py",
+    "h-prime-compatibility": "verify_prime_compatibility.py",
     "h-xray": "verify_xray.py",
     "h-transform-search": "verify_transform_search.py",
     "h-infinity-binary-lean": "verify_h_infinity_binary_lean.py",
@@ -69,6 +70,7 @@ REPLAYS = {
 
 
 _EXPECTED = {
+    "verify_prime_compatibility.py": "PASS prime compatibility: 23 windows, 3 obstructions, 45 closes all, minimal extensions replayed",
     "verify_prime_observations.py": "PASS conics 304, placements 506, twins 1224, triple 240/672, shape labels 3",
     "verify_xray.py": "PASS 15 relations, 57 predictions, 56 within 3 radii, Dy L2M5 miss retained, 4 study checks",
     "verify_transform_search.py": "PASS transform search: multiplicative/sum-of-squares/reciprocal each under its own transform",
@@ -162,6 +164,15 @@ H_RECONSTRUCTION_CLAIMS: dict[str, dict] = {
         "verdict": "FORCED",
         "tier": "certificate",
         "why": "Finite enumeration in the specified rotation model. Universal H remains open.",
+    },
+    "h-prime-compatibility": {
+        "claim": "For the 23 consecutive odd-prime triples through 101, projective labels modulo 45 eliminate every false pairwise join in the common minimum shell. The three modulo-15 failures have 96, 48, 120 false tuples; their least multiple-modulus repairs are 45, 30, 30.",
+        "theorem": "Second determinantal divisor of primitive witness matrices; exhaustive finite profiles and independent prime-power projective joins",
+        "falsifier": "An omitted witness, false tuple surviving 45, lost genuine tuple, or smaller successful extension of 15 for one of the three failures",
+        "oracle": ["verify_prime_compatibility.py"],
+        "verdict": "FORCED",
+        "tier": "certificate",
+        "why": "Exact finite marked-shell calculation plus elementary projective divisibility. Not a universal modulus, not a Lean proof, not an inference from unlabelled pairs alone.",
     },
     "h-prime-triples": {
         "claim": "For (17,19,23) the three pair projections admit 672 tuples. Only 240 share a minimum lift. Three shape labels suffice and two fail.",
@@ -716,3 +727,4 @@ H_RECONSTRUCTION_CLAIMS: dict[str, dict] = {
 }
 
 __all__ = ["H_RECONSTRUCTION_CLAIMS"]
+

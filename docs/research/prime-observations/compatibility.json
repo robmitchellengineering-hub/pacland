@@ -1,0 +1,537 @@
+[
+  {
+    "primes": [
+      3,
+      5,
+      7
+    ],
+    "squared_norm": 315,
+    "primitive_norm_bound": 315,
+    "genuine": 48,
+    "untagged_extra": 48,
+    "base_modulus": 15,
+    "base_extra": 0,
+    "blocker_histogram": {},
+    "selected_modulus": 15,
+    "selected_extra": 0,
+    "rejected": [],
+    "conservative_guarantee": "lcm(modulus, any shared primary prime) > primitive_norm_bound",
+    "scope": "Exhaustive finite minimum shell; not reconstruction from unlabelled pairs alone"
+  },
+  {
+    "primes": [
+      5,
+      7,
+      11
+    ],
+    "squared_norm": 1155,
+    "primitive_norm_bound": 1155,
+    "genuine": 96,
+    "untagged_extra": 24,
+    "base_modulus": 15,
+    "base_extra": 0,
+    "blocker_histogram": {},
+    "selected_modulus": 15,
+    "selected_extra": 0,
+    "rejected": [],
+    "conservative_guarantee": "lcm(modulus, any shared primary prime) > primitive_norm_bound",
+    "scope": "Exhaustive finite minimum shell; not reconstruction from unlabelled pairs alone"
+  },
+  {
+    "primes": [
+      7,
+      11,
+      13
+    ],
+    "squared_norm": 3003,
+    "primitive_norm_bound": 3003,
+    "genuine": 96,
+    "untagged_extra": 96,
+    "base_modulus": 15,
+    "base_extra": 0,
+    "blocker_histogram": {},
+    "selected_modulus": 15,
+    "selected_extra": 0,
+    "rejected": [],
+    "conservative_guarantee": "lcm(modulus, any shared primary prime) > primitive_norm_bound",
+    "scope": "Exhaustive finite minimum shell; not reconstruction from unlabelled pairs alone"
+  },
+  {
+    "primes": [
+      11,
+      13,
+      17
+    ],
+    "squared_norm": 12155,
+    "primitive_norm_bound": 12155,
+    "genuine": 576,
+    "untagged_extra": 1632,
+    "base_modulus": 15,
+    "base_extra": 0,
+    "blocker_histogram": {},
+    "selected_modulus": 15,
+    "selected_extra": 0,
+    "rejected": [],
+    "conservative_guarantee": "lcm(modulus, any shared primary prime) > primitive_norm_bound",
+    "scope": "Exhaustive finite minimum shell; not reconstruction from unlabelled pairs alone"
+  },
+  {
+    "primes": [
+      13,
+      17,
+      19
+    ],
+    "squared_norm": 20995,
+    "primitive_norm_bound": 20995,
+    "genuine": 288,
+    "untagged_extra": 1152,
+    "base_modulus": 15,
+    "base_extra": 0,
+    "blocker_histogram": {},
+    "selected_modulus": 15,
+    "selected_extra": 0,
+    "rejected": [],
+    "conservative_guarantee": "lcm(modulus, any shared primary prime) > primitive_norm_bound",
+    "scope": "Exhaustive finite minimum shell; not reconstruction from unlabelled pairs alone"
+  },
+  {
+    "primes": [
+      17,
+      19,
+      23
+    ],
+    "squared_norm": 29716,
+    "primitive_norm_bound": 7429,
+    "genuine": 240,
+    "untagged_extra": 432,
+    "base_modulus": 15,
+    "base_extra": 0,
+    "blocker_histogram": {},
+    "selected_modulus": 15,
+    "selected_extra": 0,
+    "rejected": [],
+    "conservative_guarantee": "lcm(modulus, any shared primary prime) > primitive_norm_bound",
+    "scope": "Exhaustive finite minimum shell; not reconstruction from unlabelled pairs alone"
+  },
+  {
+    "primes": [
+      19,
+      23,
+      29
+    ],
+    "squared_norm": 38019,
+    "primitive_norm_bound": 38019,
+    "genuine": 480,
+    "untagged_extra": 2664,
+    "base_modulus": 15,
+    "base_extra": 0,
+    "blocker_histogram": {},
+    "selected_modulus": 15,
+    "selected_extra": 0,
+    "rejected": [],
+    "conservative_guarantee": "lcm(modulus, any shared primary prime) > primitive_norm_bound",
+    "scope": "Exhaustive finite minimum shell; not reconstruction from unlabelled pairs alone"
+  },
+  {
+    "primes": [
+      23,
+      29,
+      31
+    ],
+    "squared_norm": 82708,
+    "primitive_norm_bound": 20677,
+    "genuine": 384,
+    "untagged_extra": 792,
+    "base_modulus": 15,
+    "base_extra": 0,
+    "blocker_histogram": {},
+    "selected_modulus": 15,
+    "selected_extra": 0,
+    "rejected": [],
+    "conservative_guarantee": "lcm(modulus, any shared primary prime) > primitive_norm_bound",
+    "scope": "Exhaustive finite minimum shell; not reconstruction from unlabelled pairs alone"
+  },
+  {
+    "primes": [
+      29,
+      31,
+      37
+    ],
+    "squared_norm": 166315,
+    "primitive_norm_bound": 166315,
+    "genuine": 672,
+    "untagged_extra": 2448,
+    "base_modulus": 15,
+    "base_extra": 96,
+    "blocker_histogram": {
+      "30": 48,
+      "60": 48
+    },
+    "selected_modulus": 45,
+    "selected_extra": 0,
+    "rejected": [
+      {
+        "modulus": 15,
+        "extra": 96,
+        "example": [
+          [
+            0,
+            1,
+            12
+          ],
+          [
+            1,
+            8,
+            20
+          ],
+          [
+            1,
+            11,
+            10
+          ]
+        ],
+        "divisor": 30
+      },
+      {
+        "modulus": 30,
+        "extra": 96,
+        "example": [
+          [
+            0,
+            1,
+            12
+          ],
+          [
+            1,
+            8,
+            20
+          ],
+          [
+            1,
+            11,
+            10
+          ]
+        ],
+        "divisor": 30
+      }
+    ],
+    "conservative_guarantee": "lcm(modulus, any shared primary prime) > primitive_norm_bound",
+    "scope": "Exhaustive finite minimum shell; not reconstruction from unlabelled pairs alone"
+  },
+  {
+    "primes": [
+      31,
+      37,
+      41
+    ],
+    "squared_norm": 47027,
+    "primitive_norm_bound": 47027,
+    "genuine": 576,
+    "untagged_extra": 2064,
+    "base_modulus": 15,
+    "base_extra": 0,
+    "blocker_histogram": {},
+    "selected_modulus": 15,
+    "selected_extra": 0,
+    "rejected": [],
+    "conservative_guarantee": "lcm(modulus, any shared primary prime) > primitive_norm_bound",
+    "scope": "Exhaustive finite minimum shell; not reconstruction from unlabelled pairs alone"
+  },
+  {
+    "primes": [
+      37,
+      41,
+      43
+    ],
+    "squared_norm": 326155,
+    "primitive_norm_bound": 326155,
+    "genuine": 768,
+    "untagged_extra": 2088,
+    "base_modulus": 15,
+    "base_extra": 0,
+    "blocker_histogram": {},
+    "selected_modulus": 15,
+    "selected_extra": 0,
+    "rejected": [],
+    "conservative_guarantee": "lcm(modulus, any shared primary prime) > primitive_norm_bound",
+    "scope": "Exhaustive finite minimum shell; not reconstruction from unlabelled pairs alone"
+  },
+  {
+    "primes": [
+      41,
+      43,
+      47
+    ],
+    "squared_norm": 331444,
+    "primitive_norm_bound": 82861,
+    "genuine": 912,
+    "untagged_extra": 5832,
+    "base_modulus": 15,
+    "base_extra": 0,
+    "blocker_histogram": {},
+    "selected_modulus": 15,
+    "selected_extra": 0,
+    "rejected": [],
+    "conservative_guarantee": "lcm(modulus, any shared primary prime) > primitive_norm_bound",
+    "scope": "Exhaustive finite minimum shell; not reconstruction from unlabelled pairs alone"
+  },
+  {
+    "primes": [
+      43,
+      47,
+      53
+    ],
+    "squared_norm": 321339,
+    "primitive_norm_bound": 321339,
+    "genuine": 1440,
+    "untagged_extra": 11952,
+    "base_modulus": 15,
+    "base_extra": 0,
+    "blocker_histogram": {},
+    "selected_modulus": 15,
+    "selected_extra": 0,
+    "rejected": [],
+    "conservative_guarantee": "lcm(modulus, any shared primary prime) > primitive_norm_bound",
+    "scope": "Exhaustive finite minimum shell; not reconstruction from unlabelled pairs alone"
+  },
+  {
+    "primes": [
+      47,
+      53,
+      59
+    ],
+    "squared_norm": 440907,
+    "primitive_norm_bound": 440907,
+    "genuine": 1728,
+    "untagged_extra": 18096,
+    "base_modulus": 15,
+    "base_extra": 0,
+    "blocker_histogram": {},
+    "selected_modulus": 15,
+    "selected_extra": 0,
+    "rejected": [],
+    "conservative_guarantee": "lcm(modulus, any shared primary prime) > primitive_norm_bound",
+    "scope": "Exhaustive finite minimum shell; not reconstruction from unlabelled pairs alone"
+  },
+  {
+    "primes": [
+      53,
+      59,
+      61
+    ],
+    "squared_norm": 190747,
+    "primitive_norm_bound": 190747,
+    "genuine": 528,
+    "untagged_extra": 672,
+    "base_modulus": 15,
+    "base_extra": 0,
+    "blocker_histogram": {},
+    "selected_modulus": 15,
+    "selected_extra": 0,
+    "rejected": [],
+    "conservative_guarantee": "lcm(modulus, any shared primary prime) > primitive_norm_bound",
+    "scope": "Exhaustive finite minimum shell; not reconstruction from unlabelled pairs alone"
+  },
+  {
+    "primes": [
+      59,
+      61,
+      67
+    ],
+    "squared_norm": 964532,
+    "primitive_norm_bound": 241133,
+    "genuine": 2208,
+    "untagged_extra": 22152,
+    "base_modulus": 15,
+    "base_extra": 0,
+    "blocker_histogram": {},
+    "selected_modulus": 15,
+    "selected_extra": 0,
+    "rejected": [],
+    "conservative_guarantee": "lcm(modulus, any shared primary prime) > primitive_norm_bound",
+    "scope": "Exhaustive finite minimum shell; not reconstruction from unlabelled pairs alone"
+  },
+  {
+    "primes": [
+      61,
+      67,
+      71
+    ],
+    "squared_norm": 870531,
+    "primitive_norm_bound": 870531,
+    "genuine": 2784,
+    "untagged_extra": 22656,
+    "base_modulus": 15,
+    "base_extra": 0,
+    "blocker_histogram": {},
+    "selected_modulus": 15,
+    "selected_extra": 0,
+    "rejected": [],
+    "conservative_guarantee": "lcm(modulus, any shared primary prime) > primitive_norm_bound",
+    "scope": "Exhaustive finite minimum shell; not reconstruction from unlabelled pairs alone"
+  },
+  {
+    "primes": [
+      67,
+      71,
+      73
+    ],
+    "squared_norm": 1389044,
+    "primitive_norm_bound": 347261,
+    "genuine": 5664,
+    "untagged_extra": 116376,
+    "base_modulus": 15,
+    "base_extra": 48,
+    "blocker_histogram": {
+      "15": 48
+    },
+    "selected_modulus": 30,
+    "selected_extra": 0,
+    "rejected": [
+      {
+        "modulus": 15,
+        "extra": 48,
+        "example": [
+          [
+            1,
+            12,
+            18
+          ],
+          [
+            1,
+            14,
+            67
+          ],
+          [
+            1,
+            6,
+            67
+          ]
+        ],
+        "divisor": 15
+      }
+    ],
+    "conservative_guarantee": "lcm(modulus, any shared primary prime) > primitive_norm_bound",
+    "scope": "Exhaustive finite minimum shell; not reconstruction from unlabelled pairs alone"
+  },
+  {
+    "primes": [
+      71,
+      73,
+      79
+    ],
+    "squared_norm": 1228371,
+    "primitive_norm_bound": 1228371,
+    "genuine": 3840,
+    "untagged_extra": 49200,
+    "base_modulus": 15,
+    "base_extra": 0,
+    "blocker_histogram": {},
+    "selected_modulus": 15,
+    "selected_extra": 0,
+    "rejected": [],
+    "conservative_guarantee": "lcm(modulus, any shared primary prime) > primitive_norm_bound",
+    "scope": "Exhaustive finite minimum shell; not reconstruction from unlabelled pairs alone"
+  },
+  {
+    "primes": [
+      73,
+      79,
+      83
+    ],
+    "squared_norm": 1914644,
+    "primitive_norm_bound": 478661,
+    "genuine": 5760,
+    "untagged_extra": 95424,
+    "base_modulus": 15,
+    "base_extra": 0,
+    "blocker_histogram": {},
+    "selected_modulus": 15,
+    "selected_extra": 0,
+    "rejected": [],
+    "conservative_guarantee": "lcm(modulus, any shared primary prime) > primitive_norm_bound",
+    "scope": "Exhaustive finite minimum shell; not reconstruction from unlabelled pairs alone"
+  },
+  {
+    "primes": [
+      79,
+      83,
+      89
+    ],
+    "squared_norm": 2334292,
+    "primitive_norm_bound": 583573,
+    "genuine": 1728,
+    "untagged_extra": 5760,
+    "base_modulus": 15,
+    "base_extra": 0,
+    "blocker_histogram": {},
+    "selected_modulus": 15,
+    "selected_extra": 0,
+    "rejected": [],
+    "conservative_guarantee": "lcm(modulus, any shared primary prime) > primitive_norm_bound",
+    "scope": "Exhaustive finite minimum shell; not reconstruction from unlabelled pairs alone"
+  },
+  {
+    "primes": [
+      83,
+      89,
+      97
+    ],
+    "squared_norm": 716539,
+    "primitive_norm_bound": 716539,
+    "genuine": 2352,
+    "untagged_extra": 13008,
+    "base_modulus": 15,
+    "base_extra": 0,
+    "blocker_histogram": {},
+    "selected_modulus": 15,
+    "selected_extra": 0,
+    "rejected": [],
+    "conservative_guarantee": "lcm(modulus, any shared primary prime) > primitive_norm_bound",
+    "scope": "Exhaustive finite minimum shell; not reconstruction from unlabelled pairs alone"
+  },
+  {
+    "primes": [
+      89,
+      97,
+      101
+    ],
+    "squared_norm": 3487732,
+    "primitive_norm_bound": 871933,
+    "genuine": 2568,
+    "untagged_extra": 10344,
+    "base_modulus": 15,
+    "base_extra": 120,
+    "blocker_histogram": {
+      "15": 120
+    },
+    "selected_modulus": 30,
+    "selected_extra": 0,
+    "rejected": [
+      {
+        "modulus": 15,
+        "extra": 120,
+        "example": [
+          [
+            1,
+            2,
+            23
+          ],
+          [
+            1,
+            15,
+            68
+          ],
+          [
+            1,
+            46,
+            2
+          ]
+        ],
+        "divisor": 15
+      }
+    ],
+    "conservative_guarantee": "lcm(modulus, any shared primary prime) > primitive_norm_bound",
+    "scope": "Exhaustive finite minimum shell; not reconstruction from unlabelled pairs alone"
+  }
+]

@@ -157,3 +157,23 @@ Verified (independent replay):
 Remaining (the directive's open items): the two counterexample windows (29,31,37) and (67,71,73)
 that auxiliary directions mod 3/5 do not eliminate; the general global-compatibility engine
 (four-prime and higher-order systems); the infinite extension. These are next, not done.
+
+## Determinantal compatibility discovery (29 Dec 2026)
+
+New executable capability: `h demo prime-compatibility` or
+`h prime-compatibility input.json` with `{"primes":[67,71,73],"base_modulus":15}` in the file.
+Claim `h-prime-compatibility`, replay `verify_prime_compatibility.py`.
+See [proof and scope](prime-observations/COMPATIBILITY.md).
+
+- All 23 consecutive odd-prime windows through 101 close with projective
+  labels mod 45. This is a finite transfer result, not a universal law.
+- Mod 15 leaves 96, 48, 120 false tuples at (29,31,37), (67,71,73), (89,97,101).
+  The exact second determinantal divisors at the surviving witness triangles are
+  respectively {30,60}, {15}, {15}. Minimal repairs among multiples of 15 are
+  respectively 45, 30, 30. No genuine tuple is lost.
+- Automatic measurement discovery: enumerate all competing lift witnesses, take
+  gcds of integral minors, select the least modulus extending current precision
+  that divides no surviving obstruction. A CRT label, not a Golden Gate order test.
+- This resolves the two earlier counterexample windows inside their specified
+  shell and adds a third held-out failure of the previous fixed rule.
+  Higher-order engine implementation and the universal object H remain open.

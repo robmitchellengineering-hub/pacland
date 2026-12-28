@@ -7,6 +7,7 @@ DEMOS = {
     "prime-pair": {"p": 17, "q": 19},
     "prime-triple": {"primes": [17, 19, 23]},
     "prime-tags": {},
+    "prime-compatibility": {"primes": [29, 31, 37], "base_modulus": 15},
     "prime23": {"pairs": [
         [[1,20,6],[1,6,20]], [[1,6,20],[1,4,12]], [[1,4,12],[1,15,2]]
     ]},
@@ -53,13 +54,17 @@ def pair(p, q):
     return out
 
 
-def triple(primes, tags=None):
+def validate_triple(primes):
     if not isinstance(primes, list) or len(primes) != 3:
         raise ValueError("provide three increasing odd primes")
     for p in primes:
         validate(p)
     if sorted(set(primes)) != primes or prod(primes) > 1_000_000:
         raise ValueError("use increasing distinct primes with product at most 1000000")
+
+
+def triple(primes, tags=None):
+    validate_triple(primes)
     result = joint.compare(primes)
     if tags is not None:
         if not isinstance(tags,list) or not 1 <= len(tags) <= 4:
@@ -71,6 +76,12 @@ def triple(primes, tags=None):
             raise ValueError("direction primes must be distinct")
         result["retained_directions"] = joint.retained_directions(primes,result["squared_norm"],tags)
     return result
+
+
+def discover_compatibility(primes, base_modulus=15):
+    from .compatibility import discover
+    validate_triple(primes)
+    return discover(primes, base_modulus)
 
 
 def decode23(pairs):
@@ -92,5 +103,7 @@ def decode23(pairs):
 
 def run(task, payload):
     handlers = {"prime-orbits":orbits, "prime-pair":pair, "prime-triple":triple,
-                "prime-tags":joint.tag_experiment, "prime23":decode23}
+                "prime-tags":joint.tag_experiment, "prime23":decode23,
+                "prime-compatibility":discover_compatibility}
     return handlers[task](**payload)
+
