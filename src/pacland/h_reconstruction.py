@@ -11,6 +11,7 @@ import sys
 
 REPLAY_DIR = Path(__file__).resolve().parents[2] / "scripts/h-reconstruction/results/deck-prime-bridge"
 REPLAYS = {
+    "h-network": "verify_network.py",
     "h-six-sign": "six_readings.py",
     "h-discovery": "verify_discovery.py",
     "h-seven-readings": "verify_recover_h.py",
@@ -50,6 +51,7 @@ REPLAYS = {
 
 
 _EXPECTED = {
+    "verify_network.py": "PASS 8 nodes, 56 directed labels, 98 structural and 100 augmented checks, 56 isolated faults",
     "six_readings.py": "PASS 5 rank-11 systems, both signs checked, 625 transported comparisons",
     "verify_discovery.py": "PASS 5 presentations, 447 certified relations, 14 exclusions, 90 quaternion and 90 permutation predictions",
     "verify_recover_h.py": "PASS 5 schedules, 590 withheld comparisons, 3 rotated cases, 40 single detections, 115 corrections, 330 double detections",
@@ -404,6 +406,15 @@ H_RECONSTRUCTION_CLAIMS: dict[str, dict] = {
         "verdict": "FORCED",
         "tier": "conditional",
         "why": "Every tensor word in [b,Y] contains Y. The XXZ coefficient therefore rules out any such b.",
+    },
+    "h-network": {
+        "claim": "On the specified CODATA snapshots, the recovered eight-node network and a surplus square law admit all 2018 and 2022 printed ratios jointly from the frozen six-reading model.",
+        "theorem": "NETWORK-RESULT.md derives the reconstruction, exact interval tests and the power relation between labels 46 and 28.",
+        "falsifier": "incorrect inferred endpoints, failure of joint interval feasibility, a missed withheld value or a failed fault localization",
+        "oracle": ["verify_network.py replays the frozen training and scoring protocol on five archived tables and synthetic faults"],
+        "verdict": "FORCED",
+        "tier": "conditional",
+        "why": "A finite check on printed conversion factors under a complete ratio-network assumption. The factors share physical definitions. No independent H measurement or new law of physics is implied.",
     },
     "h-six-sign": {
         "claim": "In the five archived slope-2 cases, six signed quaternion readings leave two completions. One trace sign selects the calibrated completion.",
