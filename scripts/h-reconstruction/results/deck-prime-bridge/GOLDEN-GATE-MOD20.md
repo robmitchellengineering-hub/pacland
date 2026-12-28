@@ -108,3 +108,14 @@ eigenvalue program. [The command](../../../../src/pacland/h_gate.py) accepts
 primes through 1,000,000 to bound the direct iteration. The proof has no
 such cutoff. These are model calculations. Neither an external observation
 nor Lean verification is claimed.
+
+## The quartic law is the unique congruence layer
+
+The mod-20 quartic law is congruence-determined (proved via fifth roots of unity). The **cubic**
+and higher characters are **not**: there is no modulus `m` such that `p mod m` determines whether the
+golden unit `r` is a cube — the same residue class contains both (e.g. `p ≡ 1 mod 12` holds for both
+`37` (not a cube) and `157` (a cube)). The cubic character depends on the Eisenstein factorization of
+`p` (`p = ππ̄` in `ℤ[ω]`), so it is governed by **cubic reciprocity**, not a congruence. The
+higher-primary defect profile in `gate(p)` is therefore *computed*, and only its 2-primary part is the
+proved mod-20 theorem. A cubic/septic reciprocity law is the open step to make the full defect profile
+predictable without iteration.
