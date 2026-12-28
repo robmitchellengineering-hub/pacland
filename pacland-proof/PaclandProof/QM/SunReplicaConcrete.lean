@@ -190,6 +190,41 @@ theorem concrete_swap_support {X : Type*} [MeasurableSpace X] (μ : Measure X) (
     exact (MeasureTheory.integral_add_compl (μ := μ) (f := G) (s := M) hM hG).symm
   exact swap_support_discharge (∫ x, G x ∂μ) (∫ x in M, G x ∂μ) (∫ x in Mᶜ, G x ∂μ) hlinear hcomplement
 
+/-- **The product-measure reindexing invariance.** Pushing `Measure.pi μ` forward along
+`f ↦ f ∘ σ` gives `Measure.pi (μ ∘ σ)` — a product of identical (or reindexed) factors is invariant under a
+coordinate permutation. This is the measure-preservation core of the §2 component-exchange (the `hpreserve`
+obligation), proved by cylinder agreement (`Measure.pi_eq`) via `MeasurableEquiv.piCongrLeft`. -/
+lemma Measure.pi_reindex {ι α : Type*} [Fintype ι] [DecidableEq ι] [MeasurableSpace α]
+    (μ : ι → Measure α) [∀ i, SigmaFinite (μ i)] (σ : ι ≃ ι) :
+    (Measure.pi μ).map (fun f : ι → α => f ∘ σ) = Measure.pi (μ ∘ σ) := by
+  let e : (ι → α) ≃ᵐ (ι → α) := MeasurableEquiv.piCongrLeft (fun _ => α) σ.symm
+  haveI : ∀ i, SigmaFinite ((μ ∘ σ) i) := fun i => (inferInstance : SigmaFinite (μ (σ i)))
+  have hmain : (Measure.pi μ).map ⇑e = Measure.pi (μ ∘ σ) := by
+    symm
+    apply Measure.pi_eq
+    · intro s hs
+      have hmap := Measure.map_apply (μ := Measure.pi μ) (f := ⇑e) e.measurable (MeasurableSet.univ_pi hs)
+      rw [hmap]
+      have hpre : ⇑e ⁻¹' (Set.univ.pi s) = Set.univ.pi (fun j => s (σ.symm j)) := by
+        ext g
+        simp [e, MeasurableEquiv.piCongrLeft, Equiv.piCongrLeft]
+        constructor
+        · intro hg i; have h := hg (σ.symm i); rw [Equiv.apply_symm_apply] at h; exact h
+        · intro hg i; have h := hg (σ i); rw [Equiv.symm_apply_apply] at h; exact h
+      rw [hpre, Measure.pi_pi]
+      have hbij : (∏ i, μ (σ i) (s i)) = ∏ j, μ j (s (σ.symm j)) :=
+        Finset.prod_bij (fun i _ => σ i) (fun i _ => Finset.mem_univ _)
+          (fun i j _ _ h => σ.injective h)
+          (fun j _ => ⟨σ.symm j, Finset.mem_univ _, by simp⟩)
+          (fun i _ => by simp)
+      rw [← hbij]
+      rfl
+  have he : ⇑e = fun f => f ∘ σ := by
+    ext f i
+    simp [e, MeasurableEquiv.piCongrLeft, Equiv.piCongrLeft]
+  rw [he] at hmain
+  exact hmain
+
 end QM.SunReplica
 
-#print axioms QM.SunReplica.concrete_swap_support
+#print axioms QM.SunReplica.Measure.pi_reindex
