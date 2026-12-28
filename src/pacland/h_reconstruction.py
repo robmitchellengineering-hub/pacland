@@ -11,6 +11,7 @@ import sys
 
 REPLAY_DIR = Path(__file__).resolve().parents[2] / "scripts/h-reconstruction/results/deck-prime-bridge"
 REPLAYS = {
+    "h-discovery": "verify_discovery.py",
     "h-seven-readings": "verify_recover_h.py",
     "h-three-row": "three_row.py",
     "h-intrinsic-deck": "intrinsic_deck.py",
@@ -48,6 +49,7 @@ REPLAYS = {
 
 
 _EXPECTED = {
+    "verify_discovery.py": "PASS 5 presentations, 447 certified relations, 14 exclusions, 90 quaternion and 90 permutation predictions",
     "verify_recover_h.py": "PASS 5 schedules, 590 withheld comparisons, 3 rotated cases, 40 single detections, 115 corrections, 330 double detections",
     "gate_action.py": "PASS gate action through degree 5, 36 relations, 3 anchors, 25 generator substitutions and 3 derivation images",
     "gate_signs.py": "PASS gate index 2, full quotient (Z/2)^4, 25 norm checks, lift counts 4/2/1 and 128/16/8",
@@ -400,6 +402,15 @@ H_RECONSTRUCTION_CLAIMS: dict[str, dict] = {
         "verdict": "FORCED",
         "tier": "conditional",
         "why": "Every tensor word in [b,Y] contains Y. The XXZ coefficient therefore rules out any such b.",
+    },
+    "h-discovery": {
+        "claim": "In all five archived markings, short signed relations learned from slope 2 and filtered by the low deck character present the same marked group as the original faces.",
+        "theorem": "RELATION-DISCOVERY.md proves both inclusions using all 36 faces per marking and checked word derivations. The search uses 2 to 4 distinct labels.",
+        "falsifier": "a missing face, an unproved learned rule, an invalid character or an incorrect transferred prediction",
+        "oracle": ["direct enumeration, relation proofs, binary rank, quaternion and permutation holdouts"],
+        "verdict": "FORCED",
+        "tier": "conditional",
+        "why": "This certificate concerns five specified data sets. Relations learned from other examples remain hypotheses until checked independently.",
     },
     "h-seven-readings": {
         "claim": "In each marked presentation the same seven labels generate the group. Seven signed word evaluations are necessary and sufficient to recover arbitrary SU(2) representations in a fixed frame.",
