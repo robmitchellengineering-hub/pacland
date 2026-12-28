@@ -749,6 +749,17 @@ CATALOG: dict[str, dict] = {    "chsh": {
         "why": "supplies (part of) the hconv input to continuum_mass_gap — but only SUBSEQUENTIALLY (uniqueness of the infinite-volume limit not proved), so it does not by itself feed the carry-through. The mass gap is explicitly NOT claimed. Provisional Gross-committee judgment only; no journal peer review, no Clay ruling. Not imported into pacland (separate Mathlib, incompatible tower).",
     },
 
+    "bsd-weak-openai-external": {
+        "claim": "EXTERNAL (OpenAI, Lean-verified): WEAK Birch–Swinnerton-Dyer — the RANK statement ord_{s=1} L(A,s) = rank A(ℚ) for abelian varieties A over number fields (elliptic curves as a special case). This is the rank part ONLY; it does NOT include the full-BSD leading-coefficient formula (regulator × Tamagawa numbers × #Sha).",
+        "simulate": None,
+        "theorem": "EXTERNAL Lean (NOT in our tower): math.mit.edu/~drew/openai-bsd — independent Lean exports of OpenAI's proofs of weak BSD and related results (Drew Sutherland). Full BSD (the leading Taylor coefficient) is NOT among these.",
+        "falsifier": "a use of this input that assumes the leading-coefficient / Tamagawa / Sha formula, or that asserts full BSD rather than the rank statement",
+        "oracle": ["external Lean (OpenAI BSD repo + MIT independent exports, not imported into pacland)"],
+        "verdict": "FREE",
+        "tier": "conditional",
+        "why": "supplies the L-function-scale rung of rosetta-stone-trace: ord_{s=1} L = rank. Weak BSD only — the leading coefficient is NOT claimed, so it cannot feed any statement about regulators, Tamagawa numbers or Sha. External and independently re-exported, not imported into pacland.",
+    },
+
     "ym-effective-plaquette-weight": {
         "claim": "the exact effective-plaquette weight of the SU(2) block-spin step — ∫ e^{x·χ₁(U₂A)}·e^{x·χ₁(U₂B)} dU₂ = Σₙ cₙ(x)²·χₙ(A⁻¹B)/(n+1) via the n-th Peter-Weyl convolution ∫ χₙ(U₂A)·χₘ(U₂B) dU₂ = δₘₙ·χₙ(A⁻¹B)/(n+1) and the Weyl character formula e^{x·cos θ}·sin θ = Σₙ 2(n+1)·Iₙ₊₁(x)/x·sin((n+1)θ)",
         "simulate": None,
@@ -948,12 +959,12 @@ CATALOG: dict[str, dict] = {    "chsh": {
     },
     "rosetta-stone-trace": {
         "claim": "the trace is ONE, at three scales: #points = q + Σχ (finite — the Legendre/linking sum) → ord_{s=1} L(E,s) = rank E(ℚ) (the L-function scale — BSD) → m = −log λ₁ (the spectral scale — the mass gap). The finite scale is the seed; the two solved gaps are its two limits",
-        "theorem": "NumberGeometry.card_sq_eq_one_add_legendre (the finite seed, kernel-checked) + BSD (OpenAI, Lean-verified) + the Yang-Mills mass gap (pacland, transfer-operator proof)",
+        "theorem": "NumberGeometry.card_sq_eq_one_add_legendre (the finite seed, kernel-checked) + WEAK BSD — the rank statement ord_{s=1} L(E,s) = rank E(ℚ) (OpenAI, Lean-verified; see bsd-weak-openai-external) + the Yang-Mills mass gap (pacland, transfer-operator proof)",
         "falsifier": "a finite trace that does not extend to an L-function with the matching order of vanishing, or a spectral gap that does not match the trace's bound",
-        "oracle": ["kernel-checked (Lean) — finite seed", "solved results (BSD, YM mass gap) — cited"],
+        "oracle": ["kernel-checked (Lean) — finite seed", "solved results (weak BSD, YM mass gap) — cited"],
         "verdict": "FORCED",
         "tier": "chain",
-        "why": "the finite scale is kernel-checked (card_sq_eq_one_add_legendre: #points = q + Σχ); BSD and the YM mass gap are SOLVED results; the claim assembles the three as one trace (the paper's §7, the Rosetta-stone heart).",
+        "why": "the finite scale is kernel-checked (card_sq_eq_one_add_legendre: #points = q + Σχ); WEAK BSD (the rank statement only, not the full leading-coefficient formula) and the YM mass gap are the cited solved results; the claim assembles the three as one trace (the paper's §7, the Rosetta-stone heart).",
     },
     "motive-spectral-gap": {
         "claim": "the arithmetic spectral gap (the rescaled Frobenius α/√q sits ON the unit circle, ‖α/√q‖ = 1) and the gauge spectral gap (the Yang-Mills transfer radius λ < 1 ⟺ mass gap Δ = −log λ > 0) are two realisations of ONE self-adjoint nonnegative generator D — the arithmetic end exp(itD) (unitary) and the gauge end exp(−sD) (contractive), with the gap = D's positive spectral gap (the vacuum removal). The operator-level identification (the actual Frobenius/Wilson = exp(itD)/exp(−sD)) is the open H",
