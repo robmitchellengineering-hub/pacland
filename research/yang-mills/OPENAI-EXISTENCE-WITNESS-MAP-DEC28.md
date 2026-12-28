@@ -203,3 +203,25 @@ So the "same-theory attachment" (Gate E) is a **port/transport** between PACLAND
 (4.32), not a kernel instantiation in the OpenAI corpus. The abelian `groupKernel_mass_gap` is a useful
 torus control, not the SU(N) bridge. This is the honest state: the gap and the existence each exist on
 their own side; they are not yet attached in one Lean project.
+
+## Round-6 — the transport φ is the standard Submonoid≃Subgroup isomorphism
+
+Checked the two sides' group definitions:
+
+- PACLAND (4.35): `Matrix.specialUnitaryGroup n α = Matrix.unitaryGroup n α ⊓ MonoidHom.mker Matrix.detMonoidHom`
+  (a `Submonoid (Matrix n n α)`); `Matrix.unitaryGroup n α = unitary (Matrix n n α)` (a Submonoid).
+- OpenAI (4.32): `GaugeU n = Matrix.unitaryGroup (Fin (n+1)) ℂ` (Submonoid); `Gauge.El = ↥imageGroup` where
+  `imageGroup : Subgroup (GaugeU n)`.
+
+So for SU(N) (n = N−1, repDim = N) the transport is the **standard** fact:
+
+```
+↥(Matrix.specialUnitaryGroup (Fin N) ℂ)  ≃  ↥(SU(N) viewed as a Subgroup of Matrix.unitaryGroup (Fin N) ℂ)
+```
+
+i.e. `SU(N) = U(N) ∩ ker(det)` is closed under inverse, so the `Submonoid` carries a `Subgroup` structure
+and the two carriers are equal. This is a routine (but non-trivial) Lean theorem; it is the *only* type-level
+content of the same-theory attachment. The remaining work is (a) this Submonoid≃Subgroup isomorphism, and
+(b) the Lean 4.32 ↔ 4.35 port of whichever half is not native to the chosen project.
+
+This pins the bridge to a named, checkable theorem with no remaining ambiguity. It is not yet built.
