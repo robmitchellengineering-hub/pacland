@@ -1,0 +1,382 @@
+{
+  "report": {
+    "lattice": {
+      "dimension": 35,
+      "generators": 4,
+      "stable_from": 2,
+      "initial_lattices": [
+        {
+          "depth": 0,
+          "rank": 35,
+          "smith_histogram": {
+            "1": 35
+          }
+        },
+        {
+          "depth": 1,
+          "rank": 31,
+          "smith_histogram": {
+            "1": 25,
+            "2": 6
+          }
+        },
+        {
+          "depth": 2,
+          "rank": 31,
+          "smith_histogram": {
+            "1": 9,
+            "2": 16,
+            "4": 6
+          }
+        },
+        {
+          "depth": 3,
+          "rank": 31,
+          "smith_histogram": {
+            "2": 9,
+            "4": 16,
+            "8": 6
+          }
+        }
+      ],
+      "graded_quotients": [
+        {
+          "depth": 1,
+          "dimension": 22
+        },
+        {
+          "depth": 2,
+          "dimension": 31
+        }
+      ],
+      "tail_graded_dimension": 31,
+      "coinvariant_free_rank": 4,
+      "coinvariant_torsion_histogram": {
+        "2": 6
+      },
+      "precision_layers": [
+        {
+          "precision": 1,
+          "modulus": 2,
+          "log2_image_sizes": [
+            35,
+            25,
+            9,
+            0
+          ],
+          "nilpotence_index": 3
+        },
+        {
+          "precision": 2,
+          "modulus": 4,
+          "log2_image_sizes": [
+            70,
+            56,
+            34,
+            9,
+            0
+          ],
+          "nilpotence_index": 4
+        },
+        {
+          "precision": 3,
+          "modulus": 8,
+          "log2_image_sizes": [
+            105,
+            87,
+            65,
+            34,
+            9,
+            0
+          ],
+          "nilpotence_index": 5
+        },
+        {
+          "precision": 4,
+          "modulus": 16,
+          "log2_image_sizes": [
+            140,
+            118,
+            96,
+            65,
+            34,
+            9,
+            0
+          ],
+          "nilpotence_index": 6
+        },
+        {
+          "precision": 5,
+          "modulus": 32,
+          "log2_image_sizes": [
+            175,
+            149,
+            127,
+            96,
+            65,
+            34,
+            9,
+            0
+          ],
+          "nilpotence_index": 7
+        },
+        {
+          "precision": 6,
+          "modulus": 64,
+          "log2_image_sizes": [
+            210,
+            180,
+            158,
+            127,
+            96,
+            65,
+            34,
+            9,
+            0
+          ],
+          "nilpotence_index": 8
+        },
+        {
+          "precision": 7,
+          "modulus": 128,
+          "log2_image_sizes": [
+            245,
+            211,
+            189,
+            158,
+            127,
+            96,
+            65,
+            34,
+            9,
+            0
+          ],
+          "nilpotence_index": 9
+        },
+        {
+          "precision": 8,
+          "modulus": 256,
+          "log2_image_sizes": [
+            280,
+            242,
+            220,
+            189,
+            158,
+            127,
+            96,
+            65,
+            34,
+            9,
+            0
+          ],
+          "nilpotence_index": 10
+        }
+      ],
+      "scope": "Integral augmentation action on supplied commuting-involution lattice, not full group filtration"
+    },
+    "rank_observations": {
+      "anchors": [
+        0,
+        1,
+        2,
+        4,
+        8
+      ],
+      "smith_histograms": [
+        {},
+        {
+          "1": 10,
+          "2": 7
+        },
+        {
+          "1": 10,
+          "2": 7
+        },
+        {
+          "1": 16
+        },
+        {
+          "1": 10,
+          "2": 7
+        },
+        {
+          "1": 16
+        },
+        {
+          "1": 16
+        },
+        {
+          "1": 16,
+          "2": 1
+        },
+        {
+          "1": 10,
+          "2": 7
+        },
+        {
+          "1": 16
+        },
+        {
+          "1": 16
+        },
+        {
+          "1": 16,
+          "2": 1
+        },
+        {
+          "1": 16
+        },
+        {
+          "1": 16,
+          "2": 1
+        },
+        {
+          "1": 16,
+          "2": 1
+        },
+        {
+          "1": 16
+        }
+      ],
+      "profiles": [
+        {
+          "precision": 1,
+          "distinct_profiles": 12,
+          "ambiguous": [
+            [
+              7,
+              11,
+              13,
+              14,
+              15
+            ]
+          ]
+        },
+        {
+          "precision": 2,
+          "distinct_profiles": 13,
+          "ambiguous": [
+            [
+              7,
+              11,
+              13,
+              14
+            ]
+          ]
+        },
+        {
+          "precision": 3,
+          "distinct_profiles": 13,
+          "ambiguous": [
+            [
+              7,
+              11,
+              13,
+              14
+            ]
+          ]
+        },
+        {
+          "precision": 4,
+          "distinct_profiles": 13,
+          "ambiguous": [
+            [
+              7,
+              11,
+              13,
+              14
+            ]
+          ]
+        }
+      ],
+      "scope": "Invariant factors of five matrix differences; not full-entry measurements"
+    },
+    "binary_quotient": {
+      "dim": 12,
+      "orbit_histogram": {
+        "1": 512,
+        "8": 2048,
+        "16": 1536
+      },
+      "fixed_dimension": 9,
+      "augmentation_image_rank": 8,
+      "full_orbit_basis_vector": 0,
+      "orbit_images": [
+        1,
+        1989,
+        3041,
+        3109,
+        1689,
+        349,
+        3449,
+        2749,
+        3649,
+        2437,
+        1441,
+        613,
+        2265,
+        3869,
+        825,
+        1277
+      ],
+      "minimum_output_bits": 4,
+      "optimal_four_bit_sets": 117,
+      "selected_output_coordinates": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "output_offset": 0,
+      "encoder_columns": [
+        9,
+        12,
+        2,
+        8
+      ],
+      "decoder_columns": [
+        9,
+        4,
+        10,
+        8
+      ],
+      "scope": "Corrected binary obstruction quotient, not the full stabiliser or an integral lift"
+    },
+    "source": "stored integral deck actions and corrected Bockstein quotient"
+  },
+  "half_triple_certificates": [
+    {
+      "indices": [
+        0,
+        1,
+        2
+      ],
+      "rank": 5
+    },
+    {
+      "indices": [
+        0,
+        1,
+        3
+      ],
+      "rank": 5
+    },
+    {
+      "indices": [
+        0,
+        2,
+        3
+      ],
+      "rank": 5
+    },
+    {
+      "indices": [
+        1,
+        2,
+        3
+      ],
+      "rank": 5
+    }
+  ],
+  "quotient_conjugations_verified": 3360
+}

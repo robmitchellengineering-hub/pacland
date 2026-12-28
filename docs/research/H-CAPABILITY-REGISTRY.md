@@ -234,3 +234,25 @@ Claim `h-fibre-gluing`, replay `verify_fibre_gluing.py`. Operations
 
 Exact finite-source result, not universal H, arbitrary solver completeness,
 or a Lean/cohomology identification theorem.
+
+## Prime-2 integral augmentation tower and quotient decoder (29 Dec 2026)
+
+[Exact recurrence, source controls and APIs](prime-observations/PRIME2-LATTICE.md).
+Claim `h-prime2-lattice`, replay `verify_prime2_lattice.py`.
+Operations `prime2-lattice`, `prime2-augmentation`, `prime2-decode`.
+
+- On the actual 35-dimensional integral deck module, **J³L = 2J²L**, hence
+  J^kL=2^(k-2)J²L for k>=2. Smith: J has 25 units+6 twos, J² has
+  9 units+16 twos+6 fours. Modulo 2^m the augmentation nilpotence index
+  is m+2. The exact integral quotient at depth >=2 is (Z/2)^31.
+- Five difference-Smith observations have 12 profiles modulo 2, 13 modulo
+  4; higher precision cannot split the remaining four masks under those
+  fixed invariant-factor measurements.
+- Independently replays all 3360 conjugations of the actual 210 binary
+  basis matrices and their descent through corrected Q. First coordinate
+  vector in the 12-dimensional quotient has a 16-element orbit. Four bits
+  in coordinates (2,3,5,6) uniquely decode every deck mask, without a rank
+  side channel. Four bits are necessary; 117 coordinate choices suffice.
+
+Linear deck module and corrected quotient only. The exact all-depth tail is
+not an all-order group reconstruction, and no new Lean proof is asserted.
