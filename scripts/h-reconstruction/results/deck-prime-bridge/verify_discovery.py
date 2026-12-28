@@ -10,6 +10,7 @@ import sys
 from discover import canon, data, deck, fil, inv, reduce, rot, tree
 from flat_holonomy import G, family, primitive, reconstruct, word
 from free_deck import project
+from six_readings import SIX
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[3]/"src"))
@@ -67,6 +68,33 @@ def prove(roots, targets):
             proof.append(dict(prefix=a,left=b,right=d,result=r))
         known.update(new)
     return proof
+
+
+def one_extra_equation(roots, rejected):
+    # Eliminate the length-two aliases, keeping the smaller label.
+    rename = {}
+    for a,b in sorted(w for w in roots if len(w)==2):
+        if abs(a)<abs(b):
+            a,b = b,a
+        rename[a],rename[-a] = -b,b
+    reduced = {canon([rename.get(x,x) for x in w]) for w in rejected}
+    require(len(reduced)==1,"excluded rules do not collapse to one")
+    return reduced.pop()
+
+
+def sign_witness(inputs, calibration, six, faces, rejected):
+    values = {str(x):calibration[str(x)] for x in six}
+    result = discover("quaternion",**inputs,observed=values)
+    basis = result["plan"]["binary_ambiguity_basis"]
+    require(len(basis)==1 and len(basis[0])==3,"unexpected missing direction")
+    support = set(basis[0])
+    alternate = {int(x):tuple(-a for a in q) if int(x) in support else tuple(q)
+                 for x,q in calibration.items()}
+    require(not support.intersection(six),"twist changes a measured value")
+    require(all(primitive(word(alternate,w))==(1,0,0,0) for w in faces),"twist fails a face")
+    require(all(primitive(word(alternate,w))==(-1,0,0,0) for w in rejected),
+            "twist does not separate the excluded rules")
+    return sorted(support)
 
 
 def other_tables(g,back,base):
@@ -133,6 +161,12 @@ def verify():
         require(all(deck_value(w)==0 for w in roots),"invalid deck assignment")
         require(all(deck_value(w)&1 for w in rejected),"invalid exclusion")
         proof = prove(roots,inferred)
+        alias = one_extra_equation(roots,rejected)
+        six = lone["plan"]["measure"]
+        require(tuple(six)==SIX[int(idx)],"six-reading plan changed")
+        witness = sign_witness(inputs,calibration,six,roots,rejected)
+        require(any({x for x in labels if masks[x]&bit}==set(witness)
+                    for bit in (1,2,4,8)),"missing direction is not a deck coordinate")
 
         q,p = other_tables(g,maps[idx]["backward"],base)
         alt = discover("quaternion",labels,examples=[calibration,q])
@@ -148,6 +182,7 @@ def verify():
         totals[0] += len(inferred)
         totals[1] += len(rejected)
         report[idx] = dict(measure=seeds,faces=sorted(roots),relations=sorted(inferred),
+                           unsafe_plan=six, extra_equation=alias, alternate_signs=witness,
                            excluded=sorted(rejected),proof=proof)
     require(totals==[447,14,90,90],"incomplete coverage")
     return report
@@ -159,5 +194,6 @@ if __name__=="__main__":
         print(json.dumps(report,indent=2))
     else:
         for i,r in report.items():
-            print(i,len(r["relations"]),"relations, excluded",len(r["excluded"]),"measure",r["measure"])
+            print(i,len(r["relations"]),"relations, excluded",len(r["excluded"]),"measure",r["measure"],
+                  "six-reading ambiguity",r["alternate_signs"])
         print("PASS 5 presentations, 447 certified relations, 14 exclusions, 90 quaternion and 90 permutation predictions")
