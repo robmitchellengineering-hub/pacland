@@ -99,3 +99,28 @@ and that root is *not* discharged by `YangMills.jointExistence` (which has no ma
 - **F (proof map / certificates / paper agree):** **NOT DONE** — the towers are not yet joined.
 
 This is the honest ledger, not a claim that the Clay problem is solved by either tower.
+
+## 5. Reproducible commands (for the next session / completion of gate B)
+
+```sh
+# 1. independent replay (running; ~9,484 files)
+cd /Users/mac/Documents/ym-openai/submissions/openai-20261028/submission
+export PATH="$HOME/.elan/bin:$PATH"
+lake build WilsonReference WilsonConstruction
+
+# 2. kernel audit + axiom closure (after build reaches Construction)
+lake env lean -j1 -DmaxHeartbeats=0 -DmaxRecDepth=4096 VerifyJoint.lean
+
+# 3. declaration export → manifest → import (the Lean exporter, gate B)
+cd /Users/mac/Documents/DeepSeek/wt-h-external-proof
+PYTHONPATH=src python3 examples/external_lean/ym/export_ym.py \
+    /Users/mac/Documents/ym-openai/submissions/openai-20261028/submission --out ym_manifest.json
+
+# 4. import the manifest into Sextant
+PYTHONPATH=src python3 -c 'from pacland.proof_import import import_manifest; import json; print(import_manifest(json.load(open("ym_manifest.json"))))'
+```
+
+The exporter (`examples/external_lean/ym/ExportDecl.lean`) is the actual Lean 4.32 environment
+exporter — `Expr.foldConsts` for direct type/value constant dependencies and `collectAxioms` for the
+transitive axiom closure, no regex. Its metaprogram is syntax-checked (`Nat.add_comm` → type + 5 deps
++ empty axiom set). The full run awaits `lake build` reaching `Construction`.
