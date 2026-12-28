@@ -61,3 +61,23 @@ remain outstanding.
 - Alpöge–Anonymous–Claude 41 statements: **Lean-verified, semantic gap pending** (MIT Sutherland
   independent check). See `ALPOGE-LEDGER.md` / `RH-STATUS.md`. Any ERH-dependent result
   (`h_erh_miller`) is **conditional on ERH** with that caveat, not unconditional.
+
+## H∞ reconciliation (multidimensional branch, bf4f70fc)
+
+Merged `research/h-multidimensional-dec28` (the H∞ research handover) into this branch. New
+interface `src/pacland/h_infinity.py` + dispatcher operations `hinfinity`, `presentation`,
+`finite-reduction`, `simple-factors`, `hinfinity-compare`.
+
+**Replayed this session (node, exact):**
+- `marked_finite_reduction_audit.js` — 10 primes; singular `{5,13,17}`, clean `{3,7,11,19,23,29,31}`.
+- `deck_two_loop_finite_images.js` — full PSL₂/PGL₂ images at clean primes.
+
+**Verified finite simple-group layer (kept separate from strong approximation):**
+six admissible nonsolvable primes `{7,11,19,23,29,31}`; derived deck kernel surjects onto
+`∏ PSL₂` of order `417312415575982080000`. Strong approximation = external cofinite route,
+exceptional set unknown — not deployed.
+
+**Open (exact obstructions, per handover):** binary mixed-Lie/all-order reconstruction (no Lean build);
+odd-prime pro-p semidirect (correction matrix det −64 not Lean-checked); deck filtered normal forms
+(no explicit seven-relator series); discrete faithfulness; unrestricted uniqueness. No `sorry`/custom
+axioms introduced; equality across incomplete observations returns `unknown`.

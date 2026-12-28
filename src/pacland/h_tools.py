@@ -311,6 +311,21 @@ def run(task, payload):
     if task=="active":
         from .h_active_measurement import recommend
         return recommend(payload["models"])
+    if task=="hinfinity":
+        from .h_infinity import certificateStatus
+        return certificateStatus()
+    if task=="presentation":
+        from .h_infinity import selectPresentation
+        return selectPresentation(payload.get("index",0))
+    if task=="finite-reduction":
+        from .h_infinity import finiteReduction
+        return finiteReduction(payload["p"])
+    if task=="simple-factors":
+        from .h_infinity import finiteSimpleFactors
+        return finiteSimpleFactors()
+    if task=="hinfinity-compare":
+        from .h_infinity import compareObservations
+        return compareObservations(payload["a"],payload["b"])
     from .h_gate import gate
     handlers = {"gate":gate,"order":order,"identify":identify,"solve":solve,"choose":choose,"boolean":boolean}
     if task in handlers:
