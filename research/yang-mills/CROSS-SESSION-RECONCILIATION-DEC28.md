@@ -45,3 +45,32 @@ Fetched `origin/research/ym-relative-replica-dec28` and read `UNIFIED-RECONCILIA
 
 The mathematics is now fully triangulated across two sessions. The single genuine open estimate is the
 blocked Wilson weighted-row-sum bound; the transport and the swap are not the blockers.
+
+## Round 3 — the genuine residual is pinned to equations (54), (66), (67) + the collective estimate
+
+Read `INTERACTING-ESTIMATE.md` at `a46922f4e12c5f1dd30d227b6fdb65dee105d6a4` (the Round-55 selected
+source). It is a complete paper-level derivation of the interacting estimate, equations (27)–(67), with
+the source-pinned OpenAI/RG lemmas (obfuscated names: `Repeat/Opera.Guide`, `Song/Embassy.token`,
+`AnalyticNext/CONNECTED_ACTIVITY_JETS_E6/*`, `Rain/*`, `Cadre/Tassel.*`, etc.). Key content:
+
+- **Blank-determinant comparison on a common cover** (new paper deduction): trace-log series split at
+  `J=floor(ηs/2)`, both tails exponentially small in `s/B`, summable over `i≥h` — eliminates the
+  determinant term in (54).
+- **Casimir normalization recovered inside the construction**: a faithful representation with
+  `D·slope < 1` at any predetermined displacement budget (changes the chosen input; no cross-representation
+  continuum claim).
+- **The scalar Lean statements** are only `neighbour_predictor`, `cylinder_deficit`, `cylinder_clock`,
+  `thermal_input` (the 21-declaration checker covers through (44)).
+
+**The genuine remaining work (explicitly NOT discharged, quoted from the source):**
+1. "Camp.artistry supplies no control of the remaining signed short expression in (54). … The log
+   determinant, local barony, short projections and short scalar values must still be controlled together."
+2. "The remaining estimate concerns the signed difference of these sums on the true histories. The proof
+   still needs the collective part of the original transfer return."
+3. "A small union alone gives no bound on the difference. … retain the collective obligation of (27)."
+
+So the blocked-Wilson weighted-row-sum bound (the "missing interacting estimate") decomposes into two
+paper-level residuals: the **signed short cluster difference** (equations 54, 66, 67) and the **collective
+observable comparison** ((27)'s collective part). These are the two things to prove — NOT the transport,
+NOT the swap, NOT a new gap. The transport `suN_mulEquiv` (my O1) and the replica `hpreserve`/`hpinv` are
+both now confirmed off the critical path.
