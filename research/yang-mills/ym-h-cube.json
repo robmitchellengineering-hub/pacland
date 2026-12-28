@@ -1,0 +1,60 @@
+{
+  "model": "finite Z2 cube only",
+  "link_assignments": 4096,
+  "cases": [
+    {
+      "t": "3/5",
+      "covariance": "3240000/66863329",
+      "dimension": 2,
+      "signed_supports": {
+        "60": "81/625",
+        "61": "-729/15625",
+        "62": "-729/15625",
+        "63": "12713492457/1044739515625"
+      },
+      "cancellation_ratio": "758019961/156250000",
+      "fixed_face_ratio": "1",
+      "spectator_terms_nonzero": 0,
+      "training": 31,
+      "held_out": 96,
+      "corrupted_word_rejected": "ATTTA",
+      "universal_certified": false
+    },
+    {
+      "t": "4/5",
+      "covariance": "12960000/388917841",
+      "dimension": 2,
+      "signed_supports": {
+        "60": "256/625",
+        "61": "-4096/15625",
+        "62": "-4096/15625",
+        "63": "899440771072/6076841265625"
+      },
+      "cancellation_ratio": "25681757449/791015625",
+      "fixed_face_ratio": "1",
+      "spectator_terms_nonzero": 0,
+      "training": 31,
+      "held_out": 96,
+      "corrupted_word_rejected": "ATTTA",
+      "universal_certified": false
+    },
+    {
+      "t": "12/13",
+      "covariance": "370150560000/61039734460849",
+      "dimension": 2,
+      "signed_supports": {
+        "60": "20736/28561",
+        "61": "-2985984/4826809",
+        "62": "-2985984/4826809",
+        "63": "152407318174202658816/294627139653236100841"
+      },
+      "cancellation_ratio": "35245048606854649/86161557405625",
+      "fixed_face_ratio": "1",
+      "spectator_terms_nonzero": 0,
+      "training": 31,
+      "held_out": 96,
+      "corrupted_word_rejected": "ATTTA",
+      "universal_certified": false
+    }
+  ]
+}
