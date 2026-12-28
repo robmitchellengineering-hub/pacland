@@ -242,6 +242,12 @@ def run(task, payload):
     """The same JSON protocol is available from Python, files and stdin."""
     if not isinstance(payload,dict):
         raise ValueError("expected a JSON object")
+    if task=="spectral":
+        from .h_spectral_reconstruction import recover
+        return {"spectrum":[[str(x),str(w)] for x,w in recover([rational(x) for x in payload["moments"]],payload["rank"])],"scope":"finite atomic measure under rank assumption"}
+    if task=="measurement":
+        from .h_uncertain_measurement import rank_measurements
+        return [{k:str(v) if isinstance(v,Fraction) else v for k,v in row.items()} for row in rank_measurements(payload["experiments"])]
     if task=="operator":
         from .h_operator_pipeline import recover_operator_system
         def readings(rows):
@@ -304,6 +310,8 @@ def spectrum_demo(task):
 
 
 DEMOS = {
+    "spectral":{"rank":2,"moments":[1,"1/2","5/16","7/32","41/256"]},
+    "measurement":{"experiments":[["precise",[0,1,2,3,4],"0.4",2],["cheap",[0,1,2,3,4],"0.6",1]]},
     "operator":{"names":["A"],"depth":1,"training":[[[],1],[["A"],0],[["A","A"],1],[["A","A","A"],0],[["A","A","A","A"],1]],"heldout":[[["A","A","A","A","A"],0]]},
     "circuits":None, "balance":None,
     "network":None, "network-audit":None,  # Load the archive only for an explicit demo.
