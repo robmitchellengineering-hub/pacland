@@ -95,20 +95,36 @@ GATES = {5: (1, 2), 13: (3, 2), 17: (4, 1), 29: (5, 2)}   # g = a+bi, norm q
 eigenvalue ratio `r = (a+bi)²/q`, exponent `n = p−1` (split, `p≡1 mod 4`) or `p+1` (inert), modulus
 `(8 if a even else 4)·q`. See `GOLDEN-GATE-MOD20.md`, `MULTI-PRIME-GATES.md`.
 
-**Mod-20 quartic law** (`h_gate.SYMBOL`, proved): the norm-5 quartic symbol by `p mod 20` is
-`{1, −i, i, −1}` on `{1,3,7,9}` and their negatives. The multi-prime **4q/8q law** (conductor 4q for
-odd `a`, 8q for even `a`) is a biquadratic-reciprocity statement.
+**Proof status (precise, from audit):**
+- **mod-20 law (q=5, norm-5): PROVED** (fifth roots of unity), Gröbner-replayed + 1227 primes.
+  Complete for the *quartic symbol only*, NOT the full projective order.
+- **4q/8q multi-prime law: computational only, NOT Lean-verified.** q=5→20, 13→52, 29→116 (odd a);
+  17→136 (even a, "2-adically exceptional"). Framed as biquadratic reciprocity (conductor 4q/8q,
+  π≡±1 mod (1+i)³); verified through p≤800 (and holdout ≤1500, 0 conflicts). **No in-repo proof for
+  13/17/29** — the mechanism is "classical and cited, not novel", and the Lean/cyclotomic instance is
+  an outstanding formalisation step.
+- **Lucas–Artin density ~59.25%: EMPIRICAL, conditional on GRH** (Stephens 1969). Reproduced
+  62.03%/62.8%/60.5% at 10³/5·10³/2·10⁴. (Note: the "GRH Lean-verified" citation is itself hedged —
+  the ALPOGE-LEDGER marks its 41 statements "Lean-verified, **semantic gap pending**".)
+- **Primality certificates:** single-gate = sound + incomplete (1034/1228 primes <10⁴); 4-gate joint
+  (lcm order bound) = sound + complete over <10⁴ (1228/1228, 0 composites); as a filter it has
+  pseudoprimes <10⁶ ({5:112, 13:11, 17:3, 29:0}).
 
-**Defect / density.** The defect is the index of the Pythagorean unit `(−3+4i)/5 = (1+2i)²/5`; the
-Lucas–Artin density is ~59.25% (vs the Artin constant 0.37396), **conditional on GRH** (Stephens'
-theorem).
+**Disambiguation.** `sextant.py` has **no** golden-gate claim; its `golden-*` claims
+(`golden-field-splitting`, `golden-ratio-period`, `frobenius-linking`, `legendre-linking`) are the
+golden **field/ratio** Q(√5) quadratic-reciprocity theorems (kernel-checked, `NumberGeometry`) — a
+different object. The golden-gate claims live in `h_reconstruction.py` (`h-gate-mod20`,
+`h-multi-prime-gates`, …).
 
-**What Golden Gates can and cannot do (the key question).** `h_gate` computes *projective orders* and
-*residue/reciprocity symbols* for supplied gates. It does **not** contain a mechanism that *searches*
-for a missing compatibility condition; the gate and its modulus are **supplied**, and the law is then
-verified. So for the prime-observation obstruction (§5), Golden Gates supplies the arithmetic
-(projective order, the mod-3/5 auxiliary directions) but does **not** by itself *discover* why
-(29,31,37) and (67,71,73) resist mod-3/5 elimination. That discovery is the open research target.
+**What Golden Gates can and cannot do (the key question, confirmed by audit).** `h_gate` is a
+**fixed arithmetic law**, not a discovery/optimisation engine. It has **no** construction algorithm
+(gates hardcoded), **no** selection/optimisation, **no** composition (in the A subsystem), and **no**
+information/entropy measurement. Its only "search" is one brute-force scan (`verify_h_gate_blind.py`
+m∈2..800) that finds *which modulus* works, not *what kind* of condition. `gate()` self-labels
+`scope="fixed move a+bi, model calculation only"` — it is a **check**, and **cannot discover a missing
+compatibility condition**: the condition must be **supplied** (postulated) and then verified within
+the fixed law. This is the direct answer to the prime-obstruction question: gates will not
+automatically resolve (29,31,37)/(67,71,73); a new condition must be hypothesised first.
 
 ---
 
