@@ -147,3 +147,17 @@ possible conflicts with the existing old-style imports.
 
 The `map_mul'` subagent (the transport refinement) was interrupted — it was still stuck on the same
 kernel `isDefEq` divergence, which is now confirmed off the critical path.
+
+## Round 7 — branch reconciliation is BLOCKED on the module-system syntax
+
+Cherry-picked the 4-file chain (`PhaseGap` ← `WordDecay` ← `WilsonReturns` ← `WilsonEstimate`) from
+`a46922f4` into this worktree and tried to build. **The `module`/`public import`/`@[expose] public
+section` syntax hangs `lake env lean` / `lake build`** (process sits at ~0.1% CPU, no error, no output) —
+the stable `v4.35.0` toolchain here does not build the module-system syntax (the `a46922f4` toolchain
+says `v4.35.0` but must be a nightly with the module system). Reverted the files; tree is clean.
+
+**So the branch reconciliation is not a clean cherry-pick.** To assemble the finite 43-theorem machinery
+into the integration, one must EITHER (a) use the nightly 4.35.0/4.36 module-system toolchain that
+`a46922f4` was built with, OR (b) mechanically port the four `module`-based files to the plain `import`
+syntax (strip `module`, `public import`→`import`, `@[expose] public section`→`section`). Option (b) is
+the low-risk path and is a small mechanical edit, not new mathematics.
