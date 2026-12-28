@@ -344,6 +344,9 @@ def run(task, payload):
     if task=="cross-align":
         from .h_cross_align import verify_s4_transport
         return verify_s4_transport(payload["subset_ranks"])
+    if task=="eisenstein":
+        from .h_quadratic import recover_quadratic_structure
+        return recover_quadratic_structure(payload["matrix"], payload.get("denominator"))
     from .h_gate import gate
     handlers = {"gate":gate,"order":order,"identify":identify,"solve":solve,"choose":choose,"boolean":boolean}
     if task in handlers:
