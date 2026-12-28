@@ -16,6 +16,7 @@ REPLAYS = {
     "h-prime-pairs": "verify_prime_observations.py",
     "h-prime-triples": "verify_prime_observations.py",
     "h-prime-compatibility": "verify_prime_compatibility.py",
+    "h-prime-higher": "verify_prime_higher.py",
     "h-xray": "verify_xray.py",
     "h-transform-search": "verify_transform_search.py",
     "h-infinity-binary-lean": "verify_h_infinity_binary_lean.py",
@@ -70,6 +71,7 @@ REPLAYS = {
 
 
 _EXPECTED = {
+    "verify_prime_higher.py": "PASS higher compatibility: 4/5/6-prime obstructions, adaptive 135, antichain and joins replayed",
     "verify_prime_compatibility.py": "PASS prime compatibility: 23 windows, 3 obstructions, 45 closes all, minimal extensions replayed",
     "verify_prime_observations.py": "PASS conics 304, placements 506, twins 1224, triple 240/672, shape labels 3",
     "verify_xray.py": "PASS 15 relations, 57 predictions, 56 within 3 radii, Dy L2M5 miss retained, 4 study checks",
@@ -164,6 +166,15 @@ H_RECONSTRUCTION_CLAIMS: dict[str, dict] = {
         "verdict": "FORCED",
         "tier": "certificate",
         "why": "Finite enumeration in the specified rotation model. Universal H remains open.",
+    },
+    "h-prime-higher": {
+        "claim": "In the marked minimum shells at (5,7,11,13) and (11,13,17,19,23), every proper maximal projection can agree while 24 and 48 false tuples remain respectively. Modulo 45 pair labels fail at three measured four/six-prime examples, each repaired by the least extending modulus 135.",
+        "theorem": "All-subset joins, primitive anchor determinantal divisors and exact divisibility-antichain composition",
+        "falsifier": "An omitted witness, lost genuine tuple, smaller successful multiple of 45, or direct modular join disagreement",
+        "oracle": ["verify_prime_higher.py"],
+        "verdict": "FORCED",
+        "tier": "certificate",
+        "why": "Finite exact replay in specified lattice shells. No universal arity or universal modulus claim.",
     },
     "h-prime-compatibility": {
         "claim": "For the 23 consecutive odd-prime triples through 101, projective labels modulo 45 eliminate every false pairwise join in the common minimum shell. The three modulo-15 failures have 96, 48, 120 false tuples; their least multiple-modulus repairs are 45, 30, 30.",

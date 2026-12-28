@@ -177,3 +177,23 @@ See [proof and scope](prime-observations/COMPATIBILITY.md).
 - This resolves the two earlier counterexample windows inside their specified
   shell and adds a third held-out failure of the previous fixed rule.
   Higher-order engine implementation and the universal object H remain open.
+
+## Higher-order compatibility and adaptive precision (29 Dec 2026)
+
+New operations `h demo prime-higher` and `h demo prime-hierarchy`.
+Claim `h-prime-higher`; replay `verify_prime_higher.py`.
+[Technical proof, controls and scope](prime-observations/HIGHER-COMPATIBILITY.md).
+
+- Four-prime (5,7,11,13): 24 false tuples even after every triple projection.
+  Five-prime (11,13,17,19,23): 48 false even after every four-prime projection.
+  Proper maximal projections are insufficient in these explicit finite models.
+- Mod 45 is not universal: three measured four/six-prime pairwise joins leave
+  24 / 624 / 720 false tuples; the least multiple-modulus repairs are all 135.
+- All-subset projection joins (3–6 primes) plus primitive-anchor divisibility
+  antichain dynamic programming and exact minimal-extension selection.
+- A maximum-bottleneck scope overlap tree gives a sufficient global gluing
+  guarantee from norm bounds and modulus; no enumeration of false tuples
+  is needed for the guarantee.
+
+Independent finite replay only; no general bound on necessary arity, no
+universal tag, no Lean theorem and no universal H identification.
