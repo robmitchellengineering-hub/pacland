@@ -132,11 +132,25 @@ def tag_experiment():
             raise ValueError("no valid partition")
         return solution
 
+    # A four-shape certificate of the lower bound. If a centre cannot
+    # share a label with any leaf, two labels force all leaves together.
+    for centre in range(size):
+        others = [i for i in range(size) if i != centre and errors((1 << i) | (1 << centre))]
+        leaves = next((group for group in combinations(others, 3)
+                       if errors(sum(1 << i for i in group))), None)
+        if leaves:
+            break
+    else:
+        raise ValueError("missing two-label obstruction")
+    obstruction = dict(centre=shapes[centre], leaves=[shapes[i] for i in leaves],
+                       pair_extras=[len(errors((1 << i) | (1 << centre))) for i in leaves],
+                       together_extra=len(errors(sum(1 << i for i in leaves))))
     partition = [[s for i,s in enumerate(shapes) if mask >> i & 1] for mask in best(full)]
     return dict(primes=primes, squared_norm=n, genuine=len(rows), untagged_extra=len(errors(full)),
                 projective_tags={str(r):extra(lambda v:project([x//2 for x in v],r))
                                  for r in (2,3,5,7,11,13)},
                 best_two_label_extra=min(len(errors(m) | errors(full ^ m)) for m in range(1 << (size-1))),
                 minimum_shape_labels=len(partition), partition=partition,
+                two_label_obstruction=obstruction,
                 scope="Fixed shell only. Each pair retains the same tag of the generating lift. "
                       "Minimality applies only to tags constant on absolute sorted shapes.")

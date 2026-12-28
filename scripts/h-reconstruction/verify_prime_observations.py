@@ -64,6 +64,11 @@ def verify_joint():
         raise ValueError("joint recovery failed")
     if min(errors((i,i^1023)) for i in range(512)) != 48:
         raise ValueError("two-colour control failed")
+    proof = tags["two_label_obstruction"]
+    centre = 1 << keys.index(proof["centre"])
+    leaves = [1 << keys.index(s) for s in proof["leaves"]]
+    if [errors([centre | leaf]) for leaf in leaves] != [24,24,24] or errors([sum(leaves)]) != 24:
+        raise ValueError("four-shape obstruction failed")
     result = {"comparison":joint.compare(ps), "tags":tags}
     if json.loads(json.dumps(result))!=json.loads((ARCHIVE/"joint.json").read_text()):
         raise ValueError("joint certificate changed")

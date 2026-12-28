@@ -1,5 +1,7 @@
 # Working with H in Sextant
 
+[Prime observations and joint reconstruction](research/prime-observations/README.md) · 29 December 2026. Run `PYTHONPATH=src python3 -m pacland.sextant h demo prime-triple` for the 17, 19, 23 obstruction and `h demo prime-tags` for its minimum shape labelling. The finite replays cover special primes, the graph at 23, twin pairs and triple consistency.
+
 Use this from a PACLAND checkout with Python 3.10+, the project dependencies
 including SymPy, and assertions enabled. The path calculations use the scripts
 and certificates in the repository. Keep them alongside the source tree.

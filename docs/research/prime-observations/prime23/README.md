@@ -1,14 +1,10 @@
 # Prime 23 — recovering a rotation group without its labels
 
-Standalone experiment, 29 December 2026. Python 3.10+, standard library. No Lean proof is claimed.
+Sextant experiment, 29 December 2026. Python 3.10+, standard library. No Lean proof is claimed.
 
 ## Replay
 
-Run these commands in the extracted directory.
-
-- `python3 experiment.py` regenerates results.json and the shuffled unlabelled.json adjacency list.
-- `python3 test_replay.py` checks relabellings, weakened and damaged inputs, the additional edges, and an impossible observation.
-- `python3 decode.py` gives the 33 additional edges from the three path observations below. To use a different set of positive pairs, pass a JSON array as a single argument, e.g. `python3 decode.py '[[[1,20,6],[1,6,20]]]'`. Coordinates must represent conic points. Output lists only additional edges common to all surviving placements. A zero count means inconsistent data.
+Follow [the replay guide](../README.md). Use `sextant h demo prime23` for the 33 additional edges from the path below or supply a JSON object with a pairs array to `sextant h prime23 -`. Each edge contains two conic points. Zero placements means inconsistent data.
 
 The experiment uses the lattice and conic from [PACLAND's rotation model](https://github.com/robmitchellengineering-hub/pacland/blob/d338ca08da6fbbee50fa0821a0904e2e0448a457/scripts/h-reconstruction/results/deck-prime-bridge/CONIC.md). The binary columns are the mod-2 reduction of the [16 archived deck actions](https://github.com/robmitchellengineering-hub/pacland/blob/d338ca08da6fbbee50fa0821a0904e2e0448a457/docs/research/H-INFINITY-DECK-INTEGRAL-ACTIONS.json), with bit i encoding row i.
 

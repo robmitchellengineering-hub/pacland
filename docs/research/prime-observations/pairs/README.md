@@ -44,7 +44,7 @@ For (17,19) the three sorted absolute shapes in the minimum shell are (3,5,17), 
 
 ## Reproduce and interpret
 
-Run `python3 twins.py` then `python3 edge_pairs.py` in the extracted directory with Python 3.10+ and no dependencies. Tests use integer arithmetic. No Lean verification or novelty claim.
+Run `python3 scripts/h-reconstruction/verify_prime_observations.py` from the checkout. See [the guide](../README.md). Tests use integer arithmetic. No Lean verification or novelty claim.
 
 - twins.csv covers every twin with the smaller prime ≤ 100,000. The cube test enumerates y²+z² = p(q−p) and checks the signed sum at q without using the square criterion in the search. Each row reports the predicted minimum squared norm. Only rows through p=2,000 contain full shell enumeration and coverage. Blank values mean unmeasured.
 - close_pairs.csv exhausts odd primes 5 ≤ p ≤ 301 and p < q < 2p. It enumerates the full norm-pq shell, including empty shells, and checks the independent targeted scan and incidence criterion. These controls overlap the twin set.

@@ -166,6 +166,36 @@
         ]
       ]
     ],
+    "two_label_obstruction": {
+      "centre": [
+        14,
+        72,
+        156
+      ],
+      "leaves": [
+        [
+          12,
+          94,
+          144
+        ],
+        [
+          14,
+          36,
+          168
+        ],
+        [
+          32,
+          66,
+          156
+        ]
+      ],
+      "pair_extras": [
+        24,
+        24,
+        24
+      ],
+      "together_extra": 24
+    },
     "scope": "Fixed shell only. Each pair retains the same tag of the generating lift. Minimality applies only to tags constant on absolute sorted shapes."
   }
 }

@@ -3,7 +3,6 @@ import csv, json
 from collections import Counter, defaultdict
 from itertools import combinations, permutations, product
 from math import isqrt
-from pathlib import Path
 
 def require(c):
     if not c:
@@ -81,6 +80,7 @@ def record(p, q, G):
     return len(E)
 
 def scan_direct(p, q):
+    """At norm pq and q < 2p a face coordinate must be ±p. Search the other two."""
     N = p * (q - p)
     E = set()
     for y in range(1, isqrt(N // 2) + 1, 2):

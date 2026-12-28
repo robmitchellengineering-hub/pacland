@@ -1,17 +1,17 @@
 # What Fermat and safe primes show in the H rotation geometry
 
-29 December 2026 · Standalone research note and exact finite replay
+29 December 2026 · Sextant research note and exact finite replay
 
 The conic used for PACLAND's prime-13 reconstruction also explains why 11 and 17 exhibit six pairs, why 23 has no exceptional orbit, and why 19 is a useful joint test. An integral comparison preserves the six directions at prime 2.
 
 ## Reproduce
 
-Unzip into one directory and run `python3 check.py` with Python 3.10 or later. No network or third-party packages are needed. The script regenerates `orbits.csv` (counts of orbits of each size) and `checks.json` (subspace ranks, selected alignments, the binary map and joint checks). It tests all odd primes through 2,000, plus 8,191 and 65,537. The family column is descriptive and plays no role in computing orbits.
+Run `python3 scripts/h-reconstruction/verify_prime_observations.py` from the repository root. See [the guide](../README.md). The script regenerates `orbits.csv` (counts of orbits of each size) and `checks.json` (subspace ranks, selected alignments, the binary map and joint checks). It tests all odd primes through 2,000, plus 8,191 and 65,537. The family column is descriptive and plays no role in computing orbits.
 
 The calculation uses two PACLAND inputs from [d338ca08](https://github.com/robmitchellengineering-hub/pacland/tree/d338ca08da6fbbee50fa0821a0904e2e0448a457).
 
 - [CONIC.md](https://github.com/robmitchellengineering-hub/pacland/blob/d338ca08da6fbbee50fa0821a0904e2e0448a457/scripts/h-reconstruction/results/deck-prime-bridge/CONIC.md) supplies the normalized lattice and rotation model.
-- [Integral deck actions](https://github.com/robmitchellengineering-hub/pacland/blob/d338ca08da6fbbee50fa0821a0904e2e0448a457/docs/research/H-INFINITY-DECK-INTEGRAL-ACTIONS.json) supply the 16 matrices. The included deck_mod2.json stores each column as an integer whose bit i is row i reduced modulo 2. To reproduce it from the original JSON use `python3 extract.py original.json`. The supplied copy suffices for all tests. The construction of the integral matrices from the original presentation is upstream.
+- [Integral deck actions](https://github.com/robmitchellengineering-hub/pacland/blob/d338ca08da6fbbee50fa0821a0904e2e0448a457/docs/research/H-INFINITY-DECK-INTEGRAL-ACTIONS.json) supply the 16 matrices. The replay reads the integral matrices, packing their reduced columns as integers with bit i for row i. The construction of the integral matrices from the original presentation is upstream.
 
 ## Orbit rule and proof
 

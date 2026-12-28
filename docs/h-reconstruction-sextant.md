@@ -1,5 +1,7 @@
 # H reconstruction in Sextant
 
+[Prime observations and joint reconstruction](research/prime-observations/README.md) · 29 December 2026. Run `PYTHONPATH=src python3 -m pacland.sextant h demo prime-triple` for the 17, 19, 23 obstruction and `h demo prime-tags` for its minimum shape labelling. The finite replays cover special primes, the graph at 23, twin pairs and triple consistency.
+
 **[Run H on your own inputs](H-OPERATIONS.md)** · Start with `PYTHONPATH=src python3 -m pacland.sextant h demo identify` in a checkout. See the guide for the JSON protocol, worked examples and limits.
 
 The five recovered presentations describe one group over a fixed four-bit deck group. Explicit inverse word substitutions allow changes of spanning tree. Both normal closures and deck labels are checked in every direction. In particular the pro-2 completions agree at every depth by functoriality. The earlier generator-power split was retracted in §23.114.

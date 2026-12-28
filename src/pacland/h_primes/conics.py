@@ -4,7 +4,7 @@ from collections import Counter
 from itertools import combinations, permutations, product
 from math import isqrt
 from pathlib import Path
-HERE = Path(__file__).resolve().parent
+
 
 def require(ok):
     if not ok:
@@ -100,11 +100,15 @@ def mul(A, B):
     return [linear(A, x) for x in B]
 
 def even_lattice(v):
+    """Pack coordinates in the basis (1,-1,0), (0,1,-1), (0,0,2) mod 2."""
     x, y, z = v
     require((x + y + z) % 2 == 0)
     return x % 2 + 2 * ((x + y) % 2) + 4 * ((x + y + z) // 2 % 2)
 
 def integral_comparison(pairs):
+    """Each star determines one vector on each incident edge. Compare these
+    six choices in D3/2D3 and check all labellings and all subset ranks."""
+
     U = [set(M) - {0} for M in pairs]
     for W in U:
         W.update((x ^ y for x, y in combinations(list(W), 2)))

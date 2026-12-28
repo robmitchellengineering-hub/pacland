@@ -1,7 +1,6 @@
 """Prime 23. Python 3.10 or later, standard library only."""
 from collections import Counter
 from itertools import combinations, permutations, product
-from pathlib import Path
 import json, random
 from .solve import automorphisms
 from .conics import binary, alignments, ranks3
@@ -34,6 +33,7 @@ def inv(a):
     return tuple((a.index(i) for i in range(len(a))))
 
 def source():
+    """Stop at the first complete lattice ball covering every conic line."""
     points = {proj(v) for v in product(range(P), repeat=3) if any(v) and dot(v, v) % P == 0}
     for bound in range(1, P):
         S = {}
@@ -87,6 +87,7 @@ def generators(g):
     return {k: tuple(v) for k, v in out.items()}
 
 def graph_only(g):
+    """Recover the action on the four order-three subgroups by conjugation."""
     A = set(automorphisms(g))
     n = len(g)
     check(len(A) == n and len({a[0] for a in A}) == n)
@@ -146,6 +147,7 @@ def mobius(t):
                 yield tuple((ix[proj((a * u + b * v, c * u + d * v))] for u, v in t))
 
 def audit(X, g, A):
+    """Compare positive edge subsets and simple paths over the projective orbit."""
     n = len(g)
     t = coord(X)
     E = edges(g)
