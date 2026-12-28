@@ -212,3 +212,6 @@ residual or drop; identify the source-inserted estimate that can
 improve the low-energy shell bound to extinction. Existing
 inverse_square proof can be reused after that improvement but
 cannot supply it. No new external Lean compilation performed.
+
+## Public Wilson interface
+PublicWilson.lean at yang-mills-group/OpenAI-YM-20261028 3456e5e7 defines finiteMoment with the actual insertion N p tokens, Haar Wilson law and beta N p. Converges gives full mesh convergence for suitable compact separated tests, then volumeOrder convergence to unselected. Preserve mesh^(4*n), coupling and extraction. PublicTheory W1 cyclicVacuum gives density of all Schwartz words, not separated words. Positive buffering does not remove internal coincidences. Prefer a total family of OS chamber preparations, transported via the surjective isometric attachment. Check reflection, token adjoints, time normalization, phase continuity and barycenter, and OS norm density before using the ordered word endpoint. No new physical estimate or Lean verification.
