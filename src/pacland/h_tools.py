@@ -274,6 +274,43 @@ def run(task, payload):
         return discover(**payload)
     if task=="recover":
         return recover(payload)
+    # --- additional operational-H machinery (interval-validation modules), unified dispatcher ---
+    if task=="erh":
+        from .h_erh_miller import test
+        return {"n":payload["n"],"probably_prime":test(payload["n"]),
+                "scope":"ERH-dependent Miller primality (conditional on ERH, ALPOGE-LEDGER)"}
+    if task=="cyclic":
+        from .h_cyclic_coordinates import coordinates
+        return coordinates(**payload)
+    if task=="align":
+        from .h_cyclic_alignment import align
+        return align(payload["m"],payload["pairs"])
+    if task=="symbolic":
+        from .h_cyclic_symbolic import score, choose
+        if "allowed" in payload:
+            return {"choice":choose(payload["m"],payload["L"],payload["allowed"])}
+        return {"score":score(payload["m"],payload["L"],payload["x"])}
+    if task=="cm-certificate":
+        from .h_cm_joint_certificate import verify
+        return {"verified":verify(payload["n"],payload["witnesses"],payload.get("cap",65536))}
+    if task=="joint":
+        from .h_joint_coordinates import reconstruct
+        return reconstruct(payload["rows"])
+    if task=="distinguish":
+        from .h_distinguishing_word import distinguish
+        return distinguish(**payload)
+    if task=="transport":
+        from .h_marked_transport import transport
+        return {"map":transport(payload["A"],payload["B"])}
+    if task=="closure":
+        from .h_algebra_closure import build
+        return build(payload["ops"])
+    if task=="ambiguity":
+        from .h_spectral_ambiguity import ambiguity
+        return {"ambiguity":ambiguity(payload["k"])}
+    if task=="active":
+        from .h_active_measurement import recommend
+        return recommend(payload["models"])
     from .h_gate import gate
     handlers = {"gate":gate,"order":order,"identify":identify,"solve":solve,"choose":choose,"boolean":boolean}
     if task in handlers:
