@@ -173,3 +173,17 @@ does not build. Reverted the port; tree clean.
 **Conclusion:** the branch reconciliation genuinely requires the nightly `4.35.0`/`4.36` toolchain that
 `a46922f4` was built with (option a), not a mechanical `import`-syntax port (option b). The finite
 43-theorem machinery stays on `ym-selected-wilson-49dbaf96` until the nightly toolchain is available.
+
+## Round — the `map_mul'` kernel hang is a TACTIC choice, not mathematics
+
+Diagnosed: `rfl`/`simp` on `MulEquiv.map_mul'` between `↥(Subgroup of unitaryGroup)` and
+`↥(specialUnitaryGroup)` DIVERGE (`isDefEq` loop on the nested Subgroup/Submonoid Mul instances). The
+fix is `map_mul' := by intro x y; ext; simpa` — `ext` reduces to the underlying matrix equality and
+`simpa` closes it, avoiding the `isDefEq` loop. Remaining errors are ordinary: `Matrix.det_inv` wrong
+name; `rw [Matrix.specialUnitaryGroup]` must be `unfold` (it's a `def`); `toFun`/`invFun` need the
+double `.val` (`u.val.val`). Subagent `ee3d3326` completing the 0-sorry `suN_mulEquiv`.
+
+This is the first step of the ATTACHMENT (obstruction #8): the transport that identifies PACLAND's
+`specialUnitaryGroup` with the OpenAI `Gauge.El`. Next after it: the Haar-uniqueness measure
+identification `(suNHaar).map suN_mulEquiv = probHaar`, then the form comparison, then the full W0–W6
+(Lorentz boost / spacelike commutator / vacuum uniqueness).
