@@ -37,16 +37,21 @@ def invariant_under_edge_perm(subset_ranks, edge_perm):
 
 def verify_s4_transport(subset_ranks):
     """Return the 24 induced edge-permutations and confirm exactly these preserve the rank function."""
+    if len(subset_ranks)!=64:
+        raise ValueError("expected 64 ranks")
+    preserving = {p for p in permutations(range(6)) if invariant_under_edge_perm(subset_ranks,p)}
     induced = []
     for sigma in permutations(range(4)):
         ep = edge_permutation_from_vertex_perm(sigma)
         if invariant_under_edge_perm(subset_ranks, ep):
             induced.append((sigma, ep))
+    exact = len(induced)==24 and preserving=={p for _,p in induced}
     return {
+        "all_preserving": len(preserving),
         "induced_preserving": len(induced),
-        "expected_24": len(induced) == 24,
+        "expected_24": exact,
         "distinct_edge_perms": len({ep for _, ep in induced}),
         "edge_perms": [list(ep) for _, ep in induced],
-        "transport": "binary S4 = K4 vertex automorphisms acting on the six edges (explicit)",
+        "transport": "binary S4 = K4 vertex automorphisms acting on the six edges (explicit)" if exact else "equality not established",
         "scope": "explicit S4 transport; a correspondence of group orders alone is not a proof",
     }

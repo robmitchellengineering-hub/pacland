@@ -5,16 +5,17 @@ from pathlib import Path
 DOCS = Path(__file__).resolve().parents[2] / "docs" / "research"
 def load(n): return json.loads((DOCS / n).read_text())
 
-import sympy as sp
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
+from pacland.h_primes.conics import rank2
 q = load("H-INFINITY-BINARY-OBSTRUCTION-CORRECTED-QUOTIENT.json")
 Q = q["Q"]
 assert isinstance(Q, list) and len(Q) == 12 and all(len(r) == 210 for r in Q), "Q must be a 12x210 array"
-Qm = sp.Matrix([[int(x) for x in row] for row in Q])
-qr = Qm.rank()
-assert qr == 12, f"Q rank = {qr}, expected 12"
-kernel_dim = Qm.nullspace()
-assert len(kernel_dim) == 198, f"kernel dim = {len(kernel_dim)}, expected 198 (210-12)"
-free = q["free"] if isinstance(q["free"], list) else []
+if any(x not in (0,1) for row in Q for x in row):
+    raise ValueError("expected a binary matrix")
+qr = rank2([sum(x << i for i,x in enumerate(row)) for row in Q])
+if qr != 12 or len(Q[0])-qr != 198:
+    raise ValueError("wrong binary quotient rank or kernel dimension")
 dv = load("H-INFINITY-BINARY-OBSTRUCTION-DECK-VERIFIED.json")
 s = dv["summary"]
 assert s["groupErrors"] == 0 and all(e["bad"] == 0 and e["kernelErrors"] == 0 for e in s["errors"]), s

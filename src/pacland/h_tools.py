@@ -10,6 +10,8 @@ from pathlib import Path
 import subprocess
 import sys
 
+from .h_primes import DEMOS as PRIME_DEMOS
+
 
 def rational(x):
     if type(x) not in (int, str):
@@ -242,6 +244,9 @@ def run(task, payload):
     """The same JSON protocol is available from Python, files and stdin."""
     if not isinstance(payload,dict):
         raise ValueError("expected a JSON object")
+    if task in PRIME_DEMOS:
+        from .h_primes import run as prime_run
+        return prime_run(task, payload)
     if task=="spectral":
         from .h_spectral_reconstruction import recover
         return {"spectrum":[[str(x),str(w)] for x,w in recover([rational(x) for x in payload["moments"]],payload["rank"])],"scope":"finite atomic measure under rank assumption"}
@@ -380,6 +385,11 @@ def spectrum_demo(task):
 
 
 DEMOS = {
+    **PRIME_DEMOS,
+    "hinfinity":{}, "hinfinity-compare":{"a":{"probes":{"a":1}},"b":{"probes":{"b":2}}},
+    "tensor-stabilizer":{"tensor":[[[1,0],[0,0]],[[0,0],[0,1]]]},
+    "binary-obstruction":{},
+    "incidence":None, "cross-align":None,
     "spectral":{"rank":2,"moments":[1,"1/2","5/16","7/32","41/256"]},
     "measurement":{"experiments":[["precise",[0,1,2,3,4],"0.4",2],["cheap",[0,1,2,3,4],"0.6",1]]},
     "operator":{"names":["A"],"depth":1,"training":[[[],1],[["A"],0],[["A","A"],1],[["A","A","A"],0],[["A","A","A","A"],1]],"heldout":[[["A","A","A","A","A"],0]]},
@@ -443,6 +453,9 @@ def main(argv):
             data = DEMOS[task]
             if task in ("circuits","balance"):
                 data = spectrum_demo(task)
+            elif task in ("incidence","cross-align"):
+                from .h_primes.conics import binary
+                data = {"subset_ranks": binary()[0]}
             elif data is None:
                 from .h_network_audit import demo as network_demo
                 data = network_demo(task=="network-audit")
@@ -454,6 +467,6 @@ def main(argv):
         print(json.dumps(dict(task=task,example=demo,**({"input":data} if demo else {}),
                               result=result),indent=2,allow_nan=False))
         return 0
-    except (ValueError,TypeError,OSError,ZeroDivisionError,subprocess.TimeoutExpired) as exc:
+    except (KeyError,ValueError,TypeError,OSError,ZeroDivisionError,subprocess.TimeoutExpired) as exc:
         print(f"H input or execution error: {exc}",file=sys.stderr)
         return 2
