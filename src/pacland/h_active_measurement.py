@@ -21,6 +21,13 @@ def recommend(models):
     ranked.sort(key=lambda r:(r['worst_remaining'],-r['separated_pairs'],len(r['word']),r['word']))
     return ranked,equivalent
 
+def recommend_fibre_measurements(model, costs=None, base_probes=(), identify=False,
+                                 state_limit=100000):
+    """Exact costed refinement plan for a compiled finite fibre system."""
+    from .h_fibre_gluing import plan
+    return plan(model, costs, base_probes, identify, state_limit)
+
+
 if __name__=='__main__':
     import sympy as s
     models=[({'a':s.Matrix([[0,1],[1,k]])},s.eye(2),s.Matrix([1,0])) for k in range(5)]
@@ -29,3 +36,4 @@ if __name__=='__main__':
     ranked,eq=recommend(models+[models[0]])
     assert eq==[(0,5)] and ranked[0]['worst_remaining']==2
     print('PASS five candidates separated; duplicate correctly retained')
+

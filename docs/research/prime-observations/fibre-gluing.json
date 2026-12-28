@@ -1,0 +1,750 @@
+{
+  "source_blob": "ee5acdb250bf5822d31fc89c07579bbf93a56cfc",
+  "deck_gluing": [
+    {
+      "status": "optimal",
+      "optimal": true,
+      "objective": "gluing",
+      "candidates": 16,
+      "genuine": 12,
+      "unlabelled_extra": 10,
+      "base_extra": 10,
+      "remaining_extra": 0,
+      "base_labelled_extra": 10,
+      "remaining_labelled_extra": 0,
+      "selected_probes": [
+        "entry_00_04",
+        "entry_04_15"
+      ],
+      "total_cost": 2,
+      "effective_probe_partitions": 264,
+      "explored_states": 265,
+      "remaining_ambiguities": [
+        {
+          "observations": {
+            "rank_difference_0": 16,
+            "rank_difference_1": 16,
+            "rank_difference_2": 16,
+            "rank_difference_4": 16,
+            "rank_difference_8": 16
+          },
+          "candidate_ids": [
+            "deck_07",
+            "deck_11",
+            "deck_13"
+          ]
+        },
+        {
+          "observations": {
+            "rank_difference_0": 16,
+            "rank_difference_1": 16,
+            "rank_difference_2": 16,
+            "rank_difference_4": 16,
+            "rank_difference_8": 16
+          },
+          "candidate_ids": [
+            "deck_14",
+            "deck_15"
+          ]
+        }
+      ],
+      "example_extra": null,
+      "example_labelled_extra": null,
+      "scope": "Complete only in supplied finite candidate universe and probe bank; retain measured labels on each generating observation scope."
+    },
+    {
+      "status": "optimal",
+      "optimal": true,
+      "objective": "gluing",
+      "candidates": 16,
+      "genuine": 12,
+      "unlabelled_extra": 10,
+      "base_extra": 10,
+      "remaining_extra": 0,
+      "base_labelled_extra": 10,
+      "remaining_labelled_extra": 0,
+      "selected_probes": [
+        "entry_00_04"
+      ],
+      "total_cost": 1,
+      "effective_probe_partitions": 264,
+      "explored_states": 1,
+      "remaining_ambiguities": [
+        {
+          "observations": {
+            "rank_difference_0": 16,
+            "rank_difference_1": 16,
+            "rank_difference_2": 16,
+            "rank_difference_4": 16,
+            "rank_difference_8": 16
+          },
+          "candidate_ids": [
+            "deck_07",
+            "deck_11",
+            "deck_13",
+            "deck_14",
+            "deck_15"
+          ]
+        }
+      ],
+      "example_extra": null,
+      "example_labelled_extra": null,
+      "scope": "Complete only in supplied finite candidate universe and probe bank; retain measured labels on each generating observation scope."
+    },
+    {
+      "status": "optimal",
+      "optimal": true,
+      "objective": "gluing",
+      "candidates": 16,
+      "genuine": 12,
+      "unlabelled_extra": 1,
+      "base_extra": 1,
+      "remaining_extra": 0,
+      "base_labelled_extra": 1,
+      "remaining_labelled_extra": 0,
+      "selected_probes": [
+        "entry_00_02"
+      ],
+      "total_cost": 1,
+      "effective_probe_partitions": 264,
+      "explored_states": 1,
+      "remaining_ambiguities": [
+        {
+          "observations": {
+            "rank_difference_0": 16,
+            "rank_difference_1": 16,
+            "rank_difference_2": 16,
+            "rank_difference_4": 16,
+            "rank_difference_8": 16
+          },
+          "candidate_ids": [
+            "deck_07",
+            "deck_14"
+          ]
+        },
+        {
+          "observations": {
+            "rank_difference_0": 16,
+            "rank_difference_1": 16,
+            "rank_difference_2": 16,
+            "rank_difference_4": 16,
+            "rank_difference_8": 16
+          },
+          "candidate_ids": [
+            "deck_11",
+            "deck_13",
+            "deck_15"
+          ]
+        }
+      ],
+      "example_extra": null,
+      "example_labelled_extra": null,
+      "scope": "Complete only in supplied finite candidate universe and probe bank; retain measured labels on each generating observation scope."
+    }
+  ],
+  "deck_identification": {
+    "status": "optimal",
+    "optimal": true,
+    "objective": "gluing+identification",
+    "candidates": 16,
+    "genuine": 12,
+    "unlabelled_extra": 10,
+    "base_extra": 10,
+    "remaining_extra": 0,
+    "base_labelled_extra": 10,
+    "remaining_labelled_extra": 0,
+    "selected_probes": [
+      "entry_00_00",
+      "entry_00_15",
+      "entry_01_25"
+    ],
+    "total_cost": 3,
+    "effective_probe_partitions": 264,
+    "explored_states": 27105,
+    "remaining_ambiguities": [],
+    "example_extra": null,
+    "example_labelled_extra": null,
+    "scope": "Complete only in supplied finite candidate universe and probe bank; retain measured labels on each generating observation scope."
+  },
+  "best_single_entry_false": 2,
+  "rank_profiles": [
+    [
+      0,
+      10,
+      10,
+      10,
+      10
+    ],
+    [
+      10,
+      0,
+      16,
+      16,
+      16
+    ],
+    [
+      10,
+      16,
+      0,
+      16,
+      16
+    ],
+    [
+      16,
+      10,
+      10,
+      16,
+      16
+    ],
+    [
+      10,
+      16,
+      16,
+      0,
+      16
+    ],
+    [
+      16,
+      10,
+      16,
+      10,
+      16
+    ],
+    [
+      16,
+      16,
+      10,
+      10,
+      16
+    ],
+    [
+      16,
+      16,
+      16,
+      16,
+      16
+    ],
+    [
+      10,
+      16,
+      16,
+      16,
+      0
+    ],
+    [
+      16,
+      10,
+      16,
+      16,
+      10
+    ],
+    [
+      16,
+      16,
+      10,
+      16,
+      10
+    ],
+    [
+      16,
+      16,
+      16,
+      16,
+      16
+    ],
+    [
+      16,
+      16,
+      16,
+      10,
+      10
+    ],
+    [
+      16,
+      16,
+      16,
+      16,
+      16
+    ],
+    [
+      16,
+      16,
+      16,
+      16,
+      16
+    ],
+    [
+      16,
+      16,
+      16,
+      16,
+      16
+    ]
+  ],
+  "source_obstruction": {
+    "status": "insufficient_probe_bank",
+    "optimal": false,
+    "objective": "gluing",
+    "candidates": 16,
+    "genuine": 12,
+    "unlabelled_extra": 1,
+    "base_extra": 1,
+    "remaining_extra": 1,
+    "base_labelled_extra": 1,
+    "remaining_labelled_extra": 1,
+    "selected_probes": [],
+    "total_cost": 0,
+    "effective_probe_partitions": 0,
+    "explored_states": 1,
+    "remaining_ambiguities": [
+      {
+        "observations": {
+          "rank_difference_0": 16,
+          "rank_difference_1": 16,
+          "rank_difference_2": 16,
+          "rank_difference_4": 16,
+          "rank_difference_8": 16
+        },
+        "candidate_ids": [
+          "deck_07",
+          "deck_11",
+          "deck_13",
+          "deck_14",
+          "deck_15"
+        ]
+      }
+    ],
+    "example_extra": {
+      "observations": {
+        "rank_difference_0": 10,
+        "rank_difference_1": 16,
+        "rank_difference_2": 16,
+        "rank_difference_4": 16,
+        "rank_difference_8": 16
+      },
+      "common_label_candidate_ids": [
+        "deck_00",
+        "deck_01",
+        "deck_02",
+        "deck_03",
+        "deck_04",
+        "deck_05",
+        "deck_06",
+        "deck_07",
+        "deck_08",
+        "deck_09",
+        "deck_10",
+        "deck_11",
+        "deck_12",
+        "deck_13",
+        "deck_14",
+        "deck_15"
+      ],
+      "fibres": [
+        {
+          "scope": [
+            "rank_difference_0",
+            "rank_difference_1",
+            "rank_difference_2",
+            "rank_difference_4"
+          ],
+          "candidate_ids": [
+            "deck_08"
+          ]
+        },
+        {
+          "scope": [
+            "rank_difference_0",
+            "rank_difference_1",
+            "rank_difference_2",
+            "rank_difference_8"
+          ],
+          "candidate_ids": [
+            "deck_04"
+          ]
+        },
+        {
+          "scope": [
+            "rank_difference_0",
+            "rank_difference_1",
+            "rank_difference_4",
+            "rank_difference_8"
+          ],
+          "candidate_ids": [
+            "deck_02"
+          ]
+        },
+        {
+          "scope": [
+            "rank_difference_0",
+            "rank_difference_2",
+            "rank_difference_4",
+            "rank_difference_8"
+          ],
+          "candidate_ids": [
+            "deck_01"
+          ]
+        },
+        {
+          "scope": [
+            "rank_difference_1",
+            "rank_difference_2",
+            "rank_difference_4",
+            "rank_difference_8"
+          ],
+          "candidate_ids": [
+            "deck_07",
+            "deck_11",
+            "deck_13",
+            "deck_14",
+            "deck_15"
+          ]
+        }
+      ]
+    },
+    "example_labelled_extra": {
+      "observations": {
+        "rank_difference_0": 10,
+        "rank_difference_1": 16,
+        "rank_difference_2": 16,
+        "rank_difference_4": 16,
+        "rank_difference_8": 16
+      },
+      "common_label_candidate_ids": [
+        "deck_00",
+        "deck_01",
+        "deck_02",
+        "deck_03",
+        "deck_04",
+        "deck_05",
+        "deck_06",
+        "deck_07",
+        "deck_08",
+        "deck_09",
+        "deck_10",
+        "deck_11",
+        "deck_12",
+        "deck_13",
+        "deck_14",
+        "deck_15"
+      ],
+      "fibres": [
+        {
+          "scope": [
+            "rank_difference_0",
+            "rank_difference_1",
+            "rank_difference_2",
+            "rank_difference_4"
+          ],
+          "candidate_ids": [
+            "deck_08"
+          ]
+        },
+        {
+          "scope": [
+            "rank_difference_0",
+            "rank_difference_1",
+            "rank_difference_2",
+            "rank_difference_8"
+          ],
+          "candidate_ids": [
+            "deck_04"
+          ]
+        },
+        {
+          "scope": [
+            "rank_difference_0",
+            "rank_difference_1",
+            "rank_difference_4",
+            "rank_difference_8"
+          ],
+          "candidate_ids": [
+            "deck_02"
+          ]
+        },
+        {
+          "scope": [
+            "rank_difference_0",
+            "rank_difference_2",
+            "rank_difference_4",
+            "rank_difference_8"
+          ],
+          "candidate_ids": [
+            "deck_01"
+          ]
+        },
+        {
+          "scope": [
+            "rank_difference_1",
+            "rank_difference_2",
+            "rank_difference_4",
+            "rank_difference_8"
+          ],
+          "candidate_ids": [
+            "deck_07",
+            "deck_11",
+            "deck_13",
+            "deck_14",
+            "deck_15"
+          ]
+        }
+      ]
+    },
+    "scope": "Complete only in supplied finite candidate universe and probe bank; retain measured labels on each generating observation scope.",
+    "bank_limit_note": "Remaining obstructions survive even all available probes."
+  },
+  "mixed_scope": {
+    "status": "optimal",
+    "optimal": true,
+    "objective": "gluing+identification",
+    "candidates": 8,
+    "genuine": 8,
+    "unlabelled_extra": 8,
+    "base_extra": 8,
+    "remaining_extra": 0,
+    "base_labelled_extra": 8,
+    "remaining_labelled_extra": 0,
+    "selected_probes": [
+      "a"
+    ],
+    "total_cost": 2,
+    "effective_probe_partitions": 3,
+    "explored_states": 1,
+    "remaining_ambiguities": [],
+    "example_extra": null,
+    "example_labelled_extra": null,
+    "scope": "Complete only in supplied finite candidate universe and probe bank; retain measured labels on each generating observation scope."
+  },
+  "insufficient_bank": {
+    "status": "insufficient_probe_bank",
+    "optimal": false,
+    "objective": "gluing+identification",
+    "candidates": 8,
+    "genuine": 8,
+    "unlabelled_extra": 8,
+    "base_extra": 8,
+    "remaining_extra": 8,
+    "base_labelled_extra": 8,
+    "remaining_labelled_extra": 8,
+    "selected_probes": [],
+    "total_cost": 0,
+    "effective_probe_partitions": 0,
+    "explored_states": 1,
+    "remaining_ambiguities": [],
+    "example_extra": {
+      "observations": {
+        "a": 0,
+        "b": 0,
+        "c": 0,
+        "d": 1
+      },
+      "common_label_candidate_ids": [
+        "000",
+        "001",
+        "010",
+        "011",
+        "100",
+        "101",
+        "110",
+        "111"
+      ],
+      "fibres": [
+        {
+          "scope": [
+            "a",
+            "b",
+            "c"
+          ],
+          "candidate_ids": [
+            "000"
+          ]
+        },
+        {
+          "scope": [
+            "b",
+            "c",
+            "d"
+          ],
+          "candidate_ids": [
+            "100"
+          ]
+        },
+        {
+          "scope": [
+            "a",
+            "d"
+          ],
+          "candidate_ids": [
+            "001",
+            "010"
+          ]
+        }
+      ]
+    },
+    "example_labelled_extra": {
+      "observations": {
+        "a": 0,
+        "b": 0,
+        "c": 0,
+        "d": 1
+      },
+      "common_label_candidate_ids": [
+        "000",
+        "001",
+        "010",
+        "011",
+        "100",
+        "101",
+        "110",
+        "111"
+      ],
+      "fibres": [
+        {
+          "scope": [
+            "a",
+            "b",
+            "c"
+          ],
+          "candidate_ids": [
+            "000"
+          ]
+        },
+        {
+          "scope": [
+            "b",
+            "c",
+            "d"
+          ],
+          "candidate_ids": [
+            "100"
+          ]
+        },
+        {
+          "scope": [
+            "a",
+            "d"
+          ],
+          "candidate_ids": [
+            "001",
+            "010"
+          ]
+        }
+      ]
+    },
+    "scope": "Complete only in supplied finite candidate universe and probe bank; retain measured labels on each generating observation scope.",
+    "bank_limit_note": "Remaining obstructions survive even all available probes."
+  },
+  "budget_control": {
+    "status": "feasible_not_certified_optimal",
+    "optimal": false,
+    "objective": "gluing+identification",
+    "candidates": 16,
+    "genuine": 12,
+    "unlabelled_extra": 10,
+    "base_extra": 10,
+    "remaining_extra": 0,
+    "base_labelled_extra": 10,
+    "remaining_labelled_extra": 0,
+    "selected_probes": [
+      "entry_00_25",
+      "entry_00_03",
+      "entry_00_16",
+      "entry_00_00",
+      "entry_00_02",
+      "entry_00_04",
+      "entry_00_08",
+      "entry_00_15"
+    ],
+    "total_cost": 8,
+    "effective_probe_partitions": 264,
+    "explored_states": 1,
+    "remaining_ambiguities": [],
+    "example_extra": null,
+    "example_labelled_extra": null,
+    "scope": "Complete only in supplied finite candidate universe and probe bank; retain measured labels on each generating observation scope."
+  },
+  "labelled_wall": {
+    "status": "insufficient_probe_bank",
+    "optimal": false,
+    "objective": "gluing",
+    "candidates": 8,
+    "genuine": 8,
+    "unlabelled_extra": 0,
+    "base_extra": 0,
+    "remaining_extra": 0,
+    "base_labelled_extra": 8,
+    "remaining_labelled_extra": 8,
+    "selected_probes": [],
+    "total_cost": 0,
+    "effective_probe_partitions": 0,
+    "explored_states": 1,
+    "remaining_ambiguities": [],
+    "example_extra": null,
+    "example_labelled_extra": {
+      "observations": {
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      "common_label_candidate_ids": [
+        "001",
+        "010",
+        "100",
+        "111"
+      ],
+      "fibres": [
+        {
+          "scope": [
+            "a",
+            "b"
+          ],
+          "candidate_ids": [
+            "001"
+          ]
+        },
+        {
+          "scope": [
+            "a",
+            "c"
+          ],
+          "candidate_ids": [
+            "010"
+          ]
+        },
+        {
+          "scope": [
+            "b",
+            "c"
+          ],
+          "candidate_ids": [
+            "100"
+          ]
+        }
+      ]
+    },
+    "scope": "Complete only in supplied finite candidate universe and probe bank; retain measured labels on each generating observation scope.",
+    "bank_limit_note": "All reachable measurement partitions exhausted without a solution."
+  },
+  "prime_transfer": {
+    "status": "optimal",
+    "optimal": true,
+    "objective": "gluing",
+    "candidates": 240,
+    "genuine": 240,
+    "unlabelled_extra": 432,
+    "base_extra": 432,
+    "remaining_extra": 0,
+    "base_labelled_extra": 432,
+    "remaining_labelled_extra": 0,
+    "selected_probes": [
+      "mod5"
+    ],
+    "total_cost": 1,
+    "effective_probe_partitions": 4,
+    "explored_states": 1,
+    "remaining_ambiguities": [],
+    "example_extra": null,
+    "example_labelled_extra": null,
+    "scope": "Complete only in supplied finite candidate universe and probe bank; retain measured labels on each generating observation scope."
+  }
+}
