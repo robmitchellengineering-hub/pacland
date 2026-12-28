@@ -91,3 +91,25 @@ The [ternary conic reconstruction](../scripts/h-reconstruction/results/deck-prim
 ## Marking deficit (26 December)
 
 [Exact marking audit](../scripts/h-reconstruction/results/deck-prime-bridge/MARKING-DEFICIT.md): any intrinsic invariant pair signature is constant under the certified S4 action. The new checker independently computes 30 identical square/commutator profiles from the five presentations. The Legendre path still requires an independent symmetry-breaking operation; even a matching path leaves a reflection. Determinant character alone does not prove projective order or full group generation. Replay with `python3 scripts/h-reconstruction/results/deck-prime-bridge/marking_obstruction.py` from the repository root. This is an exact Python check, not a Lean proof or a FORCED universal-H verdict.
+
+## 28 December 2026 — cubic symmetry reconstruction (integration checkpoint)
+
+Research branch `research/h-universality-dec28`, evidence through `7e4495f08e51ad826b8177327c22cba270ee1255`. Status: exact computational research certificates; independent replay, Lean and production CLI/API integration pending. This is the stabiliser of the cubic observation, not H itself.
+
+| Capability / invariant | Research result | Evidence (under research/) |
+|---|---|---|
+| Unrestricted tensor stabiliser | 198 dimensions on Q^35 | H-INFINITY-DECK-UNRESTRICTED-STABILIZER.json |
+| Exact solvability | 239581 trace checks, zero failures | H-INFINITY-CARTAN-SOLVABILITY-EXACT.json |
+| Derived ideal | 193 dimensions; trace radical; modular lower bound 193 | H-INFINITY-DERIVED-RANK-CORRECTION.json; H-INFINITY-NATURAL-TRACE-EXACT.json |
+| Lower central series | 193,107,38,6,0; class four; 86 minimal generators | H-INFINITY-NILPOTENT-LOWER-CENTRAL-EXACT.json |
+| Centres | nilpotent 14, full zero | H-INFINITY-STABILIZER-CENTERS-EXACT.json |
+| Rational split complement | five commuting semisimple directions; Gram determinant 5905580032 | H-INFINITY-FIVE-DIRECTION-SPLIT.json |
+| Weight coordinates | four scalar-on-character-block directions and fifth rationally diagonalizable generator | H-INFINITY-STABILIZER-DIAGONAL-TORUS.json; H-INFINITY-FIFTH-QUOTIENT-BLOCK-SPECTRA.json |
+
+### Integration contract
+
+Reuse existing reconstruction, marked transport and constraint compiler infrastructure. Implement general exact tensor stabiliser extraction, bracket closure and structure constants, derived/lower central series, centres, split complement and simultaneous weight spaces. For the nilpotent ideal implement finite class-four BCH, rational matrix exponential/logarithm, inverse and composition certificates. Do not hardcode H dimensions. Export provenance, coefficient domain, input tensor hash, basis convention, rank certificates and verification tier. Provide CLI/API and website demos only after implementation and tests. Test conjugated tensors, mutated tensors, unrelated examples and independent arithmetic replay. Formalise in Lean without new axioms or sorry; register actual checked declarations only. Update Tower Index, Proof Map and Sextant registry after verification.
+
+### Boundaries and next research
+
+The earlier perfectness claim is withdrawn (XOR precedence bug); use corrected derived ranks. Lie algebra splitting does not classify disconnected algebraic group components or prove H uniqueness. Full five-direction weight spectrum, discrete lifts and cross-observation arithmetic transport remain research targets. Preserve existing capabilities and work on isolated integration branches. No new commands are claimed operational by this entry.
