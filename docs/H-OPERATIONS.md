@@ -11,6 +11,54 @@ python3 -m pacland.sextant h demo identify
 python3 -m pacland.sextant h demo compare
 ~~~
 
+## Recover a ratio network and find bad readings
+
+~~~sh
+python3 -m pacland.sextant h network docs/examples/h-codata-train.json
+python3 -m pacland.sextant h demo network
+python3 -m pacland.sextant h demo network-audit
+python3 -m pacland.sextant verify h-network
+~~~
+
+The first command learns a seven-reading plan. The second demonstrates the
+optional six-reading plan on the 2022 energy table. The third locates a
+one-digit transcription error in a copy. See the [protocol, results and
+limitations](../scripts/h-reconstruction/results/deck-prime-bridge/NETWORK-RESULT.md).
+The two commands also accept JSON files or stdin. Reuse a demo's `input`
+object to start.
+
+**For your own tables** use one column per directed conversion between
+every distinct pair of 4 to 12 nodes. Keep the same numerical column
+identifiers across tables. The solver infers endpoints and direction up
+to renaming and simultaneous reversal. Use `h discover` for more general
+group equations.
+
+1. Put one or more complete training tables in `examples`. Each table is
+   keyed by consecutive strings from `"1"` to `"n(n-1)"` using the actual
+   numerical count. Supply positive decimal strings. `"1.20"` means
+   rounded to the nearest hundredth, `"1.20..."` truncated and `"=1.20"`
+   exact. Preserve trailing zeroes. Scientific notation such as
+   `"1.20...e-5"` works. The bounds account for printing precision alone.
+2. Run `h network` without target data. Inspect `measure`, `arcs`,
+   `extra` and `candidate_powers`. By default the plan uses only the
+   network. Switch on `"use_extra":true` to assume the additional
+   equation transfers. This changes the requested labels. The learner
+   rejects ambiguous pairings and supports at most one surplus triple.
+3. Add `observed` with the requested values in a new table. Predictions
+   are inclusive pairs of exact rational bounds. A recipe entry
+   `[i,k]` means raise reading i to exponent k and multiply it into the
+   result. With partial readings only computable labels are returned.
+4. Optionally add disjoint `validation` values. Read `validation.status`
+   for compatibility. Top-level `complete` only means the requested
+   readings were provided. A failed joint check can expose a contradiction
+   even if all the individual bounds overlap.
+5. To diagnose an existing table, run `h network-audit` with `examples`,
+   `table` and optional `use_extra`. Any subset of columns can be audited.
+   On failure `conflict` gives one inconsistent subset and
+   `single_deletions` lists all single removals that restore consistency.
+   An empty list means no one deletion suffices. Check the model and
+   units before changing data. The command never edits the input.
+
 ## Learn relations and predict new values
 
 ~~~sh
