@@ -11,6 +11,68 @@ python3 -m pacland.sextant h demo identify
 python3 -m pacland.sextant h demo compare
 ~~~
 
+## Predict sparse additive data and check level differences
+
+~~~sh
+python3 -m pacland.sextant h demo circuits
+python3 -m pacland.sextant h demo balance
+python3 -m pacland.sextant verify h-xray
+~~~
+
+The first demo learns numerical relations from experimental spectra
+and deliberately shows the withheld Dy L2M5 miss. The second checks
+all eligible Dy readings against the level model. The [trial report](../scripts/h-reconstruction/results/deck-prime-bridge/XRAY-RESULT.md)
+distinguishes the original score from that later diagnostic.
+
+For a new problem use `h circuits -` or pass a JSON file. The following
+example learns a sum, then predicts a missing value.
+
+~~~json
+{
+  "examples": [
+    {"a":"13(0)","b":"30(0)","c":"43(1)"},
+    {"a":"45(0)","b":"19(0)","c":"64(1)"},
+    {"a":"22(0)","b":"51(0)","c":"73(1)"},
+    {"a":"12(0)","b":"37(0)","c":"49(1)"}
+  ],
+  "available":["a","b","c"],
+  "observed":{"a":"10(1)","b":"50(1)"},
+  "validation":{"c":"61(1)"}
+}
+~~~
+
+* Use common labels and units. `"12.40(15)"` means 12.40 with radius
+  0.15. Missing training entries can be omitted. The search covers
+  sums with coefficients ±1 on three or four distinct columns, up to
+  40 columns with sufficient training support. Defaults are
+  `min_support=4` and `multiple=3`.
+* Supply the target label list as `available` without its readings first.
+  The routine returns `measure`, `recipes` and unsupported `excluded`
+  labels. The plan minimizes the number of coordinate readings given
+  the learned linear equations. The equations themselves are hypotheses.
+* Supply requested readings in `observed`. Optional `validation` is
+  limited to predicted entries. A complete prediction can fail validation.
+  Each radius is propagated by absolute coefficients. No probabilistic
+  confidence level is implied.
+
+For a known difference graph use `h balance -` with, for example,
+
+~~~json
+{
+  "endpoints":{"x":["A","B"],"y":["B","C"],"z":["A","C"]},
+  "table":{"x":"5(1)","y":"3(1)"},
+  "multiple":1,
+  "query":"z"
+}
+~~~
+
+The order of each pair means first level minus second. The example
+returns the tight interval [6,10]. A null range means the endpoints
+are disconnected. Omit `query` and include `"z":"12(0)"` in `table`
+to obtain a contradictory cycle. If no single deletion restores
+compatibility the solver lists all successful pairs. This diagnostic
+does not modify the readings.
+
 ## Recover a ratio network and find bad readings
 
 ~~~sh
