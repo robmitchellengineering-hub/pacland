@@ -171,3 +171,44 @@ Prioritize a fixed positive buffer and one-word source-dependent
 estimate before pursuing mixed Gram or all-offset inequalities.
 No new Lean declaration is needed for the existing endpoint; the
 buffer argument and its application are not kernel-checked here.
+
+## External heat interface confirmed (28 December)
+
+Inspected actual YM/EveryPhase/Projection.lean and Decay.lean at
+yang-mills-group/YM 319ecd5274241200b27bb5b143a59133fd670ea6,
+submissions/openai-20261028/submission/YM.
+Projection.reaches gives Surjective (L.J i). Attachment.acts.scale
+gives isometry, so J is unitary onto the OS chamber. bHeat is
+J.adjoint.comp ((V.flow.E s).comp J). Consequently the semigroup
+law and positivity/contraction transport from V.flow.E; verify the
+exact OS field names before writing Lean. bHeat_pair holds for every
+vector and every nonnegative s, using the actual momentum.diagonal.
+cave gives cone support. bHeat_ground and bHeat_limit identify the
+FULL zero-energy projection; do not substitute vacuum uniqueness.
+Decay.uniform_heat is stated for SumOfWords S at strictly positive
+s, without a finite w hypothesis. Thus continuity of buffered drops
+follows by subtracting two such pairings and taking real parts.
+The buffer uses bHeat itself, no independent H construction.
+
+A second sufficient target is a common exponential rate for the
+positive-energy residual of individual finite words, rather than
+a drop. residual_pair gives nonnegative residual K_w(s) and
+0<=D_n^(b)<=K_w(2b+n*tau). If K_w(s)<=C_w exp(-M s)
+uniformly in phase, choose q strictly between exp(-M*tau) and 1
+and apply WordDecay. The same argument works for a phase-averaged
+bound. The existing inverse_square theorem only assumes finite w
+and proves M_w/s^2; it does NOT prove this exponential bound.
+An explicit countermodel to improving it by buffering is the
+probability density 2E on (0,1): its low-energy mass is u^2 for
+0<u<=1, yet every positive energy interval near zero has mass.
+The buffered drop is asymptotic to 4*tau/(n*tau+2b)^3
+by elementary Laplace integration, and cannot satisfy the common
+exponential small-reading condition. This is a spectral example,
+not a counterexample to Yang-Mills.
+
+Next source task: trace the actual separated Wilson tests through
+PublicWilson and the OS reconstruction to the positive-time
+residual or drop; identify the source-inserted estimate that can
+improve the low-energy shell bound to extinction. Existing
+inverse_square proof can be reused after that improvement but
+cannot supply it. No new external Lean compilation performed.
