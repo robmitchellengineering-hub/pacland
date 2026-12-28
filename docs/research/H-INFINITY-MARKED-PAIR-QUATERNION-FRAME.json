@@ -1,0 +1,135 @@
+{
+  "ids": [
+    18,
+    1,
+    14,
+    10
+  ],
+  "v": [
+    [
+      -1,
+      1,
+      1
+    ],
+    [
+      1,
+      -1,
+      1
+    ],
+    [
+      -1,
+      -1,
+      -1
+    ],
+    [
+      -1,
+      -1,
+      1
+    ]
+  ],
+  "solutions": [
+    {
+      "mask": 7,
+      "w": [
+        [
+          1,
+          -1,
+          -1
+        ],
+        [
+          -1,
+          1,
+          -1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          -1,
+          -1,
+          1
+        ]
+      ]
+    },
+    {
+      "mask": 8,
+      "w": [
+        [
+          -1,
+          1,
+          1
+        ],
+        [
+          1,
+          -1,
+          1
+        ],
+        [
+          -1,
+          -1,
+          -1
+        ],
+        [
+          1,
+          1,
+          -1
+        ]
+      ]
+    }
+  ],
+  "pairAxes": [
+    [
+      0,
+      0,
+      -1
+    ],
+    [
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      -1,
+      0
+    ]
+  ],
+  "orientation": 1,
+  "gram": [
+    [
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      1
+    ]
+  ],
+  "crossProducts": [
+    [
+      0,
+      -1,
+      0
+    ],
+    [
+      0,
+      0,
+      -1
+    ],
+    [
+      1,
+      0,
+      0
+    ]
+  ],
+  "scope": "Marked correspondence via missing singleton. Quaternion axes oriented by tetrahedral Gram condition, two global sign choices. Pair axes give orthonormal frame; orientation selects one sign. Does not prove cubic quotient has intrinsic quaternion multiplication. Corrects prior marked axes certificate sign choice which did not give all off-diagonal -1."
+}

@@ -1,0 +1,190 @@
+{
+  "p": 101,
+  "pairs": [
+    {
+      "masks": [
+        6,
+        9
+      ],
+      "functional": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nonzero": false
+    },
+    {
+      "masks": [
+        5,
+        10
+      ],
+      "functional": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nonzero": false
+    },
+    {
+      "masks": [
+        3,
+        12
+      ],
+      "functional": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nonzero": false
+    }
+  ],
+  "blocks": [
+    {
+      "i": 0,
+      "M": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          99,
+          98,
+          2
+        ]
+      ]
+    },
+    {
+      "i": 1,
+      "M": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          99,
+          2,
+          2,
+          0
+        ]
+      ]
+    },
+    {
+      "i": 2,
+      "M": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          97,
+          99,
+          99,
+          0
+        ]
+      ]
+    },
+    {
+      "i": 3,
+      "M": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          99,
+          4
+        ]
+      ]
+    }
+  ],
+  "lines": [
+    [
+      0,
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      0,
+      0,
+      1
+    ]
+  ],
+  "rank": 1,
+  "method": "Contract complementary intrinsic kernel lines against trivial sector. For each singleton and complementary triple sector, extract rank-one functional on trivial sector from flattening matrix. Normalize first nonzero entry and compute span rank."
+}

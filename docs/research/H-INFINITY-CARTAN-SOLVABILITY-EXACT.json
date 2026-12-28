@@ -1,0 +1,1 @@
+{"checks":239581,"errors":0,"dimension":198,"traceRank":5,"derivedMod101LowerBound":193,"conclusion":"Solvable over Q by Cartan criterion; derived algebra equals trace kernel, dimension 193; derived algebra nilpotent by Lie theorem.","method":"Exact BigInt matrix commutators and trace against every basis vector of matching XOR grade; other grades vanish by grading."}

@@ -1,0 +1,166 @@
+{
+  "p": 101,
+  "pairs": [
+    {
+      "masks": [
+        6,
+        9
+      ],
+      "full": [
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          100,
+          0
+        ]
+      ],
+      "left": [
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "right": [
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "masks": [
+        5,
+        10
+      ],
+      "full": [
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ]
+      ],
+      "left": [
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "right": [
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "masks": [
+        3,
+        12
+      ],
+      "full": [
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "left": [
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "right": [
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ]
+    }
+  ],
+  "combined": [
+    [
+      0,
+      0,
+      0,
+      1
+    ],
+    [
+      1,
+      1,
+      100,
+      0
+    ],
+    [
+      0,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      0
+    ]
+  ],
+  "withCommon": [
+    [
+      0,
+      0,
+      0,
+      1
+    ],
+    [
+      1,
+      1,
+      100,
+      0
+    ],
+    [
+      0,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      0
+    ]
+  ],
+  "method": "Contract all basis pairs of complementary weight-two sectors against trivial-sector basis, row reduce their functional spans; separately contract each intrinsic kernel line. Compare joint span with singleton-triple common functional."
+}
