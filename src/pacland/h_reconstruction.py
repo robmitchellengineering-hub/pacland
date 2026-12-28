@@ -11,6 +11,7 @@ import sys
 
 REPLAY_DIR = Path(__file__).resolve().parents[2] / "scripts/h-reconstruction/results/deck-prime-bridge"
 REPLAYS = {
+    "h-xray": "verify_xray.py",
     "h-network": "verify_network.py",
     "h-six-sign": "six_readings.py",
     "h-discovery": "verify_discovery.py",
@@ -51,6 +52,7 @@ REPLAYS = {
 
 
 _EXPECTED = {
+    "verify_xray.py": "PASS 15 relations, 57 predictions, 56 within 3 radii, Dy L2M5 miss retained, 4 study checks",
     "verify_network.py": "PASS 8 nodes, 56 directed labels, 98 structural and 100 augmented checks, 56 isolated faults",
     "six_readings.py": "PASS 5 rank-11 systems, both signs checked, 625 transported comparisons",
     "verify_discovery.py": "PASS 5 presentations, 447 certified relations, 14 exclusions, 90 quaternion and 90 permutation predictions",
@@ -406,6 +408,15 @@ H_RECONSTRUCTION_CLAIMS: dict[str, dict] = {
         "verdict": "FORCED",
         "tier": "conditional",
         "why": "Every tensor word in [b,Y] contains Y. The XXZ coefficient therefore rules out any such b.",
+    },
+    "h-xray": {
+        "claim": "Across the frozen SRD 128 split, the 15 learned equations span the 19-line cycle space and 56 of 57 withheld readings fall within three combined radii.",
+        "theorem": "XRAY-RESULT.md records the rank certificate, one miss and separate four-peak test.",
+        "falsifier": "a nonzero shell boundary, missing relation dimension or different score under the fixed protocol",
+        "oracle": ["verify_xray.py replays anonymized fitting, rank, target scores, separate study and cycle checks"],
+        "verdict": "FORCED",
+        "tier": "conditional",
+        "why": "Finite arithmetic on experimental tables. These bands are descriptive. A miss does not establish a faulty measurement or identify universal H.",
     },
     "h-network": {
         "claim": "On the specified CODATA snapshots, the recovered eight-node network and a surplus square law admit all 2018 and 2022 printed ratios jointly from the frozen six-reading model.",
