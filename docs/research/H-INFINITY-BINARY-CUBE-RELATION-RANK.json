@@ -1,0 +1,21 @@
+{
+  "cubeCount": 12,
+  "cubeRank": 11,
+  "exponentRank": 18,
+  "cellularH2": 7,
+  "cubeMasks": [
+    "1090785345",
+    "34905261057",
+    "2181570690",
+    "17453025282",
+    "335626260",
+    "10739581188",
+    "671252520",
+    "5369889288",
+    "4313858320",
+    "8624570912",
+    "17255371840",
+    "34498160768"
+  ],
+  "scope": "Cube identities give upper bound on minimal pro-2 relator count via central relation module; cellular dimension is not automatically group cohomology. Need justify identities after tree collapse and relation module quotient."
+}
