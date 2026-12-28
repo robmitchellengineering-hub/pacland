@@ -70,9 +70,18 @@ def distinguishing_coordinates(candidates):
         return []
     return sorted(((k,len({s.simplify(r[k]) for r in candidates})) for k in candidates[0]),key=lambda t:(-t[1],t[0]))
 
+def compile_finite_fibres(variables, candidates, scopes, candidate_limit=100000):
+    """Exact finite-source constraints, beside the polynomial compiler.
+    Completeness is relative to the supplied candidate universe and local scopes.
+    """
+    from .h_fibre_gluing import compile_model
+    return compile_model(variables, candidates, scopes, candidate_limit)
+
+
 if __name__=='__main__':
     m=compile_rules([('log',dict(a=1,b=1,c=-1,d=-1)),('square',dict(a=1,b=1,e=-1)),('reciprocal',dict(c=1,d=1,f=-1))])
     r=finite_candidates(m,dict(a=3,b=4,f='3/2'))
     assert {(v['c'],v['d'],v['e']) for v in r['candidates']}=={(2,6,5),(6,2,5)}
     assert distinguishing_coordinates(r['candidates'])[:2]==[('c',2),('d',2)]
     print(r)
+
