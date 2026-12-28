@@ -92,3 +92,44 @@ Run python3 research/yang-mills/check_ordered_returns.py -v from PACLAND.
 Four exact rational regression tests passed locally. No Wilson data were
 used. Neither Lean build ran in this environment. Do not promote the result
 until both replay and the physical hypotheses above are discharged.
+
+## Signed lag comparison: next integration rung (28 December)
+
+For a fixed preparation and common normalization let R_j = A + B_j + e_j,
+j=0,1,2. The linear margin L_q annihilates A exactly. If L_q(B)>=0,
+then L_q(R)>= -q|e_0-e_1|-|e_1-e_2|. More generally a positive reference
+margin can pay the signed error directly. This is an elementary paper
+identity, not a Wilson estimate.
+
+For a finite positive periodic ratio measure nu, L_q(R) is the integral
+of z^n (1-z)(q-z). Its integrand is nonnegative on [0,q] and [1,infinity),
+negative only on (q,1). Thus a sufficient estimate is extinction of
+the weighted interior band integral of z^n(1-z)(z-q). No absolute
+control of the reverse transitions is needed for this one-sided test.
+For fixed n, endpoint strips of width delta inside (q,1) cost at most
+delta times the total mass there (since z^n<=1 and each other factor<=1).
+A uniform ordered bound on R_0 supplies that mass bound. Consequently
+compact interior band extinction plus bounded R_0 suffices. If R_0
+is not bounded, this endpoint argument requires a separate estimate.
+This is consistent with the earlier ordered band criterion, not a
+replacement for its hypotheses.
+
+Do not apply the cancellation to log partition functions as if they
+were additive terms of normalized returns. If R_j=N_j/Z with common
+positive Z, the margin is L_q(N)/Z; a common multiplicative factor
+cancels only if it occurs in both numerator and denominator. If
+normalizations differ with lag, a separate ratio estimate is required.
+
+Equations (66)-(67) concern flat scalar and coupling projection
+comparisons across periods, not source-inserted lag differences.
+Their explicit-path and tail arguments can be reused only after
+constructing the source-dependent analogue with the same insertion,
+adjoint, normalization and ordered extraction. The stationary
+cylinder result (71) does not by itself provide this analogue.
+The next concrete task is to locate the source-inserted cluster
+expansion in the external construction and match the three lags,
+then prove a signed interior-band bound or the margin itself.
+Also check the existing WordDecay route: a common exponential rate
+on a total family of individual words at arbitrarily late times
+can avoid mixed estimates; a single three-reading diagonal test
+cannot. No new physical gap or Lean verification is claimed here.
