@@ -1,0 +1,4395 @@
+{
+  "hierarchies": [
+    {
+      "primes": [
+        3,
+        5,
+        7,
+        11
+      ],
+      "squared_norm": 1155,
+      "genuine": 96,
+      "levels": [
+        {
+          "arity": 2,
+          "extra": 72,
+          "example": [
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              1,
+              3,
+              10
+            ]
+          ],
+          "witnesses": [
+            {
+              "indices": [
+                0,
+                1
+              ],
+              "primitive_lift": [
+                5,
+                -13,
+                -31
+              ]
+            },
+            {
+              "indices": [
+                0,
+                2
+              ],
+              "primitive_lift": [
+                5,
+                17,
+                29
+              ]
+            },
+            {
+              "indices": [
+                0,
+                3
+              ],
+              "primitive_lift": [
+                1,
+                25,
+                -23
+              ]
+            },
+            {
+              "indices": [
+                1,
+                2
+              ],
+              "primitive_lift": [
+                5,
+                17,
+                29
+              ]
+            },
+            {
+              "indices": [
+                1,
+                3
+              ],
+              "primitive_lift": [
+                5,
+                -29,
+                17
+              ]
+            },
+            {
+              "indices": [
+                2,
+                3
+              ],
+              "primitive_lift": [
+                23,
+                25,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "arity": 3,
+          "extra": 0,
+          "example": null,
+          "witnesses": null
+        }
+      ]
+    },
+    {
+      "primes": [
+        5,
+        7,
+        11,
+        13
+      ],
+      "squared_norm": 20020,
+      "genuine": 192,
+      "levels": [
+        {
+          "arity": 2,
+          "extra": 3456,
+          "example": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              1,
+              1,
+              3
+            ],
+            [
+              1,
+              3,
+              4
+            ]
+          ],
+          "witnesses": [
+            {
+              "indices": [
+                0,
+                1
+              ],
+              "primitive_lift": [
+                10,
+                48,
+                51
+              ]
+            },
+            {
+              "indices": [
+                0,
+                2
+              ],
+              "primitive_lift": [
+                10,
+                -12,
+                -69
+              ]
+            },
+            {
+              "indices": [
+                0,
+                3
+              ],
+              "primitive_lift": [
+                10,
+                -48,
+                -51
+              ]
+            },
+            {
+              "indices": [
+                1,
+                2
+              ],
+              "primitive_lift": [
+                30,
+                -3,
+                -64
+              ]
+            },
+            {
+              "indices": [
+                1,
+                3
+              ],
+              "primitive_lift": [
+                8,
+                -54,
+                45
+              ]
+            },
+            {
+              "indices": [
+                2,
+                3
+              ],
+              "primitive_lift": [
+                3,
+                -30,
+                64
+              ]
+            }
+          ]
+        },
+        {
+          "arity": 3,
+          "extra": 24,
+          "example": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              1,
+              2,
+              4
+            ],
+            [
+              1,
+              4,
+              4
+            ],
+            [
+              1,
+              9,
+              3
+            ]
+          ],
+          "witnesses": [
+            {
+              "indices": [
+                0,
+                1,
+                2
+              ],
+              "primitive_lift": [
+                45,
+                48,
+                26
+              ]
+            },
+            {
+              "indices": [
+                0,
+                1,
+                3
+              ],
+              "primitive_lift": [
+                30,
+                -3,
+                64
+              ]
+            },
+            {
+              "indices": [
+                0,
+                2,
+                3
+              ],
+              "primitive_lift": [
+                10,
+                51,
+                -48
+              ]
+            },
+            {
+              "indices": [
+                1,
+                2,
+                3
+              ],
+              "primitive_lift": [
+                37,
+                60,
+                -6
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "primes": [
+        7,
+        11,
+        13,
+        17
+      ],
+      "squared_norm": 51051,
+      "genuine": 576,
+      "levels": [
+        {
+          "arity": 2,
+          "extra": 12960,
+          "example": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              1,
+              1,
+              3
+            ],
+            [
+              0,
+              1,
+              5
+            ],
+            [
+              0,
+              1,
+              4
+            ]
+          ],
+          "witnesses": [
+            {
+              "indices": [
+                0,
+                1
+              ],
+              "primitive_lift": [
+                109,
+                197,
+                19
+              ]
+            },
+            {
+              "indices": [
+                0,
+                2
+              ],
+              "primitive_lift": [
+                65,
+                -199,
+                -85
+              ]
+            },
+            {
+              "indices": [
+                0,
+                3
+              ],
+              "primitive_lift": [
+                221,
+                29,
+                -37
+              ]
+            },
+            {
+              "indices": [
+                1,
+                2
+              ],
+              "primitive_lift": [
+                169,
+                -73,
+                -131
+              ]
+            },
+            {
+              "indices": [
+                1,
+                3
+              ],
+              "primitive_lift": [
+                17,
+                149,
+                -169
+              ]
+            },
+            {
+              "indices": [
+                2,
+                3
+              ],
+              "primitive_lift": [
+                221,
+                -47,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "arity": 3,
+          "extra": 96,
+          "example": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              1,
+              1,
+              8
+            ],
+            [
+              1,
+              5,
+              0
+            ],
+            [
+              1,
+              4,
+              0
+            ]
+          ],
+          "witnesses": [
+            {
+              "indices": [
+                0,
+                1,
+                2
+              ],
+              "primitive_lift": [
+                61,
+                -137,
+                169
+              ]
+            },
+            {
+              "indices": [
+                0,
+                1,
+                3
+              ],
+              "primitive_lift": [
+                65,
+                -199,
+                -85
+              ]
+            },
+            {
+              "indices": [
+                0,
+                2,
+                3
+              ],
+              "primitive_lift": [
+                1,
+                -47,
+                -221
+              ]
+            },
+            {
+              "indices": [
+                1,
+                2,
+                3
+              ],
+              "primitive_lift": [
+                29,
+                -37,
+                221
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "primes": [
+        11,
+        13,
+        17,
+        19
+      ],
+      "squared_norm": 184756,
+      "genuine": 960,
+      "levels": [
+        {
+          "arity": 2,
+          "extra": 37632,
+          "example": [
+            [
+              1,
+              1,
+              3
+            ],
+            [
+              0,
+              1,
+              5
+            ],
+            [
+              1,
+              0,
+              4
+            ],
+            [
+              1,
+              1,
+              13
+            ]
+          ],
+          "witnesses": [
+            {
+              "indices": [
+                0,
+                1
+              ],
+              "primitive_lift": [
+                26,
+                213,
+                12
+              ]
+            },
+            {
+              "indices": [
+                0,
+                2
+              ],
+              "primitive_lift": [
+                18,
+                51,
+                208
+              ]
+            },
+            {
+              "indices": [
+                0,
+                3
+              ],
+              "primitive_lift": [
+                62,
+                -147,
+                -144
+              ]
+            },
+            {
+              "indices": [
+                1,
+                2
+              ],
+              "primitive_lift": [
+                78,
+                -136,
+                -147
+              ]
+            },
+            {
+              "indices": [
+                1,
+                3
+              ],
+              "primitive_lift": [
+                78,
+                -188,
+                -69
+              ]
+            },
+            {
+              "indices": [
+                2,
+                3
+              ],
+              "primitive_lift": [
+                62,
+                -204,
+                27
+              ]
+            }
+          ]
+        },
+        {
+          "arity": 3,
+          "extra": 384,
+          "example": [
+            [
+              1,
+              1,
+              3
+            ],
+            [
+              0,
+              1,
+              5
+            ],
+            [
+              1,
+              1,
+              7
+            ],
+            [
+              1,
+              13,
+              18
+            ]
+          ],
+          "witnesses": [
+            {
+              "indices": [
+                0,
+                1,
+                2
+              ],
+              "primitive_lift": [
+                26,
+                213,
+                12
+              ]
+            },
+            {
+              "indices": [
+                0,
+                1,
+                3
+              ],
+              "primitive_lift": [
+                117,
+                172,
+                54
+              ]
+            },
+            {
+              "indices": [
+                0,
+                2,
+                3
+              ],
+              "primitive_lift": [
+                195,
+                8,
+                90
+              ]
+            },
+            {
+              "indices": [
+                1,
+                2,
+                3
+              ],
+              "primitive_lift": [
+                78,
+                197,
+                36
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "primes": [
+        13,
+        17,
+        19,
+        23
+      ],
+      "squared_norm": 289731,
+      "genuine": 1728,
+      "levels": [
+        {
+          "arity": 2,
+          "extra": 99072,
+          "example": [
+            [
+              0,
+              1,
+              5
+            ],
+            [
+              0,
+              1,
+              4
+            ],
+            [
+              1,
+              1,
+              6
+            ],
+            [
+              1,
+              2,
+              8
+            ]
+          ],
+          "witnesses": [
+            {
+              "indices": [
+                0,
+                1
+              ],
+              "primitive_lift": [
+                221,
+                -473,
+                131
+              ]
+            },
+            {
+              "indices": [
+                0,
+                2
+              ],
+              "primitive_lift": [
+                91,
+                -61,
+                527
+              ]
+            },
+            {
+              "indices": [
+                0,
+                3
+              ],
+              "primitive_lift": [
+                91,
+                -485,
+                -215
+              ]
+            },
+            {
+              "indices": [
+                1,
+                2
+              ],
+              "primitive_lift": [
+                221,
+                373,
+                319
+              ]
+            },
+            {
+              "indices": [
+                1,
+                3
+              ],
+              "primitive_lift": [
+                119,
+                -383,
+                -359
+              ]
+            },
+            {
+              "indices": [
+                2,
+                3
+              ],
+              "primitive_lift": [
+                35,
+                415,
+                -341
+              ]
+            }
+          ]
+        },
+        {
+          "arity": 3,
+          "extra": 432,
+          "example": [
+            [
+              0,
+              1,
+              5
+            ],
+            [
+              0,
+              1,
+              4
+            ],
+            [
+              1,
+              3,
+              3
+            ],
+            [
+              1,
+              4,
+              11
+            ]
+          ],
+          "witnesses": [
+            {
+              "indices": [
+                0,
+                1,
+                2
+              ],
+              "primitive_lift": [
+                221,
+                -401,
+                283
+              ]
+            },
+            {
+              "indices": [
+                0,
+                1,
+                3
+              ],
+              "primitive_lift": [
+                221,
+                -473,
+                131
+              ]
+            },
+            {
+              "indices": [
+                0,
+                2,
+                3
+              ],
+              "primitive_lift": [
+                481,
+                -77,
+                -229
+              ]
+            },
+            {
+              "indices": [
+                1,
+                2,
+                3
+              ],
+              "primitive_lift": [
+                289,
+                259,
+                373
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "primes": [
+        17,
+        19,
+        23,
+        29
+      ],
+      "squared_norm": 646323,
+      "genuine": 2304,
+      "levels": [
+        {
+          "arity": 2,
+          "extra": 216576,
+          "example": [
+            [
+              0,
+              1,
+              4
+            ],
+            [
+              1,
+              1,
+              6
+            ],
+            [
+              1,
+              2,
+              15
+            ],
+            [
+              0,
+              1,
+              12
+            ]
+          ],
+          "witnesses": [
+            {
+              "indices": [
+                0,
+                1
+              ],
+              "primitive_lift": [
+                85,
+                -257,
+                757
+              ]
+            },
+            {
+              "indices": [
+                0,
+                2
+              ],
+              "primitive_lift": [
+                17,
+                -725,
+                347
+              ]
+            },
+            {
+              "indices": [
+                0,
+                3
+              ],
+              "primitive_lift": [
+                493,
+                -557,
+                305
+              ]
+            },
+            {
+              "indices": [
+                1,
+                2
+              ],
+              "primitive_lift": [
+                289,
+                -319,
+                -679
+              ]
+            },
+            {
+              "indices": [
+                1,
+                3
+              ],
+              "primitive_lift": [
+                319,
+                -289,
+                679
+              ]
+            },
+            {
+              "indices": [
+                2,
+                3
+              ],
+              "primitive_lift": [
+                203,
+                -583,
+                515
+              ]
+            }
+          ]
+        },
+        {
+          "arity": 3,
+          "extra": 120,
+          "example": [
+            [
+              0,
+              1,
+              4
+            ],
+            [
+              1,
+              7,
+              8
+            ],
+            [
+              1,
+              19,
+              12
+            ],
+            [
+              1,
+              20,
+              11
+            ]
+          ],
+          "witnesses": [
+            {
+              "indices": [
+                0,
+                1,
+                2
+              ],
+              "primitive_lift": [
+                221,
+                749,
+                191
+              ]
+            },
+            {
+              "indices": [
+                0,
+                1,
+                3
+              ],
+              "primitive_lift": [
+                629,
+                -499,
+                -41
+              ]
+            },
+            {
+              "indices": [
+                0,
+                2,
+                3
+              ],
+              "primitive_lift": [
+                799,
+                1,
+                89
+              ]
+            },
+            {
+              "indices": [
+                1,
+                2,
+                3
+              ],
+              "primitive_lift": [
+                251,
+                -751,
+                -139
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "primes": [
+        19,
+        23,
+        29,
+        31
+      ],
+      "squared_norm": 1964315,
+      "genuine": 5568,
+      "levels": [
+        {
+          "arity": 2,
+          "extra": 432192,
+          "example": [
+            [
+              1,
+              1,
+              6
+            ],
+            [
+              1,
+              2,
+              8
+            ],
+            [
+              0,
+              1,
+              12
+            ],
+            [
+              1,
+              4,
+              13
+            ]
+          ],
+          "witnesses": [
+            {
+              "indices": [
+                0,
+                1
+              ],
+              "primitive_lift": [
+                233,
+                765,
+                1151
+              ]
+            },
+            {
+              "indices": [
+                0,
+                2
+              ],
+              "primitive_lift": [
+                145,
+                -1223,
+                -669
+              ]
+            },
+            {
+              "indices": [
+                0,
+                3
+              ],
+              "primitive_lift": [
+                9,
+                997,
+                985
+              ]
+            },
+            {
+              "indices": [
+                1,
+                2
+              ],
+              "primitive_lift": [
+                145,
+                359,
+                -1347
+              ]
+            },
+            {
+              "indices": [
+                1,
+                3
+              ],
+              "primitive_lift": [
+                165,
+                -797,
+                -1141
+              ]
+            },
+            {
+              "indices": [
+                2,
+                3
+              ],
+              "primitive_lift": [
+                377,
+                -755,
+                1119
+              ]
+            }
+          ]
+        },
+        {
+          "arity": 3,
+          "extra": 2112,
+          "example": [
+            [
+              1,
+              1,
+              6
+            ],
+            [
+              1,
+              2,
+              8
+            ],
+            [
+              1,
+              11,
+              20
+            ],
+            [
+              1,
+              27,
+              18
+            ]
+          ],
+          "witnesses": [
+            {
+              "indices": [
+                0,
+                1,
+                2
+              ],
+              "primitive_lift": [
+                233,
+                765,
+                1151
+              ]
+            },
+            {
+              "indices": [
+                0,
+                1,
+                3
+              ],
+              "primitive_lift": [
+                725,
+                231,
+                1177
+              ]
+            },
+            {
+              "indices": [
+                0,
+                2,
+                3
+              ],
+              "primitive_lift": [
+                1021,
+                907,
+                -315
+              ]
+            },
+            {
+              "indices": [
+                1,
+                2,
+                3
+              ],
+              "primitive_lift": [
+                599,
+                -1125,
+                583
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "primes": [
+        23,
+        29,
+        31,
+        37
+      ],
+      "squared_norm": 2295147,
+      "genuine": 3264,
+      "levels": [
+        {
+          "arity": 2,
+          "extra": 552288,
+          "example": [
+            [
+              1,
+              2,
+              8
+            ],
+            [
+              0,
+              1,
+              12
+            ],
+            [
+              1,
+              4,
+              13
+            ],
+            [
+              0,
+              1,
+              6
+            ]
+          ],
+          "witnesses": [
+            {
+              "indices": [
+                0,
+                1
+              ],
+              "primitive_lift": [
+                203,
+                337,
+                1463
+              ]
+            },
+            {
+              "indices": [
+                0,
+                2
+              ],
+              "primitive_lift": [
+                19,
+                -1319,
+                -745
+              ]
+            },
+            {
+              "indices": [
+                0,
+                3
+              ],
+              "primitive_lift": [
+                481,
+                1169,
+                835
+              ]
+            },
+            {
+              "indices": [
+                1,
+                2
+              ],
+              "primitive_lift": [
+                203,
+                1463,
+                -337
+              ]
+            },
+            {
+              "indices": [
+                1,
+                3
+              ],
+              "primitive_lift": [
+                1073,
+                -1033,
+                277
+              ]
+            },
+            {
+              "indices": [
+                2,
+                3
+              ],
+              "primitive_lift": [
+                185,
+                89,
+                -1501
+              ]
+            }
+          ]
+        },
+        {
+          "arity": 3,
+          "extra": 336,
+          "example": [
+            [
+              1,
+              2,
+              8
+            ],
+            [
+              0,
+              1,
+              17
+            ],
+            [
+              1,
+              5,
+              25
+            ],
+            [
+              0,
+              1,
+              31
+            ]
+          ],
+          "witnesses": [
+            {
+              "indices": [
+                0,
+                1,
+                2
+              ],
+              "primitive_lift": [
+                1363,
+                -563,
+                347
+              ]
+            },
+            {
+              "indices": [
+                0,
+                1,
+                3
+              ],
+              "primitive_lift": [
+                1073,
+                -683,
+                -823
+              ]
+            },
+            {
+              "indices": [
+                0,
+                2,
+                3
+              ],
+              "primitive_lift": [
+                1295,
+                -469,
+                631
+              ]
+            },
+            {
+              "indices": [
+                1,
+                2,
+                3
+              ],
+              "primitive_lift": [
+                1073,
+                -277,
+                1033
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "primes": [
+        3,
+        5,
+        7,
+        11,
+        13
+      ],
+      "squared_norm": 75075,
+      "genuine": 576,
+      "levels": [
+        {
+          "arity": 2,
+          "extra": 20160,
+          "example": [
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              1,
+              1,
+              3
+            ],
+            [
+              1,
+              0,
+              8
+            ]
+          ],
+          "witnesses": [
+            {
+              "indices": [
+                0,
+                1
+              ],
+              "primitive_lift": [
+                25,
+                -251,
+                -107
+              ]
+            },
+            {
+              "indices": [
+                0,
+                2
+              ],
+              "primitive_lift": [
+                1,
+                -257,
+                -95
+              ]
+            },
+            {
+              "indices": [
+                0,
+                3
+              ],
+              "primitive_lift": [
+                17,
+                215,
+                -169
+              ]
+            },
+            {
+              "indices": [
+                0,
+                4
+              ],
+              "primitive_lift": [
+                41,
+                65,
+                263
+              ]
+            },
+            {
+              "indices": [
+                1,
+                2
+              ],
+              "primitive_lift": [
+                25,
+                -251,
+                -107
+              ]
+            },
+            {
+              "indices": [
+                1,
+                3
+              ],
+              "primitive_lift": [
+                25,
+                -173,
+                -211
+              ]
+            },
+            {
+              "indices": [
+                1,
+                4
+              ],
+              "primitive_lift": [
+                95,
+                -247,
+                71
+              ]
+            },
+            {
+              "indices": [
+                2,
+                3
+              ],
+              "primitive_lift": [
+                65,
+                263,
+                41
+              ]
+            },
+            {
+              "indices": [
+                2,
+                4
+              ],
+              "primitive_lift": [
+                17,
+                -169,
+                -215
+              ]
+            },
+            {
+              "indices": [
+                3,
+                4
+              ],
+              "primitive_lift": [
+                71,
+                247,
+                -95
+              ]
+            }
+          ]
+        },
+        {
+          "arity": 3,
+          "extra": 840,
+          "example": [
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              1,
+              1,
+              3
+            ],
+            [
+              1,
+              8,
+              0
+            ]
+          ],
+          "witnesses": [
+            {
+              "indices": [
+                0,
+                1,
+                2
+              ],
+              "primitive_lift": [
+                25,
+                -251,
+                -107
+              ]
+            },
+            {
+              "indices": [
+                0,
+                1,
+                3
+              ],
+              "primitive_lift": [
+                65,
+                263,
+                41
+              ]
+            },
+            {
+              "indices": [
+                0,
+                1,
+                4
+              ],
+              "primitive_lift": [
+                115,
+                -29,
+                247
+              ]
+            },
+            {
+              "indices": [
+                0,
+                2,
+                3
+              ],
+              "primitive_lift": [
+                65,
+                263,
+                41
+              ]
+            },
+            {
+              "indices": [
+                0,
+                2,
+                4
+              ],
+              "primitive_lift": [
+                95,
+                71,
+                -247
+              ]
+            },
+            {
+              "indices": [
+                0,
+                3,
+                4
+              ],
+              "primitive_lift": [
+                215,
+                17,
+                -169
+              ]
+            },
+            {
+              "indices": [
+                1,
+                2,
+                3
+              ],
+              "primitive_lift": [
+                65,
+                263,
+                41
+              ]
+            },
+            {
+              "indices": [
+                1,
+                2,
+                4
+              ],
+              "primitive_lift": [
+                115,
+                -29,
+                247
+              ]
+            },
+            {
+              "indices": [
+                1,
+                3,
+                4
+              ],
+              "primitive_lift": [
+                125,
+                103,
+                221
+              ]
+            },
+            {
+              "indices": [
+                2,
+                3,
+                4
+              ],
+              "primitive_lift": [
+                125,
+                103,
+                221
+              ]
+            }
+          ]
+        },
+        {
+          "arity": 4,
+          "extra": 0,
+          "example": null,
+          "witnesses": null
+        }
+      ]
+    },
+    {
+      "primes": [
+        5,
+        7,
+        11,
+        13,
+        17
+      ],
+      "squared_norm": 340340,
+      "genuine": 1728,
+      "levels": [
+        {
+          "arity": 2,
+          "extra": 143424,
+          "example": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              1,
+              1,
+              3
+            ],
+            [
+              0,
+              1,
+              5
+            ],
+            [
+              0,
+              1,
+              4
+            ]
+          ],
+          "witnesses": [
+            {
+              "indices": [
+                0,
+                1
+              ],
+              "primitive_lift": [
+                5,
+                -46,
+                288
+              ]
+            },
+            {
+              "indices": [
+                0,
+                2
+              ],
+              "primitive_lift": [
+                5,
+                258,
+                136
+              ]
+            },
+            {
+              "indices": [
+                0,
+                3
+              ],
+              "primitive_lift": [
+                130,
+                -261,
+                8
+              ]
+            },
+            {
+              "indices": [
+                0,
+                4
+              ],
+              "primitive_lift": [
+                85,
+                -234,
+                152
+              ]
+            },
+            {
+              "indices": [
+                1,
+                2
+              ],
+              "primitive_lift": [
+                8,
+                261,
+                -130
+              ]
+            },
+            {
+              "indices": [
+                1,
+                3
+              ],
+              "primitive_lift": [
+                52,
+                -141,
+                -250
+              ]
+            },
+            {
+              "indices": [
+                1,
+                4
+              ],
+              "primitive_lift": [
+                85,
+                -208,
+                -186
+              ]
+            },
+            {
+              "indices": [
+                2,
+                3
+              ],
+              "primitive_lift": [
+                52,
+                250,
+                -141
+              ]
+            },
+            {
+              "indices": [
+                2,
+                4
+              ],
+              "primitive_lift": [
+                34,
+                -285,
+                -52
+              ]
+            },
+            {
+              "indices": [
+                3,
+                4
+              ],
+              "primitive_lift": [
+                221,
+                -180,
+                62
+              ]
+            }
+          ]
+        },
+        {
+          "arity": 3,
+          "extra": 2760,
+          "example": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              1,
+              1,
+              3
+            ],
+            [
+              0,
+              1,
+              8
+            ],
+            [
+              1,
+              1,
+              7
+            ]
+          ],
+          "witnesses": [
+            {
+              "indices": [
+                0,
+                1,
+                2
+              ],
+              "primitive_lift": [
+                20,
+                -2,
+                291
+              ]
+            },
+            {
+              "indices": [
+                0,
+                1,
+                3
+              ],
+              "primitive_lift": [
+                130,
+                -244,
+                -93
+              ]
+            },
+            {
+              "indices": [
+                0,
+                1,
+                4
+              ],
+              "primitive_lift": [
+                20,
+                173,
+                -234
+              ]
+            },
+            {
+              "indices": [
+                0,
+                2,
+                3
+              ],
+              "primitive_lift": [
+                130,
+                163,
+                -204
+              ]
+            },
+            {
+              "indices": [
+                0,
+                2,
+                4
+              ],
+              "primitive_lift": [
+                90,
+                277,
+                -16
+              ]
+            },
+            {
+              "indices": [
+                0,
+                3,
+                4
+              ],
+              "primitive_lift": [
+                130,
+                -244,
+                -93
+              ]
+            },
+            {
+              "indices": [
+                1,
+                2,
+                3
+              ],
+              "primitive_lift": [
+                195,
+                -212,
+                46
+              ]
+            },
+            {
+              "indices": [
+                1,
+                2,
+                4
+              ],
+              "primitive_lift": [
+                30,
+                -157,
+                244
+              ]
+            },
+            {
+              "indices": [
+                1,
+                3,
+                4
+              ],
+              "primitive_lift": [
+                130,
+                -244,
+                -93
+              ]
+            },
+            {
+              "indices": [
+                2,
+                3,
+                4
+              ],
+              "primitive_lift": [
+                260,
+                -114,
+                -67
+              ]
+            }
+          ]
+        },
+        {
+          "arity": 4,
+          "extra": 0,
+          "example": null,
+          "witnesses": null
+        }
+      ]
+    },
+    {
+      "primes": [
+        7,
+        11,
+        13,
+        17,
+        19
+      ],
+      "squared_norm": 323323,
+      "genuine": 768,
+      "levels": [
+        {
+          "arity": 2,
+          "extra": 149376,
+          "example": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              1,
+              1,
+              3
+            ],
+            [
+              0,
+              1,
+              5
+            ],
+            [
+              1,
+              0,
+              4
+            ],
+            [
+              1,
+              1,
+              13
+            ]
+          ],
+          "witnesses": [
+            {
+              "indices": [
+                0,
+                1
+              ],
+              "primitive_lift": [
+                131,
+                549,
+                -69
+              ]
+            },
+            {
+              "indices": [
+                0,
+                2
+              ],
+              "primitive_lift": [
+                39,
+                -391,
+                411
+              ]
+            },
+            {
+              "indices": [
+                0,
+                3
+              ],
+              "primitive_lift": [
+                15,
+                527,
+                213
+              ]
+            },
+            {
+              "indices": [
+                0,
+                4
+              ],
+              "primitive_lift": [
+                139,
+                -51,
+                -549
+              ]
+            },
+            {
+              "indices": [
+                1,
+                2
+              ],
+              "primitive_lift": [
+                13,
+                123,
+                -555
+              ]
+            },
+            {
+              "indices": [
+                1,
+                3
+              ],
+              "primitive_lift": [
+                87,
+                527,
+                195
+              ]
+            },
+            {
+              "indices": [
+                1,
+                4
+              ],
+              "primitive_lift": [
+                45,
+                463,
+                -327
+              ]
+            },
+            {
+              "indices": [
+                2,
+                3
+              ],
+              "primitive_lift": [
+                39,
+                -391,
+                411
+              ]
+            },
+            {
+              "indices": [
+                2,
+                4
+              ],
+              "primitive_lift": [
+                39,
+                229,
+                -519
+              ]
+            },
+            {
+              "indices": [
+                3,
+                4
+              ],
+              "primitive_lift": [
+                139,
+                -51,
+                -549
+              ]
+            }
+          ]
+        },
+        {
+          "arity": 3,
+          "extra": 96,
+          "example": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              1,
+              1,
+              3
+            ],
+            [
+              1,
+              9,
+              10
+            ],
+            [
+              1,
+              1,
+              7
+            ],
+            [
+              1,
+              8,
+              7
+            ]
+          ],
+          "witnesses": [
+            {
+              "indices": [
+                0,
+                1,
+                2
+              ],
+              "primitive_lift": [
+                309,
+                -131,
+                -459
+              ]
+            },
+            {
+              "indices": [
+                0,
+                1,
+                3
+              ],
+              "primitive_lift": [
+                393,
+                -355,
+                -207
+              ]
+            },
+            {
+              "indices": [
+                0,
+                1,
+                4
+              ],
+              "primitive_lift": [
+                309,
+                -131,
+                -459
+              ]
+            },
+            {
+              "indices": [
+                0,
+                2,
+                3
+              ],
+              "primitive_lift": [
+                141,
+                -369,
+                409
+              ]
+            },
+            {
+              "indices": [
+                0,
+                2,
+                4
+              ],
+              "primitive_lift": [
+                309,
+                -131,
+                -459
+              ]
+            },
+            {
+              "indices": [
+                0,
+                3,
+                4
+              ],
+              "primitive_lift": [
+                201,
+                31,
+                -531
+              ]
+            },
+            {
+              "indices": [
+                1,
+                2,
+                3
+              ],
+              "primitive_lift": [
+                303,
+                -445,
+                183
+              ]
+            },
+            {
+              "indices": [
+                1,
+                2,
+                4
+              ],
+              "primitive_lift": [
+                303,
+                -445,
+                183
+              ]
+            },
+            {
+              "indices": [
+                1,
+                3,
+                4
+              ],
+              "primitive_lift": [
+                303,
+                -445,
+                183
+              ]
+            },
+            {
+              "indices": [
+                2,
+                3,
+                4
+              ],
+              "primitive_lift": [
+                303,
+                -445,
+                183
+              ]
+            }
+          ]
+        },
+        {
+          "arity": 4,
+          "extra": 0,
+          "example": null,
+          "witnesses": null
+        }
+      ]
+    },
+    {
+      "primes": [
+        11,
+        13,
+        17,
+        19,
+        23
+      ],
+      "squared_norm": 1062347,
+      "genuine": 3648,
+      "levels": [
+        {
+          "arity": 2,
+          "extra": 1286592,
+          "example": [
+            [
+              1,
+              1,
+              3
+            ],
+            [
+              0,
+              1,
+              5
+            ],
+            [
+              0,
+              1,
+              4
+            ],
+            [
+              1,
+              1,
+              6
+            ],
+            [
+              1,
+              2,
+              8
+            ]
+          ],
+          "witnesses": [
+            {
+              "indices": [
+                0,
+                1
+              ],
+              "primitive_lift": [
+                39,
+                985,
+                -301
+              ]
+            },
+            {
+              "indices": [
+                0,
+                2
+              ],
+              "primitive_lift": [
+                85,
+                239,
+                -999
+              ]
+            },
+            {
+              "indices": [
+                0,
+                3
+              ],
+              "primitive_lift": [
+                7,
+                843,
+                593
+              ]
+            },
+            {
+              "indices": [
+                0,
+                4
+              ],
+              "primitive_lift": [
+                85,
+                239,
+                -999
+              ]
+            },
+            {
+              "indices": [
+                1,
+                2
+              ],
+              "primitive_lift": [
+                221,
+                -1005,
+                -59
+              ]
+            },
+            {
+              "indices": [
+                1,
+                3
+              ],
+              "primitive_lift": [
+                39,
+                -1025,
+                101
+              ]
+            },
+            {
+              "indices": [
+                1,
+                4
+              ],
+              "primitive_lift": [
+                39,
+                101,
+                1025
+              ]
+            },
+            {
+              "indices": [
+                2,
+                3
+              ],
+              "primitive_lift": [
+                289,
+                745,
+                651
+              ]
+            },
+            {
+              "indices": [
+                2,
+                4
+              ],
+              "primitive_lift": [
+                85,
+                -681,
+                -769
+              ]
+            },
+            {
+              "indices": [
+                3,
+                4
+              ],
+              "primitive_lift": [
+                117,
+                763,
+                683
+              ]
+            }
+          ]
+        },
+        {
+          "arity": 3,
+          "extra": 8160,
+          "example": [
+            [
+              1,
+              1,
+              3
+            ],
+            [
+              0,
+              1,
+              5
+            ],
+            [
+              0,
+              1,
+              13
+            ],
+            [
+              1,
+              1,
+              6
+            ],
+            [
+              1,
+              17,
+              3
+            ]
+          ],
+          "witnesses": [
+            {
+              "indices": [
+                0,
+                1,
+                2
+              ],
+              "primitive_lift": [
+                221,
+                441,
+                905
+              ]
+            },
+            {
+              "indices": [
+                0,
+                1,
+                3
+              ],
+              "primitive_lift": [
+                351,
+                -485,
+                -839
+              ]
+            },
+            {
+              "indices": [
+                0,
+                1,
+                4
+              ],
+              "primitive_lift": [
+                793,
+                -43,
+                -657
+              ]
+            },
+            {
+              "indices": [
+                0,
+                2,
+                3
+              ],
+              "primitive_lift": [
+                119,
+                955,
+                -369
+              ]
+            },
+            {
+              "indices": [
+                0,
+                2,
+                4
+              ],
+              "primitive_lift": [
+                459,
+                305,
+                871
+              ]
+            },
+            {
+              "indices": [
+                0,
+                3,
+                4
+              ],
+              "primitive_lift": [
+                793,
+                -43,
+                -657
+              ]
+            },
+            {
+              "indices": [
+                1,
+                2,
+                3
+              ],
+              "primitive_lift": [
+                221,
+                525,
+                -859
+              ]
+            },
+            {
+              "indices": [
+                1,
+                2,
+                4
+              ],
+              "primitive_lift": [
+                221,
+                859,
+                525
+              ]
+            },
+            {
+              "indices": [
+                1,
+                3,
+                4
+              ],
+              "primitive_lift": [
+                221,
+                905,
+                -441
+              ]
+            },
+            {
+              "indices": [
+                2,
+                3,
+                4
+              ],
+              "primitive_lift": [
+                221,
+                905,
+                -441
+              ]
+            }
+          ]
+        },
+        {
+          "arity": 4,
+          "extra": 48,
+          "example": [
+            [
+              1,
+              1,
+              3
+            ],
+            [
+              0,
+              1,
+              8
+            ],
+            [
+              1,
+              16,
+              10
+            ],
+            [
+              1,
+              12,
+              11
+            ],
+            [
+              1,
+              21,
+              15
+            ]
+          ],
+          "witnesses": [
+            {
+              "indices": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "primitive_lift": [
+                689,
+                535,
+                549
+              ]
+            },
+            {
+              "indices": [
+                0,
+                1,
+                2,
+                4
+              ],
+              "primitive_lift": [
+                117,
+                -763,
+                -683
+              ]
+            },
+            {
+              "indices": [
+                0,
+                1,
+                3,
+                4
+              ],
+              "primitive_lift": [
+                663,
+                -613,
+                -497
+              ]
+            },
+            {
+              "indices": [
+                0,
+                2,
+                3,
+                4
+              ],
+              "primitive_lift": [
+                523,
+                633,
+                623
+              ]
+            },
+            {
+              "indices": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "primitive_lift": [
+                1027,
+                -7,
+                87
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "primes": [
+        3,
+        5,
+        7,
+        11,
+        13,
+        17
+      ],
+      "squared_norm": 1276275,
+      "genuine": 2304,
+      "levels": [
+        {
+          "arity": 2,
+          "extra": 578304,
+          "example": [
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              1,
+              1,
+              3
+            ],
+            [
+              0,
+              1,
+              5
+            ],
+            [
+              0,
+              1,
+              4
+            ]
+          ],
+          "witnesses": [
+            {
+              "indices": [
+                0,
+                1
+              ],
+              "primitive_lift": [
+                5,
+                -1117,
+                -169
+              ]
+            },
+            {
+              "indices": [
+                0,
+                2
+              ],
+              "primitive_lift": [
+                41,
+                -1087,
+                305
+              ]
+            },
+            {
+              "indices": [
+                0,
+                3
+              ],
+              "primitive_lift": [
+                31,
+                -233,
+                1105
+              ]
+            },
+            {
+              "indices": [
+                0,
+                4
+              ],
+              "primitive_lift": [
+                13,
+                -1109,
+                -215
+              ]
+            },
+            {
+              "indices": [
+                0,
+                5
+              ],
+              "primitive_lift": [
+                17,
+                -1069,
+                365
+              ]
+            },
+            {
+              "indices": [
+                1,
+                2
+              ],
+              "primitive_lift": [
+                5,
+                -851,
+                743
+              ]
+            },
+            {
+              "indices": [
+                1,
+                3
+              ],
+              "primitive_lift": [
+                85,
+                -1081,
+                -317
+              ]
+            },
+            {
+              "indices": [
+                1,
+                4
+              ],
+              "primitive_lift": [
+                325,
+                -1069,
+                167
+              ]
+            },
+            {
+              "indices": [
+                1,
+                5
+              ],
+              "primitive_lift": [
+                85,
+                -1103,
+                229
+              ]
+            },
+            {
+              "indices": [
+                2,
+                3
+              ],
+              "primitive_lift": [
+                5,
+                -1117,
+                169
+              ]
+            },
+            {
+              "indices": [
+                2,
+                4
+              ],
+              "primitive_lift": [
+                13,
+                -625,
+                -941
+              ]
+            },
+            {
+              "indices": [
+                2,
+                5
+              ],
+              "primitive_lift": [
+                17,
+                -365,
+                -1069
+              ]
+            },
+            {
+              "indices": [
+                3,
+                4
+              ],
+              "primitive_lift": [
+                169,
+                -425,
+                -1033
+              ]
+            },
+            {
+              "indices": [
+                3,
+                5
+              ],
+              "primitive_lift": [
+                17,
+                -181,
+                -1115
+              ]
+            },
+            {
+              "indices": [
+                4,
+                5
+              ],
+              "primitive_lift": [
+                221,
+                -1097,
+                -155
+              ]
+            }
+          ]
+        },
+        {
+          "arity": 3,
+          "extra": 57984,
+          "example": [
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              1,
+              1,
+              3
+            ],
+            [
+              0,
+              1,
+              5
+            ],
+            [
+              0,
+              1,
+              4
+            ]
+          ],
+          "witnesses": [
+            {
+              "indices": [
+                0,
+                1,
+                2
+              ],
+              "primitive_lift": [
+                185,
+                797,
+                779
+              ]
+            },
+            {
+              "indices": [
+                0,
+                1,
+                3
+              ],
+              "primitive_lift": [
+                95,
+                -1027,
+                461
+              ]
+            },
+            {
+              "indices": [
+                0,
+                1,
+                4
+              ],
+              "primitive_lift": [
+                325,
+                541,
+                937
+              ]
+            },
+            {
+              "indices": [
+                0,
+                1,
+                5
+              ],
+              "primitive_lift": [
+                85,
+                -1103,
+                229
+              ]
+            },
+            {
+              "indices": [
+                0,
+                2,
+                3
+              ],
+              "primitive_lift": [
+                611,
+                -577,
+                755
+              ]
+            },
+            {
+              "indices": [
+                0,
+                2,
+                4
+              ],
+              "primitive_lift": [
+                169,
+                -1055,
+                367
+              ]
+            },
+            {
+              "indices": [
+                0,
+                2,
+                5
+              ],
+              "primitive_lift": [
+                85,
+                -89,
+                1123
+              ]
+            },
+            {
+              "indices": [
+                0,
+                3,
+                4
+              ],
+              "primitive_lift": [
+                221,
+                947,
+                575
+              ]
+            },
+            {
+              "indices": [
+                0,
+                3,
+                5
+              ],
+              "primitive_lift": [
+                221,
+                947,
+                575
+              ]
+            },
+            {
+              "indices": [
+                0,
+                4,
+                5
+              ],
+              "primitive_lift": [
+                221,
+                947,
+                575
+              ]
+            },
+            {
+              "indices": [
+                1,
+                2,
+                3
+              ],
+              "primitive_lift": [
+                815,
+                727,
+                289
+              ]
+            },
+            {
+              "indices": [
+                1,
+                2,
+                4
+              ],
+              "primitive_lift": [
+                845,
+                -739,
+                127
+              ]
+            },
+            {
+              "indices": [
+                1,
+                2,
+                5
+              ],
+              "primitive_lift": [
+                85,
+                -607,
+                -949
+              ]
+            },
+            {
+              "indices": [
+                1,
+                3,
+                4
+              ],
+              "primitive_lift": [
+                1105,
+                -61,
+                -227
+              ]
+            },
+            {
+              "indices": [
+                1,
+                3,
+                5
+              ],
+              "primitive_lift": [
+                85,
+                -949,
+                607
+              ]
+            },
+            {
+              "indices": [
+                1,
+                4,
+                5
+              ],
+              "primitive_lift": [
+                1105,
+                -227,
+                61
+              ]
+            },
+            {
+              "indices": [
+                2,
+                3,
+                4
+              ],
+              "primitive_lift": [
+                169,
+                -425,
+                -1033
+              ]
+            },
+            {
+              "indices": [
+                2,
+                3,
+                5
+              ],
+              "primitive_lift": [
+                493,
+                251,
+                -985
+              ]
+            },
+            {
+              "indices": [
+                2,
+                4,
+                5
+              ],
+              "primitive_lift": [
+                221,
+                575,
+                -947
+              ]
+            },
+            {
+              "indices": [
+                3,
+                4,
+                5
+              ],
+              "primitive_lift": [
+                221,
+                155,
+                -1097
+              ]
+            }
+          ]
+        },
+        {
+          "arity": 4,
+          "extra": 0,
+          "example": null,
+          "witnesses": null
+        },
+        {
+          "arity": 5,
+          "extra": 0,
+          "example": null,
+          "witnesses": null
+        }
+      ]
+    },
+    {
+      "primes": [
+        5,
+        7,
+        11,
+        13,
+        17,
+        19
+      ],
+      "squared_norm": 8083075,
+      "genuine": 4608,
+      "levels": [
+        {
+          "arity": 2,
+          "extra": 2898432,
+          "example": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              1,
+              1,
+              3
+            ],
+            [
+              0,
+              1,
+              5
+            ],
+            [
+              0,
+              1,
+              4
+            ],
+            [
+              1,
+              1,
+              6
+            ]
+          ],
+          "witnesses": [
+            {
+              "indices": [
+                0,
+                1
+              ],
+              "primitive_lift": [
+                65,
+                -1851,
+                -2157
+              ]
+            },
+            {
+              "indices": [
+                0,
+                2
+              ],
+              "primitive_lift": [
+                65,
+                87,
+                -2841
+              ]
+            },
+            {
+              "indices": [
+                0,
+                3
+              ],
+              "primitive_lift": [
+                65,
+                -2841,
+                -87
+              ]
+            },
+            {
+              "indices": [
+                0,
+                4
+              ],
+              "primitive_lift": [
+                255,
+                -2819,
+                267
+              ]
+            },
+            {
+              "indices": [
+                0,
+                5
+              ],
+              "primitive_lift": [
+                65,
+                -87,
+                2841
+              ]
+            },
+            {
+              "indices": [
+                1,
+                2
+              ],
+              "primitive_lift": [
+                75,
+                -2433,
+                -1469
+              ]
+            },
+            {
+              "indices": [
+                1,
+                3
+              ],
+              "primitive_lift": [
+                65,
+                -1851,
+                -2157
+              ]
+            },
+            {
+              "indices": [
+                1,
+                4
+              ],
+              "primitive_lift": [
+                255,
+                -1779,
+                -2203
+              ]
+            },
+            {
+              "indices": [
+                1,
+                5
+              ],
+              "primitive_lift": [
+                65,
+                -87,
+                2841
+              ]
+            },
+            {
+              "indices": [
+                2,
+                3
+              ],
+              "primitive_lift": [
+                39,
+                -335,
+                2823
+              ]
+            },
+            {
+              "indices": [
+                2,
+                4
+              ],
+              "primitive_lift": [
+                255,
+                -2781,
+                -533
+              ]
+            },
+            {
+              "indices": [
+                2,
+                5
+              ],
+              "primitive_lift": [
+                75,
+                -2433,
+                -1469
+              ]
+            },
+            {
+              "indices": [
+                3,
+                4
+              ],
+              "primitive_lift": [
+                663,
+                -2685,
+                -659
+              ]
+            },
+            {
+              "indices": [
+                3,
+                5
+              ],
+              "primitive_lift": [
+                65,
+                -87,
+                2841
+              ]
+            },
+            {
+              "indices": [
+                4,
+                5
+              ],
+              "primitive_lift": [
+                255,
+                1091,
+                2613
+              ]
+            }
+          ]
+        },
+        {
+          "arity": 3,
+          "extra": 197520,
+          "example": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              1,
+              1,
+              3
+            ],
+            [
+              0,
+              1,
+              5
+            ],
+            [
+              1,
+              1,
+              7
+            ],
+            [
+              1,
+              3,
+              16
+            ]
+          ],
+          "witnesses": [
+            {
+              "indices": [
+                0,
+                1,
+                2
+              ],
+              "primitive_lift": [
+                555,
+                -1249,
+                -2493
+              ]
+            },
+            {
+              "indices": [
+                0,
+                1,
+                3
+              ],
+              "primitive_lift": [
+                65,
+                -1851,
+                -2157
+              ]
+            },
+            {
+              "indices": [
+                0,
+                1,
+                4
+              ],
+              "primitive_lift": [
+                345,
+                -2817,
+                -169
+              ]
+            },
+            {
+              "indices": [
+                0,
+                1,
+                5
+              ],
+              "primitive_lift": [
+                745,
+                2463,
+                -1209
+              ]
+            },
+            {
+              "indices": [
+                0,
+                2,
+                3
+              ],
+              "primitive_lift": [
+                65,
+                87,
+                -2841
+              ]
+            },
+            {
+              "indices": [
+                0,
+                2,
+                4
+              ],
+              "primitive_lift": [
+                335,
+                -39,
+                -2823
+              ]
+            },
+            {
+              "indices": [
+                0,
+                2,
+                5
+              ],
+              "primitive_lift": [
+                425,
+                2757,
+                549
+              ]
+            },
+            {
+              "indices": [
+                0,
+                3,
+                4
+              ],
+              "primitive_lift": [
+                195,
+                2473,
+                -1389
+              ]
+            },
+            {
+              "indices": [
+                0,
+                3,
+                5
+              ],
+              "primitive_lift": [
+                195,
+                471,
+                2797
+              ]
+            },
+            {
+              "indices": [
+                0,
+                4,
+                5
+              ],
+              "primitive_lift": [
+                915,
+                -2689,
+                -123
+              ]
+            },
+            {
+              "indices": [
+                1,
+                2,
+                3
+              ],
+              "primitive_lift": [
+                117,
+                381,
+                2815
+              ]
+            },
+            {
+              "indices": [
+                1,
+                2,
+                4
+              ],
+              "primitive_lift": [
+                795,
+                421,
+                -2697
+              ]
+            },
+            {
+              "indices": [
+                1,
+                2,
+                5
+              ],
+              "primitive_lift": [
+                2535,
+                -831,
+                983
+              ]
+            },
+            {
+              "indices": [
+                1,
+                3,
+                4
+              ],
+              "primitive_lift": [
+                2743,
+                -555,
+                501
+              ]
+            },
+            {
+              "indices": [
+                1,
+                3,
+                5
+              ],
+              "primitive_lift": [
+                65,
+                879,
+                -2703
+              ]
+            },
+            {
+              "indices": [
+                1,
+                4,
+                5
+              ],
+              "primitive_lift": [
+                939,
+                -2427,
+                -1145
+              ]
+            },
+            {
+              "indices": [
+                2,
+                3,
+                4
+              ],
+              "primitive_lift": [
+                39,
+                -335,
+                2823
+              ]
+            },
+            {
+              "indices": [
+                2,
+                3,
+                5
+              ],
+              "primitive_lift": [
+                1443,
+                -801,
+                -2315
+              ]
+            },
+            {
+              "indices": [
+                2,
+                4,
+                5
+              ],
+              "primitive_lift": [
+                195,
+                -2797,
+                -471
+              ]
+            },
+            {
+              "indices": [
+                3,
+                4,
+                5
+              ],
+              "primitive_lift": [
+                2041,
+                1905,
+                -537
+              ]
+            }
+          ]
+        },
+        {
+          "arity": 4,
+          "extra": 192,
+          "example": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              1,
+              1,
+              8
+            ],
+            [
+              1,
+              10,
+              9
+            ],
+            [
+              0,
+              1,
+              4
+            ],
+            [
+              1,
+              3,
+              3
+            ]
+          ],
+          "witnesses": [
+            {
+              "indices": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "primitive_lift": [
+                225,
+                -2833,
+                -81
+              ]
+            },
+            {
+              "indices": [
+                0,
+                1,
+                2,
+                4
+              ],
+              "primitive_lift": [
+                2635,
+                237,
+                -1041
+              ]
+            },
+            {
+              "indices": [
+                0,
+                1,
+                2,
+                5
+              ],
+              "primitive_lift": [
+                2495,
+                1329,
+                303
+              ]
+            },
+            {
+              "indices": [
+                0,
+                1,
+                3,
+                4
+              ],
+              "primitive_lift": [
+                255,
+                -1779,
+                -2203
+              ]
+            },
+            {
+              "indices": [
+                0,
+                1,
+                3,
+                5
+              ],
+              "primitive_lift": [
+                2495,
+                1329,
+                303
+              ]
+            },
+            {
+              "indices": [
+                0,
+                1,
+                4,
+                5
+              ],
+              "primitive_lift": [
+                1955,
+                1761,
+                1077
+              ]
+            },
+            {
+              "indices": [
+                0,
+                2,
+                3,
+                4
+              ],
+              "primitive_lift": [
+                2295,
+                -411,
+                -1627
+              ]
+            },
+            {
+              "indices": [
+                0,
+                2,
+                3,
+                5
+              ],
+              "primitive_lift": [
+                2295,
+                -411,
+                -1627
+              ]
+            },
+            {
+              "indices": [
+                0,
+                2,
+                4,
+                5
+              ],
+              "primitive_lift": [
+                2295,
+                -411,
+                -1627
+              ]
+            },
+            {
+              "indices": [
+                0,
+                3,
+                4,
+                5
+              ],
+              "primitive_lift": [
+                2295,
+                -411,
+                -1627
+              ]
+            },
+            {
+              "indices": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "primitive_lift": [
+                2329,
+                1515,
+                603
+              ]
+            },
+            {
+              "indices": [
+                1,
+                2,
+                3,
+                5
+              ],
+              "primitive_lift": [
+                2329,
+                1515,
+                603
+              ]
+            },
+            {
+              "indices": [
+                1,
+                2,
+                4,
+                5
+              ],
+              "primitive_lift": [
+                2329,
+                1515,
+                603
+              ]
+            },
+            {
+              "indices": [
+                1,
+                3,
+                4,
+                5
+              ],
+              "primitive_lift": [
+                2329,
+                1515,
+                603
+              ]
+            },
+            {
+              "indices": [
+                2,
+                3,
+                4,
+                5
+              ],
+              "primitive_lift": [
+                2295,
+                -411,
+                -1627
+              ]
+            }
+          ]
+        },
+        {
+          "arity": 5,
+          "extra": 0,
+          "example": null,
+          "witnesses": null
+        }
+      ]
+    }
+  ],
+  "mod45_repairs": [
+    {
+      "primes": [
+        23,
+        29,
+        31,
+        37
+      ],
+      "squared_norm": 2295147,
+      "arity": 2,
+      "genuine": 3264,
+      "base_modulus": 45,
+      "base_extra": 24,
+      "maximal_divisors": {
+        "90": 24
+      },
+      "chosen_modulus": 135,
+      "chosen_extra": 0,
+      "rejected": [
+        {
+          "modulus": 45,
+          "extra": 24,
+          "example": [
+            [
+              1,
+              2,
+              8
+            ],
+            [
+              1,
+              27,
+              16
+            ],
+            [
+              1,
+              11,
+              8
+            ],
+            [
+              1,
+              27,
+              26
+            ]
+          ],
+          "divisor": 90
+        },
+        {
+          "modulus": 90,
+          "extra": 24,
+          "example": [
+            [
+              1,
+              2,
+              8
+            ],
+            [
+              1,
+              27,
+              16
+            ],
+            [
+              1,
+              11,
+              8
+            ],
+            [
+              1,
+              27,
+              26
+            ]
+          ],
+          "divisor": 90
+        }
+      ],
+      "scope": "Finite marked minimum-shell model; all subsets of selected arity; additional labels must be retained from generating lifts."
+    },
+    {
+      "primes": [
+        3,
+        5,
+        7,
+        11,
+        13,
+        17
+      ],
+      "squared_norm": 1276275,
+      "arity": 2,
+      "genuine": 2304,
+      "base_modulus": 45,
+      "base_extra": 624,
+      "maximal_divisors": {
+        "90": 432,
+        "180": 192
+      },
+      "chosen_modulus": 135,
+      "chosen_extra": 0,
+      "rejected": [
+        {
+          "modulus": 45,
+          "extra": 624,
+          "example": [
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              1,
+              2,
+              4
+            ],
+            [
+              1,
+              3,
+              1
+            ],
+            [
+              1,
+              9,
+              3
+            ],
+            [
+              1,
+              5,
+              5
+            ]
+          ],
+          "divisor": 90
+        },
+        {
+          "modulus": 90,
+          "extra": 624,
+          "example": [
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              1,
+              2,
+              4
+            ],
+            [
+              1,
+              3,
+              1
+            ],
+            [
+              1,
+              9,
+              3
+            ],
+            [
+              1,
+              5,
+              5
+            ]
+          ],
+          "divisor": 90
+        }
+      ],
+      "scope": "Finite marked minimum-shell model; all subsets of selected arity; additional labels must be retained from generating lifts."
+    },
+    {
+      "primes": [
+        5,
+        7,
+        11,
+        13,
+        17,
+        19
+      ],
+      "squared_norm": 8083075,
+      "arity": 2,
+      "genuine": 4608,
+      "base_modulus": 45,
+      "base_extra": 720,
+      "maximal_divisors": {
+        "90": 288,
+        "180": 96,
+        "630": 192,
+        "900": 48,
+        "3150": 96
+      },
+      "chosen_modulus": 135,
+      "chosen_extra": 0,
+      "rejected": [
+        {
+          "modulus": 45,
+          "extra": 720,
+          "example": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              1,
+              1,
+              3
+            ],
+            [
+              0,
+              1,
+              8
+            ],
+            [
+              1,
+              16,
+              7
+            ],
+            [
+              1,
+              6,
+              18
+            ]
+          ],
+          "divisor": 630
+        },
+        {
+          "modulus": 90,
+          "extra": 720,
+          "example": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              1,
+              1,
+              3
+            ],
+            [
+              0,
+              1,
+              8
+            ],
+            [
+              1,
+              16,
+              7
+            ],
+            [
+              1,
+              6,
+              18
+            ]
+          ],
+          "divisor": 630
+        }
+      ],
+      "scope": "Finite marked minimum-shell model; all subsets of selected arity; additional labels must be retained from generating lifts."
+    }
+  ],
+  "maximal_projection_repairs": [
+    {
+      "primes": [
+        5,
+        7,
+        11,
+        13
+      ],
+      "squared_norm": 20020,
+      "arity": 3,
+      "genuine": 192,
+      "base_modulus": 1,
+      "base_extra": 24,
+      "maximal_divisors": {
+        "1": 24
+      },
+      "chosen_modulus": 2,
+      "chosen_extra": 0,
+      "rejected": [
+        {
+          "modulus": 1,
+          "extra": 24,
+          "example": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              1,
+              2,
+              4
+            ],
+            [
+              1,
+              4,
+              4
+            ],
+            [
+              1,
+              9,
+              3
+            ]
+          ],
+          "divisor": 1
+        }
+      ],
+      "scope": "Finite marked minimum-shell model; all subsets of selected arity; additional labels must be retained from generating lifts."
+    },
+    {
+      "primes": [
+        11,
+        13,
+        17,
+        19,
+        23
+      ],
+      "squared_norm": 1062347,
+      "arity": 4,
+      "genuine": 3648,
+      "base_modulus": 1,
+      "base_extra": 48,
+      "maximal_divisors": {
+        "2": 48
+      },
+      "chosen_modulus": 3,
+      "chosen_extra": 0,
+      "rejected": [
+        {
+          "modulus": 1,
+          "extra": 48,
+          "example": [
+            [
+              1,
+              1,
+              3
+            ],
+            [
+              0,
+              1,
+              8
+            ],
+            [
+              1,
+              16,
+              10
+            ],
+            [
+              1,
+              12,
+              11
+            ],
+            [
+              1,
+              21,
+              15
+            ]
+          ],
+          "divisor": 2
+        },
+        {
+          "modulus": 2,
+          "extra": 48,
+          "example": [
+            [
+              1,
+              1,
+              3
+            ],
+            [
+              0,
+              1,
+              8
+            ],
+            [
+              1,
+              16,
+              10
+            ],
+            [
+              1,
+              12,
+              11
+            ],
+            [
+              1,
+              21,
+              15
+            ]
+          ],
+          "divisor": 2
+        }
+      ],
+      "scope": "Finite marked minimum-shell model; all subsets of selected arity; additional labels must be retained from generating lifts."
+    }
+  ]
+}

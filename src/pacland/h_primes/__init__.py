@@ -8,6 +8,8 @@ DEMOS = {
     "prime-triple": {"primes": [17, 19, 23]},
     "prime-tags": {},
     "prime-compatibility": {"primes": [29, 31, 37], "base_modulus": 15},
+    "prime-higher": {"primes": [23, 29, 31, 37], "arity": 2, "base_modulus": 45},
+    "prime-hierarchy": {"primes": [11, 13, 17, 19, 23]},
     "prime23": {"pairs": [
         [[1,20,6],[1,6,20]], [[1,6,20],[1,4,12]], [[1,4,12],[1,15,2]]
     ]},
@@ -84,6 +86,16 @@ def discover_compatibility(primes, base_modulus=15):
     return discover(primes, base_modulus)
 
 
+def higher(primes, arity=2, base_modulus=15):
+    from .higher_compatibility import analyse
+    return analyse(primes, arity, base_modulus)
+
+
+def hierarchy(primes):
+    from .higher_compatibility import hierarchy as audit
+    return audit(primes)
+
+
 def decode23(pairs):
     from .decode import decode
     if not isinstance(pairs,list):
@@ -104,6 +116,7 @@ def decode23(pairs):
 def run(task, payload):
     handlers = {"prime-orbits":orbits, "prime-pair":pair, "prime-triple":triple,
                 "prime-tags":joint.tag_experiment, "prime23":decode23,
-                "prime-compatibility":discover_compatibility}
+                "prime-compatibility":discover_compatibility,
+                "prime-higher":higher, "prime-hierarchy":hierarchy}
     return handlers[task](**payload)
 
