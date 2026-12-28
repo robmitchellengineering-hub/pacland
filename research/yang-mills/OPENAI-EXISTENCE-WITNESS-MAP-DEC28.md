@@ -97,3 +97,45 @@ and   φ* carries the reconstructed EnergyMomentumMeasure to PACLAND's transfer 
 
 `YM/Wilson/GroupKernel.lean` and `YM/Wilson/Bridge.lean` (`bare_weight_eq_wilsonWeight`,
 `ourPlaquette_eq_price`) are the candidates to build `φ`; they are the next files to read.
+
+## Round-3 finding — the OpenAI corpus has the FULL interacting Wilson law + Dirichlet form + group-kernel gap
+
+`YM/Wilson/Law.lean` defines the **same coupled Wilson law as PACLAND**, in a different type formulation:
+
+| OpenAI (`YM/Wilson/Law.lean`) | PACLAND (`FullLattice`/`SunCoupledBridge`) |
+|---|---|
+| `Config G n = Links (Per n) G.El` | `Field N L = latticeLinks4 L → specialUnitaryGroup (Fin N) ℂ` |
+| `energy U = ∑ G.price (faceValue U p)` | `wilsonActionOnLinks U = ∑ (1 − Re Tr (plaquetteHolonomy U p))` |
+| `prior G n = Measure.pi G.probHaar` | `haarMeasureOnLinks N L = Measure.pi suNHaar` |
+| `bare β U = exp(−β·energy U)` | `density β U = exp(−β·wilsonActionOnLinks U)` |
+| `partition`, `weight = bare/partition`, `law = prior.withDensity weight`, `moment` | `partitionFunction`, `density`, `law`, `gibbsMoment` |
+
+`YM/Wilson/GroupDirichlet.lean` has the **continuous Dirichlet form** (`group_row_sum`, `group_column_sum`
+— the Fubini + symmetry row/column identities), and `YM/Wilson/GroupKernel.lean` has
+`groupKernel_mass_gap` for **any Fintype AddCommGroup G** with a positive even kernel `k`:
+
+```
+groupKernel_mass_gap (k) (hpos) (heven) (Z) (hZ) (v) (hzero) (hv) :
+    ∑ᵢⱼ (k(g−h)/Z)·v g·v h < ∑ v²        -- the general group-kernel transfer gap
+```
+
+This is the SAME abstract Perron–Frobenius gap as PACLAND's `strict_gap_of_mixing`/`wilsonNormalizedTransfer_strict_gap`,
+but the OpenAI corpus leaves `k` **abstract** (it does not instantiate `k` as the SU(N) heat kernel
+`e^(β·Re Tr)` on the full coupled law).
+
+## The completion route is now concrete
+
+OpenAI supplies (a) the general-G existence `constructed` and (b) the abstract `groupKernel_mass_gap`
+on the **same** `law` object PACLAND has. PACLAND supplies the SU(N)/general-G instantiation of the gap
+(heat-kernel Casimir `casimirFund N`, FSS/OZ, cluster, replica). The single remaining bridge is:
+
+```
+φ : Config g.core n ≃ (latticeLinks4 L → specialUnitaryGroup (Fin N) ℂ)   (the type transport)
+with (law g.core n β).map φ = haarMeasureOnLinks N L (up to normalization)
+and  k (the group kernel) = e^(β·Re Tr (g−h)) (the SU(N) heat kernel)
+```
+
+Both `YM/Wilson/Bridge.lean` (`bare_weight_eq_wilsonWeight`, `ourPlaquette_eq_price`) and
+`YM/Wilson/Law.lean`'s `energy_eq`/`law_eq` are the candidate lemmas to build `φ`. This is now a
+**transport/instantiation problem**, not a missing-gap problem: the gap machinery exists on both sides
+and the interacting measure exists on both sides; they must be identified.
