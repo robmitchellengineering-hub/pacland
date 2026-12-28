@@ -1,12 +1,10 @@
 import Mathlib
 noncomputable section
 open scoped BigOperators
+set_option maxHeartbeats 2000000
 
 namespace QM
 
-/-- **The geometric-series tail** — the abstract heart of the polymer-expansion → exponential-decay step
-(the abstract core of `cluster_expansion_spectral_gap`): `Σ' n, C·r^(d+1+n) = C·r^(d+1)·(1−r)⁻¹` for
-`0 ≤ r < 1`. -/
 theorem geometric_tail_sum (C r : ℝ) (hr : 0 ≤ r) (hr1 : r < 1) (d : ℕ) :
     (∑' n : ℕ, C * r ^ (d + 1 + n)) = C * r ^ (d + 1) * (1 - r)⁻¹ := by
   have hgeom : (∑' n : ℕ, r ^ n) = (1 - r)⁻¹ := tsum_geometric_of_lt_one hr hr1
@@ -19,6 +17,44 @@ theorem geometric_tail_sum (C r : ℝ) (hr : 0 ≤ r) (hr1 : r < 1) (d : ℕ) :
       rw [tsum_mul_left]
     _ = C * r ^ (d + 1) * (1 - r)⁻¹ := by rw [hgeom]
 
+theorem animal_cluster_decay (count w : ℕ → ℝ) (C D q : ℝ)
+    (hD : 0 ≤ D) (hC : 0 ≤ C) (hq : 0 ≤ q) (hconv : D * q < 1)
+    (hcount : ∀ n, |count n| ≤ D ^ n) (hw : ∀ n, |w n| ≤ C * q ^ n) (d : ℕ) :
+    |∑' n : ℕ, count (d + 1 + n) * w (d + 1 + n)| ≤ C * (D * q) ^ (d + 1) / (1 - D * q) := by
+  let r : ℝ := D * q
+  have hr : 0 ≤ r := by dsimp [r]; exact mul_nonneg hD hq
+  have hr1 : r < 1 := by dsimp [r]; exact hconv
+  have hpoint : ∀ n, |count n * w n| ≤ C * r ^ n := by
+    intro n
+    calc
+      |count n * w n| ≤ |count n| * |w n| := (abs_mul _ _).le
+      _ ≤ D ^ n * (C * q ^ n) := by
+        exact mul_le_mul_of_nonneg (hcount n) (hw n) (abs_nonneg (count n)) (mul_nonneg hC (pow_nonneg hq n))
+      _ = C * r ^ n := by
+        dsimp [r]
+        rw [mul_pow]
+        ring
+  have hsum_geom : Summable (fun n : ℕ => C * r ^ (d + 1 + n)) := by
+    simpa [pow_add, mul_assoc] using
+      ((summable_geometric_of_lt_one hr hr1).mul_left (C * r ^ (d + 1)))
+  have hsum_abs : Summable (fun n : ℕ => ‖count (d + 1 + n) * w (d + 1 + n)‖) := by
+    exact Summable.of_nonneg_of_le (fun n => norm_nonneg _)
+      (fun n => by simpa [Real.norm_eq_abs] using hpoint (d + 1 + n)) hsum_geom
+  have htail := geometric_tail_sum C r hr hr1 d
+  calc
+    |∑' n : ℕ, count (d + 1 + n) * w (d + 1 + n)| = ‖∑' n : ℕ, count (d + 1 + n) * w (d + 1 + n)‖ := by
+      rw [Real.norm_eq_abs]
+    _ ≤ ∑' n : ℕ, ‖count (d + 1 + n) * w (d + 1 + n)‖ := by
+      exact norm_tsum_le_tsum_norm hsum_abs
+    _ ≤ ∑' n : ℕ, C * r ^ (d + 1 + n) := by
+      exact hsum_abs.tsum_le_tsum (fun n => by simpa [Real.norm_eq_abs] using hpoint (d + 1 + n)) hsum_geom
+    _ = C * r ^ (d + 1) / (1 - r) := by
+      rw [htail]
+      rw [div_eq_mul_inv]
+    _ = C * (D * q) ^ (d + 1) / (1 - D * q) := by
+      dsimp [r]
+
 end QM
 
 #print axioms QM.geometric_tail_sum
+#print axioms QM.animal_cluster_decay
