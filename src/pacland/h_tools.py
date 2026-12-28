@@ -350,6 +350,9 @@ def run(task, payload):
     if task=="distinctiveness":
         from .h_controls import distinctiveness_controls
         return distinctiveness_controls(payload.get("n", 3))
+    if task=="observe":
+        from .h_observe import discover_structure
+        return discover_structure(payload)
     from .h_gate import gate
     handlers = {"gate":gate,"order":order,"identify":identify,"solve":solve,"choose":choose,"boolean":boolean}
     if task in handlers:
