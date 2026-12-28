@@ -1093,3 +1093,8 @@ Monitored files `research/yang-mills/RECOVERY.md`, `docs/TOWER-INDEX.md`, `docs/
 ## 2026-12-28 — Connect ordered return Gram margins to both PhaseGap endpoints
 Parent a46922f4e12c5f1dd30d227b6fdb65dee105d6a4.
 Added conditional Lean source and axiom probes. Derived drop continuity from raw reading continuity and differenced the two ordered limits. No Lean executable in this environment. Next run lake build PaclandProof.QM.OrderedReturns and lake env lean CheckOrderedReturns.lean in pacland-proof. Actual Wilson margin and witness identification remain open.
+
+
+## 2026-12-28 — Use eventual mesh limits and link dense tests to the public actor projection
+Parent 7b0eb0f22cb770e0258d8fc3d83552f8d2991819.
+Read external 3456e5e7 Construction, PublicView, PublicTheory, PublicWilson, YM/EveryPhase/{Barycenter,Projection,Decay}. Converges requires only eventual suitability. Pass each margin through the mesh first, then reuse PhaseGap on constant mesh rows. External ActorBand uses diagonalIdentity and projection idempotence. Neither new file built locally. Next check dense mixed return identification and the actual common margin. Run ActorBand.lean beside Construction.lean on Lean 4.32.
