@@ -173,3 +173,33 @@ Everything else — the existence witness, the abstract gap, the Dirichlet form,
 PACLAND's Casimir/heat-kernel gap — already exists and is `0 sorry` on its respective side. The single
 remaining obligation is the **instantiation** (not a new gap and not a new measure), carried by
 `bare_weight_eq_wilsonWeight` + the group-kernel Dirichlet form on the common `law`.
+
+## Round-5 correction — `groupKernel_mass_gap` is ABELIAN; SU(N) is non-abelian
+
+Re-checked the signature:
+
+```
+groupKernel_mass_gap {G} [Fintype G] [AddCommGroup G] [Nonempty G] (k : G → ℝ) …
+    (∑ᵢⱼ (k(g − h)/Z)·v g·v h) < ∑ v²
+```
+
+It uses `g − h` and requires `[AddCommGroup G]`, so it covers **abelian** groups (the torus, the `Fin 2`
+heat-kernel). SU(N) is a **non-abelian** multiplicative group, so `k(g − h)` is not the SU(N) heat
+kernel `e^(β·Re Tr(g h⁻¹))`. The "instantiate `groupKernel_mass_gap` with the SU(N) kernel" step of
+Round 4 was therefore **wrong**: that abstract gap is the abelian torus gap (≡ PACLAND's
+`wilsonNormalizedTransfer_strict_gap`, value `1 − I₁(2β)/I₀(2β)`), not the SU(N) gap.
+
+The SU(N) (non-abelian) gap is PACLAND's `suN_transfer_spectral_gap` / `casimirFund N = (N²−1)/(2N)`
+(via the SU(N) character/heat-kernel expansion), which the OpenAI corpus does **not** contain.
+
+## The corrected completion route
+
+- Existence: OpenAI `constructed` (general G, 0 sorry).
+- Gap: PACLAND `casimirFund N` (SU(N)) and `generalG_physical_mass_gap` (all G via dual Coxeter), 0 sorry.
+- Bridge: OpenAI `bare_weight_eq_wilsonWeight` + `ourPlaquette_eq_price` (weight/energy identification,
+  0 sorry) + the transport `φ : specialUnitaryGroup (Fin N) ℂ ≃ Gauge.El`.
+
+So the "same-theory attachment" (Gate E) is a **port/transport** between PACLAND (4.35) and OpenAI
+(4.32), not a kernel instantiation in the OpenAI corpus. The abelian `groupKernel_mass_gap` is a useful
+torus control, not the SU(N) bridge. This is the honest state: the gap and the existence each exist on
+their own side; they are not yet attached in one Lean project.
