@@ -134,3 +134,16 @@ expectations. Neither is a missing finite scalar lemma.
 **Branch reconciliation needed:** `WilsonEstimate.lean` (43 theorems) lives on the `a46922f4` commit,
 not in this worktree; it must be merged with the transport (`suN_transport`, this branch) + certificate
 + gap (PACLAND main) + existence (OpenAI) into the single integration.
+
+## Round 6 — branch reconciliation feasibility (same Lean 4.35.0, module-based)
+
+`a46922f4` is Lean `v4.35.0` (same as this worktree). The 43-theorem `WilsonEstimate.lean` uses the
+new module syntax (`module`, `public import`, `@[expose]`) and imports the sibling chain
+`PaclandProof.QM.WilsonReturns` (which imports `PaclandProof.QM.WordDecay`). So the branch
+reconciliation to bring the finite machinery into the integration is: checkout/cherry-pick
+`WordDecay.lean` → `WilsonReturns.lean` → `WilsonEstimate.lean` (the module chain) into this branch,
+then register in `PaclandProof.lean`. Same Lean version, so no port; only the module-system wiring and
+possible conflicts with the existing old-style imports.
+
+The `map_mul'` subagent (the transport refinement) was interrupted — it was still stuck on the same
+kernel `isDefEq` divergence, which is now confirmed off the critical path.
