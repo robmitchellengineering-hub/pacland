@@ -5,8 +5,15 @@ from pathlib import Path
 DOCS = Path(__file__).resolve().parents[2] / "docs" / "research"
 def load(n): return json.loads((DOCS / n).read_text())
 
+import sympy as sp
 q = load("H-INFINITY-BINARY-OBSTRUCTION-CORRECTED-QUOTIENT.json")
-assert q["Q"]["dimension"] == 12 if isinstance(q["Q"], dict) else True
+Q = q["Q"]
+assert isinstance(Q, list) and len(Q) == 12 and all(len(r) == 210 for r in Q), "Q must be a 12x210 array"
+Qm = sp.Matrix([[int(x) for x in row] for row in Q])
+qr = Qm.rank()
+assert qr == 12, f"Q rank = {qr}, expected 12"
+kernel_dim = Qm.nullspace()
+assert len(kernel_dim) == 198, f"kernel dim = {len(kernel_dim)}, expected 198 (210-12)"
 free = q["free"] if isinstance(q["free"], list) else []
 dv = load("H-INFINITY-BINARY-OBSTRUCTION-DECK-VERIFIED.json")
 s = dv["summary"]

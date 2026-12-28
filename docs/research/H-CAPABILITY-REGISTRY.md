@@ -129,3 +129,11 @@ Verified (exact certificate replay):
 **Superseded:** the earlier binary obstruction deck-action calculation was invalid; the corrected
 quotient + deck-verified certificates are used, and the supersession is recorded in the capability
 so Sextant cannot consume the stale result.
+
+## Integration fixes (29 Dec 2026)
+
+1. `compareObservations` — no shared probes now returns `incomparable` (never `differ`); agreement
+   on incomplete probes never establishes identity.
+2. `verify_binary_obstruction.py` — the Q assertion was silently skipped (Q is a list, the old
+   `if isinstance(Q, dict) else True` short-circuited to True). Now computes the 12×210 array's
+   rank (=12) and kernel (=198) independently via sympy.

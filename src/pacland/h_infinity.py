@@ -80,7 +80,10 @@ def compareObservations(a, b):
     if not isinstance(a, dict) or not isinstance(b, dict):
         return dict(_ctx(proof_status="unknown"), equal="unknown")
     shared = set(a.get("probes", {})) & set(b.get("probes", {}))
-    agree = shared and all(a["probes"][k] == b["probes"][k] for k in shared)
+    if not shared:
+        return dict(_ctx(proof_status="unknown"), equal="incomparable", shared_probes=[],
+                    note="no shared probes — observations are incomparable, never reported as different")
+    agree = all(a["probes"][k] == b["probes"][k] for k in shared)
     return dict(_ctx(proof_status="observed"), equal=("agree-on-shared" if agree else "differ"),
                 shared_probes=sorted(shared),
                 note="agreement on incomplete probes does not imply equality in H")
