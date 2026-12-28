@@ -338,6 +338,9 @@ def run(task, payload):
     if task=="incidence":
         from .h_incidence import recover_tetrahedral_incidence
         return recover_tetrahedral_incidence(payload["subset_ranks"], payload.get("edges"))
+    if task=="tensor-stabilizer":
+        from .h_tensor_stabilizer import stabilizer_of_cubic_tensor
+        return stabilizer_of_cubic_tensor(payload["tensor"])
     from .h_gate import gate
     handlers = {"gate":gate,"order":order,"identify":identify,"solve":solve,"choose":choose,"boolean":boolean}
     if task in handlers:
