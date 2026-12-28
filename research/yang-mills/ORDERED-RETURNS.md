@@ -133,3 +133,41 @@ Also check the existing WordDecay route: a common exponential rate
 on a total family of individual words at arbitrarily late times
 can avoid mixed estimates; a single three-reading diagonal test
 cannot. No new physical gap or Lean verification is claimed here.
+
+## Prefer the existing word endpoint (28 December, continuation)
+
+Read QM/WordDecay.lean and QM/WilsonReturns.lean at this branch.
+The exact existing endpoint is spectrum_of_ordered_word_readings:
+for every w and delta>0 choose n before the ordered limits, and require
+A(w,L,k,n)<=delta*q^n eventually L then k. A is a DROP, not a return.
+Dense linear span suffices. The common q must be strictly between 0 and 1.
+No mixed-word inequality or shared shift label is required. The proof
+uses shifted_lower, vanish_of_small_readings and decay_on_span.
+If the preparation limit is needed use WilsonReturns.triple_limit or
+spectrum_iff_ordered_bands, preserving j,p,k order. Do not drop j.
+
+Paper alternative to avoid equal-time contact: for any fixed positive
+buffer b, use v_b(w)=exp(-b H)v(w) in the actual actor. Its linear span
+is dense if the original span is dense: the bounded self-adjoint
+exp(-b H) has zero kernel by the spectral theorem, hence dense range,
+and continuity maps the original dense span densely into that range.
+For common b across actors, buffered drops are integrals
+exp(-2b E) exp(-n tau E)(1-exp(-tau E)) d mu_w(E).
+If b is an integer multiple of tau, these are exactly original
+positive-lag drops at n+2b/tau. No new operator or vacuum is chosen.
+For a lattice ratio measure use z^(2b/tau) d nu for integer b/tau,
+so all moments are shifted positive moments and mass is the original
+positive-lag return. Require convergence and integrability at those
+lags, and verify actual source geometry. This is not an assertion
+that the external separated-test theorem already applies to every
+word; that must be checked, including the point-preparation limit.
+
+This removes zero-time contact from the target endpoint if the
+positive-lag identification is available. It does not remove the
+physical exponential estimate. In particular inverse-square bounds
+cannot supply the small reading condition: for D_n=(n+1)^(-2),
+D_n/q^n has a strictly positive infimum for each 0<q<1.
+Prioritize a fixed positive buffer and one-word source-dependent
+estimate before pursuing mixed Gram or all-offset inequalities.
+No new Lean declaration is needed for the existing endpoint; the
+buffer argument and its application are not kernel-checked here.
