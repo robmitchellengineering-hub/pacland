@@ -91,3 +91,15 @@ Also preserved (PR #822 negative control): **529 of 576 selected integral transp
 comparisons fail**, and the nonidentity selected representatives fail binary cubic-stabiliser
 preservation — a *failure of the selected representatives*, **not** proof that no coherent corrected
 action exists.
+
+## Dispatcher-tail blocker (item 1, concrete condition)
+
+The integral deck gluing script and its data have **drifted**:
+- `scripts/h-reconstruction/audit-dec23/lift_gluing.py::load(i)` reads `gluing-{i}.json` with keys
+  `M`, `B`, `sizes`, and calls `load(-1)` at import (so it is not importable as-is).
+- The actual files are `gluing-witness-{0,8}.json` with keys `target`, `U` (no `M`/`B`/`sizes`).
+
+Exposing "integral deck gluing" as a callable op requires the research session to reconcile the
+script with the current data (what is the integral gluing *result* — the HNF transport, the Smith
+factors, or the deck-action compatibility?) before a wrapper is meaningful. The 1024-element S4
+quotient (relational-geometry §69–71) is likewise in the master doc, not a standalone script.
