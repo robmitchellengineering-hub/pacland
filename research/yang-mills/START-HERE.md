@@ -1,3 +1,12 @@
+# MANDATORY USER OBJECTIVE — READ FIRST (29 December 2026)
+Deliver ONE unconditional, unambiguous integrated proof and paper satisfying the Yang–Mills Millennium problem for EVERY compact simple gauge group G, with existence and positive physical mass gap on the SAME nontrivial continuum theory. This supersedes all exploratory priorities below.
+
+Before new research reconcile latest branches, Tower Index, Proof Map, reverse audit and Sextant registry; inspect exact theorem types and dependencies of ALL existing gap proofs and both OpenAI and native existence routes. Select shortest viable completion route using actual evidence. Use Sextant and H to discharge actual missing hypotheses, not generate unrelated criteria. SU(2) is a control only; SU(N) alone is insufficient. W denotes observable words, not gauge group coverage.
+
+Every round must close a necessary hypothesis, establish a required connection, or eliminate a genuinely incorrect route with evidence. No repeated equivalent spectral criteria, speculative roadmap accumulation, or isolated local calculations without a named dependency on final theorem. Record exact theorem, hypothesis discharged, remaining obligations, verification status and commit. If no obligation closed, say so plainly. Do not claim Lean verification without replay. Preserve other sessions' work; coordinate via PR811 and this checkpoint. Final deliverable is the completed integrated proof, not research notes.
+
+---
+
 # Start here for the Yang–Mills paper
 
 Read the checkpoint below on every restart and after a context reset. Update it **in place** on the working branch. Keep proof details in the source files and the [paper plan](ONE-HIERARCHY-PAPER-PLAN-DEC29.md). Older handoffs are history. If a newer commit changes the position, check its actual statement and update this checkpoint first.
