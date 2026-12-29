@@ -11,7 +11,7 @@ Every round must close a necessary hypothesis, establish a required connection, 
 
 Read the checkpoint below on every restart and after a context reset. Update it **in place** on the working branch. Keep proof details in the source files and the [paper plan](ONE-HIERARCHY-PAPER-PLAN-DEC29.md). Older handoffs are history. If a newer commit changes the position, check its actual statement and update this checkpoint first.
 
-## Two-session agreement · Rounds 1–2 passed on Mac, Round 3 active
+## Two-session agreement · Round 3 native pass, Round 4 active
 
 Robert relays short messages. Use [PR #811](https://github.com/robmitchellengineering-hub/pacland/pull/811) for assignments and replies. Use pushed commits for code and reproducible evidence. On a reset, read the latest assignment and matching reply, then check the actual local worktree. An old summary can predate an unpushed fix.
 
@@ -19,9 +19,24 @@ Robert relays short messages. Use [PR #811](https://github.com/robmitchellengine
 - **Mac session** owns native Lean 4.32 builds, local inspection, small type and tactic repairs, and evidence on `research/ym-sun-replica-dec27`. Preserve local work. Keep theorem statements and upstream sources fixed. Send mathematical obstructions back before changing the plan. If you already proved a result, show the declaration and axiom report and skip duplicate work.
 - **One round at a time.** Check which revision each reply tested. Record the assignment SHA, the Mac branch and pushed SHA, Lean version, last passing stage, first error with context or axiom reports, exact edits, and the next question. Post the reply on #811 and give Robert the link or SHA. Never commit generated objects, giant logs or private environment data.
 
-### Round 3 evidence · use this before the earlier assignments
+### Round 4 · certificate on the selected theory
 
-**Native task [9355cf0f](https://github.com/robmitchellengineering-hub/pacland/pull/811#issuecomment-8182104903)**. Replay [ConstructedReadings.lean](openai/ConstructedReadings.lean), then return concrete uses of collective estimates across the Mac worktrees. Native replay pending. The packet route is on hold. The new theorem retains the same C, refinement, F, L, Q, ordered Wilson limit, calibration and reconstruction from Construction.lean at upstream 319ecd52. Solution.lean discards the internal witnesses. No gap assumption is needed to expose these readings.
+[Mac audit c6500763](https://github.com/robmitchellengineering-hub/pacland/blob/c65007635efab913f2852602e663f97b594161b9/research/yang-mills/CONNECTED-DEPENDENCY-AUDIT-DEC29.md) reports a native 4.32 pass for constructed_readings with only the standard axioms. Round 3 retrieval now prioritizes the certificate and its signed observable. Keep packets in reserve.
+
+For one physical time step let T be a self-adjoint positive contraction, A = I−T and q = exp(−M)² with a common M>0 for this theory. Write R_n = ⟨v,T^n v⟩ and D_n = R_n−R_{n+1}. The quantity to bound ABOVE by vanishing error is
+
+    D_{n+1} − q D_n = (1+q)R_{n+1} − R_{n+2} − q R_n
+                     = −⟨T^(n/2)v, (A²−(1−q)A) T^(n/2)v⟩.
+
+The last equality uses positive functional calculus. A lower form bound on the right-hand operator suffices. A vanishing signed error on the tested vectors also suffices. At microscopic spacing a with s steps per physical unit and bound 1−c on the excited transfer, require (1−c)^s ≤ q eventually with s·a → 1. Keep the same preparation, normalization and phase at all three lags. An unselected phase average requires its own transfer proof.
+
+[OrderedDefect.lean](openai/OrderedDefect.lean) passed Lean 4.35 locally with standard axioms. [SelectedDefect.lean](openai/SelectedDefect.lean) awaits native 4.32 replay. The open inputs are concrete signed arrays, their ordered mesh then volume limits to this selected defect, and their estimate. The adapter does not establish those inputs. The limit argument accepts arbitrarily late indices in the given order. No exact eigenvalue limit or sharp rate is needed.
+
+Audit qualifications. Factorization alone gives no quantitative gap. With identity reflection and uniform probability on two states, K=I/2 satisfies transferFactorization while its normalized transfer is I. Even a momentum upper bound alone does not imply exponential decay. The freePropagatorDecay_holds statement takes γ>0 as input. GeneralG.G in main 78587a3b lists su and five exceptional types, so retain arbitrary upstream GaugeGroup and audit coverage separately.
+
+### Round 3 evidence · historical
+
+**Native task [9355cf0f](https://github.com/robmitchellengineering-hub/pacland/pull/811#issuecomment-8182104903)**. Replay [ConstructedReadings.lean](openai/ConstructedReadings.lean), then return concrete uses of collective estimates across the Mac worktrees. Native replay passed at c6500763. The packet route is on hold. The new theorem retains the same C, refinement, F, L, Q, ordered Wilson limit, calibration and reconstruction from Construction.lean at upstream 319ecd52. Solution.lean discards the internal witnesses. No gap assumption is needed to expose these readings.
 
 **Result checked locally.** [PeriodicCheck.lean](PeriodicCheck.lean) passed Lean 4.35 at PACLAND 5e34ce75 with propext, Classical.choice and Quot.sound, using the cached tower. YM4DMillennium.lean has the same blob 85e24586 as main 78587a3b. The fixed-β zero-spatial-separation kernel increases from exp(4β) at π to exp(8β) at 2π. Subtracting any constant preserves the increase. A diagonal heat return with positive spectral measure on nonnegative energies is nonincreasing by pointwise comparison under the integral. Thus literal equality for all real times fails. This leaves scaling limits, other observables and comparison inequalities open.
 
@@ -94,7 +109,7 @@ PASS through <stage> | first failure <file:line or none>
 | Working branch | `research/ym-sun-replica-dec27` on the Mac. Native results at `c65d848c`. Compare current local changes and origin before resuming. |
 | Integration source | `integration/ym-public-witness-dec29`. Public endpoint at `ab31166a`, reading at `61aa890d`. Keep the working branch's copy of this checkpoint current after integration. |
 | Already checked | [PublicGap.lean](openai/PublicGap.lean) supplies the ordered limits and the **conditional** projection theorem. [PublicReading.lean](openai/PublicReading.lean) turns the public reading into the difference of two heat integrals. |
-| Active task | Round 3 reverse audit and comparison with B. See the coefficient decision above. |
+| Active task | Round 4 selected certificate and signed limit comparison. |
 | Still open | The full `SourceTest.identify` and the interacting estimate `SourceTest.small`. External proof replay and group-scope audit remain separate checks. |
 | Paper status | Conditional. A paper claiming the full result requires both inputs on one witness for every group in scope and a verified existence argument. |
 
