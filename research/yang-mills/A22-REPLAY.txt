@@ -1,0 +1,29 @@
+29 December 2026 | Public interface and mathematical reductions
+Upstream YM 319ecd5274241200b27bb5b143a59133fd670ea6
+Compiled in order with matching mathlib and current directory on LEAN_PATH
+PublicTheory PublicWilson ChallengeSpec PublicGap PhaseSelector
+A22Target A22Bump A22Packets A22Diagonal
+Command for each module    lean -j 3 -o "$m.olean" "$m.lean"
+Exit code 0 for each. New modules and axiom reports follow.
+
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+56a005855ea17e0b0958f73ec801ae140b0a1679
+44586cf0573122c1c19dad51775b3120531d4910014b7d8fd825f3923f457975  A22Target.lean
+'YangMills.Pacland.identify_of_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.Pacland.sourceOfApprox' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.Pacland.relative_of_budgets' depends on axioms: [propext, Classical.choice, Quot.sound]
+04fb12d1bae2c46642e2dc831104daf205c6558026b3d663e5e29572ee77413b  A22Bump.lean
+'YangMills.Pacland.point_terms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.Pacland.separated_points' depends on axioms: [propext, Classical.choice, Quot.sound]
+0622c625d7c6f046b7894084d6ad847c7a37d1a8e029c8d3ffe0ba3d98732629  A22Packets.lean
+'YangMills.Pacland.budget_of_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.Pacland.term_of_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.Pacland.realize_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.Pacland.samples_of_packets' depends on axioms: [propext, Classical.choice, Quot.sound]
+6e1a0a1f0f8b84ea0ae24ef7ca6e2f8a9184d4ee385348206c2ffa9a2af308b1  A22Diagonal.lean
+'YangMills.Pacland.preparation_schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.Pacland.relative_from_preparations' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Native A1Native, A1Public, A2Phase, A22Native and the full construction were
+outside this replay. The additional source hashes and bash syntax of
+run_a22_cached.sh passed. Native execution remains with the Mac session.

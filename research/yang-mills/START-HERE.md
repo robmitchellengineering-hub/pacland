@@ -2,7 +2,7 @@
 
 Read the checkpoint below on every restart and after a context reset. Update it **in place** on the working branch. Keep proof details in the source files and the [paper plan](ONE-HIERARCHY-PAPER-PLAN-DEC29.md). Older handoffs are history. If a newer commit changes the position, check its actual statement and update this checkpoint first.
 
-## Two-session agreement · Round 1
+## Two-session agreement · Round 1 running, Round 2 staged
 
 Robert relays short messages. Use [PR #811](https://github.com/robmitchellengineering-hub/pacland/pull/811) for assignments and replies. Use pushed commits for code and reproducible evidence. On a reset, read the latest assignment and matching reply, then check the actual local worktree. An old summary can predate an unpushed fix.
 
@@ -10,7 +10,32 @@ Robert relays short messages. Use [PR #811](https://github.com/robmitchellengine
 - **Mac session** owns native Lean 4.32 builds, local inspection, small type and tactic repairs, and evidence on `research/ym-sun-replica-dec27`. Preserve local work. Keep theorem statements and upstream sources fixed. Send mathematical obstructions back before changing the plan. If you already proved a result, show the declaration and axiom report and skip duplicate work.
 - **One round at a time.** Check which revision each reply tested. Record the assignment SHA, the Mac branch and pushed SHA, Lean version, last passing stage, first error with context or axiom reports, exact edits, and the next question. Post the reply on #811 and give Robert the link or SHA. Never commit generated objects, giant logs or private environment data.
 
-### Mac task now
+### Current Mac task
+
+**Leave the existing build and watcher on `0adf4fc3` alone.** The Mac reported memory kills during concurrent Lake builds. No native theorem failure has been reported. Wait for both processes to exit. Return the Round 1 result first. Check any running or completed local job before a restart.
+
+[Round 2](openai/A22Target.lean) adds a typed A2.2 target and conditional reductions. [Public replay](A22-REPLAY.txt) covers four new modules. [Native draft](openai/A22Native.lean) connects them to the selected theory. After a successful Round 1, integrate any local fixes into a fresh extension copy first, then run the cached script **once**, only when idle. Use the Round 2 SHA on #811. The script calls no Lake build and compiles extensions serially with one worker. If an import is missing, report its name.
+
+```bash
+set -eo pipefail
+git fetch origin integration/ym-public-witness-dec29
+rev=$(git rev-parse FETCH_HEAD)
+echo "$rev"
+work=$(mktemp -d)
+git archive "$rev" research/yang-mills/openai | tar -x -C "$work"
+submission=/Users/mac/Documents/ym-openai/submissions/openai-20261028/submission
+# If Round 1 needed fixes, apply the verified extension edits in this copy first.
+bash "$work/research/yang-mills/openai/run_a22_cached.sh" "$submission" 2>&1 | tee "$work/round2.log"
+```
+
+### Round 1 diagnostic guide
+
+- `A1Native.actor_pair` uses the symmetry of the complex equality before taking the real part. If inference stalls, give `x` type `(L.actors i).operators.H` and pass `(X := L.actors i) (V := L.chambers i)` to `bHeat`. Keep `tick` with its explicit real coercion. The upstream calls in `YM/EveryPhase/Decay.lean` use these same links and cores.
+- At `hierarchy_pair`, isolate `(hierarchy F Q).theory.energyMomentum.diagonal` and the public fields vector first. Use `change` to expose `F.action.momentum.diagonal (((YangMills.fieldsOf F.action).vector w).1)`, then `YangMills.vector_eq F.action w`. Check clock equality by reduction. Keep `L.baseR.symm` inside scalar `congrArg`. If necessary annotate `A : YM.Boundary.Wightman S`.
+- At lag zero, use `word_pair`, `momentum.at_pair MeasurableSet.univ` and `momentum.all`, as in `YM/EveryPhase/Light.lean`. If needed set `letI : IsFiniteMeasure (A.momentum.diagonal x) := A.momentum.finite x` locally and expand `Measure.real`. At positive lag use `uniform_heat L [(1,w)]` with strict positivity. For the singleton use `stands_cons`, `one_smul` then simplify the empty operator, as in `YM/EveryPhase/Vacuum.lean`.
+- For phase instances try explicit types `IsProbabilityMeasure F.α.space.μ` and `F.α.space.μ.IsOpenPosMeasure` from `F.phase.phase.decomposition`. Preserve the actual measure. These are candidate repairs in case of a diagnostic. No speculative edits to the active replay.
+
+### Round 1 recovery only, after checking no job is running
 
 From the PACLAND worktree, test the assignment in a fresh disposable copy of the extension files. This leaves pending edits and branch history untouched. If the assignment names a SHA, use that revision after fetching. In a Bash shell run
 
@@ -18,7 +43,7 @@ From the PACLAND worktree, test the assignment in a fresh disposable copy of the
 set -eo pipefail
 git status --short --branch
 git fetch origin integration/ym-public-witness-dec29
-rev=$(git rev-parse FETCH_HEAD)
+rev=0adf4fc3fc12d98a554995116a0a7964dd731c28
 echo "Assignment $rev"
 testdir=$(mktemp -d)
 git archive "$rev" research/yang-mills/openai | tar -x -C "$testdir"
@@ -41,7 +66,7 @@ PASS through <stage> | first failure <file:line or none>
 | Item | Current state |
 |---|---|
 | Goal | For each compact simple group, construct one nontrivial continuum theory and exclude a positive energy interval on that very theory. |
-| Working branch | `research/ym-sun-replica-dec27` on the Mac. Last observed upstream base `9d239fb6`. Compare current local changes and origin before resuming. |
+| Working branch | `research/ym-sun-replica-dec27` on the Mac. Last observed upstream base `0adf4fc3`. Compare current local changes and origin before resuming. |
 | Integration source | `integration/ym-public-witness-dec29`. Public endpoint at `ab31166a`, reading at `61aa890d`. Keep the working branch's copy of this checkpoint current after integration. |
 | Already checked | [PublicGap.lean](openai/PublicGap.lean) supplies the ordered limits and the **conditional** projection theorem. [PublicReading.lean](openai/PublicReading.lean) turns the public reading into the difference of two heat integrals. |
 | Active task | Run the supplied A1 and A2 candidates. [PhaseSelector.lean](openai/PhaseSelector.lean) passed independently on Lean 4.35. Native 4.32 replay pending. |
@@ -85,13 +110,25 @@ $$
 
 For continuous f, the normalized integral of the **whole** signed pair against this weight tends to f(a). The denominator is positive at every j. The error is bounded by the oscillation of f on the shrinking ball. See [the generic Lean replay](PHASE-SELECTOR-REPLAY.txt). Using a single common weight preserves the cancellation.
 
-**A2.2. Open mathematical step for the math session.** Construct actual lists xs(j) from the Wilson algebra so that for some e(j) tending to zero,
+**A2.2. Exact interface, construction pending.** In [A22Target.lean](openai/A22Target.lean) the argument is `xs : Samples T`, meaning `Word T → ℕ → ℕ → List (Term C)` for the one public family C. The predicate `RelativeApprox T f xs` quantifies over w and n before choosing the error sequence. The native specialization `A22For F L Q xs` takes `f = phaseDrop F L` and `T = hierarchy F Q`. `SampleSmall T xs order M` binds B to that same xs. Construct actual lists xs(j) from the Wilson algebra so that for some e(j) tending to zero,
 
 $$
 \left|D_j\,\mathrm{averaged}(T,\mathrm{xs}(j))-\int t_j^2 f\,d\mu\right|\le e(j)D_j.
 $$
 
-This sufficient condition feeds `identify_of_relative_error`. Absolute error tending to zero alone can fail after division by a shrinking D. Test whether the slot characters separate points using `YM/Phase/Mixture.lean` (`Spread.algebra`, `Out.onto`, `Out.weak`, `receives`). First approximate the amplitude t by finite star polynomials. Then prove that the products with the reflected, shifted preparation can be realized by separated tests with all coefficients and normalization tracked. A product of ground-compressed operators needs a projection or limiting argument between factors. Character separation alone supplies no such identity. Track any induced costs in B.
+This sufficient condition feeds `identify_of_relative_error`. Absolute error tending to zero alone can fail after division by a shrinking D. The proposed selector construction uses `YM/Phase/Mixture.lean` (`Spread.algebra`, `Out.onto`, `Out.weak`, `receives`). First approximate the amplitude t by finite star polynomials. Then prove that the products with the reflected, shifted preparation can be realized by separated tests with all coefficients and normalization tracked. A product of ground-compressed operators needs a projection or limiting argument between factors. Character separation alone supplies no such identity. Track any induced costs in B.
+
+### A2.2 construction for the math session
+
+**Keep the signed heat pair visible.** A scalar fit could build the desired mean into a coefficient. That would leave B completely unsupported. The following is a derivation plan. The named public lemmas passed Lean 4.35. The native glue and the packet construction need separate verification.
+
+1. For fixed w and n at a, approximate `(L.J a) x` in norm by finite sums of `(L.chambers a).GNS.plant` on positive-time words. Use `GNS.whole`. Use the same coefficients at n and n+1. For any fixed preparation, `atBirth` and `GNS.measure` give the quadratic form as a finite sum of whole reflected words with right leg shifted by `travel`. Include conjugation on the left. The reflected and future legs are separated even at zero. Boundedness of each fixed heat operator gives convergence of these quadratic forms at a.
+2. Each such signed sum u_l varies continuously in the phase by `YM.OS.Cluster.track`, `F.phase.phase.chosen` and `decomposition.weak`. [A22Diagonal.lean](openai/A22Diagonal.lean) proves `preparation_schedule`. For each j take the greatest l ≤ j with normalized selector mean within 1/(l+1) of u_l(a), defaulting to zero. Every fixed l eventually qualifies. Hence m(j) tends to infinity and the selected means approach the physical reading. No uniform preparation rate in the phase is needed. `relative_from_preparations` supplies the original relative-error interface when the Wilson errors against those normalized means vanish.
+3. Approximate the weight t_j²/D_j separately by a polynomial in slot characters, to uniform accuracy 1/((j+1)(1+‖u_m‖∞)). This gives normalized product error at most 1/(j+1). For separation, equality on all whole-word M implies equality on all generators by `Ground.spots`, on the star algebra by the homomorphism laws, then on its closure by `Out.values`. Use `Out.onto` for injectivity. Replace adjoints using `Ground.star_mem`. Formalize the Stone–Weierstrass step. Keep the lag in the last reflected block of each monomial.
+4. **The product limit already exists upstream.** In `YM/Ground/Moments.lean`, `Ground.arcs F.α.unselected F.phase.phase.still F.room.kernel q hline` gives eventual distinctness and convergence of the translated combined word to the ground matrix element of `starU`. For the r-th block choose time displacement r·m. Use `decomposition.ground` to identify this matrix element with the integral of the character product. This is a large-separation limit. Multiplication of expectations at finite separation is unjustified.
+5. [A22Bump.lean](openai/A22Bump.lean) proves `separated_points` and `point_terms` on the public test type. They use normalized smooth bumps chosen from x and the separated locus before specifying the kernel. For each finite separated word use `S.smooth_read F.room.kernel.smooth` and `S.at_project` as in `HierarchyBridge.wilsonLimit`. The native draft `train_term` combines these steps.
+6. [A22Packets.lean](openai/A22Packets.lean) chooses finite separations and then bump indices, accumulates signed sums and preserves a term-by-term origin relation. Two routes are available. A direct `PacketBudget` for the true numerator feeds `native_samples`. Alternatively, use the slower preparation schedule above, apply `realize_list` to the prepared packets with normalized tolerance 1/(j+1), then apply `relative_from_preparations`. The latter route need not meet the direct 1/(j+1) rate against the true reading.
+7. Keep the coefficient cost, separation, bump radius and chosen preparation for B. Existence of some approximating lists does not bound those costs. The checked `sourceOfApprox` still requires an estimate for exactly the chosen lists.
 
 **Measurement controls.** Approximate the selected state by positive-time preparations. Use the selector on the entire reflected pair and turn the lag difference into finite lists of separated Wilson tests. See [the source guide for pages 13–17](https://github.com/robmitchellengineering-hub/pacland/blob/a46922f4e12c5f1dd30d227b6fdb65dee105d6a4/docs/INTEGRATED-PAPER-SOURCES.md). Check the vacuum word, a nonzero centered insertion and a mixed word with its adjoint. The public Wilson limit gives an average over phases. Prove why the outer preparation limit recovers the selected one.
 
