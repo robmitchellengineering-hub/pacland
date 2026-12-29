@@ -135,3 +135,20 @@ Sextant reports 75 claims green at `994c3789`; the following are independently c
 3. **Real matrices for composition-defect tool:** PR #822 archive `docs/research/prime-observations/marking-glue.json` (blob fb7d3468f315b2a76ca17bbca5c9beec6a1429f7), key `integral.transports`: 24 records with `permutation`, `matrix`, `block_residues`. 529 nonidentity defects using p(q(i)). For positive control use PR #824 at `65fb02f5409ef6ecfaa6bb5bdf55eb415553ec83`, `docs/research/prime-observations/coherent-deck-section.json` key `generators`: close the three transpositions as in `scripts/h-reconstruction/verify_coherent_deck_section.py`; 24 matrices, zero nonidentity defects, 384/384 deck laws. The older representatives and coherent section are distinct. Both fail general nonidentity binary cubic stabilizer preservation; the coherent group's normalizer intersection is precisely the 16 deck actions. Tensor-constrained coherent correction remains assigned to H research.
 
 Sextant can now complete the two operations from these source-pinned contracts. Do not claim the class-2 quotient detects the third-order commutator or confuse the integral semidirect product with its binary quotient namesake.
+
+## Resolution status of the two outstanding obligations (29 Dec, verified)
+
+1. **Bockstein quotient action — RESOLVED (proven negative + replacement).** The archived S4 quotient
+   section (H-INFINITY-BINARY-S4-LIFTS.json) cannot be induced by any stabilizer-normalizing integral
+   transporter for any of its 23 nonidentity permutations (proven via the fixed-subgroup condition
+   M·F(H) = F(p(H))). A replacement coherent quotient-level S4 action on Q exists and passes all 1608
+   covariance checks + 576 products + 384 deck relations. Claim `h-bockstein-fixed-section` (FORCED,
+   80 claims), replay `verify_bockstein_fixed_section.py`.
+2. **Tensor-preserving corrections — STILL OPEN.** The replacement is a QUOTIENT-LEVEL candidate only:
+   it has NOT been lifted to a normalizer of S in GL(35,F2), nor to an integral cubic-tensor transporter.
+   No tensor-preserving coherent integral action is established. This is the next genuinely unresolved
+   structural obstruction (owned by the research session).
+
+Joint-test consequence: the two corrections do NOT yet compose into a single integral+tensor object,
+because obligation 1 is unresolved. The integral deck gluing (prime2-integral-marking) and the
+quotient-level Bockstein replacement are independent; there is no combined certificate yet.
