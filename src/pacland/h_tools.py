@@ -376,6 +376,9 @@ def run(task, payload):
         if "word" in payload:
             return readings(payload["word"])
         return {"residual_m_over_gcd12": residual_ambiguity(payload.get("modulus", 8))}
+    if task=="observation-capacity":
+        from .h_observation_capacity import h_joint_kernel_b_image
+        return h_joint_kernel_b_image()
     from .h_gate import gate
     handlers = {"gate":gate,"order":order,"identify":identify,"solve":solve,"choose":choose,"boolean":boolean}
     if task in handlers:
