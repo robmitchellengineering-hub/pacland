@@ -135,3 +135,27 @@ Uniform-support conditional mutual information in bits, conditioning on 17,19,23
 Independent JS enumeration of all signed integer vectors of squared norm 7429 (half of original shell vectors), projective reductions at 17,19,23. Reproduced T=240,J=672. Auxiliary tag modulo m is orbit of vector mod m under multiplication by units of Z/m, canonicalized by lexicographic minimum of coordinate strings. For each tag retain all generating lifts, form pair projections within tag, join and union across tags. Results (moduli: labels, extras, missing): 2:3,120,0; 4:6,24,0; 8:24,0,0; 16:72,0,0; 32:168,0,0; 5:15,0,0; 2+5:30,0,0; 4+5:54,0,0; 8+5:132,0,0. Mod8 suffices on this shell, mod4 fails. Tags are supplied from lifts (oracle/extra observation), not inferred from pair tables. No universal claim; compare existing active branches and test held-out windows. 
 Matched-pair maximum entropy: initialize uniform on J, iterative proportional fitting sequentially scales AB,AC,BC marginals to uniform T targets. 101 sweeps, maximum absolute marginal error 8.459778017e-13. Approx entropy 9.04567995348 bits, false mass 0.469530508637; uniform T entropy log2(240)=7.90689059561; gap approx 1.13878935788 bits. This is numerical IPF, not exact optimality certificate. Pair probability constraints do not recover true support in this experiment. 
 Next: replay across windows with primitive vectors and consistent tag definitions, compare label capacity and oracle vs independent measurements; persist executable script and exact certificates. No full repository test or Lean verification; calculations executed independently. 
+
+## 18. Execution — dyadic transfer across 18 historical windows
+Independent JS enumeration of same-parity signed vectors on first admissible shell among multiples 1..5 of prime product; exclude zero reductions; divide vector by coordinate gcd for auxiliary tags; normalize modulo m by unit orbit. Join pair projections within each common tag and union. All true triples retained by construction. Results below: window, T, J, extras at 2/4/8/16/32, 5, 3+5, 4+5, 8+5.
+|window|T|J|2|4|8|16|32|5|3+5|4+5|8+5|
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+|3,5,7|48|96|48|24|0|0|0|0|0|0|0|
+|5,7,11|96|120|24|24|0|0|0|0|0|0|0|
+|7,11,13|96|192|96|0|0|0|0|0|0|0|0|
+|11,13,17|576|2208|1632|1056|192|0|0|384|0|72|0|
+|13,17,19|288|1440|1152|240|0|0|0|0|0|0|0|
+|17,19,23|240|672|120|24|0|0|0|0|0|0|0|
+|19,23,29|480|3144|2664|144|0|0|0|48|0|0|0|
+|23,29,31|384|1176|24|24|0|0|0|0|0|0|0|
+|29,31,37|672|3120|2448|264|0|0|0|192|96|48|0|
+|31,37,41|576|2640|2064|168|0|0|0|0|0|0|0|
+|37,41,43|768|2856|2088|192|24|0|0|96|0|0|0|
+|41,43,47|912|6744|744|144|0|0|0|48|0|0|0|
+|43,47,53|1440|13392|11952|936|48|0|0|96|0|0|0|
+|47,53,59|1728|19824|18096|1608|288|24|0|360|0|24|0|
+|53,59,61|528|1200|672|72|0|0|0|24|0|0|0|
+|59,61,67|2208|24360|4200|1056|48|0|0|264|0|0|0|
+|61,67,71|2784|25440|22656|3048|408|0|0|192|0|0|0|
+|67,71,73|5664|122040|32136|10848|648|0|0|1632|48|24|0|
+Success counts 2:0,4:1,8:11,16:17,32:18,8+5:18. Exact monotonicity: unit-orbit reduction from m' to m for m|m' implies every fine tag class lies within a coarse tag class; hence fine-tag join subset of coarse-tag join, and both contain T. This proves nonincreasing false counts, not eventual success at a universal precision. Auxiliary tags are extra lift observations, not inferred from pair tables. Windows overlap and are historical benchmarks, not independent held-out data. 8+5 is equivalent to unit orbit mod40 by CRT, not evidence of unique prime5 synergy without capacity-matched controls. Next: test new windows and compare tag counts/entropy, mod 3,7, odd composite controls; persist replay script. No Lean/full repo test. 
