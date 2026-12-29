@@ -1,0 +1,41 @@
+{
+  "source": "c25406ce",
+  "mapColumns": [
+    3,
+    7,
+    3,
+    7,
+    3,
+    7,
+    3,
+    4,
+    1,
+    0,
+    2,
+    14,
+    5,
+    10,
+    4,
+    10
+  ],
+  "allEvaluationFactorChecks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "JAnnihilated": true,
+  "statement": "Modulo U, beta(a,b)=a_4 M(b). M surjective by rank-12 evaluation at 8; ker M=J by dimension. Hence right quotient W/J canonically isomorphic to S/L and its induced action is forced to equal A."
+}
