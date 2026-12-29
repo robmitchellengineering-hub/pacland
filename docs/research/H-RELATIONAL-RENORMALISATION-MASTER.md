@@ -504,3 +504,12 @@ Use UT4(F2), order64, nilpotency class3, six bits in order E12,E23,E34,E13,E24,E
 - The five-marking one-face replay matched the stored JSON. Shell replay confirmed the original 432 false joins and failures of mod 8 on larger windows. Replays used fetched sources, without a full package build or PR merge.
 
 Next test the exact ambiguity count in the existing planner, then compare with greedy and exhaustive controls on blinded cases. A false forced verdict fails the test. Defer geometric and further prime searches until they have a distinct prediction and a specified baseline.
+
+**UPDATE (29 Dec, branch `research/h-unification-discovery-dec29`, PR #823):** the "single UT₄ map" question above is now settled — see
+[H-FINITE-BANK-AMBIGUITY-DEC29.md](H-FINITE-BANK-AMBIGUITY-DEC29.md). UT₄(F₂) does **not** determine B mod 8: exactly
+`B(ker UT₄(F₂)) = ⟨4⟩`, so its residual is `2^(r-2)` (same as the complete class-2 family) despite class 3. Contrast the
+class-3 dihedral D₁₆, which reaches `⟨8⟩ = 2^(r-3)`. **Nilpotency class does not fix detection capacity; the specific quotient
+does.** Explicit witnesses `h=g₅g₆g₅g₁₆` (A=id, B=2, `h²=w₄`), `w₄` (B=4, killed by A and UT₄), `z₃` (B=8). Exact certificate:
+`scripts/h-reconstruction/finite_bank_ambiguity.py`. Two further facts recorded there: ρ has infinite image (irrational generator
+rotation angles), and the joint S₃ image has size ≥ 50000 — so the full-bank question {A,ρ,S₃,UT₄} (⟨4⟩ vs ⟨8⟩) is a non-finite
+computation, left as a precise obstruction.
