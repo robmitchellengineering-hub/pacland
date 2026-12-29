@@ -55,3 +55,16 @@ These are the research frontier, not integration work. Do not close them by assu
 1. Phase 3 tail: expose the 1024-element S4 quotient, the 384-state marking decoder, and the integral deck gluing as explicit dispatcher ops (their logic exists in the research scripts).
 2. Close the S4-deck-transport coherence question (construct or falsify a coherent action).
 3. Determine which class-≥3 finite 2-group detects the third-order witness beyond UT4(F₂).
+
+## Dispatcher-tail locations (next session, item 1)
+
+The remaining ops to expose as callable dispatcher entries (scripts exist, not yet wired):
+- 1024-element S4 quotient + ten-bit normal form: relational-geometry master §69–71; logic in
+  `scripts/h-reconstruction/results/deck-prime-bridge/` (the multiplication tensor / commutator
+  Fourier tensors).
+- 384-state marking decoder: `scripts/h-reconstruction/results/deck-prime-bridge/marking_obstruction.py`
+  (`operational(g, d)` computes the S4-invariant square/commutator signature over the deck fibres).
+- integral deck gluing: `scripts/h-reconstruction/audit-dec23/gluing/gluing.py`,
+  `scripts/h-reconstruction/audit-dec23/lift_gluing.py` (`load(i)`).
+Each needs a thin module wrapper that accepts new inputs (a presentation + deck images), not a
+canned demo, plus an independent replay and a negative control.
