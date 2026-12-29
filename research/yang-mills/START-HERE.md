@@ -11,13 +11,27 @@ Every round must close a necessary hypothesis, establish a required connection, 
 
 Read the checkpoint below on every restart and after a context reset. Update it **in place** on the working branch. Keep proof details in the source files and the [paper plan](ONE-HIERARCHY-PAPER-PLAN-DEC29.md). Older handoffs are history. If a newer commit changes the position, check its actual statement and update this checkpoint first.
 
-## Two-session agreement · Round 5 phase transfer
+## Two-session agreement · Round 6 common preparations
 
 Robert relays short messages. Use [PR #811](https://github.com/robmitchellengineering-hub/pacland/pull/811) for assignments and replies. Use pushed commits for code and reproducible evidence. On a reset, read the latest assignment and matching reply, then check the actual local worktree. An old summary can predate an unpushed fix.
 
 - **Math session** owns the argument, exact statements, source comparison, proof drafts and decisions about new mathematical assumptions on `integration/ym-public-witness-dec29`. It reviews the first failure and supplies the next patch.
 - **Mac session** owns native Lean 4.32 builds, local inspection, small type and tactic repairs, and evidence on `research/ym-sun-replica-dec27`. Preserve local work. Keep theorem statements and upstream sources fixed. Send mathematical obstructions back before changing the plan. If you already proved a result, show the declaration and axiom report and skip duplicate work.
 - **One round at a time.** Check which revision each reply tested. Record the assignment SHA, the Mac branch and pushed SHA, Lean version, last passing stage, first error with context or axiom reports, exact edits, and the next question. Post the reply on #811 and give Robert the link or SHA. Never commit generated objects, giant logs or private environment data.
+
+### Round 6 · actual common-preparation Wilson identity
+
+The Mac branch remains at c6500763 when checked. Do not redo the audit. [PlantBarycenter.lean](openai/PlantBarycenter.lean) is a native draft from the actual upstream source 319ecd52. Replay after A22Native. No new abstract criterion.
+
+For fixed future words u_a and coefficients c_a, use V_i = ∑_a c_a plant_i(u_a), identical words and coefficients in every phase. For each physical time t≥0 the mixed matrix element is exactly the ensemble expectation of
+
+    W_ab(t) = reflect(u_a) ++ travel(u_b,t).
+
+This follows from Chamber.atBirth and GNS.measure. Word.twoSides ensures distinctness even at t=0. OS.Cluster.track and decomposition.weak give continuity. Resolution.barycenter (as also used in EveryPhase.Extension and EveryPhase.Pages) identifies its phase mean with S.expect(W_ab(t)), on the actual unselected table S of F. The unselected chamber F.α.room has exactly this return. Expand the finite quadratic sum with coefficients conjugate(c_a)c_b. Each pair expectation is approximated by wordTerm_limit (already Mac-verified); no Ground.arcs train or selector normalization is needed.
+
+For a three-return defect with q in (0,1), the three coefficients for each pair are (−q,1+q,−1) times conjugate(c_a)c_b at lags n,n+1,n+2. Use the same fixed preparation and the existing separated bump for each reflected word. Preserve the signed sum and term origins when applying ordered, then send the bump radius to zero. The interaction estimate must survive those limits for every common preparation. The point expectation identity by itself gives no estimate. Do not interchange bump and ordered lattice limits without justification.
+
+At the selected phase use GNS.whole (dense range of stems), EveryPhase.reaches (onto J), and the attachment isometry. For any actor vector approximate its J-image by fixed finite plants, apply phase transfer to each such preparation, then pass by boundedness of the heat operators at each fixed lag. To apply PhaseConvex to chamber vectors prove HeatShape via the spectral measure of a preimage under J, using bHeat_pair plus Attachment.acts.scale; that preimage is only a proof of pointwise shape and need not be measurable or common across phases. Continuity of the actual common preparation is supplied by plantPair_cont. The only new analytic input sought is a positive physical contraction estimate on these explicit unselected chamber returns.
 
 ### Round 5 · unweighted phase mean suffices under the heat hypotheses
 
@@ -119,7 +133,7 @@ PASS through <stage> | first failure <file:line or none>
 | Working branch | `research/ym-sun-replica-dec27` on the Mac. Native results at `c65d848c`. Compare current local changes and origin before resuming. |
 | Integration source | `integration/ym-public-witness-dec29`. Public endpoint at `ab31166a`, reading at `61aa890d`. Keep the working branch's copy of this checkpoint current after integration. |
 | Already checked | [PublicGap.lean](openai/PublicGap.lean) supplies the ordered limits and the **conditional** projection theorem. [PublicReading.lean](openai/PublicReading.lean) turns the public reading into the difference of two heat integrals. |
-| Active task | Round 5 mean signed estimate and native phase transfer. |
+| Active task | Round 6 common-preparation identity and signed interacting estimate. |
 | Still open | The full `SourceTest.identify` and the interacting estimate `SourceTest.small`. External proof replay and group-scope audit remain separate checks. |
 | Paper status | Conditional. A paper claiming the full result requires both inputs on one witness for every group in scope and a verified existence argument. |
 
