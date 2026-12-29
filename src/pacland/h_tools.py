@@ -247,6 +247,15 @@ def run(task, payload):
     if task in PRIME_DEMOS:
         from .h_primes import run as prime_run
         return prime_run(task, payload)
+    if task=="prime2-marking":
+        from .h_marking_glue import quotient_report
+        return quotient_report(**payload)
+    if task=="prime2-marking-decode":
+        from .h_marking_glue import decode_marking
+        return decode_marking(**payload)
+    if task=="prime2-integral-marking":
+        from .h_marking_glue import integral_report
+        return integral_report(**payload)
     if task=="prime2-lattice":
         from .h_two_adic_lattice import deck_report
         return deck_report(**payload)
@@ -416,6 +425,9 @@ def spectrum_demo(task):
 
 DEMOS = {
     **PRIME_DEMOS,
+    "prime2-marking":{},
+    "prime2-marking-decode":{"bits":[0,0,0,0,0,0,0,0,0]},
+    "prime2-integral-marking":{"permutation":[1,0,2,3]},
     "prime2-lattice":{"precision":8},
     "prime2-augmentation":{"generators":[[[-1,0],[0,1]],[[1,0],[0,-1]]],"precision":4},
     "prime2-decode":{"bits":[1,0,1,0]},
