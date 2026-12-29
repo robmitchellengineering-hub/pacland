@@ -19,9 +19,26 @@ Robert relays short messages. Use [PR #811](https://github.com/robmitchellengine
 - **Mac session** owns native Lean 4.32 builds, local inspection, small type and tactic repairs, and evidence on `research/ym-sun-replica-dec27`. Preserve local work. Keep theorem statements and upstream sources fixed. Send mathematical obstructions back before changing the plan. If you already proved a result, show the declaration and axiom report and skip duplicate work.
 - **One round at a time.** Check which revision each reply tested. Record the assignment SHA, the Mac branch and pushed SHA, Lean version, last passing stage, first error with context or axiom reports, exact edits, and the next question. Post the reply on #811 and give Robert the link or SHA. Never commit generated objects, giant logs or private environment data.
 
+### Native verification results · 29 Dec (Rounds 1–2 PASS, Lean 4.32.0, x86_64-apple-darwin24.6.0)
+
+Round 1 (tested `0adf4fc3`) and Round 2 (tested `7074717c`) both passed the full native replay. All declarations carry axioms `[propext, Classical.choice, Quot.sound]` — **zero `sorryAx`**. Working branch `research/ym-sun-replica-dec27` @ `1e32b753` (A2Phase fix `5ea63a5e` rebased onto integration `98af531e`).
+
+- **A1** (`A1Native`/`A1Public`): `actor_pair`, `selected_pair`, `hierarchy_pair`, `heat_on_selected`, `reading_on_selected`.
+- **A2.1** (`PhaseSelector`): `selectMean_transfer`, `tent_mass`, `selectMean_limit`.
+- **A2.2 reductions** (`A22Target/Bump/Packets/Diagonal/Native`): `identify_of_approx`, `sourceOfApprox`, `relative_of_budgets`, `point_terms`, `separated_points`, `budget_of_profile`, `term_of_limits`, `realize_list`, `samples_of_packets`, `preparation_schedule`, `relative_from_preparations`, `native_identify`, `train_term`, `wordTerm_limit`, `native_samples`.
+- **A2Phase** (native, after fix): `phaseReturn_cont`, `selected_limit`, `identify_of_relative_error`.
+
+The only elaboration fix was in `A2Phase.lean` (zero-lag `(tick 0 : ℝ) = 0` coercion, positive-lag `EveryPhase.operator` disambiguation). No statement changed.
+
 ### Current Mac task
 
-**Leave the existing build and watcher on `0adf4fc3` alone.** The Mac reported memory kills during concurrent Lake builds. No native theorem failure has been reported. Wait for both processes to exit. Return the Round 1 result first. Check any running or completed local job before a restart.
+**A2.2 construction reduces to one step.** `native_samples` shows the sample function `xs` and `SourceTest.identify` follow from `PacketBudget` — the single remaining input: construct `packets w n j : List (Train C.book)` (finite trains = character-product words with coefficients carrying `1/D_j`) such that the Stone–Weierstrass approximation
+
+    |(packets w n j).map trainValue).sum * selectorMass j − numerator nativeData w n j| ≤ (1/(j+1)) · selectorMass j
+
+holds eventually in `j`. All other seven construction steps are already native-verified (`train_term` via `Ground.arcs`, `wordTerm_limit`, `point_terms`/`separated_points`, `realize_list`/`samples_of_packets`, `preparation_schedule`). Construct `packets`; do not hide coefficient/normalization/separation costs.
+
+**Selector-free route.** `QM.WordDecay.spectrum_of_ordered_word_readings` (in `pacland-proof/PaclandProof/QM/WordDecay.lean` at pinned `a46922f4`, removed from the current tree) is a self-contained direct criterion: dense word span + self-adjoint `0≤T≤1` + ordered finite-Wilson decay `∀δ ∃n ∀ᶠL ∀ᶠk A ≤ δ qⁿ` ⟹ `spectrum T ⊆ [0,q] ∪ {1}`. It bypasses the packet selector entirely; the remaining input is the same interacting estimate B plus `hd` (W1 density), `hs` (heat contraction). Formalize the connection before abandoning the A2 architecture.
 
 [Round 2](openai/A22Target.lean) adds a typed A2.2 target and conditional reductions. [Public replay](A22-REPLAY.txt) covers four new modules. [Native draft](openai/A22Native.lean) connects them to the selected theory. After a successful Round 1, integrate any local fixes into a fresh extension copy first, then run the cached script **once**, only when idle. Use the Round 2 SHA on #811. The script calls no Lake build and compiles extensions serially with one worker. If an import is missing, report its name.
 
