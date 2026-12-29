@@ -179,3 +179,14 @@ Exhaustive decoder control: all 18*24=432 possible AC pairs, 240 genuine each ex
 
 ## 24. Execution — remove exact norm, retain bound and auxiliary direction
 For each of 240 genuine primitive directions norm²7429, decode from 17 and23 projective points by centered CRT scalar enumeration as section22. Keep canonical sign, primitive gcd1, norm²<=7429, not exact norm. Baseline total 1920 candidates across 240 inputs (mean8, max9), zero unique. Filter by supplied projective direction of true vector modulo2: all 240 inputs unique, total240, max1. Same result separately for mod4,8,16,5,19 and combinations 2+5,4+5,8+5. No exact norm used in decoder, but bound equals target shell norm and supplied tags from actual direction; no general uniqueness claim or inference from pair tables. Parity alone suffices here under different information model than pair join (where mod2 fails); 5 and19 also suffice, so no unique dyadic mechanism inferred. Next test larger bounds, independent windows and actual measurement availability, compare exact capacity. Independent JS computation, no Lean/full repo tests or standalone replay.
+
+## 25. Execution — uncertainty expansion and adaptive precision
+Same 240 target directions, supplied projective observations 17,23 plus auxiliary tags. Remove exact norm; primitive canonical lifts with norm²<=B. Enumerate CRT centered representatives plus translations 391*(i,j,k), each in {-1,0,1}; exhaustive for B<=118864 since sqrt(B)<345 and centered coordinates <=195. Unique counts out of240:
+|B/7429|none|2|4|8|16|32|5|2+5|4+5|8+5|
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+|1|0|240|240|240|240|240|240|240|240|240|
+|2|0|0|240|240|240|240|240|240|240|240|
+|4|0|0|48|240|240|240|96|240|240|240|
+|8|0|0|0|192|240|240|0|240|240|240|
+|16|0|0|0|0|240|240|0|96|240|240|
+Minimum uniform dyadic modulus 2,4,8,16,16 respectively. Adaptive stopping: refine supplied tags until exactly one candidate; zero means inconsistent observations/model, multiple means unresolved. Nested candidate sets retain true vector if bound and measurements correct. At 8x bound mod10 succeeds all while mod8 succeeds192; not capacity matched, no unique prime5 synergy claim. General sufficient separation for target norm² N and candidates norm²<=B: if combined modulus M>sqrt(N B), cross product vanishes; with 17,23 and dyadic modulus16, M=6256, while sqrt(7429*118864)=29716, so observed success stronger than sufficient bound. No new windows, standalone replay, Lean or full repo tests. Next prioritize independent windows and executable replay rather than repeated original-shell experiments.
