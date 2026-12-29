@@ -28,7 +28,16 @@ theorem phaseReturn_cont (w : List (S.Union × YangMills.TestFunction)) (n : ℕ
       rfl
     change (inner ℂ x x).re = ∫ k, boltz (tick 0) k ∂A.momentum.diagonal x
     rw [← hm]
-    simp [boltz, tick, integral_const]
+    have ht : (tick 0 : ℝ) = 0 := by
+      change (↑(0 : ℕ) : ℝ) = 0
+      norm_num
+    have hb : ∀ k : E4, boltz (tick 0) k = (1 : ℝ) := by
+      intro k
+      unfold boltz
+      rw [ht]
+      simp
+    simp_rw [hb]
+    simp [Measure.real, integral_const]
   | succ m =>
     have hp : 0 < tick (m+1) := by
       change (0 : ℝ) < ((m+1 : ℕ) : ℝ)
@@ -38,7 +47,7 @@ theorem phaseReturn_cont (w : List (S.Union × YangMills.TestFunction)) (n : ℕ
     intro i
     have hw : stands (L.actors i).operators [(1,w)] = (L.actors i).operators.vector w := by
       rw [stands_cons, one_smul]
-      simp [stands, operator]
+      simp only [stands, EveryPhase.operator, LinearMap.zero_apply, ZeroMemClass.coe_zero, add_zero]
     simp only [Function.comp_apply, hw, phaseReturn]
 
 theorem phaseDrop_cont (w : List (S.Union × YangMills.TestFunction)) (n : ℕ) :
