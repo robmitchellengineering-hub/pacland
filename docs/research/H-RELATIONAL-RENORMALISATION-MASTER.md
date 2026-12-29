@@ -190,3 +190,12 @@ Same 240 target directions, supplied projective observations 17,23 plus auxiliar
 |8|0|0|0|192|240|240|0|240|240|240|
 |16|0|0|0|0|240|240|0|96|240|240|
 Minimum uniform dyadic modulus 2,4,8,16,16 respectively. Adaptive stopping: refine supplied tags until exactly one candidate; zero means inconsistent observations/model, multiple means unresolved. Nested candidate sets retain true vector if bound and measurements correct. At 8x bound mod10 succeeds all while mod8 succeeds192; not capacity matched, no unique prime5 synergy claim. General sufficient separation for target norm² N and candidates norm²<=B: if combined modulus M>sqrt(N B), cross product vanishes; with 17,23 and dyadic modulus16, M=6256, while sqrt(7429*118864)=29716, so observed success stronger than sufficient bound. No new windows, standalone replay, Lean or full repo tests. Next prioritize independent windows and executable replay rather than repeated original-shell experiments.
+
+## 26. Execution — new windows beyond historical benchmark
+Enumerate sorted nonnegative coordinate shapes, permutations and signs, first admissible same-parity shell multiples1..5; exclude zero prime reductions, divide gcd. Normalize projective directions by first unit coordinate. Deduplicate by triple retaining one generating lift per triple (IMPORTANT protocol difference from all-lift tagging in section18; replay retaining all lifts required before asserting identical protocol). Join pair projections per auxiliary tag. Results:
+|window|norm²|T|J|extras mod8|mod16|mod32|8+5|
+|---|---:|---:|---:|---:|---:|---:|---:|
+|73,79,83|1914644|5760|101184|480|0|0|0|
+|79,83,89|2334292|1728|7488|0|0|0|0|
+|83,89,97|716539|2352|15360|144|48|0|0|
+Total 9840 genuine triples, 114192 false untagged combinations. All retained by construction. New windows not used in earlier benchmark, but overlapping primes and same shell model, not independent random samples. Mod32 and8+5 pass these three under representative-lift protocol. Need verify all-lift protocol and possible multiplicity, zero-coordinate sign coverage (first coordinate zero sign of second/third both enumerated), standalone replay, capacity matched controls. No Lean/full repo tests. 
