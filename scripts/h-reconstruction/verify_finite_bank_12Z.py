@@ -83,9 +83,9 @@ for images in s3_maps():
     if perm_value(t, images): detect_t += 1
     if perm_value(W, images): detect_W += 1
 assert valid == 2316, valid
-assert detect_t > 0, detect_t            # t is detected by some S3 map (nontrivial)
+assert detect_t == 768, detect_t        # index-0 presentation: 768 of 2316 detect t (index -1 gives 858)
 assert detect_W == 0, detect_W           # W is killed by EVERY S3 map (in the full kernel)
-print(f"S3: {valid} valid, {detect_t} detect t, {detect_W} detect W (note: directive cites 858 for a different counting convention; the decisive fact is detect_W = 0)")
+print(f"S3: {valid} valid, {detect_t} detect t, {detect_W} detect W (index 0)")
 
 # the 12Z theorem regression: B(K) = 12Z -> residual m/gcd(m,12); powers of 2 -> 2^(r-2)
 for m in (4, 8, 16, 32, 64, 128, 256):
