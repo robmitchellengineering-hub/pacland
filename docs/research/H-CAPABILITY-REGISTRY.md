@@ -157,3 +157,19 @@ Verified (independent replay):
 Remaining (the directive's open items): the two counterexample windows (29,31,37) and (67,71,73)
 that auxiliary directions mod 3/5 do not eliminate; the general global-compatibility engine
 (four-prime and higher-order systems); the infinite extension. These are next, not done.
+
+## Pell arithmetic model (relational-geometry branch, commit 12b2ad91)
+
+Verified (exact enumeration, verify_pell_arithmetic.py, claim h-pell-arithmetic FORCED, 64 claims):
+- Hilbert recurrence a_n = 7a_{n-1} - 7a_{n-2} + a_{n-3} -> [1,7,42,246,1435,8365,48756,284172,…];
+  corrects the archived arithmetic errors 48762 / 284144.
+- lambda = 3+2sqrt2 is the root of x^2 - 6x + 1 (the quadratic factor of the Hilbert denominator
+  (1-t)(1-6t+t^2)); Pell a_n = [1,3,17,99,577,…] = M_n/2 where M_n = alpha^n + beta^n is the
+  kernel-checked Lucas sequence in BinaryMixedLie.lean (alpha,beta = 3 +/- 2sqrt2).
+- T=[[3,4],[2,3]], U=[[3,2],[4,3]] generate the full SL2(Fp) at p=5,17,19,23 (order p(p^2-1)),
+  and a subgroup of order 2^(3r-4) mod 2^r for r=2..6.
+
+Lean target: the all-scale theorem |<T,U>| mod 2^r = 2^(3r-4) (the §90 three-direction repeated
+squaring proof) + the SL2(Fp) generation at the four primes — connected to the existing
+BinaryMixedLie.lean alpha/beta. This is a concrete arithmetic-geometric model, NOT an established
+representation of the actual H presentation.
