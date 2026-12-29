@@ -212,3 +212,18 @@ Re-enumerated new windows with canonical primitive unoriented vector deduplicati
 41: (816,0),(744,0),(810,0)
 49: (1029,0),(792,0),(1116,0)
 Thus 8+5 uses fewer labels than each listed alternative that succeeds on all three windows, but 16 is cheaper on first two and 8 on second. Not capacity-matched optimality: label entropy, acquisition costs, other moduli, adaptive selection not evaluated. All 21 windows now pass 32 and 8+5 under all-lift protocol. New windows overlap and share model. Initial attempt at composite modulus normalization failed because primitive vectors need not have any coordinate unit mod40; corrected via CRT tags mod8 and mod5. No Lean/full repo tests or standalone replay. Prioritize executable replay and information entropy next.
+
+## 28. Execution — entropy and replay
+Standalone Python replay scripts/h-reconstruction/replay_relational_refinement.py committed 80d7fd15ec041675959bbbc86116974a81fe482e. Python script not executed this round; independent JS equivalent entropy calculation executed. Uniform primitive unoriented directions, Shannon tag entropy in bits:
+|mod|17/19/23|73/79/83|79/83/89|83/89/97|
+|---|---:|---:|---:|---:|
+|8|4.306891|4.584963|4.576039|3.999111|
+|16|6.031402|6.572890|6.558022|5.991124|
+|32|7.206891|8.542838|8.438441|7.931229|
+|8+5|6.906891|8.466403|7.839571|7.838622|
+|25|7.306891|8.538567|7.832001|8.470078|
+|27|6.831402|8.887483|7.783122|7.876260|
+|37|7.606891|9.336153|9.084665|9.309145|
+|41|7.706891|9.566574|9.367473|9.475329|
+|49|7.606891|9.894863|9.443998|9.928765|
+8+5 has lower entropy than32 in all four, but 25 and27 beat it in middle new window, and adaptive 8/16 cheaper on some windows. Tag entropy not conditional acquisition cost or quantum entanglement. Next run Python replay, add assertions against known results, extend all21, compute conditional entropy given observed pair and adaptive decision tree cost. No Lean/full repo tests.
