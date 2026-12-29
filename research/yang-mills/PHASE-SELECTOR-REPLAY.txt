@@ -1,0 +1,16 @@
+PACLAND continuum phase selector · 29 December 2026
+Replayed against mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+Command with PACLAND Lean and its mathlib on LEAN_PATH
+lean -j 3 -o PhaseSelector.olean PhaseSelector.lean
+Exit code 0
+
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+ef729f5cb01ebe7ced93cd72439a46035e011dc54c3792ac940ae68f56a677ac  PhaseSelector.lean
+'YangMills.Pacland.selectMean_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.Pacland.tent_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.Pacland.selectMean_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Scope
+The abstract selector mass, limit and transfer of a relative error bound.
+Native A1, the native A2 specialization, finite Wilson realizability and
+the interacting estimate are outside this replay.

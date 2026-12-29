@@ -2,15 +2,49 @@
 
 Read the checkpoint below on every restart and after a context reset. Update it **in place** on the working branch. Keep proof details in the source files and the [paper plan](ONE-HIERARCHY-PAPER-PLAN-DEC29.md). Older handoffs are history. If a newer commit changes the position, check its actual statement and update this checkpoint first.
 
+## Two-session agreement · Round 1
+
+Robert relays short messages. Use [PR #811](https://github.com/robmitchellengineering-hub/pacland/pull/811) for assignments and replies. Use pushed commits for code and reproducible evidence. On a reset, read the latest assignment and matching reply, then check the actual local worktree. An old summary can predate an unpushed fix.
+
+- **Math session** owns the argument, exact statements, source comparison, proof drafts and decisions about new mathematical assumptions on `integration/ym-public-witness-dec29`. It reviews the first failure and supplies the next patch.
+- **Mac session** owns native Lean 4.32 builds, local inspection, small type and tactic repairs, and evidence on `research/ym-sun-replica-dec27`. Preserve local work. Keep theorem statements and upstream sources fixed. Send mathematical obstructions back before changing the plan. If you already proved a result, show the declaration and axiom report and skip duplicate work.
+- **One round at a time.** Check which revision each reply tested. Record the assignment SHA, the Mac branch and pushed SHA, Lean version, last passing stage, first error with context or axiom reports, exact edits, and the next question. Post the reply on #811 and give Robert the link or SHA. Never commit generated objects, giant logs or private environment data.
+
+### Mac task now
+
+From the PACLAND worktree, test the assignment in a fresh disposable copy of the extension files. This leaves pending edits and branch history untouched. If the assignment names a SHA, use that revision after fetching. In a Bash shell run
+
+```bash
+set -eo pipefail
+git status --short --branch
+git fetch origin integration/ym-public-witness-dec29
+rev=$(git rev-parse FETCH_HEAD)
+echo "Assignment $rev"
+testdir=$(mktemp -d)
+git archive "$rev" research/yang-mills/openai | tar -x -C "$testdir"
+submission=/Users/mac/Documents/ym-openai/submissions/openai-20261028/submission
+echo "Log directory $testdir"
+bash "$testdir/research/yang-mills/openai/run_a1.sh" "$submission" all 2>&1 | tee "$testdir/round1.log"
+```
+
+The [runner](openai/run_a1.sh) checks key hashes, builds the required Lake modules, and tests the raw native identity first. It then runs the public adapter, followed by the selector and phase specialization. It stops on the first failure. If dependencies are already building, reuse that build before starting another. A missing dependency is a build report. A failed elaboration needs the first goal and expected and actual types. For fixes in the disposable copy, diff against the tested revision and save the patch on the working branch before cleanup. Integrate verified modules without overwriting newer work. Confirm the branch head after pushing.
+
+```text
+ROUND 1 | tested <assignment SHA> | Mac <branch>@<pushed SHA> | Lean <version>
+PASS through <stage> | first failure <file:line or none>
+<axiom output or first complete diagnostic, including expected and actual terms>
+<patch or evidence path> | <one question for the math session>
+```
+
 ## Live checkpoint · 29 December 2026
 
 | Item | Current state |
 |---|---|
 | Goal | For each compact simple group, construct one nontrivial continuum theory and exclude a positive energy interval on that very theory. |
 | Working branch | `research/ym-sun-replica-dec27` on the Mac. Last observed upstream base `9d239fb6`. Compare current local changes and origin before resuming. |
-| Integration source | `integration/ym-public-witness-dec29`. Public endpoint at `ab31166a`. Keep the working branch's copy of this checkpoint current after integration. |
+| Integration source | `integration/ym-public-witness-dec29`. Public endpoint at `ab31166a`, reading at `61aa890d`. Keep the working branch's copy of this checkpoint current after integration. |
 | Already checked | [PublicGap.lean](openai/PublicGap.lean) supplies the ordered limits and the **conditional** projection theorem. [PublicReading.lean](openai/PublicReading.lean) turns the public reading into the difference of two heat integrals. |
-| Active task | **A1 below.** Identify those two integrals with the selected actor's heat returns. Then construct the signed Wilson tests. |
+| Active task | Run the supplied A1 and A2 candidates. [PhaseSelector.lean](openai/PhaseSelector.lean) passed independently on Lean 4.35. Native 4.32 replay pending. |
 | Still open | The full `SourceTest.identify` and the interacting estimate `SourceTest.small`. External proof replay and group-scope audit remain separate checks. |
 | Paper status | Conditional. A paper claiming the full result requires both inputs on one witness for every group in scope and a verified existence argument. |
 
@@ -31,18 +65,35 @@ Check untracked files from status as well. If this is the first integration, bri
 
 ## A. Identify the measured return
 
-**A1. Do this next.** In a separate extension module using the [native external project](https://github.com/yang-mills-group/YM/tree/319ecd5274241200b27bb5b143a59133fd670ea6/submissions/openai-20261028/submission), follow `Solution.lean` through `YangMills.constructed`. Retain the actual `F, L, Q`, family and extraction. Set `T = hierarchy F Q` and `i = F.α.atPoint`. First prove the following identity for a single arbitrary word and lag, in the project's actual types.
+**A1. Proof supplied for native checking.** In [A1Native.lean](openai/A1Native.lean), `L.J i` maps the actor Hilbert space to the chamber Hilbert space. The upstream heat operator is `J.adjoint.comp ((V.flow.E s).comp J)`. The calculation is already in `YM.EveryPhase.bHeat_pair`. Use it at `x = (L.actors i).operators.vector w`, with `L.links i` and `L.cores i`, then take the real part. The key transport is
 
-```text
-heatReturn T w n =
-  Re ⟪x, YM.EveryPhase.bHeat (L.J i) n x⟫
+```lean
+congrArg (fun A => actorMoment A w n) L.baseR.symm
 ```
 
-Here n is coerced to nonnegative real time. Transport the word vector x to the actor at i using `L.baseR`. Start with `#check` on `YangMills.vector_eq` and `YM.EveryPhase.bHeat_pair`. Inspect `HierarchyBridge.lean` for the definition of T and `PublicView.lean` for the diagonal measure. Use `L.links i` and `L.cores i` from `YM/EveryPhase/Pack.lean` as inputs to `bHeat_pair` in `YM/EveryPhase/Projection.lean`. Specialize at n and n+1, then use `reading_eq_heat_sub`. Prove this in the native project by adapting only the small public extension if needed. Keep the pinned external sources unchanged.
+This changes the actor inside a real-valued function. All dependent vectors stay in their native spaces. `YangMills.vector_eq` identifies the public vector, while the time coordinate and diagonal measure agree by definition. [A1Public.lean](openai/A1Public.lean) subtracts the two lags. Use the same `F,L,Q` from `YangMills.constructed` before `Solution.lean` discards the additional witnesses. The [pinned native project](https://github.com/yang-mills-group/YM/tree/319ecd5274241200b27bb5b143a59133fd670ea6/submissions/openai-20261028/submission) uses Lean 4.32.
 
-**Done when** the word, measure, time unit and actor agree in a checked statement or a complete auditable derivation. If Lean fails, save the exact expected and actual types plus the minimal failing command. A source citation alone leaves the formal step open.
+**A1 passes** when `hierarchy_pair`, `heat_on_selected` and `reading_on_selected` compile with the stated types and their axiom reports have been reviewed. Preserve the arbitrary word, both lags including zero, actual selected point and physical unit.
 
-**A2. Construct the measurements.** Approximate the selected state by positive-time preparations. Use the selector on the entire reflected pair and turn the lag difference into finite lists of separated Wilson tests. See [the source guide for pages 13–17](https://github.com/robmitchellengineering-hub/pacland/blob/a46922f4e12c5f1dd30d227b6fdb65dee105d6a4/docs/INTEGRATED-PAPER-SOURCES.md). Check the vacuum word, a nonzero centered insertion and a mixed word with its adjoint. The public Wilson limit gives an average over phases. Prove why the outer preparation limit recovers the selected one.
+**A2.1. Continuum selector.** [A2Phase.lean](openai/A2Phase.lean) is the native candidate. For positive lag use `uniform_heat` on the singleton polynomial `[(1,w)]`. At zero use `word_pair` and total spectral mass. The phase law is a full-support probability measure by `F.phase.phase.decomposition`. Let a be the selected point. Put
+
+$$
+t_j(i)=\max(0,1/(j+1)-d(i,a)),\qquad
+D_j=\int t_j^2\,d\mu,\qquad
+f(i)=R_i(w,n)-R_i(w,n+1).
+$$
+
+For continuous f, the normalized integral of the **whole** signed pair against this weight tends to f(a). The denominator is positive at every j. The error is bounded by the oscillation of f on the shrinking ball. See [the generic Lean replay](PHASE-SELECTOR-REPLAY.txt). Using a single common weight preserves the cancellation.
+
+**A2.2. Open mathematical step for the math session.** Construct actual lists xs(j) from the Wilson algebra so that for some e(j) tending to zero,
+
+$$
+\left|D_j\,\mathrm{averaged}(T,\mathrm{xs}(j))-\int t_j^2 f\,d\mu\right|\le e(j)D_j.
+$$
+
+This sufficient condition feeds `identify_of_relative_error`. Absolute error tending to zero alone can fail after division by a shrinking D. Test whether the slot characters separate points using `YM/Phase/Mixture.lean` (`Spread.algebra`, `Out.onto`, `Out.weak`, `receives`). First approximate the amplitude t by finite star polynomials. Then prove that the products with the reflected, shifted preparation can be realized by separated tests with all coefficients and normalization tracked. A product of ground-compressed operators needs a projection or limiting argument between factors. Character separation alone supplies no such identity. Track any induced costs in B.
+
+**Measurement controls.** Approximate the selected state by positive-time preparations. Use the selector on the entire reflected pair and turn the lag difference into finite lists of separated Wilson tests. See [the source guide for pages 13–17](https://github.com/robmitchellengineering-hub/pacland/blob/a46922f4e12c5f1dd30d227b6fdb65dee105d6a4/docs/INTEGRATED-PAPER-SOURCES.md). Check the vacuum word, a nonzero centered insertion and a mixed word with its adjoint. The public Wilson limit gives an average over phases. Prove why the outer preparation limit recovers the selected one.
 
 **Done when** there is an explicit `samples w n j` prescription and a proof of `SourceTest.identify` for the whole required family. Keep the sample formula independent of the unknown target reading. Passing three controls is useful evidence only.
 
