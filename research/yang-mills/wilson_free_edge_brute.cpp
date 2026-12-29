@@ -1,0 +1,5 @@
+// Exhaustive independent enumeration; masks use the Python face/edge convention.
+#include <iostream>
+#include <bit>
+#include <cstdint>
+int main(){ unsigned ms[]={8405056,69633,4456704,8651776,2184,139272,290,532,8421504,1056800,4719104,1180160,4227104,1089,273,552,2101312,1052688,2163712,1114368,1154,2105472,278529,2116,557064,73730,8914944,2230272,540676,294914,135172,4210704}; unsigned ad[]={349521,370082,678484,699048,5264149,5284650,10509381,10529930,5570867,5898812,10814659,11143372,3346517,3350698,13385813,13402282,3224835,3291660,12895491,13158924,1258288,2309312,5030704,9227456}; unsigned mark=5; unsigned a[25]={},b[25]={}; for(unsigned s=0;s<(1u<<24);++s){if((s&mark)!=mark)continue;bool ok=true;for(auto x:ms)if(std::popcount(s&x)==1){ok=false;break;}if(!ok)continue;auto k=std::popcount(s);++a[k];unsigned seen=1u<<0;while(1){auto z=seen;for(int j=0;j<24;++j)if(seen&(1u<<j))z|=ad[j]&s;if(z==seen)break;seen=z;}if(seen==s)++b[k];}for(int i=0;i<25;++i)if(a[i])std::cout<<i<<" "<<a[i]<<" "<<b[i]<<"\n";}

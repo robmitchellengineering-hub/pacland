@@ -1,0 +1,140 @@
+[
+  {
+    "beta_trace_coefficient": "1/100",
+    "K": 80,
+    "partition": [
+      "1.000300042503854418",
+      "1.000300042503854419"
+    ],
+    "mean_trace": [
+      "0.009999833343749055",
+      "0.009999833343749056"
+    ],
+    "opposite_face_covariance": [
+      "0.000000000624895843",
+      "0.000000000624895844"
+    ],
+    "cov_over_beta4": [
+      "0.062489584374912468",
+      "0.062489584374912469"
+    ],
+    "all_15_inactive_complement_cases_exact": true,
+    "convolution_equals_spin_sum": true,
+    "polynomial_covariance_equals_spin_variance": true
+  },
+  {
+    "beta_trace_coefficient": "1/10",
+    "K": 80,
+    "partition": [
+      "1.030428879523085102",
+      "1.030428879523085103"
+    ],
+    "mean_trace": [
+      "0.099834365627509855",
+      "0.099834365627509856"
+    ],
+    "opposite_face_covariance": [
+      "0.000006146866317694",
+      "0.000006146866317695"
+    ],
+    "cov_over_beta4": [
+      "0.061468663176948544",
+      "0.061468663176948545"
+    ],
+    "all_15_inactive_complement_cases_exact": true,
+    "convolution_equals_spin_sum": true,
+    "polynomial_covariance_equals_spin_variance": true
+  },
+  {
+    "beta_trace_coefficient": "1/2",
+    "K": 80,
+    "partition": [
+      "2.087073859663574480",
+      "2.087073859663574481"
+    ],
+    "mean_trace": [
+      "0.481804607576383888",
+      "0.481804607576383889"
+    ],
+    "opposite_face_covariance": [
+      "0.002614624205929533",
+      "0.002614624205929534"
+    ],
+    "cov_over_beta4": [
+      "0.041833987294872539",
+      "0.041833987294872540"
+    ],
+    "all_15_inactive_complement_cases_exact": true,
+    "convolution_equals_spin_sum": true,
+    "polynomial_covariance_equals_spin_variance": true
+  },
+  {
+    "beta_trace_coefficient": "1",
+    "K": 80,
+    "partition": [
+      "16.625264118376483041",
+      "16.625264118376483042"
+    ],
+    "mean_trace": [
+      "0.885666042108660309",
+      "0.885666042108660310"
+    ],
+    "opposite_face_covariance": [
+      "0.014276827867349682",
+      "0.014276827867349683"
+    ],
+    "cov_over_beta4": [
+      "0.014276827867349682",
+      "0.014276827867349683"
+    ],
+    "all_15_inactive_complement_cases_exact": true,
+    "convolution_equals_spin_sum": true,
+    "polynomial_covariance_equals_spin_variance": true
+  },
+  {
+    "beta_trace_coefficient": "2",
+    "K": 80,
+    "partition": [
+      "18082.706706361843650321",
+      "18082.706706361843650322"
+    ],
+    "mean_trace": [
+      "1.376044459320766395",
+      "1.376044459320766396"
+    ],
+    "opposite_face_covariance": [
+      "0.011625759642372106",
+      "0.011625759642372107"
+    ],
+    "cov_over_beta4": [
+      "0.000726609977648256",
+      "0.000726609977648257"
+    ],
+    "all_15_inactive_complement_cases_exact": true,
+    "convolution_equals_spin_sum": true,
+    "polynomial_covariance_equals_spin_variance": true
+  },
+  {
+    "beta_trace_coefficient": "4",
+    "K": 80,
+    "partition": [
+      "2633428855141.163687736680730238",
+      "2633428855141.163687736680730239"
+    ],
+    "mean_trace": [
+      "1.687086238719708183",
+      "1.687086238719708184"
+    ],
+    "opposite_face_covariance": [
+      "0.002819802371768975",
+      "0.002819802371768976"
+    ],
+    "cov_over_beta4": [
+      "0.000011014853014722",
+      "0.000011014853014723"
+    ],
+    "all_15_inactive_complement_cases_exact": true,
+    "convolution_equals_spin_sum": true,
+    "polynomial_covariance_equals_spin_variance": true
+  }
+]

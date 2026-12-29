@@ -11,13 +11,17 @@ Every round must close a necessary hypothesis, establish a required connection, 
 
 Read the checkpoint below on every restart and after a context reset. Update it **in place** on the working branch. Keep proof details in the source files and the [paper plan](ONE-HIERARCHY-PAPER-PLAN-DEC29.md). Older handoffs are history. If a newer commit changes the position, check its actual statement and update this checkpoint first.
 
-## Two-session agreement · Round 6 common preparations
+## Two-session agreement · Round 7 Wilson source cancellation
 
 Robert relays short messages. Use [PR #811](https://github.com/robmitchellengineering-hub/pacland/pull/811) for assignments and replies. Use pushed commits for code and reproducible evidence. On a reset, read the latest assignment and matching reply, then check the actual local worktree. An old summary can predate an unpushed fix.
 
 - **Math session** owns the argument, exact statements, source comparison, proof drafts and decisions about new mathematical assumptions on `integration/ym-public-witness-dec29`. It reviews the first failure and supplies the next patch.
 - **Mac session** owns native Lean 4.32 builds, local inspection, small type and tactic repairs, and evidence on `research/ym-sun-replica-dec27`. Preserve local work. Keep theorem statements and upstream sources fixed. Send mathematical obstructions back before changing the plan. If you already proved a result, show the declaration and axiom report and skip duplicate work.
 - **One round at a time.** Check which revision each reply tested. Record the assignment SHA, the Mac branch and pushed SHA, Lean version, last passing stage, first error with context or axiom reports, exact edits, and the next question. Post the reply on #811 and give Robert the link or SHA. Never commit generated objects, giant logs or private environment data.
+
+### Round 7 · real Wilson source cancellation
+
+[SU2-WILSON-FREE-EDGE-DEC29.md](SU2-WILSON-FREE-EDGE-DEC29.md) records a general compact-group Haar free-edge cancellation proof, a certified true-exponential SU(2) cube mixed covariance calculation, and exact candidate-support counts on a 4D cell. The normalized Möbius coefficient vanishes when an unmarked switched face has a free link outside every source support. This applies to the three-return linear combination once its actual link insertions are traced. For frozen two-face covariance, an active free edge at a marked face also kills the covariance. The exact cube formula uses character convolution and non-Abelian dimension factors. The 4D cell has 2,268 connected no-free-edge candidates out of 2^22 switches (two independent enumeration algorithms agree). These are finite controls and a structural cancellation, not a physical rate. For the actual Wilson family use the pruning before summing size-class weights; the surviving weights and their physical bound remain open. Mac continue previous replay and recover the actual source link incidences and normalized surviving weight estimate. See the proof for limitations.
 
 ### Round 6 · actual common-preparation Wilson identity
 
@@ -133,7 +137,7 @@ PASS through <stage> | first failure <file:line or none>
 | Working branch | `research/ym-sun-replica-dec27` on the Mac. Native results at `c65d848c`. Compare current local changes and origin before resuming. |
 | Integration source | `integration/ym-public-witness-dec29`. Public endpoint at `ab31166a`, reading at `61aa890d`. Keep the working branch's copy of this checkpoint current after integration. |
 | Already checked | [PublicGap.lean](openai/PublicGap.lean) supplies the ordered limits and the **conditional** projection theorem. [PublicReading.lean](openai/PublicReading.lean) turns the public reading into the difference of two heat integrals. |
-| Active task | Round 6 common-preparation identity and signed interacting estimate. |
+| Active task | Round 7 free-edge pruning of the signed interacting source; native rounds 4–6 pending. |
 | Still open | The full `SourceTest.identify` and the interacting estimate `SourceTest.small`. External proof replay and group-scope audit remain separate checks. |
 | Paper status | Conditional. A paper claiming the full result requires both inputs on one witness for every group in scope and a verified existence argument. |
 
