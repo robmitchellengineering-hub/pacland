@@ -199,3 +199,16 @@ Enumerate sorted nonnegative coordinate shapes, permutations and signs, first ad
 |79,83,89|2334292|1728|7488|0|0|0|0|
 |83,89,97|716539|2352|15360|144|48|0|0|
 Total 9840 genuine triples, 114192 false untagged combinations. All retained by construction. New windows not used in earlier benchmark, but overlapping primes and same shell model, not independent random samples. Mod32 and8+5 pass these three under representative-lift protocol. Need verify all-lift protocol and possible multiplicity, zero-coordinate sign coverage (first coordinate zero sign of second/third both enumerated), standalone replay, capacity matched controls. No Lean/full repo tests. 
+
+## 27. Execution — all-lift verification and auxiliary capacity controls
+Re-enumerated new windows with canonical primitive unoriented vector deduplication only, not triple deduplication. Lift counts 5760,1728,2352 equal triple counts respectively, hence representative-lift protocol in section26 loses no directions. Per-tag pair joins computed directly via adjacency intersection. Results (labels, extras) for windows 73/79/83;79/83/89;83/89/97:
+8: (24,480),(24,0),(16,144)
+16: (96,0),(96,0),(64,48)
+32: (384,0),(372,0),(256,0)
+8+5: (360,0),(240,0),(240,0)
+25: (375,0),(250,0),(372,0)
+27: (486,0),(243,0),(243,0)
+37: (666,0),(616,0),(703,0)
+41: (816,0),(744,0),(810,0)
+49: (1029,0),(792,0),(1116,0)
+Thus 8+5 uses fewer labels than each listed alternative that succeeds on all three windows, but 16 is cheaper on first two and 8 on second. Not capacity-matched optimality: label entropy, acquisition costs, other moduli, adaptive selection not evaluated. All 21 windows now pass 32 and 8+5 under all-lift protocol. New windows overlap and share model. Initial attempt at composite modulus normalization failed because primitive vectors need not have any coordinate unit mod40; corrected via CRT tags mod8 and mod5. No Lean/full repo tests or standalone replay. Prioritize executable replay and information entropy next.
