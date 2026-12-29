@@ -260,3 +260,17 @@ Initial pair19,23; CRT coefficients115,323 mod437; translations each -1..1 exhau
 B29716 total9960: 5+char1 9144,240,2; char2 9864,240,2; char3 9960,240,1; char4 9960,240,1; char1+mod2/4/8 each9960,240,1; full17 alone9960,240,1.
 B118864 total81264: 5+char1 19968,96,7; char2 54840,192,4; char3 75120,240,3; char4 81264,240,1; char1+mod2 70704,240,3; char1+mod4 79968,240,2; char1+mod8 81264,240,1; full17 alone44616,240,4.
 Thus 8+5+quadratic projective character17 separates every candidate instance in these bounded sets; full5+full17 also separates all. Character vector includes zero/chart flags; not one bit total. No cost superiority established; need matched capacity, ablation without char17, held-out windows and geometry. No Lean/full repo tests. 
+
+## 35. Execution — ablation and conditional information
+Same 81264 candidate instances as sec34. Uniform over instances (AC weighted by candidate count), entropy H(tag|AC) bits. Results (singleton instances,max fiber,H):
+8+5:81168,2,8.402267151
+8+char17:54552,4,8.037220448
+5+char17:19968,7,7.176661934
+8+5+char17:81264,1,8.403448486
+16+5:81264,1,8.403448486
+5+full17:81264,1,8.403448486
+32:78240,2,8.366236437
+8+7:81264,1,8.403448486
+8+3:75024,2,8.326661717
+8+full17:81264,1,8.403448486.
+8+5 leaves exactly48 doubleton fibers (96 instances). Conditional entropy deficit 96/81264=0.0011813349 bits; char17 resolves all. An adaptive policy could request char17 only on doubletons, with ideal conditional binary outcome cost 0.0011813349 bits/instance, excluding query overhead and raw measurement costs. All injective measurements necessarily have equal conditional entropy under same prior; no special optimality inferred. Alternative8+7 succeeds. Next extract collision pairs and test whether character17 separation has algebraic explanation, compare other cheap binary characters, persist replay. No Lean/full repo tests.
