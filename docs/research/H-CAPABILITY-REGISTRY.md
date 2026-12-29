@@ -173,3 +173,43 @@ Lean target: the all-scale theorem |<T,U>| mod 2^r = 2^(3r-4) (the §90 three-di
 squaring proof) + the SL2(Fp) generation at the four primes — connected to the existing
 BinaryMixedLie.lean alpha/beta. This is a concrete arithmetic-geometric model, NOT an established
 representation of the actual H presentation.
+
+## Determinantal compatibility discovery (29 Dec 2026)
+
+New executable capability: `h demo prime-compatibility` or
+`h prime-compatibility input.json` with `{"primes":[67,71,73],"base_modulus":15}` in the file.
+Claim `h-prime-compatibility`, replay `verify_prime_compatibility.py`.
+See [proof and scope](prime-observations/COMPATIBILITY.md).
+
+- All 23 consecutive odd-prime windows through 101 close with projective
+  labels mod 45. This is a finite transfer result, not a universal law.
+- Mod 15 leaves 96, 48, 120 false tuples at (29,31,37), (67,71,73), (89,97,101).
+  The exact second determinantal divisors at the surviving witness triangles are
+  respectively {30,60}, {15}, {15}. Minimal repairs among multiples of 15 are
+  respectively 45, 30, 30. No genuine tuple is lost.
+- Automatic measurement discovery: enumerate all competing lift witnesses, take
+  gcds of integral minors, select the least modulus extending current precision
+  that divides no surviving obstruction. A CRT label, not a Golden Gate order test.
+- This resolves the two earlier counterexample windows inside their specified
+  shell and adds a third held-out failure of the previous fixed rule.
+  Higher-order engine implementation and the universal object H remain open.
+
+## Higher-order compatibility and adaptive precision (29 Dec 2026)
+
+New operations `h demo prime-higher` and `h demo prime-hierarchy`.
+Claim `h-prime-higher`; replay `verify_prime_higher.py`.
+[Technical proof, controls and scope](prime-observations/HIGHER-COMPATIBILITY.md).
+
+- Four-prime (5,7,11,13): 24 false tuples even after every triple projection.
+  Five-prime (11,13,17,19,23): 48 false even after every four-prime projection.
+  Proper maximal projections are insufficient in these explicit finite models.
+- Mod 45 is not universal: three measured four/six-prime pairwise joins leave
+  24 / 624 / 720 false tuples; the least multiple-modulus repairs are all 135.
+- All-subset projection joins (3–6 primes) plus primitive-anchor divisibility
+  antichain dynamic programming and exact minimal-extension selection.
+- A maximum-bottleneck scope overlap tree gives a sufficient global gluing
+  guarantee from norm bounds and modulus; no enumeration of false tuples
+  is needed for the guarantee.
+
+Independent finite replay only; no general bound on necessary arity, no
+universal tag, no Lean theorem and no universal H identification.
