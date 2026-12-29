@@ -362,6 +362,12 @@ def run(task, payload):
     if task=="observe":
         from .h_observe import discover_structure
         return discover_structure(payload)
+    if task=="observation-plan":
+        from .h_observation_partition import plan
+        return plan(payload["candidates"], payload["channels"])
+    if task=="star-reconstruction":
+        from .h_star_reconstruction import reconstruct
+        return reconstruct(payload["adjoint"], payload["depth"], payload["moment"])
     from .h_gate import gate
     handlers = {"gate":gate,"order":order,"identify":identify,"solve":solve,"choose":choose,"boolean":boolean}
     if task in handlers:
