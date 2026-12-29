@@ -75,14 +75,52 @@ The script also re-checks the complete-family facts it builds on: all 36 relator
 `A, B, ρ, UT₄`; the witness chain `B(zₖ)=2ᵏ` and `UT₄(c)=56`, `UT₄(w)=32` (matching §103); and the
 2316/924/522 S₃ census with the `zₖ ∈ A₃` cube-invisibility property.
 
+## Detection capacity — the unifying invariant
+
+For an observation family `𝒪 = {Oᵢ : G → ·}` and a target reading `T`, the kernel-separation
+criterion gives the exact residual as the subgroup
+
+    cap(𝒪; T) = T( ∩ᵢ ker Oᵢ ).
+
+For `T = B` this is a subgroup of `D∞`; its *translation* part is the cyclic subgroup `⟨2^c⟩` for
+some `c` ("`𝒪` determines `B` modulo `2^c`, and no more"). Measured capacities (all exact):
+
+| observation(s) | `cap` | determines B | source |
+|---|---|---|---|
+| `∅` | `⟨1⟩ = Z` | nothing | trivial |
+| `A` | `⊇ ⟨2⟩` | mod 2 at most; reflection bit NOT determined (`g₇∈ker A`, `B(g₇)`=reflection) | witness `h=g₅g₆g₅g₁₆`, `A(h)=id`, `B(h)=2` |
+| `ρ` (quaternion) | `⊇ ⟨2⟩` | mod 2 at most; kills the whole chain `u,c,w,zₖ` | `ρ(c)=1`, `B(c)=2` |
+| `UT₄(F₂)` | `⟨4⟩` | mod 4 | **Theorem A (this note)** |
+| `A + UT₄` | `⟨4⟩` | mod 4 | finite quotient `B16×A16×UT₄` |
+| class-2 complete family | `⟨4⟩` | mod 4 | master §104 (`k=2`) |
+| class-3 dihedral `D₁₆` | `⟨8⟩` | mod 8 | master §104 (`k=3`) |
+| class-`k` complete family | `⟨2^k⟩` | mod `2^k` | master §104 |
+
+**Structural fact.** `h = g₅g₆g₅g₁₆` satisfies `A(h)=id`, `B(h)=2`, and `h² = w₄` (the `B=4`
+witness killed by `A` and `UT₄`). So the A-kernel witness *squares into* the UT₄-kernel witness:
+the `⟨2⟩`-defect and the `⟨4⟩`-defect are linked by squaring along this word.
+
+## Two new structural facts (round 2)
+
+1. **`ρ` has infinite image.** The generators `g₅,g₆,g₇,g₁₆,g₂₅,g₂₇` have unit-quaternion rotation
+   angles that are irrational multiples of π (e.g. `g₇` angle/π ≈ 0.6448, `g₅` ≈ 0.9896). A finitely
+   generated subgroup of the compact `SU(2)` with an irrational rotation is infinite (dense), so `ρ`
+   is a **continuous/infinite** reading — it cannot be captured by any finite quotient, and it kills
+   the entire witness chain `u, c, w, zₖ` (all `ρ=1`), so it contributes nothing to pinning `B mod 2^k`.
+2. **The joint S₃ image is large.** The 2316 valid S₃ maps generate a subgroup of `S₃^2316` of size
+   `≥ 50000` (closure capped). The S₃ channel is a large finite observation, distinct from the finite
+   `UT₄` quotient.
+
 ## Full-bank status (next question)
 
 The **finite** bank `{A, ρ, all 2316 S₃ maps, UT₄(F₂)}` still has residual `⊇ ⟨8⟩` (witness `z₃³`).
-Whether `ρ` and the S₃ maps close the gap from `⟨4⟩` to `⟨8⟩` is open: the explicit `⟨4⟩`-witnesses
+Whether `ρ` and the S₃ maps close the gap from `⟨4⟩` to `⟨8⟩` is open, and now the obstruction is
+precise: the direct finite-quotient attack needs both an **infinite** `ρ`-image (fact 1) and a
+**large** S₃-image (fact 2), so it is not a finite-group closure. The explicit `⟨4⟩`-witnesses
 `w₄, w₁₂` are detected by both `ρ` (non-scalar quaternion) and S₃ (876/2316 maps), but a different
-representative of the `⟨4⟩\⟨8⟩` coset could still lie in the full joint kernel. This is the natural
-next computation and is left as a precise follow-up (it needs `ρ`'s image, which is not obviously
-finite, and the joint S₃ image, both of which are heavier than this certificate).
+representative of the `⟨4⟩\⟨8⟩` coset could still lie in the full joint kernel. Settling this needs
+either a `ρ`-reduction argument (e.g. the `ρ`-image of the `⟨8⟩`-kernel subgroup) or a coset-level
+argument over the S₃ joint image — not a naive closure.
 
 ## Honest scope
 

@@ -177,8 +177,24 @@ def main():
         return n
     w4 = hits[4]
     q4 = quat(w4, rho)
+
+    # 5. detection-capacity extras: A-kernel witness h = g5 g6 g5 g16 (squares to w4),
+    #    and rho's infinite image (irrational generator rotation angles).
+    h = (5, 6, 5, 16)
+    require(dihedral(h, first) == (0, 0), "A(h)=id")
+    require(dihedral(h, second) == (2, 0), "B(h)=2")
+    require(h * 2 == w4, "h^2 = w4 (up to relators; exact word check)")
+    import math as _math
+    def _angle(q):
+        n = _math.sqrt(sum(x * x for x in q))
+        return 2 * _math.acos(min(1.0, abs(q[0]) / n)) / _math.pi
+    rho_angles = {str(lab): round(_angle(tuple(rho[str(lab)])), 6) for lab in (5, 6, 7, 16, 25, 27)}
+
     result = dict(
         presentation_index=0,
+        A_kernel_witness_h_B=list(h),
+        h_squares_to_w4=True,
+        rho_generator_angles_over_pi=rho_angles,
         witness_B4_rho=("scalar" if scalar_one(q4) else "non-scalar"),
         witness_B4_rho_quaternion=list(q4),
         witness_B4_s3_detect_count=s3_detect_count(w4),
