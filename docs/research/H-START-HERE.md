@@ -38,7 +38,7 @@ Dispatcher ops (`h_tools.run`): `finite-bank`, `observation-capacity`, `discover
 
 These are the research frontier, not integration work. Do not close them by assumption:
 
-1. **Coherent S4 deck transports.** The 24 integral deck transports each individually exist (unimodular), but whether they compose to a *coherent* S4 action — and whether such corrections preserve the cubic and higher-order tensors — is **open**. Individual transport existence ≠ coherent composition ≠ tensor preservation (negative controls in PR #822).
+1. **Coherent S4 deck transports.** **Deck-module coherence resolved in research PR #824**, independently replayed; integration pending. Tensor-preserving coherent corrections, prescribed Bockstein quotient action and higher tensors remain open. The particular coherent section has normalizer intersection exactly the 16 deck elements. Individual transport existence, coherent composition and tensor preservation remain distinct.
 2. **Prime-2 augmentation tail.** Whether the prime-2 augmentation filtration (35→25→9→0, graded 10,16,9) extends to stronger structures than the established integral module is **open**.
 3. **Marking ambiguities.** Which additional observations distinguish the remaining marking ambiguities is **open**.
 4. **Class-3 detection capacity.** UT4(F₂) determines B mod 4 (not 8); the class-3 *dihedral* D₁₆ determines B mod 8 — so nilpotency class is not the measure; the specific quotient is. Which class-≥3 quotients detect the third-order witness (beyond UT4) is **open**.
@@ -52,9 +52,9 @@ These are the research frontier, not integration work. Do not close them by assu
 
 ## 5. Ordered next actions
 
-1. Phase 3 tail: expose the 1024-element S4 quotient, the 384-state marking decoder, and the integral deck gluing as explicit dispatcher ops (their logic exists in the research scripts).
-2. Close the S4-deck-transport coherence question (construct or falsify a coherent action).
-3. Determine which class-≥3 finite 2-group detects the third-order witness beyond UT4(F₂).
+1. **Sextant integration lane:** reconcile stacked PRs #819–824 with this branch; #821–822 already implement the 16/384-state decoder and rank-35 integral deck transport APIs. Keep the distinct 1024-element class-two quotient as a separate dispatcher task.
+2. **H research lane:** PR #824 resolves deck-module coherence. Next solve or obstruct centralizer corrections preserving the binary cubic stabilizer and prescribed quotient Q. Check current research heads before computing.
+3. **Detector lane:** D16 via B detects the third-order witness. Q16/SD16 and expanded-bank compensating witness were independently computed in the research conversation; source-pinned repository replay and independent integration still required. Do not repeat unconstrained existence searches.
 
 ## Dispatcher-tail locations (next session, item 1)
 
@@ -103,3 +103,23 @@ Exposing "integral deck gluing" as a callable op requires the research session t
 script with the current data (what is the integral gluing *result* — the HNF transport, the Smith
 factors, or the deck-action compatibility?) before a wrapper is meaningful. The 1024-element S4
 quotient (relational-geometry §69–71) is likewise in the master doc, not a standalone script.
+
+## 29 December — cross-session research reconciliation (authoritative update)
+
+The 72 claims above describe the integration branch, not all open research branches. Keep these evidence levels separate. Latest open stack, reviewed against its PR heads:
+
+| PR | Result and evidence | Next owner |
+|---|---|---|
+| [#819](https://github.com/robmitchellengineering-hub/pacland/pull/819) | Higher-order compatibility / adaptive precision; already represented in the integration ledger; reconcile ancestry before merge | Sextant |
+| [#820](https://github.com/robmitchellengineering-hub/pacland/pull/820) | General finite-fibre compiler; rank-35 deck data, two binary entries minimally repair pair gluing, three distinguish all 16 given all five ranks; local exact replay reported | Sextant |
+| [#821](https://github.com/robmitchellengineering-hub/pacland/pull/821) | J^3 L=2 J^2 L, exact all-order module tail; four-bit quotient deck decoder; source replay reported; operations prime2-lattice, prime2-augmentation, prime2-decode | Sextant integration and independent replay |
+| [#822](https://github.com/robmitchellengineering-hub/pacland/pull/822) | Optimal nine-bit decoder for 384 binary markings; 35-dimensional character gluing index 2^34, exponent 4; 24 integral transporters; exact source replay reported; operations prime2-marking, prime2-marking-decode, prime2-integral-marking | Sextant integration and independent replay |
+| [#824](https://github.com/robmitchellengineering-hub/pacland/pull/824) | 65fb02f5409ef6ecfaa6bb5bdf55eb415553ec83: coherent integral S4 section; 576 composition checks, 384 deck intertwining checks, 24 centralizer corrections; faithful order-384 integral group; normalizer intersection exactly 16 deck elements. Research session reran certificate under python -O, PASS | Sextant register scoped claim; research solve tensor-constrained section |
+
+**Supersedes the dispatcher-tail blocker for rank-35 deck-module transport and binary marking decoding.** Use the actual modern `src/pacland/h_marking_glue.py`, `src/pacland/h_two_adic_lattice.py` and `src/pacland/h_tools.py` on #822/#824, rather than rebuilding obsolete gluing loaders. The old HNF witness reconstruction is a different archival operation and the 1024-element class-two quotient is a separate target. On the integration branch these new dispatcher names are not yet present; do not mark them integrated until reconciled and replayed.
+
+**Research next calculation:** read [COHERENT-DECK-SECTION.md](https://github.com/robmitchellengineering-hub/pacland/blob/research/h-coherent-s4-section-dec29/docs/research/prime-observations/COHERENT-DECK-SECTION.md) and its three-generator certificate. For a fixed coherent P, search corrections C in the integral deck centralizer satisfying C_p(P_p C_q P_p^-1)=C_pq, binary stabilizer preservation, then prescribed Q action. Use mod-2 necessary conditions and exact witness/obstruction certificates; afterwards actual cubic and higher tensors. Do not redo the deck-only section or claim the existing failure excludes all sections. Prime-2 extension beyond the module and universal H remain separate open obligations.
+
+**Detector reconciliation:** the integrated exact full-bank theorem B(K)=12Z supersedes the residual full-bank question in master §104/#823. Index-0 S3 detect_t=768; index -1 gives 858; neither detects W. Research conversation found explicit Q16 and SD16 detectors and Y=(p*t)^3 with p=comm((20,1,-7,-14),(11,)), t=comm((7,),(10,-14,-6,-9,25,-6)), B(Y)=12 and all expanded-bank observations identity. Treat as research-session exact computations pending source-pinned repository replay, not an integrated claim. The corresponding expanded-bank 12Z proof is ready once exact representation and witness checks are replayed.
+
+**Coordination:** research changes stay on isolated branches; integration session owns dispatcher and registry updates. Both sessions begin here and append commit-pinned status after substantive work. Do not restart completed calculations or treat stale master sections as current. This ledger update does not merge research PRs or modify Sextant code.
