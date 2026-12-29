@@ -11,7 +11,7 @@ Every round must close a necessary hypothesis, establish a required connection, 
 
 Read the checkpoint below on every restart and after a context reset. Update it **in place** on the working branch. Keep proof details in the source files and the [paper plan](ONE-HIERARCHY-PAPER-PLAN-DEC29.md). Older handoffs are history. If a newer commit changes the position, check its actual statement and update this checkpoint first.
 
-## Two-session agreement · Round 1 running, Round 2 staged
+## Two-session agreement · Rounds 1–2 passed on Mac, Round 3 active
 
 Robert relays short messages. Use [PR #811](https://github.com/robmitchellengineering-hub/pacland/pull/811) for assignments and replies. Use pushed commits for code and reproducible evidence. On a reset, read the latest assignment and matching reply, then check the actual local worktree. An old summary can predate an unpushed fix.
 
@@ -19,23 +19,27 @@ Robert relays short messages. Use [PR #811](https://github.com/robmitchellengine
 - **Mac session** owns native Lean 4.32 builds, local inspection, small type and tactic repairs, and evidence on `research/ym-sun-replica-dec27`. Preserve local work. Keep theorem statements and upstream sources fixed. Send mathematical obstructions back before changing the plan. If you already proved a result, show the declaration and axiom report and skip duplicate work.
 - **One round at a time.** Check which revision each reply tested. Record the assignment SHA, the Mac branch and pushed SHA, Lean version, last passing stage, first error with context or axiom reports, exact edits, and the next question. Post the reply on #811 and give Robert the link or SHA. Never commit generated objects, giant logs or private environment data.
 
-### Current Mac task
+### Round 3 · decision and assignment
 
-**Leave the existing build and watcher on `0adf4fc3` alone.** The Mac reported memory kills during concurrent Lake builds. No native theorem failure has been reported. Wait for both processes to exit. Return the Round 1 result first. Check any running or completed local job before a restart.
+Mac reports native Lean 4.32 PASS for A1, A2.1 and A2.2 reductions at [c65d848c](https://github.com/robmitchellengineering-hub/pacland/commit/c65d848ce5efb58b37758915e4a2afec1869e814) with only propext, Classical.choice and Quot.sound. The integration copy incorporates the Mac A2Phase fix. This report concerns the extensions. The complete existence and gap claim remains conditional.
 
-[Round 2](openai/A22Target.lean) adds a typed A2.2 target and conditional reductions. [Public replay](A22-REPLAY.txt) covers four new modules. [Native draft](openai/A22Native.lean) connects them to the selected theory. After a successful Round 1, integrate any local fixes into a fresh extension copy first, then run the cached script **once**, only when idle. Use the Round 2 SHA on #811. The script calls no Lake build and compiles extensions serially with one worker. If an import is missing, report its name.
+**Mac first** — finish the reverse audit. Give the strongest declaration per route, commit, exact quantifiers, gauge scope, witness, physical time scale and first unsupported premise. Include the selector-free criterion at a46922f4. Check whether any estimate actually applies to the selected interacting law. No repeat builds of passing modules.
 
-```bash
-set -eo pipefail
-git fetch origin integration/ym-public-witness-dec29
-rev=$(git rev-parse FETCH_HEAD)
-echo "$rev"
-work=$(mktemp -d)
-git archive "$rev" research/yang-mills/openai | tar -x -C "$work"
-submission=/Users/mac/Documents/ym-openai/submissions/openai-20261028/submission
-# If Round 1 needed fixes, apply the verified extension edits in this copy first.
-bash "$work/research/yang-mills/openai/run_a22_cached.sh" "$submission" 2>&1 | tee "$work/round2.log"
-```
+**Math first** — compare the witness returned by existence with the input of each gap theorem. Prioritize B. Decide whether the existing bound covers fixed reflected preparations, the diagonal family below, or neither. A bound on a different measure needs a proved transfer. Use H or Sextant to find and check that specific implication. Switch to the selector-free route only after mapping density, contraction, ordered readings and the final spectral conclusion to this very theory.
+
+**Coefficient decision** — approximate only the selector. For fixed w,n and preparation v_m = ∑ₐ cₐ plant(uₐ), write h_m for the complex reflected quadratic difference at lags n and n+1. Its real part is the prepared drop. Choose a character polynomial P_j = ∑ᵣ bⱼᵣ χᵣ approximating t_j²/D_j with uniform error ≤ 1/((j+1)(1+‖h_m‖∞)). Here χᵣ is a monomial of whole-word characters. If starting from the unnormalized polynomial, divide its coefficients and error by D_j once. For each r,a,b and ε in {0,1} use
+
+    coeff = (−1)^ε bⱼᵣ conjugate(cₐ) c_b
+    cars  = selector factors of χᵣ followed by one whole reflected pair
+            (left uₐ, right u_b shifted by n+ε)
+
+Keep the same preparation and selector across both lags. Use increasing time velocities to satisfy Ground.line. Preserve the pair as one car. Take the real part after multiplication. Never insert a phase-dependent drop or the answer into a coefficient.
+
+**Acceptance test** — this controls the normalized integral error against the prepared drop by 1/(j+1). Direct PacketBudget compares to the true drop at that same rate. To use it, prove the normalized prepared-to-true mean error and the polynomial error each ≤ 1/(2(j+1)), adjusting polynomial accuracy accordingly. Selected-point convergence alone gives no such rate. Default to preparation_schedule, realize_list and relative_from_preparations with a vanishing total error unless the stronger bound is established. Preserve trainOrigin and record separation, bump and coefficient costs for B.
+
+**B decides the route.** Require one M>0 per theory. For every w and δ>0 choose n before j,L,k. Prove the signed bound δ exp(−Mn) for arbitrarily late j, then L, then k on the same samples. Track D_j and preparation costs before taking absolute values. A divergent upper bound on costs leaves B open. Finish with the same hierarchy, extraction and group in assemble, then audit the existence axioms and all-group coverage.
+
+### Historical build instructions · rounds 1–2 complete
 
 ### Round 1 diagnostic guide
 
@@ -75,10 +79,10 @@ PASS through <stage> | first failure <file:line or none>
 | Item | Current state |
 |---|---|
 | Goal | For each compact simple group, construct one nontrivial continuum theory and exclude a positive energy interval on that very theory. |
-| Working branch | `research/ym-sun-replica-dec27` on the Mac. Last observed upstream base `0adf4fc3`. Compare current local changes and origin before resuming. |
+| Working branch | `research/ym-sun-replica-dec27` on the Mac. Native results at `c65d848c`. Compare current local changes and origin before resuming. |
 | Integration source | `integration/ym-public-witness-dec29`. Public endpoint at `ab31166a`, reading at `61aa890d`. Keep the working branch's copy of this checkpoint current after integration. |
 | Already checked | [PublicGap.lean](openai/PublicGap.lean) supplies the ordered limits and the **conditional** projection theorem. [PublicReading.lean](openai/PublicReading.lean) turns the public reading into the difference of two heat integrals. |
-| Active task | Run the supplied A1 and A2 candidates. [PhaseSelector.lean](openai/PhaseSelector.lean) passed independently on Lean 4.35. Native 4.32 replay pending. |
+| Active task | Round 3 reverse audit and comparison with B. See the coefficient decision above. |
 | Still open | The full `SourceTest.identify` and the interacting estimate `SourceTest.small`. External proof replay and group-scope audit remain separate checks. |
 | Paper status | Conditional. A paper claiming the full result requires both inputs on one witness for every group in scope and a verified existence argument. |
 
@@ -99,7 +103,7 @@ Check untracked files from status as well. If this is the first integration, bri
 
 ## A. Identify the measured return
 
-**A1. Proof supplied for native checking.** In [A1Native.lean](openai/A1Native.lean), `L.J i` maps the actor Hilbert space to the chamber Hilbert space. The upstream heat operator is `J.adjoint.comp ((V.flow.E s).comp J)`. The calculation is already in `YM.EveryPhase.bHeat_pair`. Use it at `x = (L.actors i).operators.vector w`, with `L.links i` and `L.cores i`, then take the real part. The key transport is
+**A1. Native pass reported.** In [A1Native.lean](openai/A1Native.lean), `L.J i` maps the actor Hilbert space to the chamber Hilbert space. The upstream heat operator is `J.adjoint.comp ((V.flow.E s).comp J)`. The calculation is already in `YM.EveryPhase.bHeat_pair`. Use it at `x = (L.actors i).operators.vector w`, with `L.links i` and `L.cores i`, then take the real part. The key transport is
 
 ```lean
 congrArg (fun A => actorMoment A w n) L.baseR.symm
@@ -109,7 +113,7 @@ This changes the actor inside a real-valued function. All dependent vectors stay
 
 **A1 passes** when `hierarchy_pair`, `heat_on_selected` and `reading_on_selected` compile with the stated types and their axiom reports have been reviewed. Preserve the arbitrary word, both lags including zero, actual selected point and physical unit.
 
-**A2.1. Continuum selector.** [A2Phase.lean](openai/A2Phase.lean) is the native candidate. For positive lag use `uniform_heat` on the singleton polynomial `[(1,w)]`. At zero use `word_pair` and total spectral mass. The phase law is a full-support probability measure by `F.phase.phase.decomposition`. Let a be the selected point. Put
+**A2.1. Continuum selector.** [A2Phase.lean](openai/A2Phase.lean) passed on the Mac. For positive lag use `uniform_heat` on the singleton polynomial `[(1,w)]`. At zero use `word_pair` and total spectral mass. The phase law is a full-support probability measure by `F.phase.phase.decomposition`. Let a be the selected point. Put
 
 $$
 t_j(i)=\max(0,1/(j+1)-d(i,a)),\qquad
