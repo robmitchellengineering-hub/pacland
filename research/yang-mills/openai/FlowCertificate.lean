@@ -1,6 +1,9 @@
 import Mathlib.Data.Real.Basic
+import Mathlib.MeasureTheory.Integral.Bochner.Set
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+open MeasureTheory
 
 /-! The exact algebraic equivalence behind the transfer certificate.
 
@@ -48,6 +51,38 @@ theorem cert_scalar_exclusion (s q : ℝ) (hs0 : 0 ≤ s) (hs1 : s ≤ 1) :
       simp
     · have hn : 0 ≤ 1 - s := by linarith
       exact mul_le_mul_of_nonneg_right hsq hn
+
+/-- The certificate implies the all-lag drop contraction: from the spectral
+certificate `(1−s)² ≥ (1−q)(1−s)` a.e. on s ∈ [0,1], the heat drop
+`D(n) = ∫ sⁿ(1−s) dμ` satisfies `D(n+1) ≤ q·D(n)` for every n. This is the
+`actual_flow_certificate_iff` glue: the operator certificate (spectral form)
+forces the phaseDrop contraction used by `mean_phase_target`. -/
+theorem cert_implies_drop_contraction {Ω : Type*} [MeasurableSpace Ω]
+    (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsFiniteMeasure μ]
+    (s : Ω → ℝ) (hs : ∀ᵐ ω ∂μ, s ω ∈ Set.Icc (0 : ℝ) 1)
+    (q : ℝ) (hq : 0 ≤ q) (n : ℕ)
+    (hint : ∀ k, MeasureTheory.Integrable (fun ω => s ω^k * (1 - s ω)) μ)
+    (hcert : ∀ᵐ ω ∂μ, (1 - s ω)^2 ≥ (1 - q) * (1 - s ω)) :
+    (∫ ω, s ω^(n+1) * (1 - s ω) ∂μ) ≤ q * (∫ ω, s ω^n * (1 - s ω) ∂μ) := by
+  have hpt : ∀ᵐ ω ∂μ, s ω^(n+1) * (1 - s ω) ≤ q * (s ω^n * (1 - s ω)) := by
+    filter_upwards [hs, hcert] with ω h1 h2
+    have hs0 : 0 ≤ s ω := h1.1
+    have hs1 : s ω ≤ 1 := h1.2
+    have hx := (cert_scalar_exclusion (s ω) q hs0 hs1).mp
+      ((cert_scalar_iff (s ω) q hs0 hs1).mp h2)
+    rcases hx with h | h
+    · have hsω : s ω = 1 := by linarith
+      rw [hsω]
+      simp
+    · have hfac : 0 ≤ s ω^n * (1 - s ω) :=
+        mul_nonneg (pow_nonneg hs0 n) (by linarith : 0 ≤ 1 - s ω)
+      have hsq : s ω - q ≤ 0 := by linarith
+      have hmain : (s ω^n * (1 - s ω)) * (s ω - q) ≤ 0 :=
+        mul_nonpos_of_nonneg_of_nonpos hfac hsq
+      rw [pow_succ]
+      nlinarith [hmain]
+  have hmono := MeasureTheory.integral_mono_ae (hint (n+1)) ((hint n).const_mul q) hpt
+  simpa [MeasureTheory.integral_const_mul] using hmono
 
 /-- With 0 < q < 1, the exclusion `s = 1 ∨ s ≤ q` forbids the open band
 `q < s < 1`. This is the operator-free statement of the certificate: a
