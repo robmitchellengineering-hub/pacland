@@ -394,6 +394,13 @@ def run(task, payload):
     if task=="marking-signature":
         from .h_marking import marking_signature
         return marking_signature(payload.get("index", 0))
+    if task=="transport-coherence":
+        from .h_transport import coherence_defects, is_coherent
+        import sympy as sp
+        P = {int(k): sp.Matrix([[int(x) for x in row] for row in v]) for k, v in payload["transports"].items()}
+        elements = [int(e) for e in payload["elements"]]
+        mul = lambda a, b: (a + b) % len(elements) if payload.get("group") == "cyclic" else payload["multiply"](a, b)
+        return is_coherent(coherence_defects(P, mul, elements), sp.eye(len(next(iter(P.values())))))
     from .h_gate import gate
     handlers = {"gate":gate,"order":order,"identify":identify,"solve":solve,"choose":choose,"boolean":boolean}
     if task in handlers:
