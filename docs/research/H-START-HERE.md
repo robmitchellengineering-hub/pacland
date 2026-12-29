@@ -167,3 +167,12 @@ replaces the earlier "quotient replacement might lift" status:
 Also: the corrected 35x35 deck action is in H-INFINITY-DECK-INTEGRAL-ACTIONS.json (key "actions",
 16 matrices, mask-indexed; reduce mod 2). And note: prescribed quotient covariance under conjugation
 is NOT linear in P (P^-1 involved) — do not linearise without a justified equivalence.
+
+## UPDATE (30 Dec): NEW coherent quotient section passes the bracket-tensor constraint
+
+research/h-characteristic-filtration-dec29 @ aa9cc9a8 supplies a NEW coherent S4 quotient section
+(H-TENSOR-COHERENT-QUOTIENT-DEC30.json, key originalCoordinateGenerators) that PASSES the
+bracket-tensor compatibility that obstructed the previous bockstein-fixed-section. Verified
+independently (verify_coherent_quotient.py): forced left actions [1,4,2,8]/[1,2,6,10]/[7,4,2,8]
+are all compatible (no failures). Claim h-coherent-quotient (FORCED). The previous sections remain
+negative controls. STILL NOT lifted to GL(35,F2) or an integral tensor transporter — no such claim.
