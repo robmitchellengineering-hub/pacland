@@ -1,4 +1,4 @@
-import Mathlib.Data.Nat.Basic
+import Mathlib
 
 /-! # Pell arithmetic — the growth unit λ = 3 + 2√2 (proof-spine / relational-geometry target)
 
@@ -26,7 +26,7 @@ def pellB : ℕ → ℤ
 theorem pell_first_terms :
     (pell 0, pell 1, pell 2, pell 3, pell 4, pell 5, pell 6, pell 7)
     = (1, 3, 17, 99, 577, 3363, 19601, 114243) := by
-  decide
+  norm_num [pell]
 
 /-- **The Pell norm identity aₙ² − 2bₙ² = 1 holds for n ≤ 7** (kernel-checked, the unit norm). -/
 theorem pell_norm_one (n : ℕ) (hn : n ≤ 7) : pell n * pell n - 2 * pellB n * pellB n = 1 := by
@@ -45,6 +45,6 @@ theorem hilbert_dims_corrected :
     (hilbertDim 0, hilbertDim 1, hilbertDim 2, hilbertDim 3, hilbertDim 4,
      hilbertDim 5, hilbertDim 6, hilbertDim 7)
     = (1, 7, 42, 246, 1435, 8365, 48756, 284172) := by
-  decide
+  norm_num [hilbertDim]
 
 end PaclandProof
