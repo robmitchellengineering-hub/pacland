@@ -227,3 +227,10 @@ Standalone Python replay scripts/h-reconstruction/replay_relational_refinement.p
 |41|7.706891|9.566574|9.367473|9.475329|
 |49|7.606891|9.894863|9.443998|9.928765|
 8+5 has lower entropy than32 in all four, but 25 and27 beat it in middle new window, and adaptive 8/16 cheaper on some windows. Tag entropy not conditional acquisition cost or quantum entanglement. Next run Python replay, add assertions against known results, extend all21, compute conditional entropy given observed pair and adaptive decision tree cost. No Lean/full repo tests.
+
+## 29. Execution — conditional information under bounded candidate prior
+For each of 240 target AC pairs, enumerate primitive canonical CRT lifts with norm²<=B (translations as sec25). Uniform prior over each candidate set, equal weighting of target AC pairs. Report average log2 candidate count, entropy of measurement partition under uniform candidate prior, and average log2 size of actual target fiber (different distribution; not conditional Shannon entropy under same prior). 
+B=7429 prior 2.984963; (mod,partition entropy,target residual,unique): 2 (2.573851,0,240); 4/5/8/16/19 (2.984963,0,240).
+B=29716 prior 5.775199: 2 (2.786744,3.009027,0);4 (4.608119,1.033985,48);5 (4.719491,.6,96);8 (5.557751,0,240);16 (5.767507,0,240);19 (5.775199,0,240).
+B=118864 prior 8.719482: 2 (2.805614,5.900723,0);4 (4.794656,3.969083,0);5 (4.914134,3.777477,0);8 (6.722433,1.6,0);16 (8.146168,0,240);19 (8.107455,0,240).
+Under uniform candidate prior exact expected posterior entropy is log2|C|-H(tag); actual target fiber may be smaller than average, hence zero target residual does not imply partition injective on all candidates. Adaptive algorithm should choose query maximizing expected reduction per acquisition cost, then stop only when observed fiber singleton. Target-conditioned success not general candidate success. No Lean/full repo tests; Python replay still unexecuted. Next implement adaptive decision tree with explicit costs and all-candidate validation.
