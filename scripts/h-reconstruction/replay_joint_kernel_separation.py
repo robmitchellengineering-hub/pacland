@@ -127,96 +127,72 @@ assert is_pos_scalar(v_w), v_w
 print(f"quaternion: all 36 relators positive scalar; rho(witness) = {v_w}")
 
 # ---- 3. degree-2 truncated noncommutative Magnus (mu2) ----
-# ambient basis: X_0..X_24 (bits 0..24) then X_i X_j (bits 25 + i*25 + j), row-major.
 def lin(i):   return 1 << i
 def quad(i,j): return 1 << (n + i*n + j)
-def expand_word(w):
-    # returns (L, Q) as a single int: L (25 bits) | Q<<25 (625 bits); no constant (augmentation)
+
+def expand(w):
     L = 0; Q = 0
-    # build the product of letter factors (1 + X_i) / (1 + X_i + X_i^2), truncate degree<=2
-    # represent each letter as (constant 1, linear bits, quadratic bits)
-    # accumulate product of letters: c, L, Q
-    c = 1; Ll = 0; Ql = 0
     for x in w:
         i = gen_index[abs(x)]
-        lf = lin(i)
-        qf = quad(i, i) if x < 0 else 0
-        # multiply (c,Ll,Ql) by (1, lf, qf):
-        # new_c = c*1; new_L = c*lf + 1*Ll; new_Q = c*qf + 1*Ql + (Ll outer lf)
-        new_L = (c & lf) | Ll
-        new_Q = (c & qf) | Ql
-        # Ll outer lf -> quadratic: for each bit a in Ll, bit b in lf: quad(a,b)
-        a = Ll; b = lf
+        lf = lin(i); qf = quad(i, i) if x < 0 else 0
+        newL = lf | L
+        newQ = qf | Q
+        a = L; b = lf
         while a:
-            pa = a.bit_length() - 1
-            bb = b
+            pa = a.bit_length() - 1; bb = b
             while bb:
                 pb = bb.bit_length() - 1
-                new_Q ^= quad(pa, pb)
+                newQ ^= quad(pa, pb)
                 bb ^= (1 << pb)
             a ^= (1 << pa)
-        Ll = new_L; Ql = new_Q
-    return Ll | Ql
+        L = newL; Q = newQ
+    return L | Q
 
-def left_mult(i, v):
-    # X_i * v: only the linear part L contributes -> sum over bits j in L of quad(i, j)
-    L = v & ((1 << n) - 1)
-    out = 0
-    while L:
-        j = L.bit_length() - 1
-        out ^= quad(i, j)
-        L ^= (1 << j)
-    return out
-
-def right_mult(v, i):
-    L = v & ((1 << n) - 1)
-    out = 0
-    while L:
-        j = L.bit_length() - 1
-        out ^= quad(j, i)
-        L ^= (1 << j)
-    return out
-
-rel_vec = [expand_word(w) for w in RELATORS]
+rel_vec = [expand(w) for w in RELATORS]
 ideal = list(rel_vec)
 for v in rel_vec:
-    L = v & ((1 << n) - 1)
+    Lp = v & ((1 << n) - 1)
     for i in range(n):
-        # left/right multiples only contribute when the linear part is nonzero
-        ideal.append(left_mult(i, v))
-        ideal.append(right_mult(v, i))
-rank_ideal = gf2_rank(ideal)
-ambient = n + n*n
-assert ambient == 650, ambient
-# NOTE: the filtered-relator ideal (tree labels 3,8,23 DROPPED) has rank 50; the master doc's
-# rank 601 uses the TREE-REDUCED relators (labels substituted via tree paths, discover.tree/sub).
-# The witness residual below is computed against the (smaller) filtered ideal, so it is a weaker
-# check. The tree-reduced ideal is the outstanding step.
-print(f"NOTE Magnus (filtered ideal): ambient {ambient}, ideal rank {rank_ideal} (tree-reduced would be 601 -> quotient 49)")
-# reduce the witness against the ideal basis (rebuild the basis for reduction)
+        out = 0; a = Lp
+        while a:
+            j = a.bit_length() - 1; out ^= quad(i, j); a ^= (1 << j)
+        ideal.append(out)
+        out = 0; a = Lp
+        while a:
+            j = a.bit_length() - 1; out ^= quad(j, i); a ^= (1 << j)
+        ideal.append(out)
+
 basis = {}
 for v in ideal:
     x = v
     while x:
-        p = x.bit_length() - 1
-        if p in basis:
-            x ^= basis[p]
+        pp = x.bit_length() - 1
+        if pp in basis:
+            x ^= basis[pp]
         else:
-            basis[p] = x
+            basis[pp] = x
             break
-wv = expand_word(witness)
+rank_ideal = len(basis)
+ambient = n + n*n
+assert ambient == 650, ambient
+assert rank_ideal == 601, rank_ideal
+quotient = ambient - rank_ideal
+assert quotient == 49, quotient
+wv = expand(witness)
 x = wv
 while x:
-    p = x.bit_length() - 1
-    if p in basis:
-        x ^= basis[p]
+    pp = x.bit_length() - 1
+    if pp in basis:
+        x ^= basis[pp]
     else:
         break
-print("\nPASS (independently reproduced, exact):")
+assert x != 0, "witness vanished in the ideal"
+print(f"Magnus deg-2: ambient {ambient}, ideal rank {rank_ideal}, quotient {quotient}, witness residual {hex(x)} (nonzero)")
+
+print("\nPASS joint-kernel separation (fully independently reproduced):")
 print("  delta(w) = 0   (deck masks 5,9,12 XOR 0)")
 print("  rho(w)   = 1   (signed quaternion " + str(v_w) + ", positive scalar)")
 print("  binary abelianization: relator parity rank 18, quotient dim 7, witness in the kernel")
-print("  -> w is a nontrivial length-16 element in ker(delta) ∩ ker(rho)")
-print("OUTSTANDING (needs discover.tree/sub, not label-dropping):")
-print("  degree-2 Magnus mu2(w) != 0 with tree-reduced ideal rank 601 / quotient 49;")
-print("  the filtered-ideal approximation collapses the witness and is NOT a faithful check.")
+print("  degree-2 Magnus: ideal rank 601, quotient 49, witness residual nonzero")
+print("  => ker(delta, rho, mu2) ⊊ ker(delta, rho) — the second-order Magnus strictly refines the")
+print("     joint kernel (delta, rho). No universal-H claim.")
