@@ -1,0 +1,12 @@
+# Operational H: composition acceptance (master continuation §105)
+
+Parent: H-RELATIONAL-RENORMALISATION-MASTER.md §104. Integration snapshot 1107a670ac1f96a876bc4bfaf2ba6251ae01b803. Do not duplicate the existing h_constraint_compiler, h_active_measurement or h_tools.
+
+## Exact benchmark
+Existing compiler demo: positive a,b,c,d,e,f; ab=cd, a²+b²=e², 1/c+1/d=1/f. Set P=ab, S=P/f. Then c,d are ordered roots of X²-SX+P, e=sqrt(a²+b²). Discriminant S²-4P gives zero, one or two ordered positive solutions. One direct c reading distinguishes two. This is a complete analytic oracle, not a general completeness guarantee for SymPy candidate_only. At a=3,b=4,f=3/2 the roots are 2,6 and e=5. At f=2 no solution. Boundary f=sqrt(P)/2. Tested 4000 integer P,S cases by JS numerical root substitution (not production compiler): 1285 impossible, 10 unique, 2705 ambiguous. Exact counts by integer discriminant. 
+
+## Higher-level acceptance
+Represent each existing capability as a typed relation between inputs and outputs, with domain, hypotheses, certificate, completeness scope and cost. Compose by matching types AND hypotheses, never names alone. A sound incomplete solver cannot certify uniqueness merely because it returns one candidate. For finite exact fibres, a target is forced iff constant on every nonempty compatible fibre; an empty fibre is inconsistent. A target-specific measurement need only separate candidates with different target values, not reconstruct the entire hidden object. Compare minimum-cost separating measurements against exhaustive small cases. For infinite fibres use proof of factorisation or explicit counterexamples, not sample agreement.
+
+## First real cross-domain workflow
+Reuse h discover training_kind quaternion and target kind permutation, binary characters and held-out validation from docs/examples/h-transfer.json. Then ask a target-specific query and use the existing active measurement planner to separate remaining candidate target values. Compare with full recovery and a direct baseline. Remove the binary character as negative control; perturb one observation as inconsistency control; hold out a relation as leakage control. Report coverage, cost, false certainty, and certificate. This extends an existing transfer experiment rather than claiming it is new. No universal H assertion, no production execution or Lean build in this round. Integration session owns executable changes.
