@@ -8,12 +8,12 @@ source_dir="$(cd "${1:?supply the pinned submission directory}" && pwd)"
 scratch="$(mktemp -d)"
 trap 'rm -rf "$scratch"' EXIT
 if [[ -z "${LEAN_BIN:-}" ]]; then
-    LEAN_BIN="$(lake env which lean)"
+    LEAN_BIN="$(lake env sh -c 'command -v lean')"
     LEAN_PATH="$(lake env printenv LEAN_PATH)"
 fi
 export LEAN_PATH="$scratch:$(python3 -c 'import os,sys; print(os.pathsep.join(os.path.abspath(p) for p in sys.argv[1].split(os.pathsep) if p))' "${LEAN_PATH:?mathlib path required}")"
 cp "$source_dir"/{PublicTheory,PublicWilson,ChallengeSpec}.lean "$scratch/"
-cp "$here/PublicGap.lean" "$scratch/"
+cp "$here/PublicGap.lean" "$here/PublicReading.lean" "$scratch/"
 cd "$scratch"
 python3 - <<'PY'
 from hashlib import sha256
@@ -28,6 +28,6 @@ for name, digest in {
         raise SystemExit(f"Source revision mismatch for {path}")
 PY
 "$LEAN_BIN" --version
-for name in PublicTheory PublicWilson ChallengeSpec PublicGap; do
+for name in PublicTheory PublicWilson ChallengeSpec PublicGap PublicReading; do
     "$LEAN_BIN" -j 3 -o "$name.olean" "$name.lean"
 done

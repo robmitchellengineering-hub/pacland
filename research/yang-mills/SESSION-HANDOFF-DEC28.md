@@ -1,3 +1,5 @@
+> **Historical record.** Resume from [START-HERE.md](START-HERE.md) for the current proof target, verified results and next task. The priorities and completion labels below describe the earlier session.
+
 # YM Millennium — session handoff (sun-replica → relative-replica)
 
 **From:** session `ym-sun-replica-work`, goal `goal-32a94b89`.

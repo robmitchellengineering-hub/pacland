@@ -1,3 +1,5 @@
+> **Historical record.** Resume from [START-HERE.md](START-HERE.md) for the current proof target, verified results and next task. The priorities and completion labels below describe the earlier session.
+
 # Yang–Mills Millennium completion status — authoritative handoff — 28 Dec
 
 Single entry point for the current state. All prior ledgers are subordinate to this file.
