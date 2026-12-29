@@ -391,6 +391,9 @@ def run(task, payload):
     if task=="joint-capacity":
         from .h_detector import joint_target_capacity
         return joint_target_capacity(payload.get("modulus", 8))
+    if task=="marking-signature":
+        from .h_marking import marking_signature
+        return marking_signature(payload.get("index", 0))
     from .h_gate import gate
     handlers = {"gate":gate,"order":order,"identify":identify,"solve":solve,"choose":choose,"boolean":boolean}
     if task in handlers:
