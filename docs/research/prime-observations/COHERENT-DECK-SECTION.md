@@ -75,6 +75,12 @@ quotient is tested by conjugation on its full stored basis. Only
 the identity of the new section preserves it; all 23 nonidentity
 elements have explicit failing basis indices in the replay output.
 
+All 16 deck elements preserve the binary stabilizer (independently
+replayed). Since the normalizer is a subgroup, A_g P_p normalizes
+it if and only if P_p does. The intersection of this explicit
+order-384 integral group with the binary stabilizer normalizer
+therefore has exactly 16 elements: precisely the deck subgroup.
+
 Consequently the 12-dimensional Bockstein obstruction does not
 prevent existence of a coherent integral lift of the deck-module
 permutations. Preservation of the stabilizer, and therefore descent
