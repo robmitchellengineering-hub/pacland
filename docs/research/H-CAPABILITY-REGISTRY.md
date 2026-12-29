@@ -240,3 +240,25 @@ Operations `prime2-lattice`, `prime2-augmentation`, `prime2-decode`.
 
 Linear deck module and corrected quotient only. The exact all-depth tail is
 not an all-order group reconstruction, and no new Lean proof is asserted.
+
+## Prime-2 full binary marking and integral deck gluing (29 Dec 2026)
+
+[Exact marking code, transport construction and boundary](prime-observations/PRIME2-MARKING-GLUE.md).
+Claim `h-prime2-marking`, replay `verify_marking_glue.py`.
+Operations `prime2-marking`, `prime2-marking-decode`, `prime2-integral-marking`.
+
+- All 384 binary subgroup elements are distinguishable by nine fixed
+  parity readings on two vector images, optimal by counting; largest
+  single-vector orbit 192. Exhaustive codebook and invalid codes.
+- Rank-35 integral character splitting has gluing group
+  (Z/2)^16 + (Z/4)^9, index 2^34, exponent four.
+- Exact mod-4 block gluing yields 24/24 unimodular integral deck
+  intertwiners. Each permutation has eight invertible reductions among
+  64 liftable mod-2 block patterns.
+- Negative controls: selected lifts fail 529/576 composition
+  comparisons, and every selected nonidentity lift fails preservation
+  of the stored binary cubic stabiliser. This is not a nonexistence
+  result for other lifts. Next solve the constrained tensor lift.
+
+Finite source certificates only; no universal reconstruction or Lean
+promotion.

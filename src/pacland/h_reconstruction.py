@@ -19,6 +19,7 @@ REPLAYS = {
     "h-prime-higher": "verify_prime_higher.py",
     "h-fibre-gluing": "verify_fibre_gluing.py",
     "h-prime2-lattice": "verify_prime2_lattice.py",
+    "h-prime2-marking": "verify_marking_glue.py",
     "h-xray": "verify_xray.py",
     "h-transform-search": "verify_transform_search.py",
     "h-infinity-binary-lean": "verify_h_infinity_binary_lean.py",
@@ -73,6 +74,7 @@ REPLAYS = {
 
 
 _EXPECTED = {
+    "verify_marking_glue.py": "PASS prime-2 marking: 384 quotient actions, optimal 9 bits, 24 integral deck transports, coherent/tensor boundary checked",
     "verify_prime2_lattice.py": "PASS prime 2: exact J^3=2J^2, 8 precision layers, 3360 quotient descents, optimal 4-bit quotient probe",
     "verify_fibre_gluing.py": "PASS finite fibre gluing: integral deck rank profiles repaired with 2 bits, all 16 identified with 3; prime and mixed-scope controls",
     "verify_prime_higher.py": "PASS higher compatibility: 4/5/6-prime obstructions, adaptive 135, antichain and joins replayed",
@@ -170,6 +172,15 @@ H_RECONSTRUCTION_CLAIMS: dict[str, dict] = {
         "verdict": "FORCED",
         "tier": "certificate",
         "why": "Finite enumeration in the specified rotation model. Universal H remains open.",
+    },
+    "h-prime2-marking": {
+        "claim": "The stored order-384 binary quotient subgroup has no regular single-vector orbit, but nine fixed parity bits on two vector images identify every element, optimally. The integral rank-35 deck module has saturated character gluing exponent four, and all 24 vertex permutations have explicit integral deck transports.",
+        "theorem": "Exhaustive binary action and orbit census; injective parity code; saturated character splitting and exact mod-four lattice congruences; unimodular integral witnesses",
+        "falsifier": "A code collision, a larger single-vector orbit, nonprimitive character basis, nonintegral transport or failed deck intertwining identity",
+        "oracle": ["verify_marking_glue.py"],
+        "verdict": "FORCED",
+        "tier": "certificate",
+        "why": "Finite stored linear representations only. Selected integral witnesses are not a coherent S4 section or certified cubic-preserving lifts. Not a universal H or Lean theorem.",
     },
     "h-prime2-lattice": {
         "claim": "On the stored integral rank-35 deck lattice, J^3 L=2 J^2 L exactly, so J^k L=2^(k-2) J^2 L for k>=2. The Smith profiles are 25 units+6 twos at J and 9 units+16 twos+6 fours at J^2; modulo 2^m the nilpotence index is m+2. The corrected 12-dimensional quotient identifies all sixteen deck actions from four measured output bits of e0.",
