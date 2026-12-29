@@ -379,6 +379,9 @@ def run(task, payload):
     if task=="observation-capacity":
         from .h_observation_capacity import h_joint_kernel_b_image
         return h_joint_kernel_b_image()
+    if task=="discover-target":
+        from .h_discovery_unified import discover_target
+        return discover_target(payload.get("kind", "group"), payload)
     from .h_gate import gate
     handlers = {"gate":gate,"order":order,"identify":identify,"solve":solve,"choose":choose,"boolean":boolean}
     if task in handlers:
