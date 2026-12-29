@@ -394,6 +394,9 @@ def run(task, payload):
     if task=="marking-signature":
         from .h_marking import marking_signature
         return marking_signature(payload.get("index", 0))
+    if task=="iterative-discover":
+        from .h_discovery_engine import iterative_discovery
+        return iterative_discovery(payload["initial_observations"], payload.get("extra_measurements", ()), payload.get("max_rounds", 8))
     if task=="transport-coherence":
         from .h_transport import coherence_defects, is_coherent
         import sympy as sp
