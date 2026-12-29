@@ -68,3 +68,26 @@ The remaining ops to expose as callable dispatcher entries (scripts exist, not y
   `scripts/h-reconstruction/audit-dec23/lift_gluing.py` (`load(i)`).
 Each needs a thin module wrapper that accepts new inputs (a presentation + deck images), not a
 canned demo, plus an independent replay and a negative control.
+
+## Prime-2 filtration + Hilbert recurrence (item 4, preserved distinct)
+
+Two separate results, deliberately kept distinct:
+
+1. **Integral module identity `J³L = 2J²L`** (established by the research session, master doc §S104 /
+   line 477): the rank-35 deck-action augmentation filtration, with "all subsequent dyadic layers".
+   Status: **documented, not independently replayed here** — do not treat as kernel-checked until a
+   replay exists.
+2. **Hilbert recurrence `a_n = 7a_{n-1} − 7a_{n-2} + a_{n-3}`** → `[1,7,42,246,1435,8365,48756,284172]`,
+   denominator `(1−t)(1−6t+t²)`, growth unit λ = 3+2√2. Status: **kernel-checked** (`PaclandProof/
+   PellArithmetic.lean`, 9047 jobs) **and** independently replayed (`verify_pell_arithmetic.py`).
+
+The distinction: the recurrence is *verified arithmetic*; its identification with the **actual group
+algebra at every order is a separate open obligation** (the graded dimensions through degree 4 match;
+degree ≥5 association is unproved). The integral identity `J³L = 2J²L` is a *module* result that does
+**not** automatically extend to exterior squares / multiplication kernels / cubic tensors / higher
+Magnus quotients (each needs a separate descent + filtration check).
+
+Also preserved (PR #822 negative control): **529 of 576 selected integral transport composition
+comparisons fail**, and the nonidentity selected representatives fail binary cubic-stabiliser
+preservation — a *failure of the selected representatives*, **not** proof that no coherent corrected
+action exists.
