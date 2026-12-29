@@ -11,13 +11,23 @@ Every round must close a necessary hypothesis, establish a required connection, 
 
 Read the checkpoint below on every restart and after a context reset. Update it **in place** on the working branch. Keep proof details in the source files and the [paper plan](ONE-HIERARCHY-PAPER-PLAN-DEC29.md). Older handoffs are history. If a newer commit changes the position, check its actual statement and update this checkpoint first.
 
-## Two-session agreement · Round 3 native pass, Round 4 active
+## Two-session agreement · Round 5 phase transfer
 
 Robert relays short messages. Use [PR #811](https://github.com/robmitchellengineering-hub/pacland/pull/811) for assignments and replies. Use pushed commits for code and reproducible evidence. On a reset, read the latest assignment and matching reply, then check the actual local worktree. An old summary can predate an unpushed fix.
 
 - **Math session** owns the argument, exact statements, source comparison, proof drafts and decisions about new mathematical assumptions on `integration/ym-public-witness-dec29`. It reviews the first failure and supplies the next patch.
 - **Mac session** owns native Lean 4.32 builds, local inspection, small type and tactic repairs, and evidence on `research/ym-sun-replica-dec27`. Preserve local work. Keep theorem statements and upstream sources fixed. Send mathematical obstructions back before changing the plan. If you already proved a result, show the declaration and axiom report and skip duplicate work.
 - **One round at a time.** Check which revision each reply tested. Record the assignment SHA, the Mac branch and pushed SHA, Lean version, last passing stage, first error with context or axiom reports, exact edits, and the next question. Post the reply on #811 and give Robert the link or SHA. Never commit generated objects, giant logs or private environment data.
+
+### Round 5 · unweighted phase mean suffices under the heat hypotheses
+
+Keep the Round 4 signed estimate but allow its limit to be the unweighted phase mean for each fixed w,n. This avoids the need to select a single phase at finite cutoff if the mean estimate is available. A direct selected estimate still works.
+
+[PhaseConvex.lean](openai/PhaseConvex.lean) and [HeatShape.lean](openai/HeatShape.lean) passed here on Lean 4.35 with propext, Classical.choice and Quot.sound. [MeanPhase.lean](openai/MeanPhase.lean) is a native 4.32 draft awaiting Mac replay. Its input avg remains open. It uses one common q = exp(−M)² in (0,1) for all words and lags.
+
+For each word let D_n(i) be phaseDrop. With x = exp(−E) in [0,1] the second difference D_{n+2}−2qD_{n+1}+q²D_n integrates x^n(1−x)(x−q)² against the positive spectral measure. Thus f_n(i)=D_n(i)/q^n is nonnegative and convex in n. If the mean defect is nonpositive for every n, the means of f_n are nonincreasing. If any phase had f_{n+1}>f_n, continuity and full support would give a positive integral of the positive part of that slope. Convexity gives f_{n+k} ≥ k times that positive part, contradicting the bounded means. This proves contraction at every phase including the selected one. A single averaged inequality at n=0 is insufficient.
+
+**Retrieval target.** For each fixed public word w, identify the mean of the three-return combination on its actor vector with a signed Wilson limit. Upstream YM/EveryPhase/Barycenter.lean gives a world.W barycenter on Joint tests. YM/Phase/Mixture.lean gives a distinct whole-word expectation barycenter. Neither statement by itself identifies an imaginary-time actor return with a finite lattice observable. Check imaginary-time continuation, common smearing, zero lag, vacuum normalization and the ordered limits. If using GNS plant preparations, apply the contraction first to each common preparation at every phase, then pass to selected vectors by density and continuity at fixed lag. Density at one phase alone does not justify averaging a phase-dependent preparation. Seek a bound for the mean signed triple in parallel. No new packet work or exact eigenvalue limit needed for this route.
 
 ### Round 4 · certificate on the selected theory
 
@@ -109,7 +119,7 @@ PASS through <stage> | first failure <file:line or none>
 | Working branch | `research/ym-sun-replica-dec27` on the Mac. Native results at `c65d848c`. Compare current local changes and origin before resuming. |
 | Integration source | `integration/ym-public-witness-dec29`. Public endpoint at `ab31166a`, reading at `61aa890d`. Keep the working branch's copy of this checkpoint current after integration. |
 | Already checked | [PublicGap.lean](openai/PublicGap.lean) supplies the ordered limits and the **conditional** projection theorem. [PublicReading.lean](openai/PublicReading.lean) turns the public reading into the difference of two heat integrals. |
-| Active task | Round 4 selected certificate and signed limit comparison. |
+| Active task | Round 5 mean signed estimate and native phase transfer. |
 | Still open | The full `SourceTest.identify` and the interacting estimate `SourceTest.small`. External proof replay and group-scope audit remain separate checks. |
 | Paper status | Conditional. A paper claiming the full result requires both inputs on one witness for every group in scope and a verified existence argument. |
 
