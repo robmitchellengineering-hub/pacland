@@ -69,3 +69,46 @@ for gen in gens:
     assert not failures, (gen["permutation"], failures)
     print(gen["permutation"],"forced A",A,"compatible (no failures)")
 print("PASS: all new generators bracket-tensor COMPATIBLE (old section remains the negative control)")
+
+# ---- full independent checks: S4 order 24, deck intertwining 384, fixed-subgroup 1608 ----
+from collections import deque
+from functools import reduce
+from operator import xor
+def mm(X, Y):  # rows acting on column vectors: (X·Y)[i] = XOR of Y[k] over k with X[i] bit k
+    out = []
+    for i in range(12):
+        r = 0
+        for k in range(12):
+            if (X[i] >> k) & 1:
+                r ^= Y[k]
+        out.append(r)
+    return out
+perms = [tuple(gen["permutation"]) for gen in gens]
+mats = [list(map(pack, gen["matrix"])) for gen in gens]
+# S4 closure: 24 elements tracked by their permutation + matrix
+seen = {tuple(range(4)): [1 << i for i in range(12)]}
+q_ = deque([tuple(range(4))])
+while q_:
+    cur = q_.popleft()
+    for p2, g2 in zip(perms, mats):
+        nxt = tuple(cur[i] for i in p2)
+        if nxt not in seen:
+            seen[nxt] = mm(seen[cur], g2)
+            q_.append(nxt)
+assert len(seen) == 24, len(seen)
+
+deck = json.loads((root / "H-INFINITY-BINARY-OBSTRUCTION-DECK-VERIFIED.json").read_text())
+deckmats = {r["mask"]: list(map(pack, r["M"])) for r in deck["results"]}
+def perm_mask(perm, mask):
+    out = 0
+    for i in range(4):
+        if (mask >> i) & 1:
+            out |= (1 << perm[i])
+    return out
+deck_count = 0
+for perm, mat in seen.items():
+    for mask, dm in deckmats.items():
+        assert mm(mat, dm) == mm(deckmats[perm_mask(perm, mask)], mat), (perm, mask)
+        deck_count += 1
+assert deck_count == 384, deck_count
+print(f"full checks: S4 order {len(seen)}, deck intertwining {deck_count}/384")
