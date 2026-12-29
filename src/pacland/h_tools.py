@@ -382,6 +382,15 @@ def run(task, payload):
     if task=="discover-target":
         from .h_discovery_unified import discover_target
         return discover_target(payload.get("kind", "group"), payload)
+    if task=="detector":
+        from .h_detector import detector_evaluation
+        return detector_evaluation(payload["word"])
+    if task=="compensating-witness":
+        from .h_detector import compensating_witness
+        return compensating_witness()
+    if task=="joint-capacity":
+        from .h_detector import joint_target_capacity
+        return joint_target_capacity(payload.get("modulus", 8))
     from .h_gate import gate
     handlers = {"gate":gate,"order":order,"identify":identify,"solve":solve,"choose":choose,"boolean":boolean}
     if task in handlers:
