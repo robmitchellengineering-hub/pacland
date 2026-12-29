@@ -85,7 +85,12 @@ def replay():
     boundary = binary_transport_boundary([dict(permutation=p,matrix=M.tolist()) for p,M in sorted(section.items())])
     check(sum(b["preserves_binary_stabilizer"] for b in boundary)==1 and
           boundary[0]["preserves_binary_stabilizer"], "binary boundary changed")
-    print(json.dumps(dict(section_size=len(section),composition_checks=576,
+    deck_boundary = binary_transport_boundary([dict(permutation=[g],matrix=a.tolist()) for g,a in enumerate(A)])
+    check(all(b["preserves_binary_stabilizer"] for b in deck_boundary),
+          "deck subgroup fails stabilizer normalization")
+    # The normalizer is a subgroup. Since every A_g normalizes, A_g P_p
+    # normalizes iff P_p does. Thus exactly 16 of the 384 normalize.
+    print(json.dumps(dict(stabilizer_normalizer_intersection_order=16, section_size=len(section),composition_checks=576,
         deck_checks=384, old_nontrivial_defects=failures, centralizer_corrections=24,
         semidirect_image_order=384, binary_stabilizer_boundary=boundary),sort_keys=True))
     print("PASS coherent integral deck section, separate binary stabilizer failure")
