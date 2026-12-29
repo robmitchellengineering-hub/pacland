@@ -420,6 +420,9 @@ def run(task, payload):
     if task=="marking-signature":
         from .h_marking import marking_signature
         return marking_signature(payload.get("index", 0))
+    if task=="s4-quotient":
+        from .h_s4_quotient import eval_word
+        return {"code": eval_word(payload["word"])}
     if task=="iterative-discover":
         from .h_discovery_engine import iterative_discovery
         return iterative_discovery(payload["initial_observations"], payload.get("extra_measurements", ()), payload.get("max_rounds", 8))
