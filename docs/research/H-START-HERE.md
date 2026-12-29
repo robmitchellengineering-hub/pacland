@@ -152,3 +152,18 @@ Sextant can now complete the two operations from these source-pinned contracts. 
 Joint-test consequence: the two corrections do NOT yet compose into a single integral+tensor object,
 because obligation 1 is unresolved. The integral deck gluing (prime2-integral-marking) and the
 quotient-level Bockstein replacement are independent; there is no combined certificate yet.
+
+## CRITICAL UPDATE (30 Dec): the replacement section is ALSO obstructed (Lie bracket tensor)
+
+The characteristic-filtration obstruction (research/h-characteristic-filtration-dec29, commit 6880b60b)
+replaces the earlier "quotient replacement might lift" status:
+- beta(X,Y) = Q([X,Y]) has left radical L (206) and right radical R (182), R ⊂ K ⊂ L ⊂ S; K+[S,K]=S.
+- The compressed tensor (4x16->12) excludes each prescribed replacement generator's forced 4-dim
+  left action. No stabilizer-normalizing conjugation can induce them (PROVEN, not a search failure).
+- The quotient-only covariance claim (h-bockstein-fixed-section) REMAINS VALID but is NOT a
+  liftability claim. An ALTERNATIVE section (intrinsic-flag + deck + 67 fixed-space covariance,
+  affine output families, Coxeter coherence) is the research session's active next obligation.
+
+Also: the corrected 35x35 deck action is in H-INFINITY-DECK-INTEGRAL-ACTIONS.json (key "actions",
+16 matrices, mask-indexed; reduce mod 2). And note: prescribed quotient covariance under conjugation
+is NOT linear in P (P^-1 involved) — do not linearise without a justified equivalence.
