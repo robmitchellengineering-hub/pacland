@@ -76,3 +76,11 @@ integral tensor lift.
 - `python scripts/h-reconstruction/verify_marking_glue.py` replays
   source checksums, codebook, 24 integral matrices and negative controls
   against `marking-glue.json`.
+
+## Subsequent research — coherent integral deck section
+
+[Coherent deck section](COHERENT-DECK-SECTION.md) closes the deck-module
+coherence question using three explicit integral generators. The section
+satisfies all 576 composition laws and 384 deck intertwining laws.
+The binary cubic stabilizer is preserved only by the deck subgroup of
+the new order-384 integral group. Tensor-preserving corrections remain open.
