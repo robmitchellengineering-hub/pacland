@@ -1,0 +1,2699 @@
+{
+  "scope": "recovered rank35 binary candidate families, strict S4 cubic and deck covariance modulo 8",
+  "symmetry_group_order_mod2": 1024,
+  "binary_sections_after_mod4_individual": 16384,
+  "joint_orbits": 128,
+  "individual_orbits_per_generator": 32,
+  "individual_liftable_orbits_per_generator": [
+    16,
+    16,
+    16
+  ],
+  "joint_orbits_after_individual": 16,
+  "joint_liftable_orbits": 10,
+  "joint_liftable_binary_sections": 1280,
+  "joint_obstructed_binary_sections": 15104,
+  "total_mod8_lifts": "7083549724304467820544",
+  "individual_results": [
+    [
+      {
+        "index": 0,
+        "dimension4": 30,
+        "deck_rank": 19,
+        "remaining": 11,
+        "quadratic": 0,
+        "linear_rank": 5,
+        "status": "liftable"
+      },
+      {
+        "index": 2,
+        "dimension4": 30,
+        "deck_rank": 19,
+        "remaining": 11,
+        "quadratic": 0,
+        "linear_rank": 5,
+        "status": "liftable"
+      },
+      {
+        "index": 4,
+        "dimension4": 30,
+        "deck_rank": 19,
+        "remaining": 11,
+        "quadratic": 0,
+        "linear_rank": 5,
+        "status": "obstructed"
+      },
+      {
+        "index": 6,
+        "dimension4": 30,
+        "deck_rank": 19,
+        "remaining": 11,
+        "quadratic": 0,
+        "linear_rank": 5,
+        "status": "obstructed"
+      },
+      {
+        "index": 8,
+        "dimension4": 30,
+        "deck_rank": 19,
+        "remaining": 11,
+        "quadratic": 0,
+        "linear_rank": 5,
+        "status": "liftable"
+      },
+      {
+        "index": 10,
+        "dimension4": 30,
+        "deck_rank": 19,
+        "remaining": 11,
+        "quadratic": 0,
+        "linear_rank": 5,
+        "status": "liftable"
+      },
+      {
+        "index": 12,
+        "dimension4": 30,
+        "deck_rank": 19,
+        "remaining": 11,
+        "quadratic": 0,
+        "linear_rank": 5,
+        "status": "obstructed"
+      },
+      {
+        "index": 14,
+        "dimension4": 30,
+        "deck_rank": 19,
+        "remaining": 11,
+        "quadratic": 0,
+        "linear_rank": 5,
+        "status": "obstructed"
+      },
+      {
+        "index": 16,
+        "dimension4": 30,
+        "deck_rank": 19,
+        "remaining": 11,
+        "quadratic": 0,
+        "linear_rank": 5,
+        "status": "liftable"
+      },
+      {
+        "index": 18,
+        "dimension4": 30,
+        "deck_rank": 19,
+        "remaining": 11,
+        "quadratic": 0,
+        "linear_rank": 5,
+        "status": "liftable"
+      },
+      {
+        "index": 20,
+        "dimension4": 30,
+        "deck_rank": 19,
+        "remaining": 11,
+        "quadratic": 0,
+        "linear_rank": 5,
+        "status": "obstructed"
+      },
+      {
+        "index": 22,
+        "dimension4": 30,
+        "deck_rank": 19,
+        "remaining": 11,
+        "quadratic": 0,
+        "linear_rank": 5,
+        "status": "obstructed"
+      },
+      {
+        "index": 24,
+        "dimension4": 30,
+        "deck_rank": 19,
+        "remaining": 11,
+        "quadratic": 0,
+        "linear_rank": 5,
+        "status": "liftable"
+      },
+      {
+        "index": 26,
+        "dimension4": 30,
+        "deck_rank": 19,
+        "remaining": 11,
+        "quadratic": 0,
+        "linear_rank": 5,
+        "status": "liftable"
+      },
+      {
+        "index": 28,
+        "dimension4": 30,
+        "deck_rank": 19,
+        "remaining": 11,
+        "quadratic": 0,
+        "linear_rank": 5,
+        "status": "obstructed"
+      },
+      {
+        "index": 30,
+        "dimension4": 30,
+        "deck_rank": 19,
+        "remaining": 11,
+        "quadratic": 0,
+        "linear_rank": 5,
+        "status": "obstructed"
+      },
+      {
+        "index": 64,
+        "dimension4": 31,
+        "deck_rank": 19,
+        "remaining": 12,
+        "quadratic": 44,
+        "linear_rank": 7,
+        "status": "liftable"
+      },
+      {
+        "index": 66,
+        "dimension4": 30,
+        "deck_rank": 19,
+        "remaining": 11,
+        "quadratic": 0,
+        "linear_rank": 5,
+        "status": "liftable"
+      },
+      {
+        "index": 68,
+        "dimension4": 30,
+        "deck_rank": 19,
+        "remaining": 11,
+        "quadratic": 0,
+        "linear_rank": 5,
+        "status": "obstructed"
+      },
+      {
+        "index": 70,
+        "dimension4": 31,
+        "deck_rank": 19,
+        "remaining": 12,
+        "quadratic": 44,
+        "linear_rank": 7,
+        "status": "obstructed"
+      },
+      {
+        "index": 72,
+        "dimension4": 31,
+        "deck_rank": 19,
+        "remaining": 12,
+        "quadratic": 44,
+        "linear_rank": 7,
+        "status": "liftable"
+      },
+      {
+        "index": 74,
+        "dimension4": 30,
+        "deck_rank": 19,
+        "remaining": 11,
+        "quadratic": 0,
+        "linear_rank": 5,
+        "status": "liftable"
+      },
+      {
+        "index": 76,
+        "dimension4": 30,
+        "deck_rank": 19,
+        "remaining": 11,
+        "quadratic": 0,
+        "linear_rank": 5,
+        "status": "obstructed"
+      },
+      {
+        "index": 78,
+        "dimension4": 31,
+        "deck_rank": 19,
+        "remaining": 12,
+        "quadratic": 44,
+        "linear_rank": 7,
+        "status": "obstructed"
+      },
+      {
+        "index": 80,
+        "dimension4": 31,
+        "deck_rank": 19,
+        "remaining": 12,
+        "quadratic": 43,
+        "linear_rank": 7,
+        "status": "liftable"
+      },
+      {
+        "index": 82,
+        "dimension4": 30,
+        "deck_rank": 19,
+        "remaining": 11,
+        "quadratic": 0,
+        "linear_rank": 5,
+        "status": "liftable"
+      },
+      {
+        "index": 84,
+        "dimension4": 30,
+        "deck_rank": 19,
+        "remaining": 11,
+        "quadratic": 0,
+        "linear_rank": 5,
+        "status": "obstructed"
+      },
+      {
+        "index": 86,
+        "dimension4": 31,
+        "deck_rank": 19,
+        "remaining": 12,
+        "quadratic": 43,
+        "linear_rank": 6,
+        "status": "obstructed"
+      },
+      {
+        "index": 88,
+        "dimension4": 31,
+        "deck_rank": 19,
+        "remaining": 12,
+        "quadratic": 43,
+        "linear_rank": 7,
+        "status": "liftable"
+      },
+      {
+        "index": 90,
+        "dimension4": 30,
+        "deck_rank": 19,
+        "remaining": 11,
+        "quadratic": 0,
+        "linear_rank": 5,
+        "status": "liftable"
+      },
+      {
+        "index": 92,
+        "dimension4": 30,
+        "deck_rank": 19,
+        "remaining": 11,
+        "quadratic": 0,
+        "linear_rank": 5,
+        "status": "obstructed"
+      },
+      {
+        "index": 94,
+        "dimension4": 31,
+        "deck_rank": 19,
+        "remaining": 12,
+        "quadratic": 43,
+        "linear_rank": 7,
+        "status": "obstructed"
+      }
+    ],
+    [
+      {
+        "index": 0,
+        "dimension4": 30,
+        "deck_rank": 19,
+        "remaining": 11,
+        "quadratic": 0,
+        "linear_rank": 5,
+        "status": "obstructed"
+      },
+      {
+        "index": 1,
+        "dimension4": 30,
+        "deck_rank": 19,
+        "remaining": 11,
+        "quadratic": 0,
+        "linear_rank": 5,
+        "status": "obstructed"
+      },
+      {
+        "index": 4,
+        "dimension4": 30,
+        "deck_rank": 19,
+        "remaining": 11,
+        "quadratic": 0,
+        "linear_rank": 5,
+        "status": "liftable"
+      },
+      {
+        "index": 5,
+        "dimension4": 30,
+        "deck_rank": 19,
+        "remaining": 11,
+        "quadratic": 0,
+        "linear_rank": 5,
+        "status": "liftable"
+      },
+      {
+        "index": 8,
+        "dimension4": 30,
+        "deck_rank": 19,
+        "remaining": 11,
+        "quadratic": 0,
+        "linear_rank": 5,
+        "status": "obstructed"
+      },
+      {
+        "index": 9,
+        "dimension4": 30,
+        "deck_rank": 19,
+        "remaining": 11,
+        "quadratic": 0,
+        "linear_rank": 5,
+        "status": "obstructed"
+      },
+      {
+        "index": 12,
+        "dimension4": 30,
+        "deck_rank": 19,
+        "remaining": 11,
+        "quadratic": 0,
+        "linear_rank": 5,
+        "status": "liftable"
+      },
+      {
+        "index": 13,
+        "dimension4": 30,
+        "deck_rank": 19,
+        "remaining": 11,
+        "quadratic": 0,
+        "linear_rank": 5,
+        "status": "liftable"
+      },
+      {
+        "index": 32,
+        "dimension4": 30,
+        "deck_rank": 19,
+        "remaining": 11,
+        "quadratic": 0,
+        "linear_rank": 5,
+        "status": "liftable"
+      },
+      {
+        "index": 33,
+        "dimension4": 30,
+        "deck_rank": 19,
+        "remaining": 11,
+        "quadratic": 0,
+        "linear_rank": 5,
+        "status": "liftable"
+      },
+      {
+        "index": 36,
+        "dimension4": 30,
+        "deck_rank": 19,
+        "remaining": 11,
+        "quadratic": 0,
+        "linear_rank": 5,
+        "status": "obstructed"
+      },
+      {
+        "index": 37,
+        "dimension4": 30,
+        "deck_rank": 19,
+        "remaining": 11,
+        "quadratic": 0,
+        "linear_rank": 5,
+        "status": "obstructed"
+      },
+      {
+        "index": 40,
+        "dimension4": 30,
+        "deck_rank": 19,
+        "remaining": 11,
+        "quadratic": 0,
+        "linear_rank": 5,
+        "status": "liftable"
+      },
+      {
+        "index": 41,
+        "dimension4": 30,
+        "deck_rank": 19,
+        "remaining": 11,
+        "quadratic": 0,
+        "linear_rank": 5,
+        "status": "liftable"
+      },
+      {
+        "index": 44,
+        "dimension4": 30,
+        "deck_rank": 19,
+        "remaining": 11,
+        "quadratic": 0,
+        "linear_rank": 5,
+        "status": "obstructed"
+      },
+      {
+        "index": 45,
+        "dimension4": 30,
+        "deck_rank": 19,
+        "remaining": 11,
+        "quadratic": 0,
+        "linear_rank": 5,
+        "status": "obstructed"
+      },
+      {
+        "index": 64,
+        "dimension4": 30,
+        "deck_rank": 19,
+        "remaining": 11,
+        "quadratic": 0,
+        "linear_rank": 5,
+        "status": "obstructed"
+      },
+      {
+        "index": 65,
+        "dimension4": 31,
+        "deck_rank": 19,
+        "remaining": 12,
+        "quadratic": 38,
+        "linear_rank": 7,
+        "status": "obstructed"
+      },
+      {
+        "index": 68,
+        "dimension4": 30,
+        "deck_rank": 19,
+        "remaining": 11,
+        "quadratic": 0,
+        "linear_rank": 5,
+        "status": "liftable"
+      },
+      {
+        "index": 69,
+        "dimension4": 31,
+        "deck_rank": 19,
+        "remaining": 12,
+        "quadratic": 38,
+        "linear_rank": 7,
+        "status": "liftable"
+      },
+      {
+        "index": 72,
+        "dimension4": 30,
+        "deck_rank": 19,
+        "remaining": 11,
+        "quadratic": 0,
+        "linear_rank": 5,
+        "status": "obstructed"
+      },
+      {
+        "index": 73,
+        "dimension4": 31,
+        "deck_rank": 19,
+        "remaining": 12,
+        "quadratic": 38,
+        "linear_rank": 7,
+        "status": "obstructed"
+      },
+      {
+        "index": 76,
+        "dimension4": 30,
+        "deck_rank": 19,
+        "remaining": 11,
+        "quadratic": 0,
+        "linear_rank": 5,
+        "status": "liftable"
+      },
+      {
+        "index": 77,
+        "dimension4": 31,
+        "deck_rank": 19,
+        "remaining": 12,
+        "quadratic": 38,
+        "linear_rank": 7,
+        "status": "liftable"
+      },
+      {
+        "index": 96,
+        "dimension4": 31,
+        "deck_rank": 19,
+        "remaining": 12,
+        "quadratic": 38,
+        "linear_rank": 7,
+        "status": "liftable"
+      },
+      {
+        "index": 97,
+        "dimension4": 30,
+        "deck_rank": 19,
+        "remaining": 11,
+        "quadratic": 0,
+        "linear_rank": 5,
+        "status": "liftable"
+      },
+      {
+        "index": 100,
+        "dimension4": 31,
+        "deck_rank": 19,
+        "remaining": 12,
+        "quadratic": 38,
+        "linear_rank": 7,
+        "status": "obstructed"
+      },
+      {
+        "index": 101,
+        "dimension4": 30,
+        "deck_rank": 19,
+        "remaining": 11,
+        "quadratic": 0,
+        "linear_rank": 5,
+        "status": "obstructed"
+      },
+      {
+        "index": 104,
+        "dimension4": 31,
+        "deck_rank": 19,
+        "remaining": 12,
+        "quadratic": 38,
+        "linear_rank": 7,
+        "status": "liftable"
+      },
+      {
+        "index": 105,
+        "dimension4": 30,
+        "deck_rank": 19,
+        "remaining": 11,
+        "quadratic": 0,
+        "linear_rank": 5,
+        "status": "liftable"
+      },
+      {
+        "index": 108,
+        "dimension4": 31,
+        "deck_rank": 19,
+        "remaining": 12,
+        "quadratic": 38,
+        "linear_rank": 7,
+        "status": "obstructed"
+      },
+      {
+        "index": 109,
+        "dimension4": 30,
+        "deck_rank": 19,
+        "remaining": 11,
+        "quadratic": 0,
+        "linear_rank": 5,
+        "status": "obstructed"
+      }
+    ],
+    [
+      {
+        "index": 0,
+        "dimension4": 30,
+        "deck_rank": 19,
+        "remaining": 11,
+        "quadratic": 0,
+        "linear_rank": 5,
+        "status": "obstructed"
+      },
+      {
+        "index": 2,
+        "dimension4": 30,
+        "deck_rank": 19,
+        "remaining": 11,
+        "quadratic": 0,
+        "linear_rank": 5,
+        "status": "obstructed"
+      },
+      {
+        "index": 4,
+        "dimension4": 30,
+        "deck_rank": 19,
+        "remaining": 11,
+        "quadratic": 0,
+        "linear_rank": 5,
+        "status": "liftable"
+      },
+      {
+        "index": 6,
+        "dimension4": 30,
+        "deck_rank": 19,
+        "remaining": 11,
+        "quadratic": 0,
+        "linear_rank": 5,
+        "status": "liftable"
+      },
+      {
+        "index": 16,
+        "dimension4": 30,
+        "deck_rank": 19,
+        "remaining": 11,
+        "quadratic": 0,
+        "linear_rank": 5,
+        "status": "obstructed"
+      },
+      {
+        "index": 18,
+        "dimension4": 30,
+        "deck_rank": 19,
+        "remaining": 11,
+        "quadratic": 0,
+        "linear_rank": 5,
+        "status": "obstructed"
+      },
+      {
+        "index": 20,
+        "dimension4": 30,
+        "deck_rank": 19,
+        "remaining": 11,
+        "quadratic": 0,
+        "linear_rank": 5,
+        "status": "liftable"
+      },
+      {
+        "index": 22,
+        "dimension4": 30,
+        "deck_rank": 19,
+        "remaining": 11,
+        "quadratic": 0,
+        "linear_rank": 5,
+        "status": "liftable"
+      },
+      {
+        "index": 32,
+        "dimension4": 30,
+        "deck_rank": 19,
+        "remaining": 11,
+        "quadratic": 0,
+        "linear_rank": 5,
+        "status": "obstructed"
+      },
+      {
+        "index": 34,
+        "dimension4": 30,
+        "deck_rank": 19,
+        "remaining": 11,
+        "quadratic": 0,
+        "linear_rank": 5,
+        "status": "obstructed"
+      },
+      {
+        "index": 36,
+        "dimension4": 30,
+        "deck_rank": 19,
+        "remaining": 11,
+        "quadratic": 0,
+        "linear_rank": 5,
+        "status": "liftable"
+      },
+      {
+        "index": 38,
+        "dimension4": 30,
+        "deck_rank": 19,
+        "remaining": 11,
+        "quadratic": 0,
+        "linear_rank": 5,
+        "status": "liftable"
+      },
+      {
+        "index": 48,
+        "dimension4": 30,
+        "deck_rank": 19,
+        "remaining": 11,
+        "quadratic": 0,
+        "linear_rank": 5,
+        "status": "obstructed"
+      },
+      {
+        "index": 50,
+        "dimension4": 30,
+        "deck_rank": 19,
+        "remaining": 11,
+        "quadratic": 0,
+        "linear_rank": 5,
+        "status": "obstructed"
+      },
+      {
+        "index": 52,
+        "dimension4": 30,
+        "deck_rank": 19,
+        "remaining": 11,
+        "quadratic": 0,
+        "linear_rank": 5,
+        "status": "liftable"
+      },
+      {
+        "index": 54,
+        "dimension4": 30,
+        "deck_rank": 19,
+        "remaining": 11,
+        "quadratic": 0,
+        "linear_rank": 5,
+        "status": "liftable"
+      },
+      {
+        "index": 64,
+        "dimension4": 31,
+        "deck_rank": 19,
+        "remaining": 12,
+        "quadratic": 35,
+        "linear_rank": 7,
+        "status": "obstructed"
+      },
+      {
+        "index": 66,
+        "dimension4": 30,
+        "deck_rank": 19,
+        "remaining": 11,
+        "quadratic": 0,
+        "linear_rank": 5,
+        "status": "obstructed"
+      },
+      {
+        "index": 68,
+        "dimension4": 30,
+        "deck_rank": 19,
+        "remaining": 11,
+        "quadratic": 0,
+        "linear_rank": 5,
+        "status": "liftable"
+      },
+      {
+        "index": 70,
+        "dimension4": 31,
+        "deck_rank": 19,
+        "remaining": 12,
+        "quadratic": 35,
+        "linear_rank": 7,
+        "status": "liftable"
+      },
+      {
+        "index": 80,
+        "dimension4": 31,
+        "deck_rank": 19,
+        "remaining": 12,
+        "quadratic": 35,
+        "linear_rank": 7,
+        "status": "obstructed"
+      },
+      {
+        "index": 82,
+        "dimension4": 30,
+        "deck_rank": 19,
+        "remaining": 11,
+        "quadratic": 0,
+        "linear_rank": 5,
+        "status": "obstructed"
+      },
+      {
+        "index": 84,
+        "dimension4": 30,
+        "deck_rank": 19,
+        "remaining": 11,
+        "quadratic": 0,
+        "linear_rank": 5,
+        "status": "liftable"
+      },
+      {
+        "index": 86,
+        "dimension4": 31,
+        "deck_rank": 19,
+        "remaining": 12,
+        "quadratic": 35,
+        "linear_rank": 7,
+        "status": "liftable"
+      },
+      {
+        "index": 96,
+        "dimension4": 31,
+        "deck_rank": 19,
+        "remaining": 12,
+        "quadratic": 35,
+        "linear_rank": 7,
+        "status": "obstructed"
+      },
+      {
+        "index": 98,
+        "dimension4": 30,
+        "deck_rank": 19,
+        "remaining": 11,
+        "quadratic": 0,
+        "linear_rank": 5,
+        "status": "obstructed"
+      },
+      {
+        "index": 100,
+        "dimension4": 30,
+        "deck_rank": 19,
+        "remaining": 11,
+        "quadratic": 0,
+        "linear_rank": 5,
+        "status": "liftable"
+      },
+      {
+        "index": 102,
+        "dimension4": 31,
+        "deck_rank": 19,
+        "remaining": 12,
+        "quadratic": 35,
+        "linear_rank": 7,
+        "status": "liftable"
+      },
+      {
+        "index": 112,
+        "dimension4": 30,
+        "deck_rank": 19,
+        "remaining": 11,
+        "quadratic": 0,
+        "linear_rank": 5,
+        "status": "obstructed"
+      },
+      {
+        "index": 114,
+        "dimension4": 31,
+        "deck_rank": 19,
+        "remaining": 12,
+        "quadratic": 35,
+        "linear_rank": 7,
+        "status": "obstructed"
+      },
+      {
+        "index": 116,
+        "dimension4": 31,
+        "deck_rank": 19,
+        "remaining": 12,
+        "quadratic": 35,
+        "linear_rank": 7,
+        "status": "liftable"
+      },
+      {
+        "index": 118,
+        "dimension4": 30,
+        "deck_rank": 19,
+        "remaining": 11,
+        "quadratic": 0,
+        "linear_rank": 5,
+        "status": "liftable"
+      }
+    ]
+  ],
+  "joint_results": [
+    {
+      "orbit": 0,
+      "representative": [
+        8,
+        9,
+        50
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        1,
+        2
+      ]
+    },
+    {
+      "orbit": 1,
+      "representative": [
+        8,
+        9,
+        51
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        1,
+        2
+      ]
+    },
+    {
+      "orbit": 2,
+      "representative": [
+        8,
+        9,
+        52
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        1
+      ]
+    },
+    {
+      "orbit": 3,
+      "representative": [
+        8,
+        9,
+        53
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        1
+      ]
+    },
+    {
+      "orbit": 4,
+      "representative": [
+        8,
+        13,
+        50
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        2
+      ]
+    },
+    {
+      "orbit": 5,
+      "representative": [
+        8,
+        13,
+        51
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        2
+      ]
+    },
+    {
+      "orbit": 6,
+      "representative": [
+        8,
+        13,
+        52
+      ],
+      "orbit_size": 128,
+      "dim4": 49,
+      "deck_rank": 31,
+      "remaining": 18,
+      "quadratic": 0,
+      "linear_rank": 5,
+      "base_count": 0,
+      "lift_count": "0",
+      "status": "obstructed"
+    },
+    {
+      "orbit": 7,
+      "representative": [
+        8,
+        13,
+        53
+      ],
+      "orbit_size": 128,
+      "dim4": 49,
+      "deck_rank": 31,
+      "remaining": 18,
+      "quadratic": 0,
+      "linear_rank": 5,
+      "base_count": 8192,
+      "lift_count": "4611686018427387904",
+      "status": "liftable"
+    },
+    {
+      "orbit": 8,
+      "representative": [
+        10,
+        8,
+        48
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        1,
+        2
+      ]
+    },
+    {
+      "orbit": 9,
+      "representative": [
+        10,
+        8,
+        49
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        1,
+        2
+      ]
+    },
+    {
+      "orbit": 10,
+      "representative": [
+        10,
+        8,
+        54
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        1
+      ]
+    },
+    {
+      "orbit": 11,
+      "representative": [
+        10,
+        8,
+        55
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        1
+      ]
+    },
+    {
+      "orbit": 12,
+      "representative": [
+        10,
+        12,
+        48
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        2
+      ]
+    },
+    {
+      "orbit": 13,
+      "representative": [
+        10,
+        12,
+        49
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        2
+      ]
+    },
+    {
+      "orbit": 14,
+      "representative": [
+        10,
+        12,
+        54
+      ],
+      "orbit_size": 128,
+      "dim4": 49,
+      "deck_rank": 31,
+      "remaining": 18,
+      "quadratic": 0,
+      "linear_rank": 5,
+      "base_count": 0,
+      "lift_count": "0",
+      "status": "obstructed"
+    },
+    {
+      "orbit": 15,
+      "representative": [
+        10,
+        12,
+        55
+      ],
+      "orbit_size": 128,
+      "dim4": 49,
+      "deck_rank": 31,
+      "remaining": 18,
+      "quadratic": 0,
+      "linear_rank": 5,
+      "base_count": 8192,
+      "lift_count": "4611686018427387904",
+      "status": "liftable"
+    },
+    {
+      "orbit": 16,
+      "representative": [
+        12,
+        8,
+        48
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "orbit": 17,
+      "representative": [
+        12,
+        8,
+        49
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "orbit": 18,
+      "representative": [
+        12,
+        8,
+        54
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        0,
+        1
+      ]
+    },
+    {
+      "orbit": 19,
+      "representative": [
+        12,
+        8,
+        55
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        0,
+        1
+      ]
+    },
+    {
+      "orbit": 20,
+      "representative": [
+        12,
+        12,
+        48
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        0,
+        2
+      ]
+    },
+    {
+      "orbit": 21,
+      "representative": [
+        12,
+        12,
+        49
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        0,
+        2
+      ]
+    },
+    {
+      "orbit": 22,
+      "representative": [
+        12,
+        12,
+        54
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        0
+      ]
+    },
+    {
+      "orbit": 23,
+      "representative": [
+        12,
+        12,
+        55
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        0
+      ]
+    },
+    {
+      "orbit": 24,
+      "representative": [
+        14,
+        9,
+        50
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "orbit": 25,
+      "representative": [
+        14,
+        9,
+        51
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "orbit": 26,
+      "representative": [
+        14,
+        9,
+        52
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        0,
+        1
+      ]
+    },
+    {
+      "orbit": 27,
+      "representative": [
+        14,
+        9,
+        53
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        0,
+        1
+      ]
+    },
+    {
+      "orbit": 28,
+      "representative": [
+        14,
+        13,
+        50
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        0,
+        2
+      ]
+    },
+    {
+      "orbit": 29,
+      "representative": [
+        14,
+        13,
+        51
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        0,
+        2
+      ]
+    },
+    {
+      "orbit": 30,
+      "representative": [
+        14,
+        13,
+        52
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        0
+      ]
+    },
+    {
+      "orbit": 31,
+      "representative": [
+        14,
+        13,
+        53
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        0
+      ]
+    },
+    {
+      "orbit": 32,
+      "representative": [
+        16,
+        32,
+        0
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        2
+      ]
+    },
+    {
+      "orbit": 33,
+      "representative": [
+        16,
+        32,
+        1
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        2
+      ]
+    },
+    {
+      "orbit": 34,
+      "representative": [
+        16,
+        32,
+        6
+      ],
+      "orbit_size": 128,
+      "dim4": 49,
+      "deck_rank": 31,
+      "remaining": 18,
+      "quadratic": 0,
+      "linear_rank": 5,
+      "base_count": 8192,
+      "lift_count": "4611686018427387904",
+      "status": "liftable"
+    },
+    {
+      "orbit": 35,
+      "representative": [
+        16,
+        32,
+        7
+      ],
+      "orbit_size": 128,
+      "dim4": 49,
+      "deck_rank": 31,
+      "remaining": 18,
+      "quadratic": 0,
+      "linear_rank": 5,
+      "base_count": 0,
+      "lift_count": "0",
+      "status": "obstructed"
+    },
+    {
+      "orbit": 36,
+      "representative": [
+        16,
+        36,
+        0
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        1,
+        2
+      ]
+    },
+    {
+      "orbit": 37,
+      "representative": [
+        16,
+        36,
+        1
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        1,
+        2
+      ]
+    },
+    {
+      "orbit": 38,
+      "representative": [
+        16,
+        36,
+        6
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        1
+      ]
+    },
+    {
+      "orbit": 39,
+      "representative": [
+        16,
+        36,
+        7
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        1
+      ]
+    },
+    {
+      "orbit": 40,
+      "representative": [
+        18,
+        33,
+        2
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        2
+      ]
+    },
+    {
+      "orbit": 41,
+      "representative": [
+        18,
+        33,
+        3
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        2
+      ]
+    },
+    {
+      "orbit": 42,
+      "representative": [
+        18,
+        33,
+        4
+      ],
+      "orbit_size": 128,
+      "dim4": 49,
+      "deck_rank": 31,
+      "remaining": 18,
+      "quadratic": 0,
+      "linear_rank": 5,
+      "base_count": 8192,
+      "lift_count": "4611686018427387904",
+      "status": "liftable"
+    },
+    {
+      "orbit": 43,
+      "representative": [
+        18,
+        33,
+        5
+      ],
+      "orbit_size": 128,
+      "dim4": 49,
+      "deck_rank": 31,
+      "remaining": 18,
+      "quadratic": 0,
+      "linear_rank": 5,
+      "base_count": 0,
+      "lift_count": "0",
+      "status": "obstructed"
+    },
+    {
+      "orbit": 44,
+      "representative": [
+        18,
+        37,
+        2
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        1,
+        2
+      ]
+    },
+    {
+      "orbit": 45,
+      "representative": [
+        18,
+        37,
+        3
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        1,
+        2
+      ]
+    },
+    {
+      "orbit": 46,
+      "representative": [
+        18,
+        37,
+        4
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        1
+      ]
+    },
+    {
+      "orbit": 47,
+      "representative": [
+        18,
+        37,
+        5
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        1
+      ]
+    },
+    {
+      "orbit": 48,
+      "representative": [
+        20,
+        33,
+        2
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        0,
+        2
+      ]
+    },
+    {
+      "orbit": 49,
+      "representative": [
+        20,
+        33,
+        3
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        0,
+        2
+      ]
+    },
+    {
+      "orbit": 50,
+      "representative": [
+        20,
+        33,
+        4
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        0
+      ]
+    },
+    {
+      "orbit": 51,
+      "representative": [
+        20,
+        33,
+        5
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        0
+      ]
+    },
+    {
+      "orbit": 52,
+      "representative": [
+        20,
+        37,
+        2
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "orbit": 53,
+      "representative": [
+        20,
+        37,
+        3
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "orbit": 54,
+      "representative": [
+        20,
+        37,
+        4
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        0,
+        1
+      ]
+    },
+    {
+      "orbit": 55,
+      "representative": [
+        20,
+        37,
+        5
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        0,
+        1
+      ]
+    },
+    {
+      "orbit": 56,
+      "representative": [
+        22,
+        32,
+        0
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        0,
+        2
+      ]
+    },
+    {
+      "orbit": 57,
+      "representative": [
+        22,
+        32,
+        1
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        0,
+        2
+      ]
+    },
+    {
+      "orbit": 58,
+      "representative": [
+        22,
+        32,
+        6
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        0
+      ]
+    },
+    {
+      "orbit": 59,
+      "representative": [
+        22,
+        32,
+        7
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        0
+      ]
+    },
+    {
+      "orbit": 60,
+      "representative": [
+        22,
+        36,
+        0
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "orbit": 61,
+      "representative": [
+        22,
+        36,
+        1
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "orbit": 62,
+      "representative": [
+        22,
+        36,
+        6
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        0,
+        1
+      ]
+    },
+    {
+      "orbit": 63,
+      "representative": [
+        22,
+        36,
+        7
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        0,
+        1
+      ]
+    },
+    {
+      "orbit": 64,
+      "representative": [
+        72,
+        73,
+        114
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        1,
+        2
+      ]
+    },
+    {
+      "orbit": 65,
+      "representative": [
+        72,
+        73,
+        115
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        1,
+        2
+      ]
+    },
+    {
+      "orbit": 66,
+      "representative": [
+        72,
+        73,
+        116
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        1
+      ]
+    },
+    {
+      "orbit": 67,
+      "representative": [
+        72,
+        73,
+        117
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        1
+      ]
+    },
+    {
+      "orbit": 68,
+      "representative": [
+        72,
+        77,
+        114
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        2
+      ]
+    },
+    {
+      "orbit": 69,
+      "representative": [
+        72,
+        77,
+        115
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        2
+      ]
+    },
+    {
+      "orbit": 70,
+      "representative": [
+        72,
+        77,
+        116
+      ],
+      "orbit_size": 128,
+      "dim4": 50,
+      "deck_rank": 31,
+      "remaining": 19,
+      "quadratic": 35,
+      "linear_rank": 8,
+      "base_count": 2048,
+      "lift_count": "2305843009213693952",
+      "status": "liftable"
+    },
+    {
+      "orbit": 71,
+      "representative": [
+        72,
+        77,
+        117
+      ],
+      "orbit_size": 128,
+      "dim4": 50,
+      "deck_rank": 31,
+      "remaining": 19,
+      "quadratic": 34,
+      "linear_rank": 7,
+      "base_count": 10240,
+      "lift_count": "11529215046068469760",
+      "status": "liftable"
+    },
+    {
+      "orbit": 72,
+      "representative": [
+        74,
+        72,
+        112
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        1,
+        2
+      ]
+    },
+    {
+      "orbit": 73,
+      "representative": [
+        74,
+        72,
+        113
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        1,
+        2
+      ]
+    },
+    {
+      "orbit": 74,
+      "representative": [
+        74,
+        72,
+        118
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        1
+      ]
+    },
+    {
+      "orbit": 75,
+      "representative": [
+        74,
+        72,
+        119
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        1
+      ]
+    },
+    {
+      "orbit": 76,
+      "representative": [
+        74,
+        76,
+        112
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        2
+      ]
+    },
+    {
+      "orbit": 77,
+      "representative": [
+        74,
+        76,
+        113
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        2
+      ]
+    },
+    {
+      "orbit": 78,
+      "representative": [
+        74,
+        76,
+        118
+      ],
+      "orbit_size": 128,
+      "dim4": 49,
+      "deck_rank": 31,
+      "remaining": 18,
+      "quadratic": 0,
+      "linear_rank": 5,
+      "base_count": 0,
+      "lift_count": "0",
+      "status": "obstructed"
+    },
+    {
+      "orbit": 79,
+      "representative": [
+        74,
+        76,
+        119
+      ],
+      "orbit_size": 128,
+      "dim4": 49,
+      "deck_rank": 31,
+      "remaining": 18,
+      "quadratic": 0,
+      "linear_rank": 5,
+      "base_count": 8192,
+      "lift_count": "4611686018427387904",
+      "status": "liftable"
+    },
+    {
+      "orbit": 80,
+      "representative": [
+        76,
+        72,
+        112
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "orbit": 81,
+      "representative": [
+        76,
+        72,
+        113
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "orbit": 82,
+      "representative": [
+        76,
+        72,
+        118
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        0,
+        1
+      ]
+    },
+    {
+      "orbit": 83,
+      "representative": [
+        76,
+        72,
+        119
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        0,
+        1
+      ]
+    },
+    {
+      "orbit": 84,
+      "representative": [
+        76,
+        76,
+        112
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        0,
+        2
+      ]
+    },
+    {
+      "orbit": 85,
+      "representative": [
+        76,
+        76,
+        113
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        0,
+        2
+      ]
+    },
+    {
+      "orbit": 86,
+      "representative": [
+        76,
+        76,
+        118
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        0
+      ]
+    },
+    {
+      "orbit": 87,
+      "representative": [
+        76,
+        76,
+        119
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        0
+      ]
+    },
+    {
+      "orbit": 88,
+      "representative": [
+        78,
+        73,
+        114
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "orbit": 89,
+      "representative": [
+        78,
+        73,
+        115
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "orbit": 90,
+      "representative": [
+        78,
+        73,
+        116
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        0,
+        1
+      ]
+    },
+    {
+      "orbit": 91,
+      "representative": [
+        78,
+        73,
+        117
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        0,
+        1
+      ]
+    },
+    {
+      "orbit": 92,
+      "representative": [
+        78,
+        77,
+        114
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        0,
+        2
+      ]
+    },
+    {
+      "orbit": 93,
+      "representative": [
+        78,
+        77,
+        115
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        0,
+        2
+      ]
+    },
+    {
+      "orbit": 94,
+      "representative": [
+        78,
+        77,
+        116
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        0
+      ]
+    },
+    {
+      "orbit": 95,
+      "representative": [
+        78,
+        77,
+        117
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        0
+      ]
+    },
+    {
+      "orbit": 96,
+      "representative": [
+        80,
+        96,
+        64
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        2
+      ]
+    },
+    {
+      "orbit": 97,
+      "representative": [
+        80,
+        96,
+        65
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        2
+      ]
+    },
+    {
+      "orbit": 98,
+      "representative": [
+        80,
+        96,
+        70
+      ],
+      "orbit_size": 128,
+      "dim4": 50,
+      "deck_rank": 31,
+      "remaining": 19,
+      "quadratic": 35,
+      "linear_rank": 7,
+      "base_count": 10240,
+      "lift_count": "11529215046068469760",
+      "status": "liftable"
+    },
+    {
+      "orbit": 99,
+      "representative": [
+        80,
+        96,
+        71
+      ],
+      "orbit_size": 128,
+      "dim4": 50,
+      "deck_rank": 31,
+      "remaining": 19,
+      "quadratic": 34,
+      "linear_rank": 8,
+      "base_count": 2048,
+      "lift_count": "2305843009213693952",
+      "status": "liftable"
+    },
+    {
+      "orbit": 100,
+      "representative": [
+        80,
+        100,
+        64
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        1,
+        2
+      ]
+    },
+    {
+      "orbit": 101,
+      "representative": [
+        80,
+        100,
+        65
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        1,
+        2
+      ]
+    },
+    {
+      "orbit": 102,
+      "representative": [
+        80,
+        100,
+        70
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        1
+      ]
+    },
+    {
+      "orbit": 103,
+      "representative": [
+        80,
+        100,
+        71
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        1
+      ]
+    },
+    {
+      "orbit": 104,
+      "representative": [
+        82,
+        97,
+        66
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        2
+      ]
+    },
+    {
+      "orbit": 105,
+      "representative": [
+        82,
+        97,
+        67
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        2
+      ]
+    },
+    {
+      "orbit": 106,
+      "representative": [
+        82,
+        97,
+        68
+      ],
+      "orbit_size": 128,
+      "dim4": 49,
+      "deck_rank": 31,
+      "remaining": 18,
+      "quadratic": 0,
+      "linear_rank": 5,
+      "base_count": 8192,
+      "lift_count": "4611686018427387904",
+      "status": "liftable"
+    },
+    {
+      "orbit": 107,
+      "representative": [
+        82,
+        97,
+        69
+      ],
+      "orbit_size": 128,
+      "dim4": 49,
+      "deck_rank": 31,
+      "remaining": 18,
+      "quadratic": 0,
+      "linear_rank": 5,
+      "base_count": 0,
+      "lift_count": "0",
+      "status": "obstructed"
+    },
+    {
+      "orbit": 108,
+      "representative": [
+        82,
+        101,
+        66
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        1,
+        2
+      ]
+    },
+    {
+      "orbit": 109,
+      "representative": [
+        82,
+        101,
+        67
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        1,
+        2
+      ]
+    },
+    {
+      "orbit": 110,
+      "representative": [
+        82,
+        101,
+        68
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        1
+      ]
+    },
+    {
+      "orbit": 111,
+      "representative": [
+        82,
+        101,
+        69
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        1
+      ]
+    },
+    {
+      "orbit": 112,
+      "representative": [
+        84,
+        97,
+        66
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        0,
+        2
+      ]
+    },
+    {
+      "orbit": 113,
+      "representative": [
+        84,
+        97,
+        67
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        0,
+        2
+      ]
+    },
+    {
+      "orbit": 114,
+      "representative": [
+        84,
+        97,
+        68
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        0
+      ]
+    },
+    {
+      "orbit": 115,
+      "representative": [
+        84,
+        97,
+        69
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        0
+      ]
+    },
+    {
+      "orbit": 116,
+      "representative": [
+        84,
+        101,
+        66
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "orbit": 117,
+      "representative": [
+        84,
+        101,
+        67
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "orbit": 118,
+      "representative": [
+        84,
+        101,
+        68
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        0,
+        1
+      ]
+    },
+    {
+      "orbit": 119,
+      "representative": [
+        84,
+        101,
+        69
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        0,
+        1
+      ]
+    },
+    {
+      "orbit": 120,
+      "representative": [
+        86,
+        96,
+        64
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        0,
+        2
+      ]
+    },
+    {
+      "orbit": 121,
+      "representative": [
+        86,
+        96,
+        65
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        0,
+        2
+      ]
+    },
+    {
+      "orbit": 122,
+      "representative": [
+        86,
+        96,
+        70
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        0
+      ]
+    },
+    {
+      "orbit": 123,
+      "representative": [
+        86,
+        96,
+        71
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        0
+      ]
+    },
+    {
+      "orbit": 124,
+      "representative": [
+        86,
+        100,
+        64
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "orbit": 125,
+      "representative": [
+        86,
+        100,
+        65
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "orbit": 126,
+      "representative": [
+        86,
+        100,
+        70
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        0,
+        1
+      ]
+    },
+    {
+      "orbit": 127,
+      "representative": [
+        86,
+        100,
+        71
+      ],
+      "orbit_size": 128,
+      "status": "individual_obstruction",
+      "excluded_generator_indices": [
+        0,
+        1
+      ]
+    }
+  ]
+}
