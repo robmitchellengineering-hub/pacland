@@ -244,6 +244,18 @@ def run(task, payload):
     """The same JSON protocol is available from Python, files and stdin."""
     if not isinstance(payload,dict):
         raise ValueError("expected a JSON object")
+    if task == "certificates":
+        from .h_certificates import list_certificates
+        return {"certificates": list_certificates()}
+    if task == "certificate":
+        from .h_certificates import load
+        return load(payload.get("name", ""))
+    if task == "permutation-model":
+        from .h_permutation_model import run as permutation_model
+        return permutation_model()
+    if task == "frontier":
+        from .h_frontier import frontier
+        return frontier()
     if task in PRIME_DEMOS:
         from .h_primes import run as prime_run
         return prime_run(task, payload)
@@ -470,6 +482,10 @@ def spectrum_demo(task):
 
 DEMOS = {
     **PRIME_DEMOS,
+    "certificates": {},
+    "certificate": {"name": "nilpotent-envelope"},
+    "permutation-model": {},
+    "frontier": {},
     "prime2-marking":{},
     "prime2-marking-decode":{"bits":[0,0,0,0,0,0,0,0,0]},
     "prime2-integral-marking":{"permutation":[1,0,2,3]},
