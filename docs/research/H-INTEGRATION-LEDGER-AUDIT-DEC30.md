@@ -1,0 +1,103 @@
+# H integration ledger reconciliation — 30 December 2026
+
+**Scope:** source audit, independent bounded replay and documentation reconciliation. Integration base `c1695aa2395cb5b9ed6ff3d67462ec7c7ac47aa6`. All 34 returned `research/h*` remote branch heads were inventoried (table below); decisive source documents and actual dispatcher/registry code inspected. This is not a full mathematical audit of every historical commit, a native Mac replay, a merge of research, or a new claim promotion. Mac unpushed/local state is unknown. User directive: reuse GAP (reported installed on Mac), reconstruct its outputs in H, avoid rebuilding completed machinery. No installation, job dispatch, deployment, or active research code change.
+
+## 1. Current source truth versus stale ledger
+
+| Item | Observed at pinned integration source | Action |
+|---|---|---|
+| Counts | AST: 82 distinct literal keys in H_RECONSTRUCTION_CLAIMS; 112 distinct base CATALOG keys, then CATALOG.update(H_RECONSTRUCTION_CLAIMS), 194 distinct combined entries (source count, not 194 green verdicts) | Replace stale 72/75/80 counts as current totals; retain as historical checkpoints |
+| Prime 2 module | h-prime2-lattice and verify_prime2_lattice.py; prime2-lattice, prime2-augmentation, prime2-decode present | Exact J³L=2J²L module tail already recorded; do not redo |
+| Integral marking | h-prime2-marking; prime2-marking, prime2-marking-decode, prime2-integral-marking present | 384 marking decoder and 24 integral deck intertwiners already callable; archived HNF gluing a separate operation |
+| Finite gluing | h-fibre-gluing and fibre-gluing, deck-gluing | Already wired, finite input and probe-bank constraints remain |
+| 1024 quotient | h-s4-quotient; h_s4_quotient.eval_word; s4-quotient route | Already wired; not a new implementation target |
+| Marking signature | h_marking.marking_signature(index), marking-signature route | Already wired for archived presentations, not arbitrary new inputs |
+| Class-3 detectors | h-class3-detector-bank, h-expanded-bank-12Z, h-false-forced-guard; detector, compensating-witness, joint-capacity routes | Q16/SD16 and expanded-bank 12Z already registered; no repeat search |
+| Transport coherence | h_transport helpers; transport-coherence route | Generic noncyclic JSON is incomplete: it expects payload["multiply"] to be a Python callable; cyclic option uses addition mod len(elements). Fix typed multiplication table or explicit permutation law only if needed; no general JSON claim |
+| Bockstein and bracket | h-bockstein-fixed-section, h-characteristic-filtration, h-coherent-quotient | Scope is valid quotient covariance/bracket compatibility and negative controls, not actual lift of prescribed sections |
+| Actual coherent binary section | Not in H_RECONSTRUCTION_CLAIMS at integration base | Present in research at 52394c84; pending independent native replay and scoped integration (do not redo search) |
+
+Code inspected: [H registry](../../src/pacland/h_reconstruction.py), [Sextant catalogue](../../src/pacland/sextant.py), [H dispatcher](../../src/pacland/h_tools.py). Source counts computed by Python AST, not import/build. Research/h-sextant-consolidation at fb08a93d was 22 commits ahead, zero behind integration base; compared path list among H/Sextant changes included sextant.py, no newer H-START-HERE or normalizer result. Deployed Mac bridge source 65c5e730 differs from both research heads; no fresh live H catalogue receipt in this audit. Do not conflate source presence with deployment.
+
+## 2. Rank-35 completed constructions and exact remaining dependency
+
+| Object / property | Evidence and scope |
+|---|---|
+| Integral cubic observation | H-INFINITY-DECK-INTEGRAL-CUBIC-LIFT.json: modulus 2310, alternationFailures=0, outsideRelationLattice=0, pairingDeterminant=-1, maxCoefficient=24. An existing integral tensor reconstruction certificate, not an S4 invariance proof. |
+| Integral gluing | PR #822 / 8745519f: 16 character sectors, index 2^34, exponent four, character commutant dimension 81, 24 unimodular deck intertwiners. Individual coherence defects 529/576 retained as negative controls. |
+| Coherent integral deck-only section | [PR #824 / 65fb02f5](https://github.com/robmitchellengineering-hub/pacland/blob/65fb02f5409ef6ecfaa6bb5bdf55eb415553ec83/docs/research/prime-observations/COHERENT-DECK-SECTION.md): explicit integral generators, 576 products, 384 deck relations, 24 determinants, faithful group order 384. Its normalizer intersection is exactly the deck subgroup (16); not a tensor lift. |
+| 2-adic saturated integral intertwiner space | [H-INTEGRAL-LIFT-CUT-DEC30](https://github.com/robmitchellengineering-hub/pacland/blob/52394c84730907bf60f00ca3bd7e49ea7df6f85e/docs/research/H-INTEGRAL-LIFT-CUT-DEC30.md): 81 integral basis vectors; 37 saturation steps per transposition; full ranks at 3,5,17,19,23, flags cut mod2 dimension to 72. These odd-prime rank controls are not independent conic observations. |
+| Prescribed actions | [H-COHERENT-INVOLUTION-EXHAUST-DEC30](https://github.com/robmitchellengineering-hub/pacland/blob/52394c84730907bf60f00ca3bd7e49ea7df6f85e/docs/research/H-COHERENT-INVOLUTION-EXHAUST-DEC30.md): 12 affine fibers 66→54→42→12; 49,152 involutions, 6,144 stabilizer normalizers, zero inducing either of the two specified quotient sections. Complete for the necessary integral-reduction/flag families; excludes these specified integral sections, not all actions or arbitrary GL(35,F2) candidates. |
+| Actual coherent binary ambient section | [52394c84](https://github.com/robmitchellengineering-hub/pacland/blob/52394c84730907bf60f00ca3bd7e49ea7df6f85e/docs/research/H-DISCOVERED-COHERENT-AMBIENT-SECTION-DEC30.md): all 6,144 surviving normalizers preserve K; 8 induced quotient actions per generator, 16 compatible quotient triples; 262,144 coherent binary sections in these recovered families. Independent Python witness replay recorded 630 S checks + 630 Q checks, 576 products, 384 deck laws, faithful order 384. Cloud exact replay reported; no new native Mac/Lean proof. |
+| Simultaneous genuine cubic invariance and coherent integral lift | NOT certified in inspected pushed records. Normalizing the Lie stabilizer is necessary information, not equality of tensors; individual integral-reduction membership does not establish joint unimodular Coxeter lifts. First reconcile any Mac-only certificate, then test actual tensor invariance on the recovered families if still open. |
+
+The two earlier quotient candidates are distinct from the newly **induced** quotient actions. Preserve both negative certificates and do not revisit those excluded prescribed sections. The 152-dimensional deck-intertwiner linear space in integration commit c1695aa2 is a prior necessary-condition checkpoint, not the research frontier. Source claim for a coherent deck-only section and the newer actual binary section should be registered independently after replay; neither is a full tensor certificate. Existing `H-INFINITY-DECK-INTEGRAL-CUBIC-LIFT.json` must not be confused with a common tensor-preserving S4 section.
+
+## 3. Fresh audit replay (cloud, pinned inputs)
+
+New audit-only script: `scripts/h-reconstruction/audit_h_integration_ledger_dec30.py`. Executed under python -O in an isolated fixture using exact fetched base source (one_face_order_audit.py, finite_bank_ambiguity.py, h_s4_quotient.py, marked presentation JSON, flat_holonomy.json), with an empty package initializer solely for the fixture. Exit 0:
+```
+Original and expanded witnesses: A=0, B=12, UT4=0, signed rho identity, all S3 maps 2316 detect W/Y 0 0
+Actual S4 quotient: 36 relators, order 1024, joint witness 640, third-order witness 0
+```
+This is supplemental to the registered Q16/SD16 checker; it checks the missing old-bank rho and all-S3 tests for Y. The 12Z upper bound uses the known UT4 divisibility-by-4 and B mod 3 as an S3 map, while the witness supplies 12 in the kernel. This round did not rerun the complete Q16/SD16 verifier or full Sextant package.
+
+Two verification defects for integration owner: `verify_class3_detector_bank.py` does not itself check all-S3/rho for Y or the actual S4 1024-element quotient, although its replay entry is reused for all three claims. Add scoped replay routing including the supplemental checks; preserve old expected PASS markers only for what their scripts actually test. The module-level h_s4_quotient docstring conflates the 16-letter joint-kernel witness (640) with the third-order witness (0); actual functions and fresh replay distinguish them. Repair docstring without changing mathematics. Do not mistake a stored FORCED tag for a newly executed check.
+
+Independent external algebra control at [043b8f51](https://github.com/robmitchellengineering-hub/pacland/blob/043b8f51c2eff9599fde008775754400612fe7e5/docs/research/H-EXTERNAL-ALGEBRA-BRIDGE-DEC30.md): faithful six-pair degree-48 permutation model in SymPy, order 1024, derived subgroup 64, centre 64, abelianization 16, 24,576 generator projection checks. No GAP/Magma comparative runtime yet; Mac GAP installation is owner-reported. This is separate from a complete nilpotent quotient algorithm for the marked presentation.
+
+## 4. Keep other scope boundaries
+
+- Prime compatibility/measurement: finite 23 windows through 101 close with mod45; higher proper projections can fail and selected four/six-prime repairs require 135. Finite source and supplied auxiliary observations, not universal tags, arbitrary-prime prediction or primality acceleration.
+- Exact dyadic tail concerns the **linear integral deck module** only. Do not extend to cubic tensors, exterior powers, group algebra or higher Magnus terms without proof.
+- Rational LCS ranks / paper all-order freeness and seven-relator binary mixed-Lie / 35-generator deck augmentation group algebra are distinct targets. The H-infinity handover (H-INFINITY-FINAL-AUDIT-GATES.md, H-INFINITY-DECK-LOGICAL-AUDIT-HANDOVER.md, H-INFINITY-FILTERED-NORMAL-FORM-PROOF.md) records paper-level proof routes, exact homogeneous data and unexported filtered relator series, not a fully executable or kernel-checked all-order identification.
+- Level A/B operational and scoped reconstruction results do not establish universal H (Level C). ERH-dependent primality remains conditional; external proof transfer requires exact semantics.
+- Do not conflate the distinct order-384 integral deck group, binary marking group, or induced quotient image; nor the 1024 finite quotient with all H.
+
+## 5. Next actions by owner (do not duplicate)
+
+1. **Sextant integration:** reconcile any newer native/unstaged work and the consolidation branch ancestry; replay the already completed actual coherent binary section from 52394c84 independently; register separately from the two quotient-level controls, expose only tested bounded interfaces. Repair the detector replay coverage and S4 docstring, and typed noncyclic transport-coherence route if needed. Keep current H source pin separate from the older live bridge.
+2. **H research:** only after inventorying Mac-only evidence, check whether actual cubic invariance and common coherent integral lift have been closed. If not, operate on the recovered 262,144 families with actual tensor coefficients, integral character lifts and prime controls; no new unconstrained GL35 search. Do not assume tensor invariance from normalizer alone.
+3. **External algebra integration (user directive):** GAP first (already installed on Mac per user; confirm version and packages NQ, ANUPQ, HAP, Polycyclic, AutPGrp). Integrate alongside H with typed certificates, not a replacement, and use existing 1024 quotient and rank-35 witnesses as comparison controls. Extend across normalizers, extensions, nilpotent quotients, automorphism groups, cohomology and tensor isomorphism. Use actual marked maps and negative controls, benchmark time/memory/measurement burden; Magma only with licensed access. Preserve [external algebra bridge](https://github.com/robmitchellengineering-hub/pacland/blob/043b8f51c2eff9599fde008775754400612fe7e5/docs/research/H-EXTERNAL-ALGEBRA-BRIDGE-DEC30.md).
+4. **Estate:** no native commands submitted; current Mac local state and unreconciled worktrees must be checked by authorized local controller before scheduling jobs. No repeated completed H work. Keep research commits separate from integration verdicts.
+
+## 6. Remote branch inventory
+
+Snapshot source: authenticated GitHub branch search research/h, all 34 returned heads; dates UTC. These titles index the research corpus, not independent verification of each head.
+
+| Branch | SHA | Head subject |
+|---|---|---|
+| research/h-blind-network-dec28 | [c484d5ba](https://github.com/robmitchellengineering-hub/pacland/commit/c484d5ba0f2249b0e82d4b66edb18083324cf6f8) | Add the external application and distinguish it from the open H measurements |
+| research/h-bockstein-fixed-section-dec29 | [8da75288](https://github.com/robmitchellengineering-hub/pacland/commit/8da75288b13d9d44198eb7d48501d41e4faf8e42) | Prove fixed-subgroup obstruction and replacement section |
+| research/h-characteristic-filtration-dec29 | [43246dd4](https://github.com/robmitchellengineering-hub/pacland/commit/43246dd43ba2150ecee829acd988d07d3ccced15) | Reconstruct nilpotent associative envelope and constrain actual 35-dimensional intertwiners |
+| research/h-class2-constructor-dec26 | [3de36046](https://github.com/robmitchellengineering-hub/pacland/commit/3de3604653b29c35e901755ea4f1e3d063a8dfdf) | compute(H): solve affine quartic obstruction exactly |
+| research/h-coherent-s4-section-dec29 | [65fb02f5](https://github.com/robmitchellengineering-hub/pacland/commit/65fb02f5409ef6ecfaa6bb5bdf55eb415553ec83) | Link verified coherent section from marking gluing ledger |
+| research/h-cross-shadow-norm-audit-dec23 | [063de3b8](https://github.com/robmitchellengineering-hub/pacland/commit/063de3b8531665cb35413610c9c027e133e50be2) | Compute fourth-order augmentation algebra invariants |
+| research/h-deck-isomorphism-prime-bridge-dec26 | [a0905546](https://github.com/robmitchellengineering-hub/pacland/commit/a09055463709af0135cc67e9858c5a17b52589b7) | feat(h): firm the Lucas-Artin density to 59.25% through 10^6 |
+| research/h-derived-reconstruction-dec23 | [c3442bf1](https://github.com/robmitchellengineering-hub/pacland/commit/c3442bf15e4bd3823036d75f31735b8cec7a01c2) | Record independent modular replays at 103 and 107 |
+| research/h-external-algebra-benchmarks-dec30 | [043b8f51](https://github.com/robmitchellengineering-hub/pacland/commit/043b8f51c2eff9599fde008775754400612fe7e5) | Document external algebra equivalence contracts and next H benchmarks |
+| research/h-external-proof-integration-dec28 | [9b9fef14](https://github.com/robmitchellengineering-hub/pacland/commit/9b9fef14670f0a2c0b6e5dd4a9231d06901ad067) | docs(sextant): add reproducible replay/export commands to the reconciliation ledger |
+| research/h-family-kernel-dec27 | [d50f2cf6](https://github.com/robmitchellengineering-hub/pacland/commit/d50f2cf6cda02f6f7ec409fb063215bab7bf2303) | Derive the all-order rational semidirect structure and the centralizer of log g19 |
+| research/h-finite-fibre-gluing-dec29 | [fe1e1a61](https://github.com/robmitchellengineering-hub/pacland/commit/fe1e1a61b02f5a1011e80d38ae2f78591447ffa8) | Transfer H gluing into costed finite-fibre compiler and integral deck observations |
+| research/h-gate-sign-action-dec28 | [de79f548](https://github.com/robmitchellengineering-hub/pacland/commit/de79f548fa49d6540a8e1d46e5d9f4b03cc74af6) | Point the H ledger at the reconciled reflection and subgroup-index result |
+| research/h-higher-compatibility-dec29 | [ec6aa754](https://github.com/robmitchellengineering-hub/pacland/commit/ec6aa754bd381ad664246722e58cd2738048b26c) | Extend H compatibility discovery to higher projection arity and scope trees |
+| research/h-integral-gluing-dec23 | [92512dce](https://github.com/robmitchellengineering-hub/pacland/commit/92512dce795a87e6f523bcd0c5373c5e2705849d) | Record exact multiplication kernel comparison for selected gluing maps |
+| research/h-interval-validation-dec28 | [9c5c3f70](https://github.com/robmitchellengineering-hub/pacland/commit/9c5c3f703d1e578e029d6b693c34e7d89cf8f7d1) | feat(h): symbolic active cyclic alignment; 89439 actual controls |
+| research/h-marking-deficit-audit-dec26 | [daaf1a69](https://github.com/robmitchellengineering-hub/pacland/commit/daaf1a69f561cd46613d57d0d8c7d43fc80f48a5) | Record Round 7 and distinguish actual observations from internal calibration |
+| research/h-multidimensional-dec28 | [bf4f70fc](https://github.com/robmitchellengineering-hub/pacland/commit/bf4f70fc7b0ab4017a6a32b781037812a0129f10) | Consolidate H infinity research into authoritative Lean and Sextant integration handover |
+| research/h-nonlinear-spectra-dec28 | [a2f0d272](https://github.com/robmitchellengineering-hub/pacland/commit/a2f0d27273020f1aeea31be57cb4d5045f11c717) | Merge remote-tracking branch 'origin/research/h-deck-isomorphism-prime-bridge-dec26' into research/h-nonlinear-spectra-dec28 |
+| research/h-prime2-integral-lattice-dec29 | [65463b57](https://github.com/robmitchellengineering-hub/pacland/commit/65463b572033d8267b24c9e7e178a03a5d181843) | Derive prime-2 integral augmentation tail and corrected quotient decoder |
+| research/h-prime2-marking-glue-dec29 | [8745519f](https://github.com/robmitchellengineering-hub/pacland/commit/8745519f8a50ae0d5b27cedeec0cb92fee0127e4) | Derive optimal prime-2 marking code and exact integral deck gluing; expose tensor-lift boundary |
+| research/h-prime-compatibility-discovery-dec29 | [63d75829](https://github.com/robmitchellengineering-hub/pacland/commit/63d75829589ec59e4da48a64306cdadce0cdf81b) | Discover exact projective gluing measurements from determinantal obstructions |
+| research/h-prime-observations-dec29 | [cc3ba02b](https://github.com/robmitchellengineering-hub/pacland/commit/cc3ba02bdc1051c457f790c52dbf32c67d75b73f) | Check auxiliary directions on 18 prime windows and reconcile the Eisenstein CLI |
+| research/h-quartic-law-dec28 | [10a39de3](https://github.com/robmitchellengineering-hub/pacland/commit/10a39de36a0a3fc244a44df5578e075566e53af0) | Clarify the distinction between determinant, element order and generated image |
+| research/h-reconstruction-audit-dec23 | [6782ea42](https://github.com/robmitchellengineering-hub/pacland/commit/6782ea42de6dfc89b7dfe3d8b4d4a896742c0651) | Record complete next-session execution directive and certification requirements |
+| research/h-relation-discovery-dec28 | [44a313d9](https://github.com/robmitchellengineering-hub/pacland/commit/44a313d91babbef46fab3f7e7d97204b9c9fd5d5) | Record the new discovery and sign results with their evidence limits |
+| research/h-relational-geometry-dec29 | [9a36fa8e](https://github.com/robmitchellengineering-hub/pacland/commit/9a36fa8ed6ededb95322fd655e802362759d0645) | Specify operational H composition acceptance and independent oracle |
+| research/h-sample-normalizer-audit-dec30 | [52394c84](https://github.com/robmitchellengineering-hub/pacland/commit/52394c84730907bf60f00ca3bd7e49ea7df6f85e) | Record recovered coherent binary ambient normalizer section and remaining integral tensor lift |
+| research/h-seven-reading-recovery-dec28 | [741e9c3b](https://github.com/robmitchellengineering-hub/pacland/commit/741e9c3b3626b81b4ca7432b82eadb09ad1b6907) | Record the reconstruction result and the distinction from external observations |
+| research/h-sextant-consolidation | [fb08a93d](https://github.com/robmitchellengineering-hub/pacland/commit/fb08a93db683f3a7069255e05645c2144863da25) | Merge remote-tracking branch 'origin/main' into research/h-sextant-consolidation |
+| research/h-sextant-integration-dec28 | [c1695aa2](https://github.com/robmitchellengineering-hub/pacland/commit/c1695aa2395cb5b9ed6ff3d67462ec7c7ac47aa6) | feat(sextant): linear deck-intertwining solve for the GL(35,F2) lift |
+| research/h-spectra-dec28 | [2796d332](https://github.com/robmitchellengineering-hub/pacland/commit/2796d3322a37fdfc8c4b54074852f705038d987c) | Update the H ledger with experimental scores, the miss and handoff |
+| research/h-unification-discovery-dec29 | [80d3264f](https://github.com/robmitchellengineering-hub/pacland/commit/80d3264ff5525614befbfa67e5cc86ed3df19f1b) | docs(research): link the finite-bank ambiguity result from master S104 |
+| research/h-universality-dec28 | [17d1fb6e](https://github.com/robmitchellengineering-hub/pacland/commit/17d1fb6ed19208e1cab3473d3d41b51a65a631c6) | Extract binary augmentation filtration and all pairwise image subset ranks |

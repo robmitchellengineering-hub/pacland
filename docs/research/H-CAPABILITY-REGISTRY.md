@@ -8,6 +8,23 @@
 Status key: **implemented** (module + API) · **tested** (regression script) · **replay-backed**
 (Sextant claim, green) · **formally-verified** (Lean) · **outstanding** (not yet done).
 
+## Current reconciliation (30 December, supersedes older pending items)
+
+See [H integration ledger audit](H-INTEGRATION-LEDGER-AUDIT-DEC30.md) and [START HERE](H-START-HERE.md). At c1695aa2 the literal H registry has 82 entries; 194 combined Sextant source entries, not an executed-green count. Actual dispatcher already includes prime2-lattice/augmentation/decode, prime2-marking/decode/integral-marking, fibre/deck-gluing, marking-signature, s4-quotient, detector/compensating-witness/joint-capacity, iterative-discover and transport-coherence (noncyclic JSON gap documented).
+
+| Capability | Status and scope |
+|---|---|
+| Q16/SD16 detector and expanded-bank 12Z | Registered; existing checker plus fresh supplemental W/Y all-S3/rho/A/UT4 replay. A detector firing on a word need not reduce target ambiguity. |
+| Ten-bit S4-equivariant quotient | Registered and callable; fresh replay 36 relators, 1024 closure, 640 joint witness, third-order zero. |
+| Integral cubic tensor | Existing source certificate; not automatically invariant under S4. |
+| Integral S4 deck-only section | Research exact witness at 65fb02f5, no general tensor preservation. |
+| Saturated integral/prime intertwiner control | Research exact result at 52394c84 ancestry: rank 81, 72-D binary flagged reductions, odd-prime ranks 3,5,17,19,23. |
+| Coherent binary normalizer section | Research exact recorded 262,144 sections at 52394c84; actual induced Q actions, not either excluded prescribed section. Native replay and registration pending. |
+| Coherent integral cubic-tensor-preserving action | Not confirmed in pushed audit; check native work before any new calculation. |
+| External algebra engines | SymPy independent 1024 permutation-model control passed on isolated branch. GAP reported installed on Mac; version/package inventory and typed integration pending. |
+
+No new registry verdicts or runtime implementation changed by this documentation audit. The historic capability descriptions below retain their own evidence scope.
+
 ## Capability → module → status
 
 | # | capability | module(s) | status |

@@ -1,10 +1,24 @@
 # H — authoritative integration ledger (START HERE)
 
-Branch `research/h-sextant-integration-dec28` · 29 December 2026 · 72 Sextant claims.
+Branch `research/h-sextant-integration-dec28` · **30 December 2026 reconciliation** · 82 H registry entries (194 total Sextant source entries at c1695aa2; not an all-green count).
 
 This is the single entry point for continuing H work. Read it, the capability registry
 (`H-CAPABILITY-REGISTRY.md`), and the master research document (`H-RELATIONAL-RENORMALISATION-MASTER.md`)
 before doing anything. Later results correct earlier ones; do not register superseded claims.
+
+## CURRENT CHECKPOINT — 30 December (read BEFORE historical sections)
+
+[Detailed integration audit, source inventory, fresh replay and owner actions](H-INTEGRATION-LEDGER-AUDIT-DEC30.md). This supersedes conflicting historical next steps and counts below.
+
+- **Already callable and registered:** prime2-lattice/augmentation/decode, prime2-marking/decode/integral-marking, fibre/deck-gluing, marking-signature, s4-quotient (1024), detector/compensating-witness/joint-capacity (Q16/SD16 and expanded 12Z). Do not rebuild these. Existing transport-coherence supports cyclic JSON but noncyclic JSON expects a callable; tighten if needed.
+- **Completed in research:** coherent integral deck-only S4 section (65fb02f5), integral cubic tensor certificate, saturated 81-dimensional integral intertwiner lattice, and coherent rank-35 binary stabilizer-normalizer sections with actual induced Q actions (52394c84: 262,144 sections). The latter is newer than integration and pending native replay/registry integration. No fresh native build asserted.
+- **Excluded:** both prescribed quotient replacement sections fail the integral involutory normalizer conditions; keep older quotient-only results as valid scoped controls. Do not search them again.
+- **Not confirmed in pushed source:** common coherent integral action preserving the actual cubic tensor. Check any newer Mac-only work first. Only then test actual tensor on recovered families and coherent integral lift using prime controls; not another binary normalizer hunt.
+- **Detector audit:** full old-bank witness W and expanded Y verified afresh (all 2316 S3 maps kill both; signed rho/A/UT4 identity, B=12), actual 1024 quotient verified against 36 relators, witness 640 and third-order zero. See audit script. Existing replay coverage and S4 docstring defects documented for integration owner.
+- **User direction:** use GAP already installed on Mac (owner-reported; version/packages not verified here) and mature algebra engines for normalizers, extensions, nilpotent quotients and automorphism groups, with H representation/transfer certificates and comparative benchmarks. [External algebra bridge](https://github.com/robmitchellengineering-hub/pacland/blob/043b8f51c2eff9599fde008775754400612fe7e5/docs/research/H-EXTERNAL-ALGEBRA-BRIDGE-DEC30.md). Do not replace H, repeat solved work, or schedule native jobs without checking active ownership.
+- Universal H Level C remains open. The module augmentation tail is not all-order group identification. Deployed bridge pin 65c5e730 is not the latest H integration/source registry; Mac local/unpushed state not inspected.
+
+**Historical chronological entries follow.** Retain these for provenance; where they say an already-listed dispatcher operation or proof is still outstanding, use the current checkpoint and detailed audit above instead.
 
 ## 1. Verified mathematical results (status key below)
 
