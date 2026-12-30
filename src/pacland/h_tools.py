@@ -256,6 +256,9 @@ def run(task, payload):
     if task == "frontier":
         from .h_frontier import frontier
         return frontier()
+    if task == "cubic-normalizer-bridge":
+        from .h_cubic_bridge import run as cubic_bridge
+        return cubic_bridge(bool(payload.get("direct", False)))
     if task in PRIME_DEMOS:
         from .h_primes import run as prime_run
         return prime_run(task, payload)
@@ -486,6 +489,7 @@ DEMOS = {
     "certificate": {"name": "nilpotent-envelope"},
     "permutation-model": {},
     "frontier": {},
+    "cubic-normalizer-bridge": {},
     "prime2-marking":{},
     "prime2-marking-decode":{"bits":[0,0,0,0,0,0,0,0,0]},
     "prime2-integral-marking":{"permutation":[1,0,2,3]},
