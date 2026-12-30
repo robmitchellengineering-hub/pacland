@@ -19,6 +19,43 @@ Robert relays short messages. Use [PR #811](https://github.com/robmitchellengine
 - **Mac session** owns native Lean 4.32 builds, local inspection, small type and tactic repairs, and evidence on `research/ym-sun-replica-dec27`. Preserve local work. Keep theorem statements and upstream sources fixed. Send mathematical obstructions back before changing the plan. If you already proved a result, show the declaration and axiom report and skip duplicate work.
 - **One round at a time.** Check which revision each reply tested. Record the assignment SHA, the Mac branch and pushed SHA, Lean version, last passing stage, first error with context or axiom reports, exact edits, and the next question. Post the reply on #811 and give Robert the link or SHA. Never commit generated objects, giant logs or private environment data.
 
+### 30 December · Paused at the common-preparation connection
+
+Rob asked for a pause. This branch is research/ym-common-plant-dec30 based on integration 65c5e730220dcfcd7155a4474543adc799a67ba9. The native branch is e75315006385ba50ecdf5a0f8041384d3c35e101 and PR 811 is a62d3a60e0396c5dbd375300b40b9fb328d4a9dd. Recheck these heads and current assignments before resuming. Leave the Mac session's untracked SourceMobius and probe files alone.
+
+[CommonPlant.lean](openai/CommonPlant.lean) is a **draft, not compiled or kernel checked**. It imports MeanPhase and PlantBarycenter. The new proposed theorem common_plant_target takes the signed estimate on the initial three unselected returns for every finite common preparation. For a fixed family C, table S, refinement, F, L and Q, write
+
+    R_j = Re Σ_ab conjugate(c_a)c_b S.expect(reflect(u_a) ++ travel(u_b,j))
+    R_1 − R_2 ≤ q(R_0 − R_1),   q = exp(−M)^2,   M > 0.
+
+The same M must work for all preparations, with the same words and coefficients across phases and times. The sign to bound above is −q R_0 + (1+q) R_1 − R_2. The coefficient sum is on the actual normalized Wilson law. The open estimate is the bound on this signed sum, with source supports and volume and mesh dependence retained. Neither a single averaged test nor the heat comparison gives this result. The [counterexample and hypothesis check](https://github.com/robmitchellengineering-hub/pacland/pull/811#issuecomment-8206544445) rule out the latter shortcut.
+
+The draft extends the initial inequality by GNS.whole and continuity to arbitrary unselected chamber vectors. Applying the extended inequality to E(n/2)x supplies all lags by self-adjointness and the semigroup law. The barycenter identity turns each unselected return into the mean of common preparations. Use chamber heat shape and phase_drop_transfer to reach the selected phase, then density and the actual attachment to get the public word readings. The endpoint is one hierarchy with the projection on 0 < p₀ < M equal to zero. No gap is inferred from a separate operator. The unselected semigroup has its own spectral measure in YM/Heat/Lift.lean and boltzmann in YM/EveryPhase/Projection.lean.
+
+First resume task is a native 4.32 replay in fresh scratch, using the existing 319ecd5274241200b27bb5b143a59133fd670ea6 submission. No proof build was submitted this round. Check the Mac load, the live mesh queue and role first. The existing native scratch pointer /tmp/ym-r45-scratch.txt held 12 matching source and object pairs including MeanPhase. Its location is temporary. Verify every imported source against this branch before using the objects. Compile in a new scratch directory, never into the upstream checkout. From the branch root the intended shell job is
+
+```bash
+set -euo pipefail
+src="$PWD/research/yang-mills/openai"
+up="$HOME/Documents/ym-openai/submissions/openai-20261028/submission"
+prior="$(cat /tmp/ym-r45-scratch.txt)"
+scratch="$(mktemp -d)"
+for file in "$prior"/*.olean; do
+  name="$(basename "$file" .olean)"
+  cmp "$prior/$name.lean" "$src/$name.lean"
+done
+export LEAN_PATH="$scratch:$prior:$up/.lake/build/lib/lean:$(printf '%s:' "$up"/.lake/packages/*/.lake/build/lib/lean)"
+lean="$HOME/.elan/toolchains/leanprover--lean4---v4.32.0/bin/lean"
+"$lean" --version
+for name in A22Target A22Bump A22Packets A22Native PlantBarycenter CommonPlant; do
+  cp "$src/$name.lean" "$scratch/"
+  (cd "$scratch" && "$lean" -j1 -DmaxRecDepth=4096 -o "$name.olean" "$name.lean") 2>&1 | tee "$scratch/$name.log"
+  if grep -E 'sorryAx|uses .sorry.|error:' "$scratch/$name.log"; then exit 1; fi
+done
+```
+
+This is an untested replay prescription. If the prior scratch has expired, rebuild the missing inputs using the existing run_a1 and run_a22_cached procedures in isolated space. Record the first actual error and full axiom reports, then test the exact statement. Check the sum over finite support, half-time shift, integral of real parts, and dependent types at the selected actor. No new Lean pass has been claimed. Finish the paper only after the signed estimate and the physical scope audit close. PublicTheory.lean defines real Lie-algebra simplicity for a closed unitary matrix group. ChallengeSpec.lean binds W0–W3, faithful nonzero fields, separated and nested OPE and the nonfree trace to the same hierarchy. The manuscript must justify the group coverage, physical clock and the correspondence to Jaffe–Witten. No new manuscript or PDF was produced in this round.
+
 ### Round 7 · real Wilson source cancellation
 
 [SU2-WILSON-FREE-EDGE-DEC29.md](SU2-WILSON-FREE-EDGE-DEC29.md) records a general compact-group Haar free-edge cancellation proof, a certified true-exponential SU(2) cube mixed covariance calculation, and exact candidate-support counts on a 4D cell. The normalized Möbius coefficient vanishes when an unmarked switched face has a free link outside every source support. This applies to the three-return linear combination once its actual link insertions are traced. For frozen two-face covariance, an active free edge at a marked face also kills the covariance. The exact cube formula uses character convolution and non-Abelian dimension factors. The 4D cell has 2,268 connected no-free-edge candidates out of 2^22 switches (two independent enumeration algorithms agree). These are finite controls and a structural cancellation, not a physical rate. For the actual Wilson family use the pruning before summing size-class weights; the surviving weights and their physical bound remain open. Mac continue previous replay and recover the actual source link incidences and normalized surviving weight estimate. See the proof for limitations.
