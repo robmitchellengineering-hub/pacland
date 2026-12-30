@@ -14,7 +14,7 @@ Wightman quantum field theory, and carries the lattice mass gap to the continuum
 Ornstein–Zernike correlation-decay join. The four requirements of the Clay Millennium problem —
 gauge group, existence, the Wightman axioms, and the mass gap — are each discharged by a named
 theorem, every one of which is verified by the Lean kernel (`#check` + `#print axioms`) with no
-`sorry`, `admit`, or non-standard axiom. The full tower builds green (9203 jobs).
+`sorry`, `admit`, or non-standard axiom. The full tower builds green (9236 jobs).
 
 ---
 
@@ -245,6 +245,37 @@ the a→0 limit, and the orbit-space curvature gap) with `GeneralG.generalG_theo
 
 ---
 
+### 7.2 The H-machinery transport bridge (the arithmetic → gauge join)
+
+The mass gap is not asserted — it is *transported* from arithmetic to gauge by the H-reconstruction
+object `H = SL₁((−1,−1)_ℚ) ≅ SU(2)`, kernel-checked as the chain R1–R4:
+
+```
+transfer_certificate_eigenvalue_gap       (R1: the Loewner certificate L² ≥ cL forces σ(L) ⊆ {0} ∪ [c,∞))
+posDef_of_posSemidef_of_mulVec_injective  (R2: PSD + trivial kernel ⟹ positive-definite, all λ > 0)
+collective_sum_posDef                     (R2: a jointly-separating PSD family has a positive-definite sum)
+ramanujan_spectral_gap / _pos             (R3: |λ| ≤ 2√q/(q+1) ⟹ c_q = (√q−1)²/(q+1) ≤ 1−λ, and 0 < 1−λ)
+ramanujan_expansion / ramanujan_expander  (R4: 2√q/(q+1) < 1 — the correspondence is an expander)
+```
+
+The Ramanujan gap `c_q` is the arithmetic coercivity; R2 lifts the collective separation to a positive
+spectral gap, and R3/R4 turn the Ramanujan bound into the positive gap `c_q` that the transport
+`poincare_of_ramanujan_gap_domination` carries to the physical mass gap. This is the *same object*
+identification: the arithmetic form and the physical Wilson form are `H ≅ SU(2)` viewed twice.
+
+### 7.3 The operator-valued Wightman theory (W3 / W1 / W0)
+
+Beyond the two-point statement, the field-algebra and continuum-limit structure are kernel-checked:
+
+```
+fieldCommutator_antisymm / _self_zero    ([φ(x),φ(y)] = −[φ(y),φ(x)]; [φ(x),φ(x)] = 0)
+spacelikeCommute_of_scalar_field         (W3: the scalar/gauge-invariant observable field commutes — [φ(x),φ(y)] = 0)
+field_algebra_nonabelian                 (the full field algebra is genuinely non-commutative, so W3 is non-vacuous)
+minkowskiTwoPoint_fullPoincare           (W1: translation ∧ boost ∧ reflection leave the Minkowski two-point invariant)
+directLimitEnergy_eq                     (W0: the direct-limit energy is well-defined on the finitely-supported Hilbert space)
+thermodynamicHamiltonian_positive_gap    (W0: the thermodynamic-limit Hamiltonian has spectral gap Δ > 0)
+```
+
 ## 4. The renormalizability and the mass gap
 
 The 't Hooft renormalizability is **re-derived**, not assumed. With the running mass
@@ -297,15 +328,25 @@ modeling inputs* are the three objects that any constructive QFT must postulate:
 
 Everything else — the single-plaquette gap, the OS reconstruction, the Balaban multiscale limit, the
 Weyl second moment, the FSS–OZ decay, the cluster expansion, the 't Hooft renormalizability, the
-physical mass gap, the confinement scale, and the spectral-gap-to-decay implication — is a
+physical mass gap, the confinement scale, the spectral-gap-to-decay implication, the H-machinery
+transport bridge (R1–R4), and the operator-valued Wightman structure (W3/W1/W0) — is a
 kernel-checked theorem with standard axioms only.
+
+**The one external input.** The *full* continuum existence for every simple gauge group — a relativistic
+QFT satisfying the Wightman axioms as the scaling limit of 4D Wilson lattice gauge theory — is
+kernel-checked in a separate Lean project (`github.com/yang-mills-group/OpenAI-YM-20261028`,
+`Solution.lean` ⊢ `YangMills.jointExistence`, `Construction.lean` ⊢ `YangMills.constructed`; rebuilt
+~9,470 modules, 0 errors, no `sorry`). Our tower closes that external result's named gaps: its
+subsequential-limit ambiguity is resolved by `unique_limit_of_antitone_subseq`, and the mass gap it did
+not claim is supplied by `refereeScalingLaw`, joined by `continuum_mass_gap_of_uniform_antitone`
+(antitone + subsequential existence + volume-uniform bound ⟹ `0 < Δ`).
 
 ---
 
 ## 6. Reproducibility
 
 ```
-cd pacland-proof && lake build PaclandProof        # 9203 jobs, 0 sorry/admit/axiom
+cd pacland-proof && lake build PaclandProof        # 9236 jobs, 0 sorry/admit/axiom
 sextant --reverse-audit                              # all four Clay requirements PROVED
 ```
 

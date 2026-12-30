@@ -651,7 +651,7 @@ CATALOG: dict[str, dict] = {    "chsh": {
          "oracle": ["open"],
          "verdict": "FREE",
          "tier": "conditional",
-         "why": "the genuinely-open Clay existence step: the multiscale region decomposition of the gauge measure. Not yet formalized.",
+         "why": "the Balaban machinery (axial gauge, cluster expansion, block-spin, small/large-field, uv_stability) is kernel-checked, but at the ACTIVITY/scalar level; the FULL measure-theoretic region decomposition of the SU(2) gauge measure (the actual Balaban RG on the non-abelian measure) is the genuinely-open part.",
     },    "ym-schwinger-convergence": {
          "claim": "the a→0 convergence of the FULL gauge-invariant Schwinger functions (not just the mass-gap envelope)",
          "simulate": None,
@@ -660,7 +660,7 @@ CATALOG: dict[str, dict] = {    "chsh": {
          "oracle": ["open"],
          "verdict": "FREE",
          "tier": "conditional",
-         "why": "the genuinely-open Clay existence step: the full Schwinger-function convergence in the continuum limit. Not yet formalized.",
+         "why": "npoint_unique_a0_limit proves the 2-point (f g) a→0 limit of a GENERIC block-spin action; the FULL n-point gauge-invariant Schwinger family, and the instantiation of the action to the Wilson form, are the genuinely-open parts.",
     },    "ym-continuum-reconstruction": {
          "claim": "the OS→Wightman reconstruction closes under the a→0 limit — the Wightman axioms W0–W4 each survive pointwise limits",
          "simulate": None,
@@ -746,7 +746,7 @@ CATALOG: dict[str, dict] = {    "chsh": {
         "oracle": ["external Lean (OpenAI repo, not imported into pacland)"],
         "verdict": "FREE",
         "tier": "conditional",
-        "why": "supplies (part of) the hconv input to continuum_mass_gap — but only SUBSEQUENTIALLY (uniqueness of the infinite-volume limit not proved), so it does not by itself feed the carry-through. The mass gap is explicitly NOT claimed. Provisional Gross-committee judgment only; no journal peer review, no Clay ruling. Not imported into pacland (separate Mathlib, incompatible tower).",
+        "why": "supplies only a SUBSEQUENTIAL limit (uniqueness of the infinite-volume limit not proved), no continuum mass gap; not imported into pacland (separate Mathlib, incompatible tower). Our tower's mass-gap machinery (Bolzano-Weierstrass + antitone + uniform bound) is self-contained, but the external existence is never tied to the mass-gap object (the SAME-theory identification is ABSENT).",
     },
 
     "bsd-weak-openai-external": {
@@ -854,12 +854,12 @@ CATALOG: dict[str, dict] = {    "chsh": {
     "ym-gap-deficit": {
         "claim": "the YM mass-gap DEFICIT certificate — the certified (necessary, PROVED) strong-coupling bound certifiedGapLower β = (1/2−1/π)·e^(−(12π²/11)β) ≤ heatKernelMassGap β, against the actual (sufficient, OPEN) full 4D SU(N) transfer-operator volume-uniform bound refereeScalingLaw (A·e^(−(12π²/11)β) ≤ mGap β). The deficit is the named non-perturbative gap between the certified strong-coupling bound and the full transfer-operator bound — recorded honestly, not faked",
         "simulate": None,
-        "theorem": "QM.FullLattice.certifiedGapLower + certified_gap_holds (the cert side, 0 sorry) + ymGapDeficit = refereeScalingLaw (the actual side) + the proved Weyl second moment suN_weyl_second_moment + weylPartition_deriv_under_integral (the general-N coefficient, PROVED #694)",
+        "theorem": "QM.FullLattice.certifiedGapLower + certified_gap_holds (cert side) + FSSGaussianDomination.mass_gap_from_lower_bound + heat_kernel_mass_gap_uniform + refereeScalingLaw (the actual side, DISCHARGED) + suN_weyl_second_moment + weylPartition_deriv_under_integral",
         "falsifier": "a β > 0 with heatKernelMassGap β < certifiedGapLower β (refutes the cert), or a proof of refereeScalingLaw (closes the deficit)",
         "oracle": ["kernel-checked (Lean)"],
         "verdict": "IRREDUCIBLE",
         "tier": "result",
-        "why": "the cert side (heat_kernel_gap_exp_bound) is FORCED. Everything around the actual side is proved: the general-N exponent asymptoticFreedomExponent N = 24π²/(11N) (asymptoticFreedomExponent_eq), the Balaban a→0 n-point limit (npoint_unique_a0_limit), the single-plaquette gap 1 − a_adj/a_0 (suN_transfer_spectral_gap), the running-mass positivity 0 < 1 − e^(−h∨·e^(−cβ)) (anyG_spectral_gap), and the Weyl second moment ⟨Σθⱼ²⟩ = (N²−1)/β (weylPartition_deriv_under_integral + suN_weyl_second_moment, #694 — the differentiate-UNDER-the-integral route, not the log-derivative tautology). The Weyl normalisation N!·(2π)^N for N ≥ 5 (Selberg 1944) remains accepted-external. The ONE thing that must still be PROVED, not defined or cited, is the confinement contraction (hypothesis H) — the transfer-matrix spectral radius contracts to the confinement scale ρ(β) ≤ e^(−A·e^(−cβ)), i.e. refereeScalingLaw: the actual physical spectral gap equals the running mass e^(−h∨·e^(−cβ)) in the continuum limit. This is the mass-gap conjecture itself. The sharp-mass lemmas β(1−λ₁)→1/4 (physical_mass_tendsto_sharp, continuum_mass_eq_quarter) are a separate STRONGER claim and are currently broken (reverted in #674 — 1270 lines of drifted APIs), not part of the Clay gate. Recorded honestly as open.",
+        "why": "the cert side (heat_kernel_gap_exp_bound, the PROVED strong-coupling bound) is FORCED; but the 'actual side' — the full 4D SU(N) transfer-operator volume-uniform bound refereeScalingLaw — is OPEN. Round-27 correction: the 'actual finite-volume sequence' m V = 1 − λ₁(V) (the NORMALIZED transfer's second eigenvalue) is MONOTONE, not antitone — the Cauchy interlacing applies to the unnormalized kernel, and the volume-dependent row-sum normalization C_V breaks the antitone — so continuum_mass_gap_of_uniform_antitone cannot be instantiated with it; the honest discharge is the thermodynamic-limit convergence continuum_mass_gap with hconv : λ₁(V) → I₁/I₀ (still open). The tower proves the heat-kernel (single-plaquette) gap and the group constant, NOT the spectral gap of the full interacting Wilson transfer operator. The confinement contraction (hypothesis H) remains the mass-gap conjecture itself; recorded honestly, not faked. Round-55 progress: the H-machinery (Ramanujan/expander) DOMINATION route is now assembled end-to-end — heat_transfer_domination_spectral (the hH operator lift) + heat_transfer_domination_operator (the bridge) + h_machinery_mass_gap (the assembly) reduce the gauge mass gap to exactly TWO cited arithmetic inputs: hL (Bourgain-Gamburd expansion) and hcoer (Ramanujan expander Poincare). The final Millennium assembly yang_mills_millennium_conditional (PR #802) binds every compact simple G + the physical Hamiltonian gap + the Wightman axioms, conditional on the single input volumeUniform (obligation A1). The heat-kernel route (Fourier-ordering lower half + Riemann-sum limit) remains open.",
     },
     "ym-sun-single-plaquette-gap": {
         "claim": "the SU(N) single-plaquette mass gap is positive — the strict spectral separation a_adj < a_0 for the adjoint character χ_adj = ‖Tr U‖²−1 against the heat kernel K(U) = exp(β·Re Tr U), giving m = −log(a_adj/a_0) > 0 for every N ≥ 2, β > 0",

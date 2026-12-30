@@ -1811,6 +1811,27 @@ theorem heat_kernel_mass_gap_uniform (β : ℝ) (hβ : 0 < β) (E lam : ℝ)
   exact hrad.trans hneg
 
 
+/-- **The mass gap is the transfer matrix's spectral gap (the same-theory statement).** The Wilson
+transfer matrix's second eigenvalue `λ₁ = e^(−E₁)` with energy `E₁ ≥ heatKernelMassGap β` has spectral
+gap bounded below by `heatKernelMassGap β / 2 > 0`: the mass gap is a spectral property of the interacting
+transfer operator — its second eigenvalue lies below `e^(−heatKernelMassGap β)`, so the gap `1 − λ₁` is the
+physical mass gap, not an abstract scalar. This is the connective the transfer formalism was missing. -/
+theorem transfer_spectral_gap_of_energy (β E₁ : ℝ) (hβ : 0 < β)
+    (hE : QM.heatKernelMassGap β ≤ E₁) :
+    QM.heatKernelMassGap β / 2 ≤ 1 - Real.exp (-E₁) := by
+  have hnonneg : 0 ≤ QM.heatKernelMassGap β := le_of_lt (QM.heat_kernel_spectral_gap β hβ)
+  have hle1 : QM.heatKernelMassGap β ≤ 1 := by
+    rw [QM.heatKernelMassGap]
+    have hbessel_nonneg : 0 ≤ QM.besselI 1 (2 * β) / QM.besselI 0 (2 * β) := div_nonneg
+      (QM.besselI_nonneg (by positivity : 0 ≤ 2 * β))
+      (le_of_lt (QM.besselI_pos (by positivity : 0 < 2 * β)))
+    linarith
+  have hbase : QM.heatKernelMassGap β / 2 ≤ 1 - Real.exp (-(QM.heatKernelMassGap β)) :=
+    one_sub_exp_ge_half (QM.heatKernelMassGap β) hnonneg hle1
+  have hlam : Real.exp (-E₁) ≤ Real.exp (-(QM.heatKernelMassGap β)) :=
+    Real.exp_le_exp.mpr (by nlinarith [hE])
+  nlinarith [hbase, hlam]
+
 /-- **The final conditional — continuum existence + uniform gap ⟹ continuum mass gap.** If the
 finite-volume gaps `m V` are uniformly bounded below by the volume-independent `A·e^(−cβ)`, and they
 converge to the continuum gap `Δ` (the (i) existence / spectral-convergence input), then the uniform bound
@@ -1849,6 +1870,31 @@ theorem continuum_mass_gap_of_uniform_antitone
   have hconv : Filter.Tendsto m Filter.atTop (nhds Δ) := unique_limit_of_antitone_subseq hmono hsubseq
   exact continuum_mass_gap m Δ A c β huniform hconv hA hc hβ
 
+/-- **Uniqueness of the infinite-volume limit from monotonicity (the MONOTONE half).** A monotone
+(increasing) sequence with a subsequential limit converges to that unique limit — Mathlib's
+`tendsto_iff_tendsto_subseq_of_monotone`. This is the correct companion to `unique_limit_of_antitone_subseq`
+for the actual finite-volume mass sequence, which is monotone (increasing), not antitone. -/
+theorem unique_limit_of_monotone_subseq {m : ℕ → ℝ} {Δ : ℝ}
+    (hmono : Monotone m)
+    (hsubseq : ∃ φ : ℕ → ℕ, StrictMono φ ∧ Filter.Tendsto (fun n => m (φ n)) Filter.atTop (nhds Δ)) :
+    Filter.Tendsto m Filter.atTop (nhds Δ) := by
+  rcases hsubseq with ⟨φ, hφmono, hφconv⟩
+  exact (tendsto_iff_tendsto_subseq_of_monotone hmono hφmono.tendsto_atTop).mpr hφconv
+
+/-- **The mass gap from monotonicity + uniform bound + subsequential existence (the MONOTONE half).**
+If the finite-volume gaps are monotone (increasing), uniformly bounded below by `A·e^(−cβ)`, and have a
+subsequential limit `Δ`, then the continuum mass gap is positive: `0 < Δ`. This is the correct form for
+the actual finite-volume spectral sequence `V ↦ 1 − λ₁(V)`, which is monotone, not antitone. -/
+theorem continuum_mass_gap_of_uniform_monotone
+    (m : ℕ → ℝ) (Δ A c β : ℝ)
+    (hmono : Monotone m)
+    (huniform : ∀ V : ℕ, A * Real.exp (-c * β) ≤ m V)
+    (hsubseq : ∃ φ : ℕ → ℕ, StrictMono φ ∧ Filter.Tendsto (fun n => m (φ n)) Filter.atTop (nhds Δ))
+    (hA : 0 < A) (hc : 0 < c) (hβ : 0 < β) :
+    0 < Δ := by
+  have hconv : Filter.Tendsto m Filter.atTop (nhds Δ) := unique_limit_of_monotone_subseq hmono hsubseq
+  exact continuum_mass_gap m Δ A c β huniform hconv hA hc hβ
+
 /-- **Step 1 (abstract): operator-norm monotonicity under an isometric embedding.** If a symmetric
 operator `T` on `E` embeds isometrically into a symmetric operator `S` on `F` preserving the quadratic form
 (`reApplyInnerSelf`), then `‖T‖ ≤ ‖S‖` — the smaller space's spectral radius does not exceed the larger's.
@@ -1869,6 +1915,604 @@ theorem norm_le_norm_of_isometry_quadratic
     rw [hquad f, LinearIsometry.norm_map ι f]
   rw [hray]
   exact S.rayleighQuotient_le_norm (ι f)
+
+/-- **The mean-zero subspace is invariant under a symmetric row-sum-1 transfer.** For a symmetric
+matrix `T` with row sum `1` (the normalized Wilson transfer), if `f` has mean zero then `T·f` has mean
+zero: `⟨T·f, 1⟩ = ⟨f, T·1⟩ = ⟨f, 1⟩ = 0`. This is the invariance that makes the second eigenvalue the
+norm of `T` restricted to the mean-zero subspace — the foundation for the interlacing (antitone) of the
+finite-volume spectral gap. -/
+theorem meanZero_invariant_of_symmetric_rowSum {m : ℕ} (T : Matrix (Fin m) (Fin m) ℝ)
+    (hsymm : ∀ i j, T i j = T j i) (hrow : ∀ i, ∑ j : Fin m, T i j = 1)
+    (f : Fin m → ℝ) (hmean : ∑ i : Fin m, f i = 0) :
+    ∑ i : Fin m, (T.mulVec f) i = 0 := by
+  calc
+    ∑ i : Fin m, (T.mulVec f) i = ∑ i : Fin m, ∑ j : Fin m, T i j * f j := by
+      simp [Matrix.mulVec, Matrix.mulVec_apply, dotProduct]
+    _ = ∑ j : Fin m, f j * (∑ i : Fin m, T i j) := by
+      rw [Finset.sum_comm]
+      apply Finset.sum_congr rfl
+      intro j _
+      rw [← Finset.sum_mul]
+      ring
+    _ = ∑ j : Fin m, f j * (∑ i : Fin m, T j i) := by
+      apply Finset.sum_congr rfl
+      intro j _
+      congr 1
+      apply Finset.sum_congr rfl
+      intro i _
+      exact hsymm i j
+    _ = ∑ j : Fin m, f j := by
+      apply Finset.sum_congr rfl
+      intro j _
+      rw [hrow j]
+      simp
+    _ = 0 := by
+      simpa using hmean
+
+/-- **Every eigenvalue is bounded by the top eigenvalue `eigenvalues₀ 0`.** Since `eigenvalues₀` is
+antitone (decreasing), `eigenvalues k = eigenvalues₀ (σ k) ≤ eigenvalues₀ 0` for the reindexing `σ`.
+This is the first half of the sorted-eigenvalue bookkeeping the Courant–Fischer second-eigenvalue bound
+needs. -/
+theorem eigenvalues_le_top {m : ℕ} [NeZero m] (A : Matrix (Fin m) (Fin m) ℝ) (hA : A.IsHermitian) (k : Fin m) :
+    hA.eigenvalues k ≤ hA.eigenvalues₀ 0 := by
+  unfold Matrix.IsHermitian.eigenvalues
+  exact hA.eigenvalues₀_antitone (by simp)
+
+/-- **The constant vector is an eigenvector of a row-sum-1 matrix with eigenvalue 1.** For a matrix
+with every row summing to 1 (the normalized transfer), the matrix maps the all-ones vector to itself,
+so the constant is a Perron eigenvector. This is the foundation that lets the mean-zero condition
+(orthogonal to the constant) be identified with orthogonality to the top eigenvector. -/
+theorem constant_eigenvector_of_rowSum {m : ℕ} (T : Matrix (Fin m) (Fin m) ℝ)
+    (hrow : ∀ i, ∑ j : Fin m, T i j = 1) :
+    T.mulVec (fun _ : Fin m => (1 : ℝ)) = fun _ : Fin m => (1 : ℝ) := by
+  ext i
+  simp [Matrix.mulVec, Matrix.mulVec_apply, dotProduct, hrow i]
+
+/-- **The spectral decomposition of the quadratic form (no bridge, no reindexing).** For a symmetric
+matrix A, the quadratic form on a Euclidean vector f is the eigenvalue-weighted sum of the squared
+eigenvector coefficients. This is the engine of the Courant-Fischer second-eigenvalue bound. -/
+theorem quadratic_eq_sum_eigenvalues {m : ℕ} (A : Matrix (Fin m) (Fin m) ℝ) (hA : A.IsHermitian)
+    (f : EuclideanSpace ℝ (Fin m)) :
+    inner ℝ f (Matrix.toEuclideanLin A f)
+      = ∑ k : Fin (Fintype.card (Fin m)), hA.eigenvalues₀ k
+          * inner ℝ f ((Matrix.isSymmetric_toEuclideanLin_iff.mpr hA).eigenvectorBasis finrank_euclideanSpace k) ^ 2 := by
+  let T := Matrix.isSymmetric_toEuclideanLin_iff.mpr hA
+  calc
+    inner ℝ f (Matrix.toEuclideanLin A f)
+        = ∑ k : Fin (Fintype.card (Fin m)),
+            inner ℝ f (T.eigenvectorBasis finrank_euclideanSpace k)
+              * inner ℝ (T.eigenvectorBasis finrank_euclideanSpace k) (Matrix.toEuclideanLin A f) := by
+          exact (OrthonormalBasis.sum_inner_mul_inner (T.eigenvectorBasis finrank_euclideanSpace) f (Matrix.toEuclideanLin A f)).symm
+    _ = ∑ k : Fin (Fintype.card (Fin m)),
+            hA.eigenvalues₀ k * inner ℝ f (T.eigenvectorBasis finrank_euclideanSpace k) ^ 2 := by
+          apply Finset.sum_congr rfl
+          intro k _
+          have hself : inner ℝ (T.eigenvectorBasis finrank_euclideanSpace k) (Matrix.toEuclideanLin A f)
+              = inner ℝ (Matrix.toEuclideanLin A (T.eigenvectorBasis finrank_euclideanSpace k)) f := by
+            exact (T (T.eigenvectorBasis finrank_euclideanSpace k) f).symm
+          rw [hself]
+          rw [T.apply_eigenvectorBasis finrank_euclideanSpace k]
+          simp [inner_smul_left, real_inner_comm, Matrix.IsHermitian.eigenvalues₀]
+          ring
+
+/-- **Courant–Fischer (upper half): the second eigenvalue bounds the Rayleigh quotient of a vector
+orthogonal to the top eigenvector.** For a symmetric matrix A, if f is orthogonal to the top
+eigenvector (index 0), then `⟨f, A·f⟩ ≤ eigenvalues₀ 1 · ‖f‖²`. The spectral decomposition gives
+`⟨f, A·f⟩ = Σ λₖ⟨f,eₖ⟩²`, the λ₀ term vanishes by orthogonality, and the sorted eigenvalues give
+`λₖ ≤ λ₁` for `k ≠ 0`. This is the bound that makes the interlacing antitone provable. -/
+theorem quadratic_le_second_eigenvalue {m : ℕ} [NeZero m] (A : Matrix (Fin m) (Fin m) ℝ)
+    (hA : A.IsHermitian) (f : EuclideanSpace ℝ (Fin m))
+    (horth : inner ℝ f ((Matrix.isSymmetric_toEuclideanLin_iff.mpr hA).eigenvectorBasis
+      finrank_euclideanSpace 0) = 0) :
+    inner ℝ f (Matrix.toEuclideanLin A f) ≤ hA.eigenvalues₀ 1 * inner ℝ f f := by
+  let T := Matrix.isSymmetric_toEuclideanLin_iff.mpr hA
+  have hterm : ∀ k : Fin (Fintype.card (Fin m)),
+      hA.eigenvalues₀ k * inner ℝ f (T.eigenvectorBasis finrank_euclideanSpace k) ^ 2
+        ≤ hA.eigenvalues₀ 1 * inner ℝ f (T.eigenvectorBasis finrank_euclideanSpace k) ^ 2 := by
+    intro k
+    by_cases hk : k = 0
+    · subst hk
+      simp [horth]
+    · have hle : hA.eigenvalues₀ k ≤ hA.eigenvalues₀ 1 := by
+        exact hA.eigenvalues₀_antitone (Fin.one_le_of_ne_zero hk)
+      have hnn : 0 ≤ inner ℝ f (T.eigenvectorBasis finrank_euclideanSpace k) ^ 2 := sq_nonneg _
+      exact mul_le_mul_of_nonneg_right hle hnn
+  calc
+    inner ℝ f (Matrix.toEuclideanLin A f)
+        = ∑ k : Fin (Fintype.card (Fin m)),
+            hA.eigenvalues₀ k * inner ℝ f (T.eigenvectorBasis finrank_euclideanSpace k) ^ 2 := by
+          simpa [T] using quadratic_eq_sum_eigenvalues A hA f
+    _ ≤ ∑ k : Fin (Fintype.card (Fin m)),
+            hA.eigenvalues₀ 1 * inner ℝ f (T.eigenvectorBasis finrank_euclideanSpace k) ^ 2 := by
+          exact Finset.sum_le_sum (fun k _ => hterm k)
+    _ = hA.eigenvalues₀ 1 * inner ℝ f f := by
+          rw [← Finset.mul_sum]
+          congr 1
+          simpa [real_inner_comm, pow_two] using
+            (OrthonormalBasis.sum_inner_mul_inner (T.eigenvectorBasis finrank_euclideanSpace) f f)
+
+/-- **The Rayleigh quotient of an eigenvector equals its eigenvalue (the attainment half of
+Courant–Fischer).** The k-th eigenvector `eₖ` is unit and satisfies `T eₖ = λₖ eₖ`, so
+`⟨eₖ, T eₖ⟩ = λₖ`. This is the lower bound that makes the second eigenvalue the supremum of the
+Rayleigh quotient over the top-eigenvector-orthogonal sphere. -/
+theorem inner_eigenvector_eigenvalue {m : ℕ} (A : Matrix (Fin m) (Fin m) ℝ) (hA : A.IsHermitian)
+    (k : Fin (Fintype.card (Fin m))) :
+    inner ℝ ((Matrix.isSymmetric_toEuclideanLin_iff.mpr hA).eigenvectorBasis finrank_euclideanSpace k)
+      (Matrix.toEuclideanLin A ((Matrix.isSymmetric_toEuclideanLin_iff.mpr hA).eigenvectorBasis finrank_euclideanSpace k))
+      = hA.eigenvalues₀ k := by
+  let T := Matrix.isSymmetric_toEuclideanLin_iff.mpr hA
+  rw [T.apply_eigenvectorBasis finrank_euclideanSpace k]
+  simp [inner_smul_right, real_inner_self_eq_norm_sq, OrthonormalBasis.norm_eq_one,
+    Matrix.IsHermitian.eigenvalues₀]
+
+/-- **The eigenvectors are orthonormal: distinct eigenvectors are orthogonal.** The k-th and j-th
+eigenvectors (k ≠ j) are orthogonal. Combined with the constant being the top eigenvector, this makes
+the second eigenvector mean-zero — the lower-bound ingredient for the interlacing. -/
+theorem eigenvector_orthogonal {m : ℕ} (A : Matrix (Fin m) (Fin m) ℝ) (hA : A.IsHermitian)
+    (k j : Fin (Fintype.card (Fin m))) (hkj : k ≠ j) :
+    inner ℝ ((Matrix.isSymmetric_toEuclideanLin_iff.mpr hA).eigenvectorBasis finrank_euclideanSpace k)
+      ((Matrix.isSymmetric_toEuclideanLin_iff.mpr hA).eigenvectorBasis finrank_euclideanSpace j) = 0 := by
+  let T := Matrix.isSymmetric_toEuclideanLin_iff.mpr hA
+  exact OrthonormalBasis.inner_eq_zero (T.eigenvectorBasis finrank_euclideanSpace) hkj
+
+/-- **A constant eigenvector of a row-sum-1 matrix has eigenvalue 1.** If an eigenvector of a
+row-sum-1 matrix is constant (all entries equal, nonzero), its eigenvalue is 1: the eigenvector
+relation `T·v = λ·v` and the Perron relation `T·1 = 1` give `λ·c = c`. This is the converse half of
+the Perron–Frobenius simplicity. -/
+theorem constant_eigenvector_eigenvalue_one {m : ℕ} [NeZero m] (T : Matrix (Fin m) (Fin m) ℝ)
+    (hrow : ∀ i, ∑ j : Fin m, T i j = 1) (hA : T.IsHermitian) (k : Fin m)
+    (hconst : ∃ c : ℝ, c ≠ 0 ∧ ∀ i : Fin m, (hA.eigenvectorBasis k).ofLp i = c) :
+    hA.eigenvalues k = 1 := by
+  rcases hconst with ⟨c, hcne, hc⟩
+  have hscalar : hA.eigenvalues k * c = c := by
+    have heig := hA.mulVec_eigenvectorBasis k
+    have hpoint := congrArg (fun f : Fin m → ℝ => f 0) heig
+    -- LHS: (T *ᵥ (e_k).ofLp) 0 = c (via constant eigenvector + row sum)
+    -- RHS: (eigenvalues k • (e_k).ofLp) 0 = eigenvalues k * c
+    simp only [Pi.smul_apply, smul_eq_mul, hc 0] at hpoint
+    -- now hpoint : (T *ᵥ (e_k).ofLp) 0 = eigenvalues k * c
+    -- compute (T *ᵥ (e_k).ofLp) 0 = ∑ j, T 0 j * c = c
+    have hlhs : (T.mulVec (hA.eigenvectorBasis k).ofLp) 0 = c := by
+      simp [Matrix.mulVec, Matrix.mulVec_apply, dotProduct, hc]
+      rw [← Finset.sum_mul, hrow 0]
+      simp
+    simpa [hlhs] using hpoint.symm
+  have hc1 : hA.eigenvalues k = 1 := by
+    have hdiff : (hA.eigenvalues k - 1) * c = 0 := by
+      rw [sub_mul, hscalar]
+      ring
+    rcases mul_eq_zero.mp hdiff with hz | hz
+    · linarith
+    · exact (hcne hz).elim
+  exact hc1
+
+/-- **Every eigenvalue of the normalized mixing transfer is at most 1.** For a positive symmetric
+row-sum-1 matrix, a constant eigenvector has eigenvalue 1 and a non-constant eigenvector has eigenvalue
+< 1. This is the upper half of the Perron-Frobenius spectral-radius fact, the ingredient that makes the
+sorted top eigenvalue 1. -/
+theorem eigenvalues_le_one_of_mixing {m : ℕ} [NeZero m] (T : Matrix (Fin m) (Fin m) ℝ)
+    (hpos : ∀ i j, 0 < T i j) (hrow : ∀ i, ∑ j : Fin m, T i j = 1)
+    (hsymm : ∀ i j, T i j = T j i) (hA : T.IsHermitian) (k : Fin m) :
+    hA.eigenvalues k ≤ 1 := by
+  by_cases hconst : ∃ c : ℝ, ∀ i : Fin m, (hA.eigenvectorBasis k).ofLp i = c
+  · rcases hconst with ⟨c, hc⟩
+    have hunit : ∑ i : Fin m, ((hA.eigenvectorBasis k).ofLp i) ^ 2 = 1 := by
+      have hcol := QM.unitary_column_norm hA.eigenvectorUnitary k
+      simpa using hcol
+    have hcne : c ≠ 0 := by
+      intro hc0
+      have hzero : ∑ i : Fin m, ((hA.eigenvectorBasis k).ofLp i) ^ 2 = 0 := by
+        simp [hc0, hc]
+      linarith
+    rw [constant_eigenvector_eigenvalue_one T hrow hA k ⟨c, hcne, hc⟩]
+  · push_neg at hconst
+    have hnonconst : ∃ i j : Fin m, (hA.eigenvectorBasis k).ofLp i ≠ (hA.eigenvectorBasis k).ofLp j := by
+      have hc := hconst ((hA.eigenvectorBasis k).ofLp 0)
+      rcases hc with ⟨i, hi⟩
+      exact ⟨i, 0, hi⟩
+    exact le_of_lt (QM.strict_gap_of_mixing T hpos hrow hsymm hA k hnonconst)
+
+/-- **1 is an eigenvalue of a row-sum-1 matrix.** The constant vector is a nonzero eigenvector with
+eigenvalue 1 (`constant_eigenvector_of_rowSum`), so `HasEigenvalue (toLin' T) 1`. This is the lower half
+of the Perron-Frobenius spectral-radius fact — the ingredient that makes the sorted top eigenvalue
+`eigenvalues₀ 0` equal to 1 (together with `eigenvalues_le_one_of_mixing`). -/
+theorem one_is_eigenvalue_of_rowSum {m : ℕ} [NeZero m] (T : Matrix (Fin m) (Fin m) ℝ)
+    (hrow : ∀ i, ∑ j : Fin m, T i j = 1) :
+    Module.End.HasEigenvalue (Matrix.toLin' T) 1 := by
+  have hsmul : Matrix.toLin' T (fun _ : Fin m => (1 : ℝ)) = (1 : ℝ) • (fun _ : Fin m => (1 : ℝ)) := by
+    rw [Matrix.toLin'_apply]
+    simp only [one_smul]
+    ext i
+    simp [Matrix.mulVec, Matrix.mulVec_apply, dotProduct, hrow]
+  have hmem : (fun _ : Fin m => (1 : ℝ)) ∈ Module.End.eigenspace (Matrix.toLin' T) 1 := by
+    exact Module.End.mem_eigenspace_iff.mpr hsmul
+  have hne : (fun _ : Fin m => (1 : ℝ)) ≠ 0 := by
+    intro hz
+    have hzz := congrArg (fun f : Fin m → ℝ => f 0) hz
+    norm_num at hzz
+  exact Module.End.hasEigenvalue_of_hasEigenvector (Module.End.hasEigenvector_iff.mpr ⟨hmem, hne⟩)
+
+/-- **The sorted top eigenvalue of the normalized mixing transfer is 1.** For a positive symmetric
+row-sum-1 matrix, every eigenvalue is ≤ 1 (`eigenvalues_le_one_of_mixing`) and 1 is an eigenvalue
+(`one_is_eigenvalue_of_rowSum`), so `eigenvalues₀ 0 = 1`. This is the Perron-Frobenius spectral-radius
+fact that makes the top eigenvector the constant, the ingredient that identifies mean-zero with the
+top-eigenvector-orthogonal subspace. -/
+theorem top_eigenvalue_eq_one_of_mixing {m : ℕ} [NeZero m] (T : Matrix (Fin m) (Fin m) ℝ)
+    (hpos : ∀ i j, 0 < T i j) (hrow : ∀ i, ∑ j : Fin m, T i j = 1)
+    (hsymm : ∀ i j, T i j = T j i) (hA : T.IsHermitian) :
+    hA.eigenvalues₀ 0 = 1 := by
+  have htop_le : hA.eigenvalues₀ 0 ≤ 1 := by
+    have h := eigenvalues_le_one_of_mixing T hpos hrow hsymm hA
+      ((Fintype.equivOfCardEq (Fintype.card_fin (Fintype.card (Fin m)))) 0)
+    simpa [Matrix.IsHermitian.eigenvalues] using h
+  have htop_ge : 1 ≤ hA.eigenvalues₀ 0 := by
+    have hEig := one_is_eigenvalue_of_rowSum T hrow
+    have hk : ∃ k : Fin m, hA.eigenvalues k = 1 := by
+      have hspec : 1 ∈ spectrum ℝ T := by
+        simpa using (Module.End.HasEigenvalue.mem_spectrum hEig)
+      rw [hA.spectrum_real_eq_range_eigenvalues] at hspec
+      simpa using hspec
+    rcases hk with ⟨k, hk1⟩
+    have hle := eigenvalues_le_top T hA k
+    linarith
+  linarith
+
+/-- **An eigenvector of eigenvalue 1 of a mixing matrix is constant.** Reproduces
+`QM.vacuumSimple_of_mixing` locally (this file does not import `WightmanAxiomsFull`): a non-constant
+eigenvector has eigenvalue < 1 by `strict_gap_of_mixing`, contradicting eigenvalue = 1. -/
+theorem eigenvector_constant_of_eigenvalue_one {m : ℕ} [NeZero m] (T : Matrix (Fin m) (Fin m) ℝ)
+    (hpos : ∀ i j, 0 < T i j) (hrow : ∀ i, ∑ j : Fin m, T i j = 1)
+    (hsymm : ∀ i j, T i j = T j i) (hA : T.IsHermitian) (k : Fin m)
+    (hk1 : hA.eigenvalues k = 1) :
+    ∃ c : ℝ, ∀ i : Fin m, (hA.eigenvectorBasis k).ofLp i = c := by
+  by_contra hnonconst
+  push_neg at hnonconst
+  have hne : ∃ i j : Fin m, (hA.eigenvectorBasis k).ofLp i ≠ (hA.eigenvectorBasis k).ofLp j := by
+    have hc := hnonconst ((hA.eigenvectorBasis k).ofLp 0)
+    rcases hc with ⟨i, hi⟩
+    exact ⟨i, 0, hi⟩
+  have hgap : hA.eigenvalues k < 1 := QM.strict_gap_of_mixing T hpos hrow hsymm hA k hne
+  linarith
+
+/-- **The sorted top eigenvector of the normalized mixing transfer is constant.** By Perron-Frobenius
+the top eigenvalue is 1 (`top_eigenvalue_eq_one_of_mixing`), so `vacuumSimple_of_mixing` (eigenvalue 1
+implies a constant eigenvector) gives that the top eigenvector is constant. This is the fact that
+identifies the mean-zero subspace (orthogonal to the constant) with the top-eigenvector-orthogonal
+subspace. -/
+theorem top_eigenvector_constant_of_mixing {m : ℕ} [NeZero m] (T : Matrix (Fin m) (Fin m) ℝ)
+    (hpos : ∀ i j, 0 < T i j) (hrow : ∀ i, ∑ j : Fin m, T i j = 1)
+    (hsymm : ∀ i j, T i j = T j i) (hA : T.IsHermitian) :
+    ∃ c : ℝ, ∀ i : Fin m, ((Matrix.isSymmetric_toEuclideanLin_iff.mpr hA).eigenvectorBasis
+      finrank_euclideanSpace 0).ofLp i = c := by
+  let σ := Fintype.equivOfCardEq (Fintype.card_fin (Fintype.card (Fin m)))
+  have htop1 := top_eigenvalue_eq_one_of_mixing T hpos hrow hsymm hA
+  have hk1 : hA.eigenvalues (σ 0) = 1 := by
+    simpa [Matrix.IsHermitian.eigenvalues, σ] using htop1
+  have hconst := eigenvector_constant_of_eigenvalue_one T hpos hrow hsymm hA (σ 0) hk1
+  simpa [Matrix.IsHermitian.eigenvectorBasis, σ] using hconst
+
+/-- **A mean-zero vector is orthogonal to the top eigenvector.** Since the top eigenvector is
+constant (`top_eigenvector_constant_of_mixing`), a vector orthogonal to the constant (mean zero) is
+orthogonal to the top eigenvector. This is the bridge that lets the Courant-Fischer second-eigenvalue
+bound apply to the physical mean-zero subspace. -/
+theorem meanZero_orthogonal_top_of_mixing {m : ℕ} [NeZero m] (T : Matrix (Fin m) (Fin m) ℝ)
+    (hpos : ∀ i j, 0 < T i j) (hrow : ∀ i, ∑ j : Fin m, T i j = 1)
+    (hsymm : ∀ i j, T i j = T j i) (hA : T.IsHermitian)
+    (f : EuclideanSpace ℝ (Fin m)) (hmean : ∑ i : Fin m, (WithLp.ofLp f) i = 0) :
+    inner ℝ f ((Matrix.isSymmetric_toEuclideanLin_iff.mpr hA).eigenvectorBasis
+      finrank_euclideanSpace 0) = 0 := by
+  rcases top_eigenvector_constant_of_mixing T hpos hrow hsymm hA with ⟨c, hc⟩
+  let e := (Matrix.isSymmetric_toEuclideanLin_iff.mpr hA).eigenvectorBasis finrank_euclideanSpace 0
+  calc
+    inner ℝ f e = ∑ i : Fin m, (WithLp.ofLp f) i * (WithLp.ofLp e) i := by
+          simp [EuclideanSpace.inner_eq_star_dotProduct, dotProduct, mul_comm]
+    _ = ∑ i : Fin m, (WithLp.ofLp f) i * c := by
+          apply Finset.sum_congr rfl
+          intro i _
+          rw [hc i]
+    _ = c * (∑ i : Fin m, (WithLp.ofLp f) i) := by
+          rw [Finset.mul_sum]
+          apply Finset.sum_congr rfl
+          intro i _
+          ring
+    _ = 0 := by simp [hmean]
+
+/-- **The mean-zero Rayleigh quotient is bounded by the second eigenvalue.** For the normalized
+mixing transfer, a mean-zero vector has quadratic form ≤ `eigenvalues₀ 1 · ‖f‖²` — the Courant-Fischer
+second-eigenvalue bound applied to the physical mean-zero subspace (via `meanZero_orthogonal_top_of_mixing`
++ `quadratic_le_second_eigenvalue`). This is the second-eigenvalue bound that makes the interlacing
+antitone provable. -/
+theorem meanZero_rayleigh_le_second_of_mixing {m : ℕ} [NeZero m] (T : Matrix (Fin m) (Fin m) ℝ)
+    (hpos : ∀ i j, 0 < T i j) (hrow : ∀ i, ∑ j : Fin m, T i j = 1)
+    (hsymm : ∀ i j, T i j = T j i) (hA : T.IsHermitian)
+    (f : EuclideanSpace ℝ (Fin m)) (hmean : ∑ i : Fin m, (WithLp.ofLp f) i = 0) :
+    inner ℝ f (Matrix.toEuclideanLin T f) ≤ hA.eigenvalues₀ 1 * inner ℝ f f := by
+  exact quadratic_le_second_eigenvalue T hA f
+    (meanZero_orthogonal_top_of_mixing T hpos hrow hsymm hA f hmean)
+
+/-- **The second eigenvector of the normalized mixing transfer is mean-zero.** The second
+eigenvector `e₁` is orthogonal to the top eigenvector `e₀` (orthonormality), and `e₀` is the constant
+(`top_eigenvector_constant_of_mixing`), so `e₁` has sum zero. This is the lower-bound ingredient that,
+with `meanZero_rayleigh_le_second_of_mixing`, makes the second eigenvalue the supremum of the mean-zero
+Rayleigh quotient — the fact that yields the interlacing antitone. -/
+theorem second_eigenvector_meanZero_of_mixing {m : ℕ} [NeZero m] (h2 : 1 < m)
+    (T : Matrix (Fin m) (Fin m) ℝ)
+    (hpos : ∀ i j, 0 < T i j) (hrow : ∀ i, ∑ j : Fin m, T i j = 1)
+    (hsymm : ∀ i j, T i j = T j i) (hA : T.IsHermitian) :
+    ∑ i : Fin m, ((Matrix.isSymmetric_toEuclideanLin_iff.mpr hA).eigenvectorBasis
+      finrank_euclideanSpace 1).ofLp i = 0 := by
+  let T' := Matrix.isSymmetric_toEuclideanLin_iff.mpr hA
+  rcases top_eigenvector_constant_of_mixing T hpos hrow hsymm hA with ⟨c, hc⟩
+  have hcne : c ≠ 0 := by
+    intro hc0
+    have hunit : ∑ i : Fin m, ((T'.eigenvectorBasis finrank_euclideanSpace 0).ofLp i) ^ 2 = 1 := by
+      have hinner : inner ℝ (T'.eigenvectorBasis finrank_euclideanSpace 0)
+          (T'.eigenvectorBasis finrank_euclideanSpace 0) = 1 :=
+        OrthonormalBasis.inner_eq_one (T'.eigenvectorBasis finrank_euclideanSpace) 0
+      simpa only [EuclideanSpace.inner_eq_star_dotProduct, dotProduct, pow_two, mul_comm, star_trivial] using hinner
+    have hzero : ∑ i : Fin m, ((T'.eigenvectorBasis finrank_euclideanSpace 0).ofLp i) ^ 2 = 0 := by
+      simp [hc, hc0]
+    linarith
+  have hne : (1 : Fin (Fintype.card (Fin m))) ≠ 0 := by
+    intro h
+    have hval : (1 : Fin (Fintype.card (Fin m))).val = 1 := by
+      simp [Fintype.card_fin, Nat.mod_eq_of_lt h2]
+    have hval0 : (0 : Fin (Fintype.card (Fin m))).val = 0 := by simp
+    have h' := congrArg (fun x : Fin (Fintype.card (Fin m)) => x.val) h
+    rw [hval, hval0] at h'
+    omega
+  have horth : inner ℝ (T'.eigenvectorBasis finrank_euclideanSpace 1)
+      (T'.eigenvectorBasis finrank_euclideanSpace 0) = 0 :=
+    eigenvector_orthogonal T hA 1 0 hne
+  have hsum : c * (∑ i : Fin m, ((T'.eigenvectorBasis finrank_euclideanSpace 1).ofLp i)) = 0 := by
+    calc
+      c * (∑ i : Fin m, ((T'.eigenvectorBasis finrank_euclideanSpace 1).ofLp i))
+          = ∑ i : Fin m, ((T'.eigenvectorBasis finrank_euclideanSpace 1).ofLp i) * c := by
+            rw [Finset.mul_sum]
+            apply Finset.sum_congr rfl
+            intro i _
+            ring
+      _ = inner ℝ (T'.eigenvectorBasis finrank_euclideanSpace 1)
+            (T'.eigenvectorBasis finrank_euclideanSpace 0) := by
+            simp [EuclideanSpace.inner_eq_star_dotProduct, dotProduct, hc, mul_comm]
+      _ = 0 := horth
+  rcases mul_eq_zero.mp hsum with hz | hz
+  · exact False.elim (hcne hz)
+  · exact hz
+
+/-- **The second eigenvalue of a PSD normalized mixing transfer is in [0,1].** For a positive
+symmetric row-sum-1 PSD matrix, `0 ≤ eigenvalues₀ 1 ≤ 1`: nonnegativity from positive semidefiniteness
+and the upper bound from `eigenvalues_le_one_of_mixing`. This is the `hbounded` input that makes the
+actual mass sequence `V ↦ 1 − eigenvalues₀ 1` a bounded sequence in [0,1]. -/
+theorem second_eigenvalue_mem_Icc_of_mixing {m : ℕ} [NeZero m] (h2 : 1 < m) (T : Matrix (Fin m) (Fin m) ℝ)
+    (hpos : ∀ i j, 0 < T i j) (hrow : ∀ i, ∑ j : Fin m, T i j = 1)
+    (hsymm : ∀ i j, T i j = T j i) (hA : T.IsHermitian) (hpsd : T.PosSemidef) :
+    hA.eigenvalues₀ 1 ∈ Set.Icc (0 : ℝ) 1 := by
+  constructor
+  · have hnonneg := hpsd.eigenvalues_nonneg
+      ((Fintype.equivOfCardEq (Fintype.card_fin (Fintype.card (Fin m)))) 1)
+    simpa [Matrix.IsHermitian.eigenvalues] using hnonneg
+  · have hle := eigenvalues_le_one_of_mixing T hpos hrow hsymm hA
+      ((Fintype.equivOfCardEq (Fintype.card_fin (Fintype.card (Fin m)))) 1)
+    simpa [Matrix.IsHermitian.eigenvalues] using hle
+
+/-- **The odd part of the Wilson kernel vanishes.** On the cyclic torus (angles odd under negation),
+`Σⱼ exp(2β cos θⱼ)·sin θⱼ = 0` — the kernel is even in `cos` and `sin` is odd, so the paired terms cancel.
+This is the ingredient that makes `cos θ` an eigenvector of the circulant Wilson transfer (the discrete
+spectral identification). -/
+theorem wilson_odd_part_vanishes {N : ℕ} [NeZero N] (θ : ZMod N → ℝ) (β : ℝ)
+    (hoddθ : ∀ j : ZMod N, θ (-j) = -θ j) :
+    ∑ j : ZMod N, Real.exp (2 * β * Real.cos (θ j)) * Real.sin (θ j) = 0 := by
+  let f : ZMod N → ℝ := fun j => Real.exp (2 * β * Real.cos (θ j)) * Real.sin (θ j)
+  have hneg : ∀ j, f (-j) = - f j := by
+    intro j
+    dsimp [f]
+    rw [hoddθ j]
+    simp [Real.cos_neg, Real.sin_neg, mul_comm, mul_assoc]
+  have hsub : (∑ j : ZMod N, f j) = ∑ j : ZMod N, f (-j) := by
+    exact Fintype.sum_equiv (Equiv.neg (G := ZMod N)) (fun j => f j) (fun j => f (-j)) (by intro x; simp)
+  have hzero : (∑ j : ZMod N, f j) = - (∑ j : ZMod N, f j) := by
+    calc
+      (∑ j : ZMod N, f j) = ∑ j : ZMod N, f (-j) := hsub
+      _ = ∑ j : ZMod N, - f j := by
+        apply Finset.sum_congr rfl
+        intro j _
+        exact hneg j
+      _ = - (∑ j : ZMod N, f j) := by rw [Finset.sum_neg_distrib]
+  linarith
+
+/-- **The cos eigenvector relation of the circulant Wilson transfer.** On the cyclic torus, the
+`cos θ` mode is an eigenvector of the Wilson transfer: `Σⱼ exp(2β cos(θᵢ−θⱼ))·cos θⱼ = λ·cos θᵢ` with
+`λ = Σⱼ exp(2β cos θⱼ)·cos θⱼ` (the first Fourier coefficient). Proof: substitute `j ↦ i−j`
+(`Equiv.subLeft`), apply the angle-addition `cos(a−b)`, and the odd part vanishes
+(`wilson_odd_part_vanishes`). This is the DISCRETE spectral identification — the key that makes the
+second eigenvalue the discrete Fourier ratio, whose monotone/Riemann-sum convergence `→ I₁/I₀` is the
+thermodynamic limit. -/
+theorem wilson_transfer_cos_eigenvector {N : ℕ} [NeZero N] (θ : ZMod N → ℝ) (β : ℝ)
+    (hθ : ∀ a b : ZMod N, θ (a + b) = θ a + θ b)
+    (i : ZMod N) :
+    (∑ j : ZMod N, Real.exp (2 * β * Real.cos (θ i - θ j)) * Real.cos (θ j))
+      = (∑ j : ZMod N, Real.exp (2 * β * Real.cos (θ j)) * Real.cos (θ j)) * Real.cos (θ i) := by
+  have h0 : θ 0 = 0 := by
+    have h := hθ 0 0
+    rw [zero_add] at h
+    linarith
+  have hneg : ∀ j : ZMod N, θ (-j) = -θ j := by
+    intro j
+    have h := hθ j (-j)
+    have hj : j + (-j) = 0 := by simp
+    rw [hj, h0] at h
+    linarith
+  have hθsub : ∀ a b : ZMod N, θ (a - b) = θ a - θ b := by
+    intro a b
+    rw [sub_eq_add_neg, hθ a (-b), hneg b]
+    ring
+  have hodd := wilson_odd_part_vanishes θ β hneg
+  calc
+    (∑ j : ZMod N, Real.exp (2 * β * Real.cos (θ i - θ j)) * Real.cos (θ j))
+        = ∑ m : ZMod N, Real.exp (2 * β * Real.cos (θ m)) * Real.cos (θ (i - m)) := by
+          exact Fintype.sum_equiv (Equiv.subLeft i)
+            (fun j => Real.exp (2 * β * Real.cos (θ i - θ j)) * Real.cos (θ j))
+            (fun m => Real.exp (2 * β * Real.cos (θ m)) * Real.cos (θ (i - m)))
+            (by intro j; simp only [Equiv.subLeft_apply]; rw [hθsub i j, sub_sub_cancel])
+    _ = Real.cos (θ i) * (∑ j : ZMod N, Real.exp (2 * β * Real.cos (θ j)) * Real.cos (θ j))
+          + Real.sin (θ i) * (∑ j : ZMod N, Real.exp (2 * β * Real.cos (θ j)) * Real.sin (θ j)) := by
+          rw [show (∑ m : ZMod N, Real.exp (2 * β * Real.cos (θ m)) * Real.cos (θ (i - m)))
+              = ∑ m : ZMod N, Real.exp (2 * β * Real.cos (θ m)) * (Real.cos (θ i) * Real.cos (θ m) + Real.sin (θ i) * Real.sin (θ m)) by
+            apply Finset.sum_congr rfl
+            intro m _
+            rw [hθsub i m, Real.cos_sub]]
+          simp only [mul_add]
+          rw [Finset.sum_add_distrib]
+          congr 1 <;> rw [Finset.mul_sum] <;> apply Finset.sum_congr rfl <;> intro j _ <;> ring
+    _ = (∑ j : ZMod N, Real.exp (2 * β * Real.cos (θ j)) * Real.cos (θ j)) * Real.cos (θ i) := by
+          rw [hodd]
+          ring
+
+/-- **The sum of cos over the cyclic torus vanishes.** For `N ≥ 2`, `Σⱼ cos(2πj/N) = 0` — the real
+part of the geometric sum of the N-th roots of unity (`Σ exp(2πij/N) = 0`). This is the `cos ⊥ 1`
+(mean-zero) fact that makes the cos mode the first non-constant Fourier mode — a component of the
+discrete spectral identification's eigenvalue-ordering tie. -/
+theorem cos_sum_zero {N : ℕ} (hN : 2 ≤ N) :
+    ∑ j : Fin N, Real.cos (2 * Real.pi * (j : ℝ) / N) = 0 := by
+  let ζ : ℂ := Complex.exp (2 * Real.pi * Complex.I / N)
+  have hζN : ζ ^ N = 1 := by
+    rw [(Complex.exp_nat_mul (2 * Real.pi * Complex.I / N) N).symm]
+    have hdiv : (N : ℂ) * (2 * Real.pi * Complex.I / N) = 2 * Real.pi * Complex.I := by
+      field_simp [show (N : ℂ) ≠ 0 by exact_mod_cast (Nat.ne_of_gt (by omega : 0 < N))]
+    rw [hdiv]
+    simpa using Complex.exp_int_mul_two_pi_mul_I 1
+  have hζne : ζ ≠ 1 := by
+    intro h
+    rw [Complex.exp_eq_one_iff] at h
+    rcases h with ⟨n, hn⟩
+    have hnm : (1 : ℂ) = (N : ℂ) * (n : ℂ) := by
+      have h := congrArg (fun x : ℂ => (N : ℂ) * x) hn
+      field_simp [show (N : ℂ) ≠ 0 by exact_mod_cast (Nat.ne_of_gt (by omega : 0 < N)),
+        show (2 * Real.pi * Complex.I) ≠ 0 by norm_num [Real.pi_ne_zero]] at h
+      exact h
+    have hnat : (N : ℤ) * n = 1 := by
+      exact_mod_cast hnm.symm
+    have hNn : (2 : ℤ) ≤ (N : ℤ) := by exact_mod_cast hN
+    have hNpos : (0 : ℤ) < (N : ℤ) := by omega
+    have hnpos : (0 : ℤ) < n := by nlinarith [hnat, hNpos]
+    have hn1 : (1 : ℤ) ≤ n := by omega
+    have hge : (2 : ℤ) ≤ (N : ℤ) * n := by nlinarith [hNn, hn1]
+    omega
+  have hsum : (∑ j : Fin N, ζ ^ (j : ℕ) : ℂ) = 0 := by
+    have hgeom := geom_sum_eq hζne N
+    rw [hζN] at hgeom
+    simp at hgeom
+    simpa [Fin.sum_univ_eq_sum_range] using hgeom
+  have hre : (∑ j : Fin N, Real.cos (2 * Real.pi * (j : ℝ) / N))
+      = (∑ j : Fin N, ζ ^ (j : ℕ) : ℂ).re := by
+    rw [Complex.re_sum]
+    apply Finset.sum_congr rfl
+    intro j _
+    dsimp [ζ]
+    rw [(Complex.exp_nat_mul (2 * Real.pi * Complex.I / N) (j : ℕ)).symm]
+    have harg : ((j : ℕ) : ℂ) * (2 * Real.pi * Complex.I / N) = (2 * Real.pi * (j : ℝ) / N) * Complex.I := by
+      norm_num
+      ring_nf
+    rw [harg, Complex.exp_re]
+    simp
+  rw [hre, hsum, Complex.zero_re]
+
+/-- **The cos mode's eigenvalue is strictly below the top.** For `N ≥ 2`, the weighted average
+`(Σⱼ exp(2β cos θⱼ)·cos θⱼ)/(Σⱼ exp(2β cos θⱼ)) < 1` — since `cos θ ≤ 1` with strict inequality at
+`θ = 2π/N`, the positive weights `exp(2β cos θ) > 0` give a strict weighted average below 1. This is the
+strict-gap half of the Fourier-ordering tie: the cos eigenvalue is not the vacuum. -/
+theorem cos_mode_eigenvalue_lt_top {N : ℕ} (hN : 2 ≤ N) (β : ℝ) :
+    (∑ j : Fin N, Real.exp (2 * β * Real.cos (2 * Real.pi * (j : ℝ) / N)) * Real.cos (2 * Real.pi * (j : ℝ) / N))
+      / (∑ j : Fin N, Real.exp (2 * β * Real.cos (2 * Real.pi * (j : ℝ) / N))) < 1 := by
+  let K : Fin N → ℝ := fun j => Real.exp (2 * β * Real.cos (2 * Real.pi * (j : ℝ) / N))
+  let j1 : Fin N := Fin.mk 1 (by omega)
+  have hKpos : ∀ j, 0 < K j := by intro j; exact Real.exp_pos _
+  have hcos_le : ∀ j, K j * Real.cos (2 * Real.pi * (j : ℝ) / N) ≤ K j := by
+    intro j
+    simpa using mul_le_mul_of_nonneg_left (Real.cos_le_one (2 * Real.pi * (j : ℝ) / N)) (le_of_lt (hKpos j))
+  have hstrict : K j1 * Real.cos (2 * Real.pi * (j1 : ℝ) / N) < K j1 := by
+    have hlt : Real.cos (2 * Real.pi * (1 : ℝ) / N) < 1 := by
+      have hNr : (2 : ℝ) ≤ (N : ℝ) := by exact_mod_cast hN
+      have hNpos' : (0 : ℝ) < N := by exact_mod_cast (by omega : 0 < N)
+      have hle : 2 * Real.pi * (1 : ℝ) / N ≤ Real.pi := by
+        rw [div_le_iff₀ hNpos']
+        nlinarith [hNr, Real.pi_pos]
+      have hpos : 0 < 2 * Real.pi * (1 : ℝ) / N := by positivity
+      have h := Real.cos_lt_cos_of_nonneg_of_le_pi (by norm_num : (0 : ℝ) ≤ 0) hle hpos
+      simpa [Real.cos_zero] using h
+    simpa [j1] using mul_lt_mul_of_pos_left hlt (hKpos j1)
+  have hsum_lt : (∑ j : Fin N, K j * Real.cos (2 * Real.pi * (j : ℝ) / N)) < ∑ j : Fin N, K j := by
+    exact Finset.sum_lt_sum (fun j _ => hcos_le j) (by
+      refine ⟨j1, Finset.mem_univ _, hstrict⟩)
+  have hden_pos : 0 < ∑ j : Fin N, K j := by
+    exact Finset.sum_pos (fun j _ => hKpos j) ⟨j1, Finset.mem_univ j1⟩
+  exact (div_lt_one hden_pos).mpr hsum_lt
+
+/-- **The general root-of-unity sum vanishes.** For `0 < k < N`, `Σⱼ cos(2πkj/N) = 0` — the real
+part of the geometric sum of the k-th powers of the N-th roots of unity. This is the DISCRETE
+orthogonality that makes the Jacobi–Anger aliasing terms (modes `n+1 ≥ N`) vanish in the thermodynamic
+limit, together with `bessel_tail_tendsto_zero`. -/
+theorem cos_sum_zero_of_ne {N k : ℕ} (hk : 0 < k) (hkN : k < N) :
+    ∑ j : Fin N, Real.cos (2 * Real.pi * (k : ℝ) * (j : ℝ) / N) = 0 := by
+  let ζ : ℂ := Complex.exp (2 * Real.pi * Complex.I * (k : ℝ) / N)
+  have hζN : ζ ^ N = 1 := by
+    rw [(Complex.exp_nat_mul (2 * Real.pi * Complex.I * (k : ℝ) / N) N).symm]
+    have hdiv : (N : ℂ) * (2 * Real.pi * Complex.I * (k : ℝ) / N) = 2 * Real.pi * Complex.I * (k : ℝ) := by
+      field_simp [show (N : ℂ) ≠ 0 by exact_mod_cast (Nat.ne_of_gt (by omega : 0 < N))]
+    rw [hdiv]
+    have hkint : 2 * Real.pi * Complex.I * (k : ℝ) = ((k : ℤ) : ℂ) * (2 * Real.pi * Complex.I) := by
+      norm_num
+      ring
+    rw [hkint]
+    exact Complex.exp_int_mul_two_pi_mul_I (k : ℤ)
+  have hζne : ζ ≠ 1 := by
+    intro h
+    have hcos : Real.cos (2 * Real.pi * (k : ℝ) / N) = 1 := by
+      have hz := congrArg Complex.re h
+      dsimp [ζ] at hz
+      simp [Complex.exp_re] at hz
+      exact hz
+    have hzero : 2 * Real.pi * (k : ℝ) / N = 0 := by
+      have hlt1 : -(2 * Real.pi) < 2 * Real.pi * (k : ℝ) / N := by
+        have hk' : (0 : ℝ) < (k : ℝ) := by exact_mod_cast hk
+        have hN' : (0 : ℝ) < N := by exact_mod_cast (by omega : 0 < N)
+        have hpos : 0 < 2 * Real.pi * (k : ℝ) / N := by
+          exact div_pos (mul_pos (mul_pos (by norm_num : (0 : ℝ) < 2) Real.pi_pos) hk') hN'
+        linarith [Real.pi_pos]
+      have hlt2 : 2 * Real.pi * (k : ℝ) / N < 2 * Real.pi := by
+        have hNpos : (0 : ℝ) < N := by exact_mod_cast (by omega : 0 < N)
+        have hklt : (k : ℝ) < N := by exact_mod_cast hkN
+        rw [div_lt_iff₀ hNpos]
+        nlinarith [Real.pi_pos, hklt]
+      exact (Real.cos_eq_one_iff_of_lt_of_lt hlt1 hlt2).mp hcos
+    have hkzero : (k : ℝ) = 0 := by
+      have hNpos : (0 : ℝ) < N := by exact_mod_cast (by omega : 0 < N)
+      have h2pk : 2 * Real.pi * (k : ℝ) = 0 := by
+        rcases (div_eq_zero_iff.mp hzero) with h | h
+        · exact h
+        · exact False.elim (hNpos.ne' h)
+      nlinarith [h2pk, Real.pi_pos]
+    have hkpos : (0 : ℝ) < (k : ℝ) := by exact_mod_cast hk
+    linarith
+  have hsum : (∑ j : Fin N, ζ ^ (j : ℕ) : ℂ) = 0 := by
+    have hgeom := geom_sum_eq hζne N
+    rw [hζN] at hgeom
+    simp at hgeom
+    simpa [Fin.sum_univ_eq_sum_range] using hgeom
+  have hre : (∑ j : Fin N, Real.cos (2 * Real.pi * (k : ℝ) * (j : ℝ) / N))
+      = (∑ j : Fin N, ζ ^ (j : ℕ) : ℂ).re := by
+    rw [Complex.re_sum]
+    apply Finset.sum_congr rfl
+    intro j _
+    dsimp [ζ]
+    rw [show (Complex.exp (2 * Real.pi * Complex.I * (k : ℂ) / N)) ^ (j : ℕ) = Complex.exp ((j : ℕ) * (2 * Real.pi * Complex.I * (k : ℂ) / N)) by exact (Complex.exp_nat_mul (2 * Real.pi * Complex.I * (k : ℂ) / N) (j : ℕ)).symm]
+    have harg : ((j : ℕ) : ℂ) * (2 * Real.pi * Complex.I * (k : ℂ) / N) = (2 * Real.pi * (k : ℝ) * (j : ℝ) / N) * Complex.I := by
+      norm_num
+      ring_nf
+    rw [harg, Complex.exp_re]
+    simp
+  rw [hre, hsum, Complex.zero_re]
 
 /-- **The one-step zero-extension isometry** — the ℓ² space on `Fin V` embeds isometrically into
 `Fin (V+1)` by extending by zero on the last coordinate. This is the compression embedding whose
@@ -1914,6 +2558,22 @@ theorem sum_ite_castSucc {V : ℕ} (g : Fin (V+1) → ℝ) :
   rw [Fin.sum_univ_castSucc]
   simp only [Fin.castSucc, Fin.last, Fin.val_last, Fin.val_castSucc]
   simp
+
+/-- The zero-extension on `Fin`: append a zero coordinate. This is the underlying function of the
+`zeroExtendSucc` isometry. -/
+def finZeroExtend {V : ℕ} (f : Fin V → ℝ) : Fin (V+1) → ℝ :=
+  fun i => if h : (i : ℕ) < V then f ⟨i, h⟩ else 0
+
+/-- **The zero-extension preserves mean-zero.** The zero-extension of a mean-zero vector (sum zero)
+has sum zero in the larger space: the appended coordinate is zero, so the total sum is unchanged. This
+is the second half of "`zeroExtendSucc` maps the mean-zero subspace into the mean-zero subspace" — the
+ingredient, with `meanZero_invariant_of_symmetric_rowSum`, that grounds the antitone (interlacing) of
+the finite-volume spectral gap. -/
+theorem finZeroExtend_meanZero {V : ℕ} (f : Fin V → ℝ) (hmean : ∑ i : Fin V, f i = 0) :
+    ∑ i : Fin (V+1), finZeroExtend f i = 0 := by
+  rw [Fin.sum_univ_castSucc]
+  simp [finZeroExtend]
+  exact hmean
 
 /-- **The Wilson quadratic form is preserved by the zero-extension.** -/
 theorem wilson_quadratic_zeroExtend {V : ℕ}

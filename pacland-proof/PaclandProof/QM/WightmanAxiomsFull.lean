@@ -262,6 +262,39 @@ theorem finitelySupported_smul (c : ℝ) {f : ℕ → ℝ} (hf : finitelySupport
   intro n hn
   simp [hm n hn]
 
+/-- The direct-limit energy: the well-defined value of a compatible family on a finitely-supported
+vector. This is the quadratic form of the infinite-dimensional continuum Hamiltonian on the
+direct-limit Hilbert space `finitelySupported` — the W0 construction of the operator domain. -/
+noncomputable def directLimitEnergy {E : ℕ → (ℕ → ℝ) → ℝ} (hcomp : compatibleFamily E)
+    (f : ℕ → ℝ) (hf : finitelySupported f) : ℝ :=
+  E (Classical.choose hf) f
+
+/-- **The direct-limit energy is well-defined** (independent of the chosen volume): for any volume
+`V` above the support of `f`, `directLimitEnergy hcomp f hf = E V f`. This is the direct-limit
+well-definedness — the step that assembles the finite Hamiltonians into a single
+infinite-dimensional operator. -/
+theorem directLimitEnergy_eq {E : ℕ → (ℕ → ℝ) → ℝ} (hcomp : compatibleFamily E)
+    (f : ℕ → ℝ) (hf : finitelySupported f) (V : ℕ) (hV : ∀ n : ℕ, V ≤ n → f n = 0) :
+    directLimitEnergy hcomp f hf = E V f := by
+  dsimp [directLimitEnergy]
+  let m := Classical.choose hf
+  have hm : ∀ n : ℕ, m ≤ n → f n = 0 := Classical.choose_spec hf
+  have hmn : E (max m V) f = E m f :=
+    (compatibleFamily_stabilizes hcomp f m hm) (max m V) (le_max_left m V)
+  have hVn : E (max m V) f = E V f :=
+    (compatibleFamily_stabilizes hcomp f V hV) (max m V) (le_max_right m V)
+  exact hmn.symm.trans hVn
+
+/-- **W0 — the thermodynamic-limit Hamiltonian has a positive spectral gap.** A volume-uniform lattice
+mass and a positive spacing assemble a `ThermodynamicHamiltonian` whose gap is positive: the
+infinite-dimensional continuum Hamiltonian has spectral gap `Δ > 0`. -/
+theorem thermodynamicHamiltonian_positive_gap (m_lattice : ℕ → ℝ) (a : ℝ)
+    (hm : volumeUniform m_lattice) (ha : 0 < a) :
+    ∃ H : ThermodynamicHamiltonian, ∃ c : ℝ, 0 < c ∧ ∀ V : ℕ, 0 < V → c ≤ H.gap V := by
+  refine ⟨⟨fun V => physicalMassGap (m_lattice V) a,
+      physical_mass_gap_volume_uniform m_lattice a hm ha⟩, ?_⟩
+  exact physical_mass_gap_volume_uniform m_lattice a hm ha
+
 /-! ## The Minkowski distance two-point (translation- and Lorentz-invariant) -/
 
 /-- The Minkowski distance two-point: a function of the Minkowski distance squared
@@ -324,6 +357,27 @@ theorem minkowskiTwoPoint_Wightman_full (f : ℝ → ℝ) :
       ∧ twoPoint_boostCovariant (fun x y => minkowskiTwoPoint f x y)
       ∧ (∀ x y : Fin 4 → ℝ, minkowskiTwoPoint f x y = minkowskiTwoPoint f y x) := by
   exact ⟨minkowskiTwoPoint_translationCovariant f, minkowskiTwoPoint_boostCovariant f, minkowskiTwoPoint_symm f⟩
+
+/-- **The Minkowski distance two-point is reflection (space-inversion) invariant** — the parity
+transformation `(x, y) ↦ (−x, −y)` preserves the two-point, because `minkowskiInner (y−x) (y−x) =
+minkowskiInner (x−y) (x−y)`. Together with the boost this completes the full Lorentz group
+`O(1,3) = {reflection} × SO⁺(1,3)` at the two-point level. -/
+theorem minkowskiTwoPoint_reflectionInvariant (f : ℝ → ℝ) :
+    ∀ x y : Fin 4 → ℝ, minkowskiTwoPoint f (fun i => -x i) (fun i => -y i) = minkowskiTwoPoint f x y := by
+  intro x y
+  dsimp [minkowskiTwoPoint, minkowskiInner]
+  congr 1
+  ring
+
+/-- **The Minkowski distance two-point is fully Poincaré-covariant** — translation, Lorentz boost and
+space-reflection all leave it invariant (the full W1 at the two-point level). The only remaining step
+to the physical theory is the a→0 continuum limit connecting the lattice `twoPoint4`. -/
+theorem minkowskiTwoPoint_fullPoincare (f : ℝ → ℝ) :
+    (∀ x y t : Fin 4 → ℝ, minkowskiTwoPoint f (fun i => x i + t i) (fun i => y i + t i) = minkowskiTwoPoint f x y)
+      ∧ twoPoint_boostCovariant (fun x y => minkowskiTwoPoint f x y)
+      ∧ (∀ x y : Fin 4 → ℝ, minkowskiTwoPoint f (fun i => -x i) (fun i => -y i) = minkowskiTwoPoint f x y) := by
+  exact ⟨minkowskiTwoPoint_translationCovariant f, minkowskiTwoPoint_boostCovariant f,
+    minkowskiTwoPoint_reflectionInvariant f⟩
 
 /-! ## The Euclidean rotation (the continuum limit's rotational invariance) -/
 
@@ -495,6 +549,110 @@ theorem vacuumSimple_of_mixing {m : ℕ} [NeZero m] (T : Matrix (Fin m) (Fin m) 
     exact ⟨i, 0, hi⟩
   have hgap : hA.eigenvalues k < 1 := strict_gap_of_mixing T hpos hrow hsymm hA k hne
   linarith
+
+
+
+/-- **The field commutator is antisymmetric.** `[φ(x), φ(y)] = −[φ(y), φ(x)]` — the basic algebraic
+identity of the operator-valued field algebra. -/
+theorem fieldCommutator_antisymm {m : ℕ} (φ : (Fin 4 → ℝ) → (Fin m → ℝ) → (Fin m → ℝ) → ℝ)
+    (x y : Fin 4 → ℝ) :
+    fieldCommutator φ x y = -fieldCommutator φ y x := by
+  dsimp [fieldCommutator]
+  abel
+
+/-- **A field commutes with itself at coincident points** — `[φ(x), φ(x)] = 0`. The first rung of the
+operator-level W3: the field commutator vanishes at equal points (the `x = y` case of spacelike
+separation). -/
+theorem fieldCommutator_self_zero {m : ℕ} (φ : (Fin 4 → ℝ) → (Fin m → ℝ) → (Fin m → ℝ) → ℝ)
+    (x : Fin 4 → ℝ) :
+    fieldCommutator φ x x = 0 := by
+  dsimp [fieldCommutator]
+  abel
+
+
+
+
+/-- The standard basis vectors `Pi.single i 1` of `Fin m → ℝ` are orthonormal for `dotProduct`:
+`(Pi.single i 1) ⬝ᵥ (Pi.single j 1)` is the Kronecker delta `if i = j then 1 else 0`. -/
+lemma dotProduct_kronecker {m : ℕ} (i j : Fin m) :
+    (Pi.single i (1 : ℝ)) ⬝ᵥ (Pi.single j (1 : ℝ)) = if i = j then 1 else 0 := by
+  rw [single_dotProduct]
+  simp [Pi.single_apply]
+
+
+
+
+/-- The field matrix of a scalar (gauge-invariant) observable `φ x ψ ψ' = w x • (ψ ⬝ᵥ ψ')` is the
+diagonal matrix `diag (w x)` (`if i = j then w x else 0`). -/
+lemma fieldMatrix_of_scalar {m : ℕ} (w : (Fin 4 → ℝ) → ℝ) (x : Fin 4 → ℝ) :
+    fieldMatrix (fun (z : Fin 4 → ℝ) (ψ ψ' : Fin m → ℝ) => w z * (ψ ⬝ᵥ ψ')) x =
+      fun i j => if i = j then w x else 0 := by
+  ext i j
+  simp only [fieldMatrix, dotProduct]
+  by_cases hij : i = j
+  · subst j
+    rw [Fintype.sum_eq_single i]
+    · simp
+    · intro k hk
+      simp [hk]
+  · rw [Fintype.sum_eq_single i]
+    · simp [hij]
+    · intro k hk
+      simp [hk]
+
+/-- The product of two diagonal matrices is diagonal with the product of the entries:
+`∑ j, (if i=j then a else 0) • (if j=k then b else 0) = if i = k then a*b else 0`. -/
+lemma diagonal_mul_eq {m : ℕ} (a b : ℝ) (i k : Fin m) :
+    (∑ j : Fin m, (if i = j then a else 0) * (if j = k then b else 0)) = if i = k then a * b else 0 := by
+  by_cases hik : i = k
+  · subst k
+    rw [Fintype.sum_eq_single i]
+    · simp
+    · intro j hj
+      have hij : i ≠ j := Ne.symm hj
+      simp [hij]
+  · rw [Fintype.sum_eq_single i]
+    · simp [hik]
+    · intro j hj
+      have hij : i ≠ j := Ne.symm hj
+      simp [hij]
+
+/-- **W3 (spacelike commutativity) for the scalar (gauge-invariant) observable sector.** A field
+`φ x ψ ψ' = w x • (ψ ⬝ᵥ ψ')` that is a scalar multiple of the inner product — i.e. a gauge-invariant
+trace/Wilson observable — has a vanishing field commutator at *every* pair of points, hence in
+particular at spacelike-separated ones. This is the abelian sector of the operator-valued W3: the
+physical observables commute, so their field commutator is zero. -/
+theorem spacelikeCommute_of_scalar_field {m : ℕ} (w : (Fin 4 → ℝ) → ℝ) :
+    spacelikeCommute (m := m) (fun x (ψ ψ' : Fin m → ℝ) => w x * (ψ ⬝ᵥ ψ')) := by
+  intro x y _
+  dsimp [fieldCommutator]
+  rw [fieldMatrix_of_scalar w x, fieldMatrix_of_scalar w y]
+  ext i k
+  change ((∑ j : Fin m, (if i = j then w x else 0) * (if j = k then w y else 0)) -
+          (∑ j : Fin m, (if i = j then w y else 0) * (if j = k then w x else 0))) = 0
+  rw [diagonal_mul_eq (w x) (w y) i k, diagonal_mul_eq (w y) (w x) i k]
+  by_cases hik : i = k
+  · subst k
+    ring
+  · simp [hik]
+
+/-- **The operator-valued field algebra is genuinely non-abelian.** There is a field `φ` (at two
+different spacetime points) whose commutator does not vanish: at `x = 0` its matrix is the raising
+operator `E₀₁`, at `y = (1,0,0,0)` it is `E₁₀`, and `[E₀₁, E₁₀] = E₀₀ − E₁₁ ≠ 0`. So the full field
+algebra is non-commutative, unlike the scalar/gauge-invariant observables
+(`spacelikeCommute_of_scalar_field`) — the operator-level W3 is a genuine constraint, not vacuous. -/
+theorem field_algebra_nonabelian :
+    ∃ φ : (Fin 4 → ℝ) → (Fin 2 → ℝ) → (Fin 2 → ℝ) → ℝ,
+      ∃ x y : Fin 4 → ℝ, fieldCommutator φ x y ≠ 0 := by
+  let φ : (Fin 4 → ℝ) → (Fin 2 → ℝ) → (Fin 2 → ℝ) → ℝ :=
+    fun x ψ ψ' => if x 0 = 0 then ψ 0 * ψ' 1 else ψ 1 * ψ' 0
+  let x : Fin 4 → ℝ := 0
+  let y : Fin 4 → ℝ := fun i => if i = 0 then 1 else 0
+  refine ⟨φ, x, y, ?_⟩
+  intro h
+  have h00 : fieldCommutator φ x y 0 0 = 0 := congrFun (congrFun h 0) 0
+  norm_num [fieldCommutator, fieldMatrix, φ, x, y, Matrix.mul_apply, Matrix.sub_apply,
+    Fin.sum_univ_two] at h00
 
 /-! ## Collected residuals -/
 

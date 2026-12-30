@@ -665,6 +665,14 @@ lemma besselI_summable {x : ℝ} (hx : 0 ≤ x) : Summable (fun n : ℕ => besse
   · intro n
     exact besselI_le_exp_bound n hx
 
+/-- **The aliasing tail of the Bessel series vanishes.** The shifted tail `∑' n, besselI (n + N) x → 0`
+as `N → ∞` (`tendsto_sum_nat_add`, the tail of a summable series). This is the KEY step that makes the
+discrete Fourier coefficient `(Σⱼ exp(2β cos θⱼ)·cos θⱼ)/N` converge to `I₁(2β)` in the thermodynamic
+limit: the Jacobi–Anger aliasing terms (modes `n+1 ≥ N`) contribute at most this vanishing tail. -/
+theorem bessel_tail_tendsto_zero {x : ℝ} (hx : 0 ≤ x) :
+    Filter.Tendsto (fun N : ℕ => ∑' n : ℕ, besselI (n + N) x) Filter.atTop (nhds 0) := by
+  exact tendsto_sum_nat_add (fun n : ℕ => besselI n x)
+
 
 set_option maxHeartbeats 1600000 in
 /-- **Jacobi–Anger integral representation of `I₀`** (for `x ≥ 0`): `∫₀^π e^(x·cos θ) dθ = π·I₀(x)`. -/
@@ -1283,6 +1291,66 @@ theorem heat_kernel_spectral_identification (β : ℝ) (hβ : 0 < β) :
     (2 * Real.pi * besselI 1 (2 * β)) / (2 * Real.pi * besselI 0 (2 * β)) = besselI 1 (2 * β) / besselI 0 (2 * β) := by
   have hpos : 0 < besselI 0 (2 * β) := besselI_pos (by positivity : 0 < 2 * β)
   field_simp [hpos.ne']
+
+/-- **The continuum spectral ordering `I₀ > I₁`.** For `x > 0`, `I₁(x) < I₀(x)` — the top
+Bessel coefficient strictly exceeds the first excited one. Proof: the integral representation
+(`integral_exp_cos_eq_pi_mul_besselI_zero` + `besselI_one_eq_integral`) gives
+`I₀ − I₁ = (1/π)·∫₀^π e^{x·cos θ}(1 − cos θ) dθ`, and the integrand is pointwise bounded below by
+`e^{−x}(1 − cos θ)` (since `e^{x·cos θ} ≥ e^{−x}` for `cos θ ≥ −1`), whose integral is `e^{−x}·π > 0`.
+This is the continuum spectral-ordering input that makes the mass gap `1 − I₁/I₀ > 0` strict. -/
+theorem besselI_one_lt_zero {x : ℝ} (hx : 0 < x) : besselI 1 x < besselI 0 x := by
+  have hx0 : 0 ≤ x := le_of_lt hx
+  have hI0 : besselI 0 x = (1 / Real.pi) * ∫ θ in (0 : ℝ)..Real.pi, Real.exp (x * Real.cos θ) := by
+    rw [integral_exp_cos_eq_pi_mul_besselI_zero x hx0]
+    field_simp [ne_of_gt Real.pi_pos]
+  have hI1 := besselI_one_eq_integral x hx0
+  have hdiff : besselI 0 x - besselI 1 x =
+      (1 / Real.pi) * ∫ θ in (0 : ℝ)..Real.pi, Real.exp (x * Real.cos θ) * (1 - Real.cos θ) := by
+    rw [hI0, hI1]
+    rw [← mul_sub]
+    congr 1
+    rw [← intervalIntegral.integral_sub]
+    · apply intervalIntegral.integral_congr
+      intro θ hθ
+      ring_nf
+    · exact (Real.continuous_exp.comp (continuous_const.mul Real.continuous_cos)).intervalIntegrable 0 Real.pi
+    · exact ((Real.continuous_exp.comp (continuous_const.mul Real.continuous_cos)).mul Real.continuous_cos).intervalIntegrable 0 Real.pi
+  have hpos : 0 < ∫ θ in (0 : ℝ)..Real.pi, Real.exp (x * Real.cos θ) * (1 - Real.cos θ) := by
+    have hbound : ∀ θ, Real.exp (-x) * (1 - Real.cos θ) ≤ Real.exp (x * Real.cos θ) * (1 - Real.cos θ) := by
+      intro θ
+      have hle : Real.exp (-x) ≤ Real.exp (x * Real.cos θ) := by
+        exact Real.exp_le_exp.mpr (by
+          have hcos : -1 ≤ Real.cos θ := (abs_le.mp (Real.abs_cos_le_one θ)).1
+          nlinarith [hcos, hx0])
+      exact mul_le_mul_of_nonneg_right hle (sub_nonneg.mpr (Real.cos_le_one θ))
+    have hmono : (∫ θ in (0 : ℝ)..Real.pi, Real.exp (-x) * (1 - Real.cos θ))
+        ≤ ∫ θ in (0 : ℝ)..Real.pi, Real.exp (x * Real.cos θ) * (1 - Real.cos θ) := by
+      exact intervalIntegral.integral_mono_on (le_of_lt Real.pi_pos)
+        ((continuous_const.mul (continuous_const.sub Real.continuous_cos)).intervalIntegrable 0 Real.pi)
+        (((Real.continuous_exp.comp (continuous_const.mul Real.continuous_cos)).mul (continuous_const.sub Real.continuous_cos)).intervalIntegrable 0 Real.pi)
+        (fun θ hθ => hbound θ)
+    have hlow : ∫ θ in (0 : ℝ)..Real.pi, Real.exp (-x) * (1 - Real.cos θ) = Real.exp (-x) * Real.pi := by
+      rw [intervalIntegral.integral_const_mul]
+      have hsub : ∫ θ in (0 : ℝ)..Real.pi, (1 - Real.cos θ) = Real.pi := by
+        rw [intervalIntegral.integral_sub (continuous_const.intervalIntegrable 0 Real.pi) (Real.continuous_cos.intervalIntegrable 0 Real.pi)]
+        have hone : ∫ θ in (0 : ℝ)..Real.pi, (1 : ℝ) = Real.pi := by
+          rw [intervalIntegral.integral_const]
+          ring
+        have hcos : ∫ θ in (0 : ℝ)..Real.pi, Real.cos θ = 0 := by
+          rw [← Real.deriv_sin]
+          rw [intervalIntegral.integral_deriv_eq_sub (f := Real.sin) (fun θ hθ => Real.differentiable_sin.differentiableAt (x := θ)) (by
+            simpa [Real.deriv_sin] using Real.continuous_cos.intervalIntegrable 0 Real.pi)]
+          rw [Real.sin_pi, Real.sin_zero]
+          ring
+        rw [hone, hcos]
+        ring
+      rw [hsub]
+    have hpos' : 0 < Real.exp (-x) * Real.pi := mul_pos (Real.exp_pos _) Real.pi_pos
+    exact lt_of_lt_of_le hpos' (by rw [← hlow]; exact hmono)
+  have hpos'' : 0 < (1 / Real.pi) * ∫ θ in (0 : ℝ)..Real.pi, Real.exp (x * Real.cos θ) * (1 - Real.cos θ) :=
+    mul_pos (by positivity : 0 < 1 / Real.pi) hpos
+  rw [← hdiff] at hpos''
+  linarith
 
 /-- **The orthogonality-integral normalization → the clean I₁/I₀ ratio.** The trace observable
 `χ₁ = cos θ`'s reflected correlation against the heat kernel is `2π·I₁(2β)·cos θ`
