@@ -29,3 +29,22 @@ Timings are compiler only, not end-to-end enumeration comparisons. All model cer
 6. **Proof-carrying dispatcher**: choose representation/backend by measured workload; emit reproducible certificates, assumptions, evidence hash and fallback. Only promote through the integration ledger after independent replay. Keep failed experiments and boundaries.
 
 Priority: 1 then 2/3. Treat H as a candidate representation/discovery framework, not a claim to solve all black-box group or inverse problems. 
+
+## Pilot 2: recover coordinates from opaque group labels
+
+Code: scripts/h-reconstruction/experimental_opaque_compiler.py @ 618e29747a884856789baf9244d2c01108439076. Executed Python -O with pinned fetched H source. Exit 0.
+
+Unlike pilot 1, the solver receives only opaque random 192-bit token labels, equality/hash, multiplication, identity, uniform random sampling and the declared rank n. It receives no bit-coordinate map; the test harness uses a private injective token dictionary. Group premise: free class-two group on n involutions with elementary abelian centre W=Λ²V and V=F₂ⁿ, n≥2, commutator a∧b, d=n+n(n−1)/2. This is a narrow family (includes the actual 1024 quotient), not a universal black-box group algorithm.
+
+Proof: any nonzero a∈V has kernel span(a) under x↦a∧x. Start with noncommuting a,b; collect random samples x whose [a,x] is outside the explicitly maintained elementary abelian span. Once n−1 independent commutators are found, a and selected samples form a basis of V. Enumerate 2^n representatives, one per quotient vector, and test x²=1. Central multiplication does not change squares since W is central of exponent two. In the promised family the original involutions give an involution basis, so a greedy GF(2) basis of qualifying masks recovers n independent involutions. Their pair commutators are a basis of W because the wedge of a basis is a basis. Thus sending standard involutions/commutators to the recovered generators is an isomorphism, under the stated family premise. Verify the centrality and order relations with the original oracle. The learned operation is the normal form and encode evaluates words in the original labels. With bounded random-sample budget it may reject even a compatible oracle. Query work O(2^n+n³+sample budget), storage O(2^n), subexponential in d=Θ(n²), not polynomial in d. Arbitrary opaque-group recognition and large arbitrary-label reverse decoding remain open here.
+
+| Model | n | d | Multiplication queries during recovery | Random samples | Recovery seconds | Full product comparisons | Held-outs |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Actual H quotient | 4 | 10 | 148 | 4 | 0.0015 | 1048576 | 1024 |
+| Independent D8 via dihedral law | 2 | 3 | 24 | 2 | 0.0002 | 64 | 1024 |
+| Synthetic opaque | 8 | 36 | 1300 | 8 | 0.0088 | 0 | 1024 |
+| Synthetic opaque | 15 | 120 | 82679 | 15 | 2.2385 | 0 | 1024 |
+
+Small cases also have complete inverse label dictionaries and exact bijection. Actual H original marked word recovered through the new coordinates maps back to witness label 640. Negative control Q8 (same order as D8) rejected because involutions do not span quotient. Large cases have an exact forward isomorphism conditional on family premise and held-out product checks, not a general efficient reverse decoder. Timings from local fixture; no GAP executable in this environment, hence no GAP comparison yet. No Mac or production Sextant mutation. This is a structured group reconstruction using standard commutator/normal-form techniques; no literature novelty or speedup over efficient pc algorithms is claimed.
+
+Next stop: obtain a bank of independent central separating measurement channels, rather than try exponentially many central words. For known linear central observations, certify their rank, decode the commutator images to recover quotient bits, strip the recovered quotient representative, then recover central bits by GF(2) inversion. Require exact forward/reverse agreement and explicit kernel ambiguity when rank deficient. Compare to GAP pc coordinate routines on Mac. Only then consider transfer to existing H lift/detector machinery.
