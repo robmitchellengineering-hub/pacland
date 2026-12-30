@@ -1,0 +1,13 @@
+{
+  "method": "Complete degree-5 two-sided ideal of the reduced 7-generator presentation (full generator-multiplication closure to degree <=5), over F2",
+  "degree5_words": 16807,
+  "results": [
+    {"index": -1, "homogeneous_relation_rank": 9359, "quotient_dim": 7448},
+    {"index": 0,  "homogeneous_relation_rank": 9359, "quotient_dim": 7448},
+    {"index": 2,  "homogeneous_relation_rank": 9359, "quotient_dim": 7448},
+    {"index": 8,  "homogeneous_relation_rank": 9359, "quotient_dim": 7448},
+    {"index": 10, "homogeneous_relation_rank": 9359, "quotient_dim": 7448}
+  ],
+  "conclusion": "The degree-5 (class-5) homogeneous relation rank is IDENTICAL (9359) across all five presentations, quotient dim 7448. Extends class-4 (1063) to class-5; the presentations are isomorphic through degree 5.",
+  "H": "OPEN (Level C transporter witness still pending)"
+}

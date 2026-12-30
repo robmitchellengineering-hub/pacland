@@ -1,0 +1,58 @@
+{
+  "p": 101,
+  "M": [
+    [
+      80,
+      2,
+      60
+    ],
+    [
+      2,
+      0,
+      100
+    ],
+    [
+      99,
+      99,
+      1
+    ]
+  ],
+  "det": 4,
+  "L": [
+    [
+      1,
+      1,
+      100
+    ],
+    [
+      0,
+      1,
+      0
+    ],
+    [
+      1,
+      0,
+      0
+    ]
+  ],
+  "preimages": [
+    [
+      51,
+      31,
+      0
+    ],
+    [
+      0,
+      50,
+      50
+    ],
+    [
+      50,
+      20,
+      50
+    ]
+  ],
+  "preimageDet": 76,
+  "errors": 0,
+  "convention": "A(w)=alpha(w) wedge ell0; row M maps orientation coordinates to quotient functional coordinates. Preimages of three pairing quotient lines give intrinsic orientation lines. Scalars depend on chosen representatives."
+}

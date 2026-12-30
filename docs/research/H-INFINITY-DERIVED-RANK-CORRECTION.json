@@ -1,0 +1,1 @@
+{"p":101,"ranks":[6,8,8,12,8,12,12,14,8,12,12,14,12,14,14,27],"total":193,"previousBug":"x.h^y.h===h parsed as x.h^(y.h===h), not (x.h^y.h)===h; mixed grade rows invalidated prior rank.","scope":"Modular lower bounds only."}

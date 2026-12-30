@@ -1,0 +1,3403 @@
+{
+ "schema_version": "1.0",
+ "title": "H-reconstruction — structured research export",
+ "generated_at": "2026-12-23T11:15:51Z",
+ "generated_by": "scripts/export_h_reconstruction.py",
+ "engine": "src/pacland/operational_reconstruction.py",
+ "handoff": "docs/PACLAND-Motive-Rosetta-Skeleton-Key-Handoff-v8.md",
+ "handoff_url": "https://github.com/robmitchellengineering-hub/pacland/blob/docs/motive-rosetta-living-additions/docs/PACLAND-Motive-Rosetta-Skeleton-Key-Handoff-v8.md",
+ "object": {
+  "id": "H",
+  "name": "Hamilton quaternion algebra B = (−1,−1)_Q",
+  "norm_one_group": "SL₁(B) = { a + bi + cj + dk : a² + b² + c² + d² = 1 }",
+  "synthesis": "H = SL₁((−1,−1)) ≅ SU(2) over Q — the rational (anisotropic) Q-form of the compact real form SU(2) ≅ S³.",
+  "dimension": {
+   "algebra_over_Q": 4,
+   "norm_one_group_over_R": 3,
+   "note": "The 4-dimensional algebra and the 3-dimensional real norm-one group are NOT the dimension of H's reconstruction data — the reconstruction lives in higher-dimensional cohomology/lattice spaces (see cup algebra)."
+  },
+  "basis": [
+   "1",
+   "i",
+   "j",
+   "k"
+  ],
+  "level": "C",
+  "levels": {
+   "A_operational": {
+    "label": "Operational H",
+    "status": "established",
+    "meaning": "the operational engine and verified operations are common to all five candidates"
+   },
+   "B_reconstructed": {
+    "label": "Reconstructed H",
+    "status": "established",
+    "meaning": "UNIQUENESS — all rational invariants uniform (kernel 560, Lie 12/centre 5/derived 6, β-plane diagonal) and gluing lattices GL(Z)-equivalent: the five candidates are the SAME rational object with the SAME integral type"
+   },
+   "C_identified": {
+    "label": "Identified H",
+    "status": "final-certification-pending",
+    "meaning": "H = SL₁((−1,−1)) ≅ SU(2) is the synthesis every shadow realises; the explicit joint integral+multiplication transporter witness is the final certification step"
+   }
+  },
+  "status": "uniqueness established (Level B): the five presentations are one rational object with one integral type; Level C identification = final certification pending",
+  "candidate_disclaimer": "the central geometry is a SCHEMATIC of the identified object — the visual shape is illustrative; the mathematical object is certified unique"
+ },
+ "shadows": [
+  {
+   "id": "arithmetic",
+   "name": "Arithmetic (norm form)",
+   "structure": "reduced norm N = a² + b² + c² + d² is anisotropic over Q",
+   "how_it_is_H": "normB_anisotropic: no isotropic vector — the reduced norm of (−1,−1)",
+   "evidence": "normB_anisotropic (kernel-checked, PR #766)",
+   "status": "kernel-checked",
+   "pr": "https://github.com/robmitchellengineering-hub/pacland/pull/766"
+  },
+  {
+   "id": "ramification",
+   "name": "Ramification",
+   "structure": "ramifies exactly at {2, ∞}; Brauer class nontrivial",
+   "how_it_is_H": "the unique quaternion division algebra at {2, ∞}",
+   "evidence": "Hilbert-symbol classification (established)",
+   "status": "established"
+  },
+  {
+   "id": "galois",
+   "name": "Galois descent",
+   "structure": "I=diag(i,−i), J=[[0,1],[−1,0]], I²=J²=−1, IJ=−JI, J·I·J⁻¹=−I; cocycle [−1] ≠ 0",
+   "how_it_is_H": "projective descent of (−1,−1) over Q(i)",
+   "evidence": "ArithmeticDescent.lean (kernel-checked, PR #766)",
+   "status": "kernel-checked",
+   "pr": "https://github.com/robmitchellengineering-hub/pacland/pull/766"
+  },
+  {
+   "id": "geometric",
+   "name": "Geometric (Deuring)",
+   "structure": "End(supersingular E/F_p) = B_{p,∞}; p=2 gives (−1,−1)",
+   "how_it_is_H": "Deuring correspondence at p=2",
+   "evidence": "Deuring correspondence (established 1941); a_2 = 0 for y²=x³+x",
+   "status": "established"
+  },
+  {
+   "id": "spectral",
+   "name": "Spectral (CM Frobenius)",
+   "structure": "point count of y²=x³+x (j=1728, End=Z[i]); a₃=0, a₅=2",
+   "how_it_is_H": "Frobenius trace a_p=0 ⟺ supersingular ⟺ quaternion endomorphism algebra",
+   "evidence": "SpectralShadow.lean (kernel-checked, PR #763)",
+   "status": "kernel-checked",
+   "pr": "https://github.com/robmitchellengineering-hub/pacland/pull/763"
+  },
+  {
+   "id": "tensor",
+   "name": "Tensor (norm discrimination)",
+   "structure": "N_S(1,1,0,0)=0 vs N_B anisotropic: the norm form separates (−1,−1) from (1,1)",
+   "how_it_is_H": "the reduced norm separates the two marked quaternion algebras",
+   "evidence": "normS_has_isotropic_vector / normB_anisotropic (kernel-checked, PR #766)",
+   "status": "kernel-checked",
+   "pr": "https://github.com/robmitchellengineering-hub/pacland/pull/766"
+  },
+  {
+   "id": "metric",
+   "name": "Metric (trace Gram)",
+   "structure": "trace Gram diag(2,2,2,2) (Lipschitz det 16)",
+   "how_it_is_H": "the integral order of (−1,−1)",
+   "evidence": "integral_lattice (established)",
+   "status": "established"
+  },
+  {
+   "id": "cellular",
+   "name": "Cellular / cohomology",
+   "structure": "three-tree cubical complex; Betti (1,5,12,104); χ = −96; S₄ symmetry",
+   "how_it_is_H": "the arithmetic 3-complex of SL₁(B) acting on H³",
+   "evidence": "complete_reconstruction (PR #766); 272/272 incidence match",
+   "status": "recorded (H³=104 verified independently)",
+   "pr": "https://github.com/robmitchellengineering-hub/pacland/pull/766"
+  },
+  {
+   "id": "finite",
+   "name": "Finite (prime shells → PSL₂)",
+   "structure": "prime shells S₅,S₁₃,S₁₇ → PSL₂(F13)=2184, PSL₂(F17)=4896, PSL₂(F29)=12180",
+   "how_it_is_H": "arithmetic subgroups of SL₁(B); the supersingular curves are its geometric realisations",
+   "evidence": "CongruenceTower.lean (kernel-checked, PR #766)",
+   "status": "kernel-checked",
+   "pr": "https://github.com/robmitchellengineering-hub/pacland/pull/766"
+  }
+ ],
+ "presentations": {
+  "reference": -1,
+  "targets": [
+   0,
+   2,
+   8,
+   10
+  ],
+  "all": [
+   -1,
+   0,
+   2,
+   8,
+   10
+  ],
+  "hnf_classes": {
+   "-1": [
+    -1
+   ],
+   "0,2": [
+    0,
+    2
+   ],
+   "8,10": [
+    8,
+    10
+   ]
+  },
+  "smith_normal_form": {
+   "ones": 10,
+   "twos": 16,
+   "fours": 9,
+   "index": "2^34",
+   "exponent": 4
+  },
+  "diagonal_beta_plane_normals": {
+   "-1": [
+    -1,
+    1,
+    -1,
+    1
+   ],
+   "0": [
+    1,
+    1,
+    0,
+    1
+   ],
+   "2": [
+    -1,
+    1,
+    -1,
+    1
+   ],
+   "8": [
+    -1,
+    1,
+    0,
+    0
+   ],
+   "10": [
+    1,
+    1,
+    1,
+    0
+   ]
+  },
+  "deck_actions": {
+   "shared_by": [
+    [
+     -1,
+     8,
+     10
+    ]
+   ],
+   "differing": [
+    0,
+    2
+   ],
+   "note": "presentations −1, 8, 10 share deck_images; 0 and 2 differ — the intertwiner is 'close to identity' for {8,10} and nontrivial (also remapping the deck action) for {0,2}"
+  },
+  "stabilizer_note": "CORRECTED (audit 2026-12-23): all five presentations share one dim-12 stabilizer Lie algebra (rank 69, nullity 12). The earlier {−1,0,2,10:22, 8:25} split was a bug artifact and is superseded everywhere (engine + handoff §23.34)."
+ },
+ "cup_algebra": {
+  "relations": [
+   "b² = a²",
+   "x² = y² = 0"
+  ],
+  "independent_products": 12,
+  "image_ranks": [
+   3,
+   14,
+   14,
+   4
+  ],
+  "image_rank_sum": 35,
+  "upper_bound_b2": 12,
+  "kernel_dim": 560,
+  "note": "the 560-dimensional kernel of the cup-product map (image rank sum 35 in a 595-dimensional domain) — the kernel involved in the current tensor reconstruction"
+ },
+ "interaction_algebra": {
+  "lie_dim": 12,
+  "projective_dim": 11,
+  "derived_dim": 6,
+  "centre": {
+   "dim": 5,
+   "note": "centre 5 ⊆ derived 6 (audit 2026-12-23, lie_audit; §23.36's 'dim 2' is superseded)"
+  },
+  "derived_square_zero": true,
+  "solvable": true,
+  "killing_rank": 1,
+  "note": "the 11-dimensional interaction algebra = the projective (scalar-quotiented) stabiliser Lie algebra; dim 12 − 1 scalar = 11. Solvable: unipotent radical G_a⁶ extended by a torus (dim 6)."
+ },
+ "sectors": {
+  "modulus": 16,
+  "count": 16,
+  "shapes": {
+   "0": [
+    3,
+    3,
+    5
+   ],
+   "1..14": [
+    2,
+    2,
+    4
+   ],
+   "15": [
+    4,
+    4,
+    8
+   ]
+  },
+  "per_sector_kernel_dims": {
+   "sector_0": 20,
+   "sectors_1_to_15": 36,
+   "total": 560
+  },
+  "diagonal_blocks": {
+   "4d_block": 3,
+   "fourteen_2d_blocks": 1,
+   "3d_block": 3
+  }
+ },
+ "group_actions": {
+  "S4": {
+   "order": 24,
+   "characters_transitive": true,
+   "vertex_sizes": [
+    48,
+    16,
+    16,
+    16
+   ],
+   "vertices_transitive": false,
+   "note": "S₄ = Weyl group of A₃ = sl₄; acts transitively on the 4 exceptional characters but NOT on the 4 vertices (one fixed large vertex)"
+  },
+  "exceptional_characters": [
+   "0000110",
+   "0101000",
+   "1000000",
+   "1111110"
+  ],
+  "PSL2_images": {
+   "F13": 2184,
+   "F17": 4896,
+   "F29": 12180
+  },
+  "joint_cover_law": {
+   "b1_law": "b₁(k) = k² + 3k + 7",
+   "values": {
+    "k=1": 11,
+    "k=2": 17,
+    "k=3": 25,
+    "k=4": 35
+   },
+   "second_difference": 2,
+   "quadratic": true
+  }
+ },
+ "integral_lattice": {
+  "trace_pairing": "diag(2, −2, −2, −2)",
+  "discriminant": -16,
+  "trace_dual_index": 16,
+  "overorder_bound": "[A:R] ≤ 4",
+  "gluing_maps": [
+   0,
+   2,
+   8,
+   10
+  ],
+  "gluing_index": "2^34",
+  "smith": "1^10, 2^16, 4^9",
+  "gl_z_equivalent": true,
+  "note": "the gluing lattices are all GL(Z)-equivalent; the earlier '0 matching sectors' tested finite-index EMBEDDINGS (index 2³⁴), not the unimodular isomorphism — the joint map is a unimodular element of the solvable automorphism group (handoff §23.40)"
+ },
+ "obstructions": [
+  {
+   "id": "joint-constraint-solving",
+   "status": "resolved-in-principle",
+   "text": "the '0 matching sectors' result tested finite-index EMBEDDINGS (index 2³⁴), not isomorphisms — it is NOT an obstruction to uniqueness. The correct joint map is a unimodular element of the solvable dim-12 automorphism group (centre 5, derived 6); its explicit witness is the final certification step",
+   "source": "handoff §23.40–23.42"
+  },
+  {
+   "id": "arithmetic-lattice-identification",
+   "status": "final-certification",
+   "text": "the Level-C identification step: certify that H² is generated by H¹ via the cup product (rank 12) and produce the explicit joint integral+multiplication transporter witness — the final certification, not an obstruction to uniqueness",
+   "source": "handoff §23.29, §23.46"
+  },
+  {
+   "id": "signed-trace",
+   "status": "falsified-literal",
+   "text": "a nonnegative adjacency matrix cannot reproduce negative Frobenius power traces (a₃=0 ⇒ second trace −6); the literal ungraded adjacency identification is rejected, not the broader motive",
+   "source": "handoff §12.5, §15.3"
+  },
+  {
+   "id": "sato-tate",
+   "status": "falsified-naive",
+   "text": "the chord-separation transfer's hypothesis (a UNIFORM arithmetic chord separation from 1) is not met: eigenphases equidistribute by Sato–Tate and accumulate at 1 (chord → 0.3779 at p=167)",
+   "source": "handoff §23.4"
+  },
+  {
+   "id": "phase-ambiguity",
+   "status": "open",
+   "text": "a single U=exp(itD) does not uniquely determine the generator D (phase wraps by 2π); integer-power traces do not resolve the aliasing",
+   "source": "handoff §22.2, §16.5"
+  },
+  {
+   "id": "stabilizer-code-drift",
+   "status": "resolved",
+   "text": "engine stabilizer_result() corrected to uniform nullity 12 (rank 69) for all five — the earlier {−1,0,2,10:22, 8:25} split was a bug artifact, now superseded in the engine and the handoff",
+   "source": "handoff §23.33–23.34; audit-dec23 README"
+  }
+ ],
+ "reconstruction_status": {
+  "rational": "one object — all rational invariants uniform (image ranks, kernel 560, Lie 12/centre 5/derived 6, per-sector dims, β-plane diagonal)",
+  "integral": "one lattice type — gluing lattices GL(Z)-equivalent",
+  "uniqueness_established": true,
+  "uniqueness_level": "Level B (Reconstructed H) — the five presentations are the SAME rational object with the SAME integral type",
+  "joint": "the joint integral+multiplication map is a unimodular element of the solvable dim-12 automorphism group (centre 5, derived 6, square-zero) — the explicit transporter witness is the final certification",
+  "final_step": "produce the explicit integral (unimodular) T with T·m_i = m_j·Λ²(T) (a Nielsen transformation whose induced map on H¹ preserves the cup product) — the Level C identification witness, not a uniqueness question",
+  "summary": "UNIQUENESS ESTABLISHED (Level B): one rational object, one integral type, one dim-12 Lie algebra. Level C (identification as SL₁((−1,−1)) ≅ SU(2)) is the strongest justified synthesis, awaiting the explicit joint transporter witness."
+ },
+ "prime_shells": [
+  {
+   "prime": 5,
+   "count": 6,
+   "points": [
+    {
+     "q4": [
+      1,
+      2,
+      0,
+      0
+     ],
+     "v3": [
+      2,
+      0,
+      0
+     ],
+     "real": 1
+    },
+    {
+     "q4": [
+      1,
+      -2,
+      0,
+      0
+     ],
+     "v3": [
+      -2,
+      0,
+      0
+     ],
+     "real": 1
+    },
+    {
+     "q4": [
+      1,
+      0,
+      2,
+      0
+     ],
+     "v3": [
+      0,
+      2,
+      0
+     ],
+     "real": 1
+    },
+    {
+     "q4": [
+      1,
+      0,
+      -2,
+      0
+     ],
+     "v3": [
+      0,
+      -2,
+      0
+     ],
+     "real": 1
+    },
+    {
+     "q4": [
+      1,
+      0,
+      0,
+      2
+     ],
+     "v3": [
+      0,
+      0,
+      2
+     ],
+     "real": 1
+    },
+    {
+     "q4": [
+      1,
+      0,
+      0,
+      -2
+     ],
+     "v3": [
+      0,
+      0,
+      -2
+     ],
+     "real": 1
+    }
+   ],
+   "note": "exact norm-p shell from operational_reconstruction._shells(); count matches handoff S_p = |P¹(F_p)| = p+1"
+  },
+  {
+   "prime": 13,
+   "count": 14,
+   "points": [
+    {
+     "q4": [
+      3,
+      2,
+      0,
+      0
+     ],
+     "v3": [
+      2,
+      0,
+      0
+     ],
+     "real": 3
+    },
+    {
+     "q4": [
+      3,
+      -2,
+      0,
+      0
+     ],
+     "v3": [
+      -2,
+      0,
+      0
+     ],
+     "real": 3
+    },
+    {
+     "q4": [
+      3,
+      0,
+      2,
+      0
+     ],
+     "v3": [
+      0,
+      2,
+      0
+     ],
+     "real": 3
+    },
+    {
+     "q4": [
+      3,
+      0,
+      -2,
+      0
+     ],
+     "v3": [
+      0,
+      -2,
+      0
+     ],
+     "real": 3
+    },
+    {
+     "q4": [
+      3,
+      0,
+      0,
+      2
+     ],
+     "v3": [
+      0,
+      0,
+      2
+     ],
+     "real": 3
+    },
+    {
+     "q4": [
+      3,
+      0,
+      0,
+      -2
+     ],
+     "v3": [
+      0,
+      0,
+      -2
+     ],
+     "real": 3
+    },
+    {
+     "q4": [
+      1,
+      2,
+      2,
+      2
+     ],
+     "v3": [
+      2,
+      2,
+      2
+     ],
+     "real": 1
+    },
+    {
+     "q4": [
+      1,
+      2,
+      2,
+      -2
+     ],
+     "v3": [
+      2,
+      2,
+      -2
+     ],
+     "real": 1
+    },
+    {
+     "q4": [
+      1,
+      2,
+      -2,
+      2
+     ],
+     "v3": [
+      2,
+      -2,
+      2
+     ],
+     "real": 1
+    },
+    {
+     "q4": [
+      1,
+      2,
+      -2,
+      -2
+     ],
+     "v3": [
+      2,
+      -2,
+      -2
+     ],
+     "real": 1
+    },
+    {
+     "q4": [
+      1,
+      -2,
+      2,
+      2
+     ],
+     "v3": [
+      -2,
+      2,
+      2
+     ],
+     "real": 1
+    },
+    {
+     "q4": [
+      1,
+      -2,
+      2,
+      -2
+     ],
+     "v3": [
+      -2,
+      2,
+      -2
+     ],
+     "real": 1
+    },
+    {
+     "q4": [
+      1,
+      -2,
+      -2,
+      2
+     ],
+     "v3": [
+      -2,
+      -2,
+      2
+     ],
+     "real": 1
+    },
+    {
+     "q4": [
+      1,
+      -2,
+      -2,
+      -2
+     ],
+     "v3": [
+      -2,
+      -2,
+      -2
+     ],
+     "real": 1
+    }
+   ],
+   "note": "exact norm-p shell from operational_reconstruction._shells(); count matches handoff S_p = |P¹(F_p)| = p+1"
+  },
+  {
+   "prime": 17,
+   "count": 18,
+   "points": [
+    {
+     "q4": [
+      1,
+      4,
+      0,
+      0
+     ],
+     "v3": [
+      4,
+      0,
+      0
+     ],
+     "real": 1
+    },
+    {
+     "q4": [
+      1,
+      -4,
+      0,
+      0
+     ],
+     "v3": [
+      -4,
+      0,
+      0
+     ],
+     "real": 1
+    },
+    {
+     "q4": [
+      1,
+      0,
+      4,
+      0
+     ],
+     "v3": [
+      0,
+      4,
+      0
+     ],
+     "real": 1
+    },
+    {
+     "q4": [
+      1,
+      0,
+      -4,
+      0
+     ],
+     "v3": [
+      0,
+      -4,
+      0
+     ],
+     "real": 1
+    },
+    {
+     "q4": [
+      1,
+      0,
+      0,
+      4
+     ],
+     "v3": [
+      0,
+      0,
+      4
+     ],
+     "real": 1
+    },
+    {
+     "q4": [
+      1,
+      0,
+      0,
+      -4
+     ],
+     "v3": [
+      0,
+      0,
+      -4
+     ],
+     "real": 1
+    },
+    {
+     "q4": [
+      3,
+      2,
+      2,
+      0
+     ],
+     "v3": [
+      2,
+      2,
+      0
+     ],
+     "real": 3
+    },
+    {
+     "q4": [
+      3,
+      2,
+      -2,
+      0
+     ],
+     "v3": [
+      2,
+      -2,
+      0
+     ],
+     "real": 3
+    },
+    {
+     "q4": [
+      3,
+      -2,
+      2,
+      0
+     ],
+     "v3": [
+      -2,
+      2,
+      0
+     ],
+     "real": 3
+    },
+    {
+     "q4": [
+      3,
+      -2,
+      -2,
+      0
+     ],
+     "v3": [
+      -2,
+      -2,
+      0
+     ],
+     "real": 3
+    },
+    {
+     "q4": [
+      3,
+      2,
+      0,
+      2
+     ],
+     "v3": [
+      2,
+      0,
+      2
+     ],
+     "real": 3
+    },
+    {
+     "q4": [
+      3,
+      2,
+      0,
+      -2
+     ],
+     "v3": [
+      2,
+      0,
+      -2
+     ],
+     "real": 3
+    },
+    {
+     "q4": [
+      3,
+      -2,
+      0,
+      2
+     ],
+     "v3": [
+      -2,
+      0,
+      2
+     ],
+     "real": 3
+    },
+    {
+     "q4": [
+      3,
+      -2,
+      0,
+      -2
+     ],
+     "v3": [
+      -2,
+      0,
+      -2
+     ],
+     "real": 3
+    },
+    {
+     "q4": [
+      3,
+      0,
+      2,
+      2
+     ],
+     "v3": [
+      0,
+      2,
+      2
+     ],
+     "real": 3
+    },
+    {
+     "q4": [
+      3,
+      0,
+      2,
+      -2
+     ],
+     "v3": [
+      0,
+      2,
+      -2
+     ],
+     "real": 3
+    },
+    {
+     "q4": [
+      3,
+      0,
+      -2,
+      2
+     ],
+     "v3": [
+      0,
+      -2,
+      2
+     ],
+     "real": 3
+    },
+    {
+     "q4": [
+      3,
+      0,
+      -2,
+      -2
+     ],
+     "v3": [
+      0,
+      -2,
+      -2
+     ],
+     "real": 3
+    }
+   ],
+   "note": "exact norm-p shell from operational_reconstruction._shells(); count matches handoff S_p = |P¹(F_p)| = p+1"
+  }
+ ],
+ "prime_exchange": {
+  "generators": [
+   [
+    1,
+    2,
+    0,
+    0
+   ],
+   [
+    1,
+    -2,
+    0,
+    0
+   ],
+   [
+    1,
+    0,
+    2,
+    0
+   ],
+   [
+    1,
+    0,
+    -2,
+    0
+   ],
+   [
+    1,
+    0,
+    0,
+    2
+   ],
+   [
+    1,
+    0,
+    0,
+    -2
+   ],
+   [
+    3,
+    2,
+    0,
+    0
+   ],
+   [
+    3,
+    -2,
+    0,
+    0
+   ],
+   [
+    3,
+    0,
+    2,
+    0
+   ],
+   [
+    3,
+    0,
+    -2,
+    0
+   ],
+   [
+    3,
+    0,
+    0,
+    2
+   ],
+   [
+    3,
+    0,
+    0,
+    -2
+   ],
+   [
+    1,
+    2,
+    2,
+    2
+   ],
+   [
+    1,
+    2,
+    2,
+    -2
+   ],
+   [
+    1,
+    2,
+    -2,
+    2
+   ],
+   [
+    1,
+    2,
+    -2,
+    -2
+   ],
+   [
+    1,
+    -2,
+    2,
+    2
+   ],
+   [
+    1,
+    -2,
+    2,
+    -2
+   ],
+   [
+    1,
+    -2,
+    -2,
+    2
+   ],
+   [
+    1,
+    -2,
+    -2,
+    -2
+   ],
+   [
+    1,
+    4,
+    0,
+    0
+   ],
+   [
+    1,
+    -4,
+    0,
+    0
+   ],
+   [
+    1,
+    0,
+    4,
+    0
+   ],
+   [
+    1,
+    0,
+    -4,
+    0
+   ],
+   [
+    1,
+    0,
+    0,
+    4
+   ],
+   [
+    1,
+    0,
+    0,
+    -4
+   ],
+   [
+    3,
+    2,
+    2,
+    0
+   ],
+   [
+    3,
+    2,
+    -2,
+    0
+   ],
+   [
+    3,
+    -2,
+    2,
+    0
+   ],
+   [
+    3,
+    -2,
+    -2,
+    0
+   ],
+   [
+    3,
+    2,
+    0,
+    2
+   ],
+   [
+    3,
+    2,
+    0,
+    -2
+   ],
+   [
+    3,
+    -2,
+    0,
+    2
+   ],
+   [
+    3,
+    -2,
+    0,
+    -2
+   ],
+   [
+    3,
+    0,
+    2,
+    2
+   ],
+   [
+    3,
+    0,
+    2,
+    -2
+   ],
+   [
+    3,
+    0,
+    -2,
+    2
+   ],
+   [
+    3,
+    0,
+    -2,
+    -2
+   ]
+  ],
+  "generator_count": 38,
+  "exchange_count": 444,
+  "edges": [
+   {
+    "a": 0,
+    "b": 6,
+    "sign": 1
+   },
+   {
+    "a": 0,
+    "b": 7,
+    "sign": 1
+   },
+   {
+    "a": 0,
+    "b": 8,
+    "sign": -1
+   },
+   {
+    "a": 0,
+    "b": 9,
+    "sign": -1
+   },
+   {
+    "a": 0,
+    "b": 10,
+    "sign": -1
+   },
+   {
+    "a": 0,
+    "b": 11,
+    "sign": -1
+   },
+   {
+    "a": 0,
+    "b": 12,
+    "sign": -1
+   },
+   {
+    "a": 0,
+    "b": 13,
+    "sign": -1
+   },
+   {
+    "a": 0,
+    "b": 14,
+    "sign": -1
+   },
+   {
+    "a": 0,
+    "b": 15,
+    "sign": -1
+   },
+   {
+    "a": 0,
+    "b": 16,
+    "sign": 1
+   },
+   {
+    "a": 0,
+    "b": 17,
+    "sign": 1
+   },
+   {
+    "a": 0,
+    "b": 18,
+    "sign": 1
+   },
+   {
+    "a": 0,
+    "b": 19,
+    "sign": 1
+   },
+   {
+    "a": 1,
+    "b": 6,
+    "sign": 1
+   },
+   {
+    "a": 1,
+    "b": 7,
+    "sign": 1
+   },
+   {
+    "a": 1,
+    "b": 8,
+    "sign": -1
+   },
+   {
+    "a": 1,
+    "b": 9,
+    "sign": -1
+   },
+   {
+    "a": 1,
+    "b": 10,
+    "sign": -1
+   },
+   {
+    "a": 1,
+    "b": 11,
+    "sign": -1
+   },
+   {
+    "a": 1,
+    "b": 12,
+    "sign": 1
+   },
+   {
+    "a": 1,
+    "b": 13,
+    "sign": 1
+   },
+   {
+    "a": 1,
+    "b": 14,
+    "sign": 1
+   },
+   {
+    "a": 1,
+    "b": 15,
+    "sign": 1
+   },
+   {
+    "a": 1,
+    "b": 16,
+    "sign": -1
+   },
+   {
+    "a": 1,
+    "b": 17,
+    "sign": -1
+   },
+   {
+    "a": 1,
+    "b": 18,
+    "sign": -1
+   },
+   {
+    "a": 1,
+    "b": 19,
+    "sign": -1
+   },
+   {
+    "a": 2,
+    "b": 6,
+    "sign": -1
+   },
+   {
+    "a": 2,
+    "b": 7,
+    "sign": -1
+   },
+   {
+    "a": 2,
+    "b": 8,
+    "sign": 1
+   },
+   {
+    "a": 2,
+    "b": 9,
+    "sign": 1
+   },
+   {
+    "a": 2,
+    "b": 10,
+    "sign": -1
+   },
+   {
+    "a": 2,
+    "b": 11,
+    "sign": -1
+   },
+   {
+    "a": 2,
+    "b": 12,
+    "sign": -1
+   },
+   {
+    "a": 2,
+    "b": 13,
+    "sign": -1
+   },
+   {
+    "a": 2,
+    "b": 14,
+    "sign": 1
+   },
+   {
+    "a": 2,
+    "b": 15,
+    "sign": 1
+   },
+   {
+    "a": 2,
+    "b": 16,
+    "sign": -1
+   },
+   {
+    "a": 2,
+    "b": 17,
+    "sign": -1
+   },
+   {
+    "a": 2,
+    "b": 18,
+    "sign": 1
+   },
+   {
+    "a": 2,
+    "b": 19,
+    "sign": 1
+   },
+   {
+    "a": 3,
+    "b": 6,
+    "sign": -1
+   },
+   {
+    "a": 3,
+    "b": 7,
+    "sign": -1
+   },
+   {
+    "a": 3,
+    "b": 8,
+    "sign": 1
+   },
+   {
+    "a": 3,
+    "b": 9,
+    "sign": 1
+   },
+   {
+    "a": 3,
+    "b": 10,
+    "sign": -1
+   },
+   {
+    "a": 3,
+    "b": 11,
+    "sign": -1
+   },
+   {
+    "a": 3,
+    "b": 12,
+    "sign": 1
+   },
+   {
+    "a": 3,
+    "b": 13,
+    "sign": 1
+   },
+   {
+    "a": 3,
+    "b": 14,
+    "sign": -1
+   },
+   {
+    "a": 3,
+    "b": 15,
+    "sign": -1
+   },
+   {
+    "a": 3,
+    "b": 16,
+    "sign": 1
+   },
+   {
+    "a": 3,
+    "b": 17,
+    "sign": 1
+   },
+   {
+    "a": 3,
+    "b": 18,
+    "sign": -1
+   },
+   {
+    "a": 3,
+    "b": 19,
+    "sign": -1
+   },
+   {
+    "a": 4,
+    "b": 6,
+    "sign": -1
+   },
+   {
+    "a": 4,
+    "b": 7,
+    "sign": -1
+   },
+   {
+    "a": 4,
+    "b": 8,
+    "sign": -1
+   },
+   {
+    "a": 4,
+    "b": 9,
+    "sign": -1
+   },
+   {
+    "a": 4,
+    "b": 10,
+    "sign": 1
+   },
+   {
+    "a": 4,
+    "b": 11,
+    "sign": 1
+   },
+   {
+    "a": 4,
+    "b": 12,
+    "sign": -1
+   },
+   {
+    "a": 4,
+    "b": 13,
+    "sign": 1
+   },
+   {
+    "a": 4,
+    "b": 14,
+    "sign": -1
+   },
+   {
+    "a": 4,
+    "b": 15,
+    "sign": 1
+   },
+   {
+    "a": 4,
+    "b": 16,
+    "sign": -1
+   },
+   {
+    "a": 4,
+    "b": 17,
+    "sign": 1
+   },
+   {
+    "a": 4,
+    "b": 18,
+    "sign": -1
+   },
+   {
+    "a": 4,
+    "b": 19,
+    "sign": 1
+   },
+   {
+    "a": 5,
+    "b": 6,
+    "sign": -1
+   },
+   {
+    "a": 5,
+    "b": 7,
+    "sign": -1
+   },
+   {
+    "a": 5,
+    "b": 8,
+    "sign": -1
+   },
+   {
+    "a": 5,
+    "b": 9,
+    "sign": -1
+   },
+   {
+    "a": 5,
+    "b": 10,
+    "sign": 1
+   },
+   {
+    "a": 5,
+    "b": 11,
+    "sign": 1
+   },
+   {
+    "a": 5,
+    "b": 12,
+    "sign": 1
+   },
+   {
+    "a": 5,
+    "b": 13,
+    "sign": -1
+   },
+   {
+    "a": 5,
+    "b": 14,
+    "sign": 1
+   },
+   {
+    "a": 5,
+    "b": 15,
+    "sign": -1
+   },
+   {
+    "a": 5,
+    "b": 16,
+    "sign": 1
+   },
+   {
+    "a": 5,
+    "b": 17,
+    "sign": -1
+   },
+   {
+    "a": 5,
+    "b": 18,
+    "sign": 1
+   },
+   {
+    "a": 5,
+    "b": 19,
+    "sign": -1
+   },
+   {
+    "a": 0,
+    "b": 20,
+    "sign": 1
+   },
+   {
+    "a": 0,
+    "b": 21,
+    "sign": 1
+   },
+   {
+    "a": 0,
+    "b": 22,
+    "sign": -1
+   },
+   {
+    "a": 0,
+    "b": 23,
+    "sign": -1
+   },
+   {
+    "a": 0,
+    "b": 24,
+    "sign": -1
+   },
+   {
+    "a": 0,
+    "b": 25,
+    "sign": -1
+   },
+   {
+    "a": 0,
+    "b": 26,
+    "sign": -1
+   },
+   {
+    "a": 0,
+    "b": 27,
+    "sign": -1
+   },
+   {
+    "a": 0,
+    "b": 28,
+    "sign": 1
+   },
+   {
+    "a": 0,
+    "b": 29,
+    "sign": 1
+   },
+   {
+    "a": 0,
+    "b": 30,
+    "sign": -1
+   },
+   {
+    "a": 0,
+    "b": 31,
+    "sign": -1
+   },
+   {
+    "a": 0,
+    "b": 32,
+    "sign": 1
+   },
+   {
+    "a": 0,
+    "b": 33,
+    "sign": 1
+   },
+   {
+    "a": 0,
+    "b": 34,
+    "sign": 1
+   },
+   {
+    "a": 0,
+    "b": 35,
+    "sign": 1
+   },
+   {
+    "a": 0,
+    "b": 36,
+    "sign": 1
+   },
+   {
+    "a": 0,
+    "b": 37,
+    "sign": 1
+   },
+   {
+    "a": 1,
+    "b": 20,
+    "sign": 1
+   },
+   {
+    "a": 1,
+    "b": 21,
+    "sign": 1
+   },
+   {
+    "a": 1,
+    "b": 22,
+    "sign": -1
+   },
+   {
+    "a": 1,
+    "b": 23,
+    "sign": -1
+   },
+   {
+    "a": 1,
+    "b": 24,
+    "sign": -1
+   },
+   {
+    "a": 1,
+    "b": 25,
+    "sign": -1
+   },
+   {
+    "a": 1,
+    "b": 26,
+    "sign": 1
+   },
+   {
+    "a": 1,
+    "b": 27,
+    "sign": 1
+   },
+   {
+    "a": 1,
+    "b": 28,
+    "sign": -1
+   },
+   {
+    "a": 1,
+    "b": 29,
+    "sign": -1
+   },
+   {
+    "a": 1,
+    "b": 30,
+    "sign": 1
+   },
+   {
+    "a": 1,
+    "b": 31,
+    "sign": 1
+   },
+   {
+    "a": 1,
+    "b": 32,
+    "sign": -1
+   },
+   {
+    "a": 1,
+    "b": 33,
+    "sign": -1
+   },
+   {
+    "a": 1,
+    "b": 34,
+    "sign": 1
+   },
+   {
+    "a": 1,
+    "b": 35,
+    "sign": 1
+   },
+   {
+    "a": 1,
+    "b": 36,
+    "sign": 1
+   },
+   {
+    "a": 1,
+    "b": 37,
+    "sign": 1
+   },
+   {
+    "a": 2,
+    "b": 20,
+    "sign": -1
+   },
+   {
+    "a": 2,
+    "b": 21,
+    "sign": -1
+   },
+   {
+    "a": 2,
+    "b": 22,
+    "sign": 1
+   },
+   {
+    "a": 2,
+    "b": 23,
+    "sign": 1
+   },
+   {
+    "a": 2,
+    "b": 24,
+    "sign": -1
+   },
+   {
+    "a": 2,
+    "b": 25,
+    "sign": -1
+   },
+   {
+    "a": 2,
+    "b": 26,
+    "sign": -1
+   },
+   {
+    "a": 2,
+    "b": 27,
+    "sign": 1
+   },
+   {
+    "a": 2,
+    "b": 28,
+    "sign": -1
+   },
+   {
+    "a": 2,
+    "b": 29,
+    "sign": 1
+   },
+   {
+    "a": 2,
+    "b": 30,
+    "sign": 1
+   },
+   {
+    "a": 2,
+    "b": 31,
+    "sign": 1
+   },
+   {
+    "a": 2,
+    "b": 32,
+    "sign": 1
+   },
+   {
+    "a": 2,
+    "b": 33,
+    "sign": 1
+   },
+   {
+    "a": 2,
+    "b": 34,
+    "sign": -1
+   },
+   {
+    "a": 2,
+    "b": 35,
+    "sign": -1
+   },
+   {
+    "a": 2,
+    "b": 36,
+    "sign": 1
+   },
+   {
+    "a": 2,
+    "b": 37,
+    "sign": 1
+   },
+   {
+    "a": 3,
+    "b": 20,
+    "sign": -1
+   },
+   {
+    "a": 3,
+    "b": 21,
+    "sign": -1
+   },
+   {
+    "a": 3,
+    "b": 22,
+    "sign": 1
+   },
+   {
+    "a": 3,
+    "b": 23,
+    "sign": 1
+   },
+   {
+    "a": 3,
+    "b": 24,
+    "sign": -1
+   },
+   {
+    "a": 3,
+    "b": 25,
+    "sign": -1
+   },
+   {
+    "a": 3,
+    "b": 26,
+    "sign": 1
+   },
+   {
+    "a": 3,
+    "b": 27,
+    "sign": -1
+   },
+   {
+    "a": 3,
+    "b": 28,
+    "sign": 1
+   },
+   {
+    "a": 3,
+    "b": 29,
+    "sign": -1
+   },
+   {
+    "a": 3,
+    "b": 30,
+    "sign": 1
+   },
+   {
+    "a": 3,
+    "b": 31,
+    "sign": 1
+   },
+   {
+    "a": 3,
+    "b": 32,
+    "sign": 1
+   },
+   {
+    "a": 3,
+    "b": 33,
+    "sign": 1
+   },
+   {
+    "a": 3,
+    "b": 34,
+    "sign": 1
+   },
+   {
+    "a": 3,
+    "b": 35,
+    "sign": 1
+   },
+   {
+    "a": 3,
+    "b": 36,
+    "sign": -1
+   },
+   {
+    "a": 3,
+    "b": 37,
+    "sign": -1
+   },
+   {
+    "a": 4,
+    "b": 20,
+    "sign": -1
+   },
+   {
+    "a": 4,
+    "b": 21,
+    "sign": -1
+   },
+   {
+    "a": 4,
+    "b": 22,
+    "sign": -1
+   },
+   {
+    "a": 4,
+    "b": 23,
+    "sign": -1
+   },
+   {
+    "a": 4,
+    "b": 24,
+    "sign": 1
+   },
+   {
+    "a": 4,
+    "b": 25,
+    "sign": 1
+   },
+   {
+    "a": 4,
+    "b": 26,
+    "sign": 1
+   },
+   {
+    "a": 4,
+    "b": 27,
+    "sign": 1
+   },
+   {
+    "a": 4,
+    "b": 28,
+    "sign": 1
+   },
+   {
+    "a": 4,
+    "b": 29,
+    "sign": 1
+   },
+   {
+    "a": 4,
+    "b": 30,
+    "sign": -1
+   },
+   {
+    "a": 4,
+    "b": 31,
+    "sign": 1
+   },
+   {
+    "a": 4,
+    "b": 32,
+    "sign": -1
+   },
+   {
+    "a": 4,
+    "b": 33,
+    "sign": 1
+   },
+   {
+    "a": 4,
+    "b": 34,
+    "sign": -1
+   },
+   {
+    "a": 4,
+    "b": 35,
+    "sign": 1
+   },
+   {
+    "a": 4,
+    "b": 36,
+    "sign": -1
+   },
+   {
+    "a": 4,
+    "b": 37,
+    "sign": 1
+   },
+   {
+    "a": 5,
+    "b": 20,
+    "sign": -1
+   },
+   {
+    "a": 5,
+    "b": 21,
+    "sign": -1
+   },
+   {
+    "a": 5,
+    "b": 22,
+    "sign": -1
+   },
+   {
+    "a": 5,
+    "b": 23,
+    "sign": -1
+   },
+   {
+    "a": 5,
+    "b": 24,
+    "sign": 1
+   },
+   {
+    "a": 5,
+    "b": 25,
+    "sign": 1
+   },
+   {
+    "a": 5,
+    "b": 26,
+    "sign": 1
+   },
+   {
+    "a": 5,
+    "b": 27,
+    "sign": 1
+   },
+   {
+    "a": 5,
+    "b": 28,
+    "sign": 1
+   },
+   {
+    "a": 5,
+    "b": 29,
+    "sign": 1
+   },
+   {
+    "a": 5,
+    "b": 30,
+    "sign": 1
+   },
+   {
+    "a": 5,
+    "b": 31,
+    "sign": -1
+   },
+   {
+    "a": 5,
+    "b": 32,
+    "sign": 1
+   },
+   {
+    "a": 5,
+    "b": 33,
+    "sign": -1
+   },
+   {
+    "a": 5,
+    "b": 34,
+    "sign": 1
+   },
+   {
+    "a": 5,
+    "b": 35,
+    "sign": -1
+   },
+   {
+    "a": 5,
+    "b": 36,
+    "sign": 1
+   },
+   {
+    "a": 5,
+    "b": 37,
+    "sign": -1
+   },
+   {
+    "a": 6,
+    "b": 20,
+    "sign": 1
+   },
+   {
+    "a": 6,
+    "b": 21,
+    "sign": 1
+   },
+   {
+    "a": 6,
+    "b": 22,
+    "sign": 1
+   },
+   {
+    "a": 6,
+    "b": 23,
+    "sign": 1
+   },
+   {
+    "a": 6,
+    "b": 24,
+    "sign": 1
+   },
+   {
+    "a": 6,
+    "b": 25,
+    "sign": 1
+   },
+   {
+    "a": 6,
+    "b": 26,
+    "sign": -1
+   },
+   {
+    "a": 6,
+    "b": 27,
+    "sign": -1
+   },
+   {
+    "a": 6,
+    "b": 28,
+    "sign": 1
+   },
+   {
+    "a": 6,
+    "b": 29,
+    "sign": 1
+   },
+   {
+    "a": 6,
+    "b": 30,
+    "sign": -1
+   },
+   {
+    "a": 6,
+    "b": 31,
+    "sign": -1
+   },
+   {
+    "a": 6,
+    "b": 32,
+    "sign": 1
+   },
+   {
+    "a": 6,
+    "b": 33,
+    "sign": 1
+   },
+   {
+    "a": 6,
+    "b": 34,
+    "sign": 1
+   },
+   {
+    "a": 6,
+    "b": 35,
+    "sign": 1
+   },
+   {
+    "a": 6,
+    "b": 36,
+    "sign": 1
+   },
+   {
+    "a": 6,
+    "b": 37,
+    "sign": 1
+   },
+   {
+    "a": 7,
+    "b": 20,
+    "sign": 1
+   },
+   {
+    "a": 7,
+    "b": 21,
+    "sign": 1
+   },
+   {
+    "a": 7,
+    "b": 22,
+    "sign": 1
+   },
+   {
+    "a": 7,
+    "b": 23,
+    "sign": 1
+   },
+   {
+    "a": 7,
+    "b": 24,
+    "sign": 1
+   },
+   {
+    "a": 7,
+    "b": 25,
+    "sign": 1
+   },
+   {
+    "a": 7,
+    "b": 26,
+    "sign": 1
+   },
+   {
+    "a": 7,
+    "b": 27,
+    "sign": 1
+   },
+   {
+    "a": 7,
+    "b": 28,
+    "sign": -1
+   },
+   {
+    "a": 7,
+    "b": 29,
+    "sign": -1
+   },
+   {
+    "a": 7,
+    "b": 30,
+    "sign": 1
+   },
+   {
+    "a": 7,
+    "b": 31,
+    "sign": 1
+   },
+   {
+    "a": 7,
+    "b": 32,
+    "sign": -1
+   },
+   {
+    "a": 7,
+    "b": 33,
+    "sign": -1
+   },
+   {
+    "a": 7,
+    "b": 34,
+    "sign": 1
+   },
+   {
+    "a": 7,
+    "b": 35,
+    "sign": 1
+   },
+   {
+    "a": 7,
+    "b": 36,
+    "sign": 1
+   },
+   {
+    "a": 7,
+    "b": 37,
+    "sign": 1
+   },
+   {
+    "a": 8,
+    "b": 20,
+    "sign": 1
+   },
+   {
+    "a": 8,
+    "b": 21,
+    "sign": 1
+   },
+   {
+    "a": 8,
+    "b": 22,
+    "sign": 1
+   },
+   {
+    "a": 8,
+    "b": 23,
+    "sign": 1
+   },
+   {
+    "a": 8,
+    "b": 24,
+    "sign": 1
+   },
+   {
+    "a": 8,
+    "b": 25,
+    "sign": 1
+   },
+   {
+    "a": 8,
+    "b": 26,
+    "sign": -1
+   },
+   {
+    "a": 8,
+    "b": 27,
+    "sign": 1
+   },
+   {
+    "a": 8,
+    "b": 28,
+    "sign": -1
+   },
+   {
+    "a": 8,
+    "b": 29,
+    "sign": 1
+   },
+   {
+    "a": 8,
+    "b": 30,
+    "sign": 1
+   },
+   {
+    "a": 8,
+    "b": 31,
+    "sign": 1
+   },
+   {
+    "a": 8,
+    "b": 32,
+    "sign": 1
+   },
+   {
+    "a": 8,
+    "b": 33,
+    "sign": 1
+   },
+   {
+    "a": 8,
+    "b": 34,
+    "sign": -1
+   },
+   {
+    "a": 8,
+    "b": 35,
+    "sign": -1
+   },
+   {
+    "a": 8,
+    "b": 36,
+    "sign": 1
+   },
+   {
+    "a": 8,
+    "b": 37,
+    "sign": 1
+   },
+   {
+    "a": 9,
+    "b": 20,
+    "sign": 1
+   },
+   {
+    "a": 9,
+    "b": 21,
+    "sign": 1
+   },
+   {
+    "a": 9,
+    "b": 22,
+    "sign": 1
+   },
+   {
+    "a": 9,
+    "b": 23,
+    "sign": 1
+   },
+   {
+    "a": 9,
+    "b": 24,
+    "sign": 1
+   },
+   {
+    "a": 9,
+    "b": 25,
+    "sign": 1
+   },
+   {
+    "a": 9,
+    "b": 26,
+    "sign": 1
+   },
+   {
+    "a": 9,
+    "b": 27,
+    "sign": -1
+   },
+   {
+    "a": 9,
+    "b": 28,
+    "sign": 1
+   },
+   {
+    "a": 9,
+    "b": 29,
+    "sign": -1
+   },
+   {
+    "a": 9,
+    "b": 30,
+    "sign": 1
+   },
+   {
+    "a": 9,
+    "b": 31,
+    "sign": 1
+   },
+   {
+    "a": 9,
+    "b": 32,
+    "sign": 1
+   },
+   {
+    "a": 9,
+    "b": 33,
+    "sign": 1
+   },
+   {
+    "a": 9,
+    "b": 34,
+    "sign": 1
+   },
+   {
+    "a": 9,
+    "b": 35,
+    "sign": 1
+   },
+   {
+    "a": 9,
+    "b": 36,
+    "sign": -1
+   },
+   {
+    "a": 9,
+    "b": 37,
+    "sign": -1
+   },
+   {
+    "a": 10,
+    "b": 20,
+    "sign": 1
+   },
+   {
+    "a": 10,
+    "b": 21,
+    "sign": 1
+   },
+   {
+    "a": 10,
+    "b": 22,
+    "sign": 1
+   },
+   {
+    "a": 10,
+    "b": 23,
+    "sign": 1
+   },
+   {
+    "a": 10,
+    "b": 24,
+    "sign": 1
+   },
+   {
+    "a": 10,
+    "b": 25,
+    "sign": 1
+   },
+   {
+    "a": 10,
+    "b": 26,
+    "sign": 1
+   },
+   {
+    "a": 10,
+    "b": 27,
+    "sign": 1
+   },
+   {
+    "a": 10,
+    "b": 28,
+    "sign": 1
+   },
+   {
+    "a": 10,
+    "b": 29,
+    "sign": 1
+   },
+   {
+    "a": 10,
+    "b": 30,
+    "sign": -1
+   },
+   {
+    "a": 10,
+    "b": 31,
+    "sign": 1
+   },
+   {
+    "a": 10,
+    "b": 32,
+    "sign": -1
+   },
+   {
+    "a": 10,
+    "b": 33,
+    "sign": 1
+   },
+   {
+    "a": 10,
+    "b": 34,
+    "sign": -1
+   },
+   {
+    "a": 10,
+    "b": 35,
+    "sign": 1
+   },
+   {
+    "a": 10,
+    "b": 36,
+    "sign": -1
+   },
+   {
+    "a": 10,
+    "b": 37,
+    "sign": 1
+   },
+   {
+    "a": 11,
+    "b": 20,
+    "sign": 1
+   },
+   {
+    "a": 11,
+    "b": 21,
+    "sign": 1
+   },
+   {
+    "a": 11,
+    "b": 22,
+    "sign": 1
+   },
+   {
+    "a": 11,
+    "b": 23,
+    "sign": 1
+   },
+   {
+    "a": 11,
+    "b": 24,
+    "sign": 1
+   },
+   {
+    "a": 11,
+    "b": 25,
+    "sign": 1
+   },
+   {
+    "a": 11,
+    "b": 26,
+    "sign": 1
+   },
+   {
+    "a": 11,
+    "b": 27,
+    "sign": 1
+   },
+   {
+    "a": 11,
+    "b": 28,
+    "sign": 1
+   },
+   {
+    "a": 11,
+    "b": 29,
+    "sign": 1
+   },
+   {
+    "a": 11,
+    "b": 30,
+    "sign": 1
+   },
+   {
+    "a": 11,
+    "b": 31,
+    "sign": -1
+   },
+   {
+    "a": 11,
+    "b": 32,
+    "sign": 1
+   },
+   {
+    "a": 11,
+    "b": 33,
+    "sign": -1
+   },
+   {
+    "a": 11,
+    "b": 34,
+    "sign": 1
+   },
+   {
+    "a": 11,
+    "b": 35,
+    "sign": -1
+   },
+   {
+    "a": 11,
+    "b": 36,
+    "sign": 1
+   },
+   {
+    "a": 11,
+    "b": 37,
+    "sign": -1
+   },
+   {
+    "a": 12,
+    "b": 20,
+    "sign": 1
+   },
+   {
+    "a": 12,
+    "b": 21,
+    "sign": 1
+   },
+   {
+    "a": 12,
+    "b": 22,
+    "sign": 1
+   },
+   {
+    "a": 12,
+    "b": 23,
+    "sign": 1
+   },
+   {
+    "a": 12,
+    "b": 24,
+    "sign": 1
+   },
+   {
+    "a": 12,
+    "b": 25,
+    "sign": 1
+   },
+   {
+    "a": 12,
+    "b": 26,
+    "sign": -1
+   },
+   {
+    "a": 12,
+    "b": 27,
+    "sign": 1
+   },
+   {
+    "a": 12,
+    "b": 28,
+    "sign": 1
+   },
+   {
+    "a": 12,
+    "b": 29,
+    "sign": 1
+   },
+   {
+    "a": 12,
+    "b": 30,
+    "sign": -1
+   },
+   {
+    "a": 12,
+    "b": 31,
+    "sign": 1
+   },
+   {
+    "a": 12,
+    "b": 32,
+    "sign": 1
+   },
+   {
+    "a": 12,
+    "b": 33,
+    "sign": 1
+   },
+   {
+    "a": 12,
+    "b": 34,
+    "sign": -1
+   },
+   {
+    "a": 12,
+    "b": 35,
+    "sign": 1
+   },
+   {
+    "a": 12,
+    "b": 36,
+    "sign": 1
+   },
+   {
+    "a": 12,
+    "b": 37,
+    "sign": 1
+   },
+   {
+    "a": 13,
+    "b": 20,
+    "sign": 1
+   },
+   {
+    "a": 13,
+    "b": 21,
+    "sign": 1
+   },
+   {
+    "a": 13,
+    "b": 22,
+    "sign": 1
+   },
+   {
+    "a": 13,
+    "b": 23,
+    "sign": 1
+   },
+   {
+    "a": 13,
+    "b": 24,
+    "sign": 1
+   },
+   {
+    "a": 13,
+    "b": 25,
+    "sign": 1
+   },
+   {
+    "a": 13,
+    "b": 26,
+    "sign": -1
+   },
+   {
+    "a": 13,
+    "b": 27,
+    "sign": 1
+   },
+   {
+    "a": 13,
+    "b": 28,
+    "sign": 1
+   },
+   {
+    "a": 13,
+    "b": 29,
+    "sign": 1
+   },
+   {
+    "a": 13,
+    "b": 30,
+    "sign": 1
+   },
+   {
+    "a": 13,
+    "b": 31,
+    "sign": -1
+   },
+   {
+    "a": 13,
+    "b": 32,
+    "sign": 1
+   },
+   {
+    "a": 13,
+    "b": 33,
+    "sign": 1
+   },
+   {
+    "a": 13,
+    "b": 34,
+    "sign": 1
+   },
+   {
+    "a": 13,
+    "b": 35,
+    "sign": -1
+   },
+   {
+    "a": 13,
+    "b": 36,
+    "sign": 1
+   },
+   {
+    "a": 13,
+    "b": 37,
+    "sign": 1
+   },
+   {
+    "a": 14,
+    "b": 20,
+    "sign": 1
+   },
+   {
+    "a": 14,
+    "b": 21,
+    "sign": 1
+   },
+   {
+    "a": 14,
+    "b": 22,
+    "sign": 1
+   },
+   {
+    "a": 14,
+    "b": 23,
+    "sign": 1
+   },
+   {
+    "a": 14,
+    "b": 24,
+    "sign": 1
+   },
+   {
+    "a": 14,
+    "b": 25,
+    "sign": 1
+   },
+   {
+    "a": 14,
+    "b": 26,
+    "sign": 1
+   },
+   {
+    "a": 14,
+    "b": 27,
+    "sign": -1
+   },
+   {
+    "a": 14,
+    "b": 28,
+    "sign": 1
+   },
+   {
+    "a": 14,
+    "b": 29,
+    "sign": 1
+   },
+   {
+    "a": 14,
+    "b": 30,
+    "sign": -1
+   },
+   {
+    "a": 14,
+    "b": 31,
+    "sign": 1
+   },
+   {
+    "a": 14,
+    "b": 32,
+    "sign": 1
+   },
+   {
+    "a": 14,
+    "b": 33,
+    "sign": 1
+   },
+   {
+    "a": 14,
+    "b": 34,
+    "sign": 1
+   },
+   {
+    "a": 14,
+    "b": 35,
+    "sign": 1
+   },
+   {
+    "a": 14,
+    "b": 36,
+    "sign": -1
+   },
+   {
+    "a": 14,
+    "b": 37,
+    "sign": 1
+   },
+   {
+    "a": 15,
+    "b": 20,
+    "sign": 1
+   },
+   {
+    "a": 15,
+    "b": 21,
+    "sign": 1
+   },
+   {
+    "a": 15,
+    "b": 22,
+    "sign": 1
+   },
+   {
+    "a": 15,
+    "b": 23,
+    "sign": 1
+   },
+   {
+    "a": 15,
+    "b": 24,
+    "sign": 1
+   },
+   {
+    "a": 15,
+    "b": 25,
+    "sign": 1
+   },
+   {
+    "a": 15,
+    "b": 26,
+    "sign": 1
+   },
+   {
+    "a": 15,
+    "b": 27,
+    "sign": -1
+   },
+   {
+    "a": 15,
+    "b": 28,
+    "sign": 1
+   },
+   {
+    "a": 15,
+    "b": 29,
+    "sign": 1
+   },
+   {
+    "a": 15,
+    "b": 30,
+    "sign": 1
+   },
+   {
+    "a": 15,
+    "b": 31,
+    "sign": -1
+   },
+   {
+    "a": 15,
+    "b": 32,
+    "sign": 1
+   },
+   {
+    "a": 15,
+    "b": 33,
+    "sign": 1
+   },
+   {
+    "a": 15,
+    "b": 34,
+    "sign": 1
+   },
+   {
+    "a": 15,
+    "b": 35,
+    "sign": 1
+   },
+   {
+    "a": 15,
+    "b": 36,
+    "sign": 1
+   },
+   {
+    "a": 15,
+    "b": 37,
+    "sign": -1
+   },
+   {
+    "a": 16,
+    "b": 20,
+    "sign": 1
+   },
+   {
+    "a": 16,
+    "b": 21,
+    "sign": 1
+   },
+   {
+    "a": 16,
+    "b": 22,
+    "sign": 1
+   },
+   {
+    "a": 16,
+    "b": 23,
+    "sign": 1
+   },
+   {
+    "a": 16,
+    "b": 24,
+    "sign": 1
+   },
+   {
+    "a": 16,
+    "b": 25,
+    "sign": 1
+   },
+   {
+    "a": 16,
+    "b": 26,
+    "sign": 1
+   },
+   {
+    "a": 16,
+    "b": 27,
+    "sign": 1
+   },
+   {
+    "a": 16,
+    "b": 28,
+    "sign": -1
+   },
+   {
+    "a": 16,
+    "b": 29,
+    "sign": 1
+   },
+   {
+    "a": 16,
+    "b": 30,
+    "sign": 1
+   },
+   {
+    "a": 16,
+    "b": 31,
+    "sign": 1
+   },
+   {
+    "a": 16,
+    "b": 32,
+    "sign": -1
+   },
+   {
+    "a": 16,
+    "b": 33,
+    "sign": 1
+   },
+   {
+    "a": 16,
+    "b": 34,
+    "sign": -1
+   },
+   {
+    "a": 16,
+    "b": 35,
+    "sign": 1
+   },
+   {
+    "a": 16,
+    "b": 36,
+    "sign": 1
+   },
+   {
+    "a": 16,
+    "b": 37,
+    "sign": 1
+   },
+   {
+    "a": 17,
+    "b": 20,
+    "sign": 1
+   },
+   {
+    "a": 17,
+    "b": 21,
+    "sign": 1
+   },
+   {
+    "a": 17,
+    "b": 22,
+    "sign": 1
+   },
+   {
+    "a": 17,
+    "b": 23,
+    "sign": 1
+   },
+   {
+    "a": 17,
+    "b": 24,
+    "sign": 1
+   },
+   {
+    "a": 17,
+    "b": 25,
+    "sign": 1
+   },
+   {
+    "a": 17,
+    "b": 26,
+    "sign": 1
+   },
+   {
+    "a": 17,
+    "b": 27,
+    "sign": 1
+   },
+   {
+    "a": 17,
+    "b": 28,
+    "sign": -1
+   },
+   {
+    "a": 17,
+    "b": 29,
+    "sign": 1
+   },
+   {
+    "a": 17,
+    "b": 30,
+    "sign": 1
+   },
+   {
+    "a": 17,
+    "b": 31,
+    "sign": 1
+   },
+   {
+    "a": 17,
+    "b": 32,
+    "sign": 1
+   },
+   {
+    "a": 17,
+    "b": 33,
+    "sign": -1
+   },
+   {
+    "a": 17,
+    "b": 34,
+    "sign": 1
+   },
+   {
+    "a": 17,
+    "b": 35,
+    "sign": -1
+   },
+   {
+    "a": 17,
+    "b": 36,
+    "sign": 1
+   },
+   {
+    "a": 17,
+    "b": 37,
+    "sign": 1
+   },
+   {
+    "a": 18,
+    "b": 20,
+    "sign": 1
+   },
+   {
+    "a": 18,
+    "b": 21,
+    "sign": 1
+   },
+   {
+    "a": 18,
+    "b": 22,
+    "sign": 1
+   },
+   {
+    "a": 18,
+    "b": 23,
+    "sign": 1
+   },
+   {
+    "a": 18,
+    "b": 24,
+    "sign": 1
+   },
+   {
+    "a": 18,
+    "b": 25,
+    "sign": 1
+   },
+   {
+    "a": 18,
+    "b": 26,
+    "sign": 1
+   },
+   {
+    "a": 18,
+    "b": 27,
+    "sign": 1
+   },
+   {
+    "a": 18,
+    "b": 28,
+    "sign": 1
+   },
+   {
+    "a": 18,
+    "b": 29,
+    "sign": -1
+   },
+   {
+    "a": 18,
+    "b": 30,
+    "sign": 1
+   },
+   {
+    "a": 18,
+    "b": 31,
+    "sign": 1
+   },
+   {
+    "a": 18,
+    "b": 32,
+    "sign": -1
+   },
+   {
+    "a": 18,
+    "b": 33,
+    "sign": 1
+   },
+   {
+    "a": 18,
+    "b": 34,
+    "sign": 1
+   },
+   {
+    "a": 18,
+    "b": 35,
+    "sign": 1
+   },
+   {
+    "a": 18,
+    "b": 36,
+    "sign": -1
+   },
+   {
+    "a": 18,
+    "b": 37,
+    "sign": 1
+   },
+   {
+    "a": 19,
+    "b": 20,
+    "sign": 1
+   },
+   {
+    "a": 19,
+    "b": 21,
+    "sign": 1
+   },
+   {
+    "a": 19,
+    "b": 22,
+    "sign": 1
+   },
+   {
+    "a": 19,
+    "b": 23,
+    "sign": 1
+   },
+   {
+    "a": 19,
+    "b": 24,
+    "sign": 1
+   },
+   {
+    "a": 19,
+    "b": 25,
+    "sign": 1
+   },
+   {
+    "a": 19,
+    "b": 26,
+    "sign": 1
+   },
+   {
+    "a": 19,
+    "b": 27,
+    "sign": 1
+   },
+   {
+    "a": 19,
+    "b": 28,
+    "sign": 1
+   },
+   {
+    "a": 19,
+    "b": 29,
+    "sign": -1
+   },
+   {
+    "a": 19,
+    "b": 30,
+    "sign": 1
+   },
+   {
+    "a": 19,
+    "b": 31,
+    "sign": 1
+   },
+   {
+    "a": 19,
+    "b": 32,
+    "sign": 1
+   },
+   {
+    "a": 19,
+    "b": 33,
+    "sign": -1
+   },
+   {
+    "a": 19,
+    "b": 34,
+    "sign": 1
+   },
+   {
+    "a": 19,
+    "b": 35,
+    "sign": 1
+   },
+   {
+    "a": 19,
+    "b": 36,
+    "sign": 1
+   },
+   {
+    "a": 19,
+    "b": 37,
+    "sign": -1
+   }
+  ],
+  "sign_obstruction": {
+   "rows": 444,
+   "generators": 38,
+   "rank": 32,
+   "nullity": 6,
+   "dim_ker_DT": 412,
+   "sign_removable": true,
+   "conclusion": "central-sign obstruction is trivial (s in im(D))"
+  },
+  "braid_consistency": {
+   "triples": 1512,
+   "failures": 0,
+   "yang_baxter": true
+  }
+ },
+ "verification_legend": {
+  "kernel-checked": "Lean, no sorry/axiom/admit/native_decide",
+  "exact-numeric": "exact integer/rational arithmetic (sympy), no rounding",
+  "established": "established theorem (cited), not re-derived in this project",
+  "recorded": "computed and recorded, independently verified where stated",
+  "conjectural": "proposed / not proved",
+  "falsified": "a specific identification was rejected (scoped, not the whole programme)",
+  "open": "the property is not yet established"
+ }
+}

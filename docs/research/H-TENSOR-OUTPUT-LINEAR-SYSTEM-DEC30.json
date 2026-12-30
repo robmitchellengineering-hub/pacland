@@ -1,0 +1,34 @@
+{
+  "source": "c25406ce",
+  "candidateCount": 192,
+  "histogram": {
+    "dimension 36": 192
+  },
+  "examples": [
+    [
+      1,
+      2,
+      4,
+      8
+    ],
+    [
+      1,
+      2,
+      4,
+      9
+    ],
+    [
+      1,
+      2,
+      4,
+      10
+    ],
+    [
+      1,
+      2,
+      4,
+      11
+    ]
+  ],
+  "scope": "Affine linear solutions for D preserving U, inducing A, and mapping W into W after precomposition by inverse A. Invertibility of D not tested."
+}

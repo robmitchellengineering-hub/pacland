@@ -1,0 +1,350 @@
+{
+  "dependencies": [
+    4095
+  ],
+  "selected": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "rows": [
+    {
+      "face": 1,
+      "pi": 1,
+      "linear": [],
+      "signedConstant": 2
+    },
+    {
+      "face": 2,
+      "pi": 1,
+      "linear": [],
+      "signedConstant": 2
+    },
+    {
+      "face": 3,
+      "pi": 1,
+      "linear": [],
+      "signedConstant": 2
+    },
+    {
+      "face": 4,
+      "pi": 1,
+      "linear": [],
+      "signedConstant": 2
+    },
+    {
+      "face": 5,
+      "pi": 0,
+      "linear": [
+        4,
+        19,
+        26
+      ],
+      "signedConstant": 0
+    },
+    {
+      "face": 6,
+      "pi": 1,
+      "linear": [
+        9,
+        17,
+        18,
+        21
+      ],
+      "signedConstant": 2
+    },
+    {
+      "face": 7,
+      "pi": 1,
+      "linear": [
+        21
+      ],
+      "signedConstant": 2
+    },
+    {
+      "face": 8,
+      "pi": 1,
+      "linear": [
+        6,
+        10,
+        24
+      ],
+      "signedConstant": 2
+    },
+    {
+      "face": 9,
+      "pi": 0,
+      "linear": [
+        12,
+        19
+      ],
+      "signedConstant": 0
+    },
+    {
+      "face": 10,
+      "pi": 1,
+      "linear": [
+        12,
+        24
+      ],
+      "signedConstant": 2
+    },
+    {
+      "face": 11,
+      "pi": 1,
+      "linear": [
+        12,
+        18,
+        19,
+        25,
+        28
+      ],
+      "signedConstant": -2
+    },
+    {
+      "face": 12,
+      "pi": 1,
+      "linear": [
+        1,
+        12,
+        21
+      ],
+      "signedConstant": 2
+    },
+    {
+      "face": 13,
+      "pi": 0,
+      "linear": [
+        4,
+        15,
+        21,
+        25
+      ],
+      "signedConstant": 0
+    },
+    {
+      "face": 14,
+      "pi": 0,
+      "linear": [
+        13,
+        17
+      ],
+      "signedConstant": 0
+    },
+    {
+      "face": 15,
+      "pi": 1,
+      "linear": [],
+      "signedConstant": -2
+    },
+    {
+      "face": 16,
+      "pi": 0,
+      "linear": [
+        18
+      ],
+      "signedConstant": 0
+    },
+    {
+      "face": 17,
+      "pi": 0,
+      "linear": [
+        15,
+        18,
+        26
+      ],
+      "signedConstant": 0
+    },
+    {
+      "face": 18,
+      "pi": 0,
+      "linear": [
+        1,
+        9,
+        15
+      ],
+      "signedConstant": 0
+    },
+    {
+      "face": 19,
+      "pi": 0,
+      "linear": [
+        5,
+        10,
+        11
+      ],
+      "signedConstant": 0
+    },
+    {
+      "face": 20,
+      "pi": 0,
+      "linear": [
+        11,
+        13,
+        27
+      ],
+      "signedConstant": 0
+    },
+    {
+      "face": 21,
+      "pi": 0,
+      "linear": [
+        1,
+        19,
+        22
+      ],
+      "signedConstant": 0
+    },
+    {
+      "face": 22,
+      "pi": 1,
+      "linear": [
+        1,
+        2,
+        18,
+        21
+      ],
+      "signedConstant": -2
+    },
+    {
+      "face": 23,
+      "pi": 0,
+      "linear": [
+        21,
+        27
+      ],
+      "signedConstant": 0
+    },
+    {
+      "face": 24,
+      "pi": 0,
+      "linear": [
+        10,
+        19
+      ],
+      "signedConstant": 0
+    },
+    {
+      "face": 25,
+      "pi": 1,
+      "linear": [
+        10,
+        11,
+        26
+      ],
+      "signedConstant": -2
+    },
+    {
+      "face": 26,
+      "pi": 1,
+      "linear": [
+        11,
+        17,
+        22,
+        27
+      ],
+      "signedConstant": 2
+    },
+    {
+      "face": 27,
+      "pi": 0,
+      "linear": [
+        19
+      ],
+      "signedConstant": 0
+    },
+    {
+      "face": 28,
+      "pi": 1,
+      "linear": [
+        21
+      ],
+      "signedConstant": 2
+    },
+    {
+      "face": 29,
+      "pi": 1,
+      "linear": [
+        1,
+        11,
+        12,
+        26
+      ],
+      "signedConstant": -2
+    },
+    {
+      "face": 30,
+      "pi": 0,
+      "linear": [
+        5,
+        9
+      ],
+      "signedConstant": 0
+    },
+    {
+      "face": 31,
+      "pi": 0,
+      "linear": [
+        5,
+        9
+      ],
+      "signedConstant": 0
+    },
+    {
+      "face": 32,
+      "pi": 1,
+      "linear": [
+        10,
+        15,
+        24,
+        26
+      ],
+      "signedConstant": 2
+    },
+    {
+      "face": 33,
+      "pi": 0,
+      "linear": [
+        19,
+        24
+      ],
+      "signedConstant": 0
+    },
+    {
+      "face": 34,
+      "pi": 1,
+      "linear": [],
+      "signedConstant": -2
+    },
+    {
+      "face": 35,
+      "pi": 0,
+      "linear": [
+        21,
+        24,
+        25,
+        27,
+        28
+      ],
+      "signedConstant": 0
+    },
+    {
+      "face": 36,
+      "pi": 0,
+      "linear": [
+        6
+      ],
+      "signedConstant": 0
+    }
+  ],
+  "scope": "Sum of cube relation-module rows over completed group ring; first-order coefficients from conjugators, signed constant divided by 2. Not yet transported through relator elimination."
+}

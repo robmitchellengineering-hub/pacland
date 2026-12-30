@@ -1,0 +1,201 @@
+{
+  "comparison": {
+    "primes": [
+      17,
+      19,
+      23
+    ],
+    "squared_norm": 29716,
+    "common_tuples": 240,
+    "pair_counts": [
+      144,
+      240,
+      144
+    ],
+    "joined_tuples": 672,
+    "extra_tuples": 432,
+    "pairwise_sufficient": false,
+    "counterexample": {
+      "points": [
+        [
+          0,
+          1,
+          4
+        ],
+        [
+          1,
+          1,
+          6
+        ],
+        [
+          1,
+          19,
+          11
+        ]
+      ],
+      "pair_witnesses": [
+        {
+          "indices": [
+            0,
+            1
+          ],
+          "vector": [
+            68,
+            144,
+            66
+          ]
+        },
+        {
+          "indices": [
+            0,
+            2
+          ],
+          "vector": [
+            68,
+            96,
+            -126
+          ]
+        },
+        {
+          "indices": [
+            1,
+            2
+          ],
+          "vector": [
+            130,
+            -60,
+            96
+          ]
+        }
+      ]
+    },
+    "scope": "Three projections of the same minimum shell in the marked integral frame"
+  },
+  "tags": {
+    "primes": [
+      17,
+      19,
+      23
+    ],
+    "squared_norm": 29716,
+    "genuine": 240,
+    "untagged_extra": 432,
+    "projective_tags": {
+      "2": {
+        "labels": 3,
+        "extra": 120
+      },
+      "3": {
+        "labels": 3,
+        "extra": 120
+      },
+      "5": {
+        "labels": 15,
+        "extra": 0
+      },
+      "7": {
+        "labels": 21,
+        "extra": 0
+      },
+      "11": {
+        "labels": 52,
+        "extra": 0
+      },
+      "13": {
+        "labels": 54,
+        "extra": 0
+      }
+    },
+    "best_two_label_extra": 48,
+    "minimum_shape_labels": 3,
+    "partition": [
+      [
+        [
+          12,
+          94,
+          144
+        ],
+        [
+          36,
+          112,
+          126
+        ],
+        [
+          66,
+          68,
+          144
+        ],
+        [
+          94,
+          96,
+          108
+        ]
+      ],
+      [
+        [
+          14,
+          36,
+          168
+        ],
+        [
+          30,
+          96,
+          140
+        ],
+        [
+          32,
+          66,
+          156
+        ]
+      ],
+      [
+        [
+          14,
+          72,
+          156
+        ],
+        [
+          60,
+          96,
+          130
+        ],
+        [
+          68,
+          96,
+          126
+        ]
+      ]
+    ],
+    "two_label_obstruction": {
+      "centre": [
+        14,
+        72,
+        156
+      ],
+      "leaves": [
+        [
+          12,
+          94,
+          144
+        ],
+        [
+          14,
+          36,
+          168
+        ],
+        [
+          32,
+          66,
+          156
+        ]
+      ],
+      "pair_extras": [
+        24,
+        24,
+        24
+      ],
+      "together_extra": 24
+    },
+    "scope": "Fixed shell only. Each pair retains the same tag of the generating lift. Minimality applies only to tags constant on absolute sorted shapes."
+  }
+}

@@ -1,0 +1,21 @@
+# H: relation-first geometric arithmetic reconstruction — 2026-12-29
+
+Read alongside SEXTANT-H-COMPLEXITY-ARITHMETIC-COHOMOLOGY-HANDOFF.md on research/h-sextant-integration-dec28, docs/constraint-first-toe-status.md and AGENTS.md. This is an additive research note, not a registry verdict or a proof of universal H.
+
+## Reconciliation
+The handoff already records HilbertSymbolReciprocity.lean, JointStabilizerQuaternion.lean, NumberGeometry.lean, binary Bockstein obstruction, tetrahedral incidence and the 17/19/23 shell experiment. Do not redo them. The latter has 240 true triples and 672 pairwise-compatible triples, deficit 432. Auxiliary projective direction mod 2 leaves 120 extras; mod 5 leaves zero on this shell. Across 18 windows mod 2 alone passes none; (3,5) passes 16, with (29,31,37) and (67,71,73) outstanding. These are supplied tags, not recovered from pair tables. Golden Gates are fixed checks, not a discovery algorithm. Gate norm and observation prime are distinct roles.
+
+## Exact elementary relationship
+For p=5,17,19,23 the pair of quadratic characters ((-1/p),(2/p)) exhausts the four sign pairs. The character matrix with columns 1,a,b,ab is [[1,1,-1,-1],[1,1,1,1],[1,-1,-1,1],[1,-1,1,-1]]. Its transpose times itself is 4I. Thus for a function on these four character classes the coefficients are exactly M^T f/4. This is a saturated four-point design, not evidence of general predictive power. Validate on independent primes within each class; do not fit and test on the same four points. p=5 is excluded from reductions of the norm-5 gate (bad reduction). p=2 is excluded from odd-prime Legendre symbols and has a separate ramified role.
+
+Hamilton B=(-1,-1)_Q ramifies at 2 and infinity, splits at odd primes; product of local Hilbert symbols is 1. Already formalized per handoff; use as compatibility control. B splits over Q(i); Gaussian primes 5,17 split, 19,23 inert, 2 ramified. SU(2) is maximal compact in SL(2,C); H3=SL(2,C)/SU(2). H2 embeds as a totally geodesic plane. The real norm-one Hamilton group acts through compact rotations fixing a point in H3; its mere inclusion in SL(2,C) cannot expose a word already in its kernel. Any noncompact lift needs independent construction and relation preservation. PSL2(F5)=A5 and SL2(F5) is binary icosahedral abstractly; no canonical cross-characteristic identification of marked generators is implied.
+
+## Relation-first next experiment
+Treat the shell triple relation T as a 3-uniform relational object, not three independent pair tables. Pairwise join J contains T; compute obstruction J\T, and test a proposed compatibility relation on held-out shells. Distinguish (A) supplied lift tags, (B) features computable solely from pair tables, (C) genuinely new independent measurements. Non-identifiability control: T and J have identical pair projections, so no method using only those projections can universally distinguish them without a model restriction or extra information. Use shell norm and integrality as explicit model restrictions, not hidden oracle inputs.
+
+Geometry bridge: compare the actual marked generators and mixed-word data in existing H modules with a candidate complex representation; test exact relations, trace characters, central signs, and joint-kernel witnesses. A representation factoring through existing SU(2) cannot improve faithfulness. Do not identify shell Euclidean directions with hyperbolic directions without a map and proof.
+
+Prime 2: test successive mod 2^k lift compatibility and existing Bockstein data; distinguish from projective direction mod 2. Prime 5: test auxiliary direction and norm-5 gate as separate channels. Use ablation of 2,5,17,19,23 and geometry; record residual false joins, kernel ranks, and independent predictive performance. For the two unresolved windows compare new candidate features against existing (3,5) tags, then hold out whole windows. Require three distinct failure-mode checks per AGENTS.md.
+
+## Status
+Exact elementary character design and pair-projection non-identifiability argument above; no new Lean replay, no shell computation, no claim of universal H. Existing capability inventory remains authoritative. Next: implement held-out relational discovery via h_constraint_compiler / h_observe / h_active_measurement and existing h_primes, only after checking for duplicate work on active branches.

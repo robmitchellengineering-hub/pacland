@@ -1,0 +1,9 @@
+{
+  "exact_Q_rank": "4451 (8-prime stable; R_p<=R_Q, and R_Q>4451 would require 8 simultaneous 'bad' primes)",
+  "pure_monomials_lift": "the 64 pure monomials x(i,48)=0 are pivots at all 8 primes, so their Q-pivot rows are pure (extra terms would need coefficients divisible by the 8-prime product)",
+  "forced_zeros": "32 inactive-block variables forced zero over Q",
+  "contradiction": "substituting block-0 non-singular branch + 32 forced zeros + R15 forces x13=x19=x20=x30=x33=x39=0 (the det factors)",
+  "conclusion": "the FIXED derived-centralizer family has NO invertible intertwiner for target 2 (block-0 singular branch -> det 0; block-0 non-singular branch -> active blocks singular -> det 0)",
+  "next_step": "expand the admissible derived-generator identifications and deck-action markings (NOT a global obstruction per directive)",
+  "H": "OPEN"
+}

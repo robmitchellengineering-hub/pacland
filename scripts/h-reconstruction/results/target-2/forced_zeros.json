@@ -1,0 +1,9 @@
+{
+  "basis_indices_forced_zero": [4,5,6,7,8,9,10,11,14,15,16,17,22,23,24,25,26,27,28,29,34,35,36,37,40,41,42,43,44,45,46,47],
+  "count": 32,
+  "remaining_16": [0,1,2,12,13,18,19,20,21,30,31,32,33,38,39,48],
+  "structure": "all 8 inactive 2D blocks (chars 1,2,4,7,8,11,13,14) forced ZERO; R is sparse on block 0 + 6 active 2D blocks (3,5,6,9,10,12) + block 15",
+  "method": "mod-101 Macaulay rank 4451, 371 degree<=2 pivots, 64 pure monomials x(i,j)=0 with guaranteed-nonzero factor {13,19,20,30,33,39,48}",
+  "status": "MODULAR (mod 101); exact-Q verification outstanding",
+  "guaranteed_nonzero": [13,19,20,30,33,39,48]
+}

@@ -22,6 +22,8 @@ result tier is open. The verdict answers *where it sits*; the tier answers *how 
 Usage:
     python -m pacland.sextant --list
     python -m pacland.sextant chsh
+    python -m pacland.sextant h demo compare
+    python -m pacland.sextant h --help
 """
 
 from __future__ import annotations
@@ -92,27 +94,27 @@ CATALOG: dict[str, dict] = {    "chsh": {
                "core of Ryu–Takayanagi / MERA 'entanglement = geometry').",
     },    "rank-lower": {
         "claim": "a tensor that is a product of wires requires rank ≥ r across a partition whenever its certified length beats every rank-(r−1) hub bound",
-        "theorem": "Paper.lem_hubs (the hub inequality: rank r across a split ⟹ log φ(t) ≤ wire costs + hub distance · log r) + Paper.def_spectral — the VP≠VNP 'rank → distance' machinery",
+        "theorem": "DANGLING — Paper.lem_hubs / Paper.def_spectral are referenced but DO NOT EXIST in this repo (no Lean module, no source, no arXiv). The actual content is complexity.py's scipy-BFGS hub bound, valid only in the flat/Euclidean case, never reaching the permanent.",
         "falsifier": "a rank-(r−1) decomposition across the partition (the certificate would over-claim)",
         "oracle": ["quantum-simulated (complexity.py: scipy hub minimization)"],
-        "verdict": "FORCED",
-        "tier": "lemma",
+        "verdict": "FREE",
+        "tier": "conditional",
         "why": "a product of wires has exactly-known length; the hub inequality bounds any rank-≤(r−1) representation; so a length above that bound certifies rank ≥ r — the hard direction the area law doesn't give.",
     },    "complexity-deficit": {
         "claim": "a tensor network's rank across a cut is certified to within a deficit — the hub inequality never over-claims, and the uncertified remainder between the necessary and sufficient bounds is the complexity deficit",
-        "theorem": "Paper.lem_hubs (rank → distance) + Paper.def_spectral — the necessary half; the network's own structure is the sufficient half",
+        "theorem": "DANGLING — Paper.lem_hubs / Paper.def_spectral are not in this repo; the deficit is computed numerically (complexity.py), never from a proved theorem.",
         "falsifier": "a tensor where the certificate over-claims (certified rank > actual rank, a negative deficit)",
         "oracle": ["quantum-simulated (complexity.py)"],
-        "verdict": "FORCED",
-        "tier": "lemma",
+        "verdict": "FREE",
+        "tier": "conditional",
         "why": "the complexity deficit is the computational twin of the verification deficit: necessary (rank-lower) minus sufficient (actual rank), and the gap is how precisely the resource is known — relations, never values, now for computation.",
     },    "entanglement-deficit": {
         "claim": "a tensor network's entanglement (Schmidt rank) across a cut is bounded below by the hub-inequality certificate and above by the area law — the gap is the entanglement deficit, and a large certified lower bound is the quantum-advantage certificate",
-        "theorem": "Paper.lem_hubs (rank → distance, the necessary lower bound) + QM.MERA (entanglement = area, the sufficient upper bound)",
+        "theorem": "DANGLING — Paper.lem_hubs is not in this repo; the lower bound is a numerical scipy certificate (complexity.py), not a proved theorem.",
         "falsifier": "a state whose certified entanglement exceeds its area-law bound (over-claim)",
         "oracle": ["quantum-simulated (complexity.py)"],
-        "verdict": "FORCED",
-        "tier": "lemma",
+        "verdict": "FREE",
+        "tier": "conditional",
         "why": "rank across a cut IS the Schmidt rank; the hub inequality certifies the minimum entanglement, the area law the maximum, and the gap is how precisely the quantum resource is known — the lower bound is what makes 'quantum advantage' a certificate rather than a belief.",
     },    "sun-character-expansion": {
         "claim": "the SU(N) heat-kernel character expansion exp(β·Re Tr U) = Σ_λ c_λ(β)·χ_λ(U) holds with the Weyl-integral coefficients — reproducing the SU(2) Bessel seed, the known character dimensions, and the false-lift negative (torus kernel ≠ full SU(N) kernel)",
@@ -747,6 +749,17 @@ CATALOG: dict[str, dict] = {    "chsh": {
         "why": "supplies only a SUBSEQUENTIAL limit (uniqueness of the infinite-volume limit not proved), no continuum mass gap; not imported into pacland (separate Mathlib, incompatible tower). Our tower's mass-gap machinery (Bolzano-Weierstrass + antitone + uniform bound) is self-contained, but the external existence is never tied to the mass-gap object (the SAME-theory identification is ABSENT).",
     },
 
+    "bsd-weak-openai-external": {
+        "claim": "EXTERNAL (OpenAI, Lean-verified): WEAK Birch–Swinnerton-Dyer — the RANK statement ord_{s=1} L(A,s) = rank A(ℚ) for abelian varieties A over number fields (elliptic curves as a special case). This is the rank part ONLY; it does NOT include the full-BSD leading-coefficient formula (regulator × Tamagawa numbers × #Sha).",
+        "simulate": None,
+        "theorem": "EXTERNAL Lean (NOT in our tower): math.mit.edu/~drew/openai-bsd — independent Lean exports of OpenAI's proofs of weak BSD and related results (Drew Sutherland). Full BSD (the leading Taylor coefficient) is NOT among these.",
+        "falsifier": "a use of this input that assumes the leading-coefficient / Tamagawa / Sha formula, or that asserts full BSD rather than the rank statement",
+        "oracle": ["external Lean (OpenAI BSD repo + MIT independent exports, not imported into pacland)"],
+        "verdict": "FREE",
+        "tier": "conditional",
+        "why": "supplies the L-function-scale rung of rosetta-stone-trace: ord_{s=1} L = rank. Weak BSD only — the leading coefficient is NOT claimed, so it cannot feed any statement about regulators, Tamagawa numbers or Sha. External and independently re-exported, not imported into pacland.",
+    },
+
     "ym-effective-plaquette-weight": {
         "claim": "the exact effective-plaquette weight of the SU(2) block-spin step — ∫ e^{x·χ₁(U₂A)}·e^{x·χ₁(U₂B)} dU₂ = Σₙ cₙ(x)²·χₙ(A⁻¹B)/(n+1) via the n-th Peter-Weyl convolution ∫ χₙ(U₂A)·χₘ(U₂B) dU₂ = δₘₙ·χₙ(A⁻¹B)/(n+1) and the Weyl character formula e^{x·cos θ}·sin θ = Σₙ 2(n+1)·Iₙ₊₁(x)/x·sin((n+1)θ)",
         "simulate": None,
@@ -946,12 +959,12 @@ CATALOG: dict[str, dict] = {    "chsh": {
     },
     "rosetta-stone-trace": {
         "claim": "the trace is ONE, at three scales: #points = q + Σχ (finite — the Legendre/linking sum) → ord_{s=1} L(E,s) = rank E(ℚ) (the L-function scale — BSD) → m = −log λ₁ (the spectral scale — the mass gap). The finite scale is the seed; the two solved gaps are its two limits",
-        "theorem": "NumberGeometry.card_sq_eq_one_add_legendre (the finite seed, kernel-checked) + BSD (OpenAI, Lean-verified) + the Yang-Mills mass gap (pacland, transfer-operator proof)",
+        "theorem": "NumberGeometry.card_sq_eq_one_add_legendre (the finite seed, kernel-checked) + WEAK BSD — the rank statement ord_{s=1} L(E,s) = rank E(ℚ) (OpenAI, Lean-verified; see bsd-weak-openai-external) + the Yang-Mills mass gap (pacland, transfer-operator proof)",
         "falsifier": "a finite trace that does not extend to an L-function with the matching order of vanishing, or a spectral gap that does not match the trace's bound",
-        "oracle": ["kernel-checked (Lean) — finite seed", "solved results (BSD, YM mass gap) — cited"],
+        "oracle": ["kernel-checked (Lean) — finite seed", "solved results (weak BSD, YM mass gap) — cited"],
         "verdict": "FORCED",
         "tier": "chain",
-        "why": "the finite scale is kernel-checked (card_sq_eq_one_add_legendre: #points = q + Σχ); BSD and the YM mass gap are SOLVED results; the claim assembles the three as one trace (the paper's §7, the Rosetta-stone heart).",
+        "why": "the finite scale is kernel-checked (card_sq_eq_one_add_legendre: #points = q + Σχ); WEAK BSD (the rank statement only, not the full leading-coefficient formula) and the YM mass gap are the cited solved results; the claim assembles the three as one trace (the paper's §7, the Rosetta-stone heart).",
     },
     "motive-spectral-gap": {
         "claim": "the arithmetic spectral gap (the rescaled Frobenius α/√q sits ON the unit circle, ‖α/√q‖ = 1) and the gauge spectral gap (the Yang-Mills transfer radius λ < 1 ⟺ mass gap Δ = −log λ > 0) are two realisations of ONE self-adjoint nonnegative generator D — the arithmetic end exp(itD) (unitary) and the gauge end exp(−sD) (contractive), with the gap = D's positive spectral gap (the vacuum removal). The operator-level identification (the actual Frobenius/Wilson = exp(itD)/exp(−sD)) is the open H",
@@ -992,6 +1005,11 @@ CATALOG: dict[str, dict] = {    "chsh": {
     },
 }
 
+# H-reconstruction (the Rosetta/primes thread) — registered as a first-class capability.
+from pacland import h_reconstruction as _h_reconstruction  # noqa: E402  (late import, after CATALOG)
+
+CATALOG.update(_h_reconstruction.H_RECONSTRUCTION_CLAIMS)
+
 VERDICT_GLYPH = {"FORCED": "●", "FREE": "○", "IMPOSSIBLE": "✕", "IRREDUCIBLE": "◐"}
 
 
@@ -999,6 +1017,9 @@ def classify(name: str) -> str:
     """Render the verdict + certificate for a named claim."""
     e = CATALOG[name]
     g = VERDICT_GLYPH[e["verdict"]]
+    badge = "  (kernel-checked)"
+    if name in _h_reconstruction.H_RECONSTRUCTION_CLAIMS and name != "quaternion-reconstruction":
+        badge = ""
     lines = [
         f"{g} {name}  →  {e['verdict']}",
         f"  claim:      {e['claim']}",
@@ -1010,7 +1031,7 @@ def classify(name: str) -> str:
         else:
             lines.append(f"  simulate:   {v:.6f}  (Phantom, live)  — 2√2 = {2 * math.sqrt(2):.6f}")
     lines += [
-        f"  theorem:    {e['theorem']}  (kernel-checked)",
+        f"  theorem:    {e['theorem']}{badge}",
         f"  falsifier:  {e['falsifier']}",
         f"  oracle:     {', '.join(e['oracle'])}",
         f"  why:        {e['why']}",
@@ -1050,6 +1071,9 @@ def main(argv: list[str] | None = None) -> int:
             return 2
         print(verify(argv[1]))
         return 0
+    if argv[0] == "h":
+        from pacland import h_tools
+        return h_tools.main(argv[1:])
     if argv[0] == "hunt":
         from pacland import hypotheses
 
@@ -1091,6 +1115,9 @@ def verify(name: str) -> str:
     """Run a claim's falsifier and report whether the claim survives it."""
     e = CATALOG[name]
     g = VERDICT_GLYPH[e["verdict"]]
+    if name in _h_reconstruction.H_RECONSTRUCTION_CLAIMS:
+        status, evidence = _h_reconstruction.replay(name)
+        return f"{classify(name)}\n  [{status}] {evidence}"
     if name in phantom.FALSIFIERS:
         survived, evidence = phantom.FALSIFIERS[name]()
         status = "SURVIVES" if survived else "REFUTED"
@@ -1113,10 +1140,21 @@ def verify_all() -> str:
     """Run every claim's falsifier; a claim survives iff its falsifier fails."""
     lines = []
     survived = 0
+    replay_status = {}
     for name in CATALOG:
         e = CATALOG[name]
         g = VERDICT_GLYPH[e["verdict"]]
-        if name in phantom.FALSIFIERS:
+        if name in _h_reconstruction.H_RECONSTRUCTION_CLAIMS:
+            if name in _h_reconstruction.REPLAYS:
+                script = _h_reconstruction.REPLAYS[name]
+                if script not in replay_status:
+                    replay_status[script] = _h_reconstruction.replay(name)[0]
+                status = replay_status[script]
+            else:
+                status = "UNVERIFIED (no local replay)"
+            lines.append(f"{g} {name:<22} {status}")
+            survived += int(status == "REPLAYED")
+        elif name in phantom.FALSIFIERS:
             ok, _ = phantom.FALSIFIERS[name]()
             lines.append(f"{g} {name:<22} {'SURVIVES' if ok else 'REFUTED'}")
             if ok:

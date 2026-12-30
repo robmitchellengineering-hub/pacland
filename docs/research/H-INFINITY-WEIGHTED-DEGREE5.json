@@ -1,0 +1,26 @@
+{
+  "results": [
+    {
+      "degree": 2,
+      "idealRank": 7
+    },
+    {
+      "degree": 3,
+      "idealRank": 55
+    },
+    {
+      "degree": 4,
+      "idealRank": 363
+    },
+    {
+      "degree": 5,
+      "idealRank": 2379
+    }
+  ],
+  "result": {
+    "degree": 5,
+    "idealRank": 2379,
+    "freeRank": 4088,
+    "quotient": 1709
+  }
+}

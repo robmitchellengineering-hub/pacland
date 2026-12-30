@@ -100,6 +100,16 @@ DISCIPLINES: tuple[Discipline, ...] = (
         blurb="Decoding animal communication as the underdetermined wall: measure the constraints, not the meaning "
               "— the Rosetta-Stone framing is the wall; the move is to compute the set's invariants.",
     ),
+    Discipline(
+        slug="h-reconstruction",
+        name="H-reconstruction (the Rosetta / primes thread)",
+        status="built — one deck-marked group, arithmetic comparison in progress, universal H open",
+        package="pacland.h_reconstruction",
+        docs="docs/h-reconstruction-sextant.md",
+        blurb="Explicit maps connect all five presentations over (Z/2)⁴. The lifted S₄ action "
+              "recovers a rotation lattice and Hamilton quaternions. In the 5–13 exchange model "
+              "S₄ stabilizes one of 91 four-dimensional spaces. The measured arithmetic action remains open.",
+    ),
 )
 
 __all__ = ["Discipline", "DISCIPLINES"]

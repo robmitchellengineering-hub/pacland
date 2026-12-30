@@ -1,0 +1,75 @@
+{
+  "p": 101,
+  "A": [
+    [
+      60,
+      60
+    ],
+    [
+      60,
+      0
+    ]
+  ],
+  "B": [
+    [
+      0,
+      82
+    ],
+    [
+      82,
+      82
+    ]
+  ],
+  "C": [
+    [
+      19,
+      0
+    ],
+    [
+      0,
+      82
+    ]
+  ],
+  "X": [
+    [
+      99,
+      99
+    ],
+    [
+      2,
+      0
+    ]
+  ],
+  "Y": [
+    [
+      0,
+      99
+    ],
+    [
+      2,
+      2
+    ]
+  ],
+  "XY": [
+    [
+      97,
+      0
+    ],
+    [
+      0,
+      97
+    ]
+  ],
+  "comm": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ]
+  ],
+  "rank": 2,
+  "scope": "Ratios A^-1 B and A^-1 C transform by similarity under common congruence. Rank four of I,X,Y,XY proves full matrix algebra and scalar common centralizer for fixed normalized pair representatives. Independent pair rescalings and permutations not classified."
+}

@@ -1,0 +1,85 @@
+{
+  "p": 101,
+  "terms": 1226,
+  "hist": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    55
+  ],
+  "samples": [
+    [
+      0,
+      0,
+      15,
+      80
+    ],
+    [
+      0,
+      0,
+      15,
+      2
+    ],
+    [
+      0,
+      0,
+      15,
+      99
+    ],
+    [
+      0,
+      5,
+      10,
+      8
+    ],
+    [
+      0,
+      6,
+      9,
+      16
+    ],
+    [
+      0,
+      0,
+      15,
+      2
+    ],
+    [
+      0,
+      0,
+      15,
+      99
+    ],
+    [
+      0,
+      3,
+      12,
+      16
+    ],
+    [
+      0,
+      5,
+      10,
+      8
+    ],
+    [
+      0,
+      0,
+      15,
+      60
+    ]
+  ],
+  "method": "Use each alternating coefficient once (i<j<k), construct independent column eigenvectors by elimination, evaluate all 6545 basis triples and count nonzero entries by XOR weight. Nonzero weight identifies orientation character if unique."
+}

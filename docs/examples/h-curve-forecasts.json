@@ -1,0 +1,2242 @@
+{
+  "constrained": {
+    "degree": 5,
+    "bend": -0.125,
+    "weight": "quoted",
+    "selection_loss": 2.245737,
+    "valid_candidates": 110
+  },
+  "independent": {
+    "degree": 3,
+    "bend": 0.25,
+    "weight": "uniform",
+    "selection_loss": 3.095236,
+    "valid_candidates": 110
+  },
+  "predictions": {
+    "Kr": {
+      "x": 36,
+      "extrapolated": true,
+      "forecasts": {
+        "KL2": {
+          "constrained": 12570.859194,
+          "independent": 12620.004276,
+          "same_settings": 12570.165087,
+          "sqrt_linear": 11819.807802,
+          "local_linear": 11835.078
+        },
+        "KL3": {
+          "constrained": 12617.161902,
+          "independent": 12671.042592,
+          "same_settings": 12617.258986,
+          "sqrt_linear": 11608.057763,
+          "local_linear": 11859.118
+        },
+        "KM2": {
+          "constrained": 14054.224327,
+          "independent": 14132.160749,
+          "same_settings": 14049.851612,
+          "sqrt_linear": 13097.863131,
+          "local_linear": 13204.702
+        },
+        "KM3": {
+          "constrained": 14058.994322,
+          "independent": 14142.665967,
+          "same_settings": 14063.347451,
+          "sqrt_linear": 13040.014719,
+          "local_linear": 13207.444
+        },
+        "KM4": {
+          "constrained": 14182.171808,
+          "independent": 14253.31694,
+          "same_settings": 14056.874303,
+          "sqrt_linear": 13605.03176,
+          "local_linear": 13067.3
+        },
+        "KM5": {
+          "constrained": 14187.284818,
+          "independent": 14252.455449,
+          "same_settings": 14188.972455,
+          "sqrt_linear": 13600.036916,
+          "local_linear": 13071.55
+        },
+        "L1M2": {
+          "constrained": 1687.337087,
+          "independent": 1709.951553,
+          "same_settings": 1688.005087,
+          "sqrt_linear": 1482.595258,
+          "local_linear": 1558.3116
+        },
+        "L1M3": {
+          "constrained": 1692.107082,
+          "independent": 1715.023547,
+          "same_settings": 1690.983037,
+          "sqrt_linear": 1436.202039,
+          "local_linear": 1559.366
+        },
+        "L1M4": {
+          "constrained": 1815.284568,
+          "independent": 1829.816668,
+          "same_settings": 1784.279628,
+          "sqrt_linear": 1492.610626,
+          "local_linear": 1457.603333
+        },
+        "L1M5": {
+          "constrained": 1820.397578,
+          "independent": 1830.521686,
+          "same_settings": 1832.646091,
+          "sqrt_linear": 1481.528162,
+          "local_linear": 1456.313333
+        },
+        "L1N3": {
+          "constrained": 2210.549335,
+          "independent": 1873.521677,
+          "same_settings": 2264.670812,
+          "sqrt_linear": 1556.52745,
+          "local_linear": 931.762353
+        },
+        "L2M1": {
+          "constrained": 1409.007365,
+          "independent": 1446.422628,
+          "same_settings": 1409.069477,
+          "sqrt_linear": 1233.852705,
+          "local_linear": 1297.24
+        },
+        "L2M4": {
+          "constrained": 1611.312614,
+          "independent": 1643.522783,
+          "same_settings": 1611.988401,
+          "sqrt_linear": 1384.647344,
+          "local_linear": 1487.4594
+        },
+        "L2M5": {
+          "constrained": 1616.425624,
+          "independent": 1626.874151,
+          "same_settings": 30646.927869,
+          "sqrt_linear": 1055.66244,
+          "local_linear": -731.0
+        },
+        "L2N3": {
+          "constrained": 2006.577381,
+          "independent": 1560.090733,
+          "same_settings": 27538.271665,
+          "sqrt_linear": 1077.382061,
+          "local_linear": -2038.14
+        },
+        "L3M1": {
+          "constrained": 1362.704658,
+          "independent": 1396.984203,
+          "same_settings": 1362.231807,
+          "sqrt_linear": 1415.047538,
+          "local_linear": 1274.17
+        },
+        "L3M3": {
+          "constrained": 1441.83242,
+          "independent": 1286.7455,
+          "same_settings": 4697.341524,
+          "sqrt_linear": 1410.294021,
+          "local_linear": -132.7
+        },
+        "L3M4": {
+          "constrained": 1565.009907,
+          "independent": 1593.098683,
+          "same_settings": 1563.432681,
+          "sqrt_linear": 1563.310256,
+          "local_linear": 1463.837
+        },
+        "L3M5": {
+          "constrained": 1570.122916,
+          "independent": 1594.086097,
+          "same_settings": 1571.314451,
+          "sqrt_linear": 1551.887891,
+          "local_linear": 1463.8034
+        }
+      }
+    },
+    "Zr": {
+      "x": 40,
+      "extrapolated": true,
+      "forecasts": {
+        "KL2": {
+          "constrained": 15686.75464,
+          "independent": 15700.998626,
+          "same_settings": 15686.434048,
+          "sqrt_linear": 15067.828415,
+          "local_linear": 15527.886
+        },
+        "KL3": {
+          "constrained": 15770.209536,
+          "independent": 15784.950209,
+          "same_settings": 15770.307067,
+          "sqrt_linear": 14936.037788,
+          "local_linear": 15605.954
+        },
+        "KM2": {
+          "constrained": 17646.592123,
+          "independent": 17663.380024,
+          "same_settings": 17645.412134,
+          "sqrt_linear": 16845.893105,
+          "local_linear": 17461.734
+        },
+        "KM3": {
+          "constrained": 17659.890651,
+          "independent": 17678.595386,
+          "same_settings": 17660.763973,
+          "sqrt_linear": 16805.443169,
+          "local_linear": 17474.708
+        },
+        "KM4": {
+          "constrained": 17807.417152,
+          "independent": 17823.44087,
+          "same_settings": 17789.244024,
+          "sqrt_linear": 17374.355621,
+          "local_linear": 17536.7
+        },
+        "KM5": {
+          "constrained": 17810.886322,
+          "independent": 17825.572987,
+          "same_settings": 17815.53303,
+          "sqrt_linear": 17372.865438,
+          "local_linear": 17541.45
+        },
+        "L1M2": {
+          "constrained": 2185.381852,
+          "independent": 2189.204729,
+          "same_settings": 2185.610967,
+          "sqrt_linear": 2008.763712,
+          "local_linear": 2156.5572
+        },
+        "L1M3": {
+          "constrained": 2198.68038,
+          "independent": 2201.563633,
+          "same_settings": 2198.441622,
+          "sqrt_linear": 1976.631829,
+          "local_linear": 2168.502
+        },
+        "L1M4": {
+          "constrained": 2346.206881,
+          "independent": 2346.865368,
+          "same_settings": 2334.731625,
+          "sqrt_linear": 2054.300826,
+          "local_linear": 2175.896667
+        },
+        "L1M5": {
+          "constrained": 2349.676051,
+          "independent": 2349.046223,
+          "same_settings": 2353.936194,
+          "sqrt_linear": 2045.970339,
+          "local_linear": 2177.366667
+        },
+        "L1N3": {
+          "constrained": 2622.120468,
+          "independent": 2479.064204,
+          "same_settings": 2643.033656,
+          "sqrt_linear": 2189.83917,
+          "local_linear": 1956.510588
+        },
+        "L2M1": {
+          "constrained": 1871.858218,
+          "independent": 1878.332502,
+          "same_settings": 1871.736958,
+          "sqrt_linear": 1709.98569,
+          "local_linear": 1845.92
+        },
+        "L2M4": {
+          "constrained": 2120.662512,
+          "independent": 2126.201497,
+          "same_settings": 2120.901492,
+          "sqrt_linear": 1915.219171,
+          "local_linear": 2092.3738
+        },
+        "L2M5": {
+          "constrained": 2124.131682,
+          "independent": 2114.104693,
+          "same_settings": 18313.636934,
+          "sqrt_linear": 1559.744129,
+          "local_linear": 336.76
+        },
+        "L2N3": {
+          "constrained": 2396.576099,
+          "independent": 2164.280628,
+          "same_settings": 17389.965357,
+          "sqrt_linear": 1640.669013,
+          "local_linear": -653.02
+        },
+        "L3M1": {
+          "constrained": 1788.403322,
+          "independent": 1795.265764,
+          "same_settings": 1788.453594,
+          "sqrt_linear": 1820.856201,
+          "local_linear": 1768.53
+        },
+        "L3M3": {
+          "constrained": 1889.681115,
+          "independent": 1755.956293,
+          "same_settings": 3736.278564,
+          "sqrt_linear": 1846.617341,
+          "local_linear": 700.3
+        },
+        "L3M4": {
+          "constrained": 2037.207616,
+          "independent": 2042.740918,
+          "same_settings": 2036.830593,
+          "sqrt_linear": 2024.043197,
+          "local_linear": 2014.529
+        },
+        "L3M5": {
+          "constrained": 2040.676786,
+          "independent": 2044.676309,
+          "same_settings": 2040.895324,
+          "sqrt_linear": 2016.145779,
+          "local_linear": 2016.7258
+        }
+      }
+    },
+    "Ru": {
+      "x": 44,
+      "extrapolated": false,
+      "forecasts": {
+        "KL2": {
+          "constrained": 19151.665358,
+          "independent": 19151.291739,
+          "same_settings": 19151.487712,
+          "sqrt_linear": 18709.651139,
+          "local_linear": 19220.694
+        },
+        "KL3": {
+          "constrained": 19280.78816,
+          "independent": 19280.264722,
+          "same_settings": 19280.828129,
+          "sqrt_linear": 18682.917764,
+          "local_linear": 19352.79
+        },
+        "KM2": {
+          "constrained": 21637.637838,
+          "independent": 21633.992169,
+          "same_settings": 21637.711684,
+          "sqrt_linear": 21064.912299,
+          "local_linear": 21718.766
+        },
+        "KM3": {
+          "constrained": 21659.959445,
+          "independent": 21656.766801,
+          "same_settings": 21659.957977,
+          "sqrt_linear": 21047.83954,
+          "local_linear": 21741.972
+        },
+        "KM4": {
+          "constrained": 21835.964845,
+          "independent": 21833.87215,
+          "same_settings": 21846.431416,
+          "sqrt_linear": 21604.010682,
+          "local_linear": 22006.1
+        },
+        "KM5": {
+          "constrained": 21839.990082,
+          "independent": 21839.187943,
+          "same_settings": 21842.834343,
+          "sqrt_linear": 21606.982075,
+          "local_linear": 22011.35
+        },
+        "L1M2": {
+          "constrained": 2741.73817,
+          "independent": 2740.289636,
+          "same_settings": 2741.750969,
+          "sqrt_linear": 2614.684304,
+          "local_linear": 2754.8028
+        },
+        "L1M3": {
+          "constrained": 2764.059777,
+          "independent": 2762.202795,
+          "same_settings": 2764.050851,
+          "sqrt_linear": 2603.183184,
+          "local_linear": 2777.638
+        },
+        "L1M4": {
+          "constrained": 2940.065177,
+          "independent": 2937.900738,
+          "same_settings": 2937.25218,
+          "sqrt_linear": 2705.505266,
+          "local_linear": 2894.19
+        },
+        "L1M5": {
+          "constrained": 2944.090414,
+          "independent": 2942.230415,
+          "same_settings": 2945.108072,
+          "sqrt_linear": 2701.315693,
+          "local_linear": 2898.42
+        },
+        "L1N3": {
+          "constrained": 3210.22335,
+          "independent": 3171.249272,
+          "same_settings": 3215.23258,
+          "sqrt_linear": 2930.986266,
+          "local_linear": 2981.258824
+        },
+        "L2M1": {
+          "constrained": 2382.918566,
+          "independent": 2380.349564,
+          "same_settings": 2382.795556,
+          "sqrt_linear": 2263.638195,
+          "local_linear": 2394.6
+        },
+        "L2M4": {
+          "constrained": 2684.299487,
+          "independent": 2682.257528,
+          "same_settings": 2684.261629,
+          "sqrt_linear": 2531.658032,
+          "local_linear": 2697.2882
+        },
+        "L2M5": {
+          "constrained": 2688.324724,
+          "independent": 2675.005,
+          "same_settings": 11060.721446,
+          "sqrt_linear": 2161.899659,
+          "local_linear": 1404.52
+        },
+        "L2N3": {
+          "constrained": 2954.45766,
+          "independent": 2848.853612,
+          "same_settings": 11220.630986,
+          "sqrt_linear": 2321.972197,
+          "local_linear": 732.1
+        },
+        "L3M1": {
+          "constrained": 2253.795764,
+          "independent": 2251.751496,
+          "same_settings": 2253.934522,
+          "sqrt_linear": 2277.758259,
+          "local_linear": 2262.89
+        },
+        "L3M3": {
+          "constrained": 2379.171285,
+          "independent": 2278.200604,
+          "same_settings": 3355.582813,
+          "sqrt_linear": 2341.658868,
+          "local_linear": 1533.3
+        },
+        "L3M4": {
+          "constrained": 2555.176685,
+          "independent": 2553.683706,
+          "same_settings": 2555.331506,
+          "sqrt_linear": 2544.195291,
+          "local_linear": 2565.221
+        },
+        "L3M5": {
+          "constrained": 2559.201922,
+          "independent": 2557.407265,
+          "same_settings": 2559.013934,
+          "sqrt_linear": 2541.068861,
+          "local_linear": 2569.6482
+        }
+      }
+    },
+    "Pd": {
+      "x": 46,
+      "extrapolated": false,
+      "forecasts": {
+        "KL2": {
+          "constrained": 21020.962444,
+          "independent": 21017.742546,
+          "same_settings": 21020.812529,
+          "sqrt_linear": 20678.238293,
+          "local_linear": 21067.098
+        },
+        "KL3": {
+          "constrained": 21178.126651,
+          "independent": 21174.919404,
+          "same_settings": 21178.139295,
+          "sqrt_linear": 20713.445234,
+          "local_linear": 21226.208
+        },
+        "KM2": {
+          "constrained": 23793.411513,
+          "independent": 23787.722061,
+          "same_settings": 23793.698837,
+          "sqrt_linear": 23351.042854,
+          "local_linear": 23847.282
+        },
+        "KM3": {
+          "constrained": 23821.222253,
+          "independent": 23815.6341,
+          "same_settings": 23821.205283,
+          "sqrt_linear": 23347.900697,
+          "local_linear": 23875.604
+        },
+        "KM4": {
+          "constrained": 24012.210041,
+          "independent": 24008.26759,
+          "same_settings": 24023.311613,
+          "sqrt_linear": 23891.462413,
+          "local_linear": 24240.8
+        },
+        "KM5": {
+          "constrained": 24017.210722,
+          "independent": 24015.311405,
+          "same_settings": 24019.194504,
+          "sqrt_linear": 23897.023436,
+          "local_linear": 24246.3
+        },
+        "L1M2": {
+          "constrained": 3045.247242,
+          "independent": 3043.629857,
+          "same_settings": 3045.198094,
+          "sqrt_linear": 2947.551651,
+          "local_linear": 3053.9256
+        },
+        "L1M3": {
+          "constrained": 3073.057983,
+          "independent": 3071.471488,
+          "same_settings": 3073.059838,
+          "sqrt_linear": 2948.754447,
+          "local_linear": 3082.206
+        },
+        "L1M4": {
+          "constrained": 3264.045771,
+          "independent": 3262.349388,
+          "same_settings": 3263.109321,
+          "sqrt_linear": 3064.675325,
+          "local_linear": 3253.336667
+        },
+        "L1M5": {
+          "constrained": 3269.046452,
+          "independent": 3268.055191,
+          "same_settings": 3269.475411,
+          "sqrt_linear": 3063.07706,
+          "local_linear": 3258.946667
+        },
+        "L1N3": {
+          "constrained": 3561.284902,
+          "independent": 3551.151206,
+          "same_settings": 3562.478852,
+          "sqrt_linear": 3341.99808,
+          "local_linear": 3493.632941
+        },
+        "L2M1": {
+          "constrained": 2661.40325,
+          "independent": 2658.459577,
+          "same_settings": 2661.329091,
+          "sqrt_linear": 2569.534268,
+          "local_linear": 2668.94
+        },
+        "L2M4": {
+          "constrained": 2991.247598,
+          "independent": 2988.940772,
+          "same_settings": 2991.124391,
+          "sqrt_linear": 2872.077601,
+          "local_linear": 2999.7454
+        },
+        "L2M5": {
+          "constrained": 2996.248279,
+          "independent": 2984.27294,
+          "same_settings": 8804.868378,
+          "sqrt_linear": 2499.755114,
+          "local_linear": 1938.4
+        },
+        "L2N3": {
+          "constrained": 3288.486729,
+          "independent": 3222.653696,
+          "same_settings": 9246.255082,
+          "sqrt_linear": 2706.879876,
+          "local_linear": 1424.66
+        },
+        "L3M1": {
+          "constrained": 2504.239043,
+          "independent": 2501.473343,
+          "same_settings": 2504.330639,
+          "sqrt_linear": 2525.36931,
+          "local_linear": 2510.07
+        },
+        "L3M3": {
+          "constrained": 2643.095603,
+          "independent": 2559.308295,
+          "same_settings": 3330.042213,
+          "sqrt_linear": 2611.19896,
+          "local_linear": 1949.8
+        },
+        "L3M4": {
+          "constrained": 2834.083391,
+          "independent": 2832.127461,
+          "same_settings": 2834.34684,
+          "sqrt_linear": 2826.55352,
+          "local_linear": 2840.567
+        },
+        "L3M5": {
+          "constrained": 2839.084072,
+          "independent": 2837.105455,
+          "same_settings": 2838.829288,
+          "sqrt_linear": 2826.27985,
+          "local_linear": 2846.1094
+        }
+      }
+    },
+    "Cd": {
+      "x": 48,
+      "extrapolated": false,
+      "forecasts": {
+        "KL2": {
+          "constrained": 22984.310372,
+          "independent": 22980.050215,
+          "same_settings": 22984.174266,
+          "sqrt_linear": 22745.275975,
+          "local_linear": 23008.213333
+        },
+        "KL3": {
+          "constrained": 23173.929674,
+          "independent": 23169.903122,
+          "same_settings": 23173.922984,
+          "sqrt_linear": 22848.697692,
+          "local_linear": 23199.064667
+        },
+        "KM2": {
+          "constrained": 26060.75873,
+          "independent": 26055.878346,
+          "same_settings": 26061.103299,
+          "sqrt_linear": 25754.920714,
+          "local_linear": 26089.17
+        },
+        "KM3": {
+          "constrained": 26095.042459,
+          "independent": 26090.002856,
+          "same_settings": 26095.098291,
+          "sqrt_linear": 25767.203833,
+          "local_linear": 26123.7
+        },
+        "KM4": {
+          "constrained": 26301.226362,
+          "independent": 26297.835919,
+          "same_settings": 26309.284654,
+          "sqrt_linear": 26293.996944,
+          "local_linear": 26475.5
+        },
+        "KM5": {
+          "constrained": 26307.61963,
+          "independent": 26306.736652,
+          "same_settings": 26309.222127,
+          "sqrt_linear": 26302.386827,
+          "local_linear": 26481.25
+        },
+        "L1M2": {
+          "constrained": 3367.072968,
+          "independent": 3366.007354,
+          "same_settings": 3366.979861,
+          "sqrt_linear": 3300.357033,
+          "local_linear": 3371.768
+        },
+        "L1M3": {
+          "constrained": 3401.356698,
+          "independent": 3400.721794,
+          "same_settings": 3401.348728,
+          "sqrt_linear": 3315.856102,
+          "local_linear": 3406.457333
+        },
+        "L1M4": {
+          "constrained": 3607.540601,
+          "independent": 3606.781645,
+          "same_settings": 3607.480409,
+          "sqrt_linear": 3446.223945,
+          "local_linear": 3612.483333
+        },
+        "L1M5": {
+          "constrained": 3613.933869,
+          "independent": 3614.093688,
+          "same_settings": 3614.172334,
+          "sqrt_linear": 3447.564222,
+          "local_linear": 3619.473333
+        },
+        "L1N3": {
+          "constrained": 3946.640187,
+          "independent": 3954.36682,
+          "same_settings": 3945.821924,
+          "sqrt_linear": 3779.968738,
+          "local_linear": 4006.007059
+        },
+        "L2M1": {
+          "constrained": 2957.145691,
+          "independent": 2955.113563,
+          "same_settings": 2957.142517,
+          "sqrt_linear": 2894.81022,
+          "local_linear": 2961.53
+        },
+        "L2M4": {
+          "constrained": 3316.91599,
+          "independent": 3315.396066,
+          "same_settings": 3316.73791,
+          "sqrt_linear": 3233.963927,
+          "local_linear": 3321.595667
+        },
+        "L2M5": {
+          "constrained": 3323.309258,
+          "independent": 3313.452358,
+          "same_settings": 7235.298039,
+          "sqrt_linear": 2862.12903,
+          "local_linear": 2472.28
+        },
+        "L2N3": {
+          "constrained": 3656.015577,
+          "independent": 3618.267149,
+          "same_settings": 7846.282903,
+          "sqrt_linear": 3121.291614,
+          "local_linear": 2117.22
+        },
+        "L3M1": {
+          "constrained": 2767.526388,
+          "independent": 2765.310439,
+          "same_settings": 2767.539388,
+          "sqrt_linear": 2785.75371,
+          "local_linear": 2770.778
+        },
+        "L3M3": {
+          "constrained": 2921.112785,
+          "independent": 2853.797196,
+          "same_settings": 3391.539536,
+          "sqrt_linear": 2895.418603,
+          "local_linear": 2366.3
+        },
+        "L3M4": {
+          "constrained": 3127.296688,
+          "independent": 3125.87711,
+          "same_settings": 3127.601452,
+          "sqrt_linear": 3123.766538,
+          "local_linear": 3131.278667
+        },
+        "L3M5": {
+          "constrained": 3133.689956,
+          "independent": 3132.376362,
+          "same_settings": 3133.427786,
+          "sqrt_linear": 3126.657137,
+          "local_linear": 3137.563667
+        }
+      }
+    },
+    "Te": {
+      "x": 52,
+      "extrapolated": false,
+      "forecasts": {
+        "KL2": {
+          "constrained": 27200.992618,
+          "independent": 27197.716001,
+          "same_settings": 27200.870229,
+          "sqrt_linear": 27174.702924,
+          "local_linear": 27251.145
+        },
+        "KL3": {
+          "constrained": 27471.383077,
+          "independent": 27468.579545,
+          "same_settings": 27471.370303,
+          "sqrt_linear": 27433.377571,
+          "local_linear": 27525.07
+        },
+        "KM2": {
+          "constrained": 30942.300589,
+          "independent": 30942.57275,
+          "same_settings": 30942.532727,
+          "sqrt_linear": 30915.918349,
+          "local_linear": 31003.815
+        },
+        "KM3": {
+          "constrained": 30993.293522,
+          "independent": 30992.910213,
+          "same_settings": 30993.425161,
+          "sqrt_linear": 30963.536047,
+          "local_linear": 31055.245
+        },
+        "KM4": {
+          "constrained": 31230.020762,
+          "independent": 31230.397338,
+          "same_settings": 31230.42771,
+          "sqrt_linear": 31444.314406,
+          "local_linear": 31354.533333
+        },
+        "KM5": {
+          "constrained": 31240.363644,
+          "independent": 31243.524854,
+          "same_settings": 31242.887692,
+          "sqrt_linear": 31459.079693,
+          "local_linear": 31366.133333
+        },
+        "L1M2": {
+          "constrained": 4069.036936,
+          "independent": 4069.548681,
+          "same_settings": 4068.887742,
+          "sqrt_linear": 4065.781901,
+          "local_linear": 4079.329
+        },
+        "L1M3": {
+          "constrained": 4120.029869,
+          "independent": 4121.42741,
+          "same_settings": 4120.023696,
+          "sqrt_linear": 4114.650583,
+          "local_linear": 4131.21
+        },
+        "L1M4": {
+          "constrained": 4356.757109,
+          "independent": 4357.90384,
+          "same_settings": 4356.794229,
+          "sqrt_linear": 4276.456863,
+          "local_linear": 4379.18
+        },
+        "L1M5": {
+          "constrained": 4367.099991,
+          "independent": 4369.214689,
+          "same_settings": 4367.548085,
+          "sqrt_linear": 4284.715928,
+          "local_linear": 4438.8
+        },
+        "L1N3": {
+          "constrained": 4812.250174,
+          "independent": 4833.303648,
+          "same_settings": 4810.704055,
+          "sqrt_linear": 4736.786585,
+          "local_linear": 5030.755294
+        },
+        "L2M1": {
+          "constrained": 3604.78258,
+          "independent": 3605.631513,
+          "same_settings": 3604.95396,
+          "sqrt_linear": 3603.501765,
+          "local_linear": 3615.369
+        },
+        "L2M4": {
+          "constrained": 4029.028144,
+          "independent": 4029.837803,
+          "same_settings": 4028.814841,
+          "sqrt_linear": 4022.136857,
+          "local_linear": 4040.2535
+        },
+        "L2M5": {
+          "constrained": 4039.371026,
+          "independent": 4033.863501,
+          "same_settings": 5619.735582,
+          "sqrt_linear": 3660.432243,
+          "local_linear": 3540.04
+        },
+        "L2N3": {
+          "constrained": 4484.521209,
+          "independent": 4477.598877,
+          "same_settings": 6369.913935,
+          "sqrt_linear": 4038.627263,
+          "local_linear": 3502.34
+        },
+        "L3M1": {
+          "constrained": 3334.392122,
+          "independent": 3334.654279,
+          "same_settings": 3334.219551,
+          "sqrt_linear": 3344.842556,
+          "local_linear": 3341.511
+        },
+        "L3M3": {
+          "constrained": 3521.910445,
+          "independent": 3483.109183,
+          "same_settings": 3720.895847,
+          "sqrt_linear": 3507.896545,
+          "local_linear": 3199.3
+        },
+        "L3M4": {
+          "constrained": 3758.637685,
+          "independent": 3759.264242,
+          "same_settings": 3758.905317,
+          "sqrt_linear": 3762.756937,
+          "local_linear": 3767.367
+        },
+        "L3M5": {
+          "constrained": 3768.980567,
+          "independent": 3769.69455,
+          "same_settings": 3768.809929,
+          "sqrt_linear": 3772.910607,
+          "local_linear": 3777.0495
+        }
+      }
+    },
+    "Cs": {
+      "x": 55,
+      "extrapolated": false,
+      "forecasts": {
+        "KL2": {
+          "constrained": 30624.710199,
+          "independent": 30623.308521,
+          "same_settings": 30624.600914,
+          "sqrt_linear": 30755.205771,
+          "local_linear": 30637.4325
+        },
+        "KL3": {
+          "constrained": 30972.09472,
+          "independent": 30971.055005,
+          "same_settings": 30972.105905,
+          "sqrt_linear": 31146.790573,
+          "local_linear": 30986.021
+        },
+        "KM2": {
+          "constrained": 34917.669715,
+          "independent": 34921.856016,
+          "same_settings": 34917.772601,
+          "sqrt_linear": 35095.753251,
+          "local_linear": 34933.275
+        },
+        "KM3": {
+          "constrained": 34985.185286,
+          "independent": 34988.276151,
+          "same_settings": 34985.15414,
+          "sqrt_linear": 35173.795406,
+          "local_linear": 35000.8375
+        },
+        "KM4": {
+          "constrained": 35244.721462,
+          "independent": 35247.611992,
+          "same_settings": 35242.665771,
+          "sqrt_linear": 35609.144853,
+          "local_linear": 35321.033333
+        },
+        "KM5": {
+          "constrained": 35259.007435,
+          "independent": 35264.49491,
+          "same_settings": 35263.284864,
+          "sqrt_linear": 35629.319669,
+          "local_linear": 35341.033333
+        },
+        "L1M2": {
+          "constrained": 4649.258244,
+          "independent": 4650.452954,
+          "same_settings": 4649.084098,
+          "sqrt_linear": 4692.187892,
+          "local_linear": 4651.149
+        },
+        "L1M3": {
+          "constrained": 4716.773815,
+          "independent": 4718.829369,
+          "same_settings": 4716.825683,
+          "sqrt_linear": 4770.263721,
+          "local_linear": 4719.499
+        },
+        "L1M4": {
+          "constrained": 4976.309992,
+          "independent": 4978.2148,
+          "same_settings": 4975.881675,
+          "sqrt_linear": 4957.875271,
+          "local_linear": 4990.505
+        },
+        "L1M5": {
+          "constrained": 4990.595964,
+          "independent": 4993.316553,
+          "same_settings": 4991.319481,
+          "sqrt_linear": 4972.234917,
+          "local_linear": 5127.0
+        },
+        "L1N3": {
+          "constrained": 5539.177278,
+          "independent": 5558.721099,
+          "same_settings": 5538.455692,
+          "sqrt_linear": 5525.166936,
+          "local_linear": 5799.316471
+        },
+        "L2M1": {
+          "constrained": 4142.956674,
+          "independent": 4145.284678,
+          "same_settings": 4143.255646,
+          "sqrt_linear": 4185.892608,
+          "local_linear": 4144.664
+        },
+        "L2M4": {
+          "constrained": 4620.011264,
+          "independent": 4621.903386,
+          "same_settings": 4619.819276,
+          "sqrt_linear": 4669.616795,
+          "local_linear": 4622.624
+        },
+        "L2M5": {
+          "constrained": 4634.297236,
+          "independent": 4630.973375,
+          "same_settings": 5327.391354,
+          "sqrt_linear": 4323.52061,
+          "local_linear": 4340.86
+        },
+        "L2N3": {
+          "constrained": 5182.87855,
+          "independent": 5184.570085,
+          "same_settings": 6103.54247,
+          "sqrt_linear": 4804.077153,
+          "local_linear": 4541.18
+        },
+        "L3M1": {
+          "constrained": 3795.572154,
+          "independent": 3797.392205,
+          "same_settings": 3795.282705,
+          "sqrt_linear": 3797.68923,
+          "local_linear": 3796.079
+        },
+        "L3M3": {
+          "constrained": 4013.090566,
+          "independent": 3990.591593,
+          "same_settings": 4105.255732,
+          "sqrt_linear": 4005.788826,
+          "local_linear": 3824.05
+        },
+        "L3M4": {
+          "constrained": 4272.626743,
+          "independent": 4274.42417,
+          "same_settings": 4272.819841,
+          "sqrt_linear": 4280.993555,
+          "local_linear": 4274.159
+        },
+        "L3M5": {
+          "constrained": 4286.912715,
+          "independent": 4288.675463,
+          "same_settings": 4286.850428,
+          "sqrt_linear": 4297.412242,
+          "local_linear": 4288.194
+        }
+      }
+    },
+    "Ce": {
+      "x": 58,
+      "extrapolated": false,
+      "forecasts": {
+        "KL2": {
+          "constrained": 34279.467014,
+          "independent": 34280.029691,
+          "same_settings": 34279.377781,
+          "sqrt_linear": 34557.222305,
+          "local_linear": 34439.78625
+        },
+        "KL3": {
+          "constrained": 34720.416427,
+          "independent": 34721.042964,
+          "same_settings": 34720.469657,
+          "sqrt_linear": 35095.834799,
+          "local_linear": 34894.1265
+        },
+        "KM2": {
+          "constrained": 39171.901289,
+          "independent": 39178.624902,
+          "same_settings": 39171.913265,
+          "sqrt_linear": 39540.519589,
+          "local_linear": 39366.4625
+        },
+        "KM3": {
+          "constrained": 39259.977475,
+          "independent": 39265.133507,
+          "same_settings": 39259.578443,
+          "sqrt_linear": 39652.34922,
+          "local_linear": 39457.30875
+        },
+        "KM4": {
+          "constrained": 39542.219679,
+          "independent": 39546.257215,
+          "same_settings": 39541.406594,
+          "sqrt_linear": 40032.911599,
+          "local_linear": 40053.047059
+        },
+        "KM5": {
+          "constrained": 39561.299921,
+          "independent": 39567.541532,
+          "same_settings": 39567.474712,
+          "sqrt_linear": 40059.034209,
+          "local_linear": 40079.835294
+        },
+        "L1M2": {
+          "constrained": 5277.756359,
+          "independent": 5278.912446,
+          "same_settings": 5277.569971,
+          "sqrt_linear": 5363.454461,
+          "local_linear": 5310.8025
+        },
+        "L1M3": {
+          "constrained": 5365.832545,
+          "independent": 5367.5626,
+          "same_settings": 5365.992782,
+          "sqrt_linear": 5474.320238,
+          "local_linear": 5402.9775
+        },
+        "L1M4": {
+          "constrained": 5648.074749,
+          "independent": 5649.993166,
+          "same_settings": 5647.236752,
+          "sqrt_linear": 5689.645439,
+          "local_linear": 5685.81
+        },
+        "L1M5": {
+          "constrained": 5667.154992,
+          "independent": 5669.67421,
+          "same_settings": 5668.040161,
+          "sqrt_linear": 5710.886942,
+          "local_linear": 5815.2
+        },
+        "L1N3": {
+          "constrained": 6330.024088,
+          "independent": 6343.825216,
+          "same_settings": 6330.348355,
+          "sqrt_linear": 6374.204686,
+          "local_linear": 6567.877647
+        },
+        "L2M1": {
+          "constrained": 4728.506482,
+          "independent": 4731.111194,
+          "same_settings": 4728.903312,
+          "sqrt_linear": 4811.888182,
+          "local_linear": 4760.6425
+        },
+        "L2M4": {
+          "constrained": 5262.752664,
+          "independent": 5264.701346,
+          "same_settings": 5262.606365,
+          "sqrt_linear": 5365.396939,
+          "local_linear": 5299.035
+        },
+        "L2M5": {
+          "constrained": 5281.832907,
+          "independent": 5279.419415,
+          "same_settings": 5529.217661,
+          "sqrt_linear": 5041.775514,
+          "local_linear": 5141.68
+        },
+        "L2N3": {
+          "constrained": 5944.702003,
+          "independent": 5948.134636,
+          "same_settings": 6324.405665,
+          "sqrt_linear": 5635.911174,
+          "local_linear": 5580.02
+        },
+        "L3M1": {
+          "constrained": 4287.557069,
+          "independent": 4289.983156,
+          "same_settings": 4287.198582,
+          "sqrt_linear": 4279.275939,
+          "local_linear": 4306.135
+        },
+        "L3M3": {
+          "constrained": 4539.561048,
+          "independent": 4528.719014,
+          "same_settings": 4575.738658,
+          "sqrt_linear": 4536.710098,
+          "local_linear": 4448.8
+        },
+        "L3M4": {
+          "constrained": 4821.803252,
+          "independent": 4823.938189,
+          "same_settings": 4821.917635,
+          "sqrt_linear": 4832.653447,
+          "local_linear": 4844.4525
+        },
+        "L3M5": {
+          "constrained": 4840.883494,
+          "independent": 4842.859155,
+          "same_settings": 4840.928278,
+          "sqrt_linear": 4856.038049,
+          "local_linear": 4864.0675
+        }
+      }
+    },
+    "Sm": {
+      "x": 62,
+      "extrapolated": false,
+      "forecasts": {
+        "KL2": {
+          "constrained": 39523.601001,
+          "independent": 39526.232935,
+          "same_settings": 39523.544729,
+          "sqrt_linear": 39971.154533,
+          "local_linear": 39686.12875
+        },
+        "KL3": {
+          "constrained": 40119.360594,
+          "independent": 40121.605423,
+          "same_settings": 40119.48112,
+          "sqrt_linear": 40727.764556,
+          "local_linear": 40295.8555
+        },
+        "KM2": {
+          "constrained": 45292.720435,
+          "independent": 45300.272416,
+          "same_settings": 45292.69854,
+          "sqrt_linear": 45878.990275,
+          "local_linear": 45492.6875
+        },
+        "KM3": {
+          "constrained": 45415.474995,
+          "independent": 45420.930944,
+          "same_settings": 45414.402049,
+          "sqrt_linear": 46041.101237,
+          "local_linear": 45617.03625
+        },
+        "KM4": {
+          "constrained": 45728.05558,
+          "independent": 45731.495313,
+          "same_settings": 45732.168001,
+          "sqrt_linear": 46334.057062,
+          "local_linear": 46872.741176
+        },
+        "KM5": {
+          "constrained": 45754.947655,
+          "independent": 45759.907439,
+          "same_settings": 45762.577884,
+          "sqrt_linear": 46368.947363,
+          "local_linear": 46907.505882
+        },
+        "L1M2": {
+          "constrained": 6193.992671,
+          "independent": 6194.20724,
+          "same_settings": 6193.815592,
+          "sqrt_linear": 6328.259674,
+          "local_linear": 6228.4675
+        },
+        "L1M3": {
+          "constrained": 6316.747231,
+          "independent": 6316.942974,
+          "same_settings": 6317.091985,
+          "sqrt_linear": 6488.418629,
+          "local_linear": 6354.9925
+        },
+        "L1M4": {
+          "constrained": 6629.327816,
+          "independent": 6630.406233,
+          "same_settings": 6628.354688,
+          "sqrt_linear": 6743.663956,
+          "local_linear": 6668.87
+        },
+        "L1M5": {
+          "constrained": 6656.219891,
+          "independent": 6657.612779,
+          "same_settings": 6657.034069,
+          "sqrt_linear": 6775.296589,
+          "local_linear": 6732.8
+        },
+        "L1N3": {
+          "constrained": 7483.506134,
+          "independent": 7488.644045,
+          "same_settings": 7484.786762,
+          "sqrt_linear": 7600.610973,
+          "local_linear": 7592.625882
+        },
+        "L2M1": {
+          "constrained": 5585.938068,
+          "independent": 5587.218113,
+          "same_settings": 5586.387115,
+          "sqrt_linear": 5714.378526,
+          "local_linear": 5620.0075
+        },
+        "L2M4": {
+          "constrained": 6204.454579,
+          "independent": 6205.145384,
+          "same_settings": 6204.383419,
+          "sqrt_linear": 6368.237453,
+          "local_linear": 6241.945
+        },
+        "L2M5": {
+          "constrained": 6231.346654,
+          "independent": 6228.540749,
+          "same_settings": 6259.498648,
+          "sqrt_linear": 6085.263329,
+          "local_linear": 6209.44
+        },
+        "L2N3": {
+          "constrained": 7058.632897,
+          "independent": 7059.623999,
+          "same_settings": 7118.096809,
+          "sqrt_linear": 6848.287405,
+          "local_linear": 6965.14
+        },
+        "L3M1": {
+          "constrained": 4990.178475,
+          "independent": 4991.84684,
+          "same_settings": 4989.822029,
+          "sqrt_linear": 4966.098269,
+          "local_linear": 5010.105
+        },
+        "L3M3": {
+          "constrained": 5296.114401,
+          "independent": 5294.276226,
+          "same_settings": 5302.35914,
+          "sqrt_linear": 5295.983558,
+          "local_linear": 5281.8
+        },
+        "L3M4": {
+          "constrained": 5608.694986,
+          "independent": 5610.003089,
+          "same_settings": 5608.726051,
+          "sqrt_linear": 5620.191728,
+          "local_linear": 5631.4775
+        },
+        "L3M5": {
+          "constrained": 5635.587061,
+          "independent": 5636.647945,
+          "same_settings": 5635.740672,
+          "sqrt_linear": 5653.954503,
+          "local_linear": 5659.6025
+        }
+      }
+    },
+    "Er": {
+      "x": 68,
+      "extrapolated": false,
+      "forecasts": {
+        "KL2": {
+          "constrained": 48221.622825,
+          "independent": 48225.356842,
+          "same_settings": 48221.600921,
+          "sqrt_linear": 48830.431835,
+          "local_linear": 48370.935714
+        },
+        "KL3": {
+          "constrained": 49128.020193,
+          "independent": 49131.179705,
+          "same_settings": 49128.212581,
+          "sqrt_linear": 49961.096602,
+          "local_linear": 49294.442857
+        },
+        "KM2": {
+          "constrained": 55479.642753,
+          "independent": 55484.673569,
+          "same_settings": 55479.663249,
+          "sqrt_linear": 56269.801091,
+          "local_linear": 55669.957143
+        },
+        "KM3": {
+          "constrained": 55673.17586,
+          "independent": 55676.009481,
+          "same_settings": 55671.302641,
+          "sqrt_linear": 56518.544116,
+          "local_linear": 55863.585714
+        },
+        "KM4": {
+          "constrained": 56032.426721,
+          "independent": 56033.139784,
+          "same_settings": 56040.486075,
+          "sqrt_linear": 56648.896256,
+          "local_linear": 57102.282353
+        },
+        "KM5": {
+          "constrained": 56074.577102,
+          "independent": 56075.765275,
+          "same_settings": 56080.167989,
+          "sqrt_linear": 56698.732309,
+          "local_linear": 57149.011765
+        },
+        "L1M2": {
+          "constrained": 7745.291354,
+          "independent": 7743.814976,
+          "same_settings": 7745.206404,
+          "sqrt_linear": 7925.002752,
+          "local_linear": 7777.82
+        },
+        "L1M3": {
+          "constrained": 7938.824461,
+          "independent": 7936.613254,
+          "same_settings": 7939.370668,
+          "sqrt_linear": 8171.044148,
+          "local_linear": 7975.177143
+        },
+        "L1M4": {
+          "constrained": 8298.075322,
+          "independent": 8297.585366,
+          "same_settings": 8297.699705,
+          "sqrt_linear": 8492.530929,
+          "local_linear": 8334.65
+        },
+        "L1M5": {
+          "constrained": 8340.225702,
+          "independent": 8339.748382,
+          "same_settings": 8340.469892,
+          "sqrt_linear": 8542.354514,
+          "local_linear": 8377.007143
+        },
+        "L1N3": {
+          "constrained": 9435.005662,
+          "independent": 9432.622268,
+          "same_settings": 9436.17285,
+          "sqrt_linear": 9642.411733,
+          "local_linear": 9535.196
+        },
+        "L2M1": {
+          "constrained": 7044.385559,
+          "independent": 7042.392526,
+          "same_settings": 7044.700003,
+          "sqrt_linear": 7213.463142,
+          "local_linear": 7075.325714
+        },
+        "L2M4": {
+          "constrained": 7810.803896,
+          "independent": 7808.925208,
+          "same_settings": 7810.822984,
+          "sqrt_linear": 8033.498914,
+          "local_linear": 7846.482857
+        },
+        "L2M5": {
+          "constrained": 7852.954276,
+          "independent": 7848.464164,
+          "same_settings": 7847.525942,
+          "sqrt_linear": 7834.383505,
+          "local_linear": 7883.697143
+        },
+        "L2N3": {
+          "constrained": 8947.734236,
+          "independent": 8944.382349,
+          "same_settings": 8920.130138,
+          "sqrt_linear": 8888.132188,
+          "local_linear": 9042.82
+        },
+        "L3M1": {
+          "constrained": 6137.988191,
+          "independent": 6136.824979,
+          "same_settings": 6137.826948,
+          "sqrt_linear": 6092.13188,
+          "local_linear": 6151.664286
+        },
+        "L3M3": {
+          "constrained": 6545.155667,
+          "independent": 6546.82735,
+          "same_settings": 6544.536673,
+          "sqrt_linear": 6544.990388,
+          "local_linear": 6563.9
+        },
+        "L3M4": {
+          "constrained": 6904.406528,
+          "independent": 6903.290519,
+          "same_settings": 6904.377205,
+          "sqrt_linear": 6912.91006,
+          "local_linear": 6923.494286
+        },
+        "L3M5": {
+          "constrained": 6946.556909,
+          "independent": 6945.304766,
+          "same_settings": 6946.767226,
+          "sqrt_linear": 6964.576422,
+          "local_linear": 6966.955714
+        }
+      }
+    },
+    "Yb": {
+      "x": 70,
+      "extrapolated": false,
+      "forecasts": {
+        "KL2": {
+          "constrained": 51353.031929,
+          "independent": 51356.50495,
+          "same_settings": 51353.010813,
+          "sqrt_linear": 51980.425324,
+          "local_linear": 51533.601429
+        },
+        "KL3": {
+          "constrained": 52387.977123,
+          "independent": 52391.009162,
+          "same_settings": 52388.174216,
+          "sqrt_linear": 53248.323927,
+          "local_linear": 52589.945714
+        },
+        "KM2": {
+          "constrained": 59156.002579,
+          "independent": 59159.817602,
+          "same_settings": 59156.021898,
+          "sqrt_linear": 59968.899307,
+          "local_linear": 59381.814286
+        },
+        "KM3": {
+          "constrained": 59379.094482,
+          "independent": 59380.942977,
+          "same_settings": 59377.157729,
+          "sqrt_linear": 60249.509036,
+          "local_linear": 59607.471429
+        },
+        "KM4": {
+          "constrained": 59754.483564,
+          "independent": 59754.682476,
+          "same_settings": 59761.209702,
+          "sqrt_linear": 60317.341588,
+          "local_linear": 60512.129412
+        },
+        "KM5": {
+          "constrained": 59802.837215,
+          "independent": 59803.218831,
+          "same_settings": 59806.917847,
+          "sqrt_linear": 60372.638015,
+          "local_linear": 60562.847059
+        },
+        "L1M2": {
+          "constrained": 8312.258237,
+          "independent": 8310.564831,
+          "same_settings": 8312.228165,
+          "sqrt_linear": 8497.126514,
+          "local_linear": 8351.68
+        },
+        "L1M3": {
+          "constrained": 8535.35014,
+          "independent": 8532.851725,
+          "same_settings": 8535.905248,
+          "sqrt_linear": 8774.980102,
+          "local_linear": 8580.154286
+        },
+        "L1M4": {
+          "constrained": 8910.739221,
+          "independent": 8910.002598,
+          "same_settings": 8910.629969,
+          "sqrt_linear": 9120.243707,
+          "local_linear": 8956.51
+        },
+        "L1M5": {
+          "constrained": 8959.092873,
+          "independent": 8958.307169,
+          "same_settings": 8959.117385,
+          "sqrt_linear": 9176.82541,
+          "local_linear": 9004.444286
+        },
+        "L1N3": {
+          "constrained": 10148.777189,
+          "independent": 10145.834207,
+          "same_settings": 10149.583973,
+          "sqrt_linear": 10376.929674,
+          "local_linear": 10250.294
+        },
+        "L2M1": {
+          "constrained": 7578.713465,
+          "independent": 7575.978805,
+          "same_settings": 7578.927627,
+          "sqrt_linear": 7751.917774,
+          "local_linear": 7616.431429
+        },
+        "L2M4": {
+          "constrained": 8401.451635,
+          "independent": 8399.120217,
+          "same_settings": 8401.486011,
+          "sqrt_linear": 8631.519584,
+          "local_linear": 8445.165714
+        },
+        "L2M5": {
+          "constrained": 8449.805286,
+          "independent": 8445.065065,
+          "same_settings": 8448.25236,
+          "sqrt_linear": 8466.460484,
+          "local_linear": 8490.194286
+        },
+        "L2N3": {
+          "constrained": 9639.489602,
+          "independent": 9635.579742,
+          "same_settings": 9618.600812,
+          "sqrt_linear": 9627.088565,
+          "local_linear": 9735.38
+        },
+        "L3M1": {
+          "constrained": 6543.768271,
+          "independent": 6541.813472,
+          "same_settings": 6543.708999,
+          "sqrt_linear": 6493.023114,
+          "local_linear": 6560.278571
+        },
+        "L3M3": {
+          "constrained": 6991.117359,
+          "independent": 6992.488278,
+          "same_settings": 6990.712511,
+          "sqrt_linear": 6990.685102,
+          "local_linear": 7013.0
+        },
+        "L3M4": {
+          "constrained": 7366.506441,
+          "independent": 7364.781693,
+          "same_settings": 7366.469944,
+          "sqrt_linear": 7373.525747,
+          "local_linear": 7389.268571
+        },
+        "L3M5": {
+          "constrained": 7414.860092,
+          "independent": 7413.091243,
+          "same_settings": 7415.06197,
+          "sqrt_linear": 7431.782991,
+          "local_linear": 7438.641429
+        }
+      }
+    },
+    "Hf": {
+      "x": 72,
+      "extrapolated": false,
+      "forecasts": {
+        "KL2": {
+          "constrained": 54605.351321,
+          "independent": 54608.227958,
+          "same_settings": 54605.324337,
+          "sqrt_linear": 55228.869342,
+          "local_linear": 54696.267143
+        },
+        "KL3": {
+          "constrained": 55783.349805,
+          "independent": 55785.998756,
+          "same_settings": 55783.538801,
+          "sqrt_linear": 56640.276239,
+          "local_linear": 55885.448571
+        },
+        "KM2": {
+          "constrained": 62978.791077,
+          "independent": 62981.425984,
+          "same_settings": 62978.785652,
+          "sqrt_linear": 63785.744827,
+          "local_linear": 63093.671429
+        },
+        "KM3": {
+          "constrained": 63234.918296,
+          "independent": 63235.954619,
+          "same_settings": 63233.062538,
+          "sqrt_linear": 64099.715936,
+          "local_linear": 63351.357143
+        },
+        "KM4": {
+          "constrained": 63626.83213,
+          "independent": 63627.060095,
+          "same_settings": 63631.05179,
+          "sqrt_linear": 64100.869719,
+          "local_linear": 63921.976471
+        },
+        "KM5": {
+          "constrained": 63682.038089,
+          "independent": 63682.205706,
+          "same_settings": 63684.739965,
+          "sqrt_linear": 64161.86575,
+          "local_linear": 63976.682353
+        },
+        "L1M2": {
+          "constrained": 8905.520122,
+          "independent": 8903.905172,
+          "same_settings": 8905.556145,
+          "sqrt_linear": 9089.18831,
+          "local_linear": 8925.54
+        },
+        "L1M3": {
+          "constrained": 9161.647341,
+          "independent": 9159.26676,
+          "same_settings": 9162.171563,
+          "sqrt_linear": 9400.446448,
+          "local_linear": 9185.131429
+        },
+        "L1M4": {
+          "constrained": 9553.561175,
+          "independent": 9552.808997,
+          "same_settings": 9553.675273,
+          "sqrt_linear": 9770.335044,
+          "local_linear": 9578.37
+        },
+        "L1M5": {
+          "constrained": 9608.767134,
+          "independent": 9607.91819,
+          "same_settings": 9608.602376,
+          "sqrt_linear": 9834.022101,
+          "local_linear": 9631.881429
+        },
+        "L1N3": {
+          "constrained": 10896.63843,
+          "independent": 10893.927792,
+          "same_settings": 10897.013984,
+          "sqrt_linear": 11138.406459,
+          "local_linear": 10965.392
+        },
+        "L2M1": {
+          "constrained": 8138.291691,
+          "independent": 8135.227223,
+          "same_settings": 8138.384072,
+          "sqrt_linear": 8309.752286,
+          "local_linear": 8157.537143
+        },
+        "L2M4": {
+          "constrained": 9021.480809,
+          "independent": 9019.078442,
+          "same_settings": 9021.521454,
+          "sqrt_linear": 9251.007013,
+          "local_linear": 9043.848571
+        },
+        "L2M5": {
+          "constrained": 9076.686768,
+          "independent": 9072.032677,
+          "same_settings": 9076.742445,
+          "sqrt_linear": 9123.055924,
+          "local_linear": 9096.691429
+        },
+        "L2N3": {
+          "constrained": 10364.558064,
+          "independent": 10360.610212,
+          "same_settings": 10352.927485,
+          "sqrt_linear": 10395.549,
+          "local_linear": 10427.94
+        },
+        "L3M1": {
+          "constrained": 6960.293206,
+          "independent": 6957.867542,
+          "same_settings": 6960.344656,
+          "sqrt_linear": 6906.687696,
+          "local_linear": 6968.892857
+        },
+        "L3M3": {
+          "constrained": 7451.568491,
+          "independent": 7452.389973,
+          "same_settings": 7451.287342,
+          "sqrt_linear": 7451.059367,
+          "local_linear": 7462.1
+        },
+        "L3M4": {
+          "constrained": 7843.482325,
+          "independent": 7841.4441,
+          "same_settings": 7843.441648,
+          "sqrt_linear": 7848.996222,
+          "local_linear": 7855.042857
+        },
+        "L3M5": {
+          "constrained": 7898.688284,
+          "independent": 7896.713072,
+          "same_settings": 7898.871042,
+          "sqrt_linear": 7914.15586,
+          "local_linear": 7910.327143
+        }
+      }
+    },
+    "Re": {
+      "x": 75,
+      "extrapolated": false,
+      "forecasts": {
+        "KL2": {
+          "constrained": 59717.805363,
+          "independent": 59719.162762,
+          "same_settings": 59717.758569,
+          "sqrt_linear": 60286.130109,
+          "local_linear": 59767.1525
+        },
+        "KL3": {
+          "constrained": 61140.636154,
+          "independent": 61142.156144,
+          "same_settings": 61140.787891,
+          "sqrt_linear": 61924.564059,
+          "local_linear": 61197.36025
+        },
+        "KM2": {
+          "constrained": 68996.79131,
+          "independent": 68997.885176,
+          "same_settings": 68996.692902,
+          "sqrt_linear": 69731.789305,
+          "local_linear": 69056.3175
+        },
+        "KM3": {
+          "constrained": 69309.776245,
+          "independent": 69310.041497,
+          "same_settings": 69308.327353,
+          "sqrt_linear": 70098.605,
+          "local_linear": 69371.025
+        },
+        "KM4": {
+          "constrained": 69727.279538,
+          "independent": 69728.934224,
+          "same_settings": 69727.40258,
+          "sqrt_linear": 69991.942166,
+          "local_linear": 69788.725
+        },
+        "KM5": {
+          "constrained": 69794.120703,
+          "independent": 69795.470754,
+          "same_settings": 69796.372393,
+          "sqrt_linear": 70061.936156,
+          "local_linear": 69855.175
+        },
+        "L1M2": {
+          "constrained": 9846.898992,
+          "independent": 9845.995092,
+          "same_settings": 9847.049855,
+          "sqrt_linear": 10014.664819,
+          "local_linear": 9857.525
+        },
+        "L1M3": {
+          "constrained": 10159.883927,
+          "independent": 10158.46985,
+          "same_settings": 10160.284743,
+          "sqrt_linear": 10379.01545,
+          "local_linear": 10171.905
+        },
+        "L1M4": {
+          "constrained": 10577.38722,
+          "independent": 10577.059729,
+          "same_settings": 10577.672828,
+          "sqrt_linear": 10787.43185,
+          "local_linear": 10590.2925
+        },
+        "L1M5": {
+          "constrained": 10644.228385,
+          "independent": 10643.746487,
+          "same_settings": 10643.885952,
+          "sqrt_linear": 10862.428001,
+          "local_linear": 10657.545
+        },
+        "L1N3": {
+          "constrained": 12086.271725,
+          "independent": 12084.874692,
+          "same_settings": 12086.006189,
+          "sqrt_linear": 12331.169469,
+          "local_linear": 12100.7425
+        },
+        "L2M1": {
+          "constrained": 9026.944685,
+          "independent": 9024.310611,
+          "same_settings": 9026.829973,
+          "sqrt_linear": 9182.841328,
+          "local_linear": 9037.115
+        },
+        "L2M4": {
+          "constrained": 10009.474175,
+          "independent": 10007.761336,
+          "same_settings": 10009.508121,
+          "sqrt_linear": 10220.488329,
+          "local_linear": 10022.14125
+        },
+        "L2M5": {
+          "constrained": 10076.315341,
+          "independent": 10072.497736,
+          "same_settings": 10074.147847,
+          "sqrt_linear": 10153.921196,
+          "local_linear": 10086.435
+        },
+        "L2N3": {
+          "constrained": 11518.35868,
+          "independent": 11515.129282,
+          "same_settings": 11517.021514,
+          "sqrt_linear": 11603.559763,
+          "local_linear": 11530.1075
+        },
+        "L3M1": {
+          "constrained": 7604.113893,
+          "independent": 7601.799349,
+          "same_settings": 7604.331597,
+          "sqrt_linear": 7551.134598,
+          "local_linear": 7607.915
+        },
+        "L3M3": {
+          "constrained": 8169.140091,
+          "independent": 8169.196847,
+          "same_settings": 8168.568271,
+          "sqrt_linear": 8169.144925,
+          "local_linear": 8175.53
+        },
+        "L3M4": {
+          "constrained": 8586.643384,
+          "independent": 8584.844153,
+          "same_settings": 8586.597272,
+          "sqrt_linear": 8590.054663,
+          "local_linear": 8591.995
+        },
+        "L3M5": {
+          "constrained": 8653.484549,
+          "independent": 8651.914373,
+          "same_settings": 8653.624419,
+          "sqrt_linear": 8666.151971,
+          "local_linear": 8659.279
+        }
+      }
+    },
+    "Ir": {
+      "x": 77,
+      "extrapolated": false,
+      "forecasts": {
+        "KL2": {
+          "constrained": 63287.385944,
+          "independent": 63287.352553,
+          "same_settings": 63287.321605,
+          "sqrt_linear": 63780.700446,
+          "local_linear": 63337.9175
+        },
+        "KL3": {
+          "constrained": 64895.859703,
+          "independent": 64896.224745,
+          "same_settings": 64895.970933,
+          "sqrt_linear": 65578.328841,
+          "local_linear": 64954.38675
+        },
+        "KM2": {
+          "constrained": 73204.876596,
+          "independent": 73205.134756,
+          "same_settings": 73204.678448,
+          "sqrt_linear": 73843.003088,
+          "local_linear": 73264.5725
+        },
+        "KM3": {
+          "constrained": 73561.234226,
+          "independent": 73561.272478,
+          "same_settings": 73560.229806,
+          "sqrt_linear": 74246.916851,
+          "local_linear": 73623.075
+        },
+        "KM4": {
+          "constrained": 73996.351508,
+          "independent": 74000.083067,
+          "same_settings": 73995.751805,
+          "sqrt_linear": 74063.177298,
+          "local_linear": 74061.575
+        },
+        "KM5": {
+          "constrained": 74071.956426,
+          "independent": 74075.321104,
+          "same_settings": 74076.253577,
+          "sqrt_linear": 74139.468963,
+          "local_linear": 74133.725
+        },
+        "L1M2": {
+          "constrained": 10510.48375,
+          "independent": 10510.404294,
+          "same_settings": 10510.715603,
+          "sqrt_linear": 10656.571701,
+          "local_linear": 10522.115
+        },
+        "L1M3": {
+          "constrained": 10866.84138,
+          "independent": 10866.525222,
+          "same_settings": 10867.11411,
+          "sqrt_linear": 11058.307773,
+          "local_linear": 10877.895
+        },
+        "L1M4": {
+          "constrained": 11301.958661,
+          "independent": 11302.166032,
+          "same_settings": 11302.216157,
+          "sqrt_linear": 11493.469587,
+          "local_linear": 11314.2975
+        },
+        "L1M5": {
+          "constrained": 11377.56358,
+          "independent": 11377.578334,
+          "same_settings": 11377.1951,
+          "sqrt_linear": 11576.439176,
+          "local_linear": 11390.375
+        },
+        "L1N3": {
+          "constrained": 12927.482542,
+          "independent": 12927.206162,
+          "same_settings": 12926.878442,
+          "sqrt_linear": 13160.043364,
+          "local_linear": 12941.2475
+        },
+        "L2M1": {
+          "constrained": 9653.774462,
+          "independent": 9652.042497,
+          "same_settings": 9653.519883,
+          "sqrt_linear": 9789.12554,
+          "local_linear": 9662.505
+        },
+        "L2M4": {
+          "constrained": 10708.965564,
+          "independent": 10708.202619,
+          "same_settings": 10708.986367,
+          "sqrt_linear": 10893.642654,
+          "local_linear": 10721.27375
+        },
+        "L2M5": {
+          "constrained": 10784.570482,
+          "independent": 10781.739313,
+          "same_settings": 10780.402856,
+          "sqrt_linear": 10871.812787,
+          "local_linear": 10789.145
+        },
+        "L2N3": {
+          "constrained": 12334.489444,
+          "independent": 12332.050893,
+          "same_settings": 12335.736208,
+          "sqrt_linear": 12445.780343,
+          "local_linear": 12349.3225
+        },
+        "L3M1": {
+          "constrained": 8045.300703,
+          "independent": 8043.663038,
+          "same_settings": 8045.617299,
+          "sqrt_linear": 7996.732552,
+          "local_linear": 8048.105
+        },
+        "L3M3": {
+          "constrained": 8665.374523,
+          "independent": 8665.223106,
+          "same_settings": 8664.465105,
+          "sqrt_linear": 8666.218071,
+          "local_linear": 8673.71
+        },
+        "L3M4": {
+          "constrained": 9100.491805,
+          "independent": 9099.352762,
+          "same_settings": 9100.440041,
+          "sqrt_linear": 9102.662109,
+          "local_linear": 9105.305
+        },
+        "L3M5": {
+          "constrained": 9176.096723,
+          "independent": 9175.284276,
+          "same_settings": 9176.202822,
+          "sqrt_linear": 9186.440585,
+          "local_linear": 9181.353
+        }
+      }
+    },
+    "Hg": {
+      "x": 80,
+      "extrapolated": false,
+      "forecasts": {
+        "KL2": {
+          "constrained": 68893.673047,
+          "independent": 68891.180355,
+          "same_settings": 68893.585611,
+          "sqrt_linear": 69207.150693,
+          "local_linear": 68928.96
+        },
+        "KL3": {
+          "constrained": 70818.548471,
+          "independent": 70816.636824,
+          "same_settings": 70818.581316,
+          "sqrt_linear": 71255.335366,
+          "local_linear": 70859.703333
+        },
+        "KM2": {
+          "constrained": 79824.381713,
+          "independent": 79823.636132,
+          "same_settings": 79823.994575,
+          "sqrt_linear": 80230.59996,
+          "local_linear": 79866.823333
+        },
+        "KM3": {
+          "constrained": 80255.177915,
+          "independent": 80255.137293,
+          "same_settings": 80255.010064,
+          "sqrt_linear": 80692.963341,
+          "local_linear": 80299.56
+        },
+        "KM4": {
+          "constrained": 80717.505623,
+          "independent": 80726.361792,
+          "same_settings": 80724.860378,
+          "sqrt_linear": 80385.810246,
+          "local_linear": 80770.666667
+        },
+        "KM5": {
+          "constrained": 80807.959182,
+          "independent": 80816.548284,
+          "same_settings": 80821.757688,
+          "sqrt_linear": 80471.996977,
+          "local_linear": 80864.666667
+        },
+        "L1M2": {
+          "constrained": 11563.199625,
+          "independent": 11564.656774,
+          "same_settings": 11563.543794,
+          "sqrt_linear": 11656.81584,
+          "local_linear": 11571.84
+        },
+        "L1M3": {
+          "constrained": 11993.995826,
+          "independent": 11995.692445,
+          "same_settings": 11994.033657,
+          "sqrt_linear": 12117.61574,
+          "local_linear": 12004.8
+        },
+        "L1M4": {
+          "constrained": 12456.323534,
+          "independent": 12457.525258,
+          "same_settings": 12456.328411,
+          "sqrt_linear": 12594.485992,
+          "local_linear": 12466.466667
+        },
+        "L1M5": {
+          "constrained": 12546.777093,
+          "independent": 12547.715168,
+          "same_settings": 12546.514662,
+          "sqrt_linear": 12690.066804,
+          "local_linear": 12557.566667
+        },
+        "L1N3": {
+          "constrained": 14266.911259,
+          "independent": 14268.024075,
+          "same_settings": 14266.041134,
+          "sqrt_linear": 14453.902039,
+          "local_linear": 14278.8
+        },
+        "L2M1": {
+          "constrained": 10648.779702,
+          "independent": 10649.090159,
+          "same_settings": 10648.345284,
+          "sqrt_linear": 10734.889132,
+          "local_linear": 10655.406667
+        },
+        "L2M4": {
+          "constrained": 11823.832576,
+          "independent": 11824.963737,
+          "same_settings": 11823.827305,
+          "sqrt_linear": 11943.624314,
+          "local_linear": 11832.9
+        },
+        "L2M5": {
+          "constrained": 11914.286135,
+          "independent": 11913.310518,
+          "same_settings": 11912.055425,
+          "sqrt_linear": 11994.622285,
+          "local_linear": 11924.533333
+        },
+        "L2N3": {
+          "constrained": 13634.420301,
+          "independent": 13633.253349,
+          "same_settings": 13634.514065,
+          "sqrt_linear": 13764.431324,
+          "local_linear": 13642.3
+        },
+        "L3M1": {
+          "constrained": 8723.904278,
+          "independent": 8724.06467,
+          "same_settings": 8724.328804,
+          "sqrt_linear": 8689.079511,
+          "local_linear": 8724.206667
+        },
+        "L3M3": {
+          "constrained": 9436.629444,
+          "independent": 9436.849474,
+          "same_settings": 9435.606988,
+          "sqrt_linear": 9439.351948,
+          "local_linear": 9439.19
+        },
+        "L3M4": {
+          "constrained": 9898.957151,
+          "independent": 9899.423006,
+          "same_settings": 9898.891541,
+          "sqrt_linear": 9899.426005,
+          "local_linear": 9901.896667
+        },
+        "L3M5": {
+          "constrained": 9989.41071,
+          "independent": 9990.300991,
+          "same_settings": 9989.465915,
+          "sqrt_linear": 9995.310316,
+          "local_linear": 9992.826667
+        }
+      }
+    },
+    "Bi": {
+      "x": 83,
+      "extrapolated": false,
+      "forecasts": {
+        "KL2": {
+          "constrained": 74815.567005,
+          "independent": 74810.693574,
+          "same_settings": 74815.479063,
+          "sqrt_linear": 74855.114627,
+          "local_linear": 74949.3725
+        },
+        "KL3": {
+          "constrained": 77108.158277,
+          "independent": 77103.713462,
+          "same_settings": 77108.104699,
+          "sqrt_linear": 77167.973114,
+          "local_linear": 77267.26875
+        },
+        "KM2": {
+          "constrained": 86830.757515,
+          "independent": 86829.220248,
+          "same_settings": 86830.18437,
+          "sqrt_linear": 86883.128268,
+          "local_linear": 86996.21
+        },
+        "KM3": {
+          "constrained": 87348.882104,
+          "independent": 87348.775282,
+          "same_settings": 87349.552965,
+          "sqrt_linear": 87407.304287,
+          "local_linear": 87521.88375
+        },
+        "KM4": {
+          "constrained": 87839.19886,
+          "independent": 87856.065658,
+          "same_settings": 87875.900657,
+          "sqrt_linear": 86967.379493,
+          "local_linear": 87765.666667
+        },
+        "KM5": {
+          "constrained": 87946.797265,
+          "independent": 87963.794755,
+          "same_settings": 87982.389814,
+          "sqrt_linear": 87063.999555,
+          "local_linear": 87870.166667
+        },
+        "L1M2": {
+          "constrained": 12689.418236,
+          "independent": 12692.302893,
+          "same_settings": 12689.836521,
+          "sqrt_linear": 12701.920556,
+          "local_linear": 12722.605
+        },
+        "L1M3": {
+          "constrained": 13207.542825,
+          "independent": 13211.066365,
+          "same_settings": 13207.350752,
+          "sqrt_linear": 13225.367087,
+          "local_linear": 13247.206875
+        },
+        "L1M4": {
+          "constrained": 13697.859581,
+          "independent": 13699.947778,
+          "same_settings": 13697.468418,
+          "sqrt_linear": 13745.854157,
+          "local_linear": 13738.8575
+        },
+        "L1M5": {
+          "constrained": 13805.457985,
+          "independent": 13807.184752,
+          "same_settings": 13805.431193,
+          "sqrt_linear": 13854.827468,
+          "local_linear": 13847.67375
+        },
+        "L1N3": {
+          "constrained": 15706.52375,
+          "independent": 15708.100956,
+          "same_settings": 15705.728399,
+          "sqrt_linear": 15808.418113,
+          "local_linear": 15753.855625
+        },
+        "L2M1": {
+          "constrained": 11714.098072,
+          "independent": 11716.661367,
+          "same_settings": 11713.569924,
+          "sqrt_linear": 11724.257455,
+          "local_linear": 11744.515875
+        },
+        "L2M4": {
+          "constrained": 13023.631855,
+          "independent": 13026.635533,
+          "same_settings": 13023.605293,
+          "sqrt_linear": 13041.906181,
+          "local_linear": 13062.2695
+        },
+        "L2M5": {
+          "constrained": 13131.230259,
+          "independent": 13131.983696,
+          "same_settings": 13140.001131,
+          "sqrt_linear": 13172.598319,
+          "local_linear": 13174.7625
+        },
+        "L2N3": {
+          "constrained": 15032.296024,
+          "independent": 15032.166789,
+          "same_settings": 15029.744734,
+          "sqrt_linear": 15149.466435,
+          "local_linear": 15075.1875
+        },
+        "L3M1": {
+          "constrained": 9421.5068,
+          "independent": 9423.886846,
+          "same_settings": 9421.962093,
+          "sqrt_linear": 9410.166504,
+          "local_linear": 9426.2475
+        },
+        "L3M3": {
+          "constrained": 10240.723827,
+          "independent": 10242.061276,
+          "same_settings": 10240.658352,
+          "sqrt_linear": 10245.514817,
+          "local_linear": 10253.67375
+        },
+        "L3M4": {
+          "constrained": 10731.040583,
+          "independent": 10733.38668,
+          "same_settings": 10730.955962,
+          "sqrt_linear": 10729.613174,
+          "local_linear": 10744.5785
+        },
+        "L3M5": {
+          "constrained": 10838.638988,
+          "independent": 10841.418925,
+          "same_settings": 10838.651438,
+          "sqrt_linear": 10838.304218,
+          "local_linear": 10853.642125
+        }
+      }
+    }
+  }
+}
