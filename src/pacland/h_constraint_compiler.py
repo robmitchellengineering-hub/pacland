@@ -78,6 +78,20 @@ def compile_finite_fibres(variables, candidates, scopes, candidate_limit=100000)
     return compile_model(variables, candidates, scopes, candidate_limit)
 
 
+def global_compatibility(lifts, coordinate_moduli, scopes, base_modulus=1,
+                         norm_bound=None):
+    """Finite-fibre measurement discovery with measurement cost = modulus.
+
+    The exact least extending modulus that closes every false join of an
+    arbitrary integral observation (arbitrary primitive directions, per-coordinate
+    moduli and scope family) via the second-determinantal-divisor criterion. See
+    ``h_global_compatibility.discover_measurement``.
+    """
+    from .h_global_compatibility import discover_measurement
+    return discover_measurement(lifts, coordinate_moduli, scopes, base_modulus,
+                                norm_bound)
+
+
 if __name__=='__main__':
     m=compile_rules([('log',dict(a=1,b=1,c=-1,d=-1)),('square',dict(a=1,b=1,e=-1)),('reciprocal',dict(c=1,d=1,f=-1))])
     r=finite_candidates(m,dict(a=3,b=4,f='3/2'))

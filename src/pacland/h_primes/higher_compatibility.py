@@ -7,7 +7,7 @@ from collections import defaultdict, Counter
 from itertools import combinations
 from math import gcd, lcm, prod
 from . import joint
-from .compatibility import primitive, cross, projective_label
+from .compatibility import primitive, minors, projective_label
 from .twins import project, prime
 
 
@@ -114,7 +114,7 @@ def witness_divisors(fibres, base):
     for anchor in fibres[0]:
         ds = {0}
         for fibre in fibres[1:]:
-            local = {gcd(*cross(anchor, u)) for u in fibre}
+            local = {gcd(*minors(anchor, u)) for u in fibre}
             local = {d for d in local if d % base == 0}
             if not local:
                 ds = set()

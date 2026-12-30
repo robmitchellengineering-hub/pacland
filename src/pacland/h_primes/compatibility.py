@@ -23,6 +23,15 @@ def cross(u, v):
             u[0]*v[1]-u[1]*v[0])
 
 
+def minors(u, v):
+    """All 2x2 minors of the 2 x n matrix with rows u, v (arbitrary dimension).
+
+    gcd of these components equals gcd of the 3d cross-product components when
+    n == 3, so this generalises the cross product without changing any gcd.
+    """
+    return [u[i]*v[j]-u[j]*v[i] for i in range(len(u)) for j in range(i+1, len(u))]
+
+
 def minor_divisor(u, v, w):
     """Second determinantal divisor (first is 1 by primitivity)."""
     return gcd(*cross(u, v), *cross(u, w), *cross(v, w))
