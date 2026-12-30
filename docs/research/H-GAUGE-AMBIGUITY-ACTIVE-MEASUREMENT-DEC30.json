@@ -1,0 +1,151 @@
+{
+  "source": "aa9cc9a879d3a404a80d81f5d78eb6f04aee3ca0",
+  "basis": [
+    80,
+    1048,
+    32,
+    70,
+    362,
+    2156,
+    3238,
+    2764,
+    8,
+    72,
+    76,
+    3417
+  ],
+  "gauge": {
+    "triples": 4096,
+    "gaugeGeneratorCount": 12,
+    "gaugeInvolutions": true,
+    "gaugeCommuting": true,
+    "gaugeUpperBlock": true,
+    "orbitHistogram": {
+      "2048": 2
+    },
+    "representatives": [
+      [
+        [
+          1,
+          165,
+          207,
+          42,
+          218,
+          135,
+          14,
+          75,
+          422,
+          1220,
+          650,
+          2048
+        ],
+        [
+          1,
+          2,
+          64,
+          150,
+          203,
+          103,
+          4,
+          129,
+          259,
+          730,
+          1611,
+          2574
+        ],
+        [
+          108,
+          212,
+          68,
+          158,
+          229,
+          155,
+          64,
+          227,
+          1994,
+          1162,
+          681,
+          2048
+        ]
+      ],
+      [
+        [
+          1,
+          165,
+          207,
+          42,
+          218,
+          135,
+          14,
+          75,
+          488,
+          1162,
+          708,
+          2048
+        ],
+        [
+          1,
+          2,
+          64,
+          150,
+          203,
+          103,
+          4,
+          129,
+          258,
+          512,
+          1694,
+          2561
+        ],
+        [
+          108,
+          212,
+          68,
+          158,
+          229,
+          155,
+          64,
+          227,
+          1924,
+          1255,
+          708,
+          2048
+        ]
+      ]
+    ]
+  },
+  "rankProbes": {
+    "singleChecks": 384,
+    "singleDifferences": 0,
+    "singles": [],
+    "pairChecks": 73536,
+    "pairDifferences": 0,
+    "pairs": []
+  },
+  "activeMeasurement": {
+    "witness": [
+      {
+        "i": 1,
+        "j": 8,
+        "k": 0,
+        "x": 1,
+        "y": 0,
+        "sig": 0
+      }
+    ],
+    "hist": [
+      2048,
+      2048
+    ],
+    "verification": [
+      [
+        1
+      ],
+      [
+        0
+      ]
+    ],
+    "scope": "Gauge-invariant parity in adapted coordinates under 12-dimensional constraint-preserving shear group; not asserted invariant under all possible changes of marking."
+  },
+  "scope": "Orbits under the 12-dimensional shear subgroup derived as quotients of solutions to one fixed generator's affine constraints. All 4096 candidate triples enumerated. No universal H uniqueness or full tensor lift asserted."
+}
