@@ -1,0 +1,44 @@
+"""The H reconstruction frontier — one view over the cross-synthesis.
+
+Shows what is connected (modules + CLI + certificate store), what exact results are
+committed, and what remains open. Used by ``sextant h frontier``.
+"""
+from __future__ import annotations
+
+from .h_certificates import list_certificates, load
+
+
+def frontier() -> dict:
+    """Return the H frontier: connected machinery, certificates, open obligations."""
+    certs = list_certificates()
+    status = {}
+    try:
+        from . import h_infinity
+        status = h_infinity.certificateStatus()
+    except Exception:  # pragma: no cover - h_infinity optional
+        status = {}
+
+    nilpotent = load("nilpotent-envelope")
+    permutation = {}
+    try:
+        from .h_permutation_model import run as permutation_model
+        permutation = permutation_model()
+    except Exception:  # pragma: no cover - sympy optional
+        permutation = {}
+
+    return {
+        "cross_synthesis": {
+            "modules": [
+                "h_certificates", "h_permutation_model", "h_infinity",
+                "h_reconstruction", "h_tools", "h_global_compatibility",
+            ],
+            "cli": "sextant h <op>  |  sextant verify <claim>",
+            "certificate_store": "h_certificates.load(name)",
+        },
+        "certificate_count": len(certs),
+        "certificates": certs,
+        "nilpotent_envelope": nilpotent.get("data", {}).get("envelope"),
+        "independent_permutation_model": permutation,
+        "open_obligations": status.get("open", []),
+        "replayed": status.get("replayed", []),
+    }
