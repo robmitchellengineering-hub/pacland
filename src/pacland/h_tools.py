@@ -265,6 +265,16 @@ def run(task, payload):
         if name:
             return run_stage(name)
         return {"stages": stages()}
+    if task == "integral-lift-cut":
+        from .h_deck.integral_lift_cut import run as deck_run
+        return deck_run(tuple(payload.get("permutation", [1, 0, 2, 3])))
+    if task == "normalizer-exhaust":
+        from .h_deck.involution_normalizer_exhaust import run as normalizer_run
+        return normalizer_run(tuple(payload.get("permutation", [1, 0, 2, 3])))
+    if task == "actual-quotient":
+        from .h_deck import discover_actual_quotient  # noqa: F401  (monkey-patches E.exhaust)
+        from .h_deck import involution_normalizer_exhaust as E
+        return E.run(tuple(payload.get("permutation", [1, 0, 2, 3])))
     if task in PRIME_DEMOS:
         from .h_primes import run as prime_run
         return prime_run(task, payload)
@@ -497,6 +507,9 @@ DEMOS = {
     "frontier": {},
     "cubic-normalizer-bridge": {},
     "deck31": {},
+    "integral-lift-cut": {"permutation": [1, 0, 2, 3]},
+    "normalizer-exhaust": {"permutation": [1, 0, 2, 3]},
+    "actual-quotient": {"permutation": [1, 0, 2, 3]},
     "prime2-marking":{},
     "prime2-marking-decode":{"bits":[0,0,0,0,0,0,0,0,0]},
     "prime2-integral-marking":{"permutation":[1,0,2,3]},
