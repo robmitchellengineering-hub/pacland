@@ -102,6 +102,20 @@
    "title": "FSS Gaussian domination \u2014 CLOSED (the `hdecrease` fold was a misreading)"
   },
   {
+   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/H-OPERATIONS.md",
+   "kind": "doc",
+   "path": "docs/H-OPERATIONS.md",
+   "summary": "Use this from a PACLAND checkout with Python 3.10+, the project dependencies including SymPy, and assertions enabled. The path calculations use the scripts and certificates in the\u2026",
+   "title": "Working with H in Sextant"
+  },
+  {
+   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/H-OPERATOR-CAPABILITIES-DEC28.md",
+   "kind": "doc",
+   "path": "docs/H-OPERATOR-CAPABILITIES-DEC28.md",
+   "summary": "Branch: research/h-interval-validation-dec28. Integration pin: 5983050d71e8bfc9554af734c99ccdbe7281e7a6.",
+   "title": "Operational H: operator discovery integration"
+  },
+  {
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/docs/HTHE-PAIRING.md",
    "kind": "doc",
    "path": "docs/HTHE-PAIRING.md",
@@ -2846,6 +2860,13 @@
    "title": "gv_basis.py"
   },
   {
+   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/scripts/h_end_to_end_demo.py",
+   "kind": "script",
+   "path": "scripts/h_end_to_end_demo.py",
+   "summary": "End-to-end operational-H workflow (12 steps) on a planted multiplicative system.",
+   "title": "h_end_to_end_demo.py"
+  },
+  {
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/scripts/height_error.py",
    "kind": "script",
    "path": "scripts/height_error.py",
@@ -4029,6 +4050,167 @@
    "title": "verify_flux_scaling_numeric.py"
   },
   {
+   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/scripts/verify_h_cm_early_stop.py",
+   "kind": "script",
+   "path": "scripts/verify_h_cm_early_stop.py",
+   "summary": "",
+   "title": "verify_h_cm_early_stop.py"
+  },
+  {
+   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/scripts/verify_h_cm_extended_holdout.py",
+   "kind": "script",
+   "path": "scripts/verify_h_cm_extended_holdout.py",
+   "summary": "Equivalent local implementation with Euler criterion in place of legendre_symbol",
+   "title": "verify_h_cm_extended_holdout.py"
+  },
+  {
+   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/scripts/verify_h_cm_local_compatibility.py",
+   "kind": "script",
+   "path": "scripts/verify_h_cm_local_compatibility.py",
+   "summary": "",
+   "title": "verify_h_cm_local_compatibility.py"
+  },
+  {
+   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/scripts/verify_h_cm_minimal_witnesses.py",
+   "kind": "script",
+   "path": "scripts/verify_h_cm_minimal_witnesses.py",
+   "summary": "",
+   "title": "verify_h_cm_minimal_witnesses.py"
+  },
+  {
+   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/scripts/verify_h_cm_order_certificate.py",
+   "kind": "script",
+   "path": "scripts/verify_h_cm_order_certificate.py",
+   "summary": "",
+   "title": "verify_h_cm_order_certificate.py"
+  },
+  {
+   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/scripts/verify_h_cm_partial_generator.py",
+   "kind": "script",
+   "path": "scripts/verify_h_cm_partial_generator.py",
+   "summary": "",
+   "title": "verify_h_cm_partial_generator.py"
+  },
+  {
+   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/scripts/verify_h_cm_periods.py",
+   "kind": "script",
+   "path": "scripts/verify_h_cm_periods.py",
+   "summary": "",
+   "title": "verify_h_cm_periods.py"
+  },
+  {
+   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/scripts/verify_h_cm_retained_constraints.py",
+   "kind": "script",
+   "path": "scripts/verify_h_cm_retained_constraints.py",
+   "summary": "",
+   "title": "verify_h_cm_retained_constraints.py"
+  },
+  {
+   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/scripts/verify_h_cm_selection.py",
+   "kind": "script",
+   "path": "scripts/verify_h_cm_selection.py",
+   "summary": "",
+   "title": "verify_h_cm_selection.py"
+  },
+  {
+   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/scripts/verify_h_cm_two_million.py",
+   "kind": "script",
+   "path": "scripts/verify_h_cm_two_million.py",
+   "summary": "",
+   "title": "verify_h_cm_two_million.py"
+  },
+  {
+   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/scripts/verify_h_four_gate_primality.py",
+   "kind": "script",
+   "path": "scripts/verify_h_four_gate_primality.py",
+   "summary": "",
+   "title": "verify_h_four_gate_primality.py"
+  },
+  {
+   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/scripts/verify_h_gate_active.py",
+   "kind": "script",
+   "path": "scripts/verify_h_gate_active.py",
+   "summary": "",
+   "title": "verify_h_gate_active.py"
+  },
+  {
+   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/scripts/verify_h_gate_blind.py",
+   "kind": "script",
+   "path": "scripts/verify_h_gate_blind.py",
+   "summary": "",
+   "title": "verify_h_gate_blind.py"
+  },
+  {
+   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/scripts/verify_h_gate_certificate.py",
+   "kind": "script",
+   "path": "scripts/verify_h_gate_certificate.py",
+   "summary": "",
+   "title": "verify_h_gate_certificate.py"
+  },
+  {
+   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/scripts/verify_h_gate_holdout.py",
+   "kind": "script",
+   "path": "scripts/verify_h_gate_holdout.py",
+   "summary": "",
+   "title": "verify_h_gate_holdout.py"
+  },
+  {
+   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/scripts/verify_h_gate_million.py",
+   "kind": "script",
+   "path": "scripts/verify_h_gate_million.py",
+   "summary": "",
+   "title": "verify_h_gate_million.py"
+  },
+  {
+   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/scripts/verify_h_gate_primality.py",
+   "kind": "script",
+   "path": "scripts/verify_h_gate_primality.py",
+   "summary": "",
+   "title": "verify_h_gate_primality.py"
+  },
+  {
+   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/scripts/verify_h_integrated_cli.py",
+   "kind": "script",
+   "path": "scripts/verify_h_integrated_cli.py",
+   "summary": "Run from installed PACLAND checkout; no network required.",
+   "title": "verify_h_integrated_cli.py"
+  },
+  {
+   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/scripts/verify_h_joint_gate_certificate.py",
+   "kind": "script",
+   "path": "scripts/verify_h_joint_gate_certificate.py",
+   "summary": "",
+   "title": "verify_h_joint_gate_certificate.py"
+  },
+  {
+   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/scripts/verify_h_prime_search_baseline.py",
+   "kind": "script",
+   "path": "scripts/verify_h_prime_search_baseline.py",
+   "summary": "Conventional baseline, not an H acceleration or primality certificate.",
+   "title": "verify_h_prime_search_baseline.py"
+  },
+  {
+   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/scripts/verify_h_quadratic_cm_pseudoprimes.py",
+   "kind": "script",
+   "path": "scripts/verify_h_quadratic_cm_pseudoprimes.py",
+   "summary": "",
+   "title": "verify_h_quadratic_cm_pseudoprimes.py"
+  },
+  {
+   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/scripts/verify_h_quartic_primality.py",
+   "kind": "script",
+   "path": "scripts/verify_h_quartic_primality.py",
+   "summary": "",
+   "title": "verify_h_quartic_primality.py"
+  },
+  {
+   "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/scripts/verify_h_word_reconstruction.py",
+   "kind": "script",
+   "path": "scripts/verify_h_word_reconstruction.py",
+   "summary": "Independent chain controls for cyclic word reconstruction.",
+   "title": "verify_h_word_reconstruction.py"
+  },
+  {
    "href": "https://github.com/robmitchellengineering-hub/pacland/blob/main/scripts/verify_results.py",
    "kind": "script",
    "path": "scripts/verify_results.py",
@@ -4251,6 +4433,13 @@
    "path": "web/energy.html",
    "summary": "page on this site",
    "title": "energy"
+  },
+  {
+   "href": "./h-primes.html",
+   "kind": "page",
+   "path": "web/h-primes.html",
+   "summary": "page on this site",
+   "title": "h-primes"
   },
   {
    "href": "./h-reconstruction.html",
