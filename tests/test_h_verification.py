@@ -80,9 +80,11 @@ def test_observation_selection_responds_to_candidate_count():
     assert reconstruct("observation-selection", candidates=1).data["candidate_count"] == 1
     assert reconstruct("observation-selection", candidates=5).data["candidate_count"] == 5
     one = reconstruct("observation-selection", candidates=1).data
-    assert "no probe needed" in one["next_observation"]
+    assert one["next_observation"] is None  # counts alone give no observation choice
+    assert one["status"] == "prediction_table_required"
     five = reconstruct("observation-selection", candidates=5).data
-    assert "5 surviving" in five["next_observation"]
+    assert five["next_observation"] is None
+    assert five["status"] == "prediction_table_required"
 
 
 def test_certificate_ingest_missing_is_unverified():

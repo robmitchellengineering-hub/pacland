@@ -905,14 +905,8 @@ def observation_selection(candidates, observed=None):
         n = candidates if type(candidates)==int else len(candidates)
         if n < 0:
             raise ValueError("negative candidate count")
-        if n == 0:
-            next_obs = "no candidates"
-        elif n == 1:
-            next_obs = "no probe needed"
-        else:
-            next_obs = f"{n} surviving"
         data = dict(candidate_count=n, surviving_candidates=candidates,
-                    status="prediction_table_required", next_observation=next_obs)
+                    status="prediction_table_required", next_observation=None)
     return Operational("observation-selection", "reconstruction", data,
                        "categorical", "candidate predictions", "minimize largest surviving partition",
                        False, "exact-numeric" if "ranking" in data else "unchecked",
