@@ -60,6 +60,26 @@ def _recovered_gate() -> dict:
     }
 
 
+def _quaternion_norm(q4) -> int:
+    return sum(int(x) * int(x) for x in q4)
+
+
+def _factor_gate_norms(n: int) -> dict:
+    """Factor a quaternion norm into the four golden-gate norms {5,13,17,29}."""
+    remaining = n
+    factors = {}
+    for g in sorted(GATES):
+        ng = GATES[g][0]**2 + GATES[g][1]**2
+        e = 0
+        while remaining % ng == 0:
+            remaining //= ng
+            e += 1
+        if e:
+            factors[str(g)] = e
+    return {"norm": n, "gate_norm_factors": factors,
+            "residual": remaining, "fully_factored": remaining == 1}
+
+
 def run(q: int = 5, p: int = 13) -> dict:
     if q not in GATES:
         return {"error": f"gate norm {q} not one of the H primes {sorted(GATES)}"}
@@ -76,6 +96,13 @@ def run(q: int = 5, p: int = 13) -> dict:
     recovered = _recovered_gate()
     gate_4d = [sq2[0], sq2[1], 0, 0]
     agrees = (recovered.get("gate_prediction") == gate_4d) if q == 5 else None
+
+    # cross-field norm agreement: every recovered quaternion's norm factors into
+    # products of the four golden-gate norms {5,13,17,29}.
+    norm_analysis = {
+        name: _factor_gate_norms(_quaternion_norm(q4))
+        for name, q4 in (recovered.get("predictions") or {}).items()
+    }
 
     return {
         "presentation": "golden-gate (Hamilton quaternion)",
@@ -110,6 +137,9 @@ def run(q: int = 5, p: int = 13) -> dict:
             "order_realized": arith["prediction"]["order_divides"],
             "computed_order": arith["computed"]["order"],
             "recovered_gate_equals_golden_gate_squared": agrees,
-            "note": "recover gate == (a+bi)^2 for q=5; other norms compute their own squared axis",
+            "recovered_norms_factor_into_gate_norms": {
+                k: v["fully_factored"] for k, v in norm_analysis.items()
+            },
+            "norm_factorization": norm_analysis,
         },
     }
