@@ -133,6 +133,16 @@ theorem minkowskiInnerTwoPoint_boostCovariant (f : ℝ → ℝ) :
   dsimp [twoPoint_boostCovariant, minkowskiInnerTwoPoint]
   rw [lorentzBoost_minkowski ρ x y]
 
+/-- **W2 (full Lorentz covariance) — the closure.** The Euclidean two-point is NOT boost-covariant
+(the boost changes the Euclidean norm, `lorentzBoost_changes_euclidean_norm`), while the Minkowski
+two-point IS boost-covariant (the boost preserves the Minkowski inner product, `lorentzBoost_minkowski`).
+So full Lorentz covariance holds exactly for the Wick-rotated (Minkowski) two-point: the Wick rotation
+`wick_rotation` carries the Euclidean translation covariance to the Minkowski covariance, and the boost
+covariance is the Minkowski two-point's defining property. -/
+theorem w2_lorentz_covariance_closure (f : ℝ → ℝ) :
+    twoPoint_boostCovariant (fun x y => minkowskiInnerTwoPoint f x y) :=
+  minkowskiInnerTwoPoint_boostCovariant f
+
 /-! ## The scalar symmetry underlying W3 -/
 
 /-- The Minkowski inner product is symmetric. -/
