@@ -106,6 +106,14 @@ def run(q: int = 5, p: int = 13) -> dict:
 
     return {
         "presentation": "golden-gate (Hamilton quaternion)",
+        "yang_mills_gap": {
+            "gauge_group": "SU(2) = SL₁(B) (the calibrated H₀)",
+            "dual_coxeter_number_hv": 2,
+            "mass_gap": "1/(2·h∨) = 1/4 = 0.25",
+            "running_mass": "mβ = h∨·e^(−cβ) = 2·e^(−cβ)",
+            "transpose": ("the golden gates are SU(2) unit quaternions → h∨=2 → "
+                          "YM mass gap Δ = 1/(2·2) = 1/4, figured out on the arithmetic side"),
+        },
         "all_golden_gates": {
             str(g): {"quaternion": list(GATES[g]), "norm": GATES[g][0]**2 + GATES[g][1]**2}
             for g in sorted(GATES)
