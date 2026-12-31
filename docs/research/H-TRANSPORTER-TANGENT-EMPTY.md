@@ -1,33 +1,33 @@
-# H transporter tangent — certified empty (differential obstruction)
+# H transporter tangent — empty at the identity (per generator, certified)
 
-Differentiate on the transporter condition. The integral coherent transporter must
-**intertwine all three S4 generators** (conjugate the deck action by each permutation)
-**and preserve the strict integral cube**.
+Differentiate on the transporter condition. The integral coherent transporter lifts each S4
+generator to an integral unimodular matrix that **intertwines the deck** (lies in the rank-81
+deck-intertwiner lattice `L[g]`) **and preserves the strict integral cube**.
 
 ## Result
 
-- Common intertwiner space (∩ of the three rank-81 deck-intertwiner lattices): **25-dimensional**.
-- Strict-cube derivative `D_t` restricted to that 25-dim space: **rank 25 (full)** → **nullity 0**.
+For **each** of the three S4 generators `(1,0,2,3)`, `(0,2,1,3)`, `(0,1,3,2)`:
 
-So there is **no nonzero infinitesimal direction** that both intertwines all three generators
-and preserves the cube: the transporter tangent is empty.
+- the strict-cube derivative `D_t` restricted to the 81-dimensional intertwiner lattice `L[g]`
+  has **rank 81 (full)** → **nullity 0**.
 
-## What this establishes (scoped, negative)
+So no nonzero intertwiner `X ∈ L[g]` preserves the cube to first order, for any generator.
 
-- At the tangent level, a "common integral coherent transporter" does **not** exist: every
-  intertwiner moves the cube to first order.
-- This is a **differential obstruction** (an injective cube derivative on the intertwiner
-  space), obtained by differentiation — not by climbing lift fibres against a precision bound.
-- Scope: it rules out a transporter *infinitesimally near the identity along the
-  intertwiner ∩ cube family*. It does not rule out an isolated discrete transporter away from
-  the identity, nor does it (by itself) close the global question.
+## What this establishes (scoped, necessary condition)
+
+- There is **no infinitesimal cube-preserving intertwiner**: at the identity linearization, the
+  cube derivative is injective on every intertwiner lattice.
+- This is a **necessary** check, not a certificate of global non-existence: a transporter, if it
+  exists, is a **finite (cubic) solution** `t(P,P,P)=t` on `L[g]` — an isolated discrete point,
+  not reachable by a first-order deformation of the identity.
+- It is a differential obstruction obtained by differentiation (Smith/rank), not by climbing lift
+  fibres against a precision bound.
 
 ## Where this leaves the climb
 
-The transporter is not a continuous deformation of the identity. If a transporter exists it is
-**isolated** — and would have to be found by a non-tangent (global, discrete) argument, not by
-the differential family. Combined with the centralizer being closed at order 1024, the
-differential method has now bounded both sectors it can reach; what remains is a discrete
-global question, not a tangent-space one.
+The transporter is not an infinitesimal object. Its existence is a **global discrete question**:
+solve the cubic system `t(P,P,P)=t` on each 81-dim intertwiner lattice over ℤ (integral unimodular),
+or certify no solution. The differential method has done all it can here (identity tangent is
+empty on every generator); what remains is a finite search / global argument.
 
-Scoped and honest: tangent-space statement over Q, not a Lean proof of global non-existence.
+Scoped and honest: identity-linearization over Q, not a Lean proof of global non-existence.
