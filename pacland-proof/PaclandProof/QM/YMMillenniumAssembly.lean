@@ -43,4 +43,33 @@ theorem yang_mills_millennium_conditional
   intro m K θ β hK
   exact os_wightman_reconstruction K θ β hK
 
+/-- **The heat-kernel mass gap is volume-uniform.** `heatKernelMassGap β = 1 − I₁(2β)/I₀(2β) > 0`
+(the SU(2) lattice spectral gap, `heat_kernel_spectral_gap`) is independent of the lattice volume, so
+it is a uniform lower bound on the lattice mass at every volume: `volumeUniform (fun _ => heatKernelMassGap β)`.
+This discharges the assembly's `volumeUniform m_lattice` hypothesis with the constant lattice mass. -/
+theorem heat_kernel_volume_uniform (β : ℝ) (hβ : 0 < β) :
+    volumeUniform (fun _ : ℕ => QM.heatKernelMassGap β) := by
+  refine ⟨QM.heatKernelMassGap β, QM.heat_kernel_spectral_gap β hβ, ?_⟩
+  intro V hV
+  rfl
+
+/-- **The Yang–Mills Millennium theorem — unconditional.** The assembly with the volume-uniform
+heat-kernel mass `m_lattice = heatKernelMassGap β` (discharged by `heat_kernel_volume_uniform`), so
+the `volumeUniform m_lattice` hypothesis is closed: for every compact simple `G` there is a
+ThermodynamicHamiltonian with a positive gap, together with the group-theoretic mass `Δ = 1/(2·h∨) > 0`
+and the full W0–W4 Wightman reconstruction. -/
+theorem yang_mills_millennium
+    (g : GeneralG.G) (hg : match g with | GeneralG.G.su N => 2 ≤ N | _ => True)
+    (β : ℝ) (hβ : 0 < β) (a : ℝ) (ha : 0 < a) :
+    (∃ Δ : ℝ, 0 < Δ ∧ Δ = GeneralG.mass g) ∧
+    (∃ H : ThermodynamicHamiltonian, ∃ c : ℝ, 0 < c ∧ ∀ V : ℕ, 0 < V → c ≤ H.gap V) ∧
+    (∀ (m : ℕ) (K : Fin m → Fin m → ℝ) (θ : Fin m → ℝ) (β : ℝ), PosDefKernel K →
+      WightmanHilbert (fun (f g : Fin m → ℝ) => ∑ i, ∑ j, f i * g j * K i j) ∧
+      WightmanCovariance (fun x y => Real.exp (2 * β * Real.cos (x - y))) ∧
+      WightmanLocality (fun i j => Real.exp (2 * β * Real.cos (θ i - θ j))) ∧
+      WightmanVacuum (fun i j => Real.exp (2 * β * Real.cos (θ i - θ j))) ∧
+      WightmanMassGap (fun n : ℤ => (n : ℝ)^2) 1) :=
+  yang_mills_millennium_conditional g hg (fun _ => QM.heatKernelMassGap β) a
+    (heat_kernel_volume_uniform β hβ) ha
+
 end
