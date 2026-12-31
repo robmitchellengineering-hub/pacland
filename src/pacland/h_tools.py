@@ -265,6 +265,9 @@ def run(task, payload):
         if name:
             return run_stage(name)
         return {"stages": stages()}
+    if task == "operational":
+        from .h_operational import run as operational
+        return operational(int(payload.get("q", 5)), int(payload.get("p", 13)))
     if task in PRIME_DEMOS:
         from .h_primes import run as prime_run
         return prime_run(task, payload)
@@ -497,6 +500,7 @@ DEMOS = {
     "frontier": {},
     "cubic-normalizer-bridge": {},
     "deck31": {},
+    "operational": {"q": 5, "p": 13},
     "prime2-marking":{},
     "prime2-marking-decode":{"bits":[0,0,0,0,0,0,0,0,0]},
     "prime2-integral-marking":{"permutation":[1,0,2,3]},
