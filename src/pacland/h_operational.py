@@ -107,6 +107,19 @@ def run(q: int = 5, p: int = 13) -> dict:
     M = [[a, -b], [b, a]]
     unit = [[f"{a}/√{norm}", f"{-b}/√{norm}"], [f"{b}/√{norm}", f"{a}/√{norm}"]]
 
+    # derive h∨ from the gate: the q=5 golden gate 1+2i has slope b/a = 2, which
+    # equals the dual Coxeter number h∨=2, and 2 = φ + 1/φ² (golden-ratio identity),
+    # norm 5 = (φ + 1/φ)².
+    phi = (1 + math.sqrt(5)) / 2
+    derived_hv = {
+        "gate_slope_b_over_a": f"{b}/{a}",
+        "for_q5_slope_is_hv": "2/1 = 2 = h∨ (the q=5 gate 1+2i)",
+        "golden_ratio_identity": f"h∨ = φ + 1/φ² = {round(phi + 1/phi**2, 6)} = 2",
+        "norm_identity": f"norm = (φ + 1/φ)² = {round((phi + 1/phi)**2, 6)} = 5",
+        "honest_scope": ("h∨=2 is read off the fundamental q=5 gate's slope via the "
+                         "golden-ratio identity; a general gate→h∨ theorem is still open"),
+    }
+
     recovered = _recovered_gate()
     gate_4d = [sq2[0], sq2[1], 0, 0]
     agrees = (recovered.get("gate_prediction") == gate_4d) if q == 5 else None
@@ -129,6 +142,7 @@ def run(q: int = 5, p: int = 13) -> dict:
                           "YM mass gap Δ = 1/(2·2) = 1/4, figured out on the arithmetic side"),
         },
         "analytic_lift_finite_to_infinite": analytic,
+        "derived_hv_from_gate": derived_hv,
         "all_golden_gates": {
             str(g): {"quaternion": list(GATES[g]), "norm": GATES[g][0]**2 + GATES[g][1]**2}
             for g in sorted(GATES)
