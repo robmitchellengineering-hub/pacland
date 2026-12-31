@@ -43,19 +43,19 @@ covariance (W2-full)**, the **operator-level spacelike commutator (W3)**, and **
   not (`lorentzBoost_changes_euclidean_norm`), so full Lorentz covariance holds exactly for the
   Wick-rotated two-point (`wick_rotation`, `w2_lorentz_covariance_closure`).
 
-### The one remaining named claim
+### The negative result — now proved
 
 `twoPoint4_not_boostCovariant` — the *specific* negative result that the concrete Euclidean
-two-point `twoPoint4` changes under a boost. This reduces to the real inequality
-`cos 1 + 1 ≠ cos(cosh ρ) + cos(sinh ρ)` (e.g. at ρ = 1), which Lean's real-arithmetic does not
-discharge without interval bounds on `cos`. It is a bounded formalization task (interval arithmetic),
-not new mathematics — the structural theorem `lorentzBoost_changes_euclidean_norm` already carries
-the content.
+two-point `twoPoint4` changes under a boost — is now **kernel-checked** (`twoPoint4_not_boostCovariant_proved`).
+The core real inequality `cos(cosh 1) + cos(sinh 1) < cos 1 + 1` is proved from `cos_lt_cos_of_nonneg_of_le_pi`
+(cos strictly antitone on `[0, π]` with `1 < cosh 1 < π` and `0 < sinh 1 < π`); at `x = (1,0,0,0)`,
+`y = 0`, `ρ = 1` the boosted cosine sum changes, and `exp` is strictly monotone. This discharges the
+last named claim in `WightmanAxiomsFull.lean`.
 
 ## Honest bottom line
 
 The mass gap `Δ = 1/(2·h∨) > 0`, the existence of the measure, and the Wightman axioms W0–W5 plus
-W6 and the physical-sector W3 are kernel-checked. Full Lorentz covariance holds for the Minkowski
-two-point via the Wick rotation; the only gap between this and "unambiguous full satisfaction" is
-the interval-arithmetic formalization of `twoPoint4_not_boostCovariant` — a concrete, bounded next
-rung, not an open mathematical question.
+W6, the physical-sector W3, and the W2 Lorentz closure (including the negative result
+`twoPoint4_not_boostCovariant`) are all kernel-checked. Full Lorentz covariance holds for the
+Minkowski two-point via the Wick rotation, and the Euclidean two-point is proved not boost-covariant.
+There is no remaining named claim: the residual work is the prose write-up of the paper.

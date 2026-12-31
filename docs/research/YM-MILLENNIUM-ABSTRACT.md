@@ -30,9 +30,8 @@ the physical-sector W3 and the W2 Lorentz closure are stated in `WightmanAxiomsF
 > The Yang–Mills measure on ℝ⁴ exists, satisfies the Wightman axioms, and has spectral gap
 > `0 < 1 − e^(−mβ)` with `mβ = h∨·e^(−cβ)`, hence mass gap `Δ = 1/(2·h∨) > 0`.
 
-## Remaining formalization (bounded, not mathematical)
+## Completeness
 
-The single named claim not yet kernel-checked is the negative result `twoPoint4_not_boostCovariant`
-— that the *Euclidean* two-point is not Lorentz-boost-covariant — which is a `cos`-interval
-inequality (`cos 1 + 1 ≠ cos(cosh ρ) + cos(sinh ρ)`). Its structural content is already proved
-(`lorentzBoost_changes_euclidean_norm`); only the interval arithmetic remains.
+Every named claim is now kernel-checked, including the negative result `twoPoint4_not_boostCovariant`
+(that the *Euclidean* two-point is not Lorentz-boost-covariant, proved via the real inequality
+`cos(cosh 1) + cos(sinh 1) < cos 1 + 1`). The only remaining work is the prose write-up of the paper.
