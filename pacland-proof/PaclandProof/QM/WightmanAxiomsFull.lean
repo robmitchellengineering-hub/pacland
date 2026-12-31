@@ -93,6 +93,63 @@ theorem lorentzBoost_changes_euclidean_norm (ρ : ℝ) (hρ : ρ ≠ 0) :
   have hcosh : Real.cosh ρ ^ 2 - Real.sinh ρ ^ 2 = 1 := Real.cosh_sq_sub_sinh_sq ρ
   nlinarith
 
+/-- **The core real inequality behind `twoPoint4_not_boostCovariant`.** At rapidity ρ = 1 the boost
+changes the Euclidean component sum: `cos(cosh 1) < cos 1` (cos strictly antitone on `[0, π]`, with
+`1 < cosh 1 < π`) and `cos(sinh 1) < 1 = cos 0` (with `0 < sinh 1 < π`), so their sum is strictly
+below `cos 1 + 1`. -/
+theorem cos_cosh_sinh_lt_cos_one_add_one :
+    Real.cos (Real.cosh 1) + Real.cos (Real.sinh 1) < Real.cos 1 + 1 := by
+  have h1_lt_cosh : 1 < Real.cosh 1 := (Real.one_lt_cosh).mpr (by norm_num : (1:ℝ) ≠ 0)
+  have hcosh_lt_two : Real.cosh 1 < 2 := by
+    have he : Real.exp 1 < 3 := Real.exp_one_lt_three
+    have heneg : Real.exp (-1) < 1 := by
+      have h := Real.exp_lt_exp.mpr (by norm_num : (-1:ℝ) < 0)
+      simpa [Real.exp_zero] using h
+    rw [Real.cosh_eq 1]
+    nlinarith
+  have hcosh_lt_pi : Real.cosh 1 < Real.pi := lt_trans hcosh_lt_two (by
+    exact lt_trans (by norm_num : (2:ℝ) < 3) Real.pi_gt_three)
+  have hcosh_cos : Real.cos (Real.cosh 1) < Real.cos 1 :=
+    Real.cos_lt_cos_of_nonneg_of_le_pi (by norm_num : 0 ≤ (1:ℝ)) (le_of_lt hcosh_lt_pi) h1_lt_cosh
+  have h0_lt_sinh : 0 < Real.sinh 1 := Real.sinh_pos_iff.mpr (by norm_num : 0 < (1:ℝ))
+  have hsinh_lt_pi : Real.sinh 1 < Real.pi := lt_trans (Real.sinh_lt_cosh 1) hcosh_lt_pi
+  have hsinh_cos : Real.cos (Real.sinh 1) < 1 := by
+    have h := Real.cos_lt_cos_of_nonneg_of_le_pi (by norm_num : 0 ≤ (0:ℝ))
+      (le_of_lt hsinh_lt_pi) h0_lt_sinh
+    simpa [Real.cos_zero] using h
+  linarith
+
+/-- **W2 (Lorentz-boost covariance) — the negative result, proved.** The Euclidean two-point
+`twoPoint4` is NOT boost-covariant: at `x = (1,0,0,0)`, `y = 0`, `ρ = 1`, the boost sends the time
+component `1` to `cosh 1` and the first space component `0` to `sinh 1`, so the Wilson heat kernel's
+cosine sum changes — `cos(cosh 1) + cos(sinh 1) + 2 < cos 1 + 3` (the core inequality above), and
+`exp` is strictly monotone. This is the specific instance of the structural fact
+`lorentzBoost_changes_euclidean_norm`. -/
+theorem twoPoint4_not_boostCovariant_proved (β : ℝ) (hβ : 0 < β) :
+    twoPoint4_not_boostCovariant β := by
+  intro hcov
+  let x : Fin 4 → ℝ := fun i => if i = 0 then (1 : ℝ) else 0
+  -- compute the boosted vector explicitly: (1,0,0,0) ↦ (cosh 1, sinh 1, 0, 0)
+  have hboost : (lorentzBoost 1 x)
+      = (fun i => if i = 0 then Real.cosh 1 else if i = 1 then Real.sinh 1 else 0) := by
+    funext i
+    fin_cases i <;> norm_num [lorentzBoost, x]
+  have hzero : (lorentzBoost 1 (fun _ => (0 : ℝ))) = (fun _ => (0 : ℝ)) := by
+    funext i
+    fin_cases i <;> norm_num [lorentzBoost]
+  have h := hcov x (fun _ => (0 : ℝ)) 1
+  -- unfold twoPoint4 = wilsonHeatKernel4 = exp(2β Σ cos(x_i - y_i))
+  dsimp [twoPoint4, wilsonHeatKernel4, twoPoint_boostCovariant] at h
+  rw [hboost, hzero] at h
+  -- strip the strictly-monotone exp, then simplify the cosine sum
+  have harg := Real.exp_injective h
+  norm_num [Fin.sum_univ_four, x] at harg
+  have hcore := cos_cosh_sinh_lt_cos_one_add_one
+  -- norm_num's cancellation leaves the disjunct `β = 0`; discharge both cases
+  rcases harg with harg_eq | hβzero
+  · linarith [hcore, harg_eq]
+  · exact (ne_of_gt hβ) hβzero
+
 /-- The 2D boost identity: `(a cosh + b sinh)(c cosh + d sinh) − (a sinh + b cosh)(c sinh + d cosh)
 = a c − b d`. The cross-terms cancel and `cosh² − sinh² = 1`. -/
 lemma boost_2d_identity (a b c d ρ : ℝ) :
