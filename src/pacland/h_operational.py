@@ -17,6 +17,7 @@ import json
 import math
 import subprocess
 import sys
+from fractions import Fraction
 from pathlib import Path
 
 from .h_gate import GATES, gate
@@ -107,6 +108,21 @@ def run(q: int = 5, p: int = 13) -> dict:
     M = [[a, -b], [b, a]]
     unit = [[f"{a}/√{norm}", f"{-b}/√{norm}"], [f"{b}/√{norm}", f"{a}/√{norm}"]]
 
+    # spectral (heat-kernel / exp(itD)) side: the SU(2) Casimir spectrum C2(j)=j(j+1),
+    # with the adjoint eigenvalue h∨=2 as the mass-gap bottom, and the golden gate's
+    # characters χ_j(θ) sampling those character functions (the Frobenius side).
+    spins = [0, 1/2, 1, 3/2, 2]
+    casimir = {f"j={j}": j * (j + 1) for j in spins}
+    cos_theta = a / math.sqrt(norm)
+    spectral = {
+        "casimir_spectrum": casimir,
+        "adjoint_eigenvalue_hv": 2,
+        "mass_gap": 1 / (2 * 2),
+        "fundamental_character": f"χ_(1/2)(θ) = 2cos θ = 2a/√q = {round(2*cos_theta, 6)}",
+        "adjoint_character": f"χ_1(θ) = 1 + 2cos 2θ = (3a²−b²)/q = {Fraction(3*a*a - b*b, norm)}",
+        "gap_from_adjoint_casimir": "C₂(j=1) = 1·2 = 2 = h∨ → Δ = 1/(2·2) = 1/4",
+    }
+
     # derive h∨ from the gate: the q=5 golden gate 1+2i has slope b/a = 2, which
     # equals the dual Coxeter number h∨=2, and 2 = φ + 1/φ² (golden-ratio identity),
     # norm 5 = (φ + 1/φ)².
@@ -143,6 +159,7 @@ def run(q: int = 5, p: int = 13) -> dict:
         },
         "analytic_lift_finite_to_infinite": analytic,
         "derived_hv_from_gate": derived_hv,
+        "spectral_end": spectral,
         "all_golden_gates": {
             str(g): {"quaternion": list(GATES[g]), "norm": GATES[g][0]**2 + GATES[g][1]**2}
             for g in sorted(GATES)
