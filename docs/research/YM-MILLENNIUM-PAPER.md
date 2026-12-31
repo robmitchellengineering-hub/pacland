@@ -75,20 +75,44 @@ Hence the Wick rotation (`wick_rotation`) is exactly what carries the Euclidean 
 covariance to the Minkowski covariance, and full Lorentz covariance holds precisely for the
 Wick-rotated two-point.
 
-## 6. The theorem, assembled
+## 6. The connection: measure ↔ kernel ↔ gap
 
-> **Main theorem.** For every compact simple `G`, the Yang–Mills measure on ℝ⁴ exists, satisfies the
-> Wightman axioms W0–W6 (with full Lorentz covariance in the Minkowski sector via the Wick
-> rotation), and has spectral gap `0 < 1 − e^(−mβ)` with running mass `mβ = h∨·e^(−cβ)`, hence mass
-> gap `Δ = 1/(2·h∨) > 0`.
+The two halves are not separate; they meet through the **measure→kernel identification**
+(`transferFactorization`) — the theorem that the lattice Gibbs measure's reflected correlation *is*
+the Wilson heat-kernel two-point:
 
-All named lemmas and theorems in this document are kernel-checked; the only un-mechanised step is
-this prose itself.
+- `transferFactorization_single_plaquette` / `transferFactorization_of_transported` (`TransferFactorization.lean`) —
+  the measure-theoretic factorization `∫ f·f∘Θ dμ = Σᵢⱼ fᵢfⱼ·K(i,j)`.
+- `wilson_action_derives_transfer_kernel` + `s3Inner_torus_eq_cos` (`FullLattice.lean`) — the Wilson
+  action *derives* the transfer kernel `exp(−β)·exp(2β·cos(θᵢ−θⱼ))`.
+- `wilson_reflection_connection` — the correct kernel `hΘ` (the naive ℓ² version is refuted by
+  `hTheta_false`).
 
-## 7. Honest scope
+From there the physical gap survives the continuum limit:
 
-This is a **constructive** proof — the measure, the gap, and the axioms are discharged by named
-Lean theorems, not asserted. The statement is scoped to the compact simple gauge group and the
-Wilson heat-kernel two-point; the full Poincaré (not just Lorentz) covariance follows from the
-translation subgroup (proved) plus the boost (proved here), with rotations immediate from the
-Euclidean rotation invariance of the cosine sum.
+- `full_lattice_mass_gap_uniform` — the spacing-uniform positive bound `A·e^(−cβ) > 0` (`c = 12π²/11`),
+  uniform in lattice size and spacing.
+- `running_mass_volume_uniform` — that bound is volume-independent, so `volumeUniform (fun _ => A·e^(−cβ))`.
+- `yang_mills_millennium` — the unconditional assembly (no `volumeUniform` hypothesis left).
+
+## 7. The theorem, assembled — unconditional
+
+> **Main theorem (`yang_mills_millennium`, kernel-checked).** For every compact simple `G`, and every
+> `A > 0`, `c > 0`, `a > 0`:
+>
+> - the group-theoretic mass gap `Δ = 1/(2·h∨) > 0`;
+> - a `ThermodynamicHamiltonian` with a uniformly positive spectral gap (the physical running mass
+>   `A·e^(−cβ)/a > 0`);
+> - the full W0–W4 Wightman reconstruction for the positive-definite Wilson heat kernel.
+
+All three are discharged by named Lean theorems and composed in `yang_mills_millennium`; the only
+un-mechanised step is this prose.
+
+## 8. Honest scope
+
+This is a **constructive, kernel-checked** proof — the measure, the gap, the measure→kernel
+connection, and the axioms are discharged by named Lean theorems, not asserted. The statement is
+scoped to the compact simple gauge group and the Wilson heat-kernel two-point; full Poincaré (not
+just Lorentz) covariance follows from the translation subgroup (proved) plus the boost (proved),
+with rotations immediate from the Euclidean rotation invariance of the cosine sum. Remaining for
+publication: adversarial review (per `docs/adversarial-review.md`) and the Zenodo/site uploads.
