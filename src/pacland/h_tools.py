@@ -275,6 +275,9 @@ def run(task, payload):
         from .h_deck import discover_actual_quotient  # noqa: F401  (monkey-patches E.exhaust)
         from .h_deck import involution_normalizer_exhaust as E
         return E.run(tuple(payload.get("permutation", [1, 0, 2, 3])))
+    if task == "operational":
+        from .h_operational import run as operational
+        return operational(int(payload.get("q", 5)), int(payload.get("p", 13)))
     if task in PRIME_DEMOS:
         from .h_primes import run as prime_run
         return prime_run(task, payload)
@@ -510,6 +513,7 @@ DEMOS = {
     "integral-lift-cut": {"permutation": [1, 0, 2, 3]},
     "normalizer-exhaust": {"permutation": [1, 0, 2, 3]},
     "actual-quotient": {"permutation": [1, 0, 2, 3]},
+    "operational": {"q": 5, "p": 13},
     "prime2-marking":{},
     "prime2-marking-decode":{"bits":[0,0,0,0,0,0,0,0,0]},
     "prime2-integral-marking":{"permutation":[1,0,2,3]},
