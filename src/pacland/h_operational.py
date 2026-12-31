@@ -14,6 +14,7 @@ Uniqueness of H is deliberately out of scope; this is the operational agreement.
 from __future__ import annotations
 
 import json
+import math
 import subprocess
 import sys
 from pathlib import Path
@@ -90,6 +91,19 @@ def run(q: int = 5, p: int = 13) -> dict:
     # squared-axis quaternion g^2 = (a^2 - b^2) + 2ab i
     sq2 = (a * a - b * b, 2 * a * b)
 
+    # analytic lift (finite -> infinite): the unit quaternion (a+bi)/sqrt(q) is an
+    # SU(2) element of angle theta = atan2(b, a); the finite order at p is the
+    # reduction of this INFINITE-order analytic element.
+    theta = math.atan2(b, a)
+    analytic = {
+        "unit_quaternion": f"({a} + {b}i)/√{norm}",
+        "angle_theta": round(theta, 6),
+        "angle_over_pi": round(theta / math.pi, 6),
+        "su2_order": "infinite (theta/pi irrational)",
+        "finite_reduction_order_at_p": arith["computed"]["order"],
+        "lift": "finite gate order = mod-p reduction of the infinite-order SU(2) element",
+    }
+
     M = [[a, -b], [b, a]]
     unit = [[f"{a}/√{norm}", f"{-b}/√{norm}"], [f"{b}/√{norm}", f"{a}/√{norm}"]]
 
@@ -114,6 +128,7 @@ def run(q: int = 5, p: int = 13) -> dict:
             "transpose": ("the golden gates are SU(2) unit quaternions → h∨=2 → "
                           "YM mass gap Δ = 1/(2·2) = 1/4, figured out on the arithmetic side"),
         },
+        "analytic_lift_finite_to_infinite": analytic,
         "all_golden_gates": {
             str(g): {"quaternion": list(GATES[g]), "norm": GATES[g][0]**2 + GATES[g][1]**2}
             for g in sorted(GATES)
