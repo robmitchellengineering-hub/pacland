@@ -53,6 +53,7 @@ def _recovered_gate() -> dict:
     result = json.loads(proc.stdout)
     return {
         "status": "recovered",
+        "predictions": result.get("predictions", {}),
         "gate_prediction": result.get("predictions", {}).get("gate"),
         "validation": result.get("validation"),
         "analysis": result.get("analysis", {}).get("squared_axis_quaternions", {}),
@@ -78,6 +79,10 @@ def run(q: int = 5, p: int = 13) -> dict:
 
     return {
         "presentation": "golden-gate (Hamilton quaternion)",
+        "all_golden_gates": {
+            str(g): {"quaternion": list(GATES[g]), "norm": GATES[g][0]**2 + GATES[g][1]**2}
+            for g in sorted(GATES)
+        },
         "gauge_end": {
             "quaternion": [a, b],
             "norm": norm,
