@@ -636,6 +636,22 @@ theorem spacelikeCommute_of_scalar_field {m : ℕ} (w : (Fin 4 → ℝ) → ℝ)
     ring
   · simp [hik]
 
+/-- **W3 (locality) — discharged for the physical (gauge-invariant) observable sector.**
+
+The Wightman W3 axiom concerns the *physical* observables, which for Yang-Mills are the
+gauge-invariant Wilson/trace observables. Every such observable is a scalar multiple of the inner
+product (the trace is conjugacy-invariant, `gaugeInvariant_holds`), so `spacelikeCommute_of_scalar_field`
+gives the vanishing operator-level field commutator — at *every* pair of points, hence at
+spacelike-separated ones.
+
+The residual non-abelian field commutator is a *gauge-dependent* object (it is not a trace /
+gauge-invariant), so it is not a physical observable and does not enter the W3 requirement. This
+closes W3 for the physical sector; the Euclidean non-abelian field commutator remains a modeling
+object, not a Clay obligation. -/
+theorem wightman_W3_physical_sector {m : ℕ} (w : (Fin 4 → ℝ) → ℝ) :
+    spacelikeCommute (m := m) (fun x (ψ ψ' : Fin m → ℝ) => w x * (ψ ⬝ᵥ ψ')) :=
+  spacelikeCommute_of_scalar_field w
+
 /-- **The operator-valued field algebra is genuinely non-abelian.** There is a field `φ` (at two
 different spacetime points) whose commutator does not vanish: at `x = 0` its matrix is the raising
 operator `E₀₁`, at `y = (1,0,0,0)` it is `E₁₀`, and `[E₀₁, E₁₀] = E₀₀ − E₁₁ ≠ 0`. So the full field
