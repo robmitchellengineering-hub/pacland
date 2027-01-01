@@ -11,6 +11,14 @@ Every round must close a necessary hypothesis, establish a required connection, 
 
 Read the checkpoint below on every restart and after a context reset. Update it **in place** on the working branch. Keep proof details in the source files and the [paper plan](ONE-HIERARCHY-PAPER-PLAN-DEC29.md). Older handoffs are history. If a newer commit changes the position, check its actual statement and update this checkpoint first.
 
+## 2 January 2027 · GLN mining / actual Wilson moment transport checkpoint
+
+Research branch `research/ym-gln-priority-sitefold-jan02` (descends from Round 8 integration). [Site-fold report](GLN-WINNING-PRIORITIES-SITE-FOLD-JAN02.md) @ 8f9921f2; [partition transport](WILSON-PARTITION-TRANSPORT-JAN02.md) @ 6585e99e. Exact incidence and transport checks: `python3 -O research/yang-mills/check_site_fold.py` (602,112 faces); `python3 -O research/yang-mills/check_partition_transport.py` (noncommuting S3 tree/slab inverse and 216/216 chain tuples). Both passed here. No native Lean installed; these are mathematical proofs and exact control replays, not new checked Lean declarations.
+
+Three missing PublicMoment inputs are now expressed as explicit source-level realization contracts: (1) reflected link ownership + boundary square roots, (2) rooted canonical-residue tree + conditional Haar translates, (3) triangular temporal-slab plaquette coordinates + finite-grid ball estimate. New explicit constants d=2r², A=4d²+2, B=8d², b=-log Haar(ball(beta^-1/2)). Mac: first check latest integration and reference source, then native-formalize the three inputs using these contracts; replay on pinned upstream and report declaration/axioms, no sorryAx. Skip any work already verified. The relaxed slab integral is exactly I^[3(L⁴−L³)], NOT the original interacting partition. No mass-gap claim.
+
+Critical path next: signed interacting estimate B on actual common preparations (complete boundary polynomial lower score, uniform physical scaling) and source-labelled pairWord exporter. Do not replace the signed estimate by a total occupation bound, or unrelated OZ kernel. Use GLN positivity/eigenform methods only after verifying the actual Wilson representation and hypotheses. Resume from this checkpoint, not a new criteria search.
+
 ## 2 January 2027 · Mac independent replay of Round 8 (both PASS)
 
 Mac replay on Lean 4.35.0 (Darwin x86_64) and Python 3.9.6 — a second machine
