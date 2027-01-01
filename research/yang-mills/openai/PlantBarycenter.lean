@@ -36,7 +36,9 @@ theorem plantPair_cont (u v : Future C.book timeAxis) (t : ℝ≥0) :
     Continuous (plantPair F L u v t) := by
   let w := pairWord u v t
   have hw : distinct w := pairWord_distinct u v t
-  simp_rw [plantPair_word F L u v t]
+  have hword : plantPair F L u v t = fun i => (F.α.ensemble i).expect w :=
+    funext fun i => plantPair_word F L u v t i
+  rw [hword]
   have he : (fun i => (F.α.ensemble i).expect w) =
       fun i => F.α.space.character i (Ground.M F.α.unselected w hw) :=
     funext fun i => Cluster.track F.α.unselected w hw i (F.phase.phase.chosen i)
@@ -60,14 +62,17 @@ theorem plantPair_unselected (u v : Future C.book timeAxis) (t : ℝ≥0) :
 def commonReturn {m : ℕ} (u : Fin m → Future C.book timeAxis) (c : Fin m → ℂ)
     (t : ℝ≥0) (i : F.α.space.X) : ℂ :=
   inner ℂ (∑ a, c a • (L.chambers i).GNS.plant (u a))
-    ((L.chambers i).flow.E t (∑ a, c a • (L.chambers i).GNS.plant (u a)))
+    ((L.chambers i).flow.E t (∑ b, c b • (L.chambers i).GNS.plant (u b)))
 
 theorem commonReturn_expand {m : ℕ} (u : Fin m → Future C.book timeAxis)
     (c : Fin m → ℂ) (t : ℝ≥0) (i : F.α.space.X) :
     commonReturn F L u c t i =
       ∑ a, ∑ b, star (c a) * c b * plantPair F L (u a) (u b) t i := by
-  simp [commonReturn, plantPair, map_sum, map_smul, sum_inner, inner_sum,
-    inner_smul_left, inner_smul_right, mul_assoc, mul_comm, mul_left_comm]
+  simp only [commonReturn, plantPair, map_sum, map_smul, inner_sum, sum_inner,
+    inner_smul_left, inner_smul_right, Finset.mul_sum]
+  rw [Finset.sum_comm]
+  ring_nf
+  simp [mul_comm]
 
 theorem commonReturn_mean {m : ℕ} (u : Fin m → Future C.book timeAxis)
     (c : Fin m → ℂ) (t : ℝ≥0) :
