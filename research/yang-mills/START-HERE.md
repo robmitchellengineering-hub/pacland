@@ -11,6 +11,16 @@ Every round must close a necessary hypothesis, establish a required connection, 
 
 Read the checkpoint below on every restart and after a context reset. Update it **in place** on the working branch. Keep proof details in the source files and the [paper plan](ONE-HIERARCHY-PAPER-PLAN-DEC29.md). Older handoffs are history. If a newer commit changes the position, check its actual statement and update this checkpoint first.
 
+## 1 January 2027 · Tower count on the actual Wilson law
+
+[48348d23](https://github.com/robmitchellengineering-hub/pacland/commit/48348d237f814886873b2566c00a86c6b5fa3582) · [Proof and scope](WILSON-ANIMALS-JAN01.md) · [Lean](openai/WilsonAnimals.lean) · [Geometry check](check_wilson_animals.py)
+
+For fixed compact simple matrix image and the same constructed Wilson family, the written argument gives E exp(½ Σ_S βℓ) ≤ C_G^|S| on every face set, uniformly at sufficiently fine mesh. It uses the H dissemination proof with halved coefficients and a matched spanning-tree partition estimate. The tower count then removes fields with long connected sets dominated by extreme actions from each fixed calibrated smear with vanishing absolute error. Small mixed increments of the numerator are summable on rooted connected supports. Derivatives of the normalized expectation still contain denominator terms.
+
+**Do not try to make the rooted forest connection rare in this mask.** For any two specified links, their connection with a spatial cycle in every time slab in the same active component has probability tending to one at fixed physical period. Even the absolute integrand for scaled plaquette differences on that event stays bounded below in expectation. This rules out the unsigned rarity argument. The signed estimate B (`mean_phase_target.avg`) is still open. Retain the order of limits and the cancellations within the interacting law.
+
+Linux Lean 4.35 passed ten new generic results plus the imported rooted count using only subsets of [propext, Classical.choice, Quot.sound]. The joint Wilson moment and its source application are mathematical arguments. No new native 4.32 replay. Mac ef64d878 and the outstanding requests below are unchanged.
+
 ## 1 January 2027 · Separation repair and a restricted phase-mean estimate
 
 [Repairs 4e66a3d3](https://github.com/robmitchellengineering-hub/pacland/commit/4e66a3d365be1682ae3a752e464e9c1d1aa427d0) descend from Mac ef64d878. [Native replay request on #811](https://github.com/robmitchellengineering-hub/pacland/pull/811#issuecomment-8278261159). [Phase calculation 2926ce97](https://github.com/robmitchellengineering-hub/pacland/commit/2926ce97188580baabfb85662ba03f43d81f8e9e) and [proof](PULSE-PACKING-JAN01.md).
