@@ -1,5 +1,25 @@
 # H — authoritative integration ledger (START HERE)
 
+## 1 January 2027 — higher-valence H Wilson contractor (new isolated branch)
+
+[H-INTERTWINER-WILSON-JAN01.md](H-INTERTWINER-WILSON-JAN01.md).
+Parent af52dcf4 (heat/differential extension). Mac lane stays on public source
+export/integration; Dot lane adds intertwiner and spin-network operations.
+Exact differentiated tensor Lie/component kernel with weighted Gram
+projection and labelled forward/dual entries. Sparse Schur/core network
+contraction for defining SU(n), including repeated edges and source
+boundaries. Three new Sextant claims replayed; all four previous ones
+reran. SO3 nonorthogonal exact controls and determinant channels verified.
+Overlapping SU2 cube weights multiply by invariant ranks 2,5 at stack
+sizes 2,3 rather than independent sheets. Two-cube degree-two shared
+Wilson term survives exact parity pruning and common-normalizer derivative
+replay. No B, native Lean, public-source or main-merge claim.
+Next: weighted Taylor/character occupation and normalized connected
+animal-tail machinery, with factorial weights and actual physical clock.
+Haar repeated traces alone cannot have a uniform exponential penalty.
+Do not reconstruct the completed projector/cube work.
+
+
 ## 1 January 2027 — H heat/differential capability extension (isolated branch)
 
 [Implementation 3befc87f](https://github.com/robmitchellengineering-hub/pacland/commit/3befc87f6338845026f1440160612f712d5d4df7), [proof and replay](H-HEAT-DIFFERENTIAL-JAN01.md). New actual callable Sextant ops: heat-moments (exact block Krylov signed witness, conditional rank closure, interval errors), normalized-jets (common-denominator mixed derivatives, signed defect), surface-weights (oriented irreducible trace channels). Four exact replay claims passed via Sextant under python -O; closed SU(2) cube coefficient 1/1024, opposite-face normalized derivative 61440/4295098369, 32 independent ring derivative checks. This is the H → Yang–Mills bridge capability, not proof of B or universal H. Next extend higher-valence representation intertwiners with boundary data and combine with actual Wilson animal tails. Do not redo the exact closed surfaces or infer physical decay from finite tests. No native Lean replay or main integration merge.

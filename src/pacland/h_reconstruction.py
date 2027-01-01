@@ -11,6 +11,9 @@ import sys
 
 REPLAY_DIR = Path(__file__).resolve().parents[2] / "scripts/h-reconstruction/results/deck-prime-bridge"
 REPLAYS = {
+    "h-coupled-wilson-jets": "verify_coupled_wilson_jets.py",
+    "h-spin-network": "verify_spin_network.py",
+    "h-intertwiners": "verify_intertwiners.py",
     "h-surface-weights": "verify_surface_weights.py",
     "h-wilson-cube-jets": "verify_wilson_cube_jets.py",
     "h-normalized-jets": "verify_normalized_jets.py",
@@ -94,6 +97,9 @@ REPLAYS = {
 
 
 _EXPECTED = {
+    "verify_coupled_wilson_jets.py": "PASS coupled Wilson jets: 3072 candidates -> 6 terms each, exact higher-valence Taylor channel and 8 normalized derivatives",
+    "verify_spin_network.py": "PASS spin network: five cube stacks, valence 4/6, 9 fixed boundaries, signed SU3 determinant source",
+    "verify_intertwiners.py": "PASS intertwiners: SU2 exact Haar and projector replay, Catalan ranks, SU3-5 determinant channels, SO3 epsilon and metric transport, component action, real character multipliers",
     "verify_surface_weights.py": "PASS surface weights: cube tensor, 3 tori, disconnected product, 3 boundary/orientation controls",
     "verify_wilson_cube_jets.py": "PASS Wilson cube jets: 64 prime-gate nodes, 12-link contraction, 8 exact derivatives, disconnected control",
     "verify_normalized_jets.py": "PASS normalized jets: 32 symbolic coupled-ring derivatives, exact spectator cancellation, mutated control",
@@ -188,6 +194,9 @@ def replay(name: str) -> tuple[str, str]:
 
 
 H_RECONSTRUCTION_CLAIMS: dict[str, dict] = {
+    "h-coupled-wilson-jets": {"claim": "Two adjacent local SU(2) cubes with a doubly occupied shared face have an exact interacting polynomial Wilson coefficient and normalized derivative response.", "theorem": "Parity pruning, sparse projector contraction and common-denominator differential replay", "falsifier": "factorized shared-face coefficient accepted or derivative mismatch", "oracle": ["verify_coupled_wilson_jets.py"], "verdict": "FORCED", "tier": "certificate", "why": "Scoped mathematical argument and exact finite regression. Supplied representations require the generator/component contract; no continuum decay or Lean claim. See H-INTERTWINER-WILSON-JAN01.md."},
+    "h-spin-network": {"claim": "Exact Schur gluing and sparse higher-valence invariant projections contract defining SU(n) trace and open word networks.", "theorem": "Signed boundary contraction with five closed cube-stack and fixed-source controls", "falsifier": "a wrong closed or open network coefficient or source sign", "oracle": ["verify_spin_network.py"], "verdict": "FORCED", "tier": "certificate", "why": "Scoped mathematical argument and exact finite regression. Supplied representations require the generator/component contract; no continuum decay or Lean claim. See H-INTERTWINER-WILSON-JAN01.md."},
+    "h-intertwiners": {"claim": "Differentiated exact tensor Lie and component constraints reconstruct higher-valence Haar projectors in specified representations.", "theorem": "Complete exact nullspace and invariant metric projection; 416 independent SU2 entries, SO3 epsilon/metric and component controls", "falsifier": "a wrong projector entry, rank, boundary swap or metric transport", "oracle": ["verify_intertwiners.py"], "verdict": "FORCED", "tier": "certificate", "why": "Scoped mathematical argument and exact finite regression. Supplied representations require the generator/component contract; no continuum decay or Lean claim. See H-INTERTWINER-WILSON-JAN01.md."},
     "h-surface-weights": {"claim": "Oriented closed face surfaces in one irreducible trace channel give exact dimension weights, with distinct selfdual and non-selfdual real-character factors.", "theorem": "Schur orthogonality, Euler gluing and finite exact replays", "falsifier": "wrong gluing count, tensor control, or unpaired edge accepted", "oracle": ["verify_surface_weights.py"], "verdict": "FORCED", "tier": "certificate", "why": "Scoped written mathematics and exact finite controls, not Lean-verified and not a continuum gap. See H-HEAT-DIFFERENTIAL-JAN01.md."},
     "h-wilson-cube-jets": {"claim": "The closed SU(2) elementary cube has normalized Haar surface coefficient 1/1024 and nonzero opposite-face response in the degree-one Wilson Taylor kernel.", "theorem": "Exact prime-H Haar moments, quaternion tensor contraction and differential normalization", "falsifier": "wrong surface coefficient, derivative, or disconnected control", "oracle": ["verify_wilson_cube_jets.py"], "verdict": "FORCED", "tier": "certificate", "why": "Scoped written mathematics and exact finite controls, not Lean-verified and not a continuum gap. See H-HEAT-DIFFERENTIAL-JAN01.md."},
     "h-normalized-jets": {"claim": "Exact square-free differential division preserves a common normalizer and the signed three-return combination.", "theorem": "Subset-convolution triangular solve, 32 independent symbolic derivatives", "falsifier": "incorrect quotient coefficient or spectator mutation missed", "oracle": ["verify_normalized_jets.py"], "verdict": "FORCED", "tier": "certificate", "why": "Scoped written mathematics and exact finite controls, not Lean-verified and not a continuum gap. See H-HEAT-DIFFERENTIAL-JAN01.md."},

@@ -34,6 +34,8 @@ def frontier() -> dict:
                 "h_heat_moments (signed block Krylov tests and exact rank closure)",
                 "h_normalized_jets (common-denominator differential cancellation)",
                 "h_surface_weights (closed irreducible trace surface amplitudes)",
+                "h_intertwiners (differentiated invariant projectors, metric/dual data)",
+                "h_spin_network (sparse higher-valence trace and boundary contraction)",
                 "h_cubic_bridge (N_GL(S)=Stab(t) mod 2)",
                 "h_deck (integral_lift_cut, involution_normalizer_exhaust, discover_actual_quotient)",
             ],

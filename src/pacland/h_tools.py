@@ -307,6 +307,12 @@ def run(task, payload):
         if set(payload)-{"arity","identify"}:
             raise ValueError("deck-gluing demo accepts arity and identify")
         return observe_fibres(**deck_demo_payload(**payload))
+    if task=="intertwiner":
+        from .h_intertwiners import run
+        return run(**payload)
+    if task=="spin-network":
+        from .h_spin_network import contract
+        return contract(**payload)
     if task=="normalized-jets":
         from .h_normalized_jets import normalize
         return normalize(**payload)
@@ -541,6 +547,8 @@ DEMOS = {
     "binary-obstruction":{},
     "incidence":None, "cross-align":None,
     "eisenstein":{"matrix":[[-1,-1],[1,0]]},
+    "intertwiner":{"mode":"su","n":3,"orientations":[1,1,1],"queries":[{"left":[0,1,2],"right":[1,0,2]}],"certificate":True},
+    "spin-network":{"n":3,"words":[{"edges":[1],"closed":True},{"edges":[1],"closed":True},{"edges":[-1],"closed":True},{"edges":[-1],"closed":True}]},
     "surface-weights":{"faces":[[1,4,-2],[3,-5,-1],[2,6,-3],[5,-6,-4]],"dimension":2,"character":"real-selfdual"},
     "normalized-jets":{"marks":["x","spectator"],"denominator":[2,1,6,3],"numerators":{"R0":[6,5,18,15],"R1":[4,2,12,6],"R2":[2,1,6,3]},"q":"1/2","returns":["R0","R1","R2"]},
     "heat-moments":{"q":"1/2","depth":1,"returns":[[["7/5"]],[["2/5"]],[["23/160"]],[["19/256"]],[["533/10240"]]]},

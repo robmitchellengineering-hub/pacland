@@ -460,3 +460,18 @@ using subset convolution; surface weights glues paired oriented edges
 and returns the exact irreducible trace coefficient. For proofs, controls,
 scope and the Yang–Mills connection see
 [H-HEAT-DIFFERENTIAL-JAN01.md](research/H-HEAT-DIFFERENTIAL-JAN01.md).
+
+## Higher-valence invariant projectors and Wilson word networks (1 Jan)
+```sh
+python3 -m pacland.sextant h demo intertwiner
+python3 -m pacland.sextant h demo spin-network
+python3 -O -m pacland.sextant verify h-intertwiners
+python3 -O -m pacland.sextant verify h-spin-network
+python3 -O -m pacland.sextant verify h-coupled-wilson-jets
+```
+Projector inputs include signed forward/inverse labelled matrix entries,
+built-in defining SU(n) or supplied exact compact-group actions with optional
+invariant metric and components. Spin-network contracts defining SU(n)
+open/closed signed words, with fixed corner labels for boundary sources.
+Character moments are optional intertwiner modes. Exact work limits fail
+closed. See [API, proofs and controls](research/H-INTERTWINER-WILSON-JAN01.md).

@@ -290,3 +290,16 @@ response 61440/4295098369 at β=1 for degree-one polynomial Wilson weights.
 All tested; no Lean or continuum gap claim. The next missing analytic
 capability is a higher-valence intertwiner contraction with boundary
 weights and uniform animal-tail estimates, not another finite rank fit.
+
+## 1 January — higher-valence intertwiner and spin-network continuation
+[Report and interface](H-INTERTWINER-WILSON-JAN01.md). Added actual CLI
+intertwiner and spin-network. Exact differentiated Lie/component kernel,
+Cartan filtering, invariant metrics, inverse indices, sparse Schur core
+contraction. h-intertwiners, h-spin-network and h-coupled-wilson-jets replayed
+under python -O; all four earlier heat/differential claims reran. 416 SU2
+entry controls, SO3 epsilon and nonorthogonal exact metrics, defining SU3-5
+determinant channels, five cube stacks, valence 4/6 source labels. Two
+adjacent SU2 cubes with shared degree-two Taylor term: 3072 occupations to
+6 exact terms, denominator-preserving mixed derivatives. No universal
+group-model or physical B claim. Extend occupation/character compiler
+and analytic normalized connected tail instead of repeating rank tests.
