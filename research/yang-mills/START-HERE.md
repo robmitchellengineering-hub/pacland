@@ -11,6 +11,20 @@ Every round must close a necessary hypothesis, establish a required connection, 
 
 Read the checkpoint below on every restart and after a context reset. Update it **in place** on the working branch. Keep proof details in the source files and the [paper plan](ONE-HIERARCHY-PAPER-PLAN-DEC29.md). Older handoffs are history. If a newer commit changes the position, check its actual statement and update this checkpoint first.
 
+## 1 January 2027 · Round 6 — boundary-block/adaptive replay + exact remaining hypotheses (Mac)
+
+**Replay (Mac, `python3 -O`), all PASS:** `h-boundary-blocks`, `h-block-composition` (ranks 2/4/2), `h-adaptive-boundary`, `h-conditional-interface` (residual 225/549755813888 = certified bound), each scoped "no physical uniform rate / no Lean proof of B". Ancestry: adaptive-interface descends from boundary-blocks + occupations + intertwiner (single linear chain, no duplicate merge needed).
+
+**Lane 4 — exact hypotheses to carry H block certificates to `bound`/`avg`.** The H block/adaptive machinery gives FINITE exact certificates (Gram reconstruction, signed residual bounds, Loewner gains, adaptive direction selection). The native endpoints require a **uniform** signed contraction. The missing hypotheses, precisely:
+1. **Uniform action-moment bound** `E_β exp(½ Σ_{f∈S} X_f) ≤ C^|S|` (WILSON-ANIMALS §1) — written, NOT yet formalized.
+2. **A single positive relative margin** for the actual full family of common preparations, uniform through the ordered mesh/volume/bump limits, every error **relative to D₀** (not absolute). The docs give the explicit counterexample: an exact finite gap at each cutoff (e.g. s_D=1−1/D, rank one) does NOT survive — "pointwise Gram rank closure or a finite test pass alone does not imply the uniform q."
+3. **Signed channel-variation control** on the interior strip (the positive x/y region qy<x<y) — this is estimate B itself.
+None of the finite H certificates discharges (2) or (3).
+
+**Lane 3 — formalization target pinned.** The Lean `Moment` premise is `WilsonAnimals.lean`'s
+`structure Moment (C) := { measurable; finite; bound : ∀ S, ∫ exp(½ Σ_{v∈S} X_v) ∂μ ≤ C^S.card }`.
+All downstream animal/occupation theorems (`hot_bound`, `increment_bound`, …) are ALREADY Lean-checked GIVEN `Moment`. The single remaining formalization is the `Moment` INSTANCE for the constructed law (μ = wilsonLaw, X = βℓ) — the WILSON-ANIMALS §1 chain: small-ball Haar estimates, spanning-tree gauge, partition-function comparison, Schatten–Hölder + translation-symmetry spreading. NOT done (multi-page analytic proof; math session owns it). Do not treat `Moment` as discharged.
+
 ## 1 January 2027 · Round 5 — weighted occupations, complex bridge, animal-bound audit (Mac)
 
 **Replay (all PASS on Mac, `python3 -O`):** `h-intertwiners`, `h-spin-network`, `h-coupled-wilson-jets`, `h-wilson-occupations`, `h-finite-pair-oracle`, `h-heat-moments`, `h-normalized-jets`, `h-wilson-cube-jets`, `h-surface-weights` — nine scoped exact-finite checks (each `why` says not-Lean / not-continuum-gap). `verify_finite_pair_oracle.py` against the Mac bridge PASSES (injected callback + error propagation).
