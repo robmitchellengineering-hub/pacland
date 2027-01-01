@@ -11,6 +11,32 @@ Every round must close a necessary hypothesis, establish a required connection, 
 
 Read the checkpoint below on every restart and after a context reset. Update it **in place** on the working branch. Keep proof details in the source files and the [paper plan](ONE-HIERARCHY-PAPER-PLAN-DEC29.md). Older handoffs are history. If a newer commit changes the position, check its actual statement and update this checkpoint first.
 
+## 2 January 2027 · Mac independent replay of Round 8 (both PASS)
+
+Mac replay on Lean 4.35.0 (Darwin x86_64) and Python 3.9.6 — a second machine
+from the Linux helper run — both exit 0:
+
+- Round 8A (site moment): `run_site_moment.sh` → **17 clean axiom reports**
+  (13 SiteMoment + 4 PublicMoment), all subsets of `[propext, Classical.choice,
+  Quot.sound]`, zero `sorryAx`. `PublicMoment.public_moment` is checked on the
+  upstream `wilsonLaw`.
+- Round 8B (coarse response): `check_coarse_response.py` → exact rational
+  enclosures reproduce the sign table (β=1,4,8 → change −5.40e−6, −0.0962,
+  −0.531), interval widths < 1e−18.
+
+The three remaining inputs are now precisely located as the three hypotheses of
+`PublicMoment.public_moment` (research/yang-mills/openai/PublicMoment.lean):
+1. `cuts : FoldGram (mgf (law g l β) (action g l β))` — the site-cut boundary
+   Gram (split marked boundary faces equally by √ between the two halves).
+2. `lower : -96 L⁴ − (3 L⁴ + 1) b ≤ log (Z g l β)` — spanning-tree partition
+   lower bound (ball covering, `chord_triangle` / `chord_price`).
+3. `upper : log (Z g l (β/2)) ≤ 3 (L⁴ − L³) (A − b)` — temporal-slab upper
+   bound (backward spatial integration, Haar invariance).
+Discharging these three proves `Moment` (the joint exponential moment
+`E exp(½ Σ X_f) ≤ C^|S|`) on the actual Wilson law — the last premise of
+`WilsonAnimals`. B and the `pairWord → labelled network source` exporter remain
+open. No sorry/axiom; no premature Millennium claim.
+
 ## 2 January 2027 · Site reflections and interacting boundary derivatives
 
 [5a62a93e](https://github.com/robmitchellengineering-hub/pacland/commit/5a62a93ebb4bb6605292c60ab4b5898961cf84da) · [Site proof](SITE-MOMENT-JAN02.md) · [Full Wilson response](COARSE-RESPONSE-JAN02.md). Reconciled Mac f145b297 and [r7 reply](https://github.com/robmitchellengineering-hub/pacland/pull/811#issuecomment-8288849258) at f31d9885. The Mac r3 replay cleared both PacketNative and CommonPlant. Older pending notices are historical. Keep the native and H branches separate.
