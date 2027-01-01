@@ -11,6 +11,16 @@ Every round must close a necessary hypothesis, establish a required connection, 
 
 Read the checkpoint below on every restart and after a context reset. Update it **in place** on the working branch. Keep proof details in the source files and the [paper plan](ONE-HIERARCHY-PAPER-PLAN-DEC29.md). Older handoffs are history. If a newer commit changes the position, check its actual statement and update this checkpoint first.
 
+## 2 January 2027 · Site reflections and interacting boundary derivatives
+
+[5a62a93e](https://github.com/robmitchellengineering-hub/pacland/commit/5a62a93ebb4bb6605292c60ab4b5898961cf84da) · [Site proof](SITE-MOMENT-JAN02.md) · [Full Wilson response](COARSE-RESPONSE-JAN02.md). Reconciled Mac f145b297 and [r7 reply](https://github.com/robmitchellengineering-hub/pacland/pull/811#issuecomment-8288849258) at f31d9885. The Mac r3 replay cleared both PacketNative and CommonPlant. Older pending notices are historical. Keep the native and H branches separate.
+
+**Moment.** A site-plane copying argument avoids Schatten–Hölder for L divisible by four. Seventeen new axiom reports passed Linux Lean 4.35 with subsets of [propext, Classical.choice, Quot.sound]. PublicMoment.public_moment is on the upstream wilsonLaw. The normalization, half-tilt identity, torus spreading, Gram inequality and global-cost arithmetic are checked. Three inputs still require formalization on the actual fields. These are FoldGram (split boundary faces equally between the two halves), the tree partition lower bound, and the slab upper bound. The written proof uses ambient ball covering to match powers without Lie charts.
+
+**Full interacting transfer.** For finite graphs and β>0 the mixed (2,2) log derivative at identity is strictly positive along any boundary direction changing a cycle at first order (written proof). Exact rational enclosures on the SU(2) four-edge square show the central spatial weight strictly *decreases* the response at β=1,4,8. This rules out assuming a universal positive additive correction to that observable. No uniform 1/D rate or projected sign has been established. B and the native labelled source exporter remain open. Do not repeat the growing Gaussian extrapolation.
+
+The shared [control ledger](https://github.com/robmitchellengineering-hub/rob-mesh-enhancement/blob/research/chatgpt-estate-control-dec30/CHATGPT-CONTROL-LEDGER.md) is in the separate rob-mesh-enhancement repository.
+
 ## 1 January 2027 · Which proved tower gaps transfer?
 
 [9c8f7da9](https://github.com/robmitchellengineering-hub/pacland/commit/9c8f7da95e33b7be42bebacebe74cecae325d1e5) · [Exact comparison](TOWER-RETURN-CHECK-JAN01.md) · [Lean](openai/TowerReturnCheck.lean). Keep the tower's distinct proved gaps. On its own spacing exp(−cβ), sampling the literal OZ kernel every ⌈exp(cβ)⌉ lattice steps gives the desired drop contraction with M=h∨/2 uniformly in β. This uses no log 2 threshold. The general version keeps 2M≤D h∨ exp(−cβ) explicit.
