@@ -36,6 +36,8 @@ def frontier() -> dict:
                 "h_surface_weights (closed irreducible trace surface amplitudes)",
                 "h_intertwiners (differentiated invariant projectors, metric/dual data)",
                 "h_spin_network (sparse higher-valence trace and boundary contraction)",
+                "h_character_channels (determinant-shift Young-diagram character moments)",
+                "h_wilson_occupations (weighted center-pruned sums, centered jets and pair oracle)",
                 "h_cubic_bridge (N_GL(S)=Stab(t) mod 2)",
                 "h_deck (integral_lift_cut, involution_normalizer_exhaust, discover_actual_quotient)",
             ],

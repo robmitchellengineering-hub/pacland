@@ -307,6 +307,15 @@ def run(task, payload):
         if set(payload)-{"arity","identify"}:
             raise ValueError("deck-gluing demo accepts arity and identify")
         return observe_fibres(**deck_demo_payload(**payload))
+    if task=="character-channel":
+        from .h_character_channels import moment
+        return moment(**payload)
+    if task=="wilson-occupations":
+        from .h_wilson_occupations import compile
+        return compile(**payload)
+    if task=="occupation-tail":
+        from .h_wilson_occupations import occupation_tail
+        return occupation_tail(**payload)
     if task=="intertwiner":
         from .h_intertwiners import run
         return run(**payload)
@@ -547,6 +556,9 @@ DEMOS = {
     "binary-obstruction":{},
     "incidence":None, "cross-align":None,
     "eisenstein":{"matrix":[[-1,-1],[1,0]]},
+    "character-channel":{"n":3,"p":50,"q":50},
+    "wilson-occupations":{"n":2,"faces":[{"id":"p","edges":[1],"beta":"2","cutoff":12}],"observables":{"trace":[{"coefficient":1,"words":[{"edges":[1],"closed":True}]}]},"marks":["p"]},
+    "occupation-tail":{"beta":"20","cutoff":80,"faces":100,"action_moment_C":"2"},
     "intertwiner":{"mode":"su","n":3,"orientations":[1,1,1],"queries":[{"left":[0,1,2],"right":[1,0,2]}],"certificate":True},
     "spin-network":{"n":3,"words":[{"edges":[1],"closed":True},{"edges":[1],"closed":True},{"edges":[-1],"closed":True},{"edges":[-1],"closed":True}]},
     "surface-weights":{"faces":[[1,4,-2],[3,-5,-1],[2,6,-3],[5,-6,-4]],"dimension":2,"character":"real-selfdual"},

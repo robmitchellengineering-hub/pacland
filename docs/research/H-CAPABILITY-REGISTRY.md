@@ -303,3 +303,18 @@ adjacent SU2 cubes with shared degree-two Taylor term: 3072 occupations to
 6 exact terms, denominator-preserving mixed derivatives. No universal
 group-model or physical B claim. Extend occupation/character compiler
 and analytic normalized connected tail instead of repeating rank tests.
+
+## 1 January — weighted occupation and centered derivative extension
+[H-WILSON-OCCUPATIONS-JAN01.md](H-WILSON-OCCUPATIONS-JAN01.md).
+New actual CLI character-channel, wilson-occupations, occupation-tail;
+FinitePairOracle Python callback for Mac r4. The exact center/composite
+screen and factorial coefficients retain higher-valence signed contractions.
+High-order Schur-Weyl determinant shifts avoid dense repeated-character
+tensors. Poissonize total positive Wilson occupations for rigorous
+finite-cutoff and centered mixed derivative bounds; conditional rooted
+occupation animal bound uses the actual Wilson action moment, not
+independent plaquettes. Two-cube automatic 3072 to six channels and
+common normalization replay; 36 independent rank controls; Mac callback
+tested against unchanged r4 source. Nine scoped exact replays passed.
+Public continuum source calibration and B still open; next boundary
+conditioned compressed block contraction, not global exhaustive sums.

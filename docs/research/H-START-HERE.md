@@ -1,5 +1,22 @@
 # H — authoritative integration ledger (START HERE)
 
+## 1 January 2027 — weighted Wilson occupations and Mac finite bridge
+
+[H-WILSON-OCCUPATIONS-JAN01.md](H-WILSON-OCCUPATIONS-JAN01.md).
+Parent de88a456. Mac r4 f586e1f supplied injected pair bridge; native
+84eb4efe cross-reference. New callable character-channel, wilson-occupations,
+occupation-tail and FinitePairOracle. Exact high-order determinant-shift
+channels, composite center pruning, signed weighted networks and same-Z
+centered derivatives; positive Poisson total occupation tails with exact
+finite full-law derivative errors and conditional rooted animal control.
+Automatic two-cube control 3072 to 6; nine scoped Sextant claims passed.
+Mac r4 source unchanged, callback and coefficient error bank interoperability
+tested. No public pairWord mapping, Lean replay or physical mass-gap proof.
+Next: boundary-conditioned weighted block compression and signed comparison
+on typical occupations; do not redo finite solver or expect rare occupancy
+at beta~log D.
+
+
 ## 1 January 2027 — higher-valence H Wilson contractor (new isolated branch)
 
 [H-INTERTWINER-WILSON-JAN01.md](H-INTERTWINER-WILSON-JAN01.md).

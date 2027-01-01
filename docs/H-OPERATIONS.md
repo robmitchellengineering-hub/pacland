@@ -475,3 +475,18 @@ invariant metric and components. Spin-network contracts defining SU(n)
 open/closed signed words, with fixed corner labels for boundary sources.
 Character moments are optional intertwiner modes. Exact work limits fail
 closed. See [API, proofs and controls](research/H-INTERTWINER-WILSON-JAN01.md).
+
+## Weighted Wilson occupations and finite pair oracle (1 Jan)
+```sh
+python3 -m pacland.sextant h demo character-channel
+python3 -m pacland.sextant h demo wilson-occupations
+python3 -m pacland.sextant h demo occupation-tail
+python3 -O -m pacland.sextant verify h-wilson-occupations
+python3 -O -m pacland.sextant verify h-finite-pair-oracle
+```
+Defining SU(n) exact character powers via determinant-shift Young diagrams;
+center-pruned factorial Taylor networks and common-normalized centered
+derivatives; rational positive total-occupation cutoff and derivative
+uncertainties. FinitePairOracle supplies explicitly mapped opaque source
+pairs to the Mac bridge with coefficient-weighted errors. See
+[proof, input contract and scope](research/H-WILSON-OCCUPATIONS-JAN01.md).

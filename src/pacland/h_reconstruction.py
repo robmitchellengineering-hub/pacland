@@ -11,6 +11,8 @@ import sys
 
 REPLAY_DIR = Path(__file__).resolve().parents[2] / "scripts/h-reconstruction/results/deck-prime-bridge"
 REPLAYS = {
+    "h-finite-pair-oracle": "verify_finite_pair_oracle.py",
+    "h-wilson-occupations": "verify_wilson_occupations.py",
     "h-coupled-wilson-jets": "verify_coupled_wilson_jets.py",
     "h-spin-network": "verify_spin_network.py",
     "h-intertwiners": "verify_intertwiners.py",
@@ -97,6 +99,8 @@ REPLAYS = {
 
 
 _EXPECTED = {
+    "verify_finite_pair_oracle.py": "PASS finite Wilson pair oracle: common-normalized matrix bank, coefficient-weighted errors, no synthesized pairWord",
+    "verify_wilson_occupations.py": "PASS Wilson occupations: determinant shifts, composite center, exact six-channel cube jets, boundary/spectator, rational cutoff and centered derivative bounds",
     "verify_coupled_wilson_jets.py": "PASS coupled Wilson jets: 3072 candidates -> 6 terms each, exact higher-valence Taylor channel and 8 normalized derivatives",
     "verify_spin_network.py": "PASS spin network: five cube stacks, valence 4/6, 9 fixed boundaries, signed SU3 determinant source",
     "verify_intertwiners.py": "PASS intertwiners: SU2 exact Haar and projector replay, Catalan ranks, SU3-5 determinant channels, SO3 epsilon and metric transport, component action, real character multipliers",
@@ -194,6 +198,8 @@ def replay(name: str) -> tuple[str, str]:
 
 
 H_RECONSTRUCTION_CLAIMS: dict[str, dict] = {
+    "h-finite-pair-oracle": {"claim": "An explicit finite weighted Wilson source bank supplies an exact truncated pair callback and propagates coefficient-weighted full-law error bounds.", "theorem": "Same-normalizer finite Wilson bank, conservative source uncertainty and independent matching callback", "falsifier": "wrong pair reading, lost coefficient error, inconsistent source mapping or false flat certificate", "oracle": ["verify_finite_pair_oracle.py"], "verdict": "FORCED", "tier": "certificate", "why": "Scoped mathematical bounds and exact finite replays; no public pairWord calibration, Lean or continuum B claim. See H-WILSON-OCCUPATIONS-JAN01.md."},
+    "h-wilson-occupations": {"claim": "Exact shifted Wilson Taylor occupations are center-pruned and contracted with one normalizer, with rational full-law cutoff and centered differential bounds.", "theorem": "Schur-Weyl determinant shifts, finite center constraints, positive Poisson occupation tail, exact coupled and boundary controls", "falsifier": "wrong channel, common-normalizer derivative, composite center result or cutoff inequality", "oracle": ["verify_wilson_occupations.py"], "verdict": "FORCED", "tier": "certificate", "why": "Scoped mathematical bounds and exact finite replays; no public pairWord calibration, Lean or continuum B claim. See H-WILSON-OCCUPATIONS-JAN01.md."},
     "h-coupled-wilson-jets": {"claim": "Two adjacent local SU(2) cubes with a doubly occupied shared face have an exact interacting polynomial Wilson coefficient and normalized derivative response.", "theorem": "Parity pruning, sparse projector contraction and common-denominator differential replay", "falsifier": "factorized shared-face coefficient accepted or derivative mismatch", "oracle": ["verify_coupled_wilson_jets.py"], "verdict": "FORCED", "tier": "certificate", "why": "Scoped mathematical argument and exact finite regression. Supplied representations require the generator/component contract; no continuum decay or Lean claim. See H-INTERTWINER-WILSON-JAN01.md."},
     "h-spin-network": {"claim": "Exact Schur gluing and sparse higher-valence invariant projections contract defining SU(n) trace and open word networks.", "theorem": "Signed boundary contraction with five closed cube-stack and fixed-source controls", "falsifier": "a wrong closed or open network coefficient or source sign", "oracle": ["verify_spin_network.py"], "verdict": "FORCED", "tier": "certificate", "why": "Scoped mathematical argument and exact finite regression. Supplied representations require the generator/component contract; no continuum decay or Lean claim. See H-INTERTWINER-WILSON-JAN01.md."},
     "h-intertwiners": {"claim": "Differentiated exact tensor Lie and component constraints reconstruct higher-valence Haar projectors in specified representations.", "theorem": "Complete exact nullspace and invariant metric projection; 416 independent SU2 entries, SO3 epsilon/metric and component controls", "falsifier": "a wrong projector entry, rank, boundary swap or metric transport", "oracle": ["verify_intertwiners.py"], "verdict": "FORCED", "tier": "certificate", "why": "Scoped mathematical argument and exact finite regression. Supplied representations require the generator/component contract; no continuum decay or Lean claim. See H-INTERTWINER-WILSON-JAN01.md."},
