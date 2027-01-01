@@ -150,3 +150,70 @@ def integral_envelope(generators, degree=1, max_features=200):
                 column_hnf=[[int(x) for x in row] for row in H.tolist()],
                 basis_words=words,closure_checks=len(states)*len(actions),
                 scope="integral span of all bounded-degree evaluation vectors; unimodular generators")
+
+def finite_coordinate_ring(points, degree=2, selectors=False, max_points=64):
+    """Integral functions on a finite set of integer observations.
+
+    Compress in the point index, not the ambient monomial bank: retain actual
+    monomials generating the column lattice in Z^number_of_points.
+    """
+    import sympy as sp
+    from sympy.matrices.normalforms import hermite_normal_form, smith_normal_form
+    from sympy.polys.domains import ZZ
+    from math import prod
+    if not points or len(points)>max_points or type(degree) is not int or degree<0:
+        raise ValueError("finite point budget or degree")
+    n=len(points); width=len(points[0])
+    def parse(x):
+        if type(x) not in (int,str): raise ValueError("integer entry required")
+        v=Fraction(x)
+        if v.denominator!=1: raise ValueError("integer entry required")
+        return v.numerator
+    if any(len(p)!=width for p in points): raise ValueError("coordinate widths")
+    raw=[sp.ones(n,1)]+[sp.Matrix([parse(p[i]) for p in points]) for i in range(width)]
+    def retain(candidates):
+        H=sp.zeros(n,0); kept=[]
+        for c,m in candidates:
+            K=hermite_normal_form(H.row_join(c))
+            if H!=K: H=K;kept.append((c,m))
+            if H==sp.eye(n): break
+        return H,kept
+    _,linear=retain((c,() if i==0 else (i-1,)) for i,c in enumerate(raw))
+    H=sp.ones(n,1); kept=[(H,())]; history=[]
+    for d in range(degree+1):
+        if d:
+            H,kept=retain((c.multiply_elementwise(v),tuple(sorted(m+w)))
+                          for c,m in kept for v,w in linear)
+        S=smith_normal_form(H,domain=ZZ)
+        diag=[abs(int(S[i,i])) for i in range(min(S.shape)) if S[i,i]]
+        history.append(dict(degree=d,rank=H.cols,smith=diag,index=prod(diag),
+                            monomials_retained=len(kept)))
+    result=dict(history=history,monomials=[m for c,m in kept],
+                hnf=[[int(x) for x in row] for row in H.tolist()],
+                scope="integer polynomial functions on exactly the supplied finite point set")
+    if selectors and H==sp.eye(n):
+        from sympy.matrices.normalforms import smith_normal_decomp
+        M=sp.Matrix.hstack(*(c for c,m in kept))
+        D,S,T=smith_normal_decomp(M)
+        C=T[:,:n]*sp.diag(*(1/D[i,i] for i in range(n)))*S
+        # The Smith right inverse can be enormous; shorten within its exact
+        # integer kernel cosets (LLL + nearest plane), then independently check.
+        if T.cols>n:
+            K=T[:,n:].T.lll()
+            orth=[]
+            for row in K.tolist():
+                v=sp.Matrix([row]); u=v
+                for z in orth:
+                    u=u-(u.dot(z)/z.dot(z))*z
+                orth.append(u)
+            for i in range(n):
+                v=C[:,i].T
+                for j in reversed(range(K.rows)):
+                    q=sp.floor(v.dot(orth[j])/orth[j].dot(orth[j])+sp.Rational(1,2))
+                    v=v-q*K[j,:]
+                C[:,i]=v.T
+        if M*C!=sp.eye(n) or any(x.q!=1 for x in C):
+            raise ValueError("selector certificate failed")
+        result["selectors"]=[[[list(m),int(C[j,i])] for j,(_,m) in enumerate(kept)
+                               if C[j,i]] for i in range(n)]
+    return result
