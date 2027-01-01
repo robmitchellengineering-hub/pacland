@@ -244,6 +244,13 @@ def run(task, payload):
     """The same JSON protocol is available from Python, files and stdin."""
     if not isinstance(payload,dict):
         raise ValueError("expected a JSON object")
+    if task == "polynomial-envelope":
+        from .h_polynomial_envelope import envelope, integral_envelope
+        args = dict(payload)
+        mode = args.pop("mode", "field")
+        if mode not in ("field", "integral"):
+            raise ValueError("expected field or integral mode")
+        return (envelope if mode == "field" else integral_envelope)(**args)
     if task == "certificates":
         from .h_certificates import list_certificates
         return {"certificates": list_certificates()}
@@ -543,6 +550,7 @@ def spectrum_demo(task):
 
 DEMOS = {
     **PRIME_DEMOS,
+    "polynomial-envelope": {"mode":"integral","degree":2,"generators":{"r":[[[1,1],[0,1]]],"s":[[[-1,0],[0,1]]]}},
     "certificates": {},
     "certificate": {"name": "nilpotent-envelope"},
     "permutation-model": {},
