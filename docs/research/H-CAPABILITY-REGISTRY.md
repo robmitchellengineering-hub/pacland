@@ -330,3 +330,15 @@ coefficients. Eleven scoped exact replays passed. Mac r5 complex bridge
 and written action-moment premise acknowledged; no source lowering,
 Lean replay, or continuum B claim. Next adaptive conditional interface
 selection and scale-uniform relative signed estimate.
+
+## 1 January — adaptive relative and conditional interface continuation
+[H-ADAPTIVE-INTERFACE-JAN01.md](H-ADAPTIVE-INTERFACE-JAN01.md).
+New adaptive-boundary and conditional-interface CLI. Exact monotone
+signed Loewner feature gains with fixed balance, vacuum kernel/cross
+obstruction, relative slack and full-law cutoff-penalized finite bank.
+Conditional interface measurement duplicates interior AND interface,
+not exterior; exact correlated replica Gram and signed outward L2
+residual nuclear bound. Actual 3-cube conditional outward squared error
+225/549755813888 equals its certified bound; selecting trace closes it.
+Thirteen scoped exact replays passed. No scale-uniform actual Wilson
+residual estimate, native Lean proof or B closure.

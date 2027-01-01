@@ -307,6 +307,12 @@ def run(task, payload):
         if set(payload)-{"arity","identify"}:
             raise ValueError("deck-gluing demo accepts arity and identify")
         return observe_fibres(**deck_demo_payload(**payload))
+    if task=="adaptive-boundary":
+        from .h_adaptive_boundary import run
+        return run(**payload)
+    if task=="conditional-interface":
+        from .h_conditional_interface import run
+        return run(**payload)
     if task=="boundary-block":
         from .h_boundary_blocks import run
         return run(**payload)
@@ -559,6 +565,8 @@ DEMOS = {
     "binary-obstruction":{},
     "incidence":None, "cross-align":None,
     "eisenstein":{"matrix":[[-1,-1],[1,0]]},
+    "adaptive-boundary":{"mode":"relative-slack","reference":[[1,0],[0,0]],"lower":[[-1,1],[1,2]],"cap":2},
+    "conditional-interface":{"mode":"conditional","gram":[[1,0],[0,1]],"coefficient_gram":[[1,0],[0,4]],"norm":[[5]],"labels":["unit","trace"],"channels":["Z"],"selected":["unit"]},
     "boundary-block":{"mode":"project","n":2,"boundary_edges":[1],"faces":[{"id":"p","edges":[1],"beta":"1","cutoff":1}],"basis":{"unit":[{"coefficient":1,"words":[]}],"trace":[{"coefficient":1,"words":[{"edges":[1],"closed":True}]}]}},
     "character-channel":{"n":3,"p":50,"q":50},
     "wilson-occupations":{"n":2,"faces":[{"id":"p","edges":[1],"beta":"2","cutoff":12}],"observables":{"trace":[{"coefficient":1,"words":[{"edges":[1],"closed":True}]}]},"marks":["p"]},

@@ -1,5 +1,20 @@
 # H — authoritative integration ledger (START HERE)
 
+## 1 January 2027 — adaptive relative and conditional interface H
+
+[H-ADAPTIVE-INTERFACE-JAN01.md](H-ADAPTIVE-INTERFACE-JAN01.md), parent
+9dbdb4a9. Added adaptive-boundary and conditional-interface operations:
+signed Loewner gains, vacuum-aware relative pencil with exact kernel/cross
+obstruction, fixed full exponential cutoff penalties, and conditional
+replica projection keeping exterior functions intact. Exact conditional
+outward error of three-cube column 225/549755813888 squared, adaptive
+trace choice closes. Thirteen scoped exact cloud checks passed.
+No native Lean, public source calibration, scale-uniform bound or B.
+Next use conditional signed residual/drop bounds in an actual physical
+scale recurrence. Do not repeat finite rank fits or infer uniform slack
+from finite checks.
+
+
 ## 1 January 2027 — H boundary-conditioned compression and recursive glue
 
 [H-BOUNDARY-BLOCKS-JAN01.md](H-BOUNDARY-BLOCKS-JAN01.md), parent ce68ade0.

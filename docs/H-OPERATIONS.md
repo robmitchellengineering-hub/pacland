@@ -503,3 +503,16 @@ compress (supplied complex rational Gram data), glue (signed scalar
 quadratic residuals), heat-glue (entire preparation bank), compose
 (disjoint product interfaces and retained coarse coefficients).
 [Mathematics, inputs and verified controls](research/H-BOUNDARY-BLOCKS-JAN01.md).
+
+## Adaptive signed boundary and conditional interface projection (1 Jan)
+```sh
+python3 -m pacland.sextant h demo adaptive-boundary
+python3 -m pacland.sextant h demo conditional-interface
+python3 -O -m pacland.sextant verify h-adaptive-boundary
+python3 -O -m pacland.sextant verify h-conditional-interface
+```
+Adaptive relative-slack (vacuum-aware pencil), adaptive (targeted exact
+Loewner gains), adaptive-blocks (fixed full-law cutoff penalty). Conditional
+measure retains external functions, conditional reconstructs the interface
+norm, choose targets the signed outward residual. See
+[API, proofs and scope](research/H-ADAPTIVE-INTERFACE-JAN01.md).

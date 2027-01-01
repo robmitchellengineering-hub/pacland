@@ -11,6 +11,8 @@ import sys
 
 REPLAY_DIR = Path(__file__).resolve().parents[2] / "scripts/h-reconstruction/results/deck-prime-bridge"
 REPLAYS = {
+    "h-conditional-interface": "verify_conditional_interface.py",
+    "h-adaptive-boundary": "verify_adaptive_boundary.py",
     "h-block-composition": "verify_block_composition.py",
     "h-boundary-blocks": "verify_boundary_blocks.py",
     "h-finite-pair-oracle": "verify_finite_pair_oracle.py",
@@ -101,6 +103,8 @@ REPLAYS = {
 
 
 _EXPECTED = {
+    "verify_conditional_interface.py": "PASS conditional interface: complex correlated Gram, 3-cube partial projection, signed quadratic outward error, exact adaptive closure",
+    "verify_adaptive_boundary.py": "PASS adaptive boundary: Loewner gain replay, vacuum kernel/cross obstruction, target selection, complex bank, weighted cube and full-law cutoff",
     "verify_block_composition.py": "PASS block composition: two partial interfaces, exact recursive partition and source, compressed Hilbert-Schmidt bound",
     "verify_boundary_blocks.py": "PASS boundary blocks: two-cube common metric, exact and truncated rank, signed scalar and whole-bank residual cancellation, complex/inconsistent controls",
     "verify_finite_pair_oracle.py": "PASS finite Wilson pair oracle: common-normalized matrix bank, coefficient-weighted errors, no synthesized pairWord",
@@ -202,6 +206,8 @@ def replay(name: str) -> tuple[str, str]:
 
 
 H_RECONSTRUCTION_CLAIMS: dict[str, dict] = {
+    "h-conditional-interface": {"claim": "Conditional interface-only projection preserves external boundary functions and yields a signed quadratic outward Hilbert-Schmidt residual bound.", "theorem": "Shared-external independent-interface replica Gram, conditional projection and nuclear norm bound", "falsifier": "wrong conditional norm, lost external mode, incompatible interface or failed exact outward residual control", "oracle": ["verify_conditional_interface.py"], "verdict": "FORCED", "tier": "certificate", "why": "Exact finite controls and scoped mathematical inequalities. No physical uniform rate or native Lean proof. See H-ADAPTIVE-INTERFACE-JAN01.md."},
+    "h-adaptive-boundary": {"claim": "Nested exact boundary observations monotonically improve a fixed-balance signed lower form; relative rate slack respects the vacuum kernel and finite cutoff penalties.", "theorem": "Schur-rank-one Loewner update, kernel-aware relative pencil, target-directed exact controls", "falsifier": "wrong gain, false vacuum slack, wrong candidate or false finite full-law sign", "oracle": ["verify_adaptive_boundary.py"], "verdict": "FORCED", "tier": "certificate", "why": "Exact finite controls and scoped mathematical inequalities. No physical uniform rate or native Lean proof. See H-ADAPTIVE-INTERFACE-JAN01.md."},
     "h-block-composition": {"claim": "Verified product boundary bases allow partial gluing with retained external coefficients and rigorous Hilbert-Schmidt error.", "theorem": "Exact three-cube recursive partition/source and compressed comparison", "falsifier": "wrong coarse boundary coefficient, normalization, or incompatible interface accepted", "oracle": ["verify_block_composition.py"], "verdict": "FORCED", "tier": "certificate", "why": "Exact finite control and scoped mathematical inequalities; no identification with the public continuum source or Lean proof of B. See H-BOUNDARY-BLOCKS-JAN01.md."},
     "h-boundary-blocks": {"claim": "Boundary Gram reconstruction with shared positive metric yields exact residual forms and signed scalar/whole-bank gluing certificates.", "theorem": "Replica norm and Schur complement, quadratic two-sided residual, signed matrix form control", "falsifier": "incorrect norm, lost sign cancellation, false PSD certificate or inconsistent common metric accepted", "oracle": ["verify_boundary_blocks.py"], "verdict": "FORCED", "tier": "certificate", "why": "Exact finite control and scoped mathematical inequalities; no identification with the public continuum source or Lean proof of B. See H-BOUNDARY-BLOCKS-JAN01.md."},
     "h-finite-pair-oracle": {"claim": "An explicit finite weighted Wilson source bank supplies an exact truncated pair callback and propagates coefficient-weighted full-law error bounds.", "theorem": "Same-normalizer finite Wilson bank, conservative source uncertainty and independent matching callback", "falsifier": "wrong pair reading, lost coefficient error, inconsistent source mapping or false flat certificate", "oracle": ["verify_finite_pair_oracle.py"], "verdict": "FORCED", "tier": "certificate", "why": "Scoped mathematical bounds and exact finite replays; no public pairWord calibration, Lean or continuum B claim. See H-WILSON-OCCUPATIONS-JAN01.md."},

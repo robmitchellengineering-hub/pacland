@@ -202,6 +202,7 @@ def project(n,boundary_edges,faces,basis,channels=None,boundary_faces=None):
     Y=[[str(y[f"y{i}_{j}"]) for j in range(len(names))] for i in range(len(labels))]
     N=[[str(norms[f"n{min(i,j)}_{max(i,j)}"]) for j in range(len(names))] for i in range(len(names))]
     out=compress(G,Y,N,labels,names)
+    out.update(observed_gram=G,observed_moments=Y,observed_norm=N)
     out.update(n=n,boundary_edges=sorted(boundary),interior_edges=sorted(internal),
                face_ids=[f["id"] for f in F],boundary_face_ids=[f["id"] for f in W],
                signature=json.dumps(dict(n=n,boundary=sorted(boundary),boundary_faces=W,basis=B),sort_keys=True,separators=(",",":")),
