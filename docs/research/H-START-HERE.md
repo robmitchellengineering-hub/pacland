@@ -1,5 +1,10 @@
 # H — authoritative integration ledger (START HERE)
 
+## 1 January 2027 — H heat/differential capability extension (isolated branch)
+
+[Implementation 3befc87f](https://github.com/robmitchellengineering-hub/pacland/commit/3befc87f6338845026f1440160612f712d5d4df7), [proof and replay](H-HEAT-DIFFERENTIAL-JAN01.md). New actual callable Sextant ops: heat-moments (exact block Krylov signed witness, conditional rank closure, interval errors), normalized-jets (common-denominator mixed derivatives, signed defect), surface-weights (oriented irreducible trace channels). Four exact replay claims passed via Sextant under python -O; closed SU(2) cube coefficient 1/1024, opposite-face normalized derivative 61440/4295098369, 32 independent ring derivative checks. This is the H → Yang–Mills bridge capability, not proof of B or universal H. Next extend higher-valence representation intertwiners with boundary data and combine with actual Wilson animal tails. Do not redo the exact closed surfaces or infer physical decay from finite tests. No native Lean replay or main integration merge.
+
+
 Branch `research/h-sextant-integration-dec28` · 29 December 2026 · 72 Sextant claims.
 
 This is the single entry point for continuing H work. Read it, the capability registry
