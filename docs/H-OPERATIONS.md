@@ -527,3 +527,13 @@ Modes band, rooted-derivative-band, score. Complete boundary degree
 and normalized signed projection residual at physical mesh, conditional
 rooted RAW marked derivative projection tail, vacuum-centered one-sided
 reflection score. See [actual Wilson cut proof and scope](research/H-REFLECTION-PHYSICAL-BAND-JAN01.md).
+
+## Fixed-patch weak-coupling Wilson transfer geometry
+```sh
+python3 -m pacland.sextant h demo weak-patch
+python3 -m pacland.sextant h weak-patch input.json
+python3 -O -m pacland.sextant verify h-weak-patch
+```
+Graph/spanning-tree signed incidence, flatness certificate, exact
+curl stiffness bracket, and open-box Gaussian soft-mode bound.
+[Fixed-patch theorem and nonuniformity scope](research/H-WEAK-PATCH-JAN01.md).

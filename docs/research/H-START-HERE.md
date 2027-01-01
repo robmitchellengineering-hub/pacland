@@ -1,5 +1,22 @@
 # H — authoritative integration ledger (START HERE)
 
+## 1 January 2027 — actual Wilson fixed-patch weak coupling
+
+[H-WEAK-PATCH-JAN01.md](H-WEAK-PATCH-JAN01.md), parent 04393b55.
+Written fixed spatial graph exponential Wilson transfer HS limit,
+all compact simple matrix-image G: singlet oscillator ratio
+exp(-4 asinh(sqrt(h_min)/2)). Exact weak-patch CLI derives h_min
+from curl incidence and verifies sufficient flat uniqueness.
+Growing open-box Gaussian stiffness <=20/((N+1)^2+1); physical
+Gaussian gap <=2 sqrt(20)/P. This proves fixed patch contraction
+but rules out extending it merely by uniform quadratic approximation
+on growing physical boxes. NOT a bound on actual growing Wilson gap.
+Fifteen scoped exact replays, separate SU2 numerical diagnostic.
+No native Lean or B claim. Next actual non-Gaussian coarse transfer
+contribution and uniform signed relative margin, not more local
+Gaussian gap fits.
+
+
 ## 1 January 2027 — physical Wilson reflection band (approximation seam)
 
 [H-REFLECTION-PHYSICAL-BAND-JAN01.md](H-REFLECTION-PHYSICAL-BAND-JAN01.md),

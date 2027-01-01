@@ -11,6 +11,7 @@ import sys
 
 REPLAY_DIR = Path(__file__).resolve().parents[2] / "scripts/h-reconstruction/results/deck-prime-bridge"
 REPLAYS = {
+    "h-weak-patch": "verify_weak_patch.py",
     "h-reflection-band": "verify_reflection_band.py",
     "h-conditional-interface": "verify_conditional_interface.py",
     "h-adaptive-boundary": "verify_adaptive_boundary.py",
@@ -104,6 +105,7 @@ REPLAYS = {
 
 
 _EXPECTED = {
+    "verify_weak_patch.py": "PASS weak patch: exact cycle/curl Hessians, flat relator certificates, nonabelian flatness guard, six open-box Rayleigh controls",
     "verify_reflection_band.py": "PASS reflection band: vacuum-centered score, actual reflected block, nested Taylor, physical-scale and rooted derivative bounds",
     "verify_conditional_interface.py": "PASS conditional interface: complex correlated Gram, 3-cube partial projection, signed quadratic outward error, exact adaptive closure",
     "verify_adaptive_boundary.py": "PASS adaptive boundary: Loewner gain replay, vacuum kernel/cross obstruction, target selection, complex bank, weighted cube and full-law cutoff",
@@ -208,6 +210,7 @@ def replay(name: str) -> tuple[str, str]:
 
 
 H_RECONSTRUCTION_CLAIMS: dict[str, dict] = {
+    "h-weak-patch": {"claim": "The fixed-spatial-patch Wilson weak-coupling oscillator has exact curl stiffness geometry and positive local contraction under flat uniqueness; its open-box Gaussian singlet mass is not volume-uniform.", "theorem": "Gauge-tree Gaussian limit, exact cycle/face incidence, relator peeling and polynomial Rayleigh controls", "falsifier": "wrong stiffness, false unique flatness, or failed open-box Rayleigh quotient", "oracle": ["verify_weak_patch.py"], "verdict": "FORCED", "tier": "certificate", "why": "Written fixed-patch limit and scoped exact geometry controls. Not a uniform growing Wilson patch limit or proof of B. See H-WEAK-PATCH-JAN01.md."},
     "h-reflection-band": {"claim": "Common Wilson reflection-cut source bands have explicit degree and signed projection residual bounds; rooted raw derivatives admit a conditional animal tail.", "theorem": "Centered reflected Gram square, Taylor-Poisson truncation, conditional Cauchy-Schwarz and rooted count", "falsifier": "wrong one-sided reflected score, polynomial cutoff, or conditional rooted tail", "oracle": ["verify_reflection_band.py"], "verdict": "FORCED", "tier": "certificate", "why": "Written actual-cut mathematics, conditional derivative moment premise and scoped exact finite replays. The signed projected lower estimate B remains open. See H-REFLECTION-PHYSICAL-BAND-JAN01.md."},
     "h-conditional-interface": {"claim": "Conditional interface-only projection preserves external boundary functions and yields a signed quadratic outward Hilbert-Schmidt residual bound.", "theorem": "Shared-external independent-interface replica Gram, conditional projection and nuclear norm bound", "falsifier": "wrong conditional norm, lost external mode, incompatible interface or failed exact outward residual control", "oracle": ["verify_conditional_interface.py"], "verdict": "FORCED", "tier": "certificate", "why": "Exact finite controls and scoped mathematical inequalities. No physical uniform rate or native Lean proof. See H-ADAPTIVE-INTERFACE-JAN01.md."},
     "h-adaptive-boundary": {"claim": "Nested exact boundary observations monotonically improve a fixed-balance signed lower form; relative rate slack respects the vacuum kernel and finite cutoff penalties.", "theorem": "Schur-rank-one Loewner update, kernel-aware relative pencil, target-directed exact controls", "falsifier": "wrong gain, false vacuum slack, wrong candidate or false finite full-law sign", "oracle": ["verify_adaptive_boundary.py"], "verdict": "FORCED", "tier": "certificate", "why": "Exact finite controls and scoped mathematical inequalities. No physical uniform rate or native Lean proof. See H-ADAPTIVE-INTERFACE-JAN01.md."},

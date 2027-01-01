@@ -355,3 +355,16 @@ over rooted marked animals under uniform joint action moment. Fourteen
 scoped exact Sextant replays; no native Lean or uniform sign B claim.
 Focus next on actual projected interacting sign rather than more finite
 rank or approximation criteria.
+
+## 1 January — actual exponential Wilson fixed-patch weak limit
+[H-WEAK-PATCH-JAN01.md](H-WEAK-PATCH-JAN01.md). Exact weak-patch CLI:
+cycle Hessian, covariance, flatness peeling, rational stiffness brackets.
+Written fixed-graph Gaussian HS limit with gauge-invariant singlet ratio
+exp(-4 asinh(sqrt(h_min)/2)). This supplies a true local exponential
+Wilson transfer contraction for fixed simply connected spatial patches,
+not an independent plaquette replacement. Exact open-box Gaussian
+Rayleigh h_min<=20/((N+1)^2+1), so its physical mass vanishes as P
+increases: simple uniform extrapolation cannot solve B. Fifteen scoped
+exact replays plus separate numerical SU2 cylinder diagnostic. No
+uniform growing-graph comparison or native Lean proof. Focus on actual
+non-Gaussian coarse stiffness/signed channel contribution.
