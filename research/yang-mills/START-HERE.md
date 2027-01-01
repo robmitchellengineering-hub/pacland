@@ -11,6 +11,16 @@ Every round must close a necessary hypothesis, establish a required connection, 
 
 Read the checkpoint below on every restart and after a context reset. Update it **in place** on the working branch. Keep proof details in the source files and the [paper plan](ONE-HIERARCHY-PAPER-PLAN-DEC29.md). Older handoffs are history. If a newer commit changes the position, check its actual statement and update this checkpoint first.
 
+## 1 January 2027 · Selector-free endpoint — mean_phase_target VERIFIED clean; common_plant_target draft FAILS
+
+Replayed the minimal 17-file dependency chain for the selector-free route in Lean 4.32 native (cached submission, source-hash preflight PASS). Every dependency passes `[propext, Classical.choice, Quot.sound]`.
+
+**`mean_phase_target` (MeanPhase.lean) — PASSES native clean.** `#print axioms` for both `actor_drop_shape` and `mean_phase_target` → `[propext, Classical.choice, Quot.sound]`. Remaining hypotheses: `reg` (WilsonRegularity), the hierarchy `h`, and `avg` — the unweighted phase-mean estimate `(∫ i, phaseDrop w (n+1) i ∂μ) ≤ exp(−M)² · ∫ i, phaseDrop w n i ∂μ`. **This IS estimate B in phase-mean form**, and this endpoint eliminates the PacketNative/packet-selector route.
+
+**`common_plant_target` (CommonPlant.lean @ 6499ee3) — FAILS (unverified draft).** First error `CommonPlant.lean:50:63`: `ring` fails on a nat coercion in `shift_return` (`⊢ ↑↑n + ↑↑j = ↑⟨↑n + ↑j, ⋯⟩` — the tactic itself suggests `ring_nf`). Then `Unknown identifier L` at `:110` (`table_eq`) and `:145`/`:154` (`common_plant_target`) — `L`/`Q` are used in proofs but not bound (autoImplicit is off); plus `rw`/`simp` failures at `:56`/`:85`/`:92`. Net: `chamber_all_lags` and `common_plant_target` carry `sorryAx`. Smallest statement-preserving repair (math session): (1) `ring` → `ring_nf` at :50; (2) add explicit `(L : Almanac F)` (and `(Q : Reader …)` in `common_plant_target`) parameters to `table_eq` and `common_plant_target`; (3) re-check the `prepared_mean`/`table_eq` rewrites after those — the newer repaired PlantBarycenter changed the `plantPair_word`/`commonReturn` simp proofs vs the 6499ee3 base.
+
+**B is confirmed the single remaining physical estimate**, in either form: `avg` (phase-mean — the VERIFIED endpoint) or `bound` (tableReturn over finite common preparations — what the broken `common_plant_target` draft was converting to). Both are `D₁ ≤ q D₀` for all common preparations. No Millennium claim.
+
 ## 1 January 2027 · Mac round — native replay, H→Sextant, B audit (takeover at bd352a8f)
 
 Worktree `wt-ym-takeover-jan01` on `integration/ym-public-witness-dec29`.
