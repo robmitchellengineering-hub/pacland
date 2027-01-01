@@ -55,4 +55,21 @@ theorem face_price_le_sum_chords (l : ℕ+) (U : Configuration g l) (x : Site l)
     (fun u => by rw [(core g).chord_price u]; ring)
     (U (x,i)) (U (x + Pi.single i 1, j)) (U (x + Pi.single j 1, i)) (U (x,j)))
 
+/-- Energy bound used in the spanning-tree lower bound: four links with
+chord ≤ c give face price ≤ 8 c². With c = √(2/β) (the ρ-ball radius) this is
+`price ≤ 16/β`. -/
+theorem face_price_le_8_mul_sq (l : ℕ+) (U : Configuration g l) (x : Site l) (i j : Axis)
+    (c : ℝ) (hc : 0 ≤ c)
+    (h1 : (core g).chord (U (x,i)) ≤ c)
+    (h2 : (core g).chord (U (x + Pi.single i 1, j)) ≤ c)
+    (h3 : (core g).chord (U (x + Pi.single j 1, i)) ≤ c)
+    (h4 : (core g).chord (U (x,j)) ≤ c) :
+    (core g).price (plaquette U x i j) ≤ 8 * c ^ 2 := by
+  have hn1 : 0 ≤ (core g).chord (U (x,i)) := (core g).chord_nonneg _
+  have hn2 : 0 ≤ (core g).chord (U (x + Pi.single i 1, j)) := (core g).chord_nonneg _
+  have hn3 : 0 ≤ (core g).chord (U (x + Pi.single j 1, i)) := (core g).chord_nonneg _
+  have hn4 : 0 ≤ (core g).chord (U (x,j)) := (core g).chord_nonneg _
+  have h := face_price_le_sum_chords g l U x i j
+  nlinarith
+
 end YangMills.Pacland.WilsonAnimals
