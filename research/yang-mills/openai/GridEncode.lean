@@ -23,4 +23,19 @@ theorem abs_lt_of_floor_eq {a b h : ℝ} (hh : 0 < h) :
     rw [heq, abs_mul, abs_of_pos hh]
   nlinarith
 
+/-- A point is within h of its own grid centre: `|u - h·⌊u/h⌋| < h`. This is the
+cell-membership half of the grid encoding (each point is covered by the ρ-ball
+centred at its floor code). -/
+theorem abs_sub_mul_floor_lt {u h : ℝ} (hh : 0 < h) :
+    |u - h * ⌊u / h⌋| < h := by
+  have hf : u - h * ⌊u / h⌋ = h * Int.fract (u / h) := by
+    rw [Int.fract]
+    field_simp [hh.ne']
+  rw [hf, abs_mul, abs_of_pos hh]
+  have h0 : 0 ≤ Int.fract (u / h) := Int.fract_nonneg _
+  have h1 : Int.fract (u / h) < 1 := Int.fract_lt_one _
+  have habs : |Int.fract (u / h)| = Int.fract (u / h) := abs_of_nonneg h0
+  rw [habs]
+  nlinarith [h1, hh]
+
 end YangMills.Pacland.WilsonAnimals
