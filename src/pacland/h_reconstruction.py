@@ -11,6 +11,10 @@ import sys
 
 REPLAY_DIR = Path(__file__).resolve().parents[2] / "scripts/h-reconstruction/results/deck-prime-bridge"
 REPLAYS = {
+    "h-surface-weights": "verify_surface_weights.py",
+    "h-wilson-cube-jets": "verify_wilson_cube_jets.py",
+    "h-normalized-jets": "verify_normalized_jets.py",
+    "h-heat-moments": "verify_heat_moments.py",
     "h-prime-orbits": "verify_prime_observations.py",
     "h-prime23": "verify_prime_observations.py",
     "h-prime-pairs": "verify_prime_observations.py",
@@ -90,6 +94,10 @@ REPLAYS = {
 
 
 _EXPECTED = {
+    "verify_surface_weights.py": "PASS surface weights: cube tensor, 3 tori, disconnected product, 3 boundary/orientation controls",
+    "verify_wilson_cube_jets.py": "PASS Wilson cube jets: 64 prime-gate nodes, 12-link contraction, 8 exact derivatives, disconnected control",
+    "verify_normalized_jets.py": "PASS normalized jets: 32 symbolic coupled-ring derivatives, exact spectator cancellation, mutated control",
+    "verify_heat_moments.py": "PASS heat moments: cross-bank, complex, hidden slow mode, flatness, 3 ambiguities, intervals, prime-gate ring, 80 exact PSD controls",
     "verify_marking_glue.py": "PASS prime-2 marking: 384 quotient actions, optimal 9 bits, 24 integral deck transports, coherent/tensor boundary checked",
     "verify_prime2_lattice.py": "PASS prime 2: exact J^3=2J^2, 8 precision layers, 3360 quotient descents, optimal 4-bit quotient probe",
     "verify_fibre_gluing.py": "PASS finite fibre gluing: integral deck rank profiles repaired with 2 bits, all 16 identified with 3; prime and mixed-scope controls",
@@ -180,6 +188,18 @@ def replay(name: str) -> tuple[str, str]:
 
 
 H_RECONSTRUCTION_CLAIMS: dict[str, dict] = {
+    "h-surface-weights": {"claim": "Oriented closed face surfaces in one irreducible trace channel give exact dimension weights, with distinct selfdual and non-selfdual real-character factors.", "theorem": "Schur orthogonality, Euler gluing and finite exact replays", "falsifier": "wrong gluing count, tensor control, or unpaired edge accepted", "oracle": ["verify_surface_weights.py"], "verdict": "FORCED", "tier": "certificate", "why": "Scoped written mathematics and exact finite controls, not Lean-verified and not a continuum gap. See H-HEAT-DIFFERENTIAL-JAN01.md."},
+    "h-wilson-cube-jets": {"claim": "The closed SU(2) elementary cube has normalized Haar surface coefficient 1/1024 and nonzero opposite-face response in the degree-one Wilson Taylor kernel.", "theorem": "Exact prime-H Haar moments, quaternion tensor contraction and differential normalization", "falsifier": "wrong surface coefficient, derivative, or disconnected control", "oracle": ["verify_wilson_cube_jets.py"], "verdict": "FORCED", "tier": "certificate", "why": "Scoped written mathematics and exact finite controls, not Lean-verified and not a continuum gap. See H-HEAT-DIFFERENTIAL-JAN01.md."},
+    "h-normalized-jets": {"claim": "Exact square-free differential division preserves a common normalizer and the signed three-return combination.", "theorem": "Subset-convolution triangular solve, 32 independent symbolic derivatives", "falsifier": "incorrect quotient coefficient or spectator mutation missed", "oracle": ["verify_normalized_jets.py"], "verdict": "FORCED", "tier": "certificate", "why": "Scoped written mathematics and exact finite controls, not Lean-verified and not a continuum gap. See H-HEAT-DIFFERENTIAL-JAN01.md."},
+    "h-heat-moments": {
+        "claim": "Exact signed matrix heat-moment tests return replayable negative preparation coefficients, distinguish flat from incomplete banks, and reject or delimit incompatible and uncertain data.",
+        "theorem": "Rational congruence, block Krylov Gram forms and conditional rank closure; finite exact regression",
+        "falsifier": "a wrong quadratic witness, false flatness claim, false interval decision or failed control",
+        "oracle": ["verify_heat_moments.py"],
+        "verdict": "FORCED",
+        "tier": "certificate",
+        "why": "Scoped exact controls; all-lag closure needs actual positive-contraction heat moments and exact flatness, not merely a fitted finite rank. Never asserts Yang-Mills B or a continuum gap.",
+    },
     "h-prime-orbits": {
         "claim": "The 304 test primes give the predicted conic orbits. All 145 edge orbits admit 24 binary alignments.",
         "theorem": "Signed rotations, six-axis subset ranks and the integral deck action",

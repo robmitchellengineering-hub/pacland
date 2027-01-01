@@ -278,3 +278,15 @@ Operations `prime2-marking`, `prime2-marking-decode`, `prime2-integral-marking`.
 
 Finite source certificates only; no universal reconstruction or Lean
 promotion.
+
+## 1 January 2027 — H heat and differential extension (isolated Dot branch)
+See [H-HEAT-DIFFERENTIAL-JAN01.md](H-HEAT-DIFFERENTIAL-JAN01.md).
+New callable operations are heat-moments, normalized-jets, surface-weights.
+Exact scoped replay: h-heat-moments, h-normalized-jets, h-wilson-cube-jets,
+h-surface-weights. These combine H's spectral/ambiguity machinery, exact
+prime-H weighted Haar tensors, differential normalization and oriented
+surface gluing. Closed SU(2) cube coefficient 1/1024; opposite-face
+response 61440/4295098369 at β=1 for degree-one polynomial Wilson weights.
+All tested; no Lean or continuum gap claim. The next missing analytic
+capability is a higher-valence intertwiner contraction with boundary
+weights and uniform animal-tail estimates, not another finite rank fit.

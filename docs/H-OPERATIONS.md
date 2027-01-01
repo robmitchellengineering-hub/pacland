@@ -440,3 +440,23 @@ PYTHONPATH=src python3 -m pacland.sextant verify h-non-inner-derivation
 These operations concern the [specified models](research/H-RECONSTRUCTION-CURRENT-STATE.md).
 Recovering an arbitrary source from finite observations remains open. The
 examples do not provide the independent three-row or order measurements.
+
+## Signed heat moments, differential normalization and trace surfaces (1 Jan)
+```sh
+python3 -m pacland.sextant h demo heat-moments
+python3 -m pacland.sextant h demo normalized-jets
+python3 -m pacland.sextant h demo surface-weights
+python3 -m pacland.sextant verify h-heat-moments
+python3 -m pacland.sextant verify h-normalized-jets
+python3 -m pacland.sextant verify h-wilson-cube-jets
+python3 -m pacland.sextant verify h-surface-weights
+```
+These commands accept explicit source JSON through stdin or a file. Reuse
+the demo input shape. Heat moments accepts Hermitian rational returns and
+externally bounded entry errors, and gives exact signed preparation
+witnesses; all-lag certificates require actual heat moments and exact
+flatness. Normalized jets divides common partition-function derivatives
+using subset convolution; surface weights glues paired oriented edges
+and returns the exact irreducible trace coefficient. For proofs, controls,
+scope and the Yang–Mills connection see
+[H-HEAT-DIFFERENTIAL-JAN01.md](research/H-HEAT-DIFFERENTIAL-JAN01.md).

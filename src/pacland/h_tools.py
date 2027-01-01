@@ -307,6 +307,15 @@ def run(task, payload):
         if set(payload)-{"arity","identify"}:
             raise ValueError("deck-gluing demo accepts arity and identify")
         return observe_fibres(**deck_demo_payload(**payload))
+    if task=="normalized-jets":
+        from .h_normalized_jets import normalize
+        return normalize(**payload)
+    if task=="surface-weights":
+        from .h_surface_weights import surface
+        return surface(**payload)
+    if task=="heat-moments":
+        from .h_heat_moments import audit
+        return audit(**payload)
     if task=="spectral":
         from .h_spectral_reconstruction import recover as spectral_recover
         return {"spectrum":[[str(x),str(w)] for x,w in spectral_recover([rational(x) for x in payload["moments"]],payload["rank"])],"scope":"finite atomic measure under rank assumption"}
@@ -532,6 +541,9 @@ DEMOS = {
     "binary-obstruction":{},
     "incidence":None, "cross-align":None,
     "eisenstein":{"matrix":[[-1,-1],[1,0]]},
+    "surface-weights":{"faces":[[1,4,-2],[3,-5,-1],[2,6,-3],[5,-6,-4]],"dimension":2,"character":"real-selfdual"},
+    "normalized-jets":{"marks":["x","spectator"],"denominator":[2,1,6,3],"numerators":{"R0":[6,5,18,15],"R1":[4,2,12,6],"R2":[2,1,6,3]},"q":"1/2","returns":["R0","R1","R2"]},
+    "heat-moments":{"q":"1/2","depth":1,"returns":[[["7/5"]],[["2/5"]],[["23/160"]],[["19/256"]],[["533/10240"]]]},
     "spectral":{"rank":2,"moments":[1,"1/2","5/16","7/32","41/256"]},
     "measurement":{"experiments":[["precise",[0,1,2,3,4],"0.4",2],["cheap",[0,1,2,3,4],"0.6",1]]},
     "operator":{"names":["A"],"depth":1,"training":[[[],1],[["A"],0],[["A","A"],1],[["A","A","A"],0],[["A","A","A","A"],1]],"heldout":[[["A","A","A","A","A"],0]]},

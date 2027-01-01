@@ -31,6 +31,9 @@ def frontier() -> dict:
             "modules": [
                 "h_certificates", "h_permutation_model", "h_infinity",
                 "h_reconstruction", "h_tools", "h_global_compatibility",
+                "h_heat_moments (signed block Krylov tests and exact rank closure)",
+                "h_normalized_jets (common-denominator differential cancellation)",
+                "h_surface_weights (closed irreducible trace surface amplitudes)",
                 "h_cubic_bridge (N_GL(S)=Stab(t) mod 2)",
                 "h_deck (integral_lift_cut, involution_normalizer_exhaust, discover_actual_quotient)",
             ],
