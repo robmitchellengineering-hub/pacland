@@ -11,6 +11,16 @@ Every round must close a necessary hypothesis, establish a required connection, 
 
 Read the checkpoint below on every restart and after a context reset. Update it **in place** on the working branch. Keep proof details in the source files and the [paper plan](ONE-HIERARCHY-PAPER-PLAN-DEC29.md). Older handoffs are history. If a newer commit changes the position, check its actual statement and update this checkpoint first.
 
+## 1 January 2027 · H and the physical Wilson three-return test
+
+[Implementation 2c190525](https://github.com/robmitchellengineering-hub/pacland/commit/2c190525925d45ad2f98425edf9b561a604a2eab) follows 7238d439. [Proof and replay](H-WILSON-GATES-JAN01.md). Checked Mac 306b8566, H f5d09969, upstream 319ecd52. The packet replay assignment below is unchanged.
+
+**What H closes.** At fixed cutoff the site reflection in Extraction.Banks.at_cut gives D₀−D₁ = ‖E[F−F₁ | both boundary slices]‖² for common interior stems and their one-unit translates. Centered H differences of boundary polynomials suffice to test this entire norm via the supremum of 2 Re E[conj(J)(F−F₁)] − E|J|². Use the embedded SU(2) subgroup for each compact simple Lie algebra and supplement by component representatives when disconnected. The gate construction gives pointwise inverse-pair Metropolis acceptance at least exp(−1)/2. Raw signed H sweeps on defining SU(2) fail even the order 1/D slice comparison for bounded attempts per link. This is an auxiliary dynamics obstruction only.
+
+**Still open.** No fixed positive fraction of D₀ has been proved for the score through mesh, volume and bump limits. This is precisely the estimate needed for the CommonPlant three-return inequality. Do not substitute Haar inversion, an acceptance bound, or the scalar h∨ formula. Estimate B and the continuum gap remain open.
+
+**Verification.** HGateClock, HGateForm, HGateAdaptive and HGateSeam passed Linux Lean 4.35.0, all 18 axiom reports [propext, Classical.choice, Quot.sound]. These are supporting lemmas. The reflection identification, test completeness, embedding and uniform acceptance asymptotics are written mathematics. The exact replay checked 168 rotated words and 280 deterministic field identities, with 40 fields reused at seven couplings.
+
 ## 1 January 2027 · Packet construction and coupled Wilson cuts
 
 [Implementation fef6d838](https://github.com/robmitchellengineering-hub/pacland/commit/fef6d83801dbd533ceb616dcbf8baf94c1067be7) on integration/ym-public-witness-dec29 follows 65c5e730. Native research/ym-sun-replica-dec27 advanced to 306b856688f31ffca898f4247c315ba1ddd56d16, reporting the PlantBarycenter replay. Its repaired source is included here. PR #811 remains the coordination thread. The separate [CommonPlant draft](https://github.com/robmitchellengineering-hub/pacland/blob/6499ee3ab5840242b9e2b02e8a02714e3214a8f0/research/yang-mills/openai/CommonPlant.lean) awaits replay.
