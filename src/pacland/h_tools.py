@@ -244,6 +244,9 @@ def run(task, payload):
     """The same JSON protocol is available from Python, files and stdin."""
     if not isinstance(payload,dict):
         raise ValueError("expected a JSON object")
+    if task == "finite-coordinate-ring":
+        from .h_polynomial_envelope import finite_coordinate_ring
+        return finite_coordinate_ring(**payload)
     if task == "polynomial-envelope":
         from .h_polynomial_envelope import envelope, integral_envelope
         args = dict(payload)
@@ -550,6 +553,7 @@ def spectrum_demo(task):
 
 DEMOS = {
     **PRIME_DEMOS,
+    "finite-coordinate-ring": {"points":[[0,0],[0,1],[1,0],[1,1]],"degree":2,"selectors":True},
     "polynomial-envelope": {"mode":"integral","degree":2,"generators":{"r":[[[1,1],[0,1]]],"s":[[[-1,0],[0,1]]]}},
     "certificates": {},
     "certificate": {"name": "nilpotent-envelope"},
