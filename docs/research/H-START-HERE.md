@@ -1,5 +1,9 @@
 # H — authoritative integration ledger (START HERE)
 
+## 2 January 2027 — GLN mining / joint polynomial and integral envelope
+
+[Source-pinned mining map and actual H theorem](H-GLN-MINING-JAN02.md). Isolated research/h-gln-mining-jan02 from dc81440a. Field and integer word saturation, exact all-word bounded degree relations; actual A/B joint image is index-two parity subgroup, full rational Zariski product and full odd-prime images. Dyadic mod4/8/16 sizes 32/128/512. Degree-1 integral Smith 1,1,1,2,4 index 8; degree-2 index 65536. Independent exact Python -O replay (actual relators, finite image, Newton-grid HNF, mutation) passed. No GLN import, Mac replay, native Lean or universal H/B claim. Next: congruence separating probes and structured rank-35 feature reduction; mine source families in the ledger rather than redoing field closure.
+
 ## 1 January 2027 — actual Wilson fixed-patch weak coupling
 
 [H-WEAK-PATCH-JAN01.md](H-WEAK-PATCH-JAN01.md), parent 04393b55.
