@@ -1,0 +1,136 @@
+# What H measures on the coupled Wilson law
+
+1 January 2027 • Integration branch • Estimate B remains open
+
+The H reconstruction supplies actual group words. Below I put them into the same finite Wilson law in two different ways. As **tests on the reflection boundary** they recover the entire second difference of the three returns by a variational formula. As **proposed link updates** the unmodified signed gates have a quantitative obstruction. A commutator construction repairs the local acceptance problem for every fixed compact simple group. Neither the reconstruction nor high acceptance gives the needed lower bound relative to the first drop.
+
+## 1. The signed defect on the actual cuts
+
+I used the submission at 319ecd5274241200b27bb5b143a59133fd670ea6 and the [common preparation statement](https://github.com/robmitchellengineering-hub/pacland/blob/6499ee3ab5840242b9e2b02e8a02714e3214a8f0/research/yang-mills/openai/CommonPlant.lean). Here are the source connections.
+
+* In YM/Cells/Packing.lean, original gives an even side L. Extraction.Banks.plane in YM/Extraction/Banks.lean is a site cut. Let B consist of all spatial links in the time slices 0 and L/2. Conditioned on B, the positive and negative open halves are independent with reflected laws. Indeed no plaquette meets private links of both halves. Assign each purely boundary face once, or split its exponential equally. This is also the site case of YM/Slice/Independent.lean and Gate.lean (wall). The finite densities are strictly positive.
+* Use a common finite linear combination F of Banks.stem at fixed smooth future tests and the translate F₁ by D lattice steps, where D is the mesh denominator. The supports must stay strictly inside the open half including the translated stencils. Banks.kept gives eventual strict interior for each fixed test along the fused order. Use the intersection for the finite list. Banks.reflectedK and Banks.at_cut in YM/Extraction/Pairs.lean identify the reflected form, including the tensor action, complex conjugation and mesh powers. Use a translated copy of each same test. With room inside the cell, reindexing and Family.translation give the physical translation exactly.
+* For point words, take small product bumps, reflecting the left and translating the right copies. For each word choose distinct disjoint slot neighborhoods in the future, small enough for all required shifts. Each paired test is separated. Take mesh then volume at fixed bumps, then shrink the bumps using continuity off the collision set. This uses finite sums. No uniform claim in the number of terms or cutoff-dependent tests is needed.
+
+Use the real inner product Re E[conj(A)C] on complex random variables. Write X=E[F|B], Y=E[F₁|B]. Denote the real reflected pairings at physical separations 0,1,2 by R₀,R₁,R₂. In the last one translate both halves outward one unit, using translation invariance of the law to recover the original lag two. Conditional independence gives exactly
+
+    R₀ = ‖X‖²,     R₁ = ⟨X,Y⟩,     R₂ = ‖Y‖².
+    D₀ = R₀−R₁,    D₁ = R₁−R₂,    D₀−D₁ = ‖X−Y‖².
+
+No finite-cutoff monotonicity assumption is used. For any boundary probe J put
+
+    S(J) = 2 Re E[conj(J)(F−F₁)] − E|J|².
+    D₀−D₁ = S(J) + ‖J−(X−Y)‖².                       (1)
+
+This follows by conditioning just the mixed term and completing the square. The two expectations in S are ordinary coupled Wilson moments. Evaluating a test requires no conditional partition function. The [Lean check](openai/HGateSeam.lean) covers this identity given the pairing equality, the sufficient inequality and the approximation error.
+
+## 2. H differences suffice as finite boundary tests
+
+Use H at [f5d09969](https://github.com/robmitchellengineering-hub/pacland/tree/f5d09969aea1c60ab13e1bb436be26499c1bb701/scripts/h-reconstruction/results/deck-prime-bridge). At presentation 0, slope 2, the words [21,−19], [−12,24], [11,15] give hᵢ=(−3+4eᵢ)/5, where the eᵢ are the three imaginary quaternion axes. Keep the central sign. In §3 we construct a noncentral image h of an H word in any of the fixed gauge groups.
+
+Let K be left translation on one link averaged over conjugates of h and h⁻¹ under the identity component. Apply independent copies on every boundary link, giving P. This P only acts on **test functions**. Use product Haar on B for polynomial inversion, and the actual Wilson law for every expectation in (1).
+
+For a connected group and every finite cutoff,
+
+    Jₚ = (I−P)p − E[(I−P)p].
+    D₀−D₁ = sup over boundary polynomials p of S(Jₚ).       (2)
+
+Here polynomials use the defining matrix entries and their conjugates. To see this, on the finite-dimensional space up to any fixed degree, P preserves degree and is self-adjoint for Haar. On a single link the averaged operator has norm at most one. Equality in norm for a vector implies all translations in the support give the same vector, by integrating squared distances from the mean and continuity. The vector is then invariant under the group generated by ratios of conjugates. Its closure is normal and contains a nonconstant path from the identity, since h is noncentral and the group connected. The Lie algebra is a nonzero ideal and therefore full. Only constants attain equality. Tensoring the one-link polynomial spaces leaves precisely the constants fixed. Thus I−P maps onto every Haar-mean-zero polynomial of bounded degree (one may use a degree cap per link).
+
+For a possibly disconnected public matrix group, the same argument on its identity component leaves functions of component labels. Add independent left translations by a uniform choice of representatives of the finite component group after the H averages on each link. These kill the nonconstant component functions. Equality in the contraction argument still forces constancy. Finite-dimensional rank and Haar preservation give the same range. These extra translations are needed if components are present. They are not generated by commutators in the identity component.
+
+At fixed cutoff the density on B is bounded above and below relative to Haar. Polynomials are dense by separation and conjugation. Given approximants to X−Y, subtract their Haar means and invert as above, then subtract the Wilson means of the resulting differences. This converges to X−Y because E[F−F₁]=0. Wilson centering matters because the first subtraction was for Haar. The identity now follows from (1). Gauge averaging the probes also preserves the mixed term and can only decrease the squared norm. No cutoff-uniform inverse norm has been used.
+
+For the raw defining SU(2) gate there is even an explicit Haar bound. On the irreducible of dimension k+1, k≥1, the conjugacy average acts by sin((k+1)θ)/((k+1)sin θ), by summing the weights k,k−2,...,−k. Here sin θ=4/5, hence the absolute value is at most 5/8. The product operator has the same upper bound away from the constants and the Haar inverse costs at most 8/3. This norm does not control the Wilson moments in (1).
+
+**The actual missing estimate.** Find a fixed c in (0,1) per theory such that for each common preparation one can obtain S(J) ≥ c D₀ up to errors vanishing in the specified ordered limits. Tests may depend on the cutoffs since only the inequality on the three returns needs to pass to the limit. Then (1) gives D₁ ≤ (1−c)D₀ for CommonPlant.common_plant_target. Equation (2) proves completeness of the tests. It supplies no such c. In particular a bound on the number of probes, or a large Haar gap, cannot replace the mixed Wilson expectation.
+
+## 3. Constructing the moves in every group
+
+The proposed Metropolis dynamics below is an auxiliary comparison I introduced. Time in this chain is distinct from Euclidean time. Normalize the Wilson price as in PublicWilson.wilsonEnergy,
+
+    ℓ(z) = 1−Re tr(z)/r,    r = representation dimension.
+
+On a four-dimensional periodic lattice of side L≥4 a link meets six plaquettes. For left moves h and h⁻¹ let a,b be the two changes in β times total energy. By cycling the trace and reversing an orientation if needed, each affected price uses z,hz,h⁻¹z. The sum of its two changes is
+
+    2 Re tr((I−(h+h*)/2) z)/r ≤ 2ℓ(h).
+
+Diagonalize the positive semidefinite weight and use Re zᵢᵢ ≤ 1 in that basis. Hence a+b ≤ 12βℓ(h). When 6βℓ(h) ≤ 1 at least one sign has cost at most 1. The average of the two Metropolis acceptance probabilities is at least exp(−1)/2 **at every field**, without independence of faces. The inverse pair gives detailed balance by Haar invariance. Make one decision on the composed word.
+
+**Exact H construction.** Put pᵢ=hᵢ³=(117+44eᵢ)/125. Starting at q=p₁, choose j minimizing the absolute imaginary coordinate of q, and replace q by pⱼ q pⱼ⁻¹ q⁻¹. In cyclic coordinates q=(u,x,y,z) with x the chosen coordinate, set d=1−u. Quaternion multiplication gives
+
+    d' = 2(44/125)²(y²+z²),     d/4 ≤ d' ≤ d/2.
+
+Indeed y²+z² lies between 2(1−u²)/3 and 1−u², and u ≥ 117/125 persists. For B₀≥3 stop at the first 6B₀ d ≤ 1. The initial price is 8/125 and the crossing satisfies
+
+    1/24 < B₀ d ≤ 1/6.                                 (3)
+
+There are O(log B₀) stages. This counts commutators, not expanded letters. For defining SU(2) use B₀=β≥3. Average the words under the 24 orientation-preserving signed permutations and include inverse pairs. Conditional on any environment the expected accepted squared projection of the imaginary part onto v is at least
+
+    exp(−1)(1−u²)|v|²/6 ≥ exp(−1)|v|²/(144β).
+
+The orbit second moment is scalar by the sign changes and permutations, with trace 1−u². This is a statement about one move.
+
+**An actual H word image for general G.** Give its simple Lie algebra the invariant metric −Re tr(XY)/r. Maximize k=‖[X,Y]‖ over the two unit spheres. Then k>0, and with Z=[X,Y]/k the triple is orthonormal. Invariance gives ⟨[Y,Z],X⟩=k, while maximality gives ‖[Y,Z]‖≤k, so [Y,Z]=kX and likewise [Z,X]=kY. In particular eᵢ ↦ (2/k)(X,Y,Z)ᵢ is a Lie algebra embedding. By integration from simply connected SU(2) it gives a homomorphism ρ into the identity component. Only the central kernel can be lost. This also follows because an element of the kernel acts trivially on the embedded Lie algebra.
+
+Write q=exp(θn) for a unit imaginary n, θ=acos u. Its image acts nontrivially on the embedded triple since 0<θ<π. In the defining matrix representation the scalar inequality 1−cos t ≤ t²/2 gives
+
+    ℓ(ρ(q)) ≤ (2/k)² θ²/2 ≤ (π²/k²)d,
+
+using sin(θ/2) ≥ θ/π. Take B₀=max(3,βπ²/k²) in (3). This proves the pointwise acceptance bound for the embedded word. Conjugate by Haar in the identity component. By simplicity the covariance of the Lie increment Ad(g)dρ(θn) is scalar (its eigenspaces are ideals), of trace 4θ²/k². Pair inverse proposals as before. Since θ²≥2d, for βπ²/k²≥3 the accepted second moment along v is at least exp(−1)‖v‖²/(6π² β dim G). This is an increment in the Lie algebra before exponentiation. No Poincaré inequality for arbitrary observables follows from a second moment.
+
+A direct finite comparison is possible for a real single-slice observable X and its translate Y on a different slice. Update only the first slice with a stationary kernel, giving X'. Then ‖X'−Y‖=‖X−Y‖ and ‖X‖=‖Y‖. The triangle inequality gives
+
+    E|X−X'|²/4 ≤ 2(E|X|²−E[XY]).
+
+One can update in parallel all links of any color sharing no plaquettes, since their conditional law factors. The graph on spatial links of a slice has degree at most 12, hence 13 colors suffice. There is no count of links in the inequality. Its right side is a first drop for a slice observable. General future preparations require the reflected calculation in §1.
+
+## 4. Why a raw H sweep fails at the scale of one physical time step
+
+This obstruction concerns the defining SU(2) control and a particular proposed comparison. Let A(q) be the equilibrium mean acceptance for a fixed one-link left move q, u=Re q. Uniformly in periodic side L≥4, as β tends to infinity,
+
+    log A(q)/β → −c(u),     c(u) = 6(1−sqrt((1+u)/2)).        (4)
+
+Here is a proof with the volume dependence explicit.
+
+**Deleting faces.** Normalize Haar to mass one. Write Z for the full partition function and Z_J for deleting the weights of any set J of faces. Then
+
+    0 ≤ log(Z_J/Z) ≤ (|J|/L⁴) log(1/Z).                       (5)
+
+For clarity, slice along one coordinate. At level t let W_t be multiplication by the retained within-slice weights. Let K_t be the kernel for retained crossing faces after integrating links along this coordinate in that slab. It is positive semidefinite. Before the vertex integration the kernel is a product over retained spatial edges of exp(−βℓ(Aₑ Bₑ⁻¹)), with 1 on deleted edges. This is a positive kernel by the real matrix inner product and the exponential series of its tensor powers. Independent vertex Haar integration acts on B by gauge averaging. This is an orthogonal projection commuting with the kernel by simultaneous gauge invariance. Thus K_t is positive semidefinite even with arbitrary deletions. All kernels are bounded and Hilbert–Schmidt on the finite product of compact groups.
+
+The periodic integral is the trace of the cyclic product of W_t^(1/2) K_t W_(t+1)^(1/2). This follows by kernel composition and the Hilbert–Schmidt trace pairing. Apply Schatten Hölder with L equal exponents. For each factor split K_t into square roots and apply Hölder again with exponents 2L. Writing T(W,K)=Tr[(W^(1/2) K W^(1/2))^L], this bounds its Schatten L-norm by
+
+    [T(W_t,K_t) T(W_(t+1),K_t)]^(1/(2L)).
+
+The traces are precisely the two partition functions repeating one choice of within-slice and crossing pattern along the whole coordinate. The factors are in the required classes since K_t is positive Hilbert–Schmidt and L≥4. Taking logs bounds log Z_J by the average over a uniform t and choice of endpoint. The expected deletion count stays |J|. Repeat on the other three coordinates. Each step preserves previously obtained translation symmetries. A final pattern is translation invariant, hence either empty or missing at least L⁴ faces. Its partition function is at most one. The nonempty probability is at most |J|/L⁴. Subtract log Z to obtain (5).
+
+For β≥1 restrict all links to distance β^(−1/2) from the identity in the round three-sphere. Haar mass per link is at least a constant times β^(−3/2). Each face then has price at most 8/β by the triangle inequality and 1−cos t ≤ t²/2. With 4L⁴ links and 6L⁴ faces this gives log(1/Z)/L⁴ = O(1+log β). Thus deleting any fixed number of faces costs only a polynomial in β uniformly in L.
+
+**Upper and lower exponents.** If w is the unnormalized full density, A(q) is the Haar integral of min(w(U),w(qU))/Z with q acting only on that link. The mean of the two prices on each affected face is at least 1−sqrt((1+u)/2) by the unit-vector midpoint inequality on quaternions. The maximum of the two total energies dominates their average. Delete these six faces using (5) for the upper bound.
+
+For the reverse inequality set U=q^(−1/2)V on that link, choosing a root with real part sqrt((1+u)/2), including when q=−1. Under the full Wilson law of V the probability that any incident price exceeds ε is at most 6 exp(−βε) times the largest one-face deletion ratio. Set ε=β^(−1/2). Off this exceptional event the six holonomies are within Euclidean distance sqrt(2ε) of the identity. Each of the two shifted sums of affected prices is at most c(u)+6 sqrt(2ε). All other weights are unchanged and the original six weights are at most one. Integrating gives the matching lower exponent, proving (4).
+
+**Clock and test observable.** For the defining representation in ConcreteSU2.lean the metric in YM/Gauge/Colors.lean gives the quaternion axes unit length. Their brackets have coefficient 2 and each squared adjoint has trace −8. Consequently C_A=8 and the uniform leading slope in YM/Pert/Asymptotics/RawAxis.zeroUp_bound and HierarchyBridge.regular is
+
+    β/log D → s = 11/(3π²),     D = 1/mesh.
+
+Equation (4) gives D A(q)=D^(1−s c(u)+o(1)). For hᵢ the product s c(−3/5)>1. For hᵢ²=(−7−24eᵢ)/25 it satisfies s c(−7/25)<1. Thus the raw signed move has D A→0, while its square tested in a single decision has D A→∞. Flipping the central sign also changes the price.
+
+To rule out a sweep comparison even after normalizing an observable, use the real normalized trace f of a fixed spatial plaquette. Its conditional variance given all but one edge is bounded below by C β⁻⁷ for β≥1. Indeed on the ball of radius r=1/β about a maximum of the one-link density, that normalized density is at least exp(−6) relative to Haar, since the log density is 6β-Lipschitz. The function is a unit linear coordinate on the three-sphere. Under normalized ball measure its covariance matrix for the four coordinates has one radial eigenvalue comparable to r⁴ and three tangential ones comparable to r². In polar coordinates the angle has density proportional to sin² t on [0,r]. The intervals [r/4,r/2] and [3r/4,r] each have uniformly positive probability and their cosines are separated by a constant times r². This proves the radial lower bound, and averaging sin² t over directions proves the tangential one. Multiplying by the ball mass ≥ C' r³ and minimizing over all subtracted constants gives the claim.
+
+In a fixed or independently randomized stationary sweep trying at most b raw signed moves per relevant link, the probability f changes is at most 4b A by a union bound. Require each attempted kernel to preserve the law, for example by choosing an inverse pair with a fair sign. Conjugates are allowed. The lazy form divided by Var(f) is at most C'' b β⁷ A. For bounded b this is o(1/D). Even D such sweeps give a vanishing ratio by the same union bound. Thus this auxiliary dynamics fails a lower bound of order 1/D per sweep on all centered slice tests. This says nothing adverse about the spectrum of physical time translation. Large D A for composed words alone also proves no spectral lower bound.
+
+**Separate normalization check.** The H operational routine sets h∨=2 and uses a default exponential constant 1.182. ConnectedNPoint.su2_spectral_gap_unconditional proves scalar positivity with 12π²/11. If one assigns mβ=2 exp(−cβ) to a lattice step with this very same Wilson β, then D mβ=D^(1−sc+o(1)). The latter constant gives sc=4, the former sc<1. Neither yields a finite positive limit by that prescription. At c=3π²/11 subleading control would still be needed. A change of convention would require an explicit conversion. There is no identification of either scalar with an interacting eigenvalue here.
+
+## 5. Reproduction and scope
+
+Run the Python replay from the integration root with SymPy installed. Point PACLAND_H_ROOT at a checkout of f5d09969aea1c60ab13e1bb436be26499c1bb701. The integration branch lacks the H replay directory.
+
+    PACLAND_H_ROOT=/path/to/h-checkout python3 research/yang-mills/check_h_wilson.py
+
+The exact integer replay recovered all three signed H axes. For β=3,4,8,16,32,64,128 the reduced axis lengths were 12,12,24,54,108,210,408. All 168 rotated words and 280 inverse-pair comparisons passed. The latter use 40 deterministic fields at each β with the same seed, on a periodic 4⁴ lattice. They check identities, not estimates sampled from equilibrium.
+
+From a mathlib environment use lean on each of openai/HGateClock.lean, HGateForm.lean, HGateAdaptive.lean and HGateSeam.lean. I replayed them on Linux x86_64 with Lean 4.35.0 and mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. All 18 printed declarations reported exactly [propext, Classical.choice, Quot.sound]. They cover scalar clock implications conditional on the slopes, Hilbert and trace inequalities, commutator arithmetic, the acceptance implication, and (1) given the pairing hypothesis. The source identification, density argument, Lie embedding, deletion bound, acceptance asymptotic and variance proof above are mathematical arguments. They have no native Lean 4.32 verification here.
+
+No estimate B, SampleSmall, uniform c, or continuum gap has been proved. The pending native PacketNative assignment is unchanged.
