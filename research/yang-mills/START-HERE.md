@@ -11,6 +11,25 @@ Every round must close a necessary hypothesis, establish a required connection, 
 
 Read the checkpoint below on every restart and after a context reset. Update it **in place** on the working branch. Keep proof details in the source files and the [paper plan](ONE-HIERARCHY-PAPER-PLAN-DEC29.md). Older handoffs are history. If a newer commit changes the position, check its actual statement and update this checkpoint first.
 
+## 2 January 2027 · Mac independent replay of the replica round + GLN moment contracts
+
+Replayed on Mac (second machine from cloud), all PASS via
+`uv run --python 3.12 --with numpy --with sympy python -O`:
+- `check_replica_surface.py`, `check_replica_branchcore.py`, `check_replica_fusion.py`,
+  `check_replica_walsh_gap.py`, `check_replica_ordered_core.py` (@ 73f1a9e5).
+- `check_site_fold.py` (GLN @ c1378532): 602112 face checks (L=4/8/12).
+
+Python gotcha: `check_replica_surface.py` uses `int.bit_count` (3.10+); the default
+`python3` is 3.9.6. Use `uv run --python 3.12 --with numpy --with sympy` (the
+`~/.local/bin/python3.12` is uv-managed; a plain `pip install` is PEP-668-refused).
+
+GLN site-fold + partition-transport (@ c1378532) give concrete, tractable contracts for
+the three `PublicMoment` premises, replacing the earlier ambient-volume approach with a
+DISCRETE grid covering: `Haar(ball(1,R)) ≤ (2ceil(Rd/ρ)+1)^d · p`, hence `b ≤ 8d²L`
+(B=8d²) and `I ≤ p·exp(4d²+2)` (A=4d²+2); an explicit root/parent tree lower; an
+explicit retained-face triangular slab upper. These are the next formalization targets
+(discrete counting, no volume/Lie charts).
+
 ## 2 January 2027 · Latest ordered periodic closed-core bank (not yet merged)
 
 Parallel branch `research/ym-replica-ordered-core-jan02` @ [73f1a9e5](https://github.com/robmitchellengineering-hub/pacland/blob/73f1a9e5869fa25af96ce88d620cd991c4585056/research/yang-mills/START-HERE.md), parent 5546c826; [proof](https://github.com/robmitchellengineering-hub/pacland/blob/73f1a9e5869fa25af96ce88d620cd991c4585056/research/yang-mills/WILSON-REPLICA-ORDERED-CORE-JAN02.md), [exact replay](https://github.com/robmitchellengineering-hub/pacland/blob/73f1a9e5869fa25af96ce88d620cd991c4585056/research/yang-mills/check_replica_ordered_core.py). Global wrapped cyclic face order lets all dense-core operators contract on one rep slot per face/lane; mixed orientation Schur yields T_s*T_s≤1/4+3P_s/4, preserving uniform complete Walsh contraction. D_face absorbed by Σπ dπ aπ=w(1)=1; orbit parity requires selected path between odd marks. Actual full **unnormalized** exponential Wilson face-source bank ||C_hat||₂≤4 W(O_p)W(O_r) q*^(d_inc/2), independent of β/volume, no incidence dimension or arbitrary active-face enumeration loss. Original global Z² and coherent Σ C_hat remain unresolved. Six-staple conditional twisted/untwisted ratio ≥p² exp(2β) at prescribed SU2 exterior, zero T0 vs nonzero switched assignment, rules out local pointwise relative domination. 59,640 periodic faces, mixed valence 2/4/6 exact continuous Haar banks, cube trace and conditional ratio pass. No Lean, generic exporter, or B closure. Next integrated reflection metric, not local relative bounds. Documentation pointer only.
