@@ -307,6 +307,9 @@ def run(task, payload):
         if set(payload)-{"arity","identify"}:
             raise ValueError("deck-gluing demo accepts arity and identify")
         return observe_fibres(**deck_demo_payload(**payload))
+    if task=="boundary-block":
+        from .h_boundary_blocks import run
+        return run(**payload)
     if task=="character-channel":
         from .h_character_channels import moment
         return moment(**payload)
@@ -556,6 +559,7 @@ DEMOS = {
     "binary-obstruction":{},
     "incidence":None, "cross-align":None,
     "eisenstein":{"matrix":[[-1,-1],[1,0]]},
+    "boundary-block":{"mode":"project","n":2,"boundary_edges":[1],"faces":[{"id":"p","edges":[1],"beta":"1","cutoff":1}],"basis":{"unit":[{"coefficient":1,"words":[]}],"trace":[{"coefficient":1,"words":[{"edges":[1],"closed":True}]}]}},
     "character-channel":{"n":3,"p":50,"q":50},
     "wilson-occupations":{"n":2,"faces":[{"id":"p","edges":[1],"beta":"2","cutoff":12}],"observables":{"trace":[{"coefficient":1,"words":[{"edges":[1],"closed":True}]}]},"marks":["p"]},
     "occupation-tail":{"beta":"20","cutoff":80,"faces":100,"action_moment_C":"2"},

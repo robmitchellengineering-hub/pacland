@@ -490,3 +490,16 @@ derivatives; rational positive total-occupation cutoff and derivative
 uncertainties. FinitePairOracle supplies explicitly mapped opaque source
 pairs to the Mac bridge with coefficient-weighted errors. See
 [proof, input contract and scope](research/H-WILSON-OCCUPATIONS-JAN01.md).
+
+## Boundary reconstruction and signed block compression (1 January)
+```sh
+python3 -m pacland.sextant h demo boundary-block
+python3 -m pacland.sextant h boundary-block input.json
+python3 -O -m pacland.sextant verify h-boundary-blocks
+python3 -O -m pacland.sextant verify h-block-composition
+```
+Modes project (finite weighted boundary Gram/moments/replica norms),
+compress (supplied complex rational Gram data), glue (signed scalar
+quadratic residuals), heat-glue (entire preparation bank), compose
+(disjoint product interfaces and retained coarse coefficients).
+[Mathematics, inputs and verified controls](research/H-BOUNDARY-BLOCKS-JAN01.md).

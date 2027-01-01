@@ -318,3 +318,15 @@ common normalization replay; 36 independent rank controls; Mac callback
 tested against unchanged r4 source. Nine scoped exact replays passed.
 Public continuum source calibration and B still open; next boundary
 conditioned compressed block contraction, not global exhaustive sums.
+
+## 1 January — boundary-conditioned block reconstruction
+[H-BOUNDARY-BLOCKS-JAN01.md](H-BOUNDARY-BLOCKS-JAN01.md). New boundary-block
+CLI: exact shared-metric Gram and replica norms, residual PSD compression,
+quadratic same-interface signed glue, whole-bank heat-glue form, verified
+product-interface partial composition. Two adjacent SU2 cubes rank 2
+exactly, constant-only certified signed intervals and cancellation; three
+cube column local ranks 2,4,2, exact recursive Z/source and external
+coefficients. Eleven scoped exact replays passed. Mac r5 complex bridge
+and written action-moment premise acknowledged; no source lowering,
+Lean replay, or continuum B claim. Next adaptive conditional interface
+selection and scale-uniform relative signed estimate.

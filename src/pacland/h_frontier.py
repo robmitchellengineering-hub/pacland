@@ -38,6 +38,7 @@ def frontier() -> dict:
                 "h_spin_network (sparse higher-valence trace and boundary contraction)",
                 "h_character_channels (determinant-shift Young-diagram character moments)",
                 "h_wilson_occupations (weighted center-pruned sums, centered jets and pair oracle)",
+                "h_boundary_blocks (replica Gram compression, signed gluing and partial composition)",
                 "h_cubic_bridge (N_GL(S)=Stab(t) mod 2)",
                 "h_deck (integral_lift_cut, involution_normalizer_exhaust, discover_actual_quotient)",
             ],

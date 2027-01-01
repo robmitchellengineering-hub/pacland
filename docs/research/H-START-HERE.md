@@ -1,5 +1,20 @@
 # H — authoritative integration ledger (START HERE)
 
+## 1 January 2027 — H boundary-conditioned compression and recursive glue
+
+[H-BOUNDARY-BLOCKS-JAN01.md](H-BOUNDARY-BLOCKS-JAN01.md), parent ce68ade0.
+Mac r5 @0cde6483 complex bridge, all prior nine replays passed; actual
+action-moment proof written but formalization outstanding. New boundary-block
+modes project/compress/glue/heat-glue/compose: common positive boundary
+metric, replica Gram residual, signed quadratic error and whole-bank PSD
+enclosure; verified partial product-interface composition. Two weighted cubes
+rank2 exact, three adjacent cubes ranks2/4/2 with retained boundary coefficients.
+Eleven exact scoped cloud replays. No public pairWord lowering or B proof.
+Next adaptive conditional interface projection targeting the signed residual
+and uniform physical relative estimate; do not assume local ranks remain
+bounded at continuum scale.
+
+
 ## 1 January 2027 — weighted Wilson occupations and Mac finite bridge
 
 [H-WILSON-OCCUPATIONS-JAN01.md](H-WILSON-OCCUPATIONS-JAN01.md).
