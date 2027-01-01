@@ -11,6 +11,12 @@ Every round must close a necessary hypothesis, establish a required connection, 
 
 Read the checkpoint below on every restart and after a context reset. Update it **in place** on the working branch. Keep proof details in the source files and the [paper plan](ONE-HIERARCHY-PAPER-PLAN-DEC29.md). Older handoffs are history. If a newer commit changes the position, check its actual statement and update this checkpoint first.
 
+## 1 January 2027 · Dot transfer contraction check (isolated research branch)
+
+Mac [native report](https://github.com/robmitchellengineering-hub/pacland/pull/811#issuecomment-8279564080) at de8fd59d: common_plant_target, PacketNative, PlantAlgebra and MeanPhase native 4.32 clean; earlier pending flags below are historical. B is the unresolved physical input; no claim to close reg or h beyond actual existing evidence.
+
+[Coupled-transfer contraction proof](WILSON-GLOBAL-CONTRACTION-JAN01.md) @ d8b79646f6abc1c7f2a38e7abce853a171b75723. On the **actual** gauge-projected Wilson time transfer at spatial volume V=L³, disjoint plaquette holonomies force a cross ratio ≥ exp(gamma_G β V) for large β. This rules out obtaining a uniform physical q<1 by iterating a global one-step projective contraction guarantee, even on gauge-invariant positive functions. The elementary two-column derivative proves the obstruction; a genuine finite-volume ground-state minorization exp(-6βV) also degenerates after D steps. Neither is a gap upper bound or a claim about T^D itself. Weighted typical-field signed cancellation is not ruled out. Geometry enumerated L=3..19; remaining argument written mathematics, no Lean replay. No hypothesis B closed. Continue on the signed surviving interior band or a weighted cancellation argument; do not repeat global minorization.
+
 ## 1 January 2027 · Which proved tower gaps transfer?
 
 [9c8f7da9](https://github.com/robmitchellengineering-hub/pacland/commit/9c8f7da95e33b7be42bebacebe74cecae325d1e5) · [Exact comparison](TOWER-RETURN-CHECK-JAN01.md) · [Lean](openai/TowerReturnCheck.lean). Keep the tower's distinct proved gaps. On its own spacing exp(−cβ), sampling the literal OZ kernel every ⌈exp(cβ)⌉ lattice steps gives the desired drop contraction with M=h∨/2 uniformly in β. This uses no log 2 threshold. The general version keeps 2M≤D h∨ exp(−cβ) explicit.
