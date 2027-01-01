@@ -97,3 +97,56 @@ def envelope(generators, degree=2, prime=None, max_features=1000):
         coordinates=coords,monomials=monomials,features=count,rank=len(basis),
         deficit=len(free),basis_words=words,closure_checks=checks,relations=relations,
         scope="all words in the supplied aligned matrix generators; bounded degree only")
+
+def integral_envelope(generators, degree=1, max_features=200):
+    """Exact Z-span of bounded evaluation rows for unimodular marked matrices.
+
+    Noetherian saturation retains a word iff it enlarges the lattice, not just
+    the Q-span. Integral right actions and inverse actions preserve the final
+    lattice: positive closure alone is insufficient for Z, so include inverses.
+    """
+    import sympy as sp
+    from sympy.matrices.normalforms import hermite_normal_form, smith_normal_form
+    from sympy.polys.domains import ZZ
+    if type(degree) is not int or degree<0 or not generators:
+        raise ValueError("nonnegative degree and generators required")
+    def parse(x):
+        if type(x) not in (int,str): raise ValueError("integer entry required")
+        v=Fraction(x)
+        if v.denominator!=1: raise ValueError("integer entry required")
+        return v.numerator
+    gens={str(k):tuple(sp.Matrix([[parse(x) for x in row] for row in m]) for m in v)
+          for k,v in generators.items()}
+    sizes=tuple(m.rows for m in next(iter(gens.values())))
+    if not sizes or any(tuple(m.shape for m in v)!=tuple((n,n) for n in sizes) or
+                        any(m.det() not in (-1,1) for m in v) for v in gens.values()):
+        raise ValueError("consistent unimodular square shadows required")
+    coords=[(b,i,j) for b,n in enumerate(sizes) for i in range(n) for j in range(n)]
+    count=comb(len(coords)+degree,degree)
+    if count>max_features: raise ValueError("integral feature budget exceeded")
+    mons=[t for d in range(degree+1) for t in combinations_with_replacement(range(len(coords)),d)]
+    from math import prod
+    def col(ms):
+        v=[ms[b][i,j] for b,i,j in coords]
+        return sp.Matrix([prod(v[i] for i in t) for t in mons])
+    actions=[((k,sign),tuple(m if sign==1 else m.inv() for m in v))
+             for k,v in gens.items() for sign in (1,-1)]
+    H=sp.zeros(count,0); states=[]; words=[]
+    def add(ms,w):
+        nonlocal H
+        K=hermite_normal_form(H.row_join(col(ms)))
+        if K==H: return
+        H=K; states.append(ms); words.append(w)
+    add(tuple(sp.eye(n) for n in sizes),[])
+    i=0
+    while i<len(states):
+        for label,g in actions:
+            add(tuple(m*a for m,a in zip(states[i],g)),words[i]+[label])
+        i+=1
+    S=smith_normal_form(H,domain=ZZ)
+    diagonal=[abs(int(S[i,i])) for i in range(min(S.shape)) if S[i,i]]
+    return dict(degree=degree,coordinates=coords,monomials=mons,features=count,
+                rank=H.cols,smith=diagonal,saturation_index=prod(diagonal),
+                column_hnf=[[int(x) for x in row] for row in H.tolist()],
+                basis_words=words,closure_checks=len(states)*len(actions),
+                scope="integral span of all bounded-degree evaluation vectors; unimodular generators")
