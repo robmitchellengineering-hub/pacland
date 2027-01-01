@@ -368,3 +368,6 @@ increases: simple uniform extrapolation cannot solve B. Fifteen scoped
 exact replays plus separate numerical SU2 cylinder diagnostic. No
 uniform growing-graph comparison or native Lean proof. Focus on actual
 non-Gaussian coarse stiffness/signed channel contribution.
+
+## 2 January — GLN-inspired polynomial and integral envelopes
+[Report](H-GLN-MINING-JAN02.md). New `polynomial-envelope` operation with field/integral modes, exact bounded-degree synchronous word closure and integer evaluation-lattice HNF/Smith. Actual index-0 A/B joint image index two with dyadic parity; independent rational, finite-field, dyadic and Newton-grid controls passed under python -O. Scoped claim `h-polynomial-envelope`; integrated full dispatcher replay and Mac/Lean replay pending. No GLN headline or universal H claim.
