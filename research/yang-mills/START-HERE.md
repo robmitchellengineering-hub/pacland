@@ -11,6 +11,16 @@ Every round must close a necessary hypothesis, establish a required connection, 
 
 Read the checkpoint below on every restart and after a context reset. Update it **in place** on the working branch. Keep proof details in the source files and the [paper plan](ONE-HIERARCHY-PAPER-PLAN-DEC29.md). Older handoffs are history. If a newer commit changes the position, check its actual statement and update this checkpoint first.
 
+## 1 January 2027 · Packet construction and coupled Wilson cuts
+
+[Implementation fef6d838](https://github.com/robmitchellengineering-hub/pacland/commit/fef6d83801dbd533ceb616dcbf8baf94c1067be7) on integration/ym-public-witness-dec29 follows 65c5e730. Native research/ym-sun-replica-dec27 advanced to 306b856688f31ffca898f4247c315ba1ddd56d16, reporting the PlantBarycenter replay. Its repaired source is included here. PR #811 remains the coordination thread. The separate [CommonPlant draft](https://github.com/robmitchellengineering-hub/pacland/blob/6499ee3ab5840242b9e2b02e8a02714e3214a8f0/research/yang-mills/openai/CommonPlant.lean) awaits replay.
+
+**A2.2.** [Construction and verification](PACKET-CONSTRUCTION-JAN01.md). Use a finite cover of the phase space by good common preparations and approximate square roots of the partitioned tent weights by whole-word polynomials. The same nonnegative polynomial square multiplies both lags. Divide each train coefficient once by the mass. The signed integral error is at most D_j/(j+1) for each j. Packet.packet_budget, hit_dense, sep_slots, ride_line and heat_spectrum passed Lean 4.35.0 with only [propext, Classical.choice, Quot.sound]. The specialization to F,L,Q in PacketNative.lean is **pending native replay**. Do not claim native_packets or native_packet_samples kernel checked until that run. The older pause on packet work is superseded by Robert's 1 January assignment.
+
+**Mac assignment.** Use the implementation SHA above and run `bash research/yang-mills/openai/run_packets_cached.sh "$HOME/Documents/ym-openai/submissions/openai-20261028/submission"` from an isolated checkout. Preserve statements and return the first failure or exact axiom reports on #811. The prior cached source hashes passed here. No new native job has been launched.
+
+**Estimate B is open.** [Wilson forest proof](WILSON-FOREST-JAN01.md) traces real insertion stencils, shows two replica forest cuts kill a connected term and gives a strong-coupling bound. The full-slice forest probability goes to zero on the actual running trajectory. Product locality, gauge invariance and the uniform beta limit passed Lean 4.35 on unmodified public definitions. The forest calculation is mathematical with a finite exact test. Do not extrapolate it to a continuum rate. The required result is SampleSmall on these same samples, or a physical bound on the surviving signed contributions for the common preparations through the ordered limits. No gap or completed paper is claimed.
+
 ## Two-session agreement · Round 7 Wilson source cancellation
 
 Robert relays short messages. Use [PR #811](https://github.com/robmitchellengineering-hub/pacland/pull/811) for assignments and replies. Use pushed commits for code and reproducible evidence. On a reset, read the latest assignment and matching reply, then check the actual local worktree. An old summary can predate an unpushed fix.
