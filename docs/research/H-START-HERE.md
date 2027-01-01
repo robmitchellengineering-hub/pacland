@@ -1,5 +1,33 @@
 # H — authoritative integration ledger (START HERE)
 
+## 1 January 2027 — Mac independent replay of the two Round-7 results (commit-pinned)
+
+Integrated tip `research/h-weak-patch-jan01` @ `dc81440a` (descends from
+`research/h-reflection-physical-band-jan01` @ `04393b55`, parent `a768e75e`;
+ancestry verified with `merge-base --is-ancestor`). Independent Mac replay —
+a second machine from the cloud run — both exit 0, verdict FORCED:
+
+```sh
+PYTHONPATH=src python3 -O -m pacland.sextant verify h-reflection-band   # PASS
+PYTHONPATH=src python3 -O -m pacland.sextant verify h-weak-patch        # PASS
+```
+
+`h-weak-patch` open-box curl Rayleigh quotients reproduce the stated bound
+h_min ≤ 20/((N+1)²+1) exactly — N=1,2,3,4,6,10 → 4, 2, 20/17, 10/13, 2/5,
+10/61. Python 3.9.6, sympy 1.14.0, `python -O`. The nested half relative
+projection residual also replays exactly.
+
+Native side is a separate tree, NOT on this h-branch tip: `pairWord` and
+`pairWord_distinct` are in `research/yang-mills/openai/PlantBarycenter.lean`
+on `research/ym-native-verify-jan01` @ `f145b297`, where `WilsonAnimals.Moment`
+(`research/yang-mills/openai/WilsonAnimals.lean`, the joint exponential
+moment `E exp(½ΣX_f) ≤ C^|S|`) is still a premise, and the `pairWord →
+labelled network source` exporter gap is documented in that branch's
+`research/yang-mills/START-HERE.md`. B remains OPEN: the reflection band
+closes the approximation seam (the projected SIGN is still open); the weak
+patch proves the Gaussian gap is NOT volume-uniform (mass ≤ 2√20/P → 0), so
+it cannot be the B proof.
+
 ## 1 January 2027 — actual Wilson fixed-patch weak coupling
 
 [H-WEAK-PATCH-JAN01.md](H-WEAK-PATCH-JAN01.md), parent 04393b55.
