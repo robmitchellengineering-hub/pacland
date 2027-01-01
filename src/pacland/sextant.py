@@ -30,7 +30,7 @@ import math
 
 from pacland import mass_gap_falsifiers
 from pacland import phantom
-from pacland import h_wilson
+from pacland import h_wilson, h_wilson_cancellation
 
 # The theorem registry: every kernel-checked claim, its falsifier, its oracle class, and its verdict.
 CATALOG: dict[str, dict] = {    "chsh": {
@@ -1093,7 +1093,19 @@ CATALOG: dict[str, dict] = {    "chsh": {
         "tier": "conditional",
         "status": "mathematical-argument",
         "why": "a quantitative obstruction for auxiliary dynamics, written but not kernel-checked; it says nothing adverse about physical time translation.",
-    },    "ym-estimate-B": {
+    },
+    "h-prime-wilson-filter": {
+        "claim": "Positive paired rotations from norms 5, 13, 17 and 29 cancel real Fourier modes ±1 through ±128 in a factored circle rule.",
+        "simulate": h_wilson_cancellation.simulate_prime_filter,
+        "theorem": "PrimeCancellation.four_prime_filter and kill_product (Lean 4.35) plus the exact 128-frequency replay",
+        "falsifier": "A nonzero coefficient in the stated band, a missing inverse, or a failure of positivity or total mass one.",
+        "oracle": ["exact rational arithmetic (h_wilson_cancellation.py)", "Lean filter identities"],
+        "verdict": "FORCED",
+        "tier": "identity",
+        "status": "exact-computation",
+        "why": "Each nonzero mode has a vanishing factor. PRIME-GATE-CANCELLATION-JAN01.md explains the separate Wilson integration and the unresolved interior weights in estimate B.",
+    },
+    "ym-estimate-B": {
         "claim": "for each compact simple G there is one c∈(0,1), independent of the common preparation, with the coupled Wilson reading satisfying D₁ ≤ (1−c)D₀ (equivalently S(J) ≥ c D₀ up to errors vanishing through the ordered mesh/volume/bump limits)",
         "theorem": "OPEN — H-WILSON-GATES-JAN01.md §2 'The actual missing estimate'; completeness (equation (2)) supplies no such c",
         "falsifier": "a common preparation and ordered limit where no uniform c∈(0,1) bounds the score",
@@ -1123,7 +1135,7 @@ def classify(name: str) -> str:
         else:
             lines.append(f"  simulate:   {v:.6f}  (Phantom, live)  — 2√2 = {2 * math.sqrt(2):.6f}")
     lines += [
-        f"  theorem:    {e['theorem']}  (kernel-checked)",
+        f"  theorem:    {e['theorem']}  ({e.get('status', 'kernel-checked')})",
         f"  falsifier:  {e['falsifier']}",
         f"  oracle:     {', '.join(e['oracle'])}",
         f"  why:        {e['why']}",
@@ -1204,6 +1216,8 @@ def verify(name: str) -> str:
     """Run a claim's falsifier and report whether the claim survives it."""
     e = CATALOG[name]
     g = VERDICT_GLYPH[e["verdict"]]
+    if e.get("status") in {"open-hypothesis", "mathematical-argument", "exact-computation"}:
+        return classify(name)
     if name in phantom.FALSIFIERS:
         survived, evidence = phantom.FALSIFIERS[name]()
         status = "SURVIVES" if survived else "REFUTED"
@@ -1226,10 +1240,23 @@ def verify_all() -> str:
     """Run every claim's falsifier; a claim survives iff its falsifier fails."""
     lines = []
     survived = 0
+    pending = 0
     for name in CATALOG:
         e = CATALOG[name]
         g = VERDICT_GLYPH[e["verdict"]]
-        if name in phantom.FALSIFIERS:
+        status = e.get("status")
+        if status in {"open-hypothesis", "mathematical-argument"}:
+            lines.append(f"{g} {name:<22} {status} (pending)")
+            pending += 1
+        elif status == "exact-computation":
+            try:
+                evidence = e["simulate"]()
+            except (ArithmeticError, AssertionError) as err:
+                lines.append(f"{g} {name:<22} REFUTED ({err})")
+            else:
+                lines.append(f"{g} {name:<22} exact-computation ({evidence})")
+                survived += 1
+        elif name in phantom.FALSIFIERS:
             ok, _ = phantom.FALSIFIERS[name]()
             lines.append(f"{g} {name:<22} {'SURVIVES' if ok else 'REFUTED'}")
             if ok:
@@ -1237,7 +1264,7 @@ def verify_all() -> str:
         else:
             lines.append(f"{g} {name:<22} kernel-checked (theorem)")
             survived += 1
-    return "\n".join(lines) + f"\n\n{survived}/{len(CATALOG)} claims survive their falsifier"
+    return "\n".join(lines) + f"\n\n{survived}/{len(CATALOG)-pending} checked claims survive their falsifier, {pending} pending"
 
 if __name__ == "__main__":
     raise SystemExit(main())
