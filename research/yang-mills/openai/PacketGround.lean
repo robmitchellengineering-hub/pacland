@@ -13,8 +13,8 @@ open MeasureTheory Topology Filter
 open scoped InnerProductSpace
 
 section Algebra
-variable {A : Type} [NormedRing A] [StarRing A] [NormedAlgebra ℂ A]
-    [StarModule ℂ A] [ContinuousStar A]
+variable {A : Type} [TopologicalSpace A] [Semiring A] [StarRing A] [Algebra ℂ A]
+    [StarModule ℂ A] [IsSemitopologicalSemiring A] [ContinuousStar A]
 
 /-- Evaluation at the generating slots separates continuous characters of the
 closed generated star algebra. No extension of a character to the ambient ring. -/
@@ -55,6 +55,27 @@ theorem sep_slots (s : Set A)
       change (x.comp inc) (star (⟨a,ha⟩ : R)) = (y.comp inc) (star (⟨a,ha⟩ : R))
       rw [map_star,map_star,ia]
   exact gen a a.property
+
+/-- Separate points through an arbitrary indexing of the generators. Keep
+the dependent elimination and the character algebra abstract here. -/
+theorem sep_indexed {I W : Type} (s : Set A)
+    (letter : W → (StarAlgebra.adjoin ℂ s).topologicalClosure)
+    (cover : ∀ a ∈ s, ∃ w, (letter w).val = a)
+    (χ : I → (StarAlgebra.adjoin ℂ s).topologicalClosure →⋆ₐ[ℂ] ℂ)
+    (inj : Function.Injective χ) (cont : ∀ i, Continuous (χ i))
+    (i j : I) (hne : i ≠ j) :
+    ∃ w, χ i (letter w) ≠ χ j (letter w) := by
+  classical
+  refine Classical.byContradiction fun h => hne (inj (sep_slots s
+    (χ i) (χ j) (cont i) (cont j) ?_))
+  intro a ha
+  obtain ⟨w, hw⟩ := cover a ha
+  have eq : letter w = ⟨a,StarSubalgebra.le_topologicalClosure _
+      (StarAlgebra.subset_adjoin ℂ s ha)⟩ := Subtype.ext hw
+  exact eq ▸ (show χ i (letter w) = χ j (letter w) from
+    Classical.byContradiction fun ne => h ⟨w,ne⟩)
+
+#print axioms sep_indexed
 end Algebra
 
 section Cars

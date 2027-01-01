@@ -1,5 +1,5 @@
 import PlantBarycenter
-import PacketGround
+import PacketSeparation
 import PacketHeat
 import YM.Ground.Permute
 
@@ -21,18 +21,9 @@ def packetLetter (u : Row.Core C.book) : C(F.α.space.X,ℂ) :=
     F.phase.phase.decomposition.weak _⟩
 
 theorem packet_sep (i j : F.α.space.X) (hne : i ≠ j) :
-    ∃ u, packetLetter F u i ≠ packetLetter F u j := by
-  by_contra! h
-  apply hne
-  apply F.phase.phase.decomposition.onto.injective
-  apply Packet.sep_slots F.α.unselected.generators _ _
-    (F.phase.phase.decomposition.values i) (F.phase.phase.decomposition.values j)
-  rintro _ ⟨w,d,hw,rfl⟩
-  have hh := h ⟨w,hw.2.1.1⟩
-  change F.α.space.character i (Ground.M F.α.unselected w hw.2.1.1) =
-    F.α.space.character j (Ground.M F.α.unselected w hw.2.1.1) at hh
-  rw [Ground.spots F.α.unselected F.phase.phase.still hw] at hh
-  exact hh
+    ∃ u, packetLetter F u i ≠ packetLetter F u j :=
+  resolution_sep F.α.unselected F.α.space F.phase.phase.still
+    F.phase.phase.decomposition i j hne
 
 theorem packet_adj (u : Row.Core C.book) :
     ∃ v, packetLetter F v = star (packetLetter F u) := by
