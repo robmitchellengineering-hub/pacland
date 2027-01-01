@@ -11,6 +11,7 @@ import sys
 
 REPLAY_DIR = Path(__file__).resolve().parents[2] / "scripts/h-reconstruction/results/deck-prime-bridge"
 REPLAYS = {
+    "h-gln-deck-ring": "verify_gln_deck_ring.py",
     "h-polynomial-envelope": "verify_polynomial_envelope.py",
     "h-weak-patch": "verify_weak_patch.py",
     "h-reflection-band": "verify_reflection_band.py",
@@ -106,6 +107,7 @@ REPLAYS = {
 
 
 _EXPECTED = {
+    "verify_gln_deck_ring.py": "PASS GLN deck ring: 256 products, integral Smith 128 to 1, 16 quadratic selectors, duplicate-state guard",
     "verify_polynomial_envelope.py": "PASS: actual H relators, rational Hilbert ranks, explicit finite image ranks, held-out relations, integer HNF, mutation",
     "verify_weak_patch.py": "PASS weak patch: exact cycle/curl Hessians, flat relator certificates, nonabelian flatness guard, six open-box Rayleigh controls",
     "verify_reflection_band.py": "PASS reflection band: vacuum-centered score, actual reflected block, nested Taylor, physical-scale and rooted derivative bounds",
@@ -212,6 +214,7 @@ def replay(name: str) -> tuple[str, str]:
 
 
 H_RECONSTRUCTION_CLAIMS: dict[str, dict] = {
+    "h-gln-deck-ring": {"claim": "For the actual rank-35 integral deck action, every integer function of its 16 states is represented by an integral polynomial of total degree at most two; degree one is insufficient.", "theorem": "Finite evaluation lattice product filtration, exact HNF and Smith via independent basis products", "falsifier": "wrong deck multiplication or Smith index, invalid indicator evaluation, duplicate observation producing false selectors", "oracle": ["verify_gln_deck_ring.py"], "verdict": "FORCED", "tier": "certificate", "why": "Exact finite replay and stored 16 quadratic selectors with maximum coefficient 6. Not a cubic transporter or universal H proof."},
     "h-polynomial-envelope": {"claim": "Bounded-degree word evaluation saturation recovers the exact polynomial relations over Q or a prime field and the exact integral evaluation lattice for unimodular generators; actual H A/B joint image obeys an index-two parity law invisible over Q and odd primes.", "theorem": "Invariant evaluation span, integral HNF closure, independent Newton-grid rank and Smith controls", "falsifier": "failed generator closure, incorrect actual relator or parity law, unequal direct finite-image ranks or integer HNF", "oracle": ["verify_polynomial_envelope.py"], "verdict": "FORCED", "tier": "certificate", "why": "Scoped written proof and exact replay, not a Lean theorem or universal H reconstruction. See H-GLN-MINING-JAN02.md."},
     "h-weak-patch": {"claim": "The fixed-spatial-patch Wilson weak-coupling oscillator has exact curl stiffness geometry and positive local contraction under flat uniqueness; its open-box Gaussian singlet mass is not volume-uniform.", "theorem": "Gauge-tree Gaussian limit, exact cycle/face incidence, relator peeling and polynomial Rayleigh controls", "falsifier": "wrong stiffness, false unique flatness, or failed open-box Rayleigh quotient", "oracle": ["verify_weak_patch.py"], "verdict": "FORCED", "tier": "certificate", "why": "Written fixed-patch limit and scoped exact geometry controls. Not a uniform growing Wilson patch limit or proof of B. See H-WEAK-PATCH-JAN01.md."},
     "h-reflection-band": {"claim": "Common Wilson reflection-cut source bands have explicit degree and signed projection residual bounds; rooted raw derivatives admit a conditional animal tail.", "theorem": "Centered reflected Gram square, Taylor-Poisson truncation, conditional Cauchy-Schwarz and rooted count", "falsifier": "wrong one-sided reflected score, polynomial cutoff, or conditional rooted tail", "oracle": ["verify_reflection_band.py"], "verdict": "FORCED", "tier": "certificate", "why": "Written actual-cut mathematics, conditional derivative moment premise and scoped exact finite replays. The signed projected lower estimate B remains open. See H-REFLECTION-PHYSICAL-BAND-JAN01.md."},
