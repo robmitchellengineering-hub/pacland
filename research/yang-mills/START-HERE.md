@@ -45,18 +45,15 @@ Discharging these three proves `Moment` (the joint exponential moment
 `WilsonAnimals`. B and the `pairWord → labelled network source` exporter remain
 open. No sorry/axiom; no premature Millennium claim.
 
-**Formalization attempt (this round, honest wall).** The tree-lower-bound
-building block `face_price_le_sum_chords` — `price(plaquette) ≤ (Σ link chords)²/2`,
-the triangle-inequality step that yields `price ≤ 16/β` for links in the ρ-ball —
-is mathematically correct but Lean elaboration **times out at `whnf`** even at
-2M heartbeats: `YM.Gauge.chord`/`price` unfold to Frobenius norms and traces of
-a 4-fold `Matrix (Fin r) (Fin r) ℂ` product, and `change`/`calc`/`nlinarith`
-through that raw norm hang. **Fix (do not re-attempt raw):** prove it under an
-opaque chord-metric abstraction (`triangle`, `inv`, `price_eq_chord_sq_half`
-as black-box lemmas, no def-eq through `mat`), or add `chord`-level simp lemmas
-so the plaquette product never unfolds to a matrix. The pinned statement is in
-`/tmp/BallBound.lean` (imports PublicWilson + YM.Gauge.MatrixGroup; needs only
-`chord_triangle`, `chord_inv`, `chord_price`).
+**Formalization progress (resolved).** The `chord`/`price` whnf wall is fixed:
+`research/yang-mills/openai/ChordMetric.lean` proves `price_prod_four_le` under an
+**opaque chord-metric abstraction** (`chord`/`price` as variables with `triangle`,
+`inv`, `nonneg`, `price = chord²/2` — never unfolded to the matrix norm), then
+instantiates it as `face_price_le_sum_chords : price(plaquette) ≤ (Σ link chords)²/2`.
+Both type-check clean — axioms `[propext, Classical.choice, Quot.sound]`, zero
+`sorryAx`. This is the triangle step of the tree lower bound (input 2); the
+remaining pieces are the spanning-tree product-Haar decomposition (Slice `board`)
+and the ball/measure estimate.
 
 ## 2 January 2027 · Site reflections and interacting boundary derivatives
 
