@@ -11,6 +11,10 @@ Every round must close a necessary hypothesis, establish a required connection, 
 
 Read the checkpoint below on every restart and after a context reset. Update it **in place** on the working branch. Keep proof details in the source files and the [paper plan](ONE-HIERARCHY-PAPER-PLAN-DEC29.md). Older handoffs are history. If a newer commit changes the position, check its actual statement and update this checkpoint first.
 
+## 1 January 2027 · H heat/differential capabilities + Wilson source bridge (Mac)
+
+Mac replayed the four Dot commands under `python3 -O` — all PASS, matching the cloud: `h-heat-moments`, `h-normalized-jets`, `h-wilson-cube-jets` (cube coefficient 1/1024, opposite-face 61440/4295098369), `h-surface-weights`. Each is scoped in `docs/research/H-CAPABILITY-REGISTRY.md` as exact finite controls — NOT Lean-verified, NOT a continuum gap. Mac also built the source bridge `src/pacland/ym_wilson_bridge.py` (branch `research/ym-wilson-bridge-jan01` @ `f586e1f`) that feeds the constructed public Wilson family (common preparations → `tableReturn`) into H's `heat-moments`/`normalized-jets` with an injected `wilson_pair_expect`; reproducible self-test passes. The injected expectation IS estimate B on the interacting law, so the bridge is plumbing + contract, not a gap proof.
+
 ## 1 January 2027 · Native 4.32 verification — CommonPlant AND PacketNative both PASS
 
 Mac replayed the repaired chains in Lean 4.32.0 native (cached 319ecd52 submission, source-hash preflight PASS). Both previously-failing endpoints now pass clean, all `[propext, Classical.choice, Quot.sound]`.
