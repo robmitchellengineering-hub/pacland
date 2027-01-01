@@ -1,4 +1,5 @@
 import YM.Gauge.MatrixGroup
+import Mathlib.Algebra.Order.Chebyshev
 
 /-! Bulk-Bianchi cube transport — the two mathematical cores.
 `chord_prod_le_sum` is the chord telescoping; with the Cauchy–Schwarz
