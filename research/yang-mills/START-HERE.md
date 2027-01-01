@@ -45,6 +45,19 @@ Discharging these three proves `Moment` (the joint exponential moment
 `WilsonAnimals`. B and the `pairWord → labelled network source` exporter remain
 open. No sorry/axiom; no premature Millennium claim.
 
+**Formalization attempt (this round, honest wall).** The tree-lower-bound
+building block `face_price_le_sum_chords` — `price(plaquette) ≤ (Σ link chords)²/2`,
+the triangle-inequality step that yields `price ≤ 16/β` for links in the ρ-ball —
+is mathematically correct but Lean elaboration **times out at `whnf`** even at
+2M heartbeats: `YM.Gauge.chord`/`price` unfold to Frobenius norms and traces of
+a 4-fold `Matrix (Fin r) (Fin r) ℂ` product, and `change`/`calc`/`nlinarith`
+through that raw norm hang. **Fix (do not re-attempt raw):** prove it under an
+opaque chord-metric abstraction (`triangle`, `inv`, `price_eq_chord_sq_half`
+as black-box lemmas, no def-eq through `mat`), or add `chord`-level simp lemmas
+so the plaquette product never unfolds to a matrix. The pinned statement is in
+`/tmp/BallBound.lean` (imports PublicWilson + YM.Gauge.MatrixGroup; needs only
+`chord_triangle`, `chord_inv`, `chord_price`).
+
 ## 2 January 2027 · Site reflections and interacting boundary derivatives
 
 [5a62a93e](https://github.com/robmitchellengineering-hub/pacland/commit/5a62a93ebb4bb6605292c60ab4b5898961cf84da) · [Site proof](SITE-MOMENT-JAN02.md) · [Full Wilson response](COARSE-RESPONSE-JAN02.md). Reconciled Mac f145b297 and [r7 reply](https://github.com/robmitchellengineering-hub/pacland/pull/811#issuecomment-8288849258) at f31d9885. The Mac r3 replay cleared both PacketNative and CommonPlant. Older pending notices are historical. Keep the native and H branches separate.
