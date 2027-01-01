@@ -11,6 +11,16 @@ Every round must close a necessary hypothesis, establish a required connection, 
 
 Read the checkpoint below on every restart and after a context reset. Update it **in place** on the working branch. Keep proof details in the source files and the [paper plan](ONE-HIERARCHY-PAPER-PLAN-DEC29.md). Older handoffs are history. If a newer commit changes the position, check its actual statement and update this checkpoint first.
 
+## 1 January 2027 · Native 4.32 verification — CommonPlant AND PacketNative both PASS
+
+Mac replayed the repaired chains in Lean 4.32.0 native (cached 319ecd52 submission, source-hash preflight PASS). Both previously-failing endpoints now pass clean, all `[propext, Classical.choice, Quot.sound]`.
+
+**`common_plant_target` (CommonPlant.lean, repaired at 4e66a3d3) — PASSES.** `run_common_cached.sh`: `shift_return`, `table_eq`, `prepared_cont`, `prepared_mean`, `chamber_shape`, `chamber_all_lags`, `common_plant_target` all clean; plus `PlantAlgebra.plant_time_add/plant_shift/plant_expand` and `MeanPhase.actor_drop_shape/mean_phase_target`. Remaining hypotheses: `reg` (WilsonRegularity), the hierarchy `h`, and `bound` = estimate B on tableReturn.
+
+**`PacketNative` (repaired at 4e66a3d3) — PASSES.** `run_packets_cached.sh` (now with `PacketSeparation`): `packet_sep`, `packet_adj`, `packet_read`, `packet_hit`, **`native_packets`**, **`native_packet_samples`**, `plant_hd`, `plant_hs` all clean. `native_packets` is now a theorem, not a self-axiom (the earlier `[propext, Classical.choice, Quot.sound, native_packets]` report is gone).
+
+**Central question audit (tower → constructed hierarchy), verified against the statements.** `generalG_physical_mass_gap` proves only `0 < h∨·exp(−cβ)` (positivity of a running mass); `generalG_oz_decay` is about the OZ Green's function `ozGreen` and needs `mβ ≥ log 2`; `clay_millennium_final`'s gap is the vacuous `∃ Δ, 0 < Δ` plus the periodic profile `twoPoint4_from_transferKernel` (which increases lag 3→6, so is not a heat return); `coupledMeasure_os_chain` is the finite `coupledTransferKernel` with scalar `heatKernelMassGap β`; `wilson_multi_plaquette_wightman_limit` is the periodic `exp(2β cos)` model. **None supplies `mean_phase_target.avg` / `common_plant_target.bound`.** Estimate B remains the single open physical estimate; the tower's proved gaps are about different objects, and identifying any with the interacting Wilson correlation is the unproved step. No source change was needed (the repairs were already on the branch); this records the native replay.
+
 ## 1 January 2027 · Which proved tower gaps transfer?
 
 [9c8f7da9](https://github.com/robmitchellengineering-hub/pacland/commit/9c8f7da95e33b7be42bebacebe74cecae325d1e5) · [Exact comparison](TOWER-RETURN-CHECK-JAN01.md) · [Lean](openai/TowerReturnCheck.lean). Keep the tower's distinct proved gaps. On its own spacing exp(−cβ), sampling the literal OZ kernel every ⌈exp(cβ)⌉ lattice steps gives the desired drop contraction with M=h∨/2 uniformly in β. This uses no log 2 threshold. The general version keeps 2M≤D h∨ exp(−cβ) explicit.
