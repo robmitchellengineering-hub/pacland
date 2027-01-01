@@ -290,3 +290,18 @@ response 61440/4295098369 at β=1 for degree-one polynomial Wilson weights.
 All tested; no Lean or continuum gap claim. The next missing analytic
 capability is a higher-valence intertwiner contraction with boundary
 weights and uniform animal-tail estimates, not another finite rank fit.
+
+## 1 January 2027 — YM Wilson source bridge (Mac session)
+
+`src/pacland/ym_wilson_bridge.py` bridges the constructed public Wilson family
+(common preparations -> `tableReturn`, Lean-verified via CommonPlant/PlantBarycenter)
+to H's `heat-moments` and `normalized-jets` operations. `wilson_pair_expect` is
+INJECTED; on the actual interacting law those values are estimate B (open). The
+bridge preserves the common partition function, the identical preparation bank and
+the signed three-return defect; it synthesizes no expectations.
+
+Reproducible check: `PYTHONPATH=src python3 src/pacland/ym_wilson_bridge.py`
+(explicit heat semigroup T=diag(1/2,1/4): bank spot-checks exact, q=9/10 certified,
+q=1/4 correctly a rate violation). Mac replay of the four Dot commands
+(heat-moments, normalized-jets, wilson-cube-jets, surface-weights) all PASS under
+`python3 -O`. Plumbing and contract only; no continuum gap or Lean claim.
