@@ -11,6 +11,14 @@ Every round must close a necessary hypothesis, establish a required connection, 
 
 Read the checkpoint below on every restart and after a context reset. Update it **in place** on the working branch. Keep proof details in the source files and the [paper plan](ONE-HIERARCHY-PAPER-PLAN-DEC29.md). Older handoffs are history. If a newer commit changes the position, check its actual statement and update this checkpoint first.
 
+## 1 January 2027 · Which proved tower gaps transfer?
+
+[9c8f7da9](https://github.com/robmitchellengineering-hub/pacland/commit/9c8f7da95e33b7be42bebacebe74cecae325d1e5) · [Exact comparison](TOWER-RETURN-CHECK-JAN01.md) · [Lean](openai/TowerReturnCheck.lean). Keep the tower's distinct proved gaps. On its own spacing exp(−cβ), sampling the literal OZ kernel every ⌈exp(cβ)⌉ lattice steps gives the desired drop contraction with M=h∨/2 uniformly in β. This uses no log 2 threshold. The general version keeps 2M≤D h∨ exp(−cβ) explicit.
+
+A specific substitution is ruled out. The periodic kernel in clay_millennium_final increases from lag 3 to lag 6 along a coordinate, while diagonal actor heat returns are nonincreasing. Even a constant vacuum shift incurs a fixed-β two-lag error of at least half that increase. This leaves open different scaling limits and signed comparisons. The required connection is from a proved rate to the same constructed Wilson readings on their physical clock. Estimate B remains open for that family.
+
+Seven existing declarations and eight new results checked against the cached Linux 4.35 tower, only [propext, Classical.choice, Quot.sound]. See the comparison for exact versions. No new Mac replay.
+
 ## 1 January 2027 · Prime H cancellation in real Wilson moments
 
 [22626ece](https://github.com/robmitchellengineering-hub/pacland/commit/22626ece452bdf6fb1d917481c75ae526bd1ce5d) · [Proof, data and limits](PRIME-GATE-CANCELLATION-JAN01.md) · [Lean](openai/PrimeCancellation.lean). Sextant replay via `PYTHONPATH=src python3 -m pacland.sextant verify h-prime-wilson-filter`. The modular period alone fails. Positive inverse-pair filters from norms 5,13,17,29 kill real modes exactly. The written construction integrates polynomial link moments on each compact simple matrix image and transfers fixed calibrated smears with superpolynomially small normalized error, keeping the same denominator for all three lags. It uses group-dependent circles and a moment correction.
