@@ -11,6 +11,24 @@ Every round must close a necessary hypothesis, establish a required connection, 
 
 Read the checkpoint below on every restart and after a context reset. Update it **in place** on the working branch. Keep proof details in the source files and the [paper plan](ONE-HIERARCHY-PAPER-PLAN-DEC29.md). Older handoffs are history. If a newer commit changes the position, check its actual statement and update this checkpoint first.
 
+## 2 January 2027 · Mac independent replay of the three new GLN checks (all PASS)
+
+Replayed on Mac (second machine from cloud) via
+`uv run --python 3.12 --with numpy --with sympy python -O`, on
+`research/ym-gln-bulk-bianchi-jan02` @ 1f9e0133 (ancestry 73f1a9e5 → b6cc9a39 →
+98a31adc → 1f9e0133):
+
+- `check_gln_sharp_walsh.py` → PASS (four replicas disjoint-pair 9/16 sharp product control)
+- `check_normalized_replica_components.py` → PASS (128 four-dim deletion masks)
+- `check_bulk_bianchi_repair.py` → PASS (96 mixed deletion/partial-tilt masks)
+
+Key new results to formalize (not rederive): sharp fusion `P_s P_t P_s = d⁻²P_s`;
+normalized deletion `I^(|S|/2) Z_(Λ\S)/Z ≤ C_G^|S|` + exact connected-component
+covariance resummation; dense-bulk cube Bianchi `X_f ≤ 5 Σ(other five)` + four disjoint
+shell witnesses + injective BFS boundary code. Next: register in Sextant/H with scope,
+then generalize SiteMoment.spread/total_cost to full deletion + colored patterns +
+retained-slab, and finish FoldGram/tree-lower/slab-upper on wilsonLaw.
+
 ## 2 January 2027 · Mac independent replay of the replica round + GLN moment contracts
 
 Replayed on Mac (second machine from cloud), all PASS via
