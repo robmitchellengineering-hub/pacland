@@ -26,4 +26,21 @@ theorem balls_half_pairwise_disjoint {X : Type*} [MetricSpace X] (ρ : ℝ)
   intro x hx y hy hxy
   exact ball_half_disjoint_of_separated (hsep x hx y hy hxy)
 
+/-- A maximal ρ-separated set is a ρ-net: every point is within distance ρ of
+some point of the set, so the ρ-balls around it cover the space. This is the
+covering half of the ball estimate (paired with the covering count bounding |S|). -/
+theorem maximal_separated_covers {X : Type*} [MetricSpace X] {ρ : ℝ} (hρ : 0 ≤ ρ) (S : Set X)
+    (hmax : ∀ x, (∀ y ∈ S, x ≠ y → ρ ≤ dist x y) → x ∈ S) :
+    ∀ x, ∃ y ∈ S, dist x y ≤ ρ := by
+  intro x
+  by_cases hx : x ∈ S
+  · exact ⟨x, hx, by simpa [dist_self] using hρ⟩
+  · have hnot : ¬ ∀ y ∈ S, x ≠ y → ρ ≤ dist x y := by
+      intro h
+      exact hx (hmax x h)
+    rcases (not_forall.mp hnot) with ⟨y, hy⟩
+    rcases (not_imp.mp hy) with ⟨hyS, hy'⟩
+    rcases (not_imp.mp hy') with ⟨_, hd⟩
+    exact ⟨y, hyS, le_of_lt (lt_of_not_ge hd)⟩
+
 end YangMills.Pacland.WilsonAnimals
