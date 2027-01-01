@@ -307,6 +307,9 @@ def run(task, payload):
         if set(payload)-{"arity","identify"}:
             raise ValueError("deck-gluing demo accepts arity and identify")
         return observe_fibres(**deck_demo_payload(**payload))
+    if task=="reflection-band":
+        from .h_reflection_band import run
+        return run(**payload)
     if task=="adaptive-boundary":
         from .h_adaptive_boundary import run
         return run(**payload)
@@ -565,6 +568,7 @@ DEMOS = {
     "binary-obstruction":{},
     "incidence":None, "cross-align":None,
     "eisenstein":{"matrix":[[-1,-1],[1,0]]},
+    "reflection-band":{"mode":"band","beta":"20","D":1000,"period":3,"source_degree":8,"source_power":6,"accuracy_power":2},
     "adaptive-boundary":{"mode":"relative-slack","reference":[[1,0],[0,0]],"lower":[[-1,1],[1,2]],"cap":2},
     "conditional-interface":{"mode":"conditional","gram":[[1,0],[0,1]],"coefficient_gram":[[1,0],[0,4]],"norm":[[5]],"labels":["unit","trace"],"channels":["Z"],"selected":["unit"]},
     "boundary-block":{"mode":"project","n":2,"boundary_edges":[1],"faces":[{"id":"p","edges":[1],"beta":"1","cutoff":1}],"basis":{"unit":[{"coefficient":1,"words":[]}],"trace":[{"coefficient":1,"words":[{"edges":[1],"closed":True}]}]}},

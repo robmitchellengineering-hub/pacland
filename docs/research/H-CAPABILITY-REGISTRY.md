@@ -342,3 +342,16 @@ residual nuclear bound. Actual 3-cube conditional outward squared error
 225/549755813888 equals its certified bound; selecting trace closes it.
 Thirteen scoped exact replays passed. No scale-uniform actual Wilson
 residual estimate, native Lean proof or B closure.
+
+## 1 January — actual reflection-cut physical-band error control
+[H-REFLECTION-PHYSICAL-BAND-JAN01.md](H-REFLECTION-PHYSICAL-BAND-JAN01.md).
+Complete local polynomial band of degree O(log D) per boundary link for
+each fixed calibrated source, pointwise half Taylor loss and conditional
+L2 error on the SAME Wilson reflection measure. Signed vacuum-centered
+one-sided projected score loses only a squared residual, vanishes through
+ordered limits for fixed tests (relative if D0 limit positive; zero-D0
+trivial). Conditional centered RAW derivative projection norms summable
+over rooted marked animals under uniform joint action moment. Fourteen
+scoped exact Sextant replays; no native Lean or uniform sign B claim.
+Focus next on actual projected interacting sign rather than more finite
+rank or approximation criteria.

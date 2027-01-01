@@ -1,5 +1,20 @@
 # H — authoritative integration ledger (START HERE)
 
+## 1 January 2027 — physical Wilson reflection band (approximation seam)
+
+[H-REFLECTION-PHYSICAL-BAND-JAN01.md](H-REFLECTION-PHYSICAL-BAND-JAN01.md),
+parent a768e75e. Actual reflected site-cut complete polynomial degree
+O(log D) per boundary link for fixed calibrated source cost; normalized
+one-sided signed projection residual O(D^(-2p-2)) at fixed period.
+Joint action moment and rooted count additionally give summable raw
+centered marked-derivative projection residual over connected animals.
+No uniform moving-word finite-rank assumption needed; D0=0 limit trivial
+by cut shape. Fourteen exact scoped replays, no native Lean. This closes
+the complete-band approximation seam only; physical B is the SIGN on the
+surviving projected channels, still open. Work on that sign rather than
+another approximation reformulation.
+
+
 ## 1 January 2027 — adaptive relative and conditional interface H
 
 [H-ADAPTIVE-INTERFACE-JAN01.md](H-ADAPTIVE-INTERFACE-JAN01.md), parent

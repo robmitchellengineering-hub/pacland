@@ -516,3 +516,14 @@ Loewner gains), adaptive-blocks (fixed full-law cutoff penalty). Conditional
 measure retains external functions, conditional reconstructs the interface
 norm, choose targets the signed outward residual. See
 [API, proofs and scope](research/H-ADAPTIVE-INTERFACE-JAN01.md).
+
+## Reflection-cut physical polynomial and derivative bands
+```sh
+python3 -m pacland.sextant h demo reflection-band
+python3 -m pacland.sextant h reflection-band input.json
+python3 -O -m pacland.sextant verify h-reflection-band
+```
+Modes band, rooted-derivative-band, score. Complete boundary degree
+and normalized signed projection residual at physical mesh, conditional
+rooted RAW marked derivative projection tail, vacuum-centered one-sided
+reflection score. See [actual Wilson cut proof and scope](research/H-REFLECTION-PHYSICAL-BAND-JAN01.md).

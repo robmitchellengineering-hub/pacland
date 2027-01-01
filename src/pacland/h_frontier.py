@@ -41,6 +41,7 @@ def frontier() -> dict:
                 "h_boundary_blocks (replica Gram compression, signed gluing and partial composition)",
                 "h_adaptive_boundary (signed Loewner gains and vacuum-aware relative slack)",
                 "h_conditional_interface (external-shared replica Gram and interface-only adaptive projection)",
+                "h_reflection_band (same-cut centered score and physical polynomial/derivative residual bounds)",
                 "h_cubic_bridge (N_GL(S)=Stab(t) mod 2)",
                 "h_deck (integral_lift_cut, involution_normalizer_exhaust, discover_actual_quotient)",
             ],
