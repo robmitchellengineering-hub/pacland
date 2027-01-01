@@ -11,6 +11,10 @@ Every round must close a necessary hypothesis, establish a required connection, 
 
 Read the checkpoint below on every restart and after a context reset. Update it **in place** on the working branch. Keep proof details in the source files and the [paper plan](ONE-HIERARCHY-PAPER-PLAN-DEC29.md). Older handoffs are history. If a newer commit changes the position, check its actual statement and update this checkpoint first.
 
+## 2 January 2027 · GLN research continuity pointer (not yet merged)
+
+Parallel research branch `research/ym-gln-priority-sitefold-jan02` checkpoint [c970e34d](https://github.com/robmitchellengineering-hub/pacland/blob/c970e34d38bf21cbb61c940933271b4ef97802fc/research/yang-mills/START-HERE.md). Read its checkpoint before assigning additional moment work. [Site fold](https://github.com/robmitchellengineering-hub/pacland/blob/c970e34d38bf21cbb61c940933271b4ef97802fc/research/yang-mills/GLN-WINNING-PRIORITIES-SITE-FOLD-JAN02.md) and [partition transport](https://github.com/robmitchellengineering-hub/pacland/blob/c970e34d38bf21cbb61c940933271b4ef97802fc/research/yang-mills/WILSON-PARTITION-TRANSPORT-JAN02.md) give concrete realization of all three PublicMoment premises (reflected boundary Gram, explicit tree lower, exact relaxed slab upper), with finite-grid constants A=4d²+2, B=8d², d=2r². Exact Python controls passed (602112 reflected faces; noncommuting S3 tree/slab inverses; 216/216 chain outputs). Mac: reconcile any later native work and formalize these actual-law contracts, then replay and export clean axiom reports. No new Lean verification yet; three formal premises remain open; B and pairWord exporter remain open. Do not use relaxed factorization as interacting decay. This pointer is documentation only; no research sources merged here.
+
 ## 2 January 2027 · Mac independent replay of Round 8 (both PASS)
 
 Mac replay on Lean 4.35.0 (Darwin x86_64) and Python 3.9.6 — a second machine
