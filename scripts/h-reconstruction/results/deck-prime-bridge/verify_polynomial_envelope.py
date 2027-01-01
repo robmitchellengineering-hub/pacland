@@ -7,7 +7,7 @@ import json
 import sys
 ROOT=Path(__file__).resolve().parents[4]
 sys.path.insert(0,str(ROOT/"src"))
-from pacland.h_polynomial_envelope import envelope
+from pacland.h_polynomial_envelope import envelope, integral_envelope
 
 def need(ok,message):
     if not ok: raise ValueError(message)
@@ -101,6 +101,18 @@ def main():
         need(all((a+b-(s==modulus-1)-(t==modulus-1))%2==0
                  for ((s,a),(t,b)) in seen),"dyadic parity")
         out[f"mod{modulus}:joint_image"]=len(seen)
+    import sympy as sp
+    from sympy.matrices.normalforms import hermite_normal_form
+    for d,expected in [(1,[1,1,1,2,4]),(2,[1,1,1,1,2,2,2,2,2,4,4,8,16])]:
+        r=integral_envelope(mats,d)
+        # Independent Newton-grid basis for every integer translation in each sign coset.
+        # Degree <= d in both lattice coordinates; integer binomial interpolation.
+        states=[((s,k+(s==-1)),(t,-k+2*l+(t==-1)))
+                for s,t in product((-1,1),repeat=2) for k,l in product(range(d+1),repeat=2)]
+        H=hermite_normal_form(sp.Matrix([evalrow(st,r["monomials"]) for st in states]).T)
+        need(H==sp.Matrix(r["column_hnf"]),"integral HNF versus Newton-grid lattice")
+        need(r["smith"]==expected,"integral elementary divisors")
+        out[f"Z:d{d}"]=[r["rank"],r["smith"],r["saturation_index"]]
     # A missing independent generator causes a strictly smaller rank: not a vacuous check.
     changed={k:v for k,v in mats.items() if k=="1"}
     need(envelope(changed,2)["rank"]<envelope(mats,2)["rank"],"missing-channel mutation")
@@ -108,5 +120,5 @@ def main():
         envelope({"bad":[[[0,0],[0,0]]]},1)
     except ValueError: pass
     else: raise ValueError("singular input accepted")
-    print(json.dumps(out,sort_keys=True)); print("PASS: actual H relators, rational Hilbert ranks, explicit finite image ranks, held-out relations, mutation")
+    print(json.dumps(out,sort_keys=True)); print("PASS: actual H relators, rational Hilbert ranks, explicit finite image ranks, held-out relations, integer HNF, mutation")
 if __name__=="__main__": main()
