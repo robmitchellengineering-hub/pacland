@@ -11,6 +11,18 @@ Every round must close a necessary hypothesis, establish a required connection, 
 
 Read the checkpoint below on every restart and after a context reset. Update it **in place** on the working branch. Keep proof details in the source files and the [paper plan](ONE-HIERARCHY-PAPER-PLAN-DEC29.md). Older handoffs are history. If a newer commit changes the position, check its actual statement and update this checkpoint first.
 
+## 1 January 2027 · Separation repair and a restricted phase-mean estimate
+
+[Repairs 4e66a3d3](https://github.com/robmitchellengineering-hub/pacland/commit/4e66a3d365be1682ae3a752e464e9c1d1aa427d0) descend from Mac ef64d878. [Native replay request on #811](https://github.com/robmitchellengineering-hub/pacland/pull/811#issuecomment-8278261159). [Phase calculation 2926ce97](https://github.com/robmitchellengineering-hub/pacland/commit/2926ce97188580baabfb85662ba03f43d81f8e9e) and [proof](PULSE-PACKING-JAN01.md).
+
+**Use the verified conditional endpoint mean_phase_target.** Its avg input requires one q=exp(−M)²<1 at every lag n for every word on the same family. PacketNative is independent of that endpoint. CommonPlant is another attempted route starting with finite common preparations at three lags. The Mac verification at ef64d878 predates these repairs.
+
+**Native replay pending.** A complete-submodule regression reproduced the whnf timeout after extracting the generator proof. Using the exact semiring, algebra and topology interfaces of the closure passed the same regression at 200k heartbeats. PacketSeparation separates the resolution before specializing to F. CommonPlant now uses the semigroup swing identity, NNReal addition, a finite bilinear expansion, direct GNS evaluation, explicit function equality and an included Almanac. The statement of packet_sep and its heartbeat cap are unchanged. On Linux 4.35 the generic sep_indexed, testSep and three PlantAlgebra lemmas passed with only [propext, Classical.choice, Quot.sound]. Both cached scripts passed source preflight. Await native 4.32 reports for PacketSeparation, PacketNative and CommonPlant before promoting any of them.
+
+**Estimate B remains open.** For compactly supported actor words, Dₙ is the phase mean and B₀ the sum of forward and adjoint initial mean drops. At radius r≥max(1,R) from EveryPhase.late, any positive integer m with 32 B₀ ≤ m³ Dₙ gives Dₙ₊₁ ≤ (1−c)Dₙ for c=(1−exp(−1/(8rm)))/2. Optimizing gives Dₙ ≤ B₀ (1+n/(480r))⁻³. The budget fails at late lags for fixed m when B₀>0. A massless cone measure obeys the same commutator cancellations with relative defect asymptotic to 3/n. Further progress needs interacting Wilson input beyond those cancellations. No contradiction with a physical gap.
+
+**Evidence.** All 17 printed results of run_packing.sh passed with the three standard axioms on Linux Lean 4.35.0 and mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. The bridge to EveryPhase, support geometry and the counterexample are written mathematics. The deterministic check covers the cosine polynomial and 4,032 pairs. HGateSeam proves the conditional defect identity only. The earlier H probe completeness assertion is a written proof, consistent with the Sextant registry.
+
 ## 1 January 2027 · Selector-free endpoint — mean_phase_target VERIFIED clean; common_plant_target draft FAILS
 
 Replayed the minimal 17-file dependency chain for the selector-free route in Lean 4.32 native (cached submission, source-hash preflight PASS). Every dependency passes `[propext, Classical.choice, Quot.sound]`.
@@ -19,7 +31,7 @@ Replayed the minimal 17-file dependency chain for the selector-free route in Lea
 
 **`common_plant_target` (CommonPlant.lean @ 6499ee3) — FAILS (unverified draft).** First error `CommonPlant.lean:50:63`: `ring` fails on a nat coercion in `shift_return` (`⊢ ↑↑n + ↑↑j = ↑⟨↑n + ↑j, ⋯⟩` — the tactic itself suggests `ring_nf`). Then `Unknown identifier L` at `:110` (`table_eq`) and `:145`/`:154` (`common_plant_target`) — `L`/`Q` are used in proofs but not bound (autoImplicit is off); plus `rw`/`simp` failures at `:56`/`:85`/`:92`. Net: `chamber_all_lags` and `common_plant_target` carry `sorryAx`. Smallest statement-preserving repair (math session): (1) `ring` → `ring_nf` at :50; (2) add explicit `(L : Almanac F)` (and `(Q : Reader …)` in `common_plant_target`) parameters to `table_eq` and `common_plant_target`; (3) re-check the `prepared_mean`/`table_eq` rewrites after those — the newer repaired PlantBarycenter changed the `plantPair_word`/`commonReturn` simp proofs vs the 6499ee3 base.
 
-**B is confirmed the single remaining physical estimate**, in either form: `avg` (phase-mean — the VERIFIED endpoint) or `bound` (tableReturn over finite common preparations — what the broken `common_plant_target` draft was converting to). Both are `D₁ ≤ q D₀` for all common preparations. No Millennium claim.
+**B is confirmed the single remaining physical estimate**, in either form: `avg` (phase-mean — the VERIFIED endpoint) or `bound` (tableReturn over finite common preparations — what the broken `common_plant_target` draft was converting to). The avg hypothesis concerns all lags of unweighted actor means. The bound hypothesis concerns the initial three returns of finite common preparations. No Millennium claim.
 
 ## 1 January 2027 · Mac round — native replay, H→Sextant, B audit (takeover at bd352a8f)
 
@@ -34,7 +46,7 @@ Worktree `wt-ym-takeover-jan01` on `integration/ym-public-witness-dec29`.
 
 **H → Sextant integration.** New self-contained `src/pacland/h_wilson.py` (stdlib exact quaternion H gates: `choose_gate`, `orbit`, `inverse_pair`, `decode`, `clock_scales`) reproduces the operational numbers exactly — axis lengths 12,12,24,54,108,210,408; 168 orbit words; 280 field identities. Registered 10 Sextant CATALOG entries with a `status` field: kernel-checked (h-adaptive-gate, h-inverse-pair, h-clock-scale, h-defect-identity), exact-computation (h-signed-axes, h-orbit-check), mathematical-argument (h-reflection-identification, h-lie-embedding, h-acceptance-asymptotic — IRREDUCIBLE/conditional), open-hypothesis (ym-estimate-B — IRREDUCIBLE/conditional).
 
-**Estimate B remains OPEN.** Smallest exact remaining inequality: for each compact simple G, one c∈(0,1) with S(J) ≥ c D₀ (equivalently D₁ ≤ (1−c)D₀) up to errors vanishing through the ordered mesh/volume/bump limits. The defect identity (1) and completeness identity (2) are Lean-proved (HGateSeam) but supply no c. No Haar inversion, acceptance bound, h∨ formula, or gate scale closes it. No Millennium claim.
+**Estimate B remains OPEN.** Smallest exact remaining inequality: for each compact simple G, one c∈(0,1) with S(J) ≥ c D₀ (equivalently D₁ ≤ (1−c)D₀) up to errors vanishing through the ordered mesh/volume/bump limits. HGateSeam verifies (1) given the pairing equality. Completeness (2) is a written argument. Neither supplies a uniform c. No Haar inversion, acceptance bound, h∨ formula, or gate scale closes it. No Millennium claim.
 
 ## 1 January 2027 · H and the physical Wilson three-return test
 
