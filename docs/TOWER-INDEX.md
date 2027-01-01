@@ -145,3 +145,20 @@ generator D, via exp(itD) (unitary) / exp(−sD) (contractive)? The rungs below 
   projection. Arithmetic unitarity alone does not force a positive gap (multiplication by x on L²[0,1]).
   The absolute-shtuka / spectral-projection route N(E)=τ(1_(0,E](D)) is unformalized (Deninger / Weil
   flow; Alpöge's shtuka unconfirmed).
+
+### H machinery on the coupled Wilson law — research/yang-mills/openai/HGate*.lean (Lean 4.35, all [propext, Classical.choice, Quot.sound])
+- slope / cost / raw_axis (1 < s·cost(−3/5)) / composed_axis (s·cost(−7/25) < 1)   HGateClock.lean:16-26   raw signed one-link move dies, composed square survives
+- tower_scale (s·12π²/11 = 4) / operational_scale (s·1.182 < 1)   HGateClock.lean:33-38   scalar normalizations; h∨ formula does NOT identify an interacting eigenvalue
+- scaled_log / scaled_zero / scaled_infinite   HGateClock.lean:45-79   conditional on the clock slopes
+- parallel_le_drop (E|X−X'|²/4 ≤ 2(E|X|²−E[XY]))   HGateForm.lean:15   parallel-update slice bound
+- midpoint / inverse_pair / one_face   HGateForm.lean:27-49   pointwise acceptance lower bound
+- commutator / contraction (d/4 ≤ d' ≤ d/2) / crossing (1/24 < βd ≤ 1/6) / pair_rate (exp(−1)/2)   HGateAdaptive.lean:15-43   adaptive commutator scale selection
+- defect (D₀−D₁ = S(J) + ‖J−(X−Y)‖²) / witness / approx   HGateSeam.lean:16-32   completing-the-square identity GIVEN the reflected pairing
+- (written, unformalized) reflection identification D₀−D₁=‖E[F−F₁|boundary]‖², H-test completeness, Lie embedding, acceptance asymptotic   H-WILSON-GATES-JAN01.md §1–§4
+
+### Native packet specialization — research/yang-mills/openai/PacketNative.lean (Lean 4.32 native; see START-HERE.md checkpoint)
+- packet_sep   PacketNative.lean:23   elaboration times out at the file's own `set_option maxHeartbeats 1600000` (whnf)
+- native_packets   PacketNative.lean:104   SELF-REFERENTIAL AXIOM (depends on [propext, Classical.choice, Quot.sound, native_packets]) — NOT kernel-checked
+- native_packet_samples   PacketNative.lean:128   depends on the native_packets axiom
+- plant_hd / plant_hs / packet_adj / packet_read / packet_hit   PacketNative.lean   CLEAN [propext, Classical.choice, Quot.sound]
+- Exact computational H replay (independent of Lean): pacland/h_wilson.py reproduces choose_gate/orbit/inverse_pair — 168 orbit words + 280 field identities, axis lengths 12,12,24,54,108,210,408.

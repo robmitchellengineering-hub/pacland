@@ -11,6 +11,21 @@ Every round must close a necessary hypothesis, establish a required connection, 
 
 Read the checkpoint below on every restart and after a context reset. Update it **in place** on the working branch. Keep proof details in the source files and the [paper plan](ONE-HIERARCHY-PAPER-PLAN-DEC29.md). Older handoffs are history. If a newer commit changes the position, check its actual statement and update this checkpoint first.
 
+## 1 January 2027 · Mac round — native replay, H→Sextant, B audit (takeover at bd352a8f)
+
+Worktree `wt-ym-takeover-jan01` on `integration/ym-public-witness-dec29`.
+
+**Native PacketNative replay (Lean 4.32, cached submission) — FAILS; native_packets is NOT kernel-checked.** `run_packets_cached.sh` replayed the 17-file chain; every stage before PacketNative passed with exactly `[propext, Classical.choice, Quot.sound]`. PacketNative.lean fails:
+- `packet_sep` (line 23) times out at `whnf`: the file's own `set_option maxHeartbeats 1600000` (line 8) overrides the script's `-DmaxHeartbeats=0`.
+- Consequent `(kernel) unknown constant 'YangMills.Pacland.packet_sep'` at line 104 (used by `native_packets`).
+- Axiom report: `native_packets` depends on `[propext, Classical.choice, Quot.sound, native_packets]` — SELF-REFERENTIAL, i.e. an axiom, not a theorem; `native_packet_samples` depends on it.
+- CLEAN `[propext, Classical.choice, Quot.sound]`: `plant_hd`, `plant_hs`, `packet_adj`, `packet_read`, `packet_hit`.
+- Repair attempt (lift maxHeartbeats to 0) does not terminate quickly — the `packet_sep` elaboration is a genuine bottleneck needing proof restructuring (math session), not a flag.
+
+**H → Sextant integration.** New self-contained `src/pacland/h_wilson.py` (stdlib exact quaternion H gates: `choose_gate`, `orbit`, `inverse_pair`, `decode`, `clock_scales`) reproduces the operational numbers exactly — axis lengths 12,12,24,54,108,210,408; 168 orbit words; 280 field identities. Registered 10 Sextant CATALOG entries with a `status` field: kernel-checked (h-adaptive-gate, h-inverse-pair, h-clock-scale, h-defect-identity), exact-computation (h-signed-axes, h-orbit-check), mathematical-argument (h-reflection-identification, h-lie-embedding, h-acceptance-asymptotic — IRREDUCIBLE/conditional), open-hypothesis (ym-estimate-B — IRREDUCIBLE/conditional).
+
+**Estimate B remains OPEN.** Smallest exact remaining inequality: for each compact simple G, one c∈(0,1) with S(J) ≥ c D₀ (equivalently D₁ ≤ (1−c)D₀) up to errors vanishing through the ordered mesh/volume/bump limits. The defect identity (1) and completeness identity (2) are Lean-proved (HGateSeam) but supply no c. No Haar inversion, acceptance bound, h∨ formula, or gate scale closes it. No Millennium claim.
+
 ## 1 January 2027 · H and the physical Wilson three-return test
 
 [Implementation 2c190525](https://github.com/robmitchellengineering-hub/pacland/commit/2c190525925d45ad2f98425edf9b561a604a2eab) follows 7238d439. [Proof and replay](H-WILSON-GATES-JAN01.md). Checked Mac 306b8566, H f5d09969, upstream 319ecd52. The packet replay assignment below is unchanged.
