@@ -11,6 +11,14 @@ Every round must close a necessary hypothesis, establish a required connection, 
 
 Read the checkpoint below on every restart and after a context reset. Update it **in place** on the working branch. Keep proof details in the source files and the [paper plan](ONE-HIERARCHY-PAPER-PLAN-DEC29.md). Older handoffs are history. If a newer commit changes the position, check its actual statement and update this checkpoint first.
 
+## 1 January 2027 · Prime H cancellation in real Wilson moments
+
+[22626ece](https://github.com/robmitchellengineering-hub/pacland/commit/22626ece452bdf6fb1d917481c75ae526bd1ce5d) · [Proof, data and limits](PRIME-GATE-CANCELLATION-JAN01.md) · [Lean](openai/PrimeCancellation.lean). Sextant replay via `PYTHONPATH=src python3 -m pacland.sextant verify h-prime-wilson-filter`. The modular period alone fails. Positive inverse-pair filters from norms 5,13,17,29 kill real modes exactly. The written construction integrates polynomial link moments on each compact simple matrix image and transfers fixed calibrated smears with superpolynomially small normalized error, keeping the same denominator for all three lags. It uses group-dependent circles and a moment correction.
+
+**Exploit the signed sum before absolute values.** In the doubled transfer the two same-parity sectors vanish. For a common reflected preparation with returns R₀,R₁,R₂ and q=exp(−M)², the violation (R₁−R₂)−q(R₀−R₁) is Σ wᵢⱼ(yⱼ−xᵢ)(xᵢ−qyⱼ), where x,y are D-step eigenvalues and w≥0 includes the insertion and both empty arcs. Only qy<x<y contributes positively. Outside the interior strip [q+ε,1−ε] in x/y, the upper cost is ε(1−q)R₀. A bound on interior weight, or stronger use of the remaining negative terms, is still needed. Estimate B is open.
+
+Linux Lean 4.35 passed twelve filter, parity, normalization and sign results with [propext, Classical.choice, Quot.sound]. The finite replay killed ±1 through ±128 and reproduced 35 Haar moments and three normalized SU(2) ring covariances. No general-group kernel replay or native 4.32 update. Sextant's explicit status entries now distinguish calculation, proof and pending argument. The scoped status check passed. Full catalog verification hit a missing stim dependency in the unrelated Clifford test.
+
 ## 1 January 2027 · Tower count on the actual Wilson law
 
 [48348d23](https://github.com/robmitchellengineering-hub/pacland/commit/48348d237f814886873b2566c00a86c6b5fa3582) · [Proof and scope](WILSON-ANIMALS-JAN01.md) · [Lean](openai/WilsonAnimals.lean) · [Geometry check](check_wilson_animals.py)
