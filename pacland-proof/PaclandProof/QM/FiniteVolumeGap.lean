@@ -127,4 +127,54 @@ theorem half_mul_exp_add (x θ : ℝ) :
   rw [exp_I_add_exp_neg_I θ]
   ring
 
+
+open QM
+
+theorem exp_mul_cos_eq_besselI_series_complex (x θ : ℝ) :
+    (Real.exp (x * Real.cos θ) : ℂ) =
+      (besselI 0 x : ℂ) + 2 * (∑' n : ℕ, (besselI (n+1) x : ℂ) * (Real.cos ((n+1) * θ) : ℂ)) := by
+  let z : ℂ := Complex.exp ((θ : ℂ) * Complex.I)
+  have hz : z ≠ 0 := by dsimp [z]; exact Complex.exp_ne_zero _
+  have h := besselI_generating x z hz
+  have hz_inv : z⁻¹ = Complex.exp (-((θ : ℂ) * Complex.I)) := by
+    dsimp [z]
+    rw [Complex.exp_neg]
+  have harg : (x / 2 : ℂ) * (z + z⁻¹) = (x * Real.cos θ : ℂ) := by
+    rw [hz_inv]
+    dsimp [z]
+    exact half_mul_exp_add x θ
+  rw [harg] at h
+  rw [show (↑x : ℂ) * (↑(Real.cos θ) : ℂ) = ↑(x * Real.cos θ) by exact (Complex.ofReal_mul x (Real.cos θ)).symm] at h
+  rw [← Complex.ofReal_exp] at h
+  have hterm : ∀ n : ℕ, (besselI (n+1) x : ℂ) * (z ^ (n+1) + z⁻¹ ^ (n+1)) =
+      (besselI (n+1) x : ℂ) * (2 * (Real.cos ((n+1) * θ) : ℂ)) := by
+    intro n
+    have hshift : Complex.exp (((n+1 : ℕ) : ℂ) * (θ : ℂ) * Complex.I) + Complex.exp (-(((n+1 : ℕ) : ℂ) * (θ : ℂ) * Complex.I)) =
+        2 * (Real.cos ((n+1 : ℕ) * θ) : ℂ) := by
+      norm_cast
+      simpa [Complex.ofReal_mul] using exp_I_add_exp_neg_I ((n+1 : ℕ) * θ)
+    rw [show z ^ (n+1) = Complex.exp (((n+1 : ℕ) : ℂ) * (θ : ℂ) * Complex.I) by
+      dsimp [z]
+      rw [← Complex.exp_nat_mul]
+      ring]
+    rw [show z⁻¹ ^ (n+1) = Complex.exp (-(((n+1 : ℕ) : ℂ) * (θ : ℂ) * Complex.I)) by
+      rw [hz_inv]
+      rw [← Complex.exp_nat_mul]
+      ring]
+    rw [hshift]
+    simp [Nat.add_comm, mul_comm, mul_left_comm, mul_assoc]
+  have htsum : (∑' n : ℕ, (besselI (n+1) x : ℂ) * (z ^ (n+1) + z⁻¹ ^ (n+1))) =
+      ∑' n : ℕ, (besselI (n+1) x : ℂ) * (2 * (Real.cos ((n+1) * θ) : ℂ)) := by
+    apply tsum_congr
+    intro n
+    exact hterm n
+  rw [htsum] at h
+  rw [show (∑' n : ℕ, (besselI (n+1) x : ℂ) * (2 * (Real.cos ((n+1) * θ) : ℂ))) =
+      2 * (∑' n : ℕ, (besselI (n+1) x : ℂ) * (Real.cos ((n+1) * θ) : ℂ)) by
+    rw [← tsum_mul_left]
+    apply tsum_congr
+    intro n
+    ring] at h
+  exact h
+
 end QM
