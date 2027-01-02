@@ -26,4 +26,79 @@ def finiteVolumeContinuumJoin (β : ℝ) : Prop :=
   Filter.Tendsto (fun m : ℕ => finiteEigenvalue (m + 1) β) Filter.atTop
     (nhds (besselI 1 (2 * β) / besselI 0 (2 * β)))
 
+
+
+/-- Root-of-unity sum: `Σ_{j < m} exp(2πi·n·j/m) = m` if `m ∣ n`, else `0`. -/
+theorem sum_exp_two_pi_mul_I (m n : ℕ) :
+    (∑ j ∈ Finset.range m, Complex.exp (2 * Real.pi * Complex.I * ((n * j : ℕ) : ℂ) / (m : ℂ))) =
+      if m ∣ n then (m : ℂ) else 0 := by
+  by_cases hm0 : m = 0
+  · subst hm0; simp
+  by_cases hdiv : m ∣ n
+  · rcases hdiv with ⟨k, rfl⟩
+    have hterm : ∀ j ∈ Finset.range m, Complex.exp (2 * Real.pi * Complex.I * ((m * k * j : ℕ) : ℂ) / (m : ℂ)) = 1 := by
+      intro j hj
+      have hmmul : ((m * k * j : ℕ) : ℂ) / (m : ℂ) = ((k * j : ℕ) : ℂ) := by
+        rw [Nat.cast_mul, Nat.cast_mul, Nat.cast_mul]
+        field_simp [Nat.cast_ne_zero.mpr hm0]
+      rw [mul_div_assoc]
+      rw [hmmul]
+      rw [show 2 * Real.pi * Complex.I * ((k * j : ℕ) : ℂ) = ((k * j : ℕ) : ℂ) * (2 * Real.pi * Complex.I) by ring]
+      rw [Complex.exp_nat_mul]
+      simp [Complex.exp_two_pi_mul_I]
+    rw [Finset.sum_congr rfl (by intro j hj; exact hterm j hj)]
+    simp
+  · let ζ : ℂ := Complex.exp (2 * Real.pi * Complex.I * (n : ℂ) / (m : ℂ))
+    have hζ : ζ ≠ 1 := by
+      intro hζ1
+      have h := (Complex.exp_eq_one_iff).mp hζ1
+      rcases h with ⟨k, hk⟩
+      have h2pi_ne : (2 * Real.pi * Complex.I : ℂ) ≠ 0 := by
+        apply mul_ne_zero
+        · norm_num [Real.pi_ne_zero]
+        · exact Complex.I_ne_zero
+      have hnm : (n : ℂ) / (m : ℂ) = (k : ℂ) := by
+        rw [mul_div_assoc] at hk
+        rw [mul_comm (k : ℂ)] at hk
+        exact mul_left_cancel₀ h2pi_ne hk
+      have hn : (n : ℂ) = (k : ℂ) * (m : ℂ) := by
+        rw [div_eq_iff (Nat.cast_ne_zero.mpr hm0)] at hnm
+        simpa [mul_comm] using hnm
+      have hn' : (n : ℤ) = k * (m : ℤ) := by exact_mod_cast hn
+      have hk_nonneg : 0 ≤ k := by
+        have hm_pos : 0 < (m : ℤ) := by exact_mod_cast (Nat.pos_of_ne_zero hm0)
+        nlinarith [Int.natCast_nonneg n, hn', hm_pos]
+      refine hdiv ⟨k.toNat, ?_⟩
+      have hkm : ((k.toNat : ℤ) * (m : ℤ)) = k * (m : ℤ) := by rw [Int.toNat_of_nonneg hk_nonneg]
+      have hnm_nat : n = k.toNat * m := by
+        apply Int.ofNat.inj
+        calc
+          Int.ofNat n = k * (m : ℤ) := hn'
+          _ = (k.toNat : ℤ) * (m : ℤ) := hkm.symm
+          _ = Int.ofNat (k.toNat * m) := by simpa [Nat.cast_mul]
+      simpa [Nat.mul_comm] using hnm_nat
+    have hsum : ∑ j ∈ Finset.range m, ζ ^ j = (ζ ^ m - 1) / (ζ - 1) := geom_sum_eq hζ m
+    have hζm : ζ ^ m = 1 := by
+      rw [show ζ = Complex.exp (2 * Real.pi * Complex.I * (n : ℂ) / (m : ℂ)) by rfl]
+      rw [← Complex.exp_nat_mul]
+      rw [show (m : ℂ) * (2 * Real.pi * Complex.I * (n : ℂ) / (m : ℂ)) = (n : ℂ) * (2 * Real.pi * Complex.I) by
+        field_simp [Nat.cast_ne_zero.mpr hm0]]
+      rw [Complex.exp_nat_mul]
+      simp [Complex.exp_two_pi_mul_I]
+    have hzero : ∑ j ∈ Finset.range m, ζ ^ j = 0 := by
+      rw [hsum, hζm]
+      simp
+    have hfin : (∑ j ∈ Finset.range m, Complex.exp (2 * Real.pi * Complex.I * ((n * j : ℕ) : ℂ) / (m : ℂ))) = ∑ j ∈ Finset.range m, ζ ^ j := by
+      apply Finset.sum_congr rfl
+      intro j hj
+      rw [show ζ = Complex.exp (2 * Real.pi * Complex.I * (n : ℂ) / (m : ℂ)) by rfl]
+      rw [← Complex.exp_nat_mul]
+      congr 1
+      rw [Nat.cast_mul]
+      ring
+    rw [hfin]
+    rw [show (if m ∣ n then (m : ℂ) else 0) = 0 by simp [hdiv]]
+    exact hzero
+
+
 end QM
