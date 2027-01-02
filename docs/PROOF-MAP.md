@@ -1,5 +1,11 @@
 # The Yang–Mills proof — the connected map (consult this first, don't re-derive)
 
+## 2 January 2027 · Sparse physical cuts
+
+[Proof and physical proposal](https://github.com/robmitchellengineering-hub/pacland/blob/1be4c0003ef71eee536f090a7bf1c8a73863537d/research/yang-mills/SPARSE-PHYSICAL-CUTS-JAN02.md) at 1be4c000. Seven scalar Lean 4.35 reports use only propext, Classical.choice and Quot.sound. Sparse.sparse_ordered transports one late signed test per source through mesh then volume using reflection positivity inequalities. Choose common good periods before invoking constructed. The new input is a net loss of conditional variance across a physical slab, including the opposite boundary gain. A raw disjoint local score vanishes by integration by parts. Use the projected score of the boundary marginal. Missing are the actual uniform loss estimate, finite Wilson RP and smearing adapters, dense probe and spectral bridge to CommonPlant. B remains open, reg and h explicit. H control h-sparse-return is synthetic only.
+
+[H replay](https://github.com/robmitchellengineering-hub/pacland/commit/dbca9358934d85f7045678c4b0efa9c00aea2f06) passed 5050 exact comparisons. First soft violation at lag 21.
+
 ## 2 January 2027 · Native colored Wilson dissemination and cube transport
 
 [Linux Lean results and signed hole analysis](https://github.com/robmitchellengineering-hub/pacland/blob/34f8e3dfa9a158bbb1c3c7b5a5f27f82964d2db6/research/yang-mills/GLN-NATIVE-COLORED-JAN02.md) at 34f8e3df. Lean 4.35, 15 new axiom reports with only propext, Classical.choice and Quot.sound. The existing half-temperature public_moment remains separate. SiteMoment.colored_spread reuses spread via a maximum over deletion subsets. PublicMoment.public_colored proves the scaled mixed moment on wilsonLaw conditional on the cut Gram and two partition estimates. best_slab discharges translated axis/layer selection. plaquette_cube proves the five-face price inequality on actual public configurations. Cube.separate handles transverse sign/axis shell pairs as unordered tiles. Shell.count gives choose(f+b−1,b) by a deterministic frontier decoder. Replica.pair_energy needs the projection and angle inputs.
