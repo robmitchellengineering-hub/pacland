@@ -85,3 +85,25 @@ let Rdirect=0n;
 for(let i=0;i<n;i++)for(let j=0;j<n;j++)Rdirect+=f[i]*K2[i][j]*f[j]*K2[j][i];
 eq(R,Rdirect,"reflected trace-source");
 console.log({verdict:"PASS",gaugeOrbits:n,states:216,temporalPlaquetteChecks:entries,fourSlicePaths:n**4,characterChecks:charChecks,spatialTemporalNoncommuting:noncommute,positivePivots:n,Z4Numerator:Z4.toString(),R2Numerator:R.toString()});
+// Full periodic trace-bank R(t), t=0..4, and its normalized signed three-return
+// derivative, independent cyclic path accumulation and product-rule differentiation.
+const identity=mat().map((row,i)=>row.map((_,j)=>i===j?1n:0n));
+const powers=[identity,K,K2,K3,K4], slopes=[mat(),dK2];
+for(let t=2;t<=4;t++)slopes[t]=add(mm(slopes[t-1],K),mm(powers[t-1],dK2));
+const Rn=[],Rd=[],RnDirect=Array(5).fill(0n),RdDirect=Array(5).fill(0n);
+for(let t=0;t<=4;t++){
+ Rn[t]=trace(mm(mm(mm(F,powers[t]),F),powers[4-t]));
+ Rd[t]=trace(add(mm(mm(mm(F,slopes[t]),F),powers[4-t]),mm(mm(mm(F,powers[t]),F),slopes[4-t])));
+}
+for(let i=0;i<n;i++)for(let j=0;j<n;j++)for(let k=0;k<n;k++)for(let l=0;l<n;l++){
+ const w=K[i][j]*K[j][k]*K[k][l]*K[l][i];
+ const dw=dK2[i][j]*K[j][k]*K[k][l]*K[l][i]+K[i][j]*dK2[j][k]*K[k][l]*K[l][i]+K[i][j]*K[j][k]*dK2[k][l]*K[l][i]+K[i][j]*K[j][k]*K[k][l]*dK2[l][i];
+ const path=[i,j,k,l,i];for(let t=0;t<=4;t++){const a=f[i]*f[path[t]];RnDirect[t]+=a*w;RdDirect[t]+=a*dw;}
+}
+for(let t=0;t<=4;t++){eq(Rn[t],RnDirect[t],"trace bank all lags");eq(Rd[t],RdDirect[t],"trace bank derivative all lags");}
+const signed=3n*Rn[0]-7n*Rn[1]+4n*Rn[2]; // q=3/4; 4 times signed residual
+const signedD=3n*Rd[0]-7n*Rd[1]+4n*Rd[2];
+const boundNum=signedD*Z4-signed*trace(product); // 8 Z^2 times log-z derivative of signed normalized residual
+const direct=(3n*RdDirect[0]-7n*RdDirect[1]+4n*RdDirect[2])*Z4-(3n*RnDirect[0]-7n*RnDirect[1]+4n*RnDirect[2])*(4n*D4);
+eq(boundNum,direct,"normalized signed endpoint derivative");
+console.log({signedResidualNumerator:signed.toString(),signedDerivativeNumerator:boundNum.toString(),traceBankChecks:10,normalizedSignedDerivative:"PASS"});
