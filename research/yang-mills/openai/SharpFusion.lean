@@ -119,4 +119,17 @@ theorem norm_id_add_le_one_add {E : Type*} [NormedAddCommGroup E] [NormedSpace �
     ‖ContinuousLinearMap.id ℂ E + R‖ ≤ ‖ContinuousLinearMap.id ℂ E‖ + ‖R‖ := norm_add_le _ _
     _ = 1 + ‖R‖ := by rw [ContinuousLinearMap.norm_id]
 
+/-- The "A A*" C*-identity: `‖A ∘SL A†‖ = ‖A‖²` (mathlib has the "A† A" form via
+`norm_adjoint_comp_self`; this is the transpose). Together they give
+`‖P+Q‖ = ‖T*T‖ = ‖T‖² = ‖TT*‖`. -/
+theorem norm_comp_adjoint_eq {E F : Type*} [NormedAddCommGroup E] [NormedAddCommGroup F]
+    [InnerProductSpace ℂ E] [InnerProductSpace ℂ F] [CompleteSpace E] [CompleteSpace F]
+    (A : E →L[ℂ] F) :
+    ‖A ∘SL ContinuousLinearMap.adjoint A‖ = ‖A‖ ^ 2 := by
+  have h := ContinuousLinearMap.norm_adjoint_comp_self (ContinuousLinearMap.adjoint A)
+  rw [ContinuousLinearMap.adjoint_adjoint] at h
+  have hnorm : ‖ContinuousLinearMap.adjoint A‖ = ‖A‖ := ContinuousLinearMap.adjoint.norm_map' A
+  rw [hnorm] at h
+  simpa [pow_two] using h
+
 end YangMills.Pacland.WilsonAnimals
