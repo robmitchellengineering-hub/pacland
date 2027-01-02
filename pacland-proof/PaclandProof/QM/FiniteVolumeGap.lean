@@ -633,4 +633,20 @@ theorem ratio_error_le (I₀ I₁ t₀ t₁ : ℝ) (hI₀ : 0 < I₀) (hI₁ : 0
     _ = (t₁ + (I₁ / I₀) * t₀) / I₀ := by
             field_simp [hI₀.ne']
 
+
+open QM
+
+theorem sum_exp_cos_eq_besselI0 (m : ℕ) (β : ℝ) :
+    (∑ j ∈ Finset.range m, Real.exp (2 * β * Real.cos (2 * Real.pi * (j : ℝ) / (m : ℝ)))) =
+      (m : ℝ) * besselI 0 (2 * β) + 2 * (m : ℝ) * (∑' n : ℕ, besselI (n+1) (2 * β) * (if m ∣ (n+1) then 1 else 0)) := by
+  apply Complex.ofReal_inj.mp
+  change (algebraMap ℝ ℂ) (∑ j ∈ Finset.range m, Real.exp (2 * β * Real.cos (2 * Real.pi * (j : ℝ) / (m : ℝ)))) =
+      (algebraMap ℝ ℂ) ((m : ℝ) * besselI 0 (2 * β) + 2 * (m : ℝ) * (∑' n : ℕ, besselI (n+1) (2 * β) * (if m ∣ (n+1) then 1 else 0)))
+  rw [map_sum (algebraMap ℝ ℂ) (fun j : ℕ => Real.exp (2 * β * Real.cos (2 * Real.pi * (j : ℝ) / (m : ℝ)))) (Finset.range m)]
+  change (∑ j ∈ Finset.range m, (Real.exp (2 * β * Real.cos (2 * Real.pi * (j : ℝ) / (m : ℝ))) : ℂ)) =
+      (algebraMap ℝ ℂ) ((m : ℝ) * besselI 0 (2 * β) + 2 * (m : ℝ) * (∑' n : ℕ, besselI (n+1) (2 * β) * (if m ∣ (n+1) then 1 else 0)))
+  rw [sum_exp_cos_eq_besselI0_complex m β]
+  push_cast
+  norm_num
+
 end QM
