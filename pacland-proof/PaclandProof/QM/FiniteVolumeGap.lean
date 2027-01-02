@@ -690,4 +690,43 @@ theorem besselI_antitone_order {a b : ℕ} {x : ℝ} (hx : 0 ≤ x) (hx2 : x ≤
             div_le_div_of_nonneg_left (pow_nonneg hx2' _) (by positivity) hden
   · exact besselI_summable_of_nonneg a hx
 
+
+open QM
+
+theorem tsum_tail_shift (m : ℕ) (f : ℕ → ℝ) (hf : Summable f) (hfn : ∀ n, 0 ≤ f n) (hm : 1 ≤ m) :
+    (∑' n : ℕ, f (n + 1) * (if m ≤ (n+1) then 1 else 0)) = ∑' n : ℕ, f (n + m) := by
+  let g : ℕ → ℝ := fun n => f (n + 1) * (if m ≤ (n+1) then 1 else 0)
+  have hg : Summable g := by
+    refine Summable.of_nonneg_of_le (f := fun n => f (n + 1)) ?_ ?_ ?_
+    · intro n; dsimp [g]; exact mul_nonneg (hfn (n+1)) (by positivity)
+    · intro n; dsimp [g]
+      have hle : (if m ≤ (n+1) then 1 else 0) ≤ (1 : ℝ) := by by_cases h : m ≤ (n+1) <;> simp [h]
+      simpa using (mul_le_mul_of_nonneg_left hle (hfn (n+1)))
+    · exact (summable_nat_add_iff (f := f) 1).mpr hf
+  have hg_zero : ∀ i ∈ Finset.range (m - 1), g i = 0 := by
+    intro i hi
+    dsimp [g]
+    have hilt : i < m - 1 := Finset.mem_range.mp hi
+    have hlt : i + 1 < m := by omega
+    simp [show ¬ m ≤ i + 1 by omega]
+  have hzero : ∑ i ∈ Finset.range (m - 1), g i = 0 := Finset.sum_eq_zero (fun i hi => hg_zero i hi)
+  have hshift : (∑' k : ℕ, g (k + (m - 1))) = ∑' n : ℕ, g n := by
+    have hfull : HasSum g (∑' n : ℕ, g n) := hg.hasSum
+    have hshift' : HasSum (fun k : ℕ => g (k + (m - 1))) (∑' n : ℕ, g n) := by
+      rw [hasSum_nat_add_iff (m - 1)]
+      simpa [hzero] using hfull
+    exact hshift'.tsum_eq
+  have hg_shift : ∀ k, g (k + (m - 1)) = f (m + k) := by
+    intro k
+    dsimp [g]
+    have hk : (k + (m - 1)) + 1 = m + k := by omega
+    rw [hk]
+    have hmk : m ≤ m + k := by omega
+    simp [hmk]
+  calc
+    (∑' n : ℕ, f (n + 1) * (if m ≤ (n+1) then 1 else 0)) = ∑' n : ℕ, g n := by simp [g]
+    _ = ∑' k : ℕ, g (k + (m - 1)) := by rw [hshift]
+    _ = ∑' k : ℕ, f (m + k) := by exact tsum_congr hg_shift
+    _ = ∑' n : ℕ, f (n + m) := by exact tsum_congr (fun k => by rw [Nat.add_comm])
+
 end QM
