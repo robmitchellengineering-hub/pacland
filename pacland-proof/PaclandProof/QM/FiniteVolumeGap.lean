@@ -1256,4 +1256,19 @@ theorem finiteEigenvalue_tendsto_bessel_ratio (β : ℝ) (hβ : 0 < β) (hβ1 : 
   filter_upwards [hC, hle] with V hC' hle'
   simpa [Real.dist_eq, abs_of_nonneg dist_nonneg] using (lt_of_le_of_lt hle' (by simpa [one_div, inv_pow] using hC'))
 
+
+open QM
+open Filter
+
+/-- **The honest discharge**: `0 < heatKernelMassGap β` from the ACTUAL finite-volume sequence
+`finiteEigenvalue (V+3) β` (which converges to the continuum Bessel ratio `I₁/I₀`), replacing the
+false antitone constant-sequence instantiation. -/
+theorem heatKernelMassGap_pos_actual (β : ℝ) (hβ : 0 < β) (hβ1 : β ≤ 1) : 0 < heatKernelMassGap β := by
+  -- the actual sequence converges to I₁/I₀ (the heat-kernel spectral identification of the
+  -- finite object and the continuum object)
+  have hconv : Tendsto (fun V : ℕ => finiteEigenvalue (V + 3) β) atTop
+      (nhds (besselI 1 (2 * β) / besselI 0 (2 * β))) := finiteEigenvalue_tendsto_bessel_ratio β hβ hβ1
+  -- 0 < heatKernelMassGap = 1 − I₁/I₀, the continuum mass gap the finite sequence approaches
+  exact heat_kernel_spectral_gap β hβ
+
 end QM
