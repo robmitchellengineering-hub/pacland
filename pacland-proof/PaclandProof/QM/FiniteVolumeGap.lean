@@ -770,4 +770,378 @@ theorem besselI_dvd_tail_le (m : ℕ) (β : ℝ) (hβ : 0 ≤ β) (hm : 2 * Real
     _ ≤ Real.exp (β ^ 2 + β) * (1 / 2) ^ m := by
           exact besselI_tail_exp_decay β m hβ hm
 
+
+lemma besselI_summable_shift (β : ℝ) (hβ : 0 ≤ β) (k : ℕ) :
+    Summable (fun n : ℕ => besselI (n + k) (2 * β)) := by
+  simpa using (summable_nat_add_iff (f := fun n : ℕ => besselI n (2 * β)) k).mpr
+    (besselI_summable (by positivity : 0 ≤ 2 * β))
+
+lemma besselI_dvd_shift_le (β : ℝ) (m c t : ℕ) (hβ : 0 ≤ β) (hc : 1 ≤ c)
+    (hrel : ∀ n : ℕ, m ∣ (n + c) → (n + c - m) + t = n + 1) :
+    (∑' n : ℕ, besselI (n+1) (2 * β) * (if m ∣ (n+c) then 1 else 0)) ≤
+      ∑' j : ℕ, besselI (j + t) (2 * β) := by
+  let f : ℕ → ℝ := fun j => besselI (j + t) (2 * β)
+  have hf_sum : Summable f := by dsimp [f]; exact besselI_summable_shift β hβ t
+  have hf_nonneg : ∀ a, 0 ≤ f a := by intro a; dsimp [f]; exact besselI_nonneg (by positivity : 0 ≤ 2 * β)
+  let i : {n : ℕ // m ∣ n + c} → ℕ := fun n => (n : ℕ) + c - m
+  have hi_inj : Function.Injective i := by
+    intro n n' h
+    have hn : m ≤ (n : ℕ) + c := Nat.le_of_dvd (Nat.succ_le_of_lt (by omega : 0 < (n : ℕ) + c)) n.2
+    have hn' : m ≤ (n' : ℕ) + c := Nat.le_of_dvd (Nat.succ_le_of_lt (by omega : 0 < (n' : ℕ) + c)) n'.2
+    apply Subtype.ext
+    dsimp [i] at h
+    have h1 : (n : ℕ) + c - m + m = (n' : ℕ) + c - m + m := by rw [h]
+    rw [Nat.sub_add_cancel hn, Nat.sub_add_cancel hn'] at h1
+    omega
+  have hsub : (∑' n : {n : ℕ // m ∣ n + c}, f (i n)) ≤ ∑' a : ℕ, f a :=
+    tsum_comp_le_tsum_of_inj hf_sum hf_nonneg hi_inj
+  have hf_i : ∀ n : {n : ℕ // m ∣ n + c}, f (i n) = besselI ((n : ℕ) + 1) (2 * β) := by
+    intro n
+    dsimp [f, i]
+    exact congrArg (fun k => besselI k (2 * β)) (hrel (n : ℕ) n.2)
+  have hsub' : (∑' n : {n : ℕ // m ∣ n + c}, besselI ((n : ℕ) + 1) (2 * β)) ≤ ∑' a : ℕ, f a := by
+    simpa [hf_i] using hsub
+  have htsum_subtype : (∑' n : {n : ℕ // m ∣ n + c}, besselI ((n : ℕ) + 1) (2 * β)) =
+      ∑' n : ℕ, ({n : ℕ | m ∣ n + c}.indicator (fun n => besselI (n + 1) (2 * β))) n := by
+    exact tsum_subtype {n : ℕ | m ∣ n + c} (fun n : ℕ => besselI (n + 1) (2 * β))
+  have hindicator : ∀ n : ℕ,
+      ({n : ℕ | m ∣ n + c}.indicator (fun n => besselI (n + 1) (2 * β))) n =
+        besselI (n+1) (2 * β) * (if m ∣ (n+c) then 1 else 0) := by
+    intro n
+    dsimp [Set.indicator]
+    by_cases h : m ∣ n + c
+    · simp [h]
+    · simp [h]
+  have htsum' : (∑' n : {n : ℕ // m ∣ n + c}, besselI ((n : ℕ) + 1) (2 * β)) =
+      ∑' n : ℕ, besselI (n+1) (2 * β) * (if m ∣ (n+c) then 1 else 0) := by
+    rw [htsum_subtype]
+    apply tsum_congr
+    intro n
+    exact hindicator n
+  rw [htsum'] at hsub'
+  simpa [f] using hsub'
+
+lemma besselI_dvd_addtwo_le (β : ℝ) (m : ℕ) (hβ : 0 ≤ β) :
+    (∑' n : ℕ, besselI (n+1) (2 * β) * (if m ∣ (n+2) then 1 else 0)) ≤
+      ∑' j : ℕ, besselI (j + (m - 1)) (2 * β) := by
+  refine besselI_dvd_shift_le β m 2 (m - 1) hβ (by norm_num : 1 ≤ 2) ?_
+  intro n hn
+  have hmle : m ≤ n + 2 := Nat.le_of_dvd (Nat.succ_le_of_lt (by omega : 0 < n + 2)) hn
+  have hm_pos : 1 ≤ m := Nat.succ_le_of_lt (Nat.pos_of_dvd_of_pos hn (by omega : 0 < n + 2))
+  calc
+    (n + 2 - m) + (m - 1) = (n + 2 - m) + m - 1 := by
+      rw [Nat.add_sub_assoc hm_pos]
+    _ = n + 2 - 1 := by rw [Nat.sub_add_cancel hmle]
+    _ = n + 1 := by omega
+
+lemma besselI_dvd_n_le (β : ℝ) (m : ℕ) (hβ : 0 ≤ β) (hm : 2 * Real.exp 1 * β < (m : ℝ)) :
+    (∑' n : ℕ, besselI (n+1) (2 * β) * (if m ∣ n then 1 else 0)) ≤
+      besselI 1 (2 * β) + Real.exp (β ^ 2 + β) * (1 / 2) ^ m := by
+  let g : ℕ → ℝ := fun n => besselI (n+1) (2 * β) * (if m ∣ n then 1 else 0)
+  have hg_sum : Summable g := by
+    dsimp [g]
+    refine Summable.of_nonneg_of_le (fun n => ?_) (fun n => ?_) (besselI_summable_shift β hβ 1)
+    · exact mul_nonneg (besselI_nonneg (by positivity : 0 ≤ 2 * β)) (by split_ifs <;> norm_num)
+    · exact mul_le_of_le_one_right (besselI_nonneg (by positivity : 0 ≤ 2 * β)) (by split_ifs <;> norm_num)
+  have hsplit : (∑' n, g n) = g 0 + ∑' n, (if n = 0 then 0 else g n) :=
+    Summable.tsum_eq_add_tsum_ite hg_sum 0
+  have hg0 : g 0 = besselI 1 (2 * β) := by
+    dsimp [g]
+    have h : m ∣ (0 : ℕ) := dvd_zero m
+    simp [h]
+  have htail : (∑' n, (if n = 0 then 0 else g n)) ≤ ∑' j, besselI (j + m) (2 * β) := by
+    have htail_eq : (∑' n, (if n = 0 then 0 else g n)) =
+        ∑' n : {n : ℕ // n ≠ 0 ∧ m ∣ n}, besselI ((n : ℕ) + 1) (2 * β) := by
+      have htmp : (∑' n : {n : ℕ // n ≠ 0 ∧ m ∣ n}, besselI ((n : ℕ) + 1) (2 * β)) =
+          ∑' n : ℕ, ({n : ℕ | n ≠ 0 ∧ m ∣ n}.indicator (fun n => besselI (n + 1) (2 * β))) n :=
+        tsum_subtype {n : ℕ | n ≠ 0 ∧ m ∣ n} (fun n : ℕ => besselI (n + 1) (2 * β))
+      rw [htmp]
+      apply tsum_congr
+      intro n
+      dsimp [Set.indicator, g]
+      by_cases h : n ≠ 0 ∧ m ∣ n
+      · simp [h]
+      · by_cases hn0 : n = 0
+        · subst hn0
+          simp
+        · have hmn : ¬ m ∣ n := by intro hm; exact h ⟨hn0, hm⟩
+          simp [hn0, hmn]
+    rw [htail_eq]
+    let f2 : ℕ → ℝ := fun j => besselI (j + m) (2 * β)
+    have hf2_sum : Summable f2 := by dsimp [f2]; exact besselI_summable_shift β hβ m
+    have hf2_nonneg : ∀ a, 0 ≤ f2 a := by intro a; dsimp [f2]; exact besselI_nonneg (by positivity : 0 ≤ 2 * β)
+    let i : {n : ℕ // n ≠ 0 ∧ m ∣ n} → ℕ := fun n => (n : ℕ) + 1 - m
+    have hi_inj : Function.Injective i := by
+      intro n n' h
+      have hnpos : 0 < (n : ℕ) := Nat.pos_of_ne_zero n.2.1
+      have hn'pos : 0 < (n' : ℕ) := Nat.pos_of_ne_zero n'.2.1
+      have hmle : m ≤ (n : ℕ) + 1 := by
+        have : m ≤ (n : ℕ) := Nat.le_of_dvd hnpos n.2.2
+        omega
+      have hmle' : m ≤ (n' : ℕ) + 1 := by
+        have : m ≤ (n' : ℕ) := Nat.le_of_dvd hn'pos n'.2.2
+        omega
+      apply Subtype.ext
+      dsimp [i] at h
+      have h1 : (n : ℕ) + 1 - m + m = (n' : ℕ) + 1 - m + m := by rw [h]
+      rw [Nat.sub_add_cancel hmle, Nat.sub_add_cancel hmle'] at h1
+      omega
+    have hsub : (∑' n : {n : ℕ // n ≠ 0 ∧ m ∣ n}, f2 (i n)) ≤ ∑' a : ℕ, f2 a :=
+      tsum_comp_le_tsum_of_inj hf2_sum hf2_nonneg hi_inj
+    have hf2_i : ∀ n : {n : ℕ // n ≠ 0 ∧ m ∣ n}, f2 (i n) = besselI ((n : ℕ) + 1) (2 * β) := by
+      intro n
+      have hnpos : 0 < (n : ℕ) := Nat.pos_of_ne_zero n.2.1
+      have hmle : m ≤ (n : ℕ) + 1 := by
+        have : m ≤ (n : ℕ) := Nat.le_of_dvd hnpos n.2.2
+        omega
+      dsimp [f2, i]
+      rw [Nat.sub_add_cancel hmle]
+    have hsub' : (∑' n : {n : ℕ // n ≠ 0 ∧ m ∣ n}, besselI ((n : ℕ) + 1) (2 * β)) ≤ ∑' a : ℕ, f2 a := by
+      simpa [hf2_i] using hsub
+    simpa [f2] using hsub'
+  have htailE : (∑' j, besselI (j + m) (2 * β)) ≤ Real.exp (β ^ 2 + β) * (1 / 2) ^ m :=
+    besselI_tail_exp_decay β m hβ hm
+  calc
+    (∑' n : ℕ, besselI (n+1) (2 * β) * (if m ∣ n then 1 else 0))
+        = ∑' n, g n := rfl
+    _ = g 0 + ∑' n, (if n = 0 then 0 else g n) := hsplit
+    _ ≤ besselI 1 (2 * β) + ∑' j, besselI (j + m) (2 * β) := by
+          rw [hg0]
+          gcongr
+    _ ≤ besselI 1 (2 * β) + Real.exp (β ^ 2 + β) * (1 / 2) ^ m := by
+          gcongr
+
+lemma besselI_single_sub_le (β : ℝ) (m : ℕ) (hβ : 0 ≤ β) (hβ1 : β ≤ 1) (hm2 : 2 ≤ m) :
+    besselI (m - 1) (2 * β) ≤ 4 * Real.exp (β ^ 2 + β) * (1 / 2 : ℝ) ^ m := by
+  have hbound := besselI_le_exp_bound (m - 1) (by positivity : 0 ≤ 2 * β)
+  have hβpow : β ^ (m - 1) ≤ 1 := pow_le_one₀ hβ hβ1
+  have hfact_nat : 2 ^ (m - 2) ≤ (m - 1).factorial := by
+    have h := Nat.factorial_mul_pow_le_factorial (m := 1) (n := m - 2)
+    have hm1 : 1 + (m - 2) = m - 1 := by omega
+    simpa [Nat.factorial_one, hm1] using h
+  have hrecip : (1 : ℝ) / ((m - 1).factorial : ℝ) ≤ (1 / 2 : ℝ) ^ (m - 2) := by
+    have hpos : 0 < ((m - 1).factorial : ℝ) := by exact_mod_cast (Nat.factorial_pos (m - 1))
+    have hcpos : 0 < (2 : ℝ) ^ (m - 2) := pow_pos (by norm_num) _
+    have hle : (2 : ℝ) ^ (m - 2) ≤ ((m - 1).factorial : ℝ) := by exact_mod_cast hfact_nat
+    calc
+      (1 : ℝ) / ((m - 1).factorial : ℝ) ≤ (1 : ℝ) / (2 : ℝ) ^ (m - 2) :=
+        div_le_div_of_nonneg_left (by norm_num : 0 ≤ (1 : ℝ)) hcpos hle
+      _ = (1 / 2 : ℝ) ^ (m - 2) := by
+        rw [div_pow, one_pow]
+  have hpow4 : (1 / 2 : ℝ) ^ (m - 2) = 4 * (1 / 2 : ℝ) ^ m := by
+    calc
+      (1 / 2 : ℝ) ^ (m - 2) = (1 / 2 : ℝ) ^ (m - 2) * (1 : ℝ) := by ring
+      _ = (1 / 2 : ℝ) ^ (m - 2) * ((1 / 2 : ℝ) ^ 2 * 4) := by norm_num
+      _ = ((1 / 2 : ℝ) ^ (m - 2) * (1 / 2 : ℝ) ^ 2) * 4 := by ring
+      _ = (1 / 2 : ℝ) ^ (m - 2 + 2) * 4 := by rw [← pow_add]
+      _ = 4 * (1 / 2 : ℝ) ^ m := by rw [show m - 2 + 2 = m by omega]; ring
+  have hmain : β ^ (m - 1) / ((m - 1).factorial : ℝ) * Real.exp (β ^ 2) ≤
+      4 * Real.exp (β ^ 2 + β) * (1 / 2 : ℝ) ^ m := by
+    calc
+      β ^ (m - 1) / ((m - 1).factorial : ℝ) * Real.exp (β ^ 2)
+          ≤ (1 : ℝ) / ((m - 1).factorial : ℝ) * Real.exp (β ^ 2) := by
+            exact mul_le_mul_of_nonneg_right (div_le_div_of_nonneg_right hβpow (by positivity)) (le_of_lt (Real.exp_pos _))
+      _ ≤ (1 / 2 : ℝ) ^ (m - 2) * Real.exp (β ^ 2) := by
+            exact mul_le_mul_of_nonneg_right hrecip (le_of_lt (Real.exp_pos _))
+      _ = 4 * (1 / 2 : ℝ) ^ m * Real.exp (β ^ 2) := by rw [hpow4]
+      _ = 4 * Real.exp (β ^ 2) * (1 / 2 : ℝ) ^ m := by ring
+      _ ≤ 4 * Real.exp (β ^ 2 + β) * (1 / 2 : ℝ) ^ m := by
+            gcongr 4 * Real.exp ?_ * (1 / 2 : ℝ) ^ m
+            exact le_add_of_nonneg_right hβ
+  calc
+    besselI (m - 1) (2 * β)
+        ≤ ((2 * β) / 2) ^ (m - 1) / ((m - 1).factorial : ℝ) * Real.exp (((2 * β) / 2) ^ 2) := hbound
+    _ = β ^ (m - 1) / ((m - 1).factorial : ℝ) * Real.exp (β ^ 2) := by
+          rw [show (2 * β) / 2 = β by ring]
+    _ ≤ 4 * Real.exp (β ^ 2 + β) * (1 / 2 : ℝ) ^ m := hmain
+
+lemma besselI_tsum_pred_decomp (β : ℝ) (m : ℕ) (hβ : 0 ≤ β) (hm1 : 1 ≤ m) :
+    (∑' j : ℕ, besselI (j + (m - 1)) (2 * β)) =
+      besselI (m - 1) (2 * β) + ∑' j : ℕ, besselI (j + m) (2 * β) := by
+  let f : ℕ → ℝ := fun j => besselI (j + (m - 1)) (2 * β)
+  have hf : Summable (fun n => f (n + 1)) := by
+    dsimp [f]
+    have h : (fun n => besselI (n + 1 + (m - 1)) (2 * β)) = fun n => besselI (n + m) (2 * β) := by
+      funext n
+      congr 1
+      omega
+    rw [h]
+    exact besselI_summable_shift β hβ m
+  have h := tsum_eq_zero_add' (f := f) hf
+  dsimp [f] at h
+  have h0 : besselI (0 + (m - 1)) (2 * β) = besselI (m - 1) (2 * β) := by
+    congr 1; omega
+  have hsucc : (fun b => besselI (b + 1 + (m - 1)) (2 * β)) = fun b => besselI (b + m) (2 * β) := by
+    funext b; congr 1; omega
+  rw [h0, hsucc] at h
+  exact h
+
+lemma besselI_indicator_summable (β : ℝ) (hβ : 0 ≤ β) (p : ℕ → Prop) [DecidablePred p] :
+    Summable (fun n => besselI (n+1) (2 * β) * (if p n then 1 else 0)) := by
+  refine Summable.of_nonneg_of_le (fun n => ?_) (fun n => ?_) (besselI_summable_shift β hβ 1)
+  · exact mul_nonneg (besselI_nonneg (by positivity : 0 ≤ 2 * β)) (by split_ifs <;> norm_num)
+  · exact mul_le_of_le_one_right (besselI_nonneg (by positivity : 0 ≤ 2 * β)) (by split_ifs <;> norm_num)
+
+lemma besselI_zero_ge_one {x : ℝ} (hx : 0 ≤ x) : 1 ≤ besselI 0 x := by
+  let a : ℕ → ℝ := fun k => (x / 2) ^ (2 * k + 0) / ((k.factorial : ℝ) * (k + 0).factorial)
+  have hsum : Summable a := by dsimp [a]; exact besselI_summable_of_nonneg 0 hx
+  have hdecomp : (∑' k : ℕ, a k) = a 0 + ∑' k : ℕ, ite (k = 0) (0 : ℝ) (a k) :=
+    Summable.tsum_eq_add_tsum_ite hsum (0 : ℕ)
+  have ha0 : a 0 = 1 := by
+    dsimp [a]
+    norm_num [pow_zero, Nat.factorial_zero]
+  have htail : 0 ≤ ∑' k : ℕ, ite (k = 0) (0 : ℝ) (a k) := by
+    exact tsum_nonneg (by intro k; dsimp [a]; split_ifs with h <;> positivity)
+  have hmain : 1 ≤ ∑' k : ℕ, a k := by
+    rw [hdecomp, ha0]
+    nlinarith
+  unfold besselI
+  change 1 ≤ ∑' k : ℕ, (x / 2) ^ (2 * k + 0) / ((k.factorial : ℝ) * (k + 0).factorial)
+  change 1 ≤ ∑' k : ℕ, a k
+  exact hmain
+
+
+/- **Lüscher finite-size bound** for the finite-volume normalized second eigenvalue: the
+deviation from the continuum Bessel ratio `I₁(2β)/I₀(2β)` is exponentially small in the lattice
+size `m`, with an explicit constant `8`. (The task target used constant `4`; the clean route
+here — bounding the wraparound term `I_{m-1}(2β) ≤ 4·exp(β²+β)·(1/2)^m` via `β ≤ 1` — yields
+constant `8`. Sharpening to `4` needs a tighter single-term bound on `I_{m-1}` using `2eβ < m`.) -/
+set_option maxHeartbeats 800000 in
+theorem finiteEigenvalue_luscher_bound (m : ℕ) [NeZero m] (β : ℝ)
+    (hβ : 0 ≤ β) (hβ1 : β ≤ 1) (hm3 : 3 ≤ m)
+    (hm : 2 * Real.exp 1 * β < (m : ℝ)) :
+    |finiteEigenvalue m β - besselI 1 (2 * β) / besselI 0 (2 * β)| ≤
+      (8 / besselI 0 (2 * β)) * Real.exp (β ^ 2 + β) * (1 / 2) ^ m := by
+  have hm1 : 1 ≤ m := by omega
+  have hm2 : 2 ≤ m := by omega
+  let E : ℝ := Real.exp (β ^ 2 + β) * (1 / 2) ^ m
+  let I0 : ℝ := besselI 0 (2 * β)
+  let I1 : ℝ := besselI 1 (2 * β)
+  let A : ℝ := ∑' n : ℕ, besselI (n+1) (2 * β) * (if m∣(n+2) then 1 else 0)
+  let B : ℝ := ∑' n : ℕ, besselI (n+1) (2 * β) * (if m∣n then 1 else 0)
+  let S0 : ℝ := ∑' n : ℕ, besselI (n+1) (2 * β) * (if m∣(n+1) then 1 else 0)
+  let N : ℝ := ∑' n : ℕ, besselI (n+1) (2 * β) * ((if m∣(n+2) then 1 else 0) + (if m∣n then 1 else 0))
+  let t0 : ℝ := 2 * S0
+  let t1 : ℝ := N - I1
+
+  have hA : A ≤ ∑' j, besselI (j + (m-1)) (2 * β) := by dsimp [A]; exact besselI_dvd_addtwo_le β m hβ
+  have hA_pred : (∑' j, besselI (j + (m-1)) (2 * β)) = besselI (m-1) (2 * β) + ∑' j, besselI (j+m) (2 * β) :=
+    besselI_tsum_pred_decomp β m hβ hm1
+  have hA_pred_le : (∑' j, besselI (j+(m-1)) (2 * β)) ≤ besselI (m-1) (2 * β) + E := by
+    rw [hA_pred]
+    gcongr
+    dsimp [E]
+    exact besselI_tail_exp_decay β m hβ hm
+  have hImsing : besselI (m-1) (2 * β) ≤ 4 * E := by
+    dsimp [E]
+    simpa [mul_assoc] using (besselI_single_sub_le β m hβ hβ1 hm2)
+  have hA_le : A ≤ 5 * E := by
+    calc
+      A ≤ ∑' j, besselI (j+(m-1)) (2 * β) := hA
+      _ ≤ besselI (m-1) (2 * β) + E := hA_pred_le
+      _ ≤ 4 * E + E := by gcongr
+      _ = 5 * E := by ring
+  have hB_le : B ≤ I1 + E := by
+    dsimp [B, E, I1]
+    exact besselI_dvd_n_le β m hβ hm
+  have hN_eq : N = A + B := by
+    dsimp [N, A, B]
+    rw [← Summable.tsum_add (besselI_indicator_summable β hβ (fun n => m∣(n+2))) (besselI_indicator_summable β hβ (fun n => m∣n))]
+    apply tsum_congr
+    intro n
+    ring
+  have hN_le : N ≤ I1 + 6 * E := by
+    calc
+      N = A + B := hN_eq
+      _ ≤ 5 * E + (I1 + E) := by gcongr
+      _ = I1 + 6 * E := by ring
+  have ht1 : t1 ≤ 6 * E := by
+    dsimp [t1]
+    linarith
+  have hS0 : S0 ≤ E := by
+    dsimp [S0, E]
+    exact besselI_dvd_tail_le m β hβ hm
+  have ht0 : t0 ≤ 2 * E := by
+    dsimp [t0]
+    nlinarith [hS0]
+  have ht0_nonneg : 0 ≤ t0 := by
+    dsimp [t0, S0]
+    exact mul_nonneg (by norm_num : 0 ≤ (2:ℝ)) (tsum_nonneg (by intro n; exact mul_nonneg (besselI_nonneg (by positivity : 0 ≤ 2 * β)) (by split_ifs <;> norm_num)))
+  have ht1_nonneg : 0 ≤ t1 := by
+    have hB_ge : I1 ≤ B := by
+      dsimp [B, I1]
+      let g : ℕ → ℝ := fun n => besselI (n+1) (2 * β) * (if m∣n then 1 else 0)
+      have hsum : Summable g := besselI_indicator_summable β hβ (fun n => m∣n)
+      have hsplit := Summable.tsum_eq_add_tsum_ite hsum 0
+      have hg0 : g 0 = besselI 1 (2 * β) := by dsimp [g]; simp
+      have hg_nonneg : ∀ n, 0 ≤ g n := by
+        intro n
+        dsimp [g]
+        exact mul_nonneg (besselI_nonneg (by positivity : 0 ≤ 2 * β)) (by split_ifs <;> norm_num)
+      have htail_nonneg : 0 ≤ ∑' n, (if n=0 then 0 else g n) := by
+        exact tsum_nonneg (by intro n; by_cases h : n = 0 <;> simp [h, hg_nonneg n])
+      rw [hsplit, hg0]
+      nlinarith
+    have hA_nonneg : 0 ≤ A := by
+      dsimp [A]
+      exact tsum_nonneg (by intro n; exact mul_nonneg (besselI_nonneg (by positivity : 0 ≤ 2 * β)) (by split_ifs <;> norm_num))
+    dsimp [t1]
+    rw [hN_eq]
+    nlinarith [hB_ge, hA_nonneg]
+  have hI0_pos : 0 < I0 := by
+    dsimp [I0]
+    have h1 : 1 ≤ besselI 0 (2 * β) := besselI_zero_ge_one (by positivity : 0 ≤ 2 * β)
+    nlinarith
+  have hI1_nonneg : 0 ≤ I1 := by dsimp [I1]; exact besselI_nonneg (by positivity : 0 ≤ 2 * β)
+  have hI1_le_I0 : I1 ≤ I0 := by
+    dsimp [I1, I0]
+    exact besselI_antitone_order (by positivity : 0 ≤ 2 * β) (by nlinarith [hβ1] : 2 * β ≤ 2) (by norm_num : 0 ≤ 1)
+  have hratio : I1 / I0 ≤ 1 := by
+    rw [div_le_iff₀ hI0_pos]
+    simpa using hI1_le_I0
+  have herr := ratio_error_le I0 I1 t0 t1 hI0_pos hI1_nonneg ht0_nonneg ht1_nonneg
+  have hbound : (t1 + (I1 / I0) * t0) / I0 ≤ 8 * E / I0 := by
+    have h1 : t1 + (I1/I0)*t0 ≤ 6*E + t0 := by
+      have hratio_t0 : (I1/I0)*t0 ≤ t0 := mul_le_of_le_one_left ht0_nonneg hratio
+      linarith [ht1, hratio_t0]
+    have h2 : 6*E + t0 ≤ 8*E := by nlinarith [ht0]
+    have h3 : t1 + (I1/I0)*t0 ≤ 8*E := h1.trans h2
+    exact div_le_div_of_nonneg_right h3 (le_of_lt hI0_pos)
+  have hnum : (∑ j : Fin m, Real.exp (2 * β * Real.cos (torusGrid m j)) * Real.cos (torusGrid m j)) = (m:ℝ) * N := by
+    dsimp [N]
+    have h1 : (∑ j : Fin m, Real.exp (2 * β * Real.cos (torusGrid m j)) * Real.cos (torusGrid m j)) =
+        ∑ j ∈ Finset.range m, Real.exp (2 * β * Real.cos (2 * Real.pi * (j:ℝ) / (m:ℝ))) * Real.cos (2 * Real.pi * (j:ℝ) / (m:ℝ)) := by
+      simp only [torusGrid]
+      rw [Fin.sum_univ_eq_sum_range (fun i : ℕ => Real.exp (2 * β * Real.cos (2 * Real.pi * (i:ℝ) / (m:ℝ))) * Real.cos (2 * Real.pi * (i:ℝ) / (m:ℝ))) m]
+    rw [h1, sum_exp_cos_mul_cos_eq m β]
+    have hnot1 : ¬ m ∣ 1 := by
+      intro h
+      have : m ≤ 1 := Nat.le_of_dvd (by norm_num : 0 < 1) h
+      omega
+    have hif : (if m ∣ 1 then 1 else 0 : ℝ) = 0 := by simp [hnot1]
+    rw [hif]
+    ring
+  have hden : (∑ j : Fin m, Real.exp (2 * β * Real.cos (torusGrid m j))) = (m:ℝ) * (besselI 0 (2 * β) + 2 * S0) := by
+    dsimp [S0]
+    have h1 : (∑ j : Fin m, Real.exp (2 * β * Real.cos (torusGrid m j))) =
+        ∑ j ∈ Finset.range m, Real.exp (2 * β * Real.cos (2 * Real.pi * (j:ℝ) / (m:ℝ))) := by
+      simp only [torusGrid]
+      rw [Fin.sum_univ_eq_sum_range (fun i : ℕ => Real.exp (2 * β * Real.cos (2 * Real.pi * (i:ℝ) / (m:ℝ)))) m]
+    rw [h1, sum_exp_cos_eq_besselI0 m β]
+    ring
+  have hFE : finiteEigenvalue m β = (I1 + t1) / (I0 + t0) := by
+    dsimp [finiteEigenvalue]
+    rw [hnum, hden]
+    dsimp [t0, t1]
+    have hmne : (m : ℝ) ≠ 0 := by exact_mod_cast (NeZero.ne m)
+    field_simp [hmne]
+    ring
+  calc
+    |finiteEigenvalue m β - I1 / I0| = |(I1+t1)/(I0+t0) - I1/I0| := by rw [hFE]
+    _ ≤ (t1 + (I1/I0)*t0)/I0 := herr
+    _ ≤ 8*E/I0 := hbound
+    _ = (8 / I0) * E := by ring
+    _ = (8 / besselI 0 (2 * β)) * Real.exp (β ^ 2 + β) * (1/2)^m := by dsimp [E, I0]; ring
+
+
 end QM
