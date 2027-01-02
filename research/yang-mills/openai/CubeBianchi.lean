@@ -31,4 +31,29 @@ theorem sq_sum_five_le (a : Fin 5 → ℝ) :
     (∑ i : Fin 5, a i) ^ 2 ≤ 5 * ∑ i : Fin 5, (a i) ^ 2 := by
   simpa using (sq_sum_le_card_mul_sum_sq (s := (Finset.univ : Finset (Fin 5))) (f := a))
 
+/-- Abstract bulk-Bianchi inequality: if `chord u ≤ Σᵢ chord(vᵢ)` (telescoping) then
+`price u ≤ n·Σᵢ price(vᵢ)` (Cauchy–Schwarz + `chord² = 2·price`). This is the analytic
+content of `X_f ≤ 5·Σ X_g`; the cube word supplies the `vᵢ` = the five other faces. -/
+theorem price_le_card_mul_sum_price {n : ℕ} (u : G.El) (v : Fin n → G.El)
+    (h : G.chord u ≤ ∑ i : Fin n, G.chord (v i)) :
+    G.price u ≤ (n : ℝ) * ∑ i : Fin n, G.price (v i) := by
+  have hsq : G.chord u ^ 2 ≤ (∑ i : Fin n, G.chord (v i)) ^ 2 := by
+    exact sq_le_sq.mpr (by
+      rw [abs_of_nonneg (G.chord_nonneg u)]
+      rw [abs_of_nonneg (Finset.sum_nonneg (fun i _ => G.chord_nonneg (v i)))]
+      exact h)
+  have hcs : (∑ i : Fin n, G.chord (v i)) ^ 2 ≤ (n : ℝ) * ∑ i : Fin n, G.chord (v i) ^ 2 := by
+    simpa using (sq_sum_le_card_mul_sum_sq (s := (Finset.univ : Finset (Fin n))) (f := fun i => G.chord (v i)))
+  have hmain : G.chord u ^ 2 ≤ (n : ℝ) * ∑ i : Fin n, G.chord (v i) ^ 2 := le_trans hsq hcs
+  rw [G.chord_price u] at hmain
+  have hsum : ∑ i : Fin n, G.chord (v i) ^ 2 = 2 * ∑ i : Fin n, G.price (v i) := by
+    calc
+      ∑ i : Fin n, G.chord (v i) ^ 2 = ∑ i : Fin n, 2 * G.price (v i) := by
+        refine Finset.sum_congr rfl ?_
+        intro i _
+        exact G.chord_price (v i)
+      _ = 2 * ∑ i : Fin n, G.price (v i) := by rw [Finset.mul_sum]
+  rw [hsum] at hmain
+  nlinarith
+
 end YangMills.Pacland.WilsonAnimals
