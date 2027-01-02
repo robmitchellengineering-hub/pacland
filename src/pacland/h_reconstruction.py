@@ -11,6 +11,7 @@ import sys
 
 REPLAY_DIR = Path(__file__).resolve().parents[2] / "scripts/h-reconstruction/results/deck-prime-bridge"
 REPLAYS = {
+    "h-sparse-return": "check_sparse_return.py",
     "h-gln-bianchi": "check_bulk_bianchi_repair.py",
     "h-gln-deletion": "check_normalized_replica_components.py",
     "h-gln-walsh": "check_gln_sharp_walsh.py",
@@ -110,6 +111,7 @@ REPLAYS = {
 
 
 _EXPECTED = {
+    "check_sparse_return.py": "PASS sparse return: 5050 backwards comparisons, first soft violation 21, gapless control",
     "check_bulk_bianchi_repair.py": "96 mixed deletion/partial tilt masks PASS",
     "check_normalized_replica_components.py": "128 four-dimensional deletion masks, orientation-saving counts PASS",
     "check_gln_sharp_walsh.py": "four replicas disjoint-pair 9/16 sharp product control PASS",
@@ -205,7 +207,7 @@ def replay(name: str) -> tuple[str, str]:
     """Run a fixed local checker. Missing evidence and execution errors remain unverified."""
     script = REPLAYS.get(name)
     directory = REPLAY_DIR
-    if name in ["h-gln-walsh","h-gln-deletion","h-gln-bianchi"]:
+    if name in ["h-sparse-return","h-gln-walsh","h-gln-deletion","h-gln-bianchi"]:
         directory = Path(__file__).resolve().parents[2] / "research/yang-mills"
     if script and not (directory / script).is_file():
         directory = REPLAY_DIR.parents[1]  # checkers at scripts/h-reconstruction/
@@ -222,6 +224,7 @@ def replay(name: str) -> tuple[str, str]:
 
 
 H_RECONSTRUCTION_CLAIMS: dict[str, dict] = {
+    "h-sparse-return": {"claim":"A tiny soft mode evades 21 initial ratio tests. The exact scalar controls propagate defect signs backwards under the RP square inequality.","theorem":"SparseReturn.strip and synthetic rational controls","falsifier":"Incorrect first violation or failed rational comparison","oracle":["check_sparse_return.py"],"verdict":"FORCED","tier":"certificate","why":"Scalar controls only. No measured Wilson gap."},
     "h-gln-bianchi": {"claim":"Cube transport, repair obstruction, shell code and colored slab controls","theorem":"Bulk Bianchi finite controls at 1f9e0133","falsifier":"Any failing exact check or missing expected final line","oracle":["check_bulk_bianchi_repair.py"],"verdict":"FORCED","tier":"certificate","why":"Python finite certificates only. General analytical bounds, continuum transport and B are outside this verdict."},
     "h-gln-deletion": {"claim":"Exact finite connected replica book and retained subset checks","theorem":"Normalized deletion finite controls at 1f9e0133","falsifier":"Any failing exact check or missing expected final line","oracle":["check_normalized_replica_components.py"],"verdict":"FORCED","tier":"certificate","why":"Python finite certificates only. General analytical bounds, continuum transport and B are outside this verdict."},
     "h-gln-walsh": {"claim":"Paired Gram controls for the scripted representation banks and four-replica product","theorem":"Sharp Walsh finite controls at 1f9e0133","falsifier":"Any failing exact check or missing expected final line","oracle":["check_gln_sharp_walsh.py"],"verdict":"FORCED","tier":"certificate","why":"Python finite certificates only. General analytical bounds, continuum transport and B are outside this verdict."},
