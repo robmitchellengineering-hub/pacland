@@ -108,4 +108,15 @@ theorem norm_swap_block_le {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E
         · exact le_max_left _ _
   exact max_le h1 h2
 
+/-- Final Halmos analytic step: `‖I + R‖ ≤ 1 + ‖R‖` (triangle + `‖id‖ = 1`).
+Combined with `norm_swap_block_le` (`‖R‖ ≤ ‖PQ‖`) this gives `‖TT*‖ = ‖I+R‖ ≤ 1+‖PQ‖`.
+The only remaining Halmos step is the `WithLp 2` ℓ²-product C*-identity
+`‖P+Q‖ = ‖T*T‖ = ‖TT*‖` for the block map `T v = (Pv, Qv)`. -/
+theorem norm_id_add_le_one_add {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [NontrivialTopology E] [CompleteSpace E]
+    (R : E →L[ℂ] E) :
+    ‖ContinuousLinearMap.id ℂ E + R‖ ≤ 1 + ‖R‖ := by
+  calc
+    ‖ContinuousLinearMap.id ℂ E + R‖ ≤ ‖ContinuousLinearMap.id ℂ E‖ + ‖R‖ := norm_add_le _ _
+    _ = 1 + ‖R‖ := by rw [ContinuousLinearMap.norm_id]
+
 end YangMills.Pacland.WilsonAnimals
