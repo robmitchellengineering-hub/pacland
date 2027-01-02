@@ -343,4 +343,129 @@ theorem sum_exp_cos_eq_besselI0_complex (m : ℕ) (β : ℝ) :
   rw [htsum2]
   ring
 
+/- The numerator finite-sum formula (complex form): the finite-volume numerator
+`Σ_j exp(2β·cos θ_j)·cos θ_j` equals `m·I₀(2β)·[m∣1]` (the leading term, vanishing for `m ≥ 2`)
+plus the root-of-unity-picked Bessel tail `m·Σ_n I_{n+1}(2β)·([m∣(n+2)] + [m∣n])`. Mirrors the
+denominator proof (`sum_exp_cos_eq_besselI0_complex`) with the extra `cos θ_j` factor handled by
+`cos_mul_cos_eq`. -/
+set_option maxHeartbeats 800000 in
+theorem sum_exp_cos_mul_cos_eq_complex (m : ℕ) (β : ℝ) :
+    (∑ j ∈ Finset.range m, (Real.exp (2 * β * Real.cos (2 * Real.pi * (j : ℝ) / (m : ℝ))) : ℂ)
+        * (Real.cos (2 * Real.pi * (j : ℝ) / (m : ℝ)) : ℂ)) =
+      (m : ℂ) * (besselI 0 (2 * β) : ℂ) * (if m ∣ 1 then 1 else 0) +
+        (m : ℂ) * (∑' n : ℕ, (besselI (n+1) (2 * β) : ℂ) *
+          ((if m ∣ (n+2) then 1 else 0) + (if m ∣ n then 1 else 0))) := by
+  let θ : ℕ → ℝ := fun j => 2 * Real.pi * (j : ℝ) / (m : ℝ)
+  change (∑ j ∈ Finset.range m, (Real.exp (2 * β * Real.cos (θ j)) : ℂ) * (Real.cos (θ j) : ℂ)) =
+      (m : ℂ) * (besselI 0 (2 * β) : ℂ) * (if m ∣ 1 then 1 else 0) +
+        (m : ℂ) * (∑' n : ℕ, (besselI (n+1) (2 * β) : ℂ) * ((if m ∣ (n+2) then 1 else 0) + (if m ∣ n then 1 else 0)))
+  have habs : ∀ n : ℕ, |besselI n (2 * β)| ≤ besselI n |2 * β| := by
+    intro n
+    unfold besselI
+    calc
+      |∑' k : ℕ, (2 * β / 2) ^ (2 * k + n) / ((k.factorial : ℝ) * (k + n).factorial)|
+          = ‖∑' k : ℕ, (2 * β / 2) ^ (2 * k + n) / ((k.factorial : ℝ) * (k + n).factorial)‖ := (Real.norm_eq_abs _).symm
+      _ ≤ ∑' k : ℕ, ‖(2 * β / 2) ^ (2 * k + n) / ((k.factorial : ℝ) * (k + n).factorial)‖ := by
+          apply norm_tsum_le_tsum_norm
+          have hs : Summable (fun k : ℕ => (|2 * β| / 2) ^ (2 * k + n) / ((k.factorial : ℝ) * (k + n).factorial)) :=
+            besselI_summable_of_nonneg n (abs_nonneg (2 * β))
+          exact hs.congr (fun k => by simp [Real.norm_eq_abs])
+      _ = ∑' k : ℕ, (|2 * β| / 2) ^ (2 * k + n) / ((k.factorial : ℝ) * (k + n).factorial) := by
+          apply tsum_congr
+          intro k
+          simp [Real.norm_eq_abs]
+  have hsumm : ∀ j ∈ Finset.range m, Summable (fun n : ℕ => (besselI (n+1) (2 * β) : ℂ) * (Real.cos ((n+1) * θ j) : ℂ) * (Real.cos (θ j) : ℂ)) := by
+    intro j hj
+    refine Summable.of_norm_bounded (g := fun n => besselI (n+1) |2 * β|) ?_ ?_
+    · exact (summable_nat_add_iff (k := 1)).mpr (besselI_summable (abs_nonneg (2 * β)))
+    · intro n
+      have hb : ‖(besselI (n+1) (2 * β) : ℂ)‖ ≤ |besselI (n+1) (2 * β)| := by
+        rw [Complex.norm_real, Real.norm_eq_abs]
+      have hc1 : ‖(Real.cos ((n+1) * θ j) : ℂ)‖ ≤ (1 : ℝ) := by
+        rw [Complex.norm_real, Real.norm_eq_abs]
+        exact Real.abs_cos_le_one _
+      have hc0 : ‖(Real.cos (θ j) : ℂ)‖ ≤ (1 : ℝ) := by
+        rw [Complex.norm_real, Real.norm_eq_abs]
+        exact Real.abs_cos_le_one _
+      calc ‖(besselI (n+1) (2 * β) : ℂ) * (Real.cos ((n+1) * θ j) : ℂ) * (Real.cos (θ j) : ℂ)‖
+          ≤ ‖(besselI (n+1) (2 * β) : ℂ)‖ * ‖(Real.cos ((n+1) * θ j) : ℂ)‖ * ‖(Real.cos (θ j) : ℂ)‖ := by
+            exact (norm_mul_le _ _).trans (mul_le_mul_of_nonneg_right (norm_mul_le _ _) (norm_nonneg _))
+          _ ≤ |besselI (n+1) (2 * β)| * 1 * 1 := by
+            gcongr
+          _ = |besselI (n+1) (2 * β)| := by ring
+          _ ≤ besselI (n+1) |2 * β| := habs (n+1)
+  have hθ1 (j : ℕ) : θ j = 2 * Real.pi * ((1 : ℕ) : ℝ) * (j : ℝ) / (m : ℝ) := by
+    dsimp [θ]
+    norm_num
+  have hcos_arg (k j : ℕ) : (k : ℝ) * θ j = 2 * Real.pi * (k : ℝ) * (j : ℝ) / (m : ℝ) := by
+    dsimp [θ]
+    ring_nf
+  have hsum_cos (k : ℕ) :
+      (∑ j ∈ Finset.range m, (Real.cos ((k : ℝ) * θ j) : ℂ)) = (m : ℂ) * (if m ∣ k then 1 else 0) := by
+    have hcos : ∀ j ∈ Finset.range m, (Real.cos ((k : ℝ) * θ j) : ℂ) =
+        (Real.cos (2 * Real.pi * (k : ℝ) * (j : ℝ) / (m : ℝ)) : ℂ) := by
+      intro j hj
+      exact congrArg (fun t => (Real.cos t : ℂ)) (hcos_arg k j)
+    rw [Finset.sum_congr rfl hcos]
+    rw [sum_cos_complex m k]
+  have hI0part : (∑ j ∈ Finset.range m, (besselI 0 (2 * β) : ℂ) * (Real.cos (θ j) : ℂ)) =
+      (m : ℂ) * (besselI 0 (2 * β) : ℂ) * (if m ∣ 1 then 1 else 0) := by
+    rw [← Finset.mul_sum]
+    rw [Finset.sum_congr rfl (by intro j hj; exact congrArg (fun t => (Real.cos t : ℂ)) (hθ1 j))]
+    rw [sum_cos_complex m 1]
+    ring
+  have hreal_arg_add (n j : ℕ) : ((n : ℝ) + 1) * θ j + θ j = ((n + 2 : ℕ) : ℝ) * θ j := by
+    dsimp [θ]
+    rw [Nat.cast_succ, Nat.cast_succ]
+    ring_nf
+  have hreal_arg_sub (n j : ℕ) : ((n : ℝ) + 1) * θ j - θ j = (n : ℝ) * θ j := by
+    dsimp [θ]
+    ring_nf
+  have hcosj (n j : ℕ) :
+      (2 : ℂ) * ((besselI (n+1) (2 * β) : ℂ) * (Real.cos ((n+1) * θ j) : ℂ) * (Real.cos (θ j) : ℂ)) =
+        (besselI (n+1) (2 * β) : ℂ) * ((Real.cos (((n+2 : ℕ) : ℝ) * θ j) : ℂ) + (Real.cos ((n : ℝ) * θ j) : ℂ)) := by
+    have hreal : 2 * (Real.cos ((n+1) * θ j) * Real.cos (θ j)) = Real.cos (((n+2 : ℕ) : ℝ) * θ j) + Real.cos ((n : ℝ) * θ j) := by
+      calc
+        2 * (Real.cos ((n+1) * θ j) * Real.cos (θ j))
+            = 2 * ((Real.cos (((n+1) * θ j) + θ j) + Real.cos (((n+1) * θ j) - θ j)) / 2) := by
+                rw [cos_mul_cos_eq ((n+1) * θ j) (θ j)]
+            _ = Real.cos (((n+1) * θ j) + θ j) + Real.cos (((n+1) * θ j) - θ j) := by ring
+            _ = Real.cos (((n+2 : ℕ) : ℝ) * θ j) + Real.cos ((n : ℝ) * θ j) := by rw [hreal_arg_add n j, hreal_arg_sub n j]
+    have hC : (2 : ℂ) * (Real.cos ((n+1) * θ j) : ℂ) * (Real.cos (θ j) : ℂ) = (Real.cos (((n+2 : ℕ) : ℝ) * θ j) : ℂ) + (Real.cos ((n : ℝ) * θ j) : ℂ) := by
+      rw [show (2 : ℂ) = ((2 : ℝ) : ℂ) by norm_num]
+      rw [← Complex.ofReal_mul, ← Complex.ofReal_mul]
+      rw [show ((2 : ℝ) * Real.cos ((n+1) * θ j) * Real.cos (θ j)) = Real.cos (((n+2 : ℕ) : ℝ) * θ j) + Real.cos ((n : ℝ) * θ j) by
+        rw [mul_assoc]
+        exact hreal]
+      rw [← Complex.ofReal_add]
+    calc
+      (2 : ℂ) * ((besselI (n+1) (2 * β) : ℂ) * (Real.cos ((n+1) * θ j) : ℂ) * (Real.cos (θ j) : ℂ))
+          = (besselI (n+1) (2 * β) : ℂ) * ((2 : ℂ) * (Real.cos ((n+1) * θ j) : ℂ) * (Real.cos (θ j) : ℂ)) := by ring
+          _ = (besselI (n+1) (2 * β) : ℂ) * ((Real.cos (((n+2 : ℕ) : ℝ) * θ j) : ℂ) + (Real.cos ((n : ℝ) * θ j) : ℂ)) := by rw [hC]
+  have hterm (n : ℕ) :
+      2 * (∑ j ∈ Finset.range m, (besselI (n+1) (2 * β) : ℂ) * (Real.cos ((n+1) * θ j) : ℂ) * (Real.cos (θ j) : ℂ)) =
+        (m : ℂ) * ((besselI (n+1) (2 * β) : ℂ) * ((if m ∣ (n+2) then 1 else 0) + (if m ∣ n then 1 else 0))) := by
+    rw [Finset.mul_sum]
+    rw [Finset.sum_congr rfl (by intro j hj; exact hcosj n j)]
+    rw [← Finset.mul_sum]
+    rw [Finset.sum_add_distrib]
+    rw [hsum_cos (n+2), hsum_cos n]
+    ring_nf
+  have htail : (∑ j ∈ Finset.range m, (2 * (∑' n : ℕ, (besselI (n+1) (2 * β) : ℂ) * (Real.cos ((n+1) * θ j) : ℂ))) * (Real.cos (θ j) : ℂ)) =
+      (m : ℂ) * (∑' n : ℕ, (besselI (n+1) (2 * β) : ℂ) * ((if m ∣ (n+2) then 1 else 0) + (if m ∣ n then 1 else 0))) := by
+    rw [Finset.sum_congr rfl (by intro j hj; rw [mul_assoc, ← tsum_mul_right])]
+    rw [← Finset.mul_sum]
+    rw [← Summable.tsum_finsetSum hsumm]
+    rw [← tsum_mul_left]
+    rw [tsum_congr hterm]
+    rw [tsum_mul_left]
+  have hexp : ∀ j ∈ Finset.range m, (Real.exp (2 * β * Real.cos (θ j)) : ℂ) =
+      (besselI 0 (2 * β) : ℂ) + 2 * (∑' n : ℕ, (besselI (n+1) (2 * β) : ℂ) * (Real.cos ((n+1) * θ j) : ℂ)) := by
+    intro j hj
+    exact exp_mul_cos_eq_besselI_series_complex (2 * β) (θ j)
+  rw [Finset.sum_congr rfl (by intro j hj; rw [hexp j hj])]
+  rw [Finset.sum_congr rfl (by intro j hj; rw [add_mul])]
+  rw [Finset.sum_add_distrib]
+  rw [hI0part, htail]
+
 end QM
