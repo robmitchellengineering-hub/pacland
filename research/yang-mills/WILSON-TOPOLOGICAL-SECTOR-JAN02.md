@@ -82,6 +82,19 @@ At each frozen SU2 configuration the second term satisfies (4) with the same sup
     lim_(mesh->0 at fixed p) [Cov_G(F,H)-Cov_SU2(bar F,bar H)] = 0.
 Taking the subsequent volume limit retains this equality wherever the original limits exist. The same is true for any FIXED finite source bank and its signed differences by linearity. This eliminates the discrete-factor conditional covariance at the real high-coupling endpoint; it does not identify the averaged, N-dependent SU2 sources with those of a separately chosen connected-group construction, and does not prove B for the connected factor. The remaining SU2 covariance is still under the original factor of the same law with coupling 2 beta/3. The argument says why a global weakest eigenvalue or worst-boundary strip estimate can be the wrong target while a local estimate remains viable even in this explicit test.
 
+
+### 5b. Center-charge H bank, valid for every compact matrix group
+
+The slice symmetry argument is not limited to the disconnected example. For any finite central subgroup Z0 of G and spatial periodic boundary, define the unitary twist U_z for z in Z0^3 by inserting z_d on all wrap links in direction d (with inverse orientation for reversed links). Each plaquette product is unchanged because central factors cancel. Gauge projection commutes with these twists, and temporal Q and spatial M commute with simultaneous twist of its two boundaries; hence K and K' commute. The preceding box argument makes every fixed nonwrapping gauge-invariant source kernel commute as well. The explicit H projectors are
+    P_chi = |Z0|^(-3) sum_z conjugate(chi(z)) U_z.
+Finite character orthogonality proves they are orthogonal projections summing to I, and the actual slice K decomposes by chi. The ground is in the trivial sector. In the Peter-Weyl bank of f4d39397 a product link label has charge the product of the corresponding link central characters on each wrap seam (inverse if using the contragredient convention); on every irrep a central element acts as a scalar by Schur. Thus one can attach the three charge labels before contracting any Wilson occupation bank. This gives an exact source-selection rule: A_F has zero matrix entries between unequal charges, including any vacuum-to-nontrivial-charge entries. Spatial V and temporal occupation observables also have no cross-charge entries.
+
+For the original PERIODIC normalized trace the correct formula is
+    R_j = sum_chi (Z_chi/Z) R_(j,chi), 
+    Z_chi=Tr_(H_chi) K^T, 
+    R_(j,chi)=Tr_(H_chi)(A_F^* K^g_j A_F K^r_j)/Z_chi
+with zero-weight sectors omitted. The weights are constant in j but NOT in beta. This is a true finite reconstruction constraint for the H exporter: do not charge a slow off-sector eigentransition against a local source and do not discard the diagonal nontrivial-charge thermal contributions. The Z2 proof above demonstrates one positive method of eliminating the local finite-factor thermal error by normalization rather than global vacuum dominance. No such elimination of the interacting connected sector is asserted.
+
 ## 6. Reproduce exact finite controls; remaining work
 
 node research/yang-mills/check_wilson_topological_sector.mjs. Exact F2 sparse-cell tests on a nondegenerate 17x19x21x23 periodic lattice: dual/coboundary identities, localized cubical prism filling, slice-restriction compatibility and time-independent repaired winding, including wrapped small boxes. 160 repairs, 1586 components, 1736 dual geometry identities, 3680 slice comparisons and 11040 winding comparisons PASS. Independent restricted finite polymer bank (six distinct elementary star surfaces on 7^4; not a full finite Wilson marginal): 15 compatible assignments, 23 exact removals, 36 covariance controls, all BigInt PASS. These verify the finite algorithms and small controls, not asymptotic probability claims or Lean.
