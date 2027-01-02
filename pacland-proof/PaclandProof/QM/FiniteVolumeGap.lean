@@ -118,4 +118,13 @@ theorem exp_I_add_exp_neg_I (θ : ℝ) :
   rw [show Complex.sin (θ : ℂ) = (Real.sin θ : ℂ) by exact (Complex.ofReal_sin θ).symm]
   ring
 
+
+open QM
+
+/-- The argument bridge: `(x/2)(e^{iθ} + e^{-iθ}) = x·cos θ`. -/
+theorem half_mul_exp_add (x θ : ℝ) :
+    (x / 2 : ℂ) * (Complex.exp ((θ : ℂ) * Complex.I) + Complex.exp (-((θ : ℂ) * Complex.I))) = (x * Real.cos θ : ℂ) := by
+  rw [exp_I_add_exp_neg_I θ]
+  ring
+
 end QM
