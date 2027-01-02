@@ -604,4 +604,33 @@ theorem besselI_tail_exp_decay (β : ℝ) (m : ℕ) (hβ : 0 ≤ β) (hm : 2 * R
         rw [Real.exp_add]
         ring
 
+
+open QM
+
+theorem ratio_error_le (I₀ I₁ t₀ t₁ : ℝ) (hI₀ : 0 < I₀) (hI₁ : 0 ≤ I₁) (ht₀ : 0 ≤ t₀) (ht₁ : 0 ≤ t₁) :
+    |(I₁ + t₁) / (I₀ + t₀) - I₁ / I₀| ≤ (t₁ + (I₁ / I₀) * t₀) / I₀ := by
+  have hI₀t : 0 < I₀ + t₀ := lt_of_lt_of_le hI₀ (le_add_of_nonneg_right ht₀)
+  have hden : 0 < (I₀ + t₀) * I₀ := mul_pos hI₀t hI₀
+  have hdiff : (I₁ + t₁) / (I₀ + t₀) - I₁ / I₀ = (t₁ * I₀ - I₁ * t₀) / ((I₀ + t₀) * I₀) := by
+    field_simp [hI₀.ne', hI₀t.ne']
+    ring
+  rw [hdiff]
+  have htri : |t₁ * I₀ - I₁ * t₀| ≤ t₁ * I₀ + I₁ * t₀ := by
+    rw [abs_le]
+    constructor <;> nlinarith [mul_nonneg ht₁ (le_of_lt hI₀), mul_nonneg hI₁ ht₀]
+  have hnum_nonneg : 0 ≤ t₁ * I₀ + I₁ * t₀ :=
+    add_nonneg (mul_nonneg ht₁ (le_of_lt hI₀)) (mul_nonneg hI₁ ht₀)
+  calc
+    |(t₁ * I₀ - I₁ * t₀) / ((I₀ + t₀) * I₀)|
+        = |t₁ * I₀ - I₁ * t₀| / ((I₀ + t₀) * I₀) := by
+            rw [abs_div, abs_of_nonneg (le_of_lt hden)]
+    _ ≤ (t₁ * I₀ + I₁ * t₀) / ((I₀ + t₀) * I₀) := by
+            exact div_le_div_of_nonneg_right htri (le_of_lt hden)
+    _ ≤ (t₁ * I₀ + I₁ * t₀) / (I₀ * I₀) := by
+            refine div_le_div_of_nonneg_left hnum_nonneg ?_ ?_
+            · exact mul_pos hI₀ hI₀
+            · nlinarith
+    _ = (t₁ + (I₁ / I₀) * t₀) / I₀ := by
+            field_simp [hI₀.ne']
+
 end QM
