@@ -468,4 +468,140 @@ theorem sum_exp_cos_mul_cos_eq_complex (m : ℕ) (β : ℝ) :
   rw [Finset.sum_add_distrib]
   rw [hI0part, htail]
 
+/-! ### Bessel tail exponential decay (bounds the finite-volume aliasing tails) -/
+
+/-- **Stirling lower bound (real form)**: `(n/e)^n ≤ n!`. The `k = n` term of the exponential
+series `e^n = ∑' k, n^k/k!` is `n^n/n!`, and every term is non-negative, so `n^n/n! ≤ e^n`,
+equivalently `(n/e)^n ≤ n!`. -/
+theorem factorial_ge_pow_div_exp (n : ℕ) :
+    ((n : ℝ) / Real.exp 1) ^ n ≤ (n.factorial : ℝ) := by
+  have hfac_pos : 0 < (n.factorial : ℝ) := by exact_mod_cast (Nat.factorial_pos n)
+  have hterm : (n : ℝ) ^ n / (n.factorial : ℝ) ≤
+      ∑' k : ℕ, (n : ℝ) ^ k / (k.factorial : ℝ) := by
+    refine (Real.summable_pow_div_factorial (n : ℝ)).le_tsum n ?_
+    intro k hk
+    exact div_nonneg (pow_nonneg (Nat.cast_nonneg n) _) (Nat.cast_nonneg (k.factorial))
+  have hexp : (∑' k : ℕ, (n : ℝ) ^ k / (k.factorial : ℝ)) = Real.exp (n : ℝ) := by
+    rw [Real.exp_eq_exp_ℝ, NormedSpace.exp_eq_tsum_div]
+  have hdiv : (n : ℝ) ^ n / (n.factorial : ℝ) ≤ Real.exp (n : ℝ) := by
+    rwa [hexp] at hterm
+  have hmain : (n : ℝ) ^ n ≤ (n.factorial : ℝ) * Real.exp (n : ℝ) := by
+    rwa [div_le_iff₀' hfac_pos] at hdiv
+  have hexpn : Real.exp (n : ℝ) = (Real.exp 1) ^ n := by
+    simpa using (Real.exp_nat_mul (1 : ℝ) n)
+  calc
+    ((n : ℝ) / Real.exp 1) ^ n = (n : ℝ) ^ n / (Real.exp 1) ^ n := div_pow _ _ n
+    _ = (n : ℝ) ^ n / Real.exp (n : ℝ) := by rw [← hexpn]
+    _ ≤ (n.factorial : ℝ) := by
+        rwa [div_le_iff₀ (Real.exp_pos (n : ℝ))]
+
+/-- **Geometric tail of the exponential series**: `Σ_{n≥0} β^(n+m)/(n+m)! ≤ e^β · β^m/m!`.
+Uses `m!/(n+m)! ≤ 1/n!` (from `factorial_mul_factorial_le_factorial_add`) termwise. -/
+theorem exp_series_tail_le (β : ℝ) (m : ℕ) (hβ : 0 ≤ β) :
+    (∑' n : ℕ, β ^ (n + m) / ((n + m).factorial : ℝ)) ≤ Real.exp β * (β ^ m / (m.factorial : ℝ)) := by
+  have hfac : ∀ n : ℕ, (n.factorial : ℝ) * (m.factorial : ℝ) ≤ (n + m).factorial := by
+    intro n
+    exact_mod_cast (factorial_mul_factorial_le_factorial_add n m)
+  have hfac_eq : ∀ n : ℕ,
+      (β ^ m / (m.factorial : ℝ)) * (β ^ n / (n.factorial : ℝ)) =
+        β ^ (n + m) / ((n.factorial : ℝ) * (m.factorial : ℝ)) := by
+    intro n
+    rw [div_mul_div_comm]
+    rw [← pow_add]
+    rw [Nat.add_comm n m]
+    rw [mul_comm]
+  have hterm : ∀ n : ℕ,
+      β ^ (n + m) / ((n + m).factorial : ℝ) ≤
+        (β ^ m / (m.factorial : ℝ)) * (β ^ n / (n.factorial : ℝ)) := by
+    intro n
+    calc
+      β ^ (n + m) / ((n + m).factorial : ℝ)
+          ≤ β ^ (n + m) / ((n.factorial : ℝ) * (m.factorial : ℝ)) := by
+            exact div_le_div_of_nonneg_left (pow_nonneg hβ _) (by positivity) (hfac n)
+      _ = (β ^ m / (m.factorial : ℝ)) * (β ^ n / (n.factorial : ℝ)) := (hfac_eq n).symm
+  have hsum1 : Summable (fun n : ℕ => β ^ (n + m) / ((n + m).factorial : ℝ)) := by
+    simpa using (summable_nat_add_iff (f := fun k : ℕ => β ^ k / (k.factorial : ℝ)) m).mpr
+      (Real.summable_pow_div_factorial β)
+  have hsum2 : Summable (fun n : ℕ => (β ^ m / (m.factorial : ℝ)) * (β ^ n / (n.factorial : ℝ))) :=
+    (Real.summable_pow_div_factorial β).mul_left (β ^ m / (m.factorial : ℝ))
+  have htsum : (∑' n : ℕ, β ^ (n + m) / ((n + m).factorial : ℝ)) ≤
+      ∑' n : ℕ, (β ^ m / (m.factorial : ℝ)) * (β ^ n / (n.factorial : ℝ)) :=
+    hsum1.tsum_le_tsum hterm hsum2
+  calc
+    (∑' n : ℕ, β ^ (n + m) / ((n + m).factorial : ℝ))
+        ≤ ∑' n : ℕ, (β ^ m / (m.factorial : ℝ)) * (β ^ n / (n.factorial : ℝ)) := htsum
+    _ = (β ^ m / (m.factorial : ℝ)) * ∑' n : ℕ, β ^ n / (n.factorial : ℝ) := by
+        rw [tsum_mul_left]
+    _ = (β ^ m / (m.factorial : ℝ)) * Real.exp β := by
+        congr 1
+        rw [Real.exp_eq_exp_ℝ, NormedSpace.exp_eq_tsum_div]
+    _ = Real.exp β * (β ^ m / (m.factorial : ℝ)) := by rw [mul_comm]
+
+/- **Bessel tail exponential decay**: for `m > 2eβ`, `Σ_{n≥0} I_{n+m}(2β) ≤ e^{β²+β}·(1/2)^m`.
+This is the exponential bound on the Bessel tail that controls the finite-volume aliasing tails. -/
+set_option maxHeartbeats 800000 in -- the long `tsum_le_tsum` + Stirling `calc` chain needs the raise
+theorem besselI_tail_exp_decay (β : ℝ) (m : ℕ) (hβ : 0 ≤ β) (hm : 2 * Real.exp 1 * β < (m : ℝ)) :
+    (∑' n : ℕ, besselI (n + m) (2 * β)) ≤ Real.exp (β ^ 2 + β) * (1 / 2) ^ m := by
+  have hbessel : ∀ n : ℕ, besselI (n + m) (2 * β) ≤
+      β ^ (n + m) / ((n + m).factorial : ℝ) * Real.exp (β ^ 2) := by
+    intro n
+    have h := besselI_le_exp_bound (n + m) (by positivity : 0 ≤ 2 * β)
+    have h2β : (2 * β) / 2 = β := by ring
+    simpa [h2β] using h
+  have hsum_bessel : Summable (fun n : ℕ => besselI (n + m) (2 * β)) := by
+    simpa using (summable_nat_add_iff (f := fun n : ℕ => besselI n (2 * β)) m).mpr
+      (besselI_summable (by positivity : 0 ≤ 2 * β))
+  have hsum_bound : Summable (fun n : ℕ => β ^ (n + m) / ((n + m).factorial : ℝ) * Real.exp (β ^ 2)) := by
+    have hbase : Summable (fun n : ℕ => β ^ (n + m) / ((n + m).factorial : ℝ)) := by
+      simpa using (summable_nat_add_iff (f := fun k : ℕ => β ^ k / (k.factorial : ℝ)) m).mpr
+        (Real.summable_pow_div_factorial β)
+    exact hbase.mul_right (Real.exp (β ^ 2))
+  have htsum1 : (∑' n : ℕ, besselI (n + m) (2 * β)) ≤
+      ∑' n : ℕ, β ^ (n + m) / ((n + m).factorial : ℝ) * Real.exp (β ^ 2) :=
+    hsum_bessel.tsum_le_tsum hbessel hsum_bound
+  have hnonneg : 0 ≤ 2 * Real.exp 1 * β :=
+    mul_nonneg (mul_nonneg (by norm_num : 0 ≤ (2 : ℝ)) (le_of_lt (Real.exp_pos 1))) hβ
+  have hmpos : 0 < (m : ℝ) := lt_of_le_of_lt hnonneg hm
+  have hq_nonneg : 0 ≤ Real.exp 1 * β / (m : ℝ) :=
+    div_nonneg (mul_nonneg (le_of_lt (Real.exp_pos 1)) hβ) (Nat.cast_nonneg m)
+  have hq_le : Real.exp 1 * β / (m : ℝ) ≤ (1 : ℝ) / 2 := by
+    rw [div_le_iff₀ hmpos]
+    nlinarith [hm]
+  have hstep6 : (Real.exp 1 * β / (m : ℝ)) ^ m ≤ (1 / 2 : ℝ) ^ m :=
+    pow_le_pow_left₀ hq_nonneg hq_le m
+  have hfacpos : 0 < (m.factorial : ℝ) := by exact_mod_cast (Nat.factorial_pos m)
+  have hpowpos : 0 < (m : ℝ) ^ m := pow_pos hmpos m
+  have hstirling : ((m : ℝ) / Real.exp 1) ^ m ≤ (m.factorial : ℝ) :=
+    factorial_ge_pow_div_exp m
+  have hrecip : 1 / (m.factorial : ℝ) ≤ (Real.exp 1) ^ m / (m : ℝ) ^ m := by
+    rw [div_le_div_iff₀ hfacpos hpowpos]
+    rw [one_mul]
+    rw [← div_le_iff₀' (pow_pos (Real.exp_pos 1) m)]
+    simpa [div_pow] using hstirling
+  have hstep5 : β ^ m / (m.factorial : ℝ) ≤ (Real.exp 1 * β / (m : ℝ)) ^ m := by
+    have hβpow : 0 ≤ β ^ m := pow_nonneg hβ m
+    calc
+      β ^ m / (m.factorial : ℝ)
+          = β ^ m * (1 / (m.factorial : ℝ)) := by rw [div_eq_mul_one_div]
+      _ ≤ β ^ m * ((Real.exp 1) ^ m / (m : ℝ) ^ m) := by
+            exact mul_le_mul_of_nonneg_left hrecip hβpow
+      _ = (Real.exp 1 * β / (m : ℝ)) ^ m := by
+            rw [div_pow, mul_pow]
+            ring
+  have hstep56 : β ^ m / (m.factorial : ℝ) ≤ (1 / 2 : ℝ) ^ m := hstep5.trans hstep6
+  calc
+    (∑' n : ℕ, besselI (n + m) (2 * β))
+        ≤ ∑' n : ℕ, β ^ (n + m) / ((n + m).factorial : ℝ) * Real.exp (β ^ 2) := htsum1
+    _ = Real.exp (β ^ 2) * ∑' n : ℕ, β ^ (n + m) / ((n + m).factorial : ℝ) := by
+        rw [tsum_mul_right, mul_comm]
+    _ ≤ Real.exp (β ^ 2) * (Real.exp β * (β ^ m / (m.factorial : ℝ))) := by
+        exact mul_le_mul_of_nonneg_left (exp_series_tail_le β m hβ) (le_of_lt (Real.exp_pos (β ^ 2)))
+    _ ≤ Real.exp (β ^ 2) * (Real.exp β * (1 / 2 : ℝ) ^ m) := by
+        have h1 : Real.exp β * (β ^ m / (m.factorial : ℝ)) ≤ Real.exp β * (1 / 2 : ℝ) ^ m :=
+          mul_le_mul_of_nonneg_left hstep56 (le_of_lt (Real.exp_pos β))
+        exact mul_le_mul_of_nonneg_left h1 (le_of_lt (Real.exp_pos (β ^ 2)))
+    _ = Real.exp (β ^ 2 + β) * (1 / 2) ^ m := by
+        rw [Real.exp_add]
+        ring
+
 end QM
