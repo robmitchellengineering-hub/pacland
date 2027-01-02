@@ -11,6 +11,13 @@ Every round must close a necessary hypothesis, establish a required connection, 
 
 Read the checkpoint below on every restart and after a context reset. Update it **in place** on the working branch. Keep proof details in the source files and the [paper plan](ONE-HIERARCHY-PAPER-PLAN-DEC29.md). Older handoffs are history. If a newer commit changes the position, check its actual statement and update this checkpoint first.
 
+
+## 2 January 2027 · Native colored Wilson dissemination and cube transport
+
+[Linux Lean results and signed hole analysis](https://github.com/robmitchellengineering-hub/pacland/blob/34f8e3dfa9a158bbb1c3c7b5a5f27f82964d2db6/research/yang-mills/GLN-NATIVE-COLORED-JAN02.md) at 34f8e3df. Lean 4.35, 15 new axiom reports with only propext, Classical.choice and Quot.sound. The existing half-temperature public_moment remains separate. SiteMoment.colored_spread reuses spread via a maximum over deletion subsets. PublicMoment.public_colored proves the scaled mixed moment on wilsonLaw conditional on the cut Gram and two partition estimates. best_slab discharges translated axis/layer selection. plaquette_cube proves the five-face price inequality on actual public configurations. Cube.separate handles transverse sign/axis shell pairs as unordered tiles. Shell.count gives choose(f+b−1,b) by a deterministic frontier decoder. Replica.pair_energy needs the projection and angle inputs.
+
+[H registry dc7f74be](https://github.com/robmitchellengineering-hub/pacland/commit/dc7f74be73cca906bfd5905a50abcffec70a369b) replayed h-gln-walsh, h-gln-deletion and h-gln-bianchi with Python 3.12 -O. These are finite certificates. Replica.free_holes and resummed cancel a full Boolean family of optional holes under one law. The density window leaves signed endpoint coefficients. No uniform estimate for those coefficients yet. Remaining work includes physical FoldGram, tree and triangular Haar bounds, the full Haar bank, normalized connected covariance theorem, pairWord source export and B with reg and h explicit. Neither existence route has been changed. No physical gap claim.
+
 ## 2 January 2027 · Mac independent replay of the three new GLN checks (all PASS)
 
 Replayed on Mac (second machine from cloud) via

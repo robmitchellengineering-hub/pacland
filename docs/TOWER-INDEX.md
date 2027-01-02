@@ -1,5 +1,12 @@
 # TOWER INDEX — check this BEFORE proving anything (live, not stale docs)
 
+## 2 January 2027 · Native colored Wilson dissemination and cube transport
+
+[Linux Lean results and signed hole analysis](https://github.com/robmitchellengineering-hub/pacland/blob/34f8e3dfa9a158bbb1c3c7b5a5f27f82964d2db6/research/yang-mills/GLN-NATIVE-COLORED-JAN02.md) at 34f8e3df. Lean 4.35, 15 new axiom reports with only propext, Classical.choice and Quot.sound. The existing half-temperature public_moment remains separate. SiteMoment.colored_spread reuses spread via a maximum over deletion subsets. PublicMoment.public_colored proves the scaled mixed moment on wilsonLaw conditional on the cut Gram and two partition estimates. best_slab discharges translated axis/layer selection. plaquette_cube proves the five-face price inequality on actual public configurations. Cube.separate handles transverse sign/axis shell pairs as unordered tiles. Shell.count gives choose(f+b−1,b) by a deterministic frontier decoder. Replica.pair_energy needs the projection and angle inputs.
+
+[H registry dc7f74be](https://github.com/robmitchellengineering-hub/pacland/commit/dc7f74be73cca906bfd5905a50abcffec70a369b) replayed h-gln-walsh, h-gln-deletion and h-gln-bianchi with Python 3.12 -O. These are finite certificates. Replica.free_holes and resummed cancel a full Boolean family of optional holes under one law. The density window leaves signed endpoint coefficients. No uniform estimate for those coefficients yet. Remaining work includes physical FoldGram, tree and triangular Haar bounds, the full Haar bank, normalized connected covariance theorem, pairWord source export and B with reg and h explicit. Neither existence route has been changed. No physical gap claim.
+
+
 The mass-gap / continuum chain. Grep these names in the QM files before writing any new theorem.
 
 ## Transfer matrix + exact weight (the "hΘ" honest form)
