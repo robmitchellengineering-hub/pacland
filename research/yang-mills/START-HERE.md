@@ -12,6 +12,12 @@ Every round must close a necessary hypothesis, establish a required connection, 
 Read the checkpoint below on every restart and after a context reset. Update it **in place** on the working branch. Keep proof details in the source files and the [paper plan](ONE-HIERARCHY-PAPER-PLAN-DEC29.md). Older handoffs are history. If a newer commit changes the position, check its actual statement and update this checkpoint first.
 
 
+## 2 January 2027 · Signed Wilson filter response
+
+[Proof and controls](https://github.com/robmitchellengineering-hub/pacland/blob/89f0de51cd1a7e4ebe0de8f288599f3193446d48/research/yang-mills/WILSON-FILTER-RESPONSE-JAN02.md) at 89f0de51. FilterCost.lean (Linux 4.35, propext, Classical.choice, Quot.sound only) proves charge, entry_floor and projected. Written normalized half-slab derivative subtracts the full-law mean score. Project out coefficient tangents before estimating connected responses. Entrywise absolute costs with a fixed floor cannot close the filter. A finite S3 Wilson cylinder also shows total variation >1 at order 48 despite small optimized endpoint costs. These are obstructions to general methods only. Actual four-dimensional signed endpoint control, Wilson adapters and B remain open. Preserve reg and h.
+
+[H replay](https://github.com/robmitchellengineering-hub/pacland/commit/d6d321da3a6ed1ccadca2ddfddcabbff442024b9) passed 18 fits, 192 normalized derivative entries and the exact crossing control.
+
 ## 2 January 2027 · Periodic reverse bound and slow-band search
 
 [Proof and verification](https://github.com/robmitchellengineering-hub/pacland/blob/4bc74832f86702fa188cdb813d181f89a0547800/research/yang-mills/WILSON-REVERSE-BAND-JAN02.md) at 4bc74832. Lean 4.35 checked seven scalar and finite-sum results including Wrap.filtered, only propext, Classical.choice and Quot.sound. Written Gram compression of the two shifted RP matrices bounds the reverse part of the signed defect by R_(2H)/(H−n−1)². This does not estimate the far-plane conditional gain separately. Two squared reflected polynomial residuals now suffice to test the slow band with an additive 1/s schedule for the first s probes and lags. Step is two physical units, Q=q^4. Banks.at_cut is in YM/Extraction/Pairs.lean. Wilson adapters, dense probe passage and especially vanishing of those residuals on the same four-dimensional family remain open. Preserve reg and h. No gap claim. H replay h-wilson-wrap is a 1+1 dimensional S3 control only.
