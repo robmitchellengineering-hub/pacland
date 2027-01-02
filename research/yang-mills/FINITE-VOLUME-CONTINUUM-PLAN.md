@@ -1,32 +1,31 @@
-# Finite-volume → continuum thermodynamic limit (the real remaining seam)
+# Finite-volume → continuum thermodynamic-limit seam — status & precise remaining steps
 
-The tower already has the mass gap multiple ways (`anyG_spectral_gap`, `millennium_anyG_mass_gap`,
-`continuum_mass_gap_heat_kernel`) and existence composed (`full_ym_measure_complete_assembled`). The one
-genuine seam is the finite-volume → continuum thermodynamic limit, a *sign error* not a missing analytic:
-`Antitone (V ↦ 1 − λ₁(V))` is FALSE (the gap is monotone increasing), so the antitone route can't carry the
-actual sequence; `continuum_mass_gap_heat_kernel` sidesteps it with the constant sequence.
+## Exact interface to discharge (tower, all kernel-checked)
+- `luscher_finite_size (m : ℕ→ℝ) (mlim C c : ℝ) (hc : 0<c) (hexp : ∀ V, |m V − mlim| ≤ C·e^(−c·V)) : Tendsto m atTop (nhds mlim)` — `ConstructiveQFT.lean:75`.
+- `continuum_mass_gap (m) (Δ A c β) (huniform : ∀ V, A·e^(−c·β) ≤ m V) (hconv : Tendsto m atTop (nhds Δ)) (hA hc hβ) : 0 < Δ` — `FSSGaussianDomination.lean:1223`.
+- `continuum_mass_gap_heat_kernel (β) (hβ) : 0 < heatKernelMassGap β` — `FSSGaussianDomination.lean:1450` (the false-antitone one to be replaced).
 
-## Target (finite, well-scoped)
+## The discharge (composition)
+Let `m V = finiteEigenvalue (V+1) β` (actual sequence). Prove:
+1. `hexp : ∀ V, |finiteEigenvalue (V+1) β − I₁(2β)/I₀(2β)| ≤ C·e^(−c·V)`  ← the Lüscher bound.
+2. `hconv : Tendsto m atTop (nhds (I₁/I₀))` via `luscher_finite_size`.
+3. `huniform : ∀ V, A·e^(−c·β) ≤ finiteEigenvalue (V+1) β` (uniform lower bound; the eigenvalue is a Rayleigh quotient bounded below by the same A·e^(−cβ) the tower already establishes for the true gap).
+4. `continuum_mass_gap` gives `0 < I₁/I₀`, which equals `heatKernelMassGap β` by `heat_kernel_spectral_identification`.
 
-Prove the Lüscher exponential finite-size bound, then compose the tower's `luscher_finite_size → continuum_mass_gap`:
+## Derivation of the Lüscher bound (the genuine remaining work)
 
-    |λ₁(m) − I₁(2β)/I₀(2β)| ≤ C·e^(−cm)
+### Finite-sum formulas (aliasing) — the core
+Denominator: `(1/m)·Σ_j e^{2β·cos θ_j} = I₀(2β) + 2·Σ_{k≥1} I_{km}(2β)`.
+Numerator:  `(1/m)·Σ_j e^{2β·cos θ_j}·cos θ_j = I₁(2β) + Σ_{k≥1} (I_{km+1} + I_{km−1})(2β)`.
 
-with θ_j = 2πj/m (j : Fin m), λ₁(m) = (Σ_j e^{2β·cos θ_j}·cos θ_j)/(Σ_j e^{2β·cos θ_j}).
-Continuum identification already in tower: `heat_kernel_eigenfunction_cos` (eigenvalue 2π·I₁),
-`integral_exp_cos_two_pi` (vacuum 2π·I₀), `heat_kernel_spectral_identification`.
+Both via: Jacobi–Anger complex form (`exp_mul_cos_eq_besselI_series_complex`, PROVED) + Euler bridge (`exp_I_add_exp_neg_I`, PROVED) + root-of-unity (`sum_exp_two_pi_mul_I`, PROVED). The complex route avoids the real-cos coercion trap: `↑(cos(nθ_j)) = (e^{inθ_j}+e^{−inθ_j})/2`, and `Σ_j e^{inθ_j} = m·[m∣n]` → only `n = km` modes survive.
 
-## Mechanism (tool already in tower)
+### Tail bound (exponential) — engine already in the tower
+`besselI_le_exp_bound (n) (hx : 0≤x) : I_n(x) ≤ (x/2)^n/n!·exp((x/2)²)` (`Bessel.lean:621`).
+So `I_{km}(2β) ≤ β^{km}/(km)!·exp(β²)`, and the tail `Σ_{k≥1} β^{km}/(km)! = O(β^m/m!) = O((eβ/m)^m)` (Stirling `m! ≥ (m/e)^m`), exponential in m.
 
-`besselI_generating` (Bessel.lean:270) = Jacobi–Anger: e^{(x/2)(z+z⁻¹)} = I₀(x) + Σ_{n≥1} I_{n+1}(x)(z^{n+1}+z^-(n+1)).
-With z=e^{iθ}, x=2β: e^{2β·cos θ} = I₀(2β) + 2Σ_{n≥1} I_n(2β)cos(nθ). The m-point finite sum is a DFT; its
-error vs the integral is the aliasing tail Σ_{k≥1} I_{km}(2β), exponential since I_n(2β) ≲ (β/n)^n.
+### Ratio estimate
+`(I₁+tail₁)/(I₀+tail₀) = I₁/I₀ + O(tail)` since `I₀ > 0` (tower `besselI_pos`).
 
-## Steps
-
-1. Define `torusGrid m i = 2π·i/m` and `finiteEigenvalue m β` as above.
-2. Jacobi–Anger finite form: (1/m)Σ_j e^{2β·cos θ_j}·cos θ_j = I₁(2β) + tail, (1/m)Σ_j e^{2β·cos θ_j} = I₀(2β) + tail.
-3. Bound the tail by C·e^(−cm) (Fourier decay I_n(2β) ≤ (β/n)^n·C).
-4. |λ₁(m) − I₁/I₀| ≤ C·e^(−cm), then luscher_finite_size → continuum_mass_gap discharges 0 < heatKernelMassGap β.
-
-No sorry/axiom. This is the "same-thing" identification: finite λ₁(m) IS continuum I₁/I₀ in the limit.
+## Committed foundations (all `[propext, Classical.choice, Quot.sound]`, 0 sorryAx)
+`sum_exp_two_pi_mul_I`, `exp_I_add_exp_neg_I`, `half_mul_exp_add`, `exp_mul_cos_eq_besselI_series_complex`, `factorial_mul_factorial_le_factorial_add`, `besselI_le_mul_besselI0` (redundant w/ `besselI_le_exp_bound`).
