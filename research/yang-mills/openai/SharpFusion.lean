@@ -80,4 +80,32 @@ theorem norm_add_sq_le_two_add_two_norm_mul {E : Type*} [NormedAddCommGroup E] [
     nlinarith [hPn, hQn, hQP]
   simpa [add_assoc, add_comm, add_left_comm] using (le_trans htri hsum)
 
+/-- The swap-block operator `(a,b) ↦ (B b, A a)` on `E×E` (max product norm) has
+operator norm ≤ `max ‖A‖ ‖B‖`. This is the `‖R‖ ≤ ‖PQ‖` ingredient of the Halmos
+block-map proof (with `A = QP`, `B = PQ`); the sharp bound also needs the `WithLp 2`
+ℓ² product for the adjoint/C*-identity step. -/
+theorem norm_swap_block_le {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [CompleteSpace E]
+    (A B : E →L[ℂ] E) :
+    ‖(ContinuousLinearMap.prod (B.comp (ContinuousLinearMap.snd ℂ E E))
+        (A.comp (ContinuousLinearMap.fst ℂ E E)))‖ ≤ max ‖A‖ ‖B‖ := by
+  refine ContinuousLinearMap.opNorm_le_bound _ (le_max_of_le_left (norm_nonneg A)) (fun p => ?_)
+  rw [Prod.norm_def, Prod.norm_def]
+  have hB : ‖B p.2‖ ≤ ‖B‖ * ‖p.2‖ := ContinuousLinearMap.le_opNorm B p.2
+  have hA : ‖A p.1‖ ≤ ‖A‖ * ‖p.1‖ := ContinuousLinearMap.le_opNorm A p.1
+  have h1 : ‖B p.2‖ ≤ max ‖A‖ ‖B‖ * max ‖p.1‖ ‖p.2‖ := by
+    calc
+      ‖B p.2‖ ≤ ‖B‖ * ‖p.2‖ := hB
+      _ ≤ max ‖A‖ ‖B‖ * max ‖p.1‖ ‖p.2‖ := by
+        gcongr
+        · exact le_max_right _ _
+        · exact le_max_right _ _
+  have h2 : ‖A p.1‖ ≤ max ‖A‖ ‖B‖ * max ‖p.1‖ ‖p.2‖ := by
+    calc
+      ‖A p.1‖ ≤ ‖A‖ * ‖p.1‖ := hA
+      _ ≤ max ‖A‖ ‖B‖ * max ‖p.1‖ ‖p.2‖ := by
+        gcongr
+        · exact le_max_left _ _
+        · exact le_max_left _ _
+  exact max_le h1 h2
+
 end YangMills.Pacland.WilsonAnimals
