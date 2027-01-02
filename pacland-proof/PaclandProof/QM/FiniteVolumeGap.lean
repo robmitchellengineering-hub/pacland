@@ -213,4 +213,43 @@ theorem besselI_le_mul_besselI0 (n : ℕ) (x : ℝ) (hx : 0 ≤ x) :
   · exact (besselI_summable_of_nonneg 0 hx).mul_left ((x / 2) ^ n / (n.factorial : ℝ))
 
 
+
+open QM
+
+theorem sum_cos_complex (m n : ℕ) :
+    (∑ j ∈ Finset.range m, (Real.cos (2 * Real.pi * (n : ℝ) * (j : ℝ) / (m : ℝ)) : ℂ)) =
+      (m : ℂ) * (if m ∣ n then 1 else 0) := by
+  have hbridge : ∀ j ∈ Finset.range m, (Real.cos (2 * Real.pi * (n : ℝ) * (j : ℝ) / (m : ℝ)) : ℂ) =
+      (Complex.exp (2 * Real.pi * Complex.I * ((n * j : ℕ) : ℂ) / (m : ℂ)) +
+        Complex.exp (-(2 * Real.pi * Complex.I * ((n * j : ℕ) : ℂ) / (m : ℂ)))) / 2 := by
+    intro j hj
+    have h := exp_I_add_exp_neg_I (2 * Real.pi * (n : ℝ) * (j : ℝ) / (m : ℝ))
+    rw [show (↑(2 * Real.pi * (n : ℝ) * (j : ℝ) / (m : ℝ)) : ℂ) * Complex.I = 2 * Real.pi * Complex.I * ((n * j : ℕ) : ℂ) / (m : ℂ) by norm_num; ring] at h
+    rw [h]
+    field_simp
+  rw [Finset.sum_congr rfl (by intro j hj; exact hbridge j hj)]
+  rw [← Finset.sum_div]
+  rw [Finset.sum_add_distrib]
+  have h1 := sum_exp_two_pi_mul_I m n
+  have hneg : (∑ j ∈ Finset.range m, Complex.exp (-(2 * Real.pi * Complex.I * ((n * j : ℕ) : ℂ) / (m : ℂ)))) =
+      if m ∣ n then (m : ℂ) else 0 := by
+    have hconj : (∑ j ∈ Finset.range m, Complex.exp (-(2 * Real.pi * Complex.I * ((n * j : ℕ) : ℂ) / (m : ℂ)))) =
+        (starRingEnd ℂ) (∑ j ∈ Finset.range m, Complex.exp (2 * Real.pi * Complex.I * ((n * j : ℕ) : ℂ) / (m : ℂ))) := by
+      rw [map_sum (starRingEnd ℂ) (fun j : ℕ => Complex.exp (2 * Real.pi * Complex.I * ((n * j : ℕ) : ℂ) / (m : ℂ))) (Finset.range m)]
+      apply Finset.sum_congr rfl
+      intro j hj
+      rw [(Complex.exp_conj (2 * Real.pi * Complex.I * ((n * j : ℕ) : ℂ) / (m : ℂ))).symm]
+      rw [show (starRingEnd ℂ) (2 * Real.pi * Complex.I * ((n * j : ℕ) : ℂ) / (m : ℂ)) = -(2 * Real.pi * Complex.I * ((n * j : ℕ) : ℂ) / (m : ℂ)) by
+        rw [map_div₀, map_mul, map_mul]
+        norm_num [Complex.conj_ofReal, Complex.conj_I]
+        have h2 : (starRingEnd ℂ) (2 : ℂ) = 2 := by
+          change (starRingEnd ℂ) ((2 : ℝ) : ℂ) = (2 : ℝ)
+          exact Complex.conj_ofReal (2 : ℝ)
+        rw [h2]
+        ring]
+    rw [hconj, h1]
+    by_cases hdiv : m ∣ n <;> simp [hdiv]
+  rw [h1, hneg]
+  by_cases hdiv : m ∣ n <;> simp [hdiv]
+
 end QM
