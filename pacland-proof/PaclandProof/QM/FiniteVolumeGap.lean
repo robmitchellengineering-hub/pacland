@@ -1215,4 +1215,45 @@ theorem finiteEigenvalue_luscher_bound (m : ℕ) [NeZero m] (β : ℝ)
       _ = (6 / I0) * E := by ring
       _ = (6 / besselI 0 (2 * β)) * Real.exp (β ^ 2 + β) * (1/2)^m := by simp [E, I0, mul_assoc]
 
+
+open QM
+open Filter
+
+theorem finiteEigenvalue_tendsto_bessel_ratio (β : ℝ) (hβ : 0 < β) (hβ1 : β ≤ 1) :
+    Tendsto (fun V : ℕ => finiteEigenvalue (V + 3) β) atTop
+      (nhds (besselI 1 (2 * β) / besselI 0 (2 * β))) := by
+  rw [tendsto_iff_dist_tendsto_zero]
+  let C : ℝ := (6 / besselI 0 (2 * β)) * Real.exp (β ^ 2 + β)
+  have hpow : Tendsto (fun V : ℕ => (1 / 2 : ℝ) ^ (V + 3)) atTop (nhds 0) := by
+    have h0 := tendsto_pow_atTop_nhds_zero_of_norm_lt_one (by norm_num : ‖(1 / 2 : ℝ)‖ < 1)
+    refine squeeze_zero (f := fun V => (1 / 2 : ℝ) ^ (V + 3)) (g := fun V => (1 / 2 : ℝ) ^ V) ?_ ?_ h0
+    · intro V; exact pow_nonneg (by norm_num : 0 ≤ (1 / 2 : ℝ)) _
+    · intro V; exact pow_le_pow_of_le_one (by norm_num : 0 ≤ (1 / 2 : ℝ)) (by norm_num : (1 / 2 : ℝ) ≤ 1) (by omega : V ≤ V + 3)
+  have hdec : Tendsto (fun V : ℕ => C * (1 / 2) ^ (V + 3)) atTop (nhds 0) := by
+    simpa [mul_zero, C] using ((tendsto_const_nhds (x := C)).mul hpow)
+  have hle : ∀ᶠ V in atTop, dist (finiteEigenvalue (V + 3) β) (besselI 1 (2 * β) / besselI 0 (2 * β)) ≤ C * (1 / 2) ^ (V + 3) := by
+    refine eventually_atTop.mpr ⟨Nat.ceil (2 * Real.exp 1 * β) + 1, ?_⟩
+    intro V hV
+    have hm : 2 * Real.exp 1 * β < ((V + 3 : ℕ) : ℝ) := by
+      have hV' : (Nat.ceil (2 * Real.exp 1 * β) + 1 : ℝ) ≤ (V : ℝ) := by exact_mod_cast hV
+      have hceil : 2 * Real.exp 1 * β ≤ (Nat.ceil (2 * Real.exp 1 * β) : ℝ) := Nat.le_ceil _
+      have hlt : 2 * Real.exp 1 * β < (Nat.ceil (2 * Real.exp 1 * β) : ℝ) + 1 := lt_of_le_of_lt hceil (by norm_num)
+      have hV3 : (V : ℝ) < ((V + 3 : ℕ) : ℝ) := by norm_num
+      nlinarith [hV', hlt, hV3]
+    have h := finiteEigenvalue_luscher_bound (V + 3) β (le_of_lt hβ) hβ1 hm
+    dsimp [C]
+    simpa [dist_eq_norm, Real.norm_eq_abs] using h
+  have hI0 : 0 < besselI 0 (2 * β) := besselI_pos (by positivity : 0 < 2 * β)
+  have hCnonneg : 0 ≤ C := by
+    dsimp [C]
+    exact mul_nonneg (div_nonneg (by norm_num) (le_of_lt hI0)) (le_of_lt (Real.exp_pos _))
+  rw [Metric.tendsto_nhds]
+  intro ε hε
+  have hC : ∀ᶠ V in atTop, C * (1 / 2) ^ (V + 3) < ε := by
+    have h := (Metric.tendsto_nhds.mp hdec) ε hε
+    refine h.mono (fun V hV => ?_)
+    simpa [Real.norm_eq_abs, abs_of_nonneg hCnonneg] using hV
+  filter_upwards [hC, hle] with V hC' hle'
+  simpa [Real.dist_eq, abs_of_nonneg dist_nonneg] using (lt_of_le_of_lt hle' (by simpa [one_div, inv_pow] using hC'))
+
 end QM
