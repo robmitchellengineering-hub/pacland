@@ -11,6 +11,9 @@ import sys
 
 REPLAY_DIR = Path(__file__).resolve().parents[2] / "scripts/h-reconstruction/results/deck-prime-bridge"
 REPLAYS = {
+    "h-gln-bianchi": "check_bulk_bianchi_repair.py",
+    "h-gln-deletion": "check_normalized_replica_components.py",
+    "h-gln-walsh": "check_gln_sharp_walsh.py",
     "h-gln-deck-ring": "verify_gln_deck_ring.py",
     "h-polynomial-envelope": "verify_polynomial_envelope.py",
     "h-weak-patch": "verify_weak_patch.py",
@@ -107,6 +110,9 @@ REPLAYS = {
 
 
 _EXPECTED = {
+    "check_bulk_bianchi_repair.py": "96 mixed deletion/partial tilt masks PASS",
+    "check_normalized_replica_components.py": "128 four-dimensional deletion masks, orientation-saving counts PASS",
+    "check_gln_sharp_walsh.py": "four replicas disjoint-pair 9/16 sharp product control PASS",
     "verify_gln_deck_ring.py": "PASS GLN deck ring: 256 products, integral Smith 128 to 1, 16 quadratic selectors, duplicate-state guard",
     "verify_polynomial_envelope.py": "PASS: actual H relators, rational Hilbert ranks, explicit finite image ranks, held-out relations, integer HNF, mutation",
     "verify_weak_patch.py": "PASS weak patch: exact cycle/curl Hessians, flat relator certificates, nonabelian flatness guard, six open-box Rayleigh controls",
@@ -199,6 +205,8 @@ def replay(name: str) -> tuple[str, str]:
     """Run a fixed local checker. Missing evidence and execution errors remain unverified."""
     script = REPLAYS.get(name)
     directory = REPLAY_DIR
+    if name in ["h-gln-walsh","h-gln-deletion","h-gln-bianchi"]:
+        directory = Path(__file__).resolve().parents[2] / "research/yang-mills"
     if script and not (directory / script).is_file():
         directory = REPLAY_DIR.parents[1]  # checkers at scripts/h-reconstruction/
     if script is None or not (directory / script).is_file():
@@ -214,6 +222,9 @@ def replay(name: str) -> tuple[str, str]:
 
 
 H_RECONSTRUCTION_CLAIMS: dict[str, dict] = {
+    "h-gln-bianchi": {"claim":"Cube transport, repair obstruction, shell code and colored slab controls","theorem":"Bulk Bianchi finite controls at 1f9e0133","falsifier":"Any failing exact check or missing expected final line","oracle":["check_bulk_bianchi_repair.py"],"verdict":"FORCED","tier":"certificate","why":"Python finite certificates only. General analytical bounds, continuum transport and B are outside this verdict."},
+    "h-gln-deletion": {"claim":"Exact finite connected replica book and retained subset checks","theorem":"Normalized deletion finite controls at 1f9e0133","falsifier":"Any failing exact check or missing expected final line","oracle":["check_normalized_replica_components.py"],"verdict":"FORCED","tier":"certificate","why":"Python finite certificates only. General analytical bounds, continuum transport and B are outside this verdict."},
+    "h-gln-walsh": {"claim":"Paired Gram controls for the scripted representation banks and four-replica product","theorem":"Sharp Walsh finite controls at 1f9e0133","falsifier":"Any failing exact check or missing expected final line","oracle":["check_gln_sharp_walsh.py"],"verdict":"FORCED","tier":"certificate","why":"Python finite certificates only. General analytical bounds, continuum transport and B are outside this verdict."},
     "h-gln-deck-ring": {"claim": "For the actual rank-35 integral deck action, every integer function of its 16 states is represented by an integral polynomial of total degree at most two; degree one is insufficient.", "theorem": "Finite evaluation lattice product filtration, exact HNF and Smith via independent basis products", "falsifier": "wrong deck multiplication or Smith index, invalid indicator evaluation, duplicate observation producing false selectors", "oracle": ["verify_gln_deck_ring.py"], "verdict": "FORCED", "tier": "certificate", "why": "Exact finite replay and stored 16 quadratic selectors with maximum coefficient 6. Not a cubic transporter or universal H proof."},
     "h-polynomial-envelope": {"claim": "Bounded-degree word evaluation saturation recovers the exact polynomial relations over Q or a prime field and the exact integral evaluation lattice for unimodular generators; actual H A/B joint image obeys an index-two parity law invisible over Q and odd primes.", "theorem": "Invariant evaluation span, integral HNF closure, independent Newton-grid rank and Smith controls", "falsifier": "failed generator closure, incorrect actual relator or parity law, unequal direct finite-image ranks or integer HNF", "oracle": ["verify_polynomial_envelope.py"], "verdict": "FORCED", "tier": "certificate", "why": "Scoped written proof and exact replay, not a Lean theorem or universal H reconstruction. See H-GLN-MINING-JAN02.md."},
     "h-weak-patch": {"claim": "The fixed-spatial-patch Wilson weak-coupling oscillator has exact curl stiffness geometry and positive local contraction under flat uniqueness; its open-box Gaussian singlet mass is not volume-uniform.", "theorem": "Gauge-tree Gaussian limit, exact cycle/face incidence, relator peeling and polynomial Rayleigh controls", "falsifier": "wrong stiffness, false unique flatness, or failed open-box Rayleigh quotient", "oracle": ["verify_weak_patch.py"], "verdict": "FORCED", "tier": "certificate", "why": "Written fixed-patch limit and scoped exact geometry controls. Not a uniform growing Wilson patch limit or proof of B. See H-WEAK-PATCH-JAN01.md."},
