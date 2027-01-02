@@ -37,4 +37,47 @@ theorem norm_mul_sq_eq_norm_mul_mul {E : Type*} [NormedAddCommGroup E] [InnerPro
   rw [hnorm] at h
   simpa [pow_two] using h.symm
 
+/-- A self-adjoint idempotent (orthogonal projection) has operator norm ≤ 1. -/
+theorem norm_le_one_of_idempotent_selfAdjoint {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E]
+    (P : E →L[ℂ] E) (hP2 : P * P = P) (hPs : IsSelfAdjoint P) :
+    ‖P‖ ≤ 1 := by
+  have h := ContinuousLinearMap.norm_adjoint_comp_self P
+  rw [hPs.adjoint_eq] at h
+  rw [show P ∘SL P = P * P by rfl] at h
+  rw [hP2] at h
+  nlinarith [h, norm_nonneg P]
+
+/-- Weak two-projector bound `‖P+Q‖² ≤ 2 + 2‖PQ‖`. Subadditivity + C*-identity
+half; the sharp `1+‖PQ‖` (Halmos) needs the two-subspaces canonical form. -/
+theorem norm_add_sq_le_two_add_two_norm_mul {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E]
+    (P Q : E →L[ℂ] E) (hP2 : P * P = P) (hQ2 : Q * Q = Q)
+    (hPs : IsSelfAdjoint P) (hQs : IsSelfAdjoint Q) :
+    ‖P + Q‖ ^ 2 ≤ 2 + 2 * ‖P * Q‖ := by
+  have hself : IsSelfAdjoint (P + Q) := hPs.add hQs
+  have hnorm : ‖P + Q‖ ^ 2 = ‖(P + Q) * (P + Q)‖ := by
+    have h := ContinuousLinearMap.norm_adjoint_comp_self (P + Q)
+    rw [hself.adjoint_eq] at h
+    rw [show (P + Q) ∘SL (P + Q) = (P + Q) * (P + Q) by rfl] at h
+    simpa [pow_two] using h.symm
+  rw [hnorm]
+  rw [mul_add, add_mul, add_mul]
+  rw [hP2, hQ2]
+  have htri : ‖P + Q + P * Q + Q * P‖ ≤ ‖P‖ + ‖Q‖ + ‖P * Q‖ + ‖Q * P‖ := by
+    have h1 : ‖P + Q + P * Q + Q * P‖ ≤ ‖P + Q + P * Q‖ + ‖Q * P‖ := norm_add_le _ _
+    have h2 : ‖P + Q + P * Q‖ ≤ ‖P + Q‖ + ‖P * Q‖ := norm_add_le _ _
+    have h3 : ‖P + Q‖ ≤ ‖P‖ + ‖Q‖ := norm_add_le _ _
+    nlinarith
+  have hadj : ContinuousLinearMap.adjoint (P * Q) = Q * P := by
+    rw [← ContinuousLinearMap.star_eq_adjoint (P * Q)]
+    rw [star_mul]
+    rw [hQs.star_eq, hPs.star_eq]
+  have hQP : ‖Q * P‖ = ‖P * Q‖ := by
+    rw [← hadj]
+    exact ContinuousLinearMap.adjoint.norm_map' (P * Q)
+  have hPn : ‖P‖ ≤ 1 := norm_le_one_of_idempotent_selfAdjoint P hP2 hPs
+  have hQn : ‖Q‖ ≤ 1 := norm_le_one_of_idempotent_selfAdjoint Q hQ2 hQs
+  have hsum : ‖P‖ + ‖Q‖ + ‖P * Q‖ + ‖Q * P‖ ≤ 2 + 2 * ‖P * Q‖ := by
+    nlinarith [hPn, hQn, hQP]
+  simpa [add_assoc, add_comm, add_left_comm] using (le_trans htri hsum)
+
 end YangMills.Pacland.WilsonAnimals
