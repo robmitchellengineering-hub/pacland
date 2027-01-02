@@ -1,5 +1,11 @@
 # TOWER INDEX — check this BEFORE proving anything (live, not stale docs)
 
+## 2 January 2027 · Periodic reverse bound and slow-band search
+
+[Proof and verification](https://github.com/robmitchellengineering-hub/pacland/blob/4bc74832f86702fa188cdb813d181f89a0547800/research/yang-mills/WILSON-REVERSE-BAND-JAN02.md) at 4bc74832. Lean 4.35 checked seven scalar and finite-sum results including Wrap.filtered, only propext, Classical.choice and Quot.sound. Written Gram compression of the two shifted RP matrices bounds the reverse part of the signed defect by R_(2H)/(H−n−1)². This does not estimate the far-plane conditional gain separately. Two squared reflected polynomial residuals now suffice to test the slow band with an additive 1/s schedule for the first s probes and lags. Step is two physical units, Q=q^4. Banks.at_cut is in YM/Extraction/Pairs.lean. Wilson adapters, dense probe passage and especially vanishing of those residuals on the same four-dimensional family remain open. Preserve reg and h. No gap claim. H replay h-wilson-wrap is a 1+1 dimensional S3 control only.
+
+[H replay](https://github.com/robmitchellengineering-hub/pacland/commit/a31f4d54f813fc27cfa2ace7b1c7ad858abdfe1f) passed 72 exact signed comparisons and 27 polynomial filter controls.
+
 ## 2 January 2027 · Sparse physical cuts
 
 [Proof and physical proposal](https://github.com/robmitchellengineering-hub/pacland/blob/1be4c0003ef71eee536f090a7bf1c8a73863537d/research/yang-mills/SPARSE-PHYSICAL-CUTS-JAN02.md) at 1be4c000. Seven scalar Lean 4.35 reports use only propext, Classical.choice and Quot.sound. Sparse.sparse_ordered transports one late signed test per source through mesh then volume using reflection positivity inequalities. Choose common good periods before invoking constructed. The new input is a net loss of conditional variance across a physical slab, including the opposite boundary gain. A raw disjoint local score vanishes by integration by parts. Use the projected score of the boundary marginal. Missing are the actual uniform loss estimate, finite Wilson RP and smearing adapters, dense probe and spectral bridge to CommonPlant. B remains open, reg and h explicit. H control h-sparse-return is synthetic only.
