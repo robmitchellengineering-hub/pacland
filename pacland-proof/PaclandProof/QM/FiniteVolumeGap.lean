@@ -101,4 +101,21 @@ theorem sum_exp_two_pi_mul_I (m n : ℕ) :
     exact hzero
 
 
+
+
+/-- The Euler bridge: `e^{iθ} + e^{-iθ} = 2·cos θ` (complex form). The key identity
+linking the complex Jacobi–Anger / root-of-unity to the real cosine. -/
+theorem exp_I_add_exp_neg_I (θ : ℝ) :
+    Complex.exp ((θ : ℂ) * Complex.I) + Complex.exp (-((θ : ℂ) * Complex.I)) = 2 * (Real.cos θ : ℂ) := by
+  rw [Complex.exp_mul_I]
+  have hneg : Complex.exp (-((θ : ℂ) * Complex.I)) = (Real.cos θ : ℂ) - (Real.sin θ : ℂ) * Complex.I := by
+    rw [show -((θ : ℂ) * Complex.I) = (-(θ : ℂ)) * Complex.I by ring]
+    rw [Complex.exp_mul_I]
+    simp [Complex.ofReal_cos, Complex.ofReal_sin, Complex.cos_neg, Complex.sin_neg]
+    ring
+  rw [hneg]
+  rw [show Complex.cos (θ : ℂ) = (Real.cos θ : ℂ) by exact (Complex.ofReal_cos θ).symm]
+  rw [show Complex.sin (θ : ℂ) = (Real.sin θ : ℂ) by exact (Complex.ofReal_sin θ).symm]
+  ring
+
 end QM
