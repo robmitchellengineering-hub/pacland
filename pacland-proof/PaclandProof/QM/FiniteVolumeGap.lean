@@ -177,4 +177,12 @@ theorem exp_mul_cos_eq_besselI_series_complex (x θ : ℝ) :
     ring] at h
   exact h
 
+theorem factorial_mul_factorial_le_factorial_add (k n : ℕ) :
+    k.factorial * n.factorial ≤ (k + n).factorial := by
+  have h : (k + n).choose k * k.factorial * (k + n - k).factorial = (k + n).factorial :=
+    Nat.choose_mul_factorial_mul_factorial (n := k + n) (k := k) (by omega : k ≤ k + n)
+  have h' : (k + n - k).factorial = n.factorial := by rw [Nat.add_sub_cancel_left]
+  have hpos : 1 ≤ (k + n).choose k := Nat.succ_le_of_lt (Nat.choose_pos (by omega : k ≤ k + n))
+  rw [h'] at h
+  nlinarith [h, hpos, Nat.factorial_pos k, Nat.factorial_pos n]
 end QM
