@@ -252,4 +252,14 @@ theorem sum_cos_complex (m n : ℕ) :
   rw [h1, hneg]
   by_cases hdiv : m ∣ n <;> simp [hdiv]
 
+
+open QM
+
+/-- Product-to-sum: `cos a · cos b = (cos(a+b) + cos(a−b))/2`. Key for the numerator
+finite-sum formula (the cos-eigenvector Rayleigh quotient). -/
+theorem cos_mul_cos_eq (a b : ℝ) :
+    Real.cos a * Real.cos b = (Real.cos (a + b) + Real.cos (a - b)) / 2 := by
+  rw [Real.cos_add, Real.cos_sub]
+  ring
+
 end QM
