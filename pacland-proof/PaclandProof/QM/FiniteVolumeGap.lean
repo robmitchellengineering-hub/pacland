@@ -649,4 +649,22 @@ theorem sum_exp_cos_eq_besselI0 (m : ℕ) (β : ℝ) :
   push_cast
   norm_num
 
+
+open QM
+
+theorem sum_exp_cos_mul_cos_eq (m : ℕ) (β : ℝ) :
+    (∑ j ∈ Finset.range m, Real.exp (2 * β * Real.cos (2 * Real.pi * (j : ℝ) / (m : ℝ))) * Real.cos (2 * Real.pi * (j : ℝ) / (m : ℝ))) =
+      (m : ℝ) * besselI 0 (2 * β) * (if m ∣ 1 then 1 else 0) +
+        (m : ℝ) * (∑' n : ℕ, besselI (n+1) (2 * β) * ((if m ∣ (n+2) then 1 else 0) + (if m ∣ n then 1 else 0))) := by
+  apply Complex.ofReal_inj.mp
+  change (algebraMap ℝ ℂ) (∑ j ∈ Finset.range m, Real.exp (2 * β * Real.cos (2 * Real.pi * (j : ℝ) / (m : ℝ))) * Real.cos (2 * Real.pi * (j : ℝ) / (m : ℝ))) =
+      (algebraMap ℝ ℂ) ((m : ℝ) * besselI 0 (2 * β) * (if m ∣ 1 then 1 else 0) + (m : ℝ) * (∑' n : ℕ, besselI (n+1) (2 * β) * ((if m ∣ (n+2) then 1 else 0) + (if m ∣ n then 1 else 0))))
+  rw [map_sum (algebraMap ℝ ℂ) (fun j : ℕ => Real.exp (2 * β * Real.cos (2 * Real.pi * (j : ℝ) / (m : ℝ))) * Real.cos (2 * Real.pi * (j : ℝ) / (m : ℝ))) (Finset.range m)]
+  simp only [map_mul]
+  change (∑ j ∈ Finset.range m, (Real.exp (2 * β * Real.cos (2 * Real.pi * (j : ℝ) / (m : ℝ))) : ℂ) * (Real.cos (2 * Real.pi * (j : ℝ) / (m : ℝ)) : ℂ)) =
+      (algebraMap ℝ ℂ) ((m : ℝ) * besselI 0 (2 * β) * (if m ∣ 1 then 1 else 0) + (m : ℝ) * (∑' n : ℕ, besselI (n+1) (2 * β) * ((if m ∣ (n+2) then 1 else 0) + (if m ∣ n then 1 else 0))))
+  rw [sum_exp_cos_mul_cos_eq_complex m β]
+  push_cast
+  norm_num
+
 end QM
