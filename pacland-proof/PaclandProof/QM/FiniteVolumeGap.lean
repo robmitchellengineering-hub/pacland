@@ -185,4 +185,32 @@ theorem factorial_mul_factorial_le_factorial_add (k n : ℕ) :
   have hpos : 1 ≤ (k + n).choose k := Nat.succ_le_of_lt (Nat.choose_pos (by omega : k ≤ k + n))
   rw [h'] at h
   nlinarith [h, hpos, Nat.factorial_pos k, Nat.factorial_pos n]
+
+open QM
+
+theorem besselI_le_mul_besselI0 (n : ℕ) (x : ℝ) (hx : 0 ≤ x) :
+    besselI n x ≤ (x / 2) ^ n / (n.factorial : ℝ) * besselI 0 x := by
+  unfold besselI
+  rw [← tsum_mul_left]
+  refine (besselI_summable_of_nonneg n hx).tsum_le_tsum (fun k => ?_) ?_
+  · have hfac : k.factorial * n.factorial ≤ (k + n).factorial := factorial_mul_factorial_le_factorial_add k n
+    rw [show (x / 2) ^ (2 * k + 0) = (x / 2) ^ (2 * k) by simp]
+    rw [show (k + 0).factorial = k.factorial by simp]
+    rw [show (x / 2) ^ (2 * k + n) = (x / 2) ^ n * (x / 2) ^ (2 * k) by
+      rw [← pow_add]; congr 1; omega]
+    rw [show (x / 2) ^ n / (n.factorial : ℝ) * ((x / 2) ^ (2 * k) / ((k.factorial : ℝ) * (k.factorial : ℝ))) =
+        (x / 2) ^ n * (x / 2) ^ (2 * k) / ((n.factorial : ℝ) * (k.factorial : ℝ) * (k.factorial : ℝ)) by ring]
+    have hfac' : (n.factorial : ℝ) * (k.factorial : ℝ) ≤ (k + n).factorial := by
+      simpa [mul_comm] using (by exact_mod_cast hfac : (k.factorial : ℝ) * (n.factorial : ℝ) ≤ (k + n).factorial)
+    have hA : 0 ≤ (x / 2) ^ n * (x / 2) ^ (2 * k) := by positivity
+    have hB : 0 < (k.factorial : ℝ) * (k + n).factorial := by positivity
+    have hC : 0 < (n.factorial : ℝ) * (k.factorial : ℝ) * (k.factorial : ℝ) := by positivity
+    have hden : (n.factorial : ℝ) * (k.factorial : ℝ) * (k.factorial : ℝ) ≤ (k.factorial : ℝ) * (k + n).factorial := by
+      have hkpos : 0 ≤ (k.factorial : ℝ) := by positivity
+      nlinarith [mul_le_mul_of_nonneg_right hfac' hkpos]
+    rw [div_le_div_iff₀ hB hC]
+    exact mul_le_mul_of_nonneg_left hden hA
+  · exact (besselI_summable_of_nonneg 0 hx).mul_left ((x / 2) ^ n / (n.factorial : ℝ))
+
+
 end QM
