@@ -29,3 +29,10 @@ So `I_{km}(2β) ≤ β^{km}/(km)!·exp(β²)`, and the tail `Σ_{k≥1} β^{km}/
 
 ## Committed foundations (all `[propext, Classical.choice, Quot.sound]`, 0 sorryAx)
 `sum_exp_two_pi_mul_I`, `exp_I_add_exp_neg_I`, `half_mul_exp_add`, `exp_mul_cos_eq_besselI_series_complex`, `factorial_mul_factorial_le_factorial_add`, `besselI_le_mul_besselI0` (redundant w/ `besselI_le_exp_bound`).
+
+## Numerator `n−1` gotcha (avoid Nat-subtraction spurious [m∣0])
+`Σ_j cos(nθ_j)·cos θ_j = (m/2)([m∣n+1] + [m∣n−1])` via `cos_mul_cos_eq` + `sum_cos_complex`.
+For `n=0`, Nat `n−1 = 0` gives spurious `[m∣0] = 1`. Use the REAL argument `cos(((n:ℝ)−1)·θ_j)`
+(i.e. `sum_cos_complex` needs a real-index variant, or split `n=0` out: `Σ_j cos(0)cos(θ_j)=m·[m∣1]`).
+Numerator tail = `Σ_{k≥1}(I_{km+1}+I_{km−1})(2β)`, bounded by `2·Σ_{n≥m−1} I_n(2β)` (no exact reindex needed).
+Tail engine: `besselI_le_exp_bound` → `Σ_{n≥m} I_n(2β) ≤ exp(β²)·Σ_{n≥m} β^n/n! = O(β^m/m!)`.
