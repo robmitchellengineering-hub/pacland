@@ -667,4 +667,27 @@ theorem sum_exp_cos_mul_cos_eq (m : ℕ) (β : ℝ) :
   push_cast
   norm_num
 
+
+open QM
+
+/-- Bessel order-antitone for `0 ≤ x ≤ 2`: `besselI b x ≤ besselI a x` for `a ≤ b`. -/
+theorem besselI_antitone_order {a b : ℕ} {x : ℝ} (hx : 0 ≤ x) (hx2 : x ≤ 2) (h : a ≤ b) :
+    besselI b x ≤ besselI a x := by
+  unfold besselI
+  refine (besselI_summable_of_nonneg b hx).tsum_le_tsum (fun k => ?_) ?_
+  · have hx2' : 0 ≤ x / 2 := div_nonneg hx (by norm_num)
+    have hx2'' : x / 2 ≤ 1 := by nlinarith
+    have hpow : (x / 2) ^ (2 * k + b) ≤ (x / 2) ^ (2 * k + a) := by
+      exact pow_le_pow_of_le_one hx2' hx2'' (by omega : 2 * k + a ≤ 2 * k + b)
+    have hfac : (k + a).factorial ≤ (k + b).factorial := Nat.factorial_le (by omega : k + a ≤ k + b)
+    have hden : (k.factorial : ℝ) * (k + a).factorial ≤ (k.factorial : ℝ) * (k + b).factorial :=
+      mul_le_mul_of_nonneg_left (by exact_mod_cast hfac) (Nat.cast_nonneg (k.factorial))
+    calc
+      (x / 2) ^ (2 * k + b) / ((k.factorial : ℝ) * (k + b).factorial)
+          ≤ (x / 2) ^ (2 * k + a) / ((k.factorial : ℝ) * (k + b).factorial) :=
+            div_le_div_of_nonneg_right hpow (by positivity)
+      _ ≤ (x / 2) ^ (2 * k + a) / ((k.factorial : ℝ) * (k + a).factorial) :=
+            div_le_div_of_nonneg_left (pow_nonneg hx2' _) (by positivity) hden
+  · exact besselI_summable_of_nonneg a hx
+
 end QM
