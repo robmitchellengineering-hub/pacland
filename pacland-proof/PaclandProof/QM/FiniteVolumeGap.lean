@@ -729,4 +729,45 @@ theorem tsum_tail_shift (m : ℕ) (f : ℕ → ℝ) (hf : Summable f) (hfn : ∀
     _ = ∑' k : ℕ, f (m + k) := by exact tsum_congr hg_shift
     _ = ∑' n : ℕ, f (n + m) := by exact tsum_congr (fun k => by rw [Nat.add_comm])
 
+
+open QM
+
+theorem besselI_dvd_tail_le (m : ℕ) (β : ℝ) (hβ : 0 ≤ β) (hm : 2 * Real.exp 1 * β < (m : ℝ)) :
+    (∑' n : ℕ, besselI (n+1) (2 * β) * (if m ∣ (n+1) then 1 else 0)) ≤
+      Real.exp (β ^ 2 + β) * (1 / 2) ^ m := by
+  have hm1 : 1 ≤ m := by
+    have hpos : 0 ≤ 2 * Real.exp 1 * β := mul_nonneg (mul_nonneg (by norm_num) (le_of_lt (Real.exp_pos 1))) hβ
+    have hmpos_real : 0 < (m : ℝ) := lt_of_le_of_lt hpos hm
+    have hmpos : 0 < m := Nat.cast_pos.mp hmpos_real
+    exact Nat.succ_le_of_lt hmpos
+  have hnonneg : ∀ n, 0 ≤ besselI n (2 * β) := by intro n; exact besselI_nonneg (by positivity : 0 ≤ 2 * β)
+  have hind : ∀ n, ((if m ∣ (n+1) then (1 : ℝ) else 0) ≤ (if m ≤ (n+1) then (1 : ℝ) else 0)) := by
+    intro n
+    by_cases hd : m ∣ (n+1)
+    · have hle : m ≤ n + 1 := by exact Nat.le_of_dvd (by omega : 0 < n + 1) hd
+      simp [hd, hle]
+    · simp [hd]; positivity
+  have hif_le_one_dvd : ∀ n, (if m ∣ (n+1) then (1 : ℝ) else 0) ≤ 1 := by intro n; by_cases h : m ∣ (n+1) <;> simp [h]
+  have hif_le_one_le : ∀ n, (if m ≤ (n+1) then (1 : ℝ) else 0) ≤ 1 := by intro n; by_cases h : m ≤ (n+1) <;> simp [h]
+  have hif_nonneg_dvd : ∀ n, 0 ≤ (if m ∣ (n+1) then (1 : ℝ) else 0) := by intro n; by_cases h : m ∣ (n+1) <;> simp [h]
+  have hif_nonneg_le : ∀ n, 0 ≤ (if m ≤ (n+1) then (1 : ℝ) else 0) := by intro n; by_cases h : m ≤ (n+1) <;> simp [h]
+  have hsum_l : Summable (fun n : ℕ => besselI (n+1) (2 * β) * (if m ∣ (n+1) then (1 : ℝ) else 0)) := by
+    refine Summable.of_nonneg_of_le (f := fun n => besselI (n+1) (2 * β)) ?_ ?_ ?_
+    · intro n; exact mul_nonneg (hnonneg (n+1)) (hif_nonneg_dvd n)
+    · intro n; simpa using (mul_le_mul_of_nonneg_left (hif_le_one_dvd n) (hnonneg (n+1)))
+    · exact (summable_nat_add_iff (f := fun n => besselI n (2 * β)) 1).mpr (besselI_summable (by positivity : 0 ≤ 2 * β))
+  have hsum_r : Summable (fun n : ℕ => besselI (n+1) (2 * β) * (if m ≤ (n+1) then (1 : ℝ) else 0)) := by
+    refine Summable.of_nonneg_of_le (f := fun n => besselI (n+1) (2 * β)) ?_ ?_ ?_
+    · intro n; exact mul_nonneg (hnonneg (n+1)) (hif_nonneg_le n)
+    · intro n; simpa using (mul_le_mul_of_nonneg_left (hif_le_one_le n) (hnonneg (n+1)))
+    · exact (summable_nat_add_iff (f := fun n => besselI n (2 * β)) 1).mpr (besselI_summable (by positivity : 0 ≤ 2 * β))
+  calc
+    (∑' n : ℕ, besselI (n+1) (2 * β) * (if m ∣ (n+1) then 1 else 0))
+        ≤ ∑' n : ℕ, besselI (n+1) (2 * β) * (if m ≤ (n+1) then 1 else 0) := by
+          exact hsum_l.tsum_le_tsum (fun n => mul_le_mul_of_nonneg_left (hind n) (hnonneg (n+1))) hsum_r
+    _ = ∑' n : ℕ, besselI (n + m) (2 * β) := by
+          exact (tsum_tail_shift m (fun n => besselI n (2 * β)) (besselI_summable (by positivity : 0 ≤ 2 * β)) hnonneg hm1)
+    _ ≤ Real.exp (β ^ 2 + β) * (1 / 2) ^ m := by
+          exact besselI_tail_exp_decay β m hβ hm
+
 end QM
